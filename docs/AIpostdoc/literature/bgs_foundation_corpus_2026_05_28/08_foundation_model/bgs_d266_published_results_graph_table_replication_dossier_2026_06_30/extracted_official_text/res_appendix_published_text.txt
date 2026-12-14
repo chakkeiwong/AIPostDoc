@@ -1,0 +1,2443 @@
+          A Structural Investigation of Quantitative Easing
+                          Online Appendix
+
+                          Gregor Boehla,∗, Gavin Goyb , Felix Strobelc
+                                          a University of Bonn
+                                       b De Nederlandsche Bank
+                                        c Deutsche Bundesbank
+
+
+                                            March 21, 2022
+
+
+
+
+Appendix A           Data
+
+    The following measurement equations are used:
+
+                              Real GDP growth = γ + (yt − yt−1 ),
+                     Real consumption growth = γ + (ct − ct−1 ),
+                       Real investment growth = γ + (it − it−1 ),
+                              Real wage growth = γ + (wt − wt−1 ),
+                                     Labor hours = l + lt ,
+                                        Inflation = π + πt ,
+                                                       π
+                              Federal funds rate = ( −σc − 1) ∗ 100 + rt ,
+                                                     βγ
+                                                                k
+                                      GZ-spread = spread + Et [e
+                                                               rt+1 − rt ],
+                         Gov. bonds purchases = bcb,t ,
+                        Corp. bonds purchases = kcb,t ,
+                            Liquidity injections = ltq .
+
+The observables are constructed as follows:
+    • GDP: ∆(ln(GDP/GDPDEF/CNP16OV ma))*100
+
+    • CONS: ∆(ln( (PCEC-PCEDG) / GDPDEF / CNP16OV ma))*100
+    • INV: ∆(ln( (GPDI+PCEDG) / GDPDEF / CNP16OV ma))*100
+    • LAB: ln(13*AWHNONAG * CE16OV / CNP16OV ma)*100
+
+
+  ⋆ The views presented are those of the authors and do not reflect the official position of the Deutsche
+
+Bundesbank, De Nederlandsche Bank or the Eurosystem.
+  ∗ Corresponding author. Address: University of Bonn, Adenauerallee 24–42, 53113 Bonn, Germany
+
+    Email addresses: gboehl@uni-bonn.de, g.w.goy@dnb.nl, felix.strobel@bundesbank.de
+   • INFL: ∆(ln(GDPDEF))*100
+   • WAGE: ∆(ln(COMPNFB / GDPDEF))*100
+   • FFR: FEDFUNDS/4
+   • GZ Spread: GZSpread/4
+
+   • CB GBonds: Treasury Securities/GDP
+   • CB CBonds: (WSHOMCB+FEDDT)/GDP
+   • CB Liquidity: (WACBS + WCPFF + TERAUCT + OTHLT)/GDP
+
+Due to artificial dynamics in the civilian noninstitutional population series that arise
+from irregular updating (Edge et al., 2013), we use a 4-quarter trailing moving average,
+denoted CNP16OV ma, to calculate per capita variables. We take log changes for GDP,
+CONS, INV and WAGE in our measurement equations. Data for the GZ spread is
+downloaded from the Federal Reserves Board.1 Data for the 10-year equivalents of the
+Fed’s SOMA Treasury security holdings are extracted from the Domestic Open Market
+Reports published by the New York Fed.2 All other data is downloaded from the FRED
+database of the St. Louis Fed, with the above mnemonics representing:
+   • GDP: GDP - Gross Domestic Product, Billions of Dollars, Quarterly, Seasonally
+     Adjusted Annual Rate, FRED
+   • GDPDEF: Gross Domestic Product: Implicit Price Deflator , Index 2012=100,
+     Quarterly, Seasonally Adjusted , FRED
+   • CNP16OV: Civilian noninstitutional population, Thousands of Persons, Quarterly,
+     Seasonally Adjusted, FRED
+   • CNP16OV ma: a four-quarter trailing average of CNP16OV
+
+   • PCEC: Personal Consumption Expenditures, Billions of Dollars, Quarterly, Sea-
+     sonally Adjusted Annual Rate, FRED
+   • PCEDG: Personal Consumption Expenditures: Durable Goods, Billions of Dollars,
+     Quarterly, Seasonally Adjusted Annual Rate, FRED
+
+   • GPDI: Gross Private Domestic Investment, Billions of Dollars, Quarterly, Season-
+     ally Adjusted Annual Rate, FRED
+   • AWHNONAG: Average Weekly Hours of Production and Nonsupervisory Employ-
+     ees: Total private, Hours, Quarterly, Seasonally Adjusted, FRED
+   • CE16OV: Employment Level, Thousands of Persons, Quarterly, Seasonally Ad-
+     justed, FRED
+
+  1 See https://www.federalreserve.gov/econresdata/notes/feds-notes/2016/files/ebp_csv.csv.
+  2 We collected the data for the SOMA Domestic Securities Holdings in Ten-Year Equivalents from the
+
+Open Market Reports, downloaded from https://www.newyorkfed.org/markets/annual_reports.
+                                                2
+   • COMPNFB, Nonfarm Business Sector: Compensation Per Hour, Index 2012=100,
+     Quarterly, Seasonally Adjusted, FRED
+   • FEDFUNDS: Effective Federal Funds Rate, Percent, FRED
+   • GZ Spread: A corporate bond credit spread with a high information content for
+     economic activity constructed by Gilchrist and Zakrajšek (2012) using secondary
+     market prices of senior unsecured bonds issued by a large representative sample of
+     US non-financial firms. Quarterly, Percent, Federal Reserve Board.
+   • TREAST: U.S. Treasury securities held by the Federal Reserve: All Maturities,
+     Millions of Dollars, Quarterly, Not Seasonally Adjusted, FRED
+
+   • WSHOMCB: Current face value of mortgage-backed obligations held by Federal
+     Reserve Banks: All Maturities, Millions of Dollars, Quarterly, Not Seasonally Ad-
+     justed, FRED
+   • WCPFF: Net Portfolio Holdings of Commercial Paper Funding Facility LLC, Bil-
+     lions of Dollars, Quarterly, Not Seasonally Adjusted, FRED
+
+   • WACBS: Central Bank Liquidity Swaps, Millions of Dollars, Quarterly, Not Sea-
+     sonally Adjusted, FRED
+   • FEDDT: Federal agency debt securities held by the Federal Reserve: All Maturities,
+     Millions of Dollars, Quarterly, Not Seasonally Adjusted, FRED
+
+   • TERAUCT: Term auction credit held by the Federal Reserve: All Maturities, Mil-
+     lions of Dollars, Quarterly, Not Seasonally Adjusted, FRED
+   • OTHLT: Other loans held by the Federal Reserve: All Maturities, Millions of
+     Dollars, Quarterly, Not Seasonally Adjusted, FRED
+
+
+Appendix B       Likelihood tempering
+
+    The stage-n tempered likelihood πn (Y |θ) (for the data Y and parameter vector θ) is
+given by
+                                                    ϕ
+                              πn (Y |θ) = [P (Y |θ)] n P̃ (θ).                    (B.1)
+where P̃ (θ) is the prior density of θ and ϕn ∈ [0, 1] is the temperature. We wish to
+increase ϕn slowly from 0 to 1. Increasing ϕn too quickly bears the risk of ending up in
+a local maximum of the posterior distribution.
+    We fix the number n = 1, 2, · · · , N of tempering stages ex-ante and set ϕ0 = 0.
+First, we obtain an approximation of the posterior mode πmax (Y |θ) by using the global
+optimization routine suggested by Hansen et al. (2003). We define the temperature for
+each stage n as
+                                             ln πmax (Y |θ)−ln P̃ (θn−1 )
+                            ϕn−1 (N − n) + ln   π(Y |θn−1 )−ln P̃ (θn−1 )
+                       ϕn =                                               ,        (B.2)
+                                          N −n+1
+where θn−1 is the parameter vector of the maximum likelihood value obtained in stage
+n − 1.
+                                           3
+Appendix C        Full model (for online publication)
+
+    For our analysis, we extend a standard medium scale model as in Smets and Wouters
+(2007) with financial intermediates as in Gertler and Karadi (2013) and conventional
+monetary policy tools. Time is discrete, and one period in the model represents one
+quarter. The model features households, banks, intermediate good producers, capital
+good producers, retailers, labor unions, a fiscal and a monetary authority. The model in-
+cludes habit formation in consumption, investment adjustment costs, variable utilization
+of productive capital and nominal rigidities that give rise to a price and wage Phillips
+curves as in Smets and Wouters (2007) to enhance the empirical plausibility of the model
+dynamics.
+
+Appendix C.1      The household structure
+    There is a continuum of households. In the spirit of Gertler and Karadi (2013),
+we assume that a constant fraction f of each household’s members works as banker,
+whereas the remaining fraction (1 − f ) consists of workers who supply labor to the
+intermediate good producers. While workers receive their wage income every period,
+bankers reinvest their gains in asset holdings of the bank over several periods. Only
+when a banker (exogenously) exits the banking sector, she contributes to the households’
+income by bringing home the accumulated profits. Perfect consumption insurance within
+households ensures that workers and bankers face the same consumption stream. The
+expected lifetime utility of any household i is given by
+                          ∞
+                                         (Ci,t − hCt−1 )1−σc
+                                                                                        
+                          X                                                  σc − 1 1+σl
+                Ut = E0         βt                                 exp             L           (C.1)
+                          t=0
+                                                1 − σc                       1 + σl i,t
+
+where parameters β, h, σc , and σl are, respectively, the discount factor, the degree of
+external habit formation in consumption, the coefficient of relative risk aversion, and a
+weight on the disutility of labor. Ci,t and Li,t denote consumption and hours worked of
+household i. The household earns the real wage, Wt , for her supplied labor, Lp,t . She
+can save in one-period bank deposits, Dt , that pay an interest rate, Rtd , in government
+bonds, Bh,t , that yield an interest rate, Rtb , and in capital assets Kh,t with an associated
+interest rate, Rtk . These interest rates are already in real terms. Capital claims, just like
+government bonds, are modeled as long-term assets. As for all stock variables, we use the
+end-of-period notation, so that Dt denotes the household’s deposits at the end of period
+t. The return on deposits, Rtd = vu,t Rt , includes a disturbance term, vu,t which drives
+a wedge between the risk-free real rate and the return on deposits. We assume vu,t to
+follow an AR(1) process in logs. Households spend their funds on consumption Ct , and
+save in new deposits, bonds and capital. Savings in government bonds and capital are, as
+in e.g. Chen et al. (2012) and Gertler and Karadi (2013), subject to portfolio adjustment
+costs with adjustment parameter κ, once portfolios exceed a level of Kh,t ≥ K̄h and
+Bh,t ≥ B̄h , respectively. The budget constraint of households, in real terms, reads
+
+              Dt              1                               1
+       Ct +       + Qt [Kh,t + κ(Kh,t − K̄h )2 ] + Qbt [Bh,t + κ(Bh,t − B̄h )2 ]
+              Rtd             2                               2                                (C.2)
+               = Dt−1 + Wt Lt + Rtk Qt−1 Kh,t−1 + Rtb Qbt−1 Bh,t−1 − Tt + Pt .
+
+                                                    4
+Tt denotes lump sum taxes raised by the government to finance government spending, and
+Pt are profits of monopolistic firms and banks that accrue to the households. Maximizing
+(C.1) subject to (C.2) and rearranging the first order conditions yields the Euler equation,
+a condition for the optimal supply of labor and two no-arbitrage conditions:
+                                                                             −σc 
+                                 σc − 1 1+σl                     Ct+1 − hCt
+             1 = βEt exp               (L    − L1+σ
+                                                t
+                                                   l
+                                                     )                                 Rtd ,   (C.3)
+                                 1 + σl t+1                      Ct − hCt−1
+           Wth = (Ct − hCt−1 )Lσt l ,                                                          (C.4)
+           k
+       Et Rt+1 = Rtd [1 + κ(Kh,t − Kh )],                                                      (C.5)
+           b
+       Et Rt+1 = Rtd [1 + κ(Bh,t − Bh )].                                                      (C.6)
+
+Appendix C.2      Firm sectors
+    The model contains three types of firms. Intermediate goods are produced by perfectly
+competitive firms, which use capital and labor as inputs for production. Monopolistically
+competitive retailers buy a continuum of intermediate goods, and assemble them into a
+final good. Nominal frictions make the retailers optimization problem dynamic. Addi-
+tionally, a capital producing sector buys up capital from the intermediate good producer,
+repairs it, and builds new capital, which it sells to the intermediate good sector again.
+Investment in new capital is subject to investment adjustment costs.
+
+Intermediate good producers
+    Intermediate good producers are in monopolistic competition, employ labor and cap-
+ital services from households, and set their prices as markups over the marginal cost.
+Firm i produces according to the Cobb-Douglas Function
+                                                               1−α
+                          Ym,t (i) = ezt K t (i)α γ t Lt (i)          − γ t Φ.                 (C.7)
+
+Here, Ym,t (i) are intermediate goods, zt is a TFP-shock, K t (i) is the effective capital used
+in production defined as K t (i) = Ut (i)Kt−1 (i), and parameter α is the output elasticity
+with respect to effective capital. γ t represents the labor-augmenting growth rate in the
+economy, and Φ is the fixed cost of production.
+    At the end of each period the intermediate good producer sells the capital stock that
+it used for production to the capital producer which repairs the capital, and purchases
+the capital stock that it is going to use in the next period from the capital producer.
+To finance the purchase of the new capital at the price Qt per unit, it issues a claim for
+each unit of capital it acquires to banks, which trade at the same price. The interest
+rate the firm has to pay on the loans is Rtk . Under the assumption that the competitive
+firms make zero profits, the interest rate on their debt will just equal the realized ex-post
+return on capital. Furthermore, we assume that the firm incurs costs of capital utilization
+that are proportional to the amount of capital used, Ψ(Ut )Pm,t Kt−1 . This assumptions
+for the utilization costs are set to match the setting in Smets and Wouters (2007). In
+steady state it holds that Ψ(·) = 0. The operating profit of firm i is therefore
+
+                      Pm,t (i)Yt (i) − Wt Lt (i) − Ψ(Ut (i))Pm,t Kt−1 (i).
+
+
+                                                 5
+Note that Pm,t , the price of the intermediate good, represents the marginal cost from
+the viewpoint of final good producers, which purchase intermediate goods. Each period
+the firm determines its optimal capital purchase by maximizing
+               k
+Et [βΛt,t+1 (−Rt+1 Qt Kt (i)+Pm,t+1 (i)[Ym,t+1 (i)−Ψ(Ut (i))Kt (i)]−Wt+1 Lt+1 (i)+(1−δ)Qt+1 Kt (i))]
+
+
+with respect to Kt (i). As all firms make the same decisions, we can drop the index i. In
+optimum the ex-post return then is as follows
+                                             Y
+                    k
+                               Pm,t+1 [α m,t+1
+                                         Kt    − Ψ(Ut+1 )] + (1 − δ)Qt+1
+                   Rt+1 =                                                     .      (C.8)
+                                                        Qt
+
+Additionally, the choices for optimal labor input and optimal capital utilization yield the
+first order conditions
+                                                             Ym,t
+                                       Wt = Pm,t (1 − α)          .                  (C.9)
+                                                              Lt
+
+                                                 Ym,t                Ym,t
+                         Ψ′ (Ut )Kt−1 = α             ⇔ Ψ′ (Ut ) = α                (C.10)
+                                                  Ut                  Kt
+
+Capital good producers
+   Capital evolves according to the following law of motion
+                                                          
+                                                        It
+                     Kt = (1 − δ)Kt−1 + vi,t 1 − S             It ,                 (C.11)
+                                                       It−1
+
+where δ is the depreciation rate and the function S(·), indicates a cost of adjusting the
+level of investment. In steady state it holds that S = 0, S ′ = 0, and S ′′ > 0. and vi,t
+follows an AR(1) process in logs. The capital good producer’s role in the model is to
+isolate the investment decision that becomes dynamic through the introduction of convex
+investment adjustment costs, which is a necessary feature to generate variation in the
+price of capital. Capital good producers buy the used capital, restore it and produce new
+capital goods. Since capital producers buy and sell at the same price, the profit they make
+is determined by the difference between the quantities sold and bought, i.e. investment.
+Capital producers bear the resource costs associated with changes in investment. They
+choose the optimal amount of investment to maximize
+                        ∞                                            
+                        X
+                               t                       It (k)
+                   E0         β Λ0,t       Qt 1 − S               vi,t − 1 It .
+                        t=0
+                                                      It−1 (k)
+
+
+
+
+                                                    6
+The first order condition of the capital producer reads
+                                                                
+                                           It              It    It
+                  1 = Qt vi,t 1 − S              − S′
+                                          It−1           It−1 It−1
+                               (                                  2 )
+                                                   ′   It+1     It+1
+                          +Et Λt,t+1 Qt+1 vi,t+1 S
+                                                        It       It
+
+Final good producers
+    Final good producers buy the goods produced by the intermediate good producers
+and sell them to final good producers. They act under monopolistic competition. Each
+period, retailers firms face a constant probability of being able to optimally adjust their
+prices, ζp . Those firms, which cannot optimally adjust their prices in a given period,
+index their prices to a weighted average of last periods inflation and steady state inflation.
+These assumptions give rise to the following maximization problem for firm i
+                 ∞
+                            s Λt,t+s                  ıp
+                 X
+                                         Pt (i)Πsl=1 (Πt+l−1 Π1−ıp ) − M Ct+s Yt+s (i)
+                                                                             
+        max Et         (βζp )                                                                      (C.12)
+        Pt (i)
+                 s=0
+                                Πt,t+s
+                                                                   ı
+                                                                                        !
+                                 Yt+s (i)    ′       Pt (i)Πsl=1 (Πt+l−1
+                                                                    p
+                                                                         Π1−ıp )
+                         s.t.             = G −1                                 τt+s       .      (C.13)
+                                  Yt+s                           Pt+s
+
+Pt (i) is the price set by firm i, Πt,t+s is the accumulated change in the aggregate price
+level between periods t and t + s, Λt,t+s is the stochastic discount factor of the firm, Yt+s
+is the demand by final good firms for intermediate goods. Parameter ıp is the degree of
+price indexation. Function G governs how the relative price of firm i affects the amounts
+of goods it can sell. We make     the same assumptions on G as Smets and Wouters (2007).3
+                         R 1 ′  Yt+s (i)  Yt+s (i)
+Furthermore, τt+s ≡ 0 G           Yt+s       Yt+s di. The aggregate price index is in this case
+given by
+                                                                      " ı                      #
+                             ∗                                          p   (1−ıp )
+                   ∗   ′
+                         −1 Pt τt            ıp     (1−ıp )       ′
+                                                                    −1 Πt−1 Π         )Pt−1 τt
+  Pt = [(1−ζp )(Pt )G               +ζp Πt−1 Π              Pt−1 G                               (C.14)
+                              Pt                                                Pt
+
+where Pt∗ is the optimal price in period t. The price markup set by final goods producers,
+vp,t , is time-varying and subject to markup shocks, vp,t , which follow an AR(1)-process
+in logs.
+
+Retailers
+   Retailers act under perfect competition. They buy the goods from final good pro-
+ducers, bundle them in final goods. and sell them to the public. Their maximization
+
+   3 That is that G′ > 0, G′′ < 0, and G(1) = 1. As shown by Kimball (1995), the assumptions on G
+
+imply that the demand for a good is decreasing in its relative price, and that the elasticity of demand for
+a good increases with its relative price, which in turn implies a higher persistence of aggregate inflation
+dynamics.
+
+                                                    7
+problem reads
+
+                                                    max Pt Yt − Pt (i)Yt (i)                 (C.15)
+                                                  Yt ,Yt (i)
+                                        Z 1                           
+                                                          Yt (i)
+                                 s.t.             G              , λp,t di = 1.              (C.16)
+                                             0             Yt
+
+Unions and Labor Packers
+    The supply of labor to intermediate good firms is organized by unions and labor
+packers. Households of both types supply labor to a labor union, which differentiates the
+labor services and sets wages. Unions act in monopolistic competition with each other and
+set their wages, Wt (i), as a markup over the average marginal rate of substitution between
+consumption and leisure of households. We assume that the wage setting process, in the
+same way as price setting, is subject to a Calvo type friction, and that unions, which
+cannot adjust their wages in a given period, index their last wage to a weighted average
+of last periods inflation and steady state inflation. Labor packers buy the labor services
+from unions, bundle them, and provide them to intermediate good firms at the wage Wt .
+Thus, the maximization problem of labor packers is
+
+                                                  max Wt Lt − Wt (i)Lt (i)                   (C.17)
+                                                 Lt ,Lt (i)
+                                       Z 1                            
+                                                          Lt (i)
+                                s.t.             Gw              , λw,t di = 1,              (C.18)
+                                         0                 Lt
+
+where Lt is labor provided by labor packers to intermediate good firms, Lt (i) denotes
+the labor services sold by unions to labor packers, and Gw is the labor aggregator on
+which we make the same assumptions as on G. The wage markup, λw,t , is time-varying
+and subject to wage markup shocks, vw,t , which follows an AR(1)-process in logs.
+   Labor unions observe the average marginal rate of substitution between consumption
+and leisure of all households and charge a markup on top of it. Their maximization
+problem is
+                ∞
+                X             Λt,t+s 
+                      (βζw )s         Wt (i)Πsl=1 (Πıt+l−1 Π1−ıw ) − Wt+s
+                                                                       h
+                                                                          
+       max Et                                         w
+                                                                            Lt+s (i)         (C.19)
+       Wt (i)
+                s=0
+                              Πt,t+s
+                                                                                !
+                             Lt+s (i)     ′
+                                            −1
+                                                Wt (i)Πsl=1 (Πıt+l−1
+                                                                w
+                                                                     Π1−ıw ) w
+                        s.t.          = Gw                                  τt+s .           (C.20)
+                              Lt+s                          Wt+s
+
+Wt (i) is the wage set by union, i. Wth is the households’ marginal rate of substitu-
+tion between consumption and leisure (i.e. the wage that would prevail in the ab-
+sence of wage setting power). Parameter ıw is the degree of wage indexation, and
+        R1
+  w
+τt+s ≡ 0 G′w LLt+s (i) Lt+s (i)
+                 t+s     Lt+s di. The aggregate wage index is in this case given by
+
+                                                                        "                         #
+                                                                          ıw    (1−ıw )
+                                Wt∗ τtw                                                 )Wt−1 τtw
+                                       
+                    ′                                               ′
+                                                                      −1 Πt−1 Π
+Wt = [(1−ζw )(Wt∗ )Gw−1                        ıw
+                                          +ζw Πt−1 Π (1−ıw )
+                                                             )Wt−1 Gw                               ,
+                                 Wt                                                Wt
+                                                                                            (C.21)
+
+                                                               8
+where Wt∗ is the optimal wage set by labor unions in period t.
+
+Appendix C.3     Banks
+   The banking sector builds on Gertler and Karadi (2013) with some extensions that
+we outline below. Banks collect deposits Dt from households and – together with their
+own net worth Nt – use these funds to purchase capital securities from intermediate good
+producers, Kb,t , and purchase government bonds Bb,t . Given these financial operations,
+the balance sheet of a representative bank then follows as
+
+                              Qt Kb,t + Qbt Bb,t = Nt + Dt + Lqt ,                   (C.22)
+
+where Lqt denotes exogenous emergency liquidity injections by the Federal Reserve. For
+simplicity, we assume that central bank liquidity is lent at a zero nominal interest rate
+(i.e. their real rate equals RtL = 1/Πt+1 , where Πt denotes gross inflation). Banks retain
+their earnings and add it to their current net worth.
+    Bankers continue accumulating their net worth until they (involuntarily) exit the
+business, which occurs randomly with exogenous probability, 1 − θ. Conversely, bankers
+continue their operations with probability θ. Draws from this lottery are i.i.d. and do not
+depend on the banker’s history. When a banker leaves the sector, she adds her terminal
+wealth, Vt , to the wealth of the household she is member of. Therefore, bankers seek to
+maximize the expected discounted terminal value of their wealth
+                                        ∞
+                                        X                       Λt+1+i
+                    Vt   =     max Et         (1 − θ)θi β i+1          Nt+1+i ,
+                                        i=0
+                                                                  Λt
+                                          Λt+1
+                         =     max Et β        [(1 − θ)Nt+1 + θVt+1 ] ,              (C.23)
+                                           Λt
+where Λt denotes the household’s Lagrangian multiplier with respect to the budget con-
+straint.
+    For the fraction, θ, of banks, which survives the exit lottery and continues to operate
+their business, this gives rise to the following law of motion for their aggregate net worth
+
+                         Ne,t = θ[Rtk Qt−1 Kb,t−1 + Rtb Qbt−1 Bb,t−1
+                                                                                     (C.24)
+                                             d
+                                           −Rt−1         L
+                                                 Dt−1 − Rt−1 Lqt−1 ].
+
+Note that while the interest rate on deposits raised in period t − 1 is determined in the
+same period, the return of assets is risky and only determined after the realization of
+shocks at the beginning of period t.
+   Each period new bankers enter the financial intermediation business. As in Gertler
+and Karadi (2011), their starting capital makes up a share, ω, of last periods asset
+holdings of the banking sector. The net worth of new banks is therefore
+
+                             Nn,t = ω[Qt−1 Kb,t−1 + Qbt−1 Bb,t−1 ]                   (C.25)
+
+Combined, the aggregate net worth of the financial intermediation sector is
+
+                                      Nt = Ne,t + Nn,t .                             (C.26)
+                                                  9
+    Banks operate under perfect competition. If financial intermediation was frictionless,
+the risk adjusted return on the bank’s asset should equal the return on deposits. As in
+Gertler and Karadi (2013), however, bankers can divert a fraction of their assets and
+transfer it to their respective households. If they do so, their depositors will withdraw
+their remaining funds and force the bank into bankruptcy. This moral hazard/costly
+enforcement problem creates an endogenous limit to the amount of deposits that house-
+holds are willing to supply. While the latter ensures that bankers earn a strictly positive
+excess return, it also creates limits to arbitrage, as bankers can not scale-up their balance
+sheet to arbitrage away any price differences. In order to prevent a banker from diverting
+a fraction of assets, households keep their deposits at a bank only as long as the bank’s
+continuation value is higher or equal to the amount that the bank can divert. Formally,
+the latter condition is given by the following incentive compatibility constraint of the
+bank
+                            Vt ≥ λk,t Qt Kb,t + λb Qbt Bb,t − λcbl Lqt ,               (C.27)
+where λj for j ∈ {k, b} denotes the respective fraction of capital claims or government
+bonds that the bank can diverted. Following Dedola et al. (2013) and Gelain and Ilbas
+(2017), we allow λk,t to be time-varying, formally following an AR(1) process in logs
+with mean λk . Ultimately, this shock triggers variations in the divertibility of capital
+assets and can be interpreted as variations in the trust depositors have in the quality of
+banks’ capital assets.
+   To solve the bank problem, let an initial guess of the value function be of the form
+
+                       Vt = νk,t Qt Kb,t + νb,t Qbt Bb,t + νn,t Nt + νL,t Lqt ,           (C.28)
+
+where νk,t , νb,t , νd,t , and νL,t are time-varying coefficients. Maximizing (C.28) with re-
+spect to Kb,t andBb,t subject to (C.27) yields the following first order conditions for
+capital claims, governments bonds, and µt , the Lagrangian multiplier on the incentive
+compatibility constraint
+                                              µt
+                                νk,t = λk,t        ,                                      (C.29)
+                                            1 + µt
+                                            µt
+                                νb,t = λb        ,                                        (C.30)
+                                          1 + µt
+         νn,t Nt + (λcbl + νL,t )Lqt = (λk,t − νk,t )Qt Kb,t + (λb − νb,t )Qbt Bb,t .     (C.31)
+
+Given that the incentive compatibility constraint binds4 , we can rewrite the last equation
+above as
+                             νb,t − λb b        νL,t + λL q     νn,t
+                Qt Kb,t =              Q Bb,t +           L +            Nt .             (C.32)
+                            λk,t − νk,t t       λk,t − νkt t λk,t − νk,t
+
+Intuitively, (C.32) states that banks’ demand for capital claims decreases in λj for j ∈
+{k, b}, which regulate the tightness of the incentive constraint with respect to capital
+claims and government bonds. Central bank liquidity injections Lqt , on other hand,
+support the demand for capital claims.
+
+  4 The constraint binds in the neighborhood of the steady state. For convenience, we make the as-
+
+sumption that it is binding throughout all experiments.
+                                                 10
+   Substituting the demand for capital claims into (C.28), and combining the result
+with (C.29) one can write the terminal value of the banker as a function of its net worth
+
+                            Vt = (1 + µt )νnt Nt + [(1 + µt )νL,t + µt λL ]Lqt                  (C.33)
+
+A higher continuation value, Vt , is associated with a higher shadow value of holding
+an additional marginal unit of assets, or put differently, with a higher shadow value
+of marginally relaxing the incentive compatibility constraint. Then, define the bank’s
+stochastic discount factor as
+                                            Λt                         
+                                   Ωt ≡         (1 − θ) + θ(1 + µt )νn,t ,                      (C.34)
+                                           Λt−1
+
+and substitute (C.33) into the Bellman equation (C.23). Using the law of motion for net
+worth (C.24), one can then write the value function as
+                                                                                           
+                    k
+  Vt =βEt Ωt+1 ((Rt+1   − Rtd )Qt Kb,t + (Rt+1
+                                           b
+                                               − Rtd )Qbt Bb,t + (Rtd − RL,t )Lqt + Rtd Nt )
+                                                           
+                  Λt+1
+          + βEt        θ[(1 + µt+1 )νL,t+1 + µt+1 λL ]Lqt+1
+                   Λt
+
+Finally, verifying the initial guess for the value function yields
+                             k
+         νk,t   = βEt Ωt+1 (Rt+1 − Rtd ),                                                       (C.35)
+                                  b
+         νb,t   =     βEt Ωt+1 (Rt+1 − Rtd ),                                                   (C.36)
+         νn,t   =     βEt Ωt+1 Rtd                                                     (C.37)
+                                                Λ t+1
+                = βEt Ωt+1 (Rtd − RtL ) + θρcbl
+                                                                                   
+         νL,t                                         [(1 + µt+1 )νL,t+1 + µt+1 λL ] , (C.38)
+                                                 Λt
+
+where the last equality follows from the fact that Lqt follows an AR(1) in logs with
+persistence parameter ρcbl .
+
+Appendix C.4         Policy and market clearing
+   The policy makers in our model are the central bank as conductor of interest rate
+policy and QE, and the government sector.
+
+Monetary Policy
+   We model conventional monetary policy as a standard reaction function with the
+central bank responding to deviations of inflation from its target, the output gap its
+growth rate and the credit spread
+
+                                                                            ]/Rtd −ϕs 1−ρ
+              s     ρ         ϕπ          ϕy       ϕdy       k
+ Rts
+                                                                                   
+             Rt−1           Πt           Yt            Yt          Et [Rt+1
+     =                                              ∆                                     vr,t , (C.39)
+ Rn           Rn            Π            Yt∗           Yt∗             Rk /Rd
+
+with the ZLB constraint
+                                                Rtn = max R̄, Rts ,
+                                                         
+                                                                                                (C.40)
+
+                                                         11
+                                                      s
+where we refer to the unconstrained nominal   rate Rt as the notional (or shadow) rate.
+   ∗                                      Yt
+Yt denotes the potential output and ∆ Y ∗ denotes the growth in the output gap. The
+                                           t
+parameter ρR expresses an interest rate smoothing motive by the central bank over the
+notional rate and ϕπ , ϕy , ϕdy , and ϕs are feedback coefficients. The max-operator in
+(C.40) reflects the zero lower bound (ZLB) on the nominal interest rate Rtn , which we
+take into account in our estimation procedure. For this purpose, R̄ denotes the exact
+level at which the ZLB binds.5 When the economy is away from the ZLB, the stochastic
+process vr,t – which follows an AR(1) in logs – represents a regular interest rate shock.
+However, when the nominal interest rate is zero, vr,t may not directly affect the level of
+the nominal interest rate. Instead, vr,t affects the expected path of the notional rate,
+first through its own persistence and second through the persistence in the notional rate,
+and therefore alter the expected duration of the lower bound spell. At the ZLB, it can
+hence be viewed as a forward guidance shock.
+     We capture emergency liquidity injections with as an exogenous variable that eases
+banks’ incentive compatibility constraint (C.27) and thereby stimulates lending. In our
+estimation, we feed these liquidity injections into the model and assume they follow
+AR(1) process in logs. That is, formally
+
+                                      L̃t = ρcbl L̃t−1 + ϵCBL,t ,                              (C.41)
+              Lq
+where L̃ ≡ Pt Yt t denotes central bank liquidity as percentage of GDP.
+   In our analysis, we divide large scale asset purchases into private (capital) security
+purchases and government bond purchases, both which we assume to follow an AR(2)
+process in logs.
+
+                          K̃cb,t =ρk,1 K̃cb,t−1 + ρk,2 K̃cb,t−2 + ϵQEK,t ,                     (C.42)
+                          B̃cb,t =ρb,1 B̃cb,t−1 + ρb,2 B̃cb,t−2 + ϵQEB,t .                     (C.43)
+
+Similar to the liquidity injections, K̃ and B̃ denote, respectively, the central banks capital
+claim and government bond purchases as a fraction of GDP.
+
+Fiscal policy and market clearing
+   Government spending, Gt , is exogenous and follows an AR(1) process
+
+                                           Gt    = Gegt ,                                      (C.44)
+                                    and     gt   = ρg gt−1 + ϵgt ,                             (C.45)
+
+where G is the steady state government consumption, ρg is the autocorrelation of govern-
+ment consumption, and ϵgt is a shock to government spending. The government finances
+its expenditures, by issuing government bonds, which are bought by banks and the cen-
+tral bank, as well as by raising lump sum taxes, Tt . Taxes follow a simple feedback rule,
+
+    5 Given that, empirically, the Federal Funds rate remained strictly above zero, we choose R̄ to be
+
+slightly above one in our estimation. Moreover, due to the fact that the Fed never implemented negative
+rates, we use the term “zero lower bound” and “effective lower bound” interchangeably.
+
+
+                                                  12
+such that they are sensitive to the level of public debt,
+
+                                   Tt = T + κτ (Bt−1 − B),                               (C.46)
+
+where T and B are the steady state levels of tax revenue and government debt, respec-
+tively. κτ is set to ensure that the real value of debt grows a rate smaller than the gross
+real rate on government debt. As shown by Bohn (1998), this rule is a sufficient condition
+to guarantee the solvency of the government.
+
+                                                ξ + κb Qbt
+                                        Rtb =              .                             (C.47)
+                                                  Qbt−1
+
+The flow budget constraint of the government reads
+
+                                Gt + Rtb Qbt−1 Bt−1     = Qbt Bt + Tt                    (C.48)
+
+   As for market clearing, the aggregate resource constraint in real terms reads
+
+                               Yt = Ct + It + Gt + a(Ut )Kt−1 ,                          (C.49)
+
+where the last term on the right hand side of the equation marks the resource costs of
+adjusting the utilization of installed capital. Finally, in the asset market we have
+
+                                Kt    = Kb,t + Kh,t + Kcb,t ,                            (C.50)
+                                 Bt   = Bb,t + Bh,t + Bcb,t .                            (C.51)
+
+Appendix C.5      Linearized Equilibrium conditions
+   This subsection briefly presents the linearized equilibrium conditions. Small letters
+denote the log-deviation of the corresponding variable from its steady state value.
+
+Non-financial part of the economy
+    With the exception of Equations (C.55), (C.56), and the equation for the return on
+capital, the equations in this subsections are identical to those of the model by Smets
+and Wouters (2007).
+    Equation (C.52 is the Euler equation for consumption. The presence of habit forma-
+tion justifies the presence of lagged consumption in the equation.
+
+             h/γ              1                 (σc − 1)(W h L/C)
+   ct =             ct−1 +         Et [ct+1 ] +                   (lt − Et [lt+1 ])...
+          (1 + h/γ)        1 + h/γ                  σc (1 + h/γ)
+                                                                                         (C.52)
+                                                 (1 − h/γ) n
+                                              −              (r − Et [πt+1 ] + vu,t ),
+                                                (1 + h/γ)σc t
+
+The deposit rate is given by
+                                        rtd = rrt + vu,t ,                               (C.53)
+and the relationship between the real and the nominal interest rate is given by the Fisher
+equation
+                                  rrt = rtn − Et [πt+1 ].                           (C.54)
+                                                13
+   The linearized conditions that relate to the households’ choices of capital assets and
+government bonds are
+
+                                           Rk k
+                              κKh kh,t =      r   − rtd ),                            (C.55)
+                                           R t+1
+                                           Rb b
+                                κBh bh,t =    r   − rtd ).                            (C.56)
+                                            R t+1
+    The efficient wage equals the marginal rate of substitution between consumption and
+leisure and reads
+                                      1
+                           wth =           (ct − hγct−1 ) + σl lt .              (C.57)
+                                  (1 − hγ)
+   Equation (C.58) is the linearized first order condition for investment
+
+                           1             β                    1
+                   it =       [it−1 ] +     Et [it+1 ] +                 qtk          (C.58)
+                          1+β           1+β              (1 + β)γ 2 S ′′
+
+where β = βγ (1−σc ) . The dynamics of investment are governed by Tobins q. S ′′ is the
+steady state value of the second derivative of the investment adjustment cost function.
+The accumulation equation of physical capital reads
+
+    kt = (1 − δ)/γkt−1 + (1 − (1 − δ)/γ)ît + (1 − (1 − δ)/γ)(1 + β)γ 2 S ′′ vi,t .   (C.59)
+
+The marginal cost of the firms and the marginal product of capital are given by (C.60)
+and (C.61), while (C.62) is the equation for the return on capital.
+
+                                 mct = wt − zt + α(lt − k t )                         (C.60)
+
+                                     mpk t = wt − k t + lt                            (C.61)
+               Rk rtk = MC ∗ MPK(mct + yt − k t ) + (1 − δ)qt − Rk qt−1 .             (C.62)
+The relation between physical capital and effective capital is given by (C.63). Here,
+parameter ψ is the elasticity of the capital utilization adjustment cost function and
+normalized to be between zero and one.
+
+                                       k t = ut + kt−1 .                              (C.63)
+
+                                             1−ψ
+                                      ut =       mpkt .                               (C.64)
+                                              ψ
+(C.65) is the aggregate production function, and (C.66) is the aggregate resource con-
+straint.
+                             yt = Φ(αk t + (1 − α)lt + zt )                     (C.65)
+                                    G     C    I     Rk K
+                             yt =     gt + ct + it +      ut                          (C.66)
+                                    Y     Y    Y      Y
+
+
+
+
+                                               14
+           β                  ıp               (1 − ζp β)(1 − ζp )
+ πt =            Et πt+1 +          πt−1 +                              (wt − zt + αlt − αkt )
+        1 + ıp β           1 + ıp β        (1 + βıp )ζp ((Φ − 1)ϵp + 1)
+                                                                                        (C.67)
+Equation (C.67) is the New Keynesian Phillips curve. The last term in parenthesis
+corresponds to the marginal cost of production. As we employ the Kimball aggregator,
+the sensitivity of inflation to fluctuations in marginal cost is affected by the market
+power of firms, represented by the steady state price markup, (Φ − 1).6 Furthermore, the
+curvature of the Kimball aggregator, ϵp , affects the adjustment of prices to marginal cost,
+since a higher ϵp implies a higher degree of strategic complementarity in price setting
+and dampens the price adjustment to shocks.
+
+                  1                         βγ                       1 + ıw βγ
+        wt =          (wt−1 + ıw πt−1 ) +        Et [wt+1 + πt+1 ] −           πt
+               1 + βγ                     1 + βγ                      1 + βγ
+                                                                                                 (C.68)
+                                             (1 − ζw βγ)(1 − ζw )
+                                       +                              (wth − wt )
+                                         (1 + βγ)ζw ((λw − 1)ϵw + 1)
+
+Equation (C.68) is the Wage Phillips curve. wth is the wage that would prevail in the
+absence of market power by unions. Therefore, (wt −wth ) is the wage markup. Analogous
+to Equation (C.67), the terms λw and ϵw represent the steady state wage markup and
+the curvature of the Kimball aggregator for labor services.
+
+The financial sector
+    The variable µt is the Lagrangian multiplier on the incentive constraint of financial
+intermediaries.
+Linearizing the banks’ first order conditions for capital assets and bonds yields
+                                  λk
+                                        (ν̂k,t − λ̂k,t ) = µ̂t ,                                 (C.69)
+                                λk − νk
+                                                    ν̂b,t = ν̂k,t − λ̂k,t ,                      (C.70)
+
+    The first order condition for the Lagrangian multiplier of the incentive constraint can
+be linearized as
+
+          (λ̂k,t − ν̂kt )Kb + (λk − νk )Kb (qt + kb,t )
+                                                                                                 (C.71)
+        =Qb Bb (νb ν̂b,t + (νb − λb )(qtb + bb,t )) + (νL + λL )Lqt + νn N (ν̂n,t + nt )
+
+   Note: as the steady state of central bank liquidity injections is zero, Lqt denotes
+absolute deviations instead of log-deviations.
+   The shadow value of capital assets, government bonds and net worth for financial
+
+   6 Note, that in equilibrium, the fixed cost parameter is related to the steady state price markup by a
+
+zero profit condition.
+
+
+
+
+                                                   15
+intermediaries are
+
+                      νk ν̂k,t = βΩEt (Ω̂t+1 (Rk − Rd ) + Rk rt+1
+                                                              k
+                                                                  − Rd rtd )                  (C.72)
+                                                  b
+                      νb ν̂b,t = βΩEt (Ω̂t+1 (R       − R ) + Rb rt+1
+                                                          d       b
+                                                                      − Rd rtd )              (C.73)
+                        ν̂n,t = Et Ω̂t+1 + rtd                                                (C.74)
+
+Note, that we can omit the shadow of central bank liquidity injections for financial
+intermediaries as it does not affect the rest of the equilibrium dynamics.
+    Acknowledging that ΛΛt−1t
+                              Rtd = 1, we can linearize the stochastic discount factor of
+financial intermediaries as
+                                    d
+                        ΩΩ̂t    = Ωrt−1 + θ((1 + µ)νn ν̂n,t + νn µµ̂t )                       (C.75)
+
+The remaining equations are the linearized law of motion of bankers, and the linearized
+equation, defining the starting capital that new bankers have, when they enter the sector
+N nt   = γθ [(Rk − R)Kb (qt−1 + kb,t−1 ) + Rk Kb rtk + (Rb − R)Qb Bb (qt−1
+                                                                       b
+                                                                           + bb,t−1 ) + Qb Bb Rb rtb
+
+
+                          +(R − RL )Lqt−1 − Rd Drt−1
+                                                 d
+                                                     + Rd N nt−1 ] + N nn,t ,                  (C.76)
+
+and
+                             ω
+                 Nn nn,t =     (Kb (qt−1 + kb,t−1 ) + Qb Bb (qt−1
+                                                              b
+                                                                  + bb,t−1 )))                (C.77)
+                             γ
+
+Policy and exogenous processes
+   The fiscal sector can be summarized by the linearized budget constraint, which already
+entails the tax rule (C.78), and the linearized return on long-term bonds, (C.79).
+
+                 Rb Qb B b     b                           B
+                        (rt + qt−1 + bt−1 ) ∗ Ggt − κτ bt−1 = Qb B(qtb + bt ),                (C.78)
+                    γ                                      γ
+
+                                     −Rb (rtb + qt−1
+                                                 b
+                                                     ) = κτ qtb                               (C.79)
+Equation (C.80) is the linearized Taylor rule in terms of the shadow interest rate.
+
+                                        rtn = max{0, rts },                                   (C.80)
+
+                                     L̃t = ρcbl L̃t−1 + ϵCBL,t ,                              (C.81)
+            Lq
+where L̃ ≡ Pt Yt t
+               denotes central bank liquidity as percentage of GDP.
+   In terms of the overall capital (bond) stock, central bank asset purchases can be
+written as
+                                         Kb        Kh
+                            xk,t = kt −     kb,t −    kh,t ,                  (C.82)
+                                         K         K
+                                         Bb        Bh
+                             xb,t = bt −    bb,t −    bh,t .                  (C.83)
+                                         B         B
+In order to match them with the observables, which are defined relative to GDP, they
+
+                                                  16
+can be rewritten as
+                                   K̃cb,t = xk,t QK/(4Y ),                           (C.84)
+                                   B̃cb,t = xb,t Qb B/(4Y ).                         (C.85)
+   Finally, the stochastic drivers of our model are the following eleven processes
+
+                         vu,t =ρu vu,t−1 + ϵut ,                                     (C.86)
+                          zt =ρz zt−1 + ϵzt ,                                        (C.87)
+                          gt =ρg gt−1 + ϵgt + ρgz zt ,                               (C.88)
+                         vr,t =ρr vr,t−1 + ϵrt ,                                     (C.89)
+                         vi,t =ρi vi,t−1 + ϵit ,                                     (C.90)
+                         vp,t =ρp vp,t−1 + ϵpt − µp ϵpt−1 ,                          (C.91)
+                        vw,t =ρw vw,t−1 + ϵw            w
+                                                t − µw ϵt−1 ,                        (C.92)
+                        vlk,t =ρlk vlk,t−1 + ϵlk t ,                                 (C.93)
+                       K̃cb,t =ρk,1 K̃cb,t−1 + ρk,2 K̃cb,t−2 + ϵQEK,t ,              (C.94)
+                       B̃cb,t =ρb,1 B̃cb,t−1 + ρb,2 B̃cb,t−2 + ϵQEB,t ,              (C.95)
+                          L̃t =ρcbl L̃t−1 + ϵCBL,t .                                 (C.96)
+
+where the last three processes are the unconventional policy tools employed by the central
+                        iid
+bank. It holds that ϵkt ∼ N (0, σk2 ) for all k = {u, z, g, r, i, p, w, lk, QEK, QEB, CBL}.
+
+Additional equations
+    Additional to the equations above, the model features equations for a flex-price-flex-
+wage equilibrium, which is used to define output under these conditions and consequently
+the output gap. The full set of equations including equations describing various excess
+premia, the leverage ratio, the sum of all unconventional monetary policy measures (e.g.
+the central banks balance sheet), the notional nominal interest rate, and the equations
+for the observables are made available on github. All yaml-files with the full set of
+equilibrium equations as well as the derivation of the steady state can be downloaded at
+https://github.com/gboehl/projectlib/tree/master/yamls.
+
+
+Appendix D        Additional parameter estimates for the benchmark model
+
+
+
+
+                                              17
+           Table D.1: Estimation results for the baseline model: exogenous shock processes
+
+                                                Prior                            Posterior
+                                   dist.           mean        std   mean        std     5%     95%
+ρg     AR(1) fiscal                beta             0.500   0.200     0.704   0.145     0.547   0.985
+ρr     AR(1) monetary              beta             0.500   0.200     0.751   0.086     0.620   0.895
+ρz     AR(1) technology            beta             0.500   0.200     0.983   0.018     0.960   0.999
+ρi     AR(1) MEI                   beta             0.500   0.200     0.721   0.070     0.611   0.833
+ρp     AR(1) price markup          beta             0.500   0.200     0.744   0.124     0.541   0.940
+ρw     AR(1) wage markup           beta             0.500   0.200     0.273   0.110     0.096   0.453
+ρu     AR(1) risk premium          beta             0.500   0.200     0.880   0.019     0.849   0.912
+ρlk    AR(1) financial             beta             0.500   0.200     0.915   0.031     0.864   0.965
+µp     MA(1) price markup          beta             0.500   0.200     0.641   0.158     0.392   0.884
+µw     MA(1) wage markup           beta             0.500   0.200     0.425   0.093     0.275   0.567
+ρgz    Fiscal technology           normal           0.500   0.250     0.574   0.138     0.325   0.777
+σg     Std. dev. fiscal            inv. gamma       0.100   0.250     0.202   0.051     0.129   0.296
+σr     Std. dev. monetary          inv. gamma       0.100   0.250     0.076   0.007     0.065   0.087
+σz     Std. dev. technology        inv. gamma       0.100   0.250     0.349   0.036     0.290   0.407
+σi     Std. dev. MEI               inv. gamma       0.100   0.250     0.435   0.055     0.340   0.517
+σp     Std. dev. price markup      inv. gamma       0.100   0.250     0.114   0.015     0.091   0.138
+σw     Std. dev. wage markup       inv. gamma       0.100   0.250     0.605   0.049     0.521   0.683
+σu     Std. dev. risk premium      inv. gamma       0.100   0.250     0.570   0.102     0.395   0.723
+σlk    Std. dev. financial         inv. gamma       0.100   0.250     0.412   0.095     0.269   0.587
+
+Note: All prior distributions are characterized by their mean and standard deviation.
+
+
+Appendix E          Additional impulse response functions of the benchmark model
+
+    Figures E.1 and E.2 show the impulse response functions with respect to a shock of
+central bank liquidity provisions and a shock of government bond purchases, respectively.
+The impulse responses of a conventional monetary policy shock are shown in Figure E.3.
+The simulations shown in this section abstract from the added effects of a binding zero
+lower bound.
+    In our model, emergency liquidity provisions relax financial conditions as captured
+by the balance sheet constraint (C.22) and the incentive compatibility constraint (C.27).
+From the bank’s first order condition, it then follows that an injection of emergency
+liquidity by the Fed into the financial system effectively raises the banking sector’s de-
+mand for capital assets (see, Equation C.32). The ensuing dynamics are illustrated in
+Figure E.1. As a consequence of the banking sector’s increased demand for capital assets
+the credit spread is compressed. The associated rise in asset prices augments the net
+worth of the banking sector. As in the case of the central bank’s purchase of capital as-
+sets, the lower credit rates stimulate investment by firms and, in turn, increases economic
+activity. With financial constraints only briefly relaxed and physical investment being
+subject to investment adjustment costs, the investment boom is, however, dampened
+and rather short-lived. As a result, the extension of firm’s production capacity is only
+small. As discussed in the main body of the paper, while the Fed’s liquidity provision
+did stabilize the financial sector in the US, we do not find any sizable effect on the real
+economy.
+
+                                                 18
+         Figure E.1: Impulse response functions to a shock of central bank liquidity provision
+
+
+
+
+Note: Posterior sample obtained from 2000 draws from the posterior distribution. Solid lines represent
+the mean. For each draw, the strength of the shock matches the peak of the empirical time series. The
+prior impulse responses are omitted because they are much wider than the posterior. Displaying it
+would render the figure less informative. Annualized measures where applicable.
+
+
+    Figure E.2 illustrates the impulse response functions with respect to a shock to the
+central bank’s government bond purchases. The size of the shock in Figure E.2 is set such
+that the peak of the corresponding stochastic process matches the peak of the empirical
+time series. The ensuing increase in government bond prices raises the net worth of
+banks. This allows banks to expand their credit supply and hold more capital assets
+on their balance sheet. Next to the price effect, banks perform a portfolio shift from
+government bonds to other assets. The lowered interest rates on Treasuries due to the
+purchases by the central bank spill over to lending rates such that the credit spread
+shrinks. As with the other instruments of unconventional monetary policy, investment
+increases. Given a similar persistence as for the shock on capital securities purchases, the
+effect of Treasury purchases on the real economy is similar to those of private security
+purchases. The triggered investment boom is sufficient for the extension of production
+capacity to be substantial and for supply effects to outweigh the demand effects on
+inflation. Furthermore, the qualitative similarities are also grounded in the close co-
+movement of asset returns in the model. A lowering of asset-specific returns directly
+
+                                                  19
+spills over to other markets. Equations C.69 and C.70 show that – abstracting from
+shocks to the collateral value of capital assets – the shadow values of all assets move
+perfectly together.
+
+           Figure E.2: Impulse response functions to a shock of government bond purchases
+
+
+
+
+Note: Posterior (in orange) and prior (in blue) impulse response functions with respective 95% credible
+sets based on 2000 draws. Solid lines represent the mean. For each draw, the strength of the shock is
+chosen such that the peak of the corresponding stochastic process matches the peak of the empirical
+time series. See Appendix M for details. Prior draws are adjusted for high autoregressive coefficients
+which can be identified independently from the model.
+
+    While qualitatively the effect of government bond purchases on the real economy are
+very similar to the effects of capital asset purchases, there are quantitative differences.
+As in Gertler and Karadi (2013), it holds that the lower divertibility of government
+bonds compared to capital assets implies that for a given dollar value of bond purchases,
+the financial constraint is eased to a lesser degree than with capital asset purchases.
+The differences in divertibility can directly be traced back to the estimated differences in
+                                                                                 Rb −R
+steady state spreads of both assets. More precisely, it can be shown that λb = R   k −R λk . A
+
+direct comparison of dollar figures for a given stimulus to output is given in the Appendix
+H.
+    Lastly, Figure E.3 shows the effect of a conventional accommodative monetary policy
+shock. A decrease in the short-term nominal interest rate eases financial conditions for
+                                                  20
+the banking sector via lower deposit rates. As with unconventional monetary policy, this
+gives rise to an increase in investment and ultimately raises output. However, in contrast
+to QE, it simultaneously induces a rise in consumption by households via their Euler
+equation. With all components of aggregate private demand expanding, the demand
+effect on inflation dominates the supply effects. Conventional monetary policy therefore
+raises output and inflation simultaneously. A more detailed comparison of conventional
+and unconventional monetary policy is provided in Appendix H.
+
+                 Figure E.3: Impulse response functions to a monetary policy shock
+
+         Sampled from the posterior distribution with 95% confidence intervals.
+
+
+
+
+Note: Posterior (in orange) and prior (in blue) impulse response functions to an accommodative 25
+basis point monetary policy shock with respective 95% credible sets based on 2000 draws. Solid lines
+represent the mean.
+
+
+
+
+Appendix F          The Macroeconomic Context of Quantitative Easing: Histor-
+                    ical shock decompositions
+
+    The expansion of the Federal Reserve’s balance sheet took place against the backdrop
+of the GFC and the subsequent Great Recession. This section embeds our previous
+results in the context of that macroeconomic environment and lays out the role that
+our estimation ascribes to the structural driving forces in our model for the dynamics of
+                                                 21
+the last decades. Figures F.4 and F.5 show the historical decompositions of a selection
+of smoothed states into the contributions of the different shocks. The effect of each
+shock is normalized as suggested by Boehl and Strobel (2020), implying that each shock
+reflects the exact contribution, independently of any ordering effects that might occur in
+nonlinear models.
+                  Figure F.4: Historical shock decomposition of the baseline model
+
+
+
+
+Note: Historical decomposition of the smoothed states into the contribution of the different shocks.
+Variables are shown in percentage deviations from their steady state (growth path). Means over 2000
+simulations drawn from the posterior. The contribution of each shock is normalized and calculated as
+in Boehl and Strobel (2020). Annual measures where applicable. ZLB durations are determined
+endogenously given the shocks for every simulated draw.
+
+
+   As the figures show, the previously discussed effects of the quantitative easing mea-
+sures on the real economy, here captured by ϵQEB , ϵQEK and ϵCBL , only make up a
+small part of the overall picture. Instead, the historical decomposition points towards
+                                                 22
+                  Figure F.5: Historical shock decomposition of the baseline model
+
+
+
+
+Note: Historical decomposition of the smoothed states into the contribution of the different shocks.
+Variables are shown in percentage deviations from their steady state (growth path). Means over 2000
+simulations drawn from the posterior. The contribution of each shock is normalized and calculated as
+in Boehl and Strobel (2020). Annual measures where applicable. ZLB durations are determined
+endogenously given the shocks for every simulated draw.
+
+
+variations in the risk premium shock, ϵut , as the most important driver of the observables.
+This financial shock affects banks’ funding conditions and has a demand shock type effect
+on the real economy in our model. Besides its role in the GFC, it was also identified as a
+main driver in the pre-crisis period by Smets and Wouters (2007). As such, the high risk
+premium can not only explain the 2008-2009 drop in consumption, but can also account
+for a large share of the fall in investment. Ultimately, the lasting effect of an elevated
+risk premium resonates in a high estimate of ρu of 0.876. The plunge in investment is
+further supported by a fall in the efficiency of investment, ϵit . The other financial shock
+ϵlk
+ t to the divertibility of capital assets, λk,t , that we adopted from Dedola et al. (2013),
+                                              23
+substantially raises the credit spread during the financial crisis. Yet, to our surprise, it
+only plays a minor role in driving macroeconomic dynamics.7
+    The finding of a flat Phillips Curve is mirrored in the dynamics of inflation. While
+the risk premium shock persistently depresses the price level, the dip of inflation in 2009
+is explained by exogenous movements in the firms’ price markup. In fact, this process
+governs almost all high-frequency movements in inflation. As expected, the technology
+level zt is a driver of the low-frequency dynamics, which is reflected in a very high estimate
+of ρz . A similar result holds for the process of government spending, which only plays a
+secondary role.8
+    Through the lens of our model, the Federal Reserve’s interest rate policy in the pre-
+crisis period can be considered “too low for too long” as it was driven by a series of
+accommodative monetary policy shocks consistent with the view of Taylor (2007). The
+Fed’s preemptive rate cuts in mid-2007 and 2008, on the other hand, appeared to have
+prevented an even further fall in aggregate demand at the onset of the GFC. Finally, note
+that our estimate of the notional rate differs conceptually from those inferred from affine
+term structure models, such as Krippner (2013) or Wu and Xia (2016). Our estimate
+reflects the implications of a Taylor-type policy rule and is not based on information of
+the cross-section of yields. Instead, the estimate provides a counterfactual, indicating by
+how much lower the short-term rate would have been given the levels of inflation and
+the output gap.9 As we assume that at the ZLB, the Fed considers the shadow rate for
+interest rate smoothing rather than the nominal rate, the shadow rate directly enters the
+model. It thus is an important measure as it drives the expected ZLB durations in our
+model, which are endogenously determined by our solution method. These are discussed
+in the next section.
+
+
+Appendix G           Model-implied expected ZLB durations
+
+    The long duration of the ZLB is largely interpreted by our estimation as an endoge-
+nous response of the central bank to the deterioration of fundamentals via the Taylor
+rule rather than an active lower-for-longer policy.
+    Figure G.6 shows the dynamics and the distribution of the expected duration of
+the ZLB spell over the sample. The mean expected durations vary between five and
+ten quarters throughout the ZLB years. Although we neither target nor use any prior
+information on the actual expectations of market participants on the duration of the
+ZLB, for the most our results are in close range to expected durations in survey data
+(see e.g. Figure 2 in Kulish et al., 2017). The lower panels of Figure G.6 show the
+
+
+   7 We also experimented with various other financial shocks, such as the capital quality shock in Gertler
+
+and Karadi (2011). However, we find that the risk-premium shock together with the investment-specific
+technology shock, the latter of which has also been interpreted as a financial shock (see, e.g. Justiniano
+et al., 2011; Gust et al., 2017; Kulish et al., 2017), delivers the most robust results.
+   8 Our specification of monetary policy shocks allows for forward guidance effects at the ZLB. However,
+
+we find that, in the absence of additional data input such as, e.g., detailed data on the yield curve,
+nonlinear filters do not perform reliably well in identify forward guidance shocks at the ZLB. For a
+related discussion, see Boehl and Strobel (2020).
+   9 Note that this ignores the general equilibrium effect of such lower rates: if rates would have been
+
+lower, inflation and output would have been higher, and, in turn, the Federal Funds Rate would have
+been higher than our shadow rate.
+                                                    24
+    Figure G.6: Model-implied expected ZLB durations and selected cross-sectional distributions
+
+
+
+
+Note: Means over 2000 simulations drawn from the posterior.
+
+
+distributions of expected ZLB durations at different points in time. In 2009:I, most of
+the probability mass lies on the duration of seven quarters. The same holds for 2011:I,
+although the probability mass is more spread out over neighboring durations. In the
+first quarters of 2012 and 2013, for which survey data shows high expected durations,
+the distribution shows that considerable probability mass is allocated to the expected
+durations bins of nine and ten or higher. This closely matches the mean of the Primary
+Dealer Survey in these quarters.
+    Our results concerning the expected durations of the ZLB are quite similar to those
+in Boehl and Strobel (2020, BS), confirming that the inclusion of the financial sectorá
+la Gertler and Karadi (2013) does not fundamentally alter the interpretation of business
+cycle dynamics. BS also provides a comparison to the expected durations obtained by
+Gust et al. (2017) who obtain an average ZLB spell of merely 3.5 quarters, and those
+obtained by Kulish et al. (2017), who use survey data to construct priors on expected
+durations, which they estimate directly. As in BS, but in contrast to the other afore-
+mentioned papers, our sample also includes the more recent episode of monetary policy
+normalization. In the December 2015 the Fed raised the FFR by 25bps, which remained
+                                           25
+between 0.25% to 0.5% p.a. until 2016:IV. By doing so, the FED arguably left the ZLB
+as we define it in Section3.3 in the paper. However, the mean of the smoothed nominal
+interest rate as implied by the estimated model remains at the ZLB until that later date.
+The model therefore interprets the still very low federal fund rate in 2016 to have the
+same effects on equilibrium dynamics as a binding ZLB. This might capture uncertainty
+effects that could not explicitly included in our modeling approach.
+
+
+Appendix H          Comparing the effects of QE and interest rate policy
+
+    There has been an active debate on whether unconventional monetary policy measures
+can act as a substitute for conventional interest rate policy once the nominal interest rate
+is constrained by the ZLB.10 In this section, we briefly compare the effectiveness of the
+LSAPs with a standard accommodative monetary policy shock using our estimated model
+and discuss differences in their transmission mechanisms.
+    An accommodative monetary policy shock, which lowers the federal funds rate by 25
+basis points (annualized), creates a peak output response of around 0.19%. First, we
+ask the question of how large, as a percentage of GDP, asset purchases have to be, in
+order to achieve a similar effect on output. Figures H.7 and H.8 summarize the result
+for capital asset and government bond purchases, respectively. As for the IRFs in the
+main body, for each draw from the posterior, the size of the QE shock is chosen such
+that its peak response on output equals the peak response of a quarterly 25 basis points
+monetary policy shock (c.f. Appendix M).
+    Before turning to the results, let us stress one important caveat of this comparison. We
+do not restrict the short-term rate to remain unchanged, which – in our model – implies
+that the central bank additionally lowers the policy rate to counter the disinflationary
+effect of QE. The reason for doing so lies in the different model-implied expected durations
+of the ZLB for each posterior draw which render a comparison difficult. With this caveat
+in mind, we find – in line with our previous results – that an expansion of the Fed’s
+balance sheet of 1.7% of GDP through capital asset purchases is needed in order to
+stimulate output by the same amount as a 25 basis points monetary policy shock. In
+the case of treasury purchases, this number even increases to 2.6% of GDP. To put this
+numbers into context, in 2019 this translated into roughly 364 and 557 Billion Dollar,
+respectively.
+    These results are comparable in size to Doniger et al. (2019), who find that treasuries
+worth 2% GDP have to be purchased in order to achieve a similar effect on output as a
+25bps rate cut using the FRB/US model. Nonetheless, there is a word of caution and the
+above numbers are to be interpreted carefully. First, across the posterior, there is a large
+heterogeneity of how large the volume of the purchases must be to get comparable output
+effects. The corresponding posterior standard deviations of the above numbers are 1.26%
+and 2.27% of GDP for capital asset and treasury purchases, respectively. Second, there
+are crucial differences in the dynamics of several variables when comparing a standard
+monetary policy shock with a LSAPs. Specifically, as outlined above, we find LSAPs to
+exercise downward pressure on prices, consistent with a dominant cost channel, and to
+induce a non-negligible decline in consumption.
+
+ 10 To name a few, see e.g. Eberly et al. (2019); Doniger et al. (2019); Galı́ (2019); Sims and Wu (2021).
+
+                                                   26
+Figure H.7: Comparing a conventional monetary policy shock with a shock to capital security purchases
+
+
+
+
+Note: Posterior impulse response functions to an accommodative annualized 25 basis points monetary
+policy shock in red and posterior impulse response functions to a capital purchases shocks in blue. For
+each draw from the posterior, the size of the QE shock is chosen such that the peak effect of QE on
+output equals the peak effect to the monetary policy shock. Posterior sample obtained from 2000
+draws from the posterior distribution. Solid lines represent the mean with 95% credible sets.
+
+
+    The reason for this lies in the different transmission mechanisms. Specifically, stan-
+dard rate cuts stimulate consumption via the Euler equation and investment via the
+decline in expected short rates, thus leading to a broad-based rise in aggregate demand.
+Instead, asset purchases primarily affect long-term rates by compressing term and credit
+risk premia, which – through the lens of our model – leads to a substantially larger ef-
+fect on investment. The resulting expansion in production capacities, however, lowers
+marginal cost and ultimately puts downward pressure on prices. With real rates rising
+at the ELB, consumption is in fact discouraged.
+
+
+
+
+                                                  27
+Figure H.8: Comparing a conventional monetary policy shock with a shock to government bond purchases
+
+
+
+
+Note: Posterior impulse response functions to an accommodative annualized 25 basis points monetary
+policy shock in red and posterior impulse response functions to a capital purchases shocks in blue. For
+each draw from the posterior, the size of the QE shock is chosen such that the peak effect of QE on
+output equals the peak effect to the monetary policy shock. Posterior sample obtained from 2000
+draws from the posterior distribution. Solid lines represent the mean with 95% credible sets.
+
+
+Appendix I         The role of endogenous QE
+
+     So far we have treated the central bank’s unconventional monetary policies as if each
+measure was undertaken as an (unexpected) policy shock. This has the advantage that,
+at least for the onset of the financial crisis, it is unlikely that agents anticipated the
+Federal Reserve’s new and unconventional measures as an endogenous response to the
+deterioration of certain fundamentals, or that they could easily learn about the sensitivity
+of the central bank’s policy tools to the dynamics of different economic variables – the
+tapper tantrum may be one example. In comparison, our assumption that changes in
+the Fed’s balance sheet are a mixture of surprises and anticipated autoregressive paths
+is less demanding while still capturing the stock effects of these purchases. Additionally,
+no further complexity is added to the already large model at hand. Nonetheless, the
+potentially stabilizing effects of rule-based large-scale asset purchases have received some
+attention in the literature. Ellison and Tischbirek (2014), Kiley (2018) and Sims and Wu
+(2021), for instance, model QE as a response to inflation or measures of output. Other
+                                               28
+papers focus on the response of asset purchases to a financial spread (see, e.g., Gertler
+and Karadi, 2011; Dedola et al., 2013). Here, we investigate how endogenizing QE affects
+our main results.
+    Following Sims and Wu (2021), we specify our QE rules for capital asset and gov-
+ernment bond purchases such that they are only active when the nominal rate is at the
+ZLB. This prevents that the muted response of the Fed’s balance sheet prior to the ZLB
+period is interpreted as unexpected deviations from the estimated rules in the context
+of our analysis. To this end, we replace Equations (18) and (19) from our benchmark
+model with QE rules that, in linearized form, read
+
+
+                            ϕk (rt − rtn ) − ρ(rt−1 − rt−1
+                                                        n
+                                                           )
+     K̃cb,t =(1 − ρk,1 )                                     + ρk,1 K̃cb,t−1 + ϵQEK,t ,   (I.1)
+                          1 − ϕk            1−ρ
+                            ϕb (rt − rtn ) − ρ(rt−1 − rt−1
+                                                       n
+                                                           )
+      B̃cb,t =(1 − ρb,1 )                                    + ρb,1 B̃cb,t−1 + ϵQEB,t .   (I.2)
+                          1 − ϕb            1−ρ
+                 (r −r n )−ρ(r   −r n   )
+From the term, t t 1−ρt−1 t−1 it follows that the endogenous part of either rule is
+deactivated when the prevailing nominal interest rate coincides with the notional rate.
+When the nominal rate is at the ZLB, however, this term incorporates the same response
+to inflation, to the output gap and its growth rate, as well as to the excess return on
+capital assets, that is present in the linearized version of the conventional monetary policy
+rule. The reaction to fundamentals in either QE rule becomes stronger, the deeper the
+fall of the notional rate below the ZLB. The parameters ϕk and ϕb scale the reaction
+of the purchasing rules for capital assets and government bonds, respectively. Next to
+the endogenous part of each rule, we continue to allow for autoregressive components.
+Apart from these rules, we leave the model unchanged and the model with endogenous
+QE nests our benchmark model for ϕk = ϕB = 0.
+    Tables I.2 and I.3 show the posterior estimates. Allowing for a policy reaction to
+inflation at the ZLB via the QE rules results in a higher feedback coefficient ϕπ than in
+the case of exogenous QE (1.55 at the mean vs. 1.20). The other feedback coefficients
+as well as the interest rate smoothing parameter, ρ are broadly in line with the previous
+estimates. The conventional monetary policy shock, which now affects LSAPs through its
+effect on the notional rate slightly gains in estimated persistence and volatility. While the
+estimates of ρqek = 0.98 and ρqeb = 0.99 show that the exogenous autoregressive terms
+are still central to the dynamics of the central bank’s asset purchases, the estimates of
+ϕk and ϕb close to one allow for a meaningful role of the endogenous components of the
+rules as well.
+    Figure I.9 illustrates that our main results are unaffected by the choice to model
+LSAPs as exogenous or endogenous. In line with our benchmark analysis, both, capital
+asset and government bond purchases result in an increase in investment via the easing of
+financial constraints. As in the previous section, the large surge in aggregate investment
+increases aggregate output and induces disinflation by expanding the firms’ production
+capacities.
+    Quantitatively, however, there are some changes with respect to the case with ex-
+ogenous QE. In particular, the disinflationary effect of QE is amplified in this version
+of the model. The higher estimate of ϕπ and the stabilizing role of the LSAP rules for
+
+                                               29
+                  Table I.2: Parameter estimates for the model with endogenous QE
+
+
+                                  Prior                                   Posterior
+                        dist.      mean        std    mean          std    mode         5%     95%
+        σc              normal     1.500    0.375         1.006   0.054    1.033       0.916   1.093
+        σl              normal     2.000    0.750         1.161   0.354    1.057       0.619   1.709
+        βtpr            gamma      0.250    0.100         0.163   0.055    0.113       0.078   0.252
+        h               beta       0.700    0.100         0.803   0.050    0.841       0.719   0.869
+        S ′′            normal     4.000    1.500         7.151   0.965    8.350       5.645   8.669
+        ιp              beta       0.500    0.150         0.241   0.091    0.261       0.098   0.388
+        ιw              beta       0.500    0.150         0.439   0.125    0.543       0.251   0.656
+        α               normal     0.300    0.050         0.195   0.015    0.177       0.170   0.219
+        ζp              beta       0.500    0.100         0.787   0.047    0.794       0.722   0.864
+        ζw              beta       0.500    0.100         0.735   0.082    0.765       0.594   0.846
+        Φp              normal     1.250    0.125         1.241   0.056    1.183       1.155   1.331
+        ψ               beta       0.500    0.150         0.870   0.047    0.871       0.795   0.949
+        ϕπ              normal     1.500    0.250         1.546   0.218    1.617       1.162   1.874
+        ϕy              normal     0.125    0.050         0.176   0.040    0.156       0.115   0.243
+        ϕdy             normal     0.125    0.050         0.170   0.038    0.221       0.108   0.232
+        ϕs              normal     0.125    0.050         0.152   0.047    0.158       0.078   0.233
+        ϕb              beta       0.900    0.050         0.925   0.032    0.941       0.876   0.973
+        ϕk              beta       0.900    0.050         0.976   0.009    0.981       0.970   0.984
+        ρ               beta       0.750    0.100         0.781   0.024    0.818       0.743   0.819
+        κτ              gamma      0.300    0.100         0.282   0.081    0.249       0.149   0.407
+        κ               gamma      2.000    4.000         0.544   1.799    0.050       0.030   0.437
+        LEV             normal     3.000    1.000         3.154   0.439    3.163       2.403   3.857
+        θ               beta       0.950    0.050         0.940   0.025    0.946       0.903   0.981
+        λcbl            gamma      3.000    3.000         0.137   0.134    0.060       0.000   0.294
+        termspread      gamma      0.500    0.100         0.514   0.109    0.400       0.349   0.710
+        spread          normal     0.500    0.100         0.417   0.054    0.378       0.332   0.505
+        γ               normal     0.440    0.050         0.384   0.018    0.387       0.353   0.410
+        π               gamma      0.625    0.100         0.653   0.072    0.685       0.537   0.775
+        l               normal     0.000    2.000         0.046   0.557    0.279      -0.834   0.962
+
+
+inflation require a higher slope of the price Phillips curve to, in order to match the ob-
+served inflation dynamics, counteract the stabilizing role of endogenous QE (ζp = 0.79 at
+the mean vs 0.88 in the case of exogenous QE). As a consequence, when the stabilizing
+asset purchases are removed in the counterfactual experiments, the effect on inflation is
+more pronounced.11 The expansionary effect of QE on output is stronger than in the
+previous case, due to an attenuated decline in consumption. The latter is the result of
+a higher estimate of the coefficient of relative risk aversion (σc = 1.01 at the mean vs.
+0.89). As discussed in Section5.2 in the paper, the higher σc , the stronger the support
+of the expansion in labor hours on consumption. Notwithstanding some marginal quan-
+titative changes in the result, however, our main findings are robust to the introduction
+of endogenous QE rules.
+
+  11 Note that for a significant portion of draws from the posterior, removing the stabilizing asset pur-
+
+chases in our counterfactual experiment results in indeterminate equilibrium dynamics.
+                                                     30
+          Table I.3: Parameter estimates for the model with endogenous QE (continued)
+
+
+                           Prior                                Posterior
+               dist.          mean       std    mean      std    mode         5%    95%
+        ρr     beta           0.500    0.200    0.702   0.143     0.738     0.445   0.871
+        ρg     beta           0.500    0.200    0.953   0.020     0.958     0.921   0.982
+        ρi     beta           0.500    0.200    0.749   0.066     0.740     0.643   0.854
+        ρz     beta           0.500    0.200    0.884   0.052     0.893     0.803   0.966
+        ρp     beta           0.500    0.200    0.815   0.167     0.904     0.500   0.968
+        ρw     beta           0.500    0.200    0.434   0.303     0.198     0.150   0.996
+        ρu     beta           0.500    0.200    0.845   0.049     0.817     0.783   0.933
+        ρlk    beta           0.500    0.200    0.857   0.080     0.902     0.726   0.990
+        ρcbl   beta           0.500    0.200    0.659   0.045     0.662     0.581   0.727
+        ρqeb   beta           0.500    0.200    0.987   0.004     0.989     0.980   0.994
+        ρqek   beta           0.500    0.200    0.980   0.004     0.985     0.974   0.985
+        µp     beta           0.500    0.200    0.696   0.180     0.824     0.385   0.904
+        µw     beta           0.500    0.200    0.502   0.207     0.322     0.266   0.898
+        ρgz    normal         0.500    0.250    0.297   0.123     0.362     0.113   0.504
+        σg     inv. gamma     0.100    0.250    0.262   0.020     0.245     0.228   0.292
+        σz     inv. gamma     0.100    0.250    0.337   0.038     0.336     0.273   0.396
+        σr     inv. gamma     0.100    0.250    0.098   0.012     0.088     0.079   0.115
+        σi     inv. gamma     0.100    0.250    0.487   0.064     0.456     0.390   0.586
+        σp     inv. gamma     0.100    0.250    0.108   0.018     0.105     0.082   0.139
+        σw     inv. gamma     0.100    0.250    0.595   0.051     0.644     0.517   0.678
+        σu     inv. gamma     0.100    0.250    0.605   0.206     0.808     0.245   0.862
+        σlk    inv. gamma     0.100    0.250    0.502   0.204     0.681     0.142   0.756
+        σcbl   inv. gamma     0.100    0.250    0.723   0.045     0.758     0.656   0.796
+        σqeb   inv. gamma     0.100    0.250    0.396   0.051     0.380     0.355   0.451
+        σqek   inv. gamma     0.100    0.250    0.128   0.048     0.125     0.089   0.162
+
+
+
+    Lastly, Figure I.10 shows that for the case of government bond purchases, the model-
+ing choice of an endogenous rule is not supported by our analysis. The green area in the
+upper panel shows the dynamics of government bond purchases that are interpreted as
+feedback to fundamentals via the endogenous part of the QE rule. The orange and blue
+area, which explain the bulk of the Fed’s bond purchases, represent unconventional and
+conventional monetary policy exogenous shocks. This underlines that the dynamics of
+the Fed’s bond holdings are not well matched by the endogenous feedback rule. Instead,
+for the Fed’s MBS purchases, the fraction that can be explained in the context of the
+estimated rule is far larger. Over time as QE becomes a part of the regular toolkit of
+central banks and the uncertainty surrounding its use is resolved, the representation of
+LSAPs as known feedback rules in economic models will become more and more justi-
+fied. Our result highlights the challenge of adequately representing the different types of
+policy tools via feedback rules in an estimated model.
+
+
+
+
+                                               31
+Figure I.9: Counterfactual simulations without the QE measures for the model with endogenous QE and
+their net contributions
+
+
+
+
+Note: For the counterfactual simulations, all QE shocks and the coefficients of the rule for QE are set
+to zero. Variables are shown in percentage deviations from their steady state (growth path). Effects in
+both graphs are cumulative. Means over 1978 out of 2000 simulations drawn from the posterior.
+Annualized measures where applicable. ZLB durations are determined endogenously given the shocks
+for every simulated draw.
+
+
+
+
+                                                  32
+                Figure I.10: Historical decomposition of (endogenous) asset purchases
+
+
+
+
+Note: Historical shock decomposition of the (endogenous) central bank asset purchases (government
+bonds on top and MBS purchases on the bottom). The orange area, labeled “QE shocks” reflects the
+exogenous disturbance term in the respective QE rule (I.1) and (I.2). Similarly, the blue area singles
+out the monetary policy shock in the standard Taylor rule (Eq. 16). The green area, instead, sums
+over all remaining structural shocks and thus represents the share of asset purchases explained by the
+endogenous response. Means over 2000 simulations drawn from the posterior.
+
+
+
+
+                                                  33
+Appendix J          Estimation of the benchmark model using the pre-crisis sample
+                    from 1983 – 2008
+
+    We are not the first to study the effects of central bank asset purchases in the context
+of a structural model. Our contribution, however, is to conduct an investigation within
+the context of a model that is estimated on a sample that includes the period in which QE
+was undertaken. In contrast to our finding of a disinflationary effect of LSAPs, papers,
+which use models that were either calibrated (see, e.g., Gertler and Karadi, 2011, 2013)
+or estimated only on pre-2008 data (see, e.g., Chen et al., 2012; Carlstrom et al., 2017),
+point towards a positive effect of LSAPs on both, output and inflation. In this section,
+we re-estimate our model on a pre-crisis sample from 1983:I to 2008:III. The starting date
+is chosen as in Gust et al. (2017) and Kulish et al. (2017), while the end date reflects
+last quarter before the ZLB was binding. We find that if we ignore post-2008 data, our
+results align well with the previous literature. This underlines that the main results of
+this paper are not driven by modeling choices, but rather by the fact that we account
+for post-crisis data.12
+    As the Federal Reserve did not conduct unconventional monetary policies prior to the
+financial crisis, we remove the three shock processes of the Fed’s balance sheet and their
+respective observables from the estimation. Consequently, we also exclude all parameters
+from the estimation that are associated with the three shock processes as well as λcbl ,
+which scales the effects of emergency liquidity provisions. Instead, we fix the roots of the
+exogenous processes for private security and government bond purchases at root1=0.95
+and root2=0.85, which closely corresponds to the posterior mean values implied by our
+estimation in Section 5. These parameters were identified independently of the other
+model parameters and are entirely driven by the time series of the central bank’s balance
+sheet that are fed into the estimation in Section 5. Due to a lack of an independently
+identified λcbl , we do not consider central bank liquidity provision in this section
+    Figures J.11 and J.12 show the posterior impulse response functions to a shock to
+private security and treasury purchases, respectively. The size of the shock is again
+chosen such as to match the peak of the observable series for the Fed’s private security
+purchases. In line with our results in Section 5 as well as in the previous literature,
+the expansion of the Fed’s balance sheet raises asset prices improves the net worth and
+reduces the leverage of banks in the model. After a brief initial increase that follows
+from the hump-shape dynamics of central bank purchases, the alleviation of financial
+constraints, reduces the credit spread. As a consequence, quantitative easing stimulates
+aggregate investment and output.
+    Importantly, in contrast to our baseline analysis and consistent with the previous
+literature, LSAPs now increase inflation at the mean. This is the result of several dif-
+ferences in the parameter estimates that are displayed in Table J.4 and J.5 compared
+to the estimates in our baseline analysis. The low estimate of ψ = 0.56 points towards
+a reduced importance of the cost channel of QE. The higher share of incumbents that
+survives each period in the banking sector, θ = 0.95, results in a higher vulnerability of
+the aggregate net worth and lending capacity of the sector to the compressed returns of
+
+  12 In addition, we repeat our analysis for a longer sample that covers the Great Moderation as well as
+
+the recent decades. For this extended sample from 1983:I to 2019:IV, our main results are confirmed.
+The results of this exercise are included in Appendix K.
+                                                  34
+Figure J.11: Impulse response functions of a shock to private security purchases from the model estimated
+from 1983 to 2008
+
+
+
+
+Note: Posterior impulse response function with 95% credible set. Posterior sample obtained from 2000
+draws from the posterior distribution. Solid lines represent the mean. For each draw, the strength of
+the shock is chosen such that the peak of the corresponding stochastic process matches the peak of the
+empirical time series. See Appendix M for details. Annualized measures where applicable.
+
+
+assets on their balance sheet in the wake of LSAPs. This implies a moderated expansion
+of investment and the production capacity and ultimately reduced downward pressure
+on inflation. At the same time, the increased estimates of σl implies a slightly stronger
+response of the households reservation wage to the increase in labor hours that comes
+with the expansion of output. With inflation and real activity rising, the increase in
+the policy rate now exceeds the increase in the inflation rate. Hence households face a
+higher real interest rate on deposits, reducing their consumption. This reduction in con-
+sumption is only marginally counteracted by a higher coefficient of relative risk aversion,
+σc . The lower estimates of h, S ′′ , ζp and ζw exhibit a lower degree of real and nominal
+rigidities in the pre-crisis sample.
+    Overall this exercise emphasizes that the parameter estimates and hence the model
+dynamics are crucially determined by the sample that is employed in the estimation of the
+                                                   35
+Figure J.12: Impulse response functions of a shock to government bond purchases from the model
+estimated from 1983 to 2008
+
+
+
+
+Note: Posterior impulse response functions with 95% credible set. Posterior sample obtained from 2000
+draws from the posterior distribution. Solid lines represent the mean. For each draw, the strength of
+the shock is chosen such that the peak of the corresponding stochastic process matches the peak of the
+empirical time series. See Appendix M for details. Annualized measures where applicable.
+
+
+structural model. Naturally, this holds as well for the estimated dynamic consequences
+of LSAPs. Omitting the decade in which unconventional monetary policies were actually
+conducted from the sample, thus opens the door for misleading conclusions regarding the
+effects of quantitative easing on the real economy.
+
+
+
+
+                                                 36
+     Table J.4: Parameter estimates for the pre-crisis sample: 1983:I to 2008:II
+
+
+                        Prior                                 Posterior
+             dist.       mean       std        mean     std     mode        5%     95%
+σc           normal      1.500    0.375     1.019     0.109     0.896      0.845   1.196
+σl           normal      2.000    0.750     1.695     0.641     1.837      0.657   2.716
+βtpr         gamma       0.250    0.100     0.210     0.065     0.237      0.099   0.309
+h            beta        0.700    0.100     0.691     0.050     0.745      0.606   0.769
+S ′′         normal      4.000    1.500     5.755     0.832     5.546      4.375   7.051
+ιp           beta        0.500    0.150     0.345     0.114     0.363      0.162   0.524
+ιw           beta        0.500    0.150     0.545     0.139     0.521      0.300   0.760
+α            normal      0.300    0.050     0.207     0.011     0.195      0.190   0.227
+ζp           beta        0.500    0.100     0.691     0.081     0.639      0.593   0.863
+ζw           beta        0.500    0.100     0.628     0.113     0.602      0.495   0.867
+Φp           normal      1.250    0.125     1.518     0.074     1.511      1.393   1.637
+ψ            beta        0.500    0.150     0.560     0.111     0.621      0.385   0.740
+ϕπ           normal      1.500    0.250     1.906     0.283     1.979      1.398   2.345
+ϕy           normal      0.125    0.050     0.038     0.076     0.002     -0.024   0.194
+ϕdy          normal      0.125    0.050     0.215     0.039     0.212      0.150   0.275
+ϕs           normal      0.125    0.050     0.155     0.042     0.143      0.080   0.219
+ρ            beta        0.750    0.100     0.751     0.032     0.786      0.703   0.803
+κτ           gamma       0.300    0.100     0.300     0.091     0.305      0.156   0.442
+κ            gamma       2.000    4.000     0.350     1.018     0.101      0.044   0.256
+LEV          normal      3.000    1.000     3.163     0.546     2.998      2.307   4.087
+θ            beta        0.950    0.050     0.950     0.017     0.935      0.924   0.977
+termspread   gamma       0.500    0.100     0.503     0.092     0.406      0.351   0.647
+spread       normal      0.500    0.100     0.552     0.067     0.550      0.446   0.666
+γ            normal      0.440    0.050     0.455     0.027     0.446      0.416   0.507
+π            gamma       0.625    0.100     0.664     0.081     0.730      0.521   0.789
+l            normal      0.000    2.000    -1.094     1.852    -2.260     -3.566   2.290
+
+
+
+
+                                          37
+Table J.5: Parameter estimates for the pre-crisis sample: 1983:I to 2008:II (continued)
+
+
+                     Prior                                  Posterior
+        dist.           mean        std    mean       std    mode         5%    95%
+  ρr    beta             0.500    0.200    0.614    0.097     0.528     0.455   0.784
+  ρg    beta             0.500    0.200    0.967    0.019     0.976     0.946   0.991
+  ρi    beta             0.500    0.200    0.602    0.126     0.554     0.413   0.792
+  ρz    beta             0.500    0.200    0.916    0.027     0.927     0.870   0.960
+  ρp    beta             0.500    0.200    0.879    0.125     0.958     0.700   0.993
+  ρw    beta             0.500    0.200    0.918    0.114     0.977     0.727   0.996
+  ρu    beta             0.500    0.200    0.786    0.055     0.766     0.696   0.876
+  ρlk   beta             0.500    0.200    0.953    0.035     0.972     0.910   0.994
+  µp    beta             0.500    0.200    0.628    0.117     0.690     0.428   0.797
+  µw    beta             0.500    0.200    0.575    0.115     0.602     0.395   0.758
+  ρgz   normal           0.500    0.250    0.368    0.085     0.375     0.239   0.518
+  σg    inv. gamma       0.100    0.250    0.234    0.017     0.239     0.206   0.260
+  σz    inv. gamma       0.100    0.250    0.298    0.026     0.294     0.255   0.340
+  σr    inv. gamma       0.100    0.250    0.108    0.008     0.103     0.094   0.120
+  σi    inv. gamma       0.100    0.250    0.616    0.084     0.612     0.474   0.727
+  σp    inv. gamma       0.100    0.250    0.079    0.010     0.085     0.063   0.094
+  σw    inv. gamma       0.100    0.250    0.391    0.069     0.390     0.267   0.491
+  σu    inv. gamma       0.100    0.250    0.457    0.123     0.507     0.280   0.644
+  σlk   inv. gamma       0.100    0.250    0.319    0.084     0.323     0.202   0.479
+
+
+
+
+                                          38
+Appendix K        Estimation of benchmark model using the full sample from
+                  1983 – 2019
+
+      This section present the results of the estimation of the model using the full sam-
+ple from 1983:I until 2019:IV, which includes the Great Moderation. The parameter
+estimates are shown in Tables K.6 and K.7. Along many lines the parameter estimates
+display a strong similarity to the estimates derived from the baseline sample. Parameters
+S ′′ , h, ζp and ζw imply a substantially higher degree of real and nominal rigidities than
+in the pre-crisis sample. Similarly, the estimate of βtpr = 0.16 is much closer to the value
+from the baseline sample than the one implied by the pre-crisis sample, driven by the
+low interest environment. The demand and supply effects of LSAPs on inflation are only
+marginally shifted by the parameter estimates in the extended sample. The mean esti-
+mate of ψ = 0.692 implies that the variable capital utilization channel is a tad less active
+than in the baseline sample. As with the pre-crisis sample, the value of σc marginally
+above unity points to slightly stronger consumption demand effects than measured in the
+baseline sample. Whereas the low estimate of LEV = 1.992 points toward stronger am-
+plification of the investment response to QE via the banking sector, the high estimated
+survival rate of bankers, θ signals the opposite. Notable is the high estimate of σl = 3.341
+that translates into a stronger increase of the reservation wage, given the expansion of
+labor hours in the wake of QE. However, as in the baseline sample, a flat wage Phillips
+curve – as implied by the estimate of ζw = 0.898 – limits any upward pressure from the
+labor market on marginal cost and hence inflation.
+      Overall, Figure K.13 shows that our main findings – the disinflationary effect of QE
+and the accompanied fall in consumption – are qualitatively robust to the longer sample.
+In fact, even quantitatively, the effects are very comparable. The fall in inflation is now
+estimated to have peaked at -0.55% (instead of -0.7%), in part driven by a slightly smaller
+expansion in investment of 8% (instead of 9%). The marginally muted rise in real rates
+than induced aggregate consumption to decline by only 0.9% (instead of 1.7%) ultimately
+leading to a somewhat larger expansion of economic activity of 0.9% (instead of 0.4%).
+      For completeness, Figures K.14 and K.15 also show the prior and posterior IRFs to a
+shock to capital securities and government bond purchases, respectively. All in all, and
+as already discussed in the previous section, this exercise underlines the importance of
+including the pre-crisis data in the estimation.
+
+
+
+
+                                            39
+  Table K.6: Parameter estimates for the extended sample: 1983:I to 2019:IV
+
+                      Prior                                 Posterior
+             dist.     mean      std        mean      std    mode         5%    95%
+σc           normal    1.500   0.375        1.157   0.098     1.166     1.001   1.318
+σl           normal    2.000   0.750        3.341   0.462     3.542     2.558   4.080
+βtpr         gamma     0.250   0.100        0.130   0.042     0.123     0.060   0.193
+h            beta      0.700   0.100        0.719   0.044     0.714     0.646   0.790
+S ′′         normal    4.000   1.500        7.016   0.993     6.902     5.463   8.693
+ιp           beta      0.500   0.150        0.247   0.093     0.169     0.099   0.399
+ιw           beta      0.500   0.150        0.475   0.123     0.492     0.278   0.676
+α            normal    0.300   0.050        0.192   0.009     0.191     0.176   0.206
+ζp           beta      0.500   0.100        0.876   0.027     0.863     0.834   0.918
+ζw           beta      0.500   0.100        0.898   0.025     0.900     0.872   0.931
+Φp           normal    1.250   0.125        1.289   0.062     1.348     1.188   1.390
+ψ            beta      0.500   0.150        0.692   0.069     0.694     0.579   0.805
+ϕπ           normal    1.500   0.250        1.306   0.212     1.099     0.961   1.579
+ϕy           normal    0.125   0.050        0.205   0.025     0.196     0.169   0.250
+ϕdy          normal    0.125   0.050        0.189   0.043     0.211     0.114   0.256
+ϕsprd        normal    0.125   0.050        0.112   0.043     0.119     0.042   0.181
+ρ            beta      0.750   0.100        0.764   0.031     0.765     0.718   0.818
+κτ           gamma     0.300   0.100        0.307   0.084     0.269     0.169   0.440
+κ            gamma     2.000   4.000        1.028   4.797     0.056     0.031   0.094
+LEV          normal    3.000   1.000        1.992   0.269     1.829     1.571   2.431
+θ            beta      0.950   0.050        0.973   0.014     0.978     0.953   0.993
+λcbl         gamma     3.000   3.000        0.160   0.132     0.064     0.000   0.354
+termspread   gamma     0.500   0.100        0.522   0.114     0.568     0.333   0.692
+spread       normal    0.500   0.100        0.392   0.059     0.407     0.315   0.480
+γ            normal    0.440   0.050        0.380   0.027     0.377     0.338   0.426
+π            gamma     0.625   0.100        0.528   0.054     0.524     0.445   0.615
+l            normal    0.000   2.000        1.699   0.715     1.564     0.839   2.895
+
+
+
+
+                                       40
+Table K.7: Parameter estimates for the extended sample: 1983:I to 2019:IV (continued).
+
+                        Prior                                    Posterior
+             dist.         mean       std        mean      std    mode         5%    95%
+   ρr        beta           0.500   0.200        0.631   0.072     0.680     0.531   0.762
+   ρg        beta           0.500   0.200        0.986   0.006     0.988     0.978   0.995
+   ρi        beta           0.500   0.200        0.790   0.051     0.766     0.714   0.873
+   ρz        beta           0.500   0.200        0.986   0.014     0.987     0.980   0.997
+   ρp        beta           0.500   0.200        0.537   0.123     0.557     0.339   0.725
+   ρw        beta           0.500   0.200        0.403   0.173     0.375     0.130   0.637
+   ρu        beta           0.500   0.200        0.848   0.037     0.860     0.793   0.911
+   ρlk       beta           0.500   0.200        0.809   0.036     0.786     0.747   0.867
+   ρcbl      beta           0.500   0.200        0.743   0.034     0.730     0.687   0.800
+   rootb,1   beta           0.500   0.200        0.913   0.048     0.940     0.842   0.984
+   rootb,2   beta           0.500   0.200        0.927   0.045     0.931     0.854   0.987
+   rootk,1   beta           0.500   0.200        0.893   0.048     0.851     0.819   0.966
+   rootk,2   beta           0.500   0.200        0.910   0.041     0.936     0.844   0.972
+   µp        beta           0.500   0.200        0.389   0.134     0.407     0.168   0.587
+   µw        beta           0.500   0.200        0.383   0.157     0.356     0.139   0.598
+   ρgz       normal         0.500   0.250        0.285   0.070     0.291     0.173   0.400
+   σg        inv. gamma     0.100   0.250        0.256   0.015     0.253     0.232   0.281
+   σz        inv. gamma     0.100   0.250        0.391   0.031     0.416     0.341   0.441
+   σr        inv. gamma     0.100   0.250        0.092   0.007     0.085     0.082   0.103
+   σi        inv. gamma     0.100   0.250        0.497   0.040     0.498     0.430   0.560
+   σp        inv. gamma     0.100   0.250        0.110   0.010     0.117     0.093   0.128
+   σw        inv. gamma     0.100   0.250        0.432   0.034     0.430     0.378   0.486
+   σu        inv. gamma     0.100   0.250        0.475   0.120     0.421     0.278   0.656
+   σlk       inv. gamma     0.100   0.250        0.554   0.115     0.645     0.403   0.753
+   σcbl      inv. gamma     0.100   0.250        0.559   0.029     0.568     0.514   0.607
+   σqeb      inv. gamma     0.100   0.250        0.179   0.015     0.177     0.155   0.202
+   σqek      inv. gamma     0.100   0.250        0.199   0.013     0.204     0.178   0.220
+
+
+
+
+                                            41
+Figure K.13: Counterfactual simulations without QE measures and their net effects: extended sample
+
+
+
+
+Note: Results based on the posterior estimates from the model estimated on the extended sample from
+1983:I to 2019:IV. Variables are shown in percentage deviations from their steady state (growth path).
+Effects in both graphs are cumulative. Means over 1990 out of 2000 simulations drawn from the
+posterior. Annualized measures where applicable. ZLB durations are determined endogenously given
+the shocks for every simulated draw.
+
+
+
+
+                                                 42
+Figure K.14: Impulse response functions of a shock to private security purchases in the model estimated
+from 1983:I to 2019:IV
+
+
+
+
+Note: Posterior impulse response functions in orange, with 95% credible set. Prior impulse response
+functions in blue. Sample obtained from 2000 draws from the respective distribution. Solid lines
+represent the mean. For each draw, the strength of the shock is chosen such that the peak of the
+corresponding stochastic process matches the peak of the empirical time series. See Appendix M for
+details. Annualized measures where applicable.
+
+
+
+
+                                                  43
+Figure K.15: Impulse response functions of a shock to government bond purchases in the model estimated
+from 1983:I to 2019:IV
+
+
+
+
+Note: Posterior impulse response functions in orange, with 95% credible set. Prior impulse response
+functions in blue. Sample obtained from 2000 draws from the respective distribution. Solid lines
+represent the mean. For each draw, the strength of the shock is chosen such that the peak of the
+corresponding stochastic process matches the peak of the empirical time series. See Appendix M for
+details. Annualized measures where applicable.
+
+
+
+
+                                                 44
+Appendix L          QE counterfactuals in the model versions with borrowing house-
+                    holds
+
+    In our baseline analysis, we follow Gertler and Karadi (2013) and model the repre-
+sentative household as a “saver”, with its savings taking the form of bank deposits or
+investments into capital claims and government bonds. As a consequence, Equation (26)
+in the main body of the text shows that the real rate on deposits is the relevant rate
+for households’ consumption expenditures. With expansionary QE inducing a disinfla-
+tionary effect, the increasing real rate on deposits reduces the consumption of saving
+households at the ZLB. However, a fraction of US households are net borrowers and
+likely profited from decreasing loan or mortgage rates in the wake of QE as documented
+in Di Maggio et al. (2020).13 For this reason, we estimate an extended model vintage in
+which a share, χ, of households are “borrowers”. These households borrow in the form
+of long-term private loans (or mortgages) to finance their consumption. This channel is
+comparable to the one presented in Chen et al. (2012) and allows for a direct impact of
+loser financing conditions on private consumption.
+
+Appendix L.1       The model
+    The model is populated by two types of households. We assume a continuum of
+impatient households with mass χ and a continuum of patient households of mass 1 − χ.
+Again, we impose - in the spirit of Gertler and Karadi (2013) - that a constant fraction f
+of the patient household works as banker, whereas the remaining fraction 1 − f consists
+of workers who – like impatient households – supply labor to the intermediate good
+producers. The patient household have the same structure as the household sector in
+the benchmark model. As banks extend loans to borrowing households, they feature and
+extended balance sheet. The firm sector is unchanged.
+
+Appendix L.1.1 Impatient Households
+    Following the literature, we assume that these impatient households have a the dis-
+count factor βm which is smaller than the discount factor of patient, saving households,
+i.e. βm < βp . Apart from this difference, the utility functions of both household types
+share the same structure and the same parameters. The budget constraint of impatient
+households reads
+                       Cm,t + Rtp Qpt−1 Bm,t−1
+                                         p                      p
+                                               = Wt Lm,t + Qpt Bm,t ,              (L.1)
+where Cm,t and Lm,t denote the impatient household’s consumption expenditures and
+hours worked. RtP and QP    t denote, respectively, the interest rate and price of private
+        p
+loans, Bm,t . Price and yield of private loans are related through
+
+                                                   ξ + κp Qpt
+                                           Rtp =              ,
+                                                     Qpt−1
+
+
+  13 Di Maggio et al. (2020) present evidence that households which refinanced their mortgage during
+
+QE1, and hence faced reduced mortgage payments, spent a notable fraction of their interest rate savings
+on durable consumption. A direct comparison to our results is, however, complicated as the consumption
+series which we use in our estimation reflects changes in non-durables, consistent with the data treatment
+by Justiniano et al. (2011).
+
+                                                   45
+where ξ is the coupon (or redemption) and κp denotes the decay factor (Woodford, 1998,
+2001).
+    To guarantee the stationarity of the borrowing households debt, we assume that
+borrowing households incur a small disutility from their debt. This induces an adjustment
+of impatient household’s consumption, when their debt is on an explosive path. The
+extended utility function reads
+                                                                       p 1+Γ        
+                                                                         Bm,t        p 
+           ∞      
+                   (C                1−σc
+                                                                                B
+                        m,t − hCm,t−1 )              σc − 1 1+σl           p         m
+                                                                                       
+          X
+                t                                                        Bm
+ Ut = E0      βm                               exp          Lm,t   −Θ
+          t=0
+                  
+                            1 − σc                  1 + σl                  1+Γ       
+                                                                                       
+                                                                                    (L.2)
+The discount factor has a household-specific subscript i, because we assume the discount
+factor of impatient households βm to be smaller than the discount factor of patient
+households, i.e. βm < β. Θ is the weight on the disutility of debt, whereas Γ is the
+debt-elasticity of disutility from debt. We choose a very small value for Θ and set Γ
+such that explosive debt is prevented. The first order conditions from maximizing (L.2)
+subject to the impatient households budget constraint (L.1) read:
+                                                                  
+                                                       σc − 1 1+σl
+                    Ucm,t = (Cm,t − hCm,t−1 )−σc exp          Lm,t ,                (L.3)
+                                                       1 + σl
+                                                      p Γ
+                                                      Bm,t
+                    Ucm,t = βm Et Ucm,t+1 Rp,t+1 + Θ      p                         (L.4)
+                                                       Bm
+                     Wth = (Cm,t − hCm,t−1 )Lσm,t
+                                               l
+                                                  .                                          (L.5)
+
+While the reservation wage derived from the optimization problem has the same form as
+for patient household, the Euler equation slightly differs. The linearized Euler equation
+for impatient households can be derived as
+
+                                     h/γ                         (1 − Θ)
+                                                                      e
+                   ⇒ cm,t =                       cm,t−1 +                      cm,t+1 ...
+                              (1 + h/γ(1 − Θ))
+                                           e                 (1 + h/γ(1 − Θ))
+                                                                          e
+                                                                                             (L.6)
+    (σc − 1)(W h Lm /Cm             e t lt+1 ] − (1 − Θ)(1 − h/γ) Et rp,t+1 − Γb
+                                                       e
+                                                                              e pt
+  +                      [lt − (1 − Θ)E
+     σc (1 + h/γ(1 − Θ))
+                     e                          σc (1 + h/γ(1 − Θ))
+                                                                e
+
+with Θe := Θ and Γ  e := ΘΓ(1−h/γ)
+                              e
+            Ucm                         e . For Θ = 0 the Euler equations of both household
+                          σc (1+h/γ(1−Θ))
+types have the same form. Accordingly, we choose a very small value for this parameter.
+Γ is set such that stability of bpt is ensured.
+
+Appendix L.1.2 Banks
+    The presence of borrowing households gives rise to an additional asset on the banking
+                                                                         p
+sector’s balance sheet. Loans to impatient households are denoted Bb,t     . The balance
+sheet of a representative bank then follows as
+
+                       Qt Kb,t + Qbt Bb,t + Qpt Bb,t
+                                                 p
+                                                     = Nt + Dt + Lqt ,                       (L.7)
+
+
+                                             46
+The law of motion for the bank’s net worth now reads
+                   Nt = Rtk Qt−1 Kb,t−1 + Rtb Qbt−1 Bb,t−1 + Rtp Qpt−1 Bb,t−1
+                                                                        p
+                                                                                             (L.8)
+                                                        d
+                                                      −Rt−1         L
+                                                            Dt−1 − Rt−1 Lqt−1 .
+
+    Bankers continue accumulating their individual net worth until they (involuntarily)
+exit the business. When a banker leaves the sector, she adds her terminal wealth, Vt ,
+to the wealth of the patient household she is member of. Therefore, bankers seek to
+maximize the expected discounted terminal value of their wealth
+                                        ∞
+                                        X              Λp,t+1+i
+                     Vt   =    max Et       (1 − θ)θi βpi+1     Nt+1+i ,
+                                     i=0
+                                                        Λp,t+i
+                                                                   
+                                         Λp,t+1
+                          =    max Et βp        (1 − θ)Nt+1 + θVt+1 ,                        (L.9)
+                                          Λp,t
+
+where Λp,t denotes the patient household’s Lagrangian multiplier with respect to the
+budget constraint. In the extended model, loans to borrowing households feature as well
+in the incentive constraint of banks.
+
+                      Vt ≥ λk,t Qt Kb,t + λb Qbt Bb,t + λp Qpt Bb,t
+                                                                p
+                                                                    − λL Lqt ,              (L.10)
+
+where λj for j ∈ {k, p, b} denotes the respective fraction of capital claims, government
+bonds or private loans that the bank can diverted. In steady state, the λj ’s for j ∈
+{k, p, b} determine – together with other estimated parameters such as the discount
+factor of patient households, βp , and the trend growth rate, γ – the returns on capital
+claims and government bonds, Rk and Rb , as well as the private loan rate Rp . We set the
+prior mean of the relevant parameters such that the respective excess returns over the
+deposit rate are based on data for the US treasury rate, Gilchrist and Zakrajšek (2012)
+corporate spread and mortgages rates for private households. This results, a priori, in
+λb < λp < λk , which intuitively can be motivated by the fact that, in general, the
+collateral value of government bonds is higher than that of mortgage loans and capital
+claims The reason is that treasury bonds enjoy higher credit ratings and are subject to
+less liquidity risks than mortgage loans or capital claims.
+    To solve the bank problem, let an initial guess of the value function be of the form
+
+               Vt = νk,t Qt Kb,t + νb,t Qbt Bb,t + νp,t Qpt Bb,t
+                                                             p
+                                                                 + νn,t Nt + νL,t Lqt ,     (L.11)
+
+where νk,t , νb,t , νp,t , νd,t , and νL,t are time-varying coefficients. Maximizing (L.11) with
+                                    p
+respect to Kb,t , Bb,t and Bb,t       subject to (L.10) yields the following first order conditions
+for capital claims, governments bonds, private loans, and µt , the Lagrangian multiplier
+
+
+
+
+                                                 47
+on the incentive compatibility constraint
+                             µt
+               νk,t = λk,t         ,                                                           (L.12)
+                           1 + µt
+                            µt
+               νb,t = λb        ,                                                              (L.13)
+                         1 + µt
+                            µt
+               νp,t = λp         ,                                                             (L.14)
+                         1 + µt
+  νn,t Nt + νL,t Lqt = (λk,t − νk,t )Qt Kb,t + (λb − νb,t )Qbt Bb,t + (λp − νp,t )Qpt Bb,t
+                                                                                       p
+                                                                                           .   (L.15)
+
+Analogously to the benchmark model, we can rewrite this last equation as
+              νb,t − λb b         νp,t − λp p p    νL,t + λL q     νn,t
+ Qt Kb,t =              Q Bb,t +            Q B +            L +            Nt . (L.16)
+             λk,t − νk,t t       λk,t − νk,t t b,t λk,t − νkt t λk,t − νk,t
+
+Intuitively, (L.16) states that banks’ demand for capital claims decreases in λj for j ∈
+{k, p, b}, which regulate the tightness of the incentive constraint with respect to capital
+claims, mortgage loans over government bonds. Central bank liquidity injections Lqt , on
+other hand, support the demand for capital claims.
+    Substituting the demand for capital claims into (L.11), and combining the result
+with (L.12) one can write the terminal value of the banker as a function of its net worth
+
+                        Vt = (1 + µt )νnt Nt + [(1 + µt )νL,t + µt λL ]Lqt                     (L.17)
+
+A higher continuation value, Vt , is associated with a higher shadow value of holding
+an additional marginal unit of assets, or put differently, with a higher shadow value
+of marginally relaxing the incentive compatibility constraint. Then, define the bank’s
+stochastic discount factor as
+                                     Λp,t                          
+                             Ωt ≡           (1 − θ) + θ(1 + µt )νn,t ,                         (L.18)
+                                    Λp,t−1
+
+and substitute (L.17) into the Bellman equation (L.9). Using the law of motion for net
+worth (L.8), one can then write the value function as
+                        
+                                   k
+               Vt =βp Et Ωt+1 ((Rt+1   − Rtd )Qt Kb,t + (Rt+1
+                                                          b
+                                                              − Rtd )Qbt Bb,t
+                                                                            
+                            p        d   p p         d         q      d
+                       + (Rt+1 − Rt )Qt Bb,t + (Rt − RL,t )Lt + Rt Nt )
+                                                                             
+                                 Λp,t+1                                   q
+                       + βp Et          θ[(1 + µt+1 )νL,t+1 + µt+1 ΛL ]Lt+1
+                                  Λp,t
+
+
+
+
+                                                 48
+Finally, verifying the initial guess for the value function yields
+                               k
+       νk,t   =   βp Et Ωt+1 (Rt+1 − Rtd ),                                               (L.19)
+                                b
+       νb,t   =   βp Et Ωt+1 (Rt+1 − Rtd ),                                               (L.20)
+                                p
+       νp,t   =   βp Et Ωt+1 (Rt+1 − Rtd ),                                               (L.21)
+       νn,t   =   βp Et Ωt+1 Rtd                                                           (L.22)
+                                                  Λ p,t+1
+                  βp Et Ωt+1 (Rtd − RtL ) + θρcbl
+                                                                                       
+       νL,t   =                                           [(1 + µt+1 )νL,t+1 + µt+1 λL ] , (L.23)
+                                                   Λp,t
+
+Appendix L.2      Parameters
+    As for government bonds, we set the quarterly coupon to ξ = 0.04 and κp = 0.975.
+We estimate the share of impatient household, χ and the steady state excess return of
+private loans over government bonds, ppremium, in addition to the parameters included
+in the estimation of the benchmark model with one household type. For our prior of χ,
+we choose a beta distribution with mean 0.3 and variance 0.1. The mean of this prior is
+set to match previous estimates on the share of financially restricted households in the
+US in the literature on hand-to-mouth agents (see, e.g., Kaplan et al., 2014). Our choice
+for the prior for ppremium is motivated by the spread of mortgage rates and treasuries
+and follows a gamma distribution. As observable for the loan spread for capital assets,
+we use Moody’s BAA spread in the estimation. Overall, the parameter estimates of this
+model vintage do not differ substantially from our benchmark model. We estimate the
+fraction of impatient households to equal χ = 0.395. This is somewhat higher than the
+estimate in Kaplan et al. (2014), which motivates our prior, but within a expectable
+range.
+
+Appendix L.3      The effects of QE
+    Figure L.16 and L.17 repeat the counterfactual analysis of Section 5.1 in the main
+body of the textfor the model with borrowers. The overall effects of the unconventional
+monetary policy measures are consistent with the effects obtained in the model without
+borrowers. Despite a similar increase in investment, the overall effect on output is – as
+expected – larger, peaking at around 0.9%. The reason for this larger output effect can
+be traced back to the smaller fall in aggregate consumption, which is now attenuated
+by the rise in consumption from borrowers. The disinflationary effects, however, are
+comparable to those in the benchmark model. Overall, we conclude that our results
+of an expansionary output effect of quantitative easing as well as the tendency towards
+a disinflationary effect of central banks asset purchases are robust to the inclusion of
+borrowing households into the analysis.
+
+
+
+
+                                              49
+Table L.8: Posterior estimates for the model with borrowing and lending households.
+
+                           Prior                             Posterior
+               dist.         mean      std   mean      std    mode         5%      95%
+ σc            normal        1.500   0.375   1.096   0.070    1.131       0.991   1.200
+ σl            normal        2.000   0.750   0.856   0.275    1.047       0.447   1.316
+ βtpr          gamma         0.250   0.100   0.124   0.038    0.125       0.059   0.180
+ h             beta          0.700   0.100   0.797   0.027    0.794       0.753   0.838
+ S ′′          normal        4.000   1.500   6.779   0.994    7.026       5.238   8.506
+ ιp            beta          0.500   0.150   0.296   0.088    0.305       0.159   0.446
+ ιw            beta          0.500   0.150   0.418   0.115    0.180       0.229   0.607
+ α             normal        0.300   0.050   0.193   0.009    0.196       0.179   0.208
+ ζp            beta          0.500   0.100   0.832   0.039    0.807       0.777   0.886
+ ζw            beta          0.500   0.100   0.762   0.040    0.792       0.695   0.827
+ Φp            normal        1.250   0.125   1.418   0.067    1.441       1.312   1.535
+ ψ             beta          0.500   0.150   0.776   0.070    0.746       0.661   0.884
+ ϕπ            normal        1.500   0.250   1.296   0.160    1.285       1.052   1.538
+ ϕy            normal        0.125   0.050   0.209   0.031    0.201       0.162   0.255
+ ϕdy           normal        0.125   0.050   0.167   0.041    0.175       0.098   0.233
+ ϕsprd         normal        0.125   0.050   0.160   0.039    0.184       0.097   0.224
+ ρ             beta          0.750   0.100   0.793   0.030    0.800       0.746   0.843
+ ρr            beta          0.500   0.200   0.709   0.090    0.700       0.565   0.857
+ ρg            beta          0.500   0.200   0.672   0.062    0.706       0.581   0.780
+ ρi            beta          0.500   0.200   0.779   0.051    0.794       0.700   0.861
+ ρz            beta          0.500   0.200   0.985   0.014    0.985       0.978   0.996
+ ρp            beta          0.500   0.200   0.536   0.141    0.549       0.291   0.757
+ ρw            beta          0.500   0.200   0.286   0.113    0.202       0.096   0.461
+ ρu            beta          0.500   0.200   0.838   0.035    0.819       0.788   0.893
+ ρlk           beta          0.500   0.200   0.910   0.030    0.889       0.874   0.954
+ ρcbl          beta          0.500   0.200   0.775   0.038    0.779       0.707   0.834
+ rootb1        beta          0.500   0.200   0.896   0.060    0.917       0.803   0.978
+ rootb2        beta          0.500   0.200   0.892   0.064    0.913       0.793   0.978
+ rootk1        beta          0.500   0.200   0.899   0.047    0.939       0.829   0.969
+ rootk2        beta          0.500   0.200   0.886   0.049    0.873       0.805   0.960
+ µp            beta          0.500   0.200   0.466   0.142    0.554       0.233   0.687
+ µw            beta          0.500   0.200   0.403   0.094    0.338       0.253   0.551
+ ρgz           normal        0.500   0.250   0.655   0.094    0.678       0.517   0.819
+ σg            inv.gamma     0.100   0.250   0.149   0.032    0.113       0.094   0.193
+ σz            inv.gamma     0.100   0.250   0.377   0.035    0.402       0.318   0.433
+ σr            inv.gamma     0.100   0.250   0.076   0.007    0.072       0.065   0.086
+ σi            inv.gamma     0.100   0.250   0.411   0.046    0.406       0.336   0.487
+ σp            inv.gamma     0.100   0.250   0.128   0.015    0.141       0.104   0.150
+ σw            inv.gamma     0.100   0.250   0.574   0.046    0.540       0.499   0.651
+ σu            inv.gamma     0.100   0.250   0.556   0.116    0.603       0.377   0.751
+ σlk           inv.gamma     0.100   0.250   0.412   0.064    0.367       0.306   0.516
+ σcbl          inv.gamma     0.100   0.250   0.677   0.036    0.708       0.615   0.734
+ σqeb          inv.gamma     0.100   0.250   0.247   0.026    0.234       0.205   0.292
+ σqek          inv.gamma     0.100   0.250   0.259   0.022    0.231       0.223   0.293
+ κτ            gamma         0.300   0.100   0.323   0.086    0.253       0.179   0.453
+ κ             gamma         2.000   4.000   1.199   2.680    0.112       0.066   3.124
+ LEV           normal        3.000   1.000   1.605   0.120    1.573       1.480   1.732
+ θ             beta          0.950   0.050   0.876   0.028    0.897       0.829   0.921
+ λcbl          gamma         3.000   3.000   0.274   0.306    0.097       0.000   0.589
+ χ             beta          0.300   0.100   0.395   0.077    0.320       0.270   0.523
+         ¯
+ termspread    gamma         0.500   0.100   0.615   0.097    0.494       0.456   0.778
+        ¯
+ ppremium      gamma         0.100   0.030   0.097   0.024    0.094       0.058   0.138
+      ¯
+ spread        normal        0.500   0.100   0.449   0.044    0.489       0.382   0.522
+ γ̄            normal        0.440   0.050   0.253   0.029    0.238       0.208   0.298
+ π̄            gamma         0.625   0.100   0.633   0.074    0.571       0.513   0.754
+ l̄            normal        0.000   2.000   0.854   0.541    1.144      -0.014   1.719
+
+
+
+
+                                        50
+Figure L.16: Counterfactual simulations without QE measures for the model with borrowing households
+and their respective net effects
+
+
+
+
+Note: Variables are shown in percentage deviations from their steady state (growth path). Effects in
+both graphs are cumulative. Means over 2000 simulations drawn from the posterior. Annual measures
+where applicable.
+
+
+
+
+                                                 51
+Figure L.17: Counterfactual simulations without QE measures for the model with borrowing households
+and their respective net effects
+
+
+
+
+Note: Variables are shown in percentage deviations from their steady state (growth path). Effects in
+both graphs are cumulative. Means over 2000 simulations drawn from the posterior. Annual measures
+where applicable.
+
+
+
+
+                                                 52
+Appendix M         Calculating the peak-response of the AR(2) processes for ex-
+                   ogenous QE
+
+   Throughout the paper we normalize the impulse response functions of the exogenous
+QE shocks such that their peak response matches the empirical peak response. To do so,
+we derive an analytic representation of the peak response of an autoregressive process of
+second order in this section. Let this AR(2) be given by
+
+                                xt = ρ1 xt−1 + ρ2 xt−2 + ϵt .                          (M.1)
+
+The two autoregressive parameters ρ1 and ρ2 can be expressed in terms of the roots of
+the process
+
+                                       ρ1 = λ1 + λ2 ,                                  (M.2)
+                                       ρ2 = −λ1 λ2 .                                   (M.3)
+
+The implicit two-dimensional system is given by
+
+                                    xt    x
+                                       = A t−1 + bϵt ,                                 (M.4)
+                                    yt     yt−1
+
+where yt = xt−1 is an auxiliary variable and
+
+                                        λ1 + λ2      −λ1 λ2
+                                  A=                        ,                          (M.5)
+                                           1           0
+                                        1
+                                  b=      .                                            (M.6)
+                                        0
+
+   We want to find the impulse response
+
+                                       xt+s = Ω(s)ϵt .                                 (M.7)
+
+Assuming ϵt̄ = 0 for all t̄ ̸= t, we can iterate (M.4) forward to express
+
+                                       xt+s
+                                            = As bϵt .                                 (M.8)
+                                       yt+s
+
+Denote the spectral decomposition of A as A = QΛQ−1 with Λ = diag(λ1 , λ2 ) (A is
+clearly non-singular for λ1 , λ2 ̸= 0) and acknowledge that
+
+                                      Ak = QΛk Q−1 .                                   (M.9)
+
+A pair of eigenvectors {q1 , q2 } of A is given by
+
+                                        q1 = (λ1 , 1),                                (M.10)
+                                        q2 = (λ2 , 1).                                (M.11)
+
+Let Q = q1     q2 . Since Λ is diagonal it holds that Λk = diag(λk1 , λk2 ) and we can rewrite
+
+                                              53
+(M.8) as
+                                xt+s   λs          0
+                                     =Q 1              Q−1 bϵt .                       (M.12)
+                                yt+s    0          λs2
+Inserting Q and reduction finally yields for the impulse response in (M.7) that
+
+                                             λ1+s
+                                              1    − λ1+s
+                                                      2
+                                    Ω(s) =                .                            (M.13)
+                                                λ1 − λ2
+   We are looking for the peak response of (M.1). This can be found by setting the first
+derivative of Ω(s) to zero. Hence
+
+                           ∂Ω(s)  λ1+s ln λ1 − λ1+s ln λ2 .
+                                 = 1            2
+                                                          = 0.                         (M.14)
+                            ∂s            λ1 − λ2
+The solution is                                    n           o
+                                                       ln λ1
+                                              ln       ln λ2
+                                   1+s=                            ,                   (M.15)
+                                             ln λ1 − ln λ2
+which can directly be inserted into (M.13) to give the peak effect of the AR(2) process.
+Assume that λ1 , λ2 ∈ [0, 1] to ensure stationarity and to exclude oscillating dynamics.
+Then both ln λ1 and ln λ2 are defined and smaller than zero. It follows that ln    λ1
+                                                                                ln λ2 > 0,
+                n       o
+                  ln λ1
+ensuring that ln ln  λ2   is defined as well.
+
+
+Appendix N         Convergence statistics for the DE-MCMC of the benchmark
+                   model
+
+    The figures in this section show the 200 chains used for the estimation of the bench-
+mark model. Including the tempering period we have a total of 5000 samples, of which we
+keep the last 500. That means that the posterior contains 500 × 200 = 10, 000 parameter
+draws. We check for convergence using the method of integrated autocorrelation time
+(IAT) with a window size of c = 50, as suggested by Goodman and Weare (2010). Note
+that the it is not trivial to find a sufficient statistics for convergence since the samples in
+the chain are not independent. In particular, we do not use the plain Ensemble-MCMC
+sampler that is proposed in Goodman and Weare (2010), but we use the Differential
+evolution extension as proposed in ter Braak (2006) and ter Braak and Vrugt (2008) as
+this allows to better handle odd-shaped or bimodal distributions. Naturally, the snooker
+updater suggested by ter Braak and Vrugt (2008) biases the IAT statistics as it increases
+autocorrelation times per chain.
+
+
+
+
+                                              54
+Figure N.18: Traceplots (1 out of 7) of the 200 DE-MCMC chains for selected parameters: baseline
+model.
+
+
+
+
+Note: The left panel shows a histogram of the parameter distribution. The right displays the trace of
+each of the chains over time.
+
+
+
+
+Figure N.19: Traceplots (2 out of 7) of the 200 DE-MCMC chains for selected parameters: baseline
+model.
+
+
+
+
+Note: The left panel shows a histogram of the parameter distribution. The right displays the trace of
+each of the chains over time.
+
+
+
+
+                                                 55
+Figure N.20: Traceplots (3 out of 7) of the 200 DE-MCMC chains for selected parameters: baseline
+model.
+
+
+
+
+Note: The left panel shows a histogram of the parameter distribution. The right displays the trace of
+each of the chains over time.
+
+
+
+
+Figure N.21: Traceplots (4 out of 7) of the 200 DE-MCMC chains for selected parameters: baseline
+model.
+
+
+
+
+Note: The left panel shows a histogram of the parameter distribution. The right displays the trace of
+each of the chains over time.
+
+
+
+
+                                                 56
+Figure N.22: Traceplots (5 out of 7) of the 200 DE-MCMC chains for selected parameters: baseline
+model.
+
+
+
+
+Note: The left panel shows a histogram of the parameter distribution. The right displays the trace of
+each of the chains over time.
+
+
+
+
+Figure N.23: Traceplots (6 out of 7) of the 200 DE-MCMC chains for selected parameters: baseline
+model.
+
+
+
+
+Note: The left panel shows a histogram of the parameter distribution. The right displays the trace of
+each of the chains over time.
+
+
+
+
+                                                 57
+Figure N.24: Traceplots (7 out of 7) of the 200 DE-MCMC chains for selected parameters: baseline
+model.
+
+
+
+
+Note: The left panel shows a histogram of the parameter distribution. The right displays the trace of
+each of the chains over time.
+
+
+
+
+                                                 58
+References
+Boehl, Gregor and Felix Strobel, “US business cycle dynamics at the zero lower bound,” Bundesbank
+  Discussion Papers 65/2020, Deutsche Bundesbank 2020.
+Bohn, Henning, “The behaviour of US public debt and deficits,” The Quarterly Journal of Economics,
+  1998, 117 (4), 949–963.
+Carlstrom, Charles T., Timothy S. Fuerst, and Matthias Paustian, “Targeting Long Rates in
+  a Model with Segmented Markets,” American Economic Journal: Macroeconomics, January 2017, 9
+  (1), 205–42.
+Chen, Han, Vasco Cúrdia, and Andrea Ferrero, “The Macroeconomic Effects of Large-scale Asset
+  Purchase Programmes,” The Economic Journal, 2012, 122 (564), F289–F315.
+Dedola, Luca, Peter Karadi, and Giovanni Lombardo, “Global implications of national uncon-
+  ventional policies,” Journal of Monetary Economics, 2013, 60 (1), 66–85.
+Di Maggio, Marco, Amir Kermani, and Christopher J Palmer, “How quantitative easing works:
+  Evidence on the refinancing channel,” The Review of Economic Studies, 2020, 87 (3), 1498–1528.
+Doniger, Cynthia, James Hebden, Luke Pettit, and Arsenios Skaperdas, “Substitutability of
+  Monetary Policy Instruments,” FED Notes, 2019, (2019-07), 17.
+Eberly, Janice, James H Stock, and Jonathan H Wright, “The Federal Reserve’s Current Frame-
+  work for Monetary Policy: A Review and Assessment,” NBER Working Paper No 26002, 2019.
+Edge, Rochelle M, Refet S Gürkaynak, and Burçin Kisacikoglu, “Judging the DSGE model by
+  its forecast,” mimeo, 2013.
+Ellison, Martin and Andreas Tischbirek, “Unconventional government debt purchases as a supple-
+  ment to conventional monetary policy,” Journal of Economic Dynamics and Control, 2014, 43 (C),
+  199–217.
+Galı́, Jordi, “The effects of a money-financed fiscal stimulus,” Journal of Monetary Economics, 2019.
+Gelain, Paolo and Pelin Ilbas, “Monetary and macroprudential policies in an estimated model with
+  financial intermediation,” Journal of Economic Dynamics and Control, 2017, 78, 164–189.
+Gertler, Mark and Peter Karadi, “A model of unconventional monetary policy,” Journal of Mone-
+  tary Economics, 2011, 58 (1), 17–34.
+    and     , “QE 1 vs. 2 vs. 3. . . : A Framework for Analyzing Large-Scale Asset Purchases as a
+  Monetary Policy Tool,” International Journal of Central Banking, January 2013, 9 (1), 5–53.
+Gilchrist, Simon and Egon Zakrajšek, “Credit Spreads and Business Cycle Fluctuations,” American
+  Economic Review, June 2012, 102 (4), 1692–1720.
+Goodman, Jonathan and Jonathan Weare, “Ensemble samplers with affine invariance,” Commu-
+  nications in applied mathematics and computational science, 2010, 5 (1), 65–80.
+Gust, Christopher, Edward Herbst, David López-Salido, and Matthew E Smith, “The em-
+  pirical implications of the interest-rate lower bound,” American Economic Review, 2017, 107 (7),
+  1971–2006.
+Hansen, Nikolaus, Sibylle D Müller, and Petros Koumoutsakos, “Reducing the time complexity
+  of the derandomized evolution strategy with covariance matrix adaptation (CMA-ES),” Evolutionary
+  computation, 2003, 11 (1), 1–18.
+Justiniano, Alejandro, Giorgio Primiceri, and Andrea Tambalotti, “Investment Shocks and
+  the Relative Price of Investment,” Review of Economic Dynamics, January 2011, 14 (1), 101–121.
+Kaplan, Greg, Giovanni L. Violante, and Justin Weidner, “The Wealthy Hand-to-Mouth,”
+  Working Paper 20073, National Bureau of Economic Research 2014.
+Kiley, Michael T, “Quantitative easing and the ‘new Normal’ in monetary policy,” The Manchester
+  School, 2018, 86, 21–49.
+Kimball, Miles S, “The quantitative analytics of the basic neomonetarist model,” Journal of Money,
+  Credit and Banking, 1995, 27 (4), 1241–1277.
+Krippner, Leo, “Measuring the stance of monetary policy in zero lower bound environments,” Eco-
+  nomics Letters, 2013, 118 (1), 135–138.
+Kulish, Mariano, James Morley, and Tim Robinson, “Estimating DSGE models with zero interest
+  rate policy,” Journal of Monetary Economics, 2017, 88, 35 – 49.
+Sims, Eric and Jing Cynthia Wu, “Evaluating central banks’ tool kit: Past, present, and future,”
+  Journal of Monetary Economics, 2021, 118, 135–160.
+Smets, Frank and Raf Wouters, “Shocks and frictions in US business cycles: A Bayesian DSGE
+  approach,” American Economic Review, 2007, 97 (3), 586–606.
+Taylor, John B, “Housing and monetary policy,” Working Paper No. 13682, National Bureau of
+  Economic Research 2007.
+                                                 59
+ter Braak, Cajo JF, “A Markov Chain Monte Carlo version of the genetic algorithm Differential
+  Evolution: easy Bayesian computing for real parameter spaces,” Statistics and Computing, 2006, 16
+  (3), 239–249.
+   and Jasper A Vrugt, “Differential evolution Markov chain with snooker updater and fewer chains,”
+  Statistics and Computing, 2008, 18 (4), 435–446.
+Woodford, Michael, “Public Debt and the Price Level,” mimeo, 1998.
+  , “Fiscal requirements of price stability,” Journal of Money, Credit and Banking, 2001, 33, 669–728.
+Wu, Jing Cynthia and Fan Dora Xia, “Measuring the Macroeconomic Impact of Monetary Policy
+  at the Zero Lower Bound,” Journal of Money, Credit and Banking, 2016, 48 (2-3), 253–291.
+
+
+
+
+                                                 60
+

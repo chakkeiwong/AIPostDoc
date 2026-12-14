@@ -1,0 +1,750 @@
+\chapter{Errors, Ambiguities, and Missing Model Specifications}
+
+\wherebox{The report has now explained the machine well enough to say what is
+wrong with the public object. This chapter gathers those findings in one place.
+It is not a verdict-by-spreadsheet. Each section reminds the reader what the
+problem is, explains why it changes the calculation or its interpretation, and
+points to the derivation and evidence where the claim can be checked.}
+
+The word \emph{error} needs some discipline. The examination found four different
+kinds of problem:
+
+\begin{enumerate}
+\item a relation or experiment that is \emph{wrong relative to its stated
+target}, because the object calculated differs from the object claimed;
+\item a consequential ambiguity or source--code conflict that admits more than
+one model;
+\item a missing model specification or closure without which the printed equations do not
+define a unique executable object; and
+\item a validation gap, where an output is reproducible but the stronger
+structural, posterior, or same-object claim has not been established.
+\end{enumerate}
+
+These classes must not be collapsed. Calling every ambiguity a typo would
+overstate the evidence. Calling every demonstrated mismatch ``just a caveat''
+would understate it. The useful question is always the same: what mathematical
+object does the paper or program actually calculate, and is it the object that
+the accompanying sentence says it calculates?
+
+The chapter follows the QE mechanism rather than the order in which the
+problems happened to be discovered.
+It begins with the physical capital clock, moves backward to the bank valuation
+that prices that capital, then follows policy and liquidity into the executable
+model and the data.  Only after the economic object is fixed does it turn to
+the code that generated or evaluated numerical evidence.  The final section
+asks which strong interpretations remain unsupported.  This order matters: a
+software symptom is otherwise too easily blamed on a sampler when the object
+being sampled was never uniquely defined.
+
+\gentleaside{A model can survive a typo. It cannot survive allowing the typo,
+the level equation, and the code to define three different economies while all
+three continue to answer to the same name.}
+
+\section{Errors That Change the Physical Capital Clock}
+
+\subsection{The investment shock has two incompatible normalizations}
+
+\subsubsection{What the problem is}
+
+The BGS capital law and a retained Smets--Wouters comparator attach different
+coefficients to the investment-specific disturbance. In the BGS reading,
+equation~\eqref{eq:reader-branch-investment-bgs} contains the factor
+$(1+\beta)\gamma^2S''$. In the comparator,
+equation~\eqref{eq:reader-branch-investment-sw} omits $(1+\beta)$. Their
+difference is not hidden:
+\begin{equation}
+k^A_t-k^B_t
+=\left(1-\frac{1-\delta}{\gamma}\right)
+\beta\gamma^2S''v_{i,t}.
+\label{eq:audit-summary-investment-difference}
+\end{equation}
+
+The source convention can be coherent if $v_{i,t}$ denotes the shock already
+scaled into the divided investment equation. The primitive-efficiency
+convention can also be coherent if the symbol denotes the technology multiplier
+before that scaling. What is not coherent is to define the shock under one
+convention and apply the coefficient from the other.
+
+\subsubsection{Why it is an error rather than harmless notation}
+
+The disputed term enters a physical stock. In the worked unit check from
+Chapter 12, $\beta=.99$, $\gamma=1$, $\delta=.025$, $S''=1$, and
+$v_{i,t}=.10$ produce a capital contribution of $0.004975$ under the BGS
+normalization and $0.0025$ under the comparator. The $0.002475$ difference then
+moves future capital services, the rental payoff, Tobin's $q$, and the bank's
+capital shadow value. A double-scaled or under-scaled implementation is wrong
+relative to either coherent target.
+
+\subsubsection{Where the full derivation is}
+
+Part II, Chapter 4, ``Why a lower required capital return raises investment,''
+derives the current and expected-future adjustment-cost terms before solving
+for investment. The next section, ``Investment is not productive capital yet,''
+keeps the shock coefficient visible in the capital law. Part II, Chapter 6,
+derives the primitive-to-reported shock normalization in the Smets--Wouters
+backbone. Part IV, Chapter 12, ``Branch Three,'' states both BGS candidates and
+propagates their difference.
+
+\subsection{Installed capital and current capital services are different dates}
+
+\subsubsection{What the problem is}
+
+The word \emph{capital} hides two objects. Installed physical capital $k^p_t$
+is the stock after date-$t$ investment has been installed. Current production
+uses effective services $k^s_t=U_tk^p_{t-1}$ from the inherited stock. A claim
+bought at the end of $t-1$ therefore earns the date-$t$ payoff
+\begin{equation}
+R^k_tQ_{t-1}=MC_tMPK_t+(1-\delta)Q_t,
+\label{eq:audit-summary-capital-payoff}
+\end{equation}
+where the marginal product is produced with current services, not with the
+end-of-period stock that investment is still creating.
+
+\subsubsection{Why the distinction changes the model}
+
+Using $k^p_t$ directly in current production lets a newly installed machine
+produce before installation is complete. It changes the marginal product in
+the capital payoff, the household direct-holding FOC, the bank capital-shadow
+equation, and the timing of the $q\to I\to K\to MC\to\pi$ chain. This is not a
+surviving candidate branch: a row that violates the declared level payoff is
+wrong relative to that target.
+
+\subsubsection{Where the full derivation is}
+
+The physical timeline, utilization FOC, and limiting cases are in Part II,
+Chapter 4, ``Investment is not productive capital yet.'' The canonical
+Smets--Wouters capital-service and capital-law derivations are in Part II,
+Chapter 6. The BGS level payoff and linear return guard are in Part IV,
+Chapter 12, ``A Timing Guard For The Capital Return,'' equations
+\eqref{eq:reader-branch-capital-level}--\eqref{eq:reader-branch-capital-linear}.
+
+\section{Errors and Ambiguities in Bank Valuation}
+
+\subsection{The C.75 intermediary discount factor has a sign and timing conflict}
+
+\subsubsection{What the problem is}
+
+The intermediary discount factor performs two jobs. The household multiplier
+ratio values resources across dates; the continuation factor values a unit
+that arrives as bank net worth. The level product is
+\begin{equation}
+\Omega_t=M_tH_t,
+\qquad
+M_t=\frac{\Lambda_t}{\Lambda_{t-1}},
+\qquad
+H_t=(1-\theta)+\theta(1+\mu_t)\nu_{n,t}.
+\label{eq:audit-summary-c75-product}
+\end{equation}
+The product-rule expansion in equation~\eqref{eq:reader-branch-sdf-product} is
+not the disputed step. The conflict begins when $\widehat M_t$ is translated
+into a dated deposit-return movement. The ordinary denominator logic gives
+\begin{equation}
+\widehat M_t=-r^d_{t-1},
+\label{eq:audit-summary-c75-minus}
+\end{equation}
+while the printed linear C.75 row carries a positive lagged deposit-return term.
+
+\subsubsection{Why the sign and date matter}
+
+Under the two readings, the same positive deposit-return deviation pushes the
+reported bank discount factor in opposite directions. That discount factor
+then enters the values of capital claims, government bonds, and internal funds.
+Changing the date is equally consequential: a lagged deposit return is known
+when old-bank net worth is realized; a current return is a current equilibrium
+object. A candidate cannot flip a sign in C.75 and leave C.72--C.74 and the
+net-worth law unchanged.
+
+The derivation favors the conventional negative log-discounting sign, but the
+published positive row remains genuine source evidence. The report therefore
+classifies C.75 as a consequential source ambiguity, not as a proven author
+typo.
+
+\subsubsection{Where the full derivation is}
+
+Part IV, Chapter 12, ``Branch One,'' derives the level product, its first-order
+expansion, both signs, and the derivatives of the first shadow-value receivers.
+The complete source foundation is in Part II, Chapter 5: banker value,
+survival weights, the envelope step, the augmented bank discount factor, and
+the spread FOCs are derived in sequence. The applied net-worth substitution is
+also displayed in Part IV, Chapter 11, equations
+\eqref{eq:reader-bgs-deposit-substitution}--
+\eqref{eq:reader-bgs-networth-substitution}.
+
+\subsection{The C.77 entrant asset base conflicts with a total-asset code reading}
+
+\subsubsection{What the problem is}
+
+The printed new-bank row capitalizes entrants from assets previously held by
+banks. In the report's notation, that is equation
+\eqref{eq:reader-branch-entrant-bank-assets}. A comparator uses total
+economy-wide capital and bonds, equation
+\eqref{eq:reader-branch-entrant-total-assets}. Subtracting the two rows yields
+equation~\eqref{eq:reader-branch-entrant-difference}: the difference is the
+value of assets held by households and the central bank.
+
+\subsubsection{Why a subscript changes QE persistence}
+
+Under a fixed-price QE holder swap, total assets can remain $170$ while
+bank-held assets fall from $100$ to $80$. With $\omega/\gamma=.1$, entrant net
+worth remains $17$ under the total-asset reading but falls from $10$ to $8$
+under the bank-held reading. Entrant net worth feeds aggregate bank net worth,
+which determines future pledgeable capacity. The total-asset comparator is
+therefore a different transition law, not an abbreviation of the printed row.
+
+\subsubsection{Where the full derivation is}
+
+Part IV, Chapter 12, ``Branch Two,'' gives the two equations, the market-clearing
+subtraction, and the numerical holder-swap example. The annotated aggregation
+and entrant-net-worth derivations are in the detailed BGS source-led layer.
+The correct direct verdict is: the printed appendix supports the bank-held
+reading; any total-asset implementation must be labelled as a comparator model.
+
+\subsection{The C.79 long-bond row has a sign and coefficient-name conflict}
+
+\subsubsection{What the problem is}
+
+The level payoff is the safest anchor:
+\begin{equation}
+R^b_t=\frac{\xi+\kappa_bQ^b_t}{Q^b_{t-1}}.
+\label{eq:audit-summary-c79-level}
+\end{equation}
+Linearizing it gives equation~\eqref{eq:reader-branch-bond-linear}, with the
+lagged acquisition price and current continuation price carrying their natural
+signs. The printed linear row instead has a sign boundary and a coefficient
+name that collides with fiscal tax-feedback notation. The code witness uses a
+positive current-price coefficient consistent with the level payoff.
+
+\subsubsection{Why the error cannot be repaired in one row}
+
+The bond return is received by the bank bond-shadow equation, the observed
+capital-minus-bond spread, and the fiscal budget. A change in $r^b_t$ must reach
+all three. Accidentally using the fiscal feedback coefficient as the bond-price
+coefficient is wrong relative to the level bond target; changing only the
+fiscal row leaves an internally inconsistent candidate.
+
+\subsubsection{Where the full derivation is}
+
+Part IV, Chapter 12, ``Boundary Four,'' derives the level and linear forms and
+then displays the first two receivers in
+equation~\eqref{eq:reader-branch-bond-receivers}. The complete source-led
+C.79 diagnostic additionally carries the difference through fiscal accounting.
+Until the rendered source notation and code naming are reconciled, the report
+keeps the printed row as a source boundary rather than silently correcting it.
+
+\section{Liquidity and Policy-Unit Errors}
+
+\subsection{A zero-steady-state liquidity stock cannot be logged}
+
+\subsubsection{What the problem is}
+
+Emergency liquidity has zero steady state. Its bank-equation object is therefore
+an absolute level deviation:
+\begin{equation}
+L^q_t-L^q=L^q_t\quad\hbox{when }L^q=0.
+\label{eq:audit-summary-liquidity-level}
+\end{equation}
+The observed policy series may instead be GDP-scaled,
+$\widetilde L_t=L^q_t/(P_tY_t)$. The two are connected by a measurement
+conversion; $\widetilde L_t$ is not the logarithm of a zero baseline.
+
+\subsubsection{Why this is a domain and unit error}
+
+The logarithm of zero is undefined. Substituting the GDP-scaled observable
+directly into the level bank constraint also changes units. The resulting
+residual in equation~\eqref{eq:reader-branch-liquidity-residual} moves both
+current capacity and lagged retained earnings through
+equation~\eqref{eq:reader-branch-liquidity-receivers}. This is a demonstrated
+unit failure, not a surviving economic branch.
+
+\subsubsection{Where the full derivation is}
+
+Part IV, Chapter 12, ``Boundary Five,'' gives the level object, measurement
+conversion, unit residual, and downstream receivers. The source-led liquidity
+chapter derives the same boundary from C.71, C.81, and C.96.
+
+\subsection{Setting one liquidity coefficient to zero does not remove liquidity}
+
+\subsubsection{What the problem is}
+
+Liquidity enters the balance sheet, incentive constraint, continuation shadow
+value, old-bank retained earnings, state process, and observation equation.
+The steady-state shadow value is
+\begin{equation}
+\nu_L=
+\frac{\beta\theta\rho_{cbl}(\mu\lambda_L+\Omega R)}
+{1-\beta\theta\rho_{cbl}(1+\mu)}.
+\label{eq:audit-summary-liquidity-shadow}
+\end{equation}
+This formula follows by collecting $\nu_L$ in the fixed-point relation
+\begin{equation}
+\nu_L=\beta\theta\rho_{cbl}
+\left[(1+\mu)\nu_L+\mu\lambda_L+\Omega R\right].
+\label{eq:audit-summary-liquidity-fixed-point}
+\end{equation}
+
+\subsubsection{Why the labelled knob is not a master switch}
+
+Setting the direct coefficient $\lambda_L$ to zero does not automatically set
+$\nu_L$ to zero when persistence and the retained-value term remain active.
+Nor does it remove the lagged liquidity cash flow from old-bank net worth.
+A numerical covariance repair may let the sampler factorize a matrix, but it
+cannot decide which of these economic channels belongs in a no-liquidity
+counterfactual.
+
+\subsubsection{Where the full derivation is}
+
+The closed-form shadow value and local derivatives are in Part IV, Chapter 12,
+``Boundary Five.'' The intervention interpretation is in Part IV, Chapter 13,
+``Active Liquidity Remains A Model Question.'' The applied balance-sheet and
+net-worth equations are in Part IV, Chapter 11. A full active-liquidity claim
+requires one source-backed specification across all six receivers.
+
+\subsection{Notional, actual, and observed policy rates cannot be substituted}
+
+\subsubsection{What the problem is}
+
+The notional rate $r^s_t$ records what the normal policy rule wants. The actual
+rate $r^n_t$ is the constrained traded instrument. The observed federal-funds
+series measures the actual instrument plus its steady-state level. At the lower
+bound,
+\begin{equation}
+r^n_t=\max\{0,r^s_t\},
+\qquad
+r^d_t=r^n_t-E_t\pi_{t+1}+v_{u,t}.
+\label{eq:audit-summary-rate-roles}
+\end{equation}
+
+\subsubsection{Why substitution breaks either choices or the regime test}
+
+Using $r^s_t$ in household and bank pricing lets agents trade at an infeasible
+negative instrument rate. Using $r^n_t$ in the regime selector erases the
+negative notional distance that tells the solver the bound should bind. The
+same symbol cannot perform both jobs.
+
+\subsubsection{Where the full derivation is}
+
+The path logic and inequality verification are in Part III, Chapters 7--8.
+The applied BGS bridge is in Part IV, Chapter 11, ``Two Interest Rates With Two
+Different Jobs.'' The observed-rate mapping is displayed in
+equation~\eqref{eq:reader-bgs-ffr}.
+
+\section{Missing Specifications in the Published Paper}
+
+\subsection{Appendix C is not a self-executing model}
+
+\subsubsection{What is missing}
+
+The printed C.1--C.96 rows are substantial, but they do not close every object
+used by the estimated and counterfactual systems. The reconstruction still
+needs flexible-output definitions, spread and leverage helpers, observables,
+steady-state formulas, shock conventions, and lower-bound solution machinery.
+
+\subsubsection{Why the missing rows matter}
+
+These objects decide how the policy rule forms an output gap, how structural
+variables become data, how parameters map into steady-state coefficients, and
+how a proposed lower-bound path is accepted or rejected. A reader cannot type
+Appendix C alone into Dynare and obtain one unique BGS replication. The correct
+classification is \emph{underclosed executable target}, not ``the paper contains
+no model.''
+
+\subsubsection{Where the closure map is}
+
+Part IV, Chapter 12, ``The Candidate Family Is Small,'' states that every
+candidate requires the post-C.96 closure. The complete source-led section
+``Post-C.96: missing full-system commitments'' is retained in the Technical
+Evidence Archive. The notation and equation-family maps at the end of the
+archive identify the missing receiver families.
+
+\subsection{Appendix I--L lack complete same-object public routes}
+
+\subsubsection{What the gap is}
+
+The public package does not contain the variant-specific model, sample,
+posterior, and plotting objects required for exact same-object replication of
+Appendices I--L. Package-local seeds and ranked reconstructions exist, but a
+finite candidate is not the same object as the author's variant posterior and
+output surface.
+
+\subsubsection{Why the four appendices must remain separate}
+
+Appendix I changes endogenous QE, Appendix J changes the sample endpoint,
+Appendix K extends the sample, and Appendix L adds borrowing households. Their
+missing specifications are different. In particular, Appendix J has a text-versus-
+caption endpoint tension; Appendix K is runnable but ridge-like; Appendix L
+still lacks closed private-loan, aggregation, debt-stabilizer, and measurement
+definitions. One baseline replay cannot establish all four.
+
+\subsubsection{Where the reconstructions are}
+
+Part V, Chapter 18, ``Best-available reconstruction of Appendices I--L,'' gives
+the strongest current result and the evidence that would overturn each
+boundary. The full published-object dossier and generated figures are retained
+in the Technical Supplement.
+
+\subsection{The captured sampler does not match the appendix description}
+
+\subsubsection{What the discrepancy is}
+
+The captured sampler has shape $4500\times199\times54$, while the appendix
+describes 5,000 samples and 200 chains. The captured object exactly reproduces
+the printed table summaries through the author route, but it is not identical
+to the textual sampler description.
+
+\subsubsection{Why exact table arithmetic does not establish posterior convergence}
+
+An exact summary of the captured draws proves that the table can be reached
+from those draws. It does not prove that the chains adequately explored a
+stationary posterior, especially when conservative split-chain diagnostics are
+adverse and ridge-start chains remain separated. The portfolio-adjustment-cost
+mean lying outside its reported interval is reproduced by the same author
+summary route; it is therefore not removed by gaining access to the sampler.
+
+\subsubsection{Where the evidence is}
+
+Part V, Chapter 18, ``The posterior has a ridge, not a single clean summit,''
+reports the stored dimensions, ridge starts, and convergence boundary. The
+published-table and sampler evidence is expanded in the Technical Evidence
+Archive.
+
+\subsection{A reproduced table or graph is not automatically a regenerated structural result}
+
+\subsubsection{What the public-object routes establish}
+
+The captured sampler reproduces the compared rows of Tables 1--2 and Appendix
+Table D.1 at printed precision.  Figure 1 has a local data-and-plotting route;
+Figures 2--3 reproduce the six-panel public counterfactual; Figures 4--5 have
+author-style prior/posterior draw routes.  These are positive results.  They
+rule out several mundane explanations, such as an inaccessible summary routine
+or a simple transcription error in the printed table.
+
+\subsubsection{Why the object class still matters}
+
+Four achievements must remain separate.  Exact table arithmetic asks whether a
+stored sampler maps to printed numbers.  A graph route asks whether declared
+data or draws map to the published visual construction.  Stored-output replay
+asks whether the released numerical path contains the headline magnitudes.
+Independent structural regeneration asks whether a closed model, posterior
+object, initial state, shock sequence, and accepted lower-bound solution produce
+the same result.  Success at an earlier rung does not silently supply the
+missing objects at a later rung.
+
+This is why Figures 2--3 inherit the exact-regime boundary even though their
+public plotting route works, and why Figures 4--5 do not by themselves
+establish posterior convergence.  A graph can faithfully draw the object it was given;
+it cannot testify that the object was generated by the claimed structural
+experiment.
+
+\subsubsection{Where the object-by-object classification is}
+
+Part V, Chapter 18, ``The published tables and figures are not all the same
+object,'' narrates the table, graph, headline, and likelihood routes before
+comparing their remaining scientific questions.  The exact row counts, draw
+routes, graph comparisons, and the limits specific to each figure are given in
+the Technical Supplement.
+
+\section{Errors and Alignment Gaps in the pydsge-Based Reconstruction Code}
+
+The ownership boundary is important.  The first two bugs below occurred in the
+local synthetic-data and evaluation harness built around pydsge.  They are not,
+by themselves, defects in the upstream pydsge package.  The stale root guard was
+also local reconstruction code.  By contrast, the finite lower-bound fallback
+is behavior of the inspected solver route, but returning a fallback is not an
+error unless the result is represented as exact without the required test or
+bound.  This section assigns each problem to the narrowest code object supported
+by the evidence.
+
+\subsection{The shock-name lookup invalidated the first known-truth experiment}
+
+\subsubsection{What the bug was}
+
+The synthetic generator searched for shock names such as \code{e_i} in a
+parameter list whose standard-deviation entries were named \code{sig_i}. The
+failed lookup invoked a fallback scale. The generated data therefore did not
+use the standard deviations attributed to them by the experiment.
+
+\subsubsection{Why the conclusion was wrong relative to its target}
+
+A known-truth experiment asks whether the evaluator recovers or correctly
+scores the parameter that generated the data. Once the lookup substituted a
+fallback value, the claimed truth vector and the data-generating object were
+different. The early comparison was useful for debugging the generator, but it
+was not clean known-truth evidence and cannot be retained as a scientific
+recovery result.
+
+\subsubsection{Where the repair is documented}
+
+Part V, Chapter 17, ``A generated-data experiment and two instructive failures,''
+states the mismatch and the corrected map. The longer chronological diagnosis
+is retained under ``Synthetic Checks'' in the Technical Supplement.
+
+\subsection{The generated shock scale and declared truth vector disagreed}
+
+\subsubsection{What the second bug was}
+
+The corrected generator produced residuals at $0.15\sigma_j$, but the
+likelihood comparison initially declared the truth vector with full
+$\sigma_j$. The evaluator was asked to recover a data-generating process that
+had not generated the data.
+
+\subsubsection{What changed after repair}
+
+After the truth vector was repaired to use $0.15\sigma_j$, the scale-consistent
+truth dominated the misdeclared full-scale truth on the tested samples, and
+pydsge and Dynare agreed closely on the same generated likelihood object. This
+repairs the target mismatch. It does not promote a low-amplitude test to
+full-amplitude validation: larger shocks can still fail in the package-local
+simulator, and the result belongs to the restricted candidate surface.
+
+\subsubsection{Where the full comparison is}
+
+The current scientific result is summarized in Part V, Chapter 17, ending at
+equation~\eqref{eq:reader-p5-synthetic-parity}. The sequence of the invalid and
+repaired data-generating specifications is preserved in the detailed computational layer.
+
+\subsection{Measurement covariance and prior accounting were not always matched}
+
+\subsubsection{What the comparison error was}
+
+Two programs can use the same transition equations and still assign different
+scores if their measurement covariance, sample window, parameter order,
+transforms, or prior normalization differ. Some early comparisons mixed these
+objects. A posterior-kernel difference was then at risk of being misread as a
+likelihood or structural-equation difference.
+
+\subsubsection{What the matched decomposition establishes}
+
+For the declared restricted raw-mode model, the likelihood residual is about
+$0.0535$ log units while most of the posterior-kernel difference comes from
+prior accounting. On repaired generated data, matched covariance and scale
+produce numerical likelihood parity. These are implementation-identity results
+for a declared model, not evidence that the model is uniquely BGS.
+
+\subsubsection{Where the derivation and evidence are}
+
+Part V, Chapter 17, ``From economic equations to observations,'' derives the
+conditional likelihood and distinguishes measurement from predictive state
+uncertainty. ``The restricted matched-model experiment'' then decomposes
+likelihood and prior differences. The six-object comparison immediately
+before it lists the remaining interface requirements.
+
+\subsection{A stale default argument enforced an obsolete root-distance restriction}
+
+\subsubsection{What the bug was}
+
+One Appendix K preflight appeared to show that no finite candidate could remain
+near the published roots of the bond- and capital-purchase processes.  The
+failure did not come from the likelihood or from the source equations.  A
+Python default argument had captured an older root-gap guard and continued to
+apply it after the active guard policy had changed.  The displayed configuration
+and the predicate actually executed were therefore different.
+
+\subsubsection{Why it changed the scientific classification}
+
+A source-root restriction decides whether a candidate is allowed to remain
+close to the published policy-process dynamics.  A stale predicate can falsely classify
+an executable source-near candidate as impossible.  After the default-argument
+bug was repaired, finite source-root-projected Appendix K candidates existed and
+the posterior kernel improved substantially.  The repair did not make Appendix
+K sampler-ready: the final cloud remained locally improvable, with active
+liquidity and persistence directions.  It changed the verdict from
+``mechanically blocked by the guard'' to ``finite but scientifically
+pre-sampler.''
+
+\subsubsection{Where the repair and remaining gap are}
+
+The technical supplement records the source-anchor preflight, the stale
+default-argument diagnosis, the rerun, and the resulting local-cloud evidence in
+the Appendix K reconstruction sequence.  Part V, Chapter 18, ``Best-available
+reconstruction of Appendices I--L,'' gives the substantive conclusion: a real
+package-local reconstruction exists, but no same-object Appendix K posterior or
+figure route has been established.
+
+\subsection{Derived parameters must be recomputed in both implementations}
+
+\subsubsection{What the mismatch is}
+
+pydsge can recompute steady-state ratios and other derived quantities through a
+dynamic parameter function when a primitive parameter changes.  An early
+Dynare bridge risked treating some of those quantities as fixed numbers.  At the
+calibration point the two programs could agree; away from it, pydsge would move
+both the primitive parameter and its derived coefficients while the bridge
+would move only the primitive parameter.
+
+\subsubsection{Why point agreement cannot repair this mismatch}
+
+Suppose a derived coefficient is $d=f(\theta)$.  The derivative of the target
+likelihood is
+\begin{equation}
+\frac{d\ell}{d\theta}
+=\frac{\partial\ell}{\partial\theta}
++\frac{\partial\ell}{\partial d}f'(\theta).
+\label{eq:audit-summary-derived-parameter-chain}
+\end{equation}
+A bridge that freezes $d$ computes only the first term.  It is wrong relative
+to a claim of evaluating the same parameter-dependent model even if the two
+likelihood values coincide where $d=f(\theta)$ was first calibrated.  This is
+one reason covariance and local-curvature comparisons can disagree after a
+successful selected-point replay.
+
+\subsubsection{Where the software mapping is explained}
+
+The detailed pydsge and Dynare implementation chapters in the Technical
+Evidence Archive identify the dynamic-parameter recomputation boundary and the
+covariance directions in which it matters.  Part V, Chapter 17, ``Six objects
+that must be held fixed,'' states the reader-facing rule: parameter transforms,
+derived-parameter maps, priors, and measurement covariance belong to the object
+being compared, not to optional software housekeeping.
+
+\subsection{Historical compatibility failures were not economic failures}
+
+\subsubsection{What failed}
+
+Some historical serialized pydsge objects did not load cleanly in a modern
+Python environment. Local compatibility shims were needed to restore the old
+object and dependency conventions.
+
+\subsubsection{Why this is not a paper verdict}
+
+Restoring serialization meaning changes the connector, not the economic
+equations. Conversely, making a file load does not validate its sign, timing,
+units, or regime path. The report therefore records compatibility repairs as
+runtime evidence and keeps them separate from model repairs.
+
+\subsubsection{Where the environment boundary is}
+
+Part V, Chapter 17, ``Six objects that must be held fixed,'' explains the
+difference between a connector repair and a model change. The historical
+environment and implementation instructions are in the Technical Evidence
+Archive.
+
+\subsection{Initial states and residual shocks were a closed alignment gap}
+
+\subsubsection{What had not initially been demonstrated}
+
+The full-path pydsge--Dynare comparison begins from a nonzero filtered state and
+adds dated residual shocks.  Before the declaration-order map was checked, a
+path difference could have been caused by permuting an initial-state entry,
+dropping a lagged state, or scaling a shock differently rather than by the
+lower-bound solution itself.
+
+\subsubsection{What the later audit established}
+
+The later input comparison mapped all pydsge initial-state entries into Dynare
+declaration order, set the resulting vector before the OccBin solver, and
+matched the residual shocks to the generated Dynare surprise shocks.  That
+closes the initial-state and shock-unit objection for the tested path.  It is
+not an error finding against pydsge; it is a formerly missing comparison
+specification that was supplied.
+
+\subsubsection{Why it remains useful in the error chapter}
+
+Closing an alternative explanation makes the surviving failure sharper.  The
+full-path divergence can no longer be dismissed as an unmapped starting state
+or shock unit.  Part V, Chapter 18, ``The exact lower-bound test fails,'' gives
+the reader-facing prefix-versus-full-path comparison; the declaration-order and
+shock-vector evidence is retained in the detailed computational layer.
+
+\section{Validation Gaps That Limit the Strong Numerical Reading}
+
+\subsection{The posterior has a live identification ridge}
+
+\subsubsection{What the evidence shows}
+
+Separated starts on negative, central, and positive portions of the ridge end
+with approximate ridge medians $-0.099$, $-0.004$, and $0.099$, about $8.28$
+pooled standard deviations apart, while retaining comparable high-posterior
+points. The largest reported split diagnostic is about $13.22$.
+
+\subsubsection{Why this is not merely a request for a longer chain}
+
+Along the ridge, persistent bank amplification and shock variances can trade
+off while fitting similar observations. A longer undirected chain may travel
+farther without telling us which mechanism produced the historical episode.
+The gap is discriminating identification and posterior exploration, not simply
+runtime patience. This is not classified as a pydsge bug.
+
+\subsubsection{Where the argument is}
+
+Part V, Chapter 18, ``The posterior has a ridge, not a single clean summit,''
+begins with the toy observational-equivalence equation and then interprets the
+sampler diagnostics as a mechanism-attribution problem.
+
+\subsection{The public replay does not validate an exact lower-bound equilibrium}
+
+\subsubsection{What is positively reproduced}
+
+The released author-output route reproduces annual inflation of
+$-0.8965292$ percentage point, investment of $+7.9447026$ percent, and
+consumption of $-1.1551950$ percent. The three-sign mystery is genuinely in the
+released numerical object.
+
+\subsubsection{What fails}
+
+The official masks return pydsge OBC flag 1 rather than exact acceptance. A
+wider $(l,k)=(6,64)$ search still leaves flagged rows. The independent scan of
+74 binding-dominated exported events finds zero exact accepted candidates, and
+replaying the events reproduces the runtime selector inputs and decisions. A
+timing-aware Dynare/OccBin comparator aligns on the standard prefix but differs
+materially on the full periodic-cycle path.
+
+The code is allowed to return a finite fallback path. The error would be to call
+that fallback an independently validated exact equilibrium without an accepted
+spell or a quantitative same-object approximation bound. The headline extrema
+are close to failed dates, so remoteness does not rescue the effect sizes.
+
+\subsubsection{Where the exact tests are}
+
+The regime mathematics is derived in Part III, Chapters 7--8. Part V,
+Chapter 18, ``The exact lower-bound test fails,'' takes the reader through the
+successive rescue hypotheses, event replay, wider search, and path differences.
+The full event and comparator record is in the Technical Supplement.
+
+\subsection{Cross-software agreement is narrower than model validation}
+
+\subsubsection{What agreement establishes}
+
+The active-lambda paper-shadow candidate has bounded multipoint
+pydsge--Dynare likelihood support. That makes a one-codebase implementation
+quirk less plausible for the declared model. It also shows that the restricted
+candidate is a real computational object rather than a prose-only reconstruction.
+
+\subsubsection{What agreement cannot establish}
+
+Both programs were deliberately given the same equations, branch choices,
+data, parameter point, and lower-bound rule. Agreement cannot select those
+choices as the unique full-BGS model. Two instruments can agree perfectly while
+measuring the same deliberately restricted specimen.
+
+\subsubsection{Where the boundary is derived}
+
+Part V, Chapter 17, ``The restricted matched-model experiment,'' defines the
+matched object and decomposes the scores. The code and input alignment details
+are retained after the verdict in the detailed computational layer.
+
+\section{How the Errors Re-enter the QE Story}
+
+The findings are not a pile of unrelated complaints. They sit on the same
+causal chain developed in the report.
+
+The C.75 sign and timing conflict changes the valuation of future bank net
+worth. The C.77 entrant-base choice changes how that net worth is replenished.
+The liquidity unit and shadow-value specification changes current capacity and
+lagged bank cash flow. The C.79 bond convention changes the payoff on a second
+balance-sheet asset. The investment-shock normalization and capital clock
+change how investment becomes future productive capacity. The post-C.96
+omissions determine how those objects meet the data and lower-bound solver. The
+synthetic-generator errors show how code can then evaluate a different target
+even when every function returns a finite number.
+
+The result is a precise scientific boundary. The constrained-bank mechanism is
+coherent, and the public headline output can be replayed. But the public paper
+and code do not yet select one fully closed, uniquely identified, exactly
+validated structural counterfactual. This chapter is the map of that result.
+The earlier chapters supply the derivations; the Technical Supplement gives
+the source comparisons, program translations, and numerical calculations
+needed to check any one finding.
+
+\gentleaside{The purpose of an error map is not to make the reader admire the
+number of potholes. It is to show which roads still reach the destination,
+which need repair, and which signposts currently point to different towns.}

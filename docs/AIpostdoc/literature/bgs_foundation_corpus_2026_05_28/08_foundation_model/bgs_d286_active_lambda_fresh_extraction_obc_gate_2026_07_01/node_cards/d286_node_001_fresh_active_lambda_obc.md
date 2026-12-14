@@ -1,0 +1,5 @@
+# D286 Node 001: Fresh Active-Lambda Extraction OBC
+
+Verdict: `D286_ACTIVE_LAMBDA_FRESH_EXTRACTION_OBC_STILL_BLOCKED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d286_active_lambda_fresh_extraction_obc_gate_2026_07_01/run/d286_active_lambda_fresh_extraction_obc_gate_result.json`.

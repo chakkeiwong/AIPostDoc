@@ -1,0 +1,173 @@
+--- v42/chapter_7_source_led_archive.tex
++++ v43/chapter_7_source_led_archive.tex
+@@ -3578,7 +3578,11 @@
+ the shocks that move these structural and measurement objects.
+ 
+ \paragraph{C.78: fiscal budget with tax feedback.}
+-The level government budget is
++Return to the government's dated cash flows. $G_t$ is current spending and
++$T_t$ is current tax revenue, both in goods units. $B_{t-1}$ is the inherited
++quantity of long bonds, acquired at price $Q^b_{t-1}$; multiplying its
++acquisition value by the gross holding return $R^b_t$ gives the obligation
++due today. New issuance raises $Q^b_tB_t$. The level government budget is
+ \begin{equation}
+ G_t+R^b_tQ^b_{t-1}B_{t-1}=Q^b_tB_t+T_t,
+ \label{eq:bgs-c78-level-budget-ladder}
+@@ -3589,7 +3593,11 @@
+ \label{eq:bgs-c78-tax-rule-ladder}
+ \end{equation}
+ Substitute the tax rule into the budget constraint and expand around the
+-balanced-growth steady state. The inherited bond payoff contributes
++balanced-growth steady state. Recall that lower-case letters are proportional
++deviations, while undated capitals are steady detrended quantities. Inherited
++debt has steady quantity $B/\gamma$ when measured in today's trend units,
++which is why both its payoff and its tax-feedback term carry $1/\gamma$.
++The inherited bond payoff contributes
+ \[
+ \frac{R^bQ^bB}{\gamma}(r^b_t+q^b_{t-1}+b_{t-1}),
+ \]
+@@ -3610,7 +3618,11 @@
+ spending mutually consistent.
+ 
+ \paragraph{C.79: long-bond return.}
+-The level long-bond return row is
++The return in the budget must value that same inherited claim. A unit bought
++at $t-1$ delivers coupon $\xi$ and retains $\kappa_b$ units of the continuing
++claim, valued at today's price $Q^b_t$. Coupon and price use the same goods
++units, so payoff divided by acquisition price is a dimensionless gross
++return. The level long-bond return row is
+ \begin{equation}
+ R^b_t=\frac{\xi+\kappa_bQ^b_t}{Q^b_{t-1}}.
+ \label{eq:bgs-c79-level-ladder}
+@@ -3775,7 +3787,20 @@
+ persistent innovation in the policy rule, even if the two persistence
+ coefficients happen to be numerically equal.
+ 
+-For a one-state AR(1) shock, the stationary variance is
++Persistence also changes the scale of the state relative to the size of each
++new surprise. Suppose the innovations have mean zero, variance $\sigma_j^2$
++and are independent over time, as in the source shock specification. A current
++innovation is then uncorrelated with the state built from past innovations.
++Taking the variance of the process gives
++\[
++ \operatorname{Var}(v_{j,t})
++ =\rho_j^2\operatorname{Var}(v_{j,t-1})+\sigma_j^2.
++\]
++The cross term vanishes because of that independence. For $|\rho_j|<1$,
++the effect of an initial state with finite variance decays. At a stationary
++variance $V_j$, the recursion becomes
++$V_j=\rho_j^2V_j+\sigma_j^2$; collecting $V_j$ gives
++$(1-\rho_j^2)V_j=\sigma_j^2$. Thus the stationary variance is
+ \begin{equation}
+ \operatorname{Var}(v_j)=\frac{\sigma_j^2}{1-\rho_j^2},
+ \qquad |\rho_j|<1.
+@@ -3838,8 +3863,16 @@
+ 
+ The term \(\rho_{gz}z_t\) means that the spending state loads on the
+ contemporaneous technology state. It does not say that technology enters the
+-resource constraint twice. In a state-space representation with
+-\(s_t=(z_t,g_t)'\), the transition can be written as
++resource constraint twice. To express both states using information inherited
++from $t-1$ and new innovations at $t$, substitute C.87 into C.88:
++\[
++ g_t=\rho_g g_{t-1}+\rho_{gz}\rho_z z_{t-1}
++       +\rho_{gz}\epsilon^z_t+\epsilon^g_t.
++\]
++The second term carries technology's past into spending, while the third
++carries its new surprise. Put the coefficients on the two inherited states
++in one matrix and those on the two new innovations in another. With
++\(s_t=(z_t,g_t)'\), the resulting transition is
+ \begin{equation}
+ \begin{bmatrix}z_t\\g_t\end{bmatrix}
+ =
+@@ -3895,8 +3928,34 @@
+ +\left(1-\frac{1-\delta}{\gamma}\right)(1+b_i)\gamma^2S''v_{i,t}.
+ \]
+ The shock units are fixed jointly by the investment FOC, accumulation equation
+-and stochastic process. A rescaling must transform all receiving coefficients
+-and the innovation standard deviation together. Dropping $(1+b_i)$ only
++and stochastic process. Recall the conversion already derived at C.58--C.59:
++the primitive efficiency log deviation is
++$\widehat v^{\,lev}_{i,t}=\chi_i v_{i,t}$, with
++$\chi_i=(1+b_i)\gamma^2S''>0$. At any fixed admissible parameter vector,
++$\chi_i$ is a constant change of units. The same two receiving equations
++can therefore be written as
++\[
++\begin{aligned}
++ i_t&=\frac{i_{t-1}+b_iE_ti_{t+1}}{1+b_i}
++      +\frac{q_t+\widehat v^{\,lev}_{i,t}}{\chi_i},\\
++ k^p_t&=\frac{1-\delta}{\gamma}k^p_{t-1}
++      +\left(1-\frac{1-\delta}{\gamma}\right)
++       (i_t+\widehat v^{\,lev}_{i,t}).
++\end{aligned}
++\]
++The efficiency shock now has unit loading inside the new-capital term and
++loading $1/\chi_i$ in the investment FOC. Multiplying the process itself by
++$\chi_i$ gives
++\[
++ \widehat v^{\,lev}_{i,t}=\rho_i\widehat v^{\,lev}_{i,t-1}+\eta^i_t,
++ \qquad \eta^i_t=\chi_i\epsilon^i_t,
++ \qquad \operatorname{Var}(\eta^i_t)=\chi_i^2\sigma_i^2.
++\]
++Its innovation standard deviation is consequently $\chi_i\sigma_i$.
++For a teaching example, doubling a shock's numerical units doubles its
++standard deviation and halves its receiving coefficient; the contribution
++to the equation is unchanged. Retaining the original standard deviation
++would instead change the distribution of that contribution. Dropping $(1+b_i)$ only
+ from accumulation while keeping the displayed process and its innovation
+ unchanged changes the model. It is a controlled comparator, not a second
+ normalization of the same economy.
+@@ -4083,7 +4142,21 @@
+ \label{eq:bgs-qek-characteristic}
+ \end{equation}
+ Stationarity requires the roots of this polynomial to lie outside the unit
+-circle. Again, this is not a separate economic equation. It is a state-space
++circle. This is the same stability condition as requiring the companion
++matrix's eigenvalues to lie inside it. To see the connection, call a
++companion eigenvalue $a$. Its characteristic equation is
++$a^2-\rho_{k,1}a-\rho_{k,2}=0$. For $a\ne0$, divide by $a^2$:
++\[
++ 1-\rho_{k,1}a^{-1}-\rho_{k,2}a^{-2}=0.
++\]
++Thus the corresponding lag-polynomial root is $z=1/a$: decay in the
++transition matrix, $|a|<1$, means $|z|>1$. Here $z$ is a polynomial
++argument, not the technology state $z_t$. If a companion eigenvalue is zero,
++there is no finite reciprocal root; it is already stable. In particular,
++$\rho_{k,2}=0$ reduces the purchase law to one lag and adds a zero eigenvalue
++to this two-coordinate representation.
++
++Again, this is not a separate economic equation. It is a state-space
+ discipline check. If the purchase process is nearly nonstationary, purchases
+ can behave like a long-lived balance-sheet trend over the sample. The
+ interpretation of QE effects then depends heavily on the measurement and
+@@ -4191,6 +4264,30 @@
+ correlated structural innovations. Changing this assumption would produce a
+ different likelihood object. It may be a defensible robustness experiment,
+ but it is not the printed BGS shock block.
++
++Independent innovations can nevertheless move two states at once. Return to
++technology and spending in \eqref{eq:bgs-z-g-companion}. Their new surprises
++are $\epsilon^z_t$ and $\rho_{gz}\epsilon^z_t+\epsilon^g_t$.
++With $E(\epsilon^z_t\epsilon^g_t)=0$, their covariance is
++$\rho_{gz}\sigma_z^2$, and the variance of the spending surprise is
++$\rho_{gz}^2\sigma_z^2+\sigma_g^2$. Together,
++\[
++ \operatorname{Var}\!\begin{pmatrix}
++ \epsilon^z_t\\ \rho_{gz}\epsilon^z_t+\epsilon^g_t
++ \end{pmatrix}
++ =\begin{pmatrix}
++ \sigma_z^2&\rho_{gz}\sigma_z^2\\
++ \rho_{gz}\sigma_z^2&\rho_{gz}^2\sigma_z^2+\sigma_g^2
++ \end{pmatrix}.
++\]
++The off-diagonal entry comes from the common technology innovation, without
++correlating the two primitive shocks. This matrix describes the new
++date-$t$ surprises, not the full variance of $(z_t,g_t)'$: the states also
++retain past surprises. Their stationary covariance, when it exists, therefore
++depends on the persistence matrix as well. The historical YAML has the same
++contemporaneous innovation loading but lacks the source's lagged-technology
++coefficient in spending. Equal innovation covariance does not make their
++state processes equal.
+ 
+ \paragraph{A generic state vector implied by the shock rows.}
+ A compact exogenous-state vector that respects C.86--C.96 is

@@ -1,0 +1,739 @@
+BGS Round 7 Live-Branch Source Derivations
+AI Postdoc Reconstruction Lane
+
+2026-06-16
+
+Scope And Boundary
+
+This document is a no-runtime derivation package for the current live BGS branch and boundary
+nodes after the Round 6 Appendix C.22C.96 source pass. It updates the older three-node package
+by adding the C.79 long-bond coecient node, the liquidity level/log/measurement node, the C.62
+capital-return node, and the post-C.96 printed-appendix versus YAML boundary.
+It is not a corrected BGS model, not an executable model le, not a Dynare or pydsge validation,
+not an empirical replication, and not a nal source-surpassing derivation chapter.
+
+Node Summary
+node
+
+status after this pack-
+
+safe consequence
+
+age
+
+NODE-C75-SDF-TIMING-SIGN branch-preserved; ocialcode negative branch leads
+planning but printed positive branch remains
+NODE-C77-L68-ASSET-BASE source-favored bank-held
+branch with total-asset
+YAML comparator retained
+NODE-C79-BOND-COEFFICIENT coecient and sign/name
+boundary retained; YAML
+uses a positive currentprice coecient row
+NODE-EQ8-C59-CAPITAL-SHOCKBGS source/YAML factor
+retained with SW/Pfeifer
+no-factor comparator
+NODE-LIQ-LEVEL-LOG-MEASUREMENT
+level/log/measurement
+distinction retained
+
+1
+
+downstream shadow-value rows
+must carry branch metadata
+entrant net worth must not silently
+substitute total stocks for bankheld stocks
+future implementation must map
+printed row and YAML before
+choosing the coecient convention
+investment-shock scaling aects
+capital, returns, and bank shadow
+values
+liquidity in bank equations is an
+absolute level deviation; GDPscaled liquidity is a measurement/process object
+
+NODE-C62-CAPITAL-RETURN
+
+derivation claried but
+timing/notation remains
+branch-sensitive
+NODE-POST-C96-YAML-BOUNDARY
+external-boundary
+node
+accepted
+
+capital-return row must be tied to
+eective capital and bank-shadowvalue timing
+printed Appendix C cannot be
+treated as the full executable system
+
+Node: NODE-C75-SDF-TIMING-SIGN
+
+Question
+The node asks how to translate the banker stochastic discount factor in BGS C.75. The printed
+paper displays a positive lagged deposit-return term, while the ocial YAML line 64 and the usual
+deposit-Euler log-linearization imply a negative lagged deposit-return term.
+
+Source Objects
+source object
+
+role
+
+BGS C.34
+
+denes the banker discount factor as a household multiplier ratio
+times a continuing-bank value bracket
+downstream shadow values that use future banker SDF movements
+printed linearized SDF row with positive deposit-return term
+code witness with negative lagged deposit-return term
+
+BGS C.72C.74
+BGS C.75
+ocial YAML line 64
+
+Common Product Rule
+Write the BGS banker SDF as
+
+Ωt = Mt Ht ,
+
+Mt =
+
+Λt
+,
+Λt−1
+
+Ht = (1 − θ) + θ(1 + µt )νn,t .
+
+(1)
+
+The rst-order product rule is
+
+b t = ΩM
+ct + θ ((1 + µ)νn νbn,t + νn µb
+ΩΩ
+µt ) .
+
+(2)
+
+ct .
+The continuation-value term is not the contested part. The contested part is the translation of M
+
+Branch A: Ocial-Code / Euler Negative Term
+The one-period deposit Euler identity in the timing used by the bank net-worth law is
+
+Λt d
+R
+= 1.
+Λt−1 t−1
+2
+
+(3)
+
+Log-linearization gives
+
+d
+ct = −rt−1
+M
+.
+
+(4)
+
+d
+b t = −Ωrt−1
+ΩΩ
++ θ ((1 + µ)νn νbn,t + νn µb
+µt ) .
+
+(5)
+
+Substitution into (2) gives
+
+This is the branch implemented in ocial YAML line 64. It is the planning-leading branch because
+it matches the deposit-Euler algebra and the ocial code witness.
+
+Branch B: Printed Positive Term
+The printed C.75 row can be read as
+
+b t = +Ωrd + θ ((1 + µ)νn νbn,t + νn µb
+ΩΩ
+µt ) .
+t−1
+
+(6)
+
+d
+This branch conicts with (4) if rt−1
+is the usual log movement of the predetermined gross deposit
+return. It is retained because it is the visible printed paper witness, not because it is algebraically
+preferred.
+
+Branch C: Unresolved Timing/Layout Hazard
+The conservative representation is
+
+b t = s75 Ωrd + θ ((1 + µ)νn νbn,t + νn µb
+ΩΩ
+µt ) ,
+t−1
+
+s75 ∈ {−1, +1}.
+
+(7)
+
+This keeps the source uncertainty alive when the object under review is the paper's own displayed
+C.75 row.
+
+Propagation
+The shadow values satisfy the schematic dependence
+k
+b t+1 + Rk rt+1
+νk νbk,t = βΩEt {(Rk − Rd )Ω
+− Rd rtd },
+b
+b t+1 + Rb rt+1
+νb νbb,t = βΩEt {(Rb − Rd )Ω
+− Rd rtd },
+
+(8)
+(9)
+(10)
+
+b t+1 + rtd .
+νbn,t = Et Ω
+
+Therefore a C.75 sign/timing choice changes C.72, C.73, and C.74 before it reaches bank demand
+or net-worth dynamics.
+
+Node Verdict
+C75_BRANCH_A_OFFICIAL_CODE_EULER_NEGATIVE_LEADS_PLANNING
+C75_BRANCH_B_PRINTED_POSITIVE_RETAINED
+C75_BRANCH_C_TIMING_LAYOUT_HAZARD_RETAINED
+NO_SINGLETON_C75_RESOLUTION
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+3
+
+Node: NODE-C77-L68-ASSET-BASE
+
+Question
+The node asks whether new bankers' starting net worth in BGS C.77 is seeded from bank-held assets
+or from total economy-wide asset stocks. The printed paper uses bank-held quantities; ocial YAML
+line 68 uses total capital and bond variables.
+
+Source-Favored Bank-Held Branch
+BGS C.77 reads, in the chapter notation,
+i
+ωh
+b
+Nn nn,t =
+Kb (qt−1 + kb,t−1 ) + Qb Bb (qt−1
++ bb,t−1 ) .
+γ
+
+(11)
+
+This branch is consistent with the bank balance sheet and with old-bank net worth C.76, where
+bank-held kb,t−1 and bb,t−1 appear explicitly.
+
+YAML Total-Asset Comparator
+Ocial YAML line 68 instead has the structure
+i
+ωh
+b
+b
+Kb (qt−1 + kt−1 ) + Q Bb (qt−1 + bt−1 ) ,
+Nn nn,t =
+γ
+
+(12)
+
+where kt−1 and bt−1 are total asset stocks in the same YAML le.
+
+Algebraic Dierence
+Subtracting (11) from (12) gives
+A
+Nn (nB
+n,t − nn,t ) =
+
+i
+ωh
+Kb (kt−1 − kb,t−1 ) + Qb Bb (bt−1 − bb,t−1 ) .
+γ
+
+(13)
+
+YAML lines 7677 dene total stocks as bank-held plus household-held plus QE holdings:
+
+Kh
+Kb
+kh,t +
+kb,t + ϵQEK
+,
+t
+K
+K
+Bh
+Bb
+bt =
+bh,t +
+bb,t + ϵQEB
+.
+t
+B
+B
+
+kt =
+
+(14)
+(15)
+
+Therefore (13) is generally nonzero when household or central-bank portfolios move separately from
+bank portfolios.
+
+Model Consequence
+The branch changes entrant banker net worth, and entrant banker net worth is added into aggregate
+bank net worth in C.76. A candidate using the total-asset branch lets household and central-bank
+asset reallocations seed new bankers directly. A candidate using the bank-held branch does not.
+4
+
+Node Verdict
+C77_BANK_HELD_BRANCH_SOURCE_FAVORED_FOR_PLANNING
+C77_TOTAL_ASSET_BRANCH_RETAINED_AS_OFFICIAL_YAML_COMPARATOR
+NO_YAML_BUG_CLAIM
+NO_SINGLETON_C77_RESOLUTION
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+Node: NODE-C79-BOND-COEFFICIENT
+
+Question
+The node asks how to interpret the long-bond return row C.79. The printed Appendix C extract
+shows a negative left side and a coecient named like the tax-feedback parameter, while the YAML
+uses a positive current-price coecient named mat.
+
+Level Return Source
+BGS C.47 denes the long-bond return from a coupon/decay payo and the current resale price:
+
+Rtb =
+Linearizing (16) gives
+Equivalently,
+
+ξ + κb Qbt
+.
+Qbt−1
+
+(16)
+
+b
+Rb rtb = κb Qb qtb − Rb qt−1
+.
+
+(17)
+
+b
+Rb (rtb + qt−1
+) = κb Qb qtb .
+
+(18)
+
+b
+The timing implication is clear: qt−1
+is the price paid for the inherited long bond, and qtb is today's
+continuation price.
+
+Printed and YAML Forms
+The printed C.79 extraction reads like
+b
+−Rb (rtb + qt−1
+) = κτ qtb .
+
+(19)
+
+The ocial YAML line 74 has the sign convention
+b
+Rb (rtb + qt−1
+) = mat qtb .
+
+(20)
+
+Equation (20) matches the positive form (18) if mat is the model-le name for the long-bond price
+coecient κb Qb . The printed row (19) diers in sign and displays κτ , which is also used for scal
+tax feedback in C.46/C.78.
+
+5
+
+Boundary Representation
+The safe branch-preserving representation is
+b
+s79 Rb (rtb + qt−1
+) = κbprice qtb ,
+
+s79 ∈ {−1, +1},
+
+κbprice ∈ {κb Qb , mat, κτ as printed}.
+
+(21)
+
+The source-level derivation favors s79 = +1 with a bond-price coecient. The printed row must
+remain visible until the rendered paper and code naming convention have been reconciled.
+
+Model Consequence
+This node feeds the bond excess-return object in C.73 and the scal budget row C.78. A wrong sign
+or a tax-feedback coecient mistakenly substituted for the bond-price coecient would change the
+bond return and therefore the bank's government-bond shadow value.
+
+Node Verdict
+C79_SOURCE_LEVEL_DERIVATION_FAVORS_POSITIVE_CURRENT_PRICE_COEFFICIENT
+C79_YAML_LINE74_MATCHES_POSITIVE_FORM_WITH_MAT_COEFFICIENT
+C79_PRINTED_SIGN_AND_KAPPA_TAU_NAME_RETAINED_AS_SOURCE_BOUNDARY
+NO_SINGLETON_C79_RESOLUTION
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+Node: NODE-EQ8-C59-CAPITAL-SHOCK
+
+Question
+The node asks whether the investment-shock term in BGS C.59 should carry the full BGS source/YAML
+normalization factor or the smaller SW/Pfeifer executable-code comparator coecient.
+
+Normalized Capital Law
+Write the capital law as
+
+kt = (1 − κi )kt−1 + κi it + Ai vi,t ,
+
+κi = 1 −
+
+1−δ
+.
+γ
+
+(22)
+
+All branches agree on the timing and on κi . They dier only in Ai .
+
+BGS Source/YAML Branch
+BGS C.59 and YAML lines 45 and 104 use the full source shock normalization. In the paper's
+displayed notation, the operative coecient is
+
+
+1−δ
+BGS
+Ai
+= 1−
+(1 + β)γ 2 S ′′ .
+(23)
+γ
+6
+
+In YAML notation this appears as
+
+AYi AM L = k1 (1 + β̄γ)γ 2 φi ,
+
+(24)
+
+where k1 is the YAML counterpart of κi , and φi is the code counterpart of S ′′ .
+
+SW/Pfeifer Comparator
+The retained SW/Pfeifer executable comparator uses
+
+
+1−δ
+code
+γ 2 S ′′ .
+ASW
+=
+1
+−
+i
+γ
+
+(25)
+
+The dierence relative to BGS is
+code
+ABGS
+− ASW
+=
+i
+i
+
+
+
+1−δ
+1−
+βγ 2 S ′′
+γ
+
+(26)
+
+in the paper's simplied (1 + β) notation, with the analogous β̄γ factor in YAML.
+
+Interpretation
+This is not a timing branch. It is a shock-normalization branch. If vi,t is the primitive investmentspecic technology shock entering the capital law, the BGS source/YAML coecient carries the full
+normalization. If vi,t has already been divided into investment-Euler units, the smaller coecient
+can appear. A model le must state which shock unit it uses.
+
+Model Consequence
+The branch changes the response of installed capital to an investment shock. That response moves
+eective capital, marginal product, the capital return C.62, and the bank shadow value of capital
+C.72. Treating this as a harmless notation dierence would understate a real propagation channel.
+
+Node Verdict
+EQ8_C59_BGS_SOURCE_YAML_FACTOR_BRANCH_FAVORED_FOR_BGS_TARGET
+EQ8_C59_SW_PFEIFER_NO_FACTOR_COMPARATOR_RETAINED
+EQ8_C59_IS_SHOCK_UNIT_BRANCH_NOT_TIMING_BRANCH
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+Node: NODE-LIQ-LEVEL-LOG-MEASUREMENT
+
+Question
+The node asks how to reconcile BGS's statement that emergency liquidity follows an AR(1) process
+in logs with the linearized bank equations where the steady-state stock of central-bank liquidity is
+zero and the source explicitly says Lqt is an absolute deviation.
+7
+
+Three Liquidity Objects
+The source uses three related but non-identical objects:
+
+Lqt :
+
+the level liquidity object in the bank balance sheet,
+
+Lqt
+
+: GDP-scaled measurement/process object,
+Pt Yt
+cblt : YAML variable used for the central-bank liquidity shock.
+et =
+L
+
+(27)
+(28)
+(29)
+
+e t or the YAML variable cblt .
+The bank equations use Lqt . The observable/process rows use L
+
+Why A Mechanical Log Is Not Allowed
+If the steady-state liquidity stock is zero, a log deviation log Lqt − log Lq is undened. The rst-order
+bank block must instead use an absolute deviation:
+
+Lqt − Lq = Lqt
+
+when
+
+Lq = 0.
+
+(30)
+
+The source's note after C.71 makes this point for the linearized bank block.
+
+Measurement Bridge
+The GDP-scaled process can still be used as the observed policy tool:
+q
+e t = Lt .
+L
+Pt Yt
+Around a zero liquidity stock and xed steady-state P Y , the bridge is
+
+e t−1 + ϵCBL ,
+e t = ρcbl L
+L
+t
+
+et .
+Lqt ≈ P Y L
+
+(31)
+
+(32)
+
+This is a measurement conversion, not a license to put a log of Lqt inside the bank incentive constraint.
+
+Bank-Equation Consequence
+In the bank FOC and net-worth rows, liquidity appears as a balance-sheet support object:
+
+(νL + λL )Lqt
+(R − R
+
+L
+
+)Lqt−1
+
+in the incentive/loan-supply block,
+
+(33)
+
+in old-bank retained earnings.
+
+(34)
+
+e t without the measurement bridge would change units. Logging Lq would be matheSubstituting L
+t
+matically undened at the stated steady state.
+
+Node Verdict
+LIQ_LEVEL_OBJECT_ABSOLUTE_DEVIATION_IN_BANK_EQUATIONS
+LIQ_GDP_SCALED_OBJECT_MEASUREMENT_AND_PROCESS_VARIABLE
+LIQ_LOG_LANGUAGE_APPLIES_ONLY_AFTER_MEASUREMENT_CONVENTION
+NO_MECHANICAL_LOG_OF_ZERO_STEADY_STATE_LIQUIDITY
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+8
+
+Node: NODE-C62-CAPITAL-RETURN
+
+Question
+The node asks whether BGS C.62 has been derived with enough timing and notation discipline to
+feed the bank shadow-value equations. Round 5 added a same-TeX derivation, but the row remains
+branch-sensitive because the printed BGS notation reuses kt for objects that must be distinguished
+as installed capital and eective capital services.
+
+Level Payo Identity
+One unit of installed capital bought at the end of period t − 1 has gross payo at t
+
+Rtk Qt−1 = M Ct M P Kt + (1 − δ)Qt .
+
+(35)
+
+The left side contains the realized capital return and the lagged purchase price. The right side
+contains the rental/marginal-product payo and the undepreciated resale value.
+
+First-Order Expansion
+Linearize the left side:
+
+Rtk Qt−1 = Rk {1 + rtk + qt−1 } + o(1).
+
+(36)
+
+M Ct M P Kt = M C ∗ M P K{1 + mct + mpkt } + o(1).
+
+(37)
+
+Linearize the rental payo:
+
+For a Cobb-Douglas production block, the marginal-product movement can be written in BGS
+shorthand as
+mpkt = yt − kts ,
+(38)
+where kts is eective capital services. This is the notation guard: the kt in C.62 must be read as the
+eective-capital object entering production, not mechanically as current installed capital.
+
+Collected Linear Row
+Subtract the steady-state identity
+
+Rk = M C ∗ M P K + (1 − δ)
+
+(39)
+
+from (35), collect rst-order terms, and obtain
+
+Rk (rtk + qt−1 ) = M C ∗ M P K(mct + yt − kts ) + (1 − δ)qt .
+
+(40)
+
+Rearrangement gives the BGS row:
+
+Rk rtk = M C ∗ M P K(mct + yt − kts ) + (1 − δ)qt − Rk qt−1 .
+
+9
+
+(41)
+
+Timing Consequence
+The lagged price appears with Rk because the return is realized on a claim purchased at Qt−1 .
+This timing must match C.55 direct household capital holdings and C.72 bank shadow values. A
+candidate that shifts qt−1 to qt , or reads kts as current installed capital without the utilization bridge,
+changes the capital-return object passed to the bank block.
+
+Node Verdict
+C62_LEVEL_PAYOFF_DERIVATION_CONFIRMS_RK_Q_LAG_TERM
+C62_EFFECTIVE_CAPITAL_NOTATION_REMAINS_MANDATORY
+C62_TIMING_MUST_MATCH_C55_AND_C72
+C62_NOT_A_STANDALONE_EXECUTABLE_CERTIFICATE
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+Node: NODE-POST-C96-YAML-BOUNDARY
+
+Question
+The node asks what follows from the source note after C.96. BGS explicitly says the full set of
+equations is made available in YAML les. Therefore the printed Appendix C.22C.96 rows are not
+the full executable model.
+
+Printed Appendix C Set
+The printed C.22C.96 rows include the core bank block, policy and market clearing rows, the SWstyle nonnancial rows, nancial shadow-value and net-worth rows, scal/bond/QE measurement
+rows, and the stochastic drivers:
+
+P = {printed BGS Appendix C rows C.22C.96}.
+
+(42)
+
+This set is necessary for reconstruction, but the source note after C.96 says it is not sucient.
+
+External YAML Equation Set
+The YAML contains additional equation families after the printed shock list:
+excess returns :
+leverage :
+growth rates and observables :
+notional and constrained policy :
+endogenous QE rules :
+
+rkt+1 − rdt ,
+
+rbt+1 − rdt ,
+
+(43)
+
+rkt+1 − rbt+1 ,
+b
+
+LEV · NY (levt + nt ) = KB /Y (qt + kbt ) + Q BB /Y (qtb + bbt ),
+
+(44)
+
+dyt , dct , dit , dwt , data equations,
+rnt ,
+
+rt = rnt under the constraint block,
+
+QEK
+ϵQEB
+GDP,t , ϵGDP,t .
+
+10
+
+(45)
+(46)
+(47)
+
+These families are visible in YAML lines 109157 and beyond. They are not all printed as equations
+in Appendix C.5.
+
+Boundary Inclusion
+The correct relation is
+
+P ⊂ Y,
+
+Y = {full BGS YAML/model equation system},
+
+(48)
+
+not P = Y . The printed appendix is the mathematical source table; the YAML is a code/model
+witness for the full implemented system.
+
+Model Consequence
+A hand-authored model le based only on C.22C.96 will omit or underspecify observable equations,
+leverage, excess-return denitions, notional-rate objects, full QE rule variants, and steady-state
+machinery. Those omissions can make a candidate parse or fail for reasons unrelated to the economic
+branches above.
+
+Node Verdict
+PRINTED_APPENDIX_C22_C96_IS_NECESSARY_NOT_SUFFICIENT
+YAML_WITNESS_AUDIT_REQUIRED_BEFORE_EXECUTABLE_CLAIMS
+DO_NOT_INVENT_POST_C96_EQUATIONS_FROM_PROSE
+NO_MODEL_FILE_OR_RUNTIME_AUTHORIZATION
+Non-Claims
+
+NO_SINGLETON_BGS_MODEL
+NO_CORRECTED_BGS_MODEL
+NO_EXECUTABLE_BGS_MOD
+NO_YAML_EDIT
+NO_DYNARE_RUNTIME_VALIDATION
+NO_PYDSGE_RUNTIME_VALIDATION
+NO_SIMULATION_OR_ESTIMATION
+NO_BRANCH_TRUTH_CERTIFIED
+NO_FULL_SOURCE_SURPASSING_DERIVATION_ACCEPTANCE
+
+11
+
+

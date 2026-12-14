@@ -1,0 +1,159 @@
+\begin{teachingscene}
+\textbf{The BGS equations permit several candidate economies until their
+conventions are fixed.} The paper and code must determine which quantities and
+transition laws the model contains. The comparisons below hold the twenty-unit
+purchase constant and change one convention at a time. Each convention first
+changes a particular equation; tracing that change through the remaining model
+reveals whether the competing readings describe the same economy.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=7mm]
+\node[draw=readerblue,fill=readerblue!8,rounded corners,align=center,minimum width=2.8cm] (p) {twenty units\\purchased};
+\node[draw=readergold,fill=readergold!15,rounded corners,align=center,minimum width=2.8cm,right=of p] (a) {convention\\about the object};
+\node[draw=readerblue,fill=readerblue!8,rounded corners,align=center,minimum width=2.8cm,right=of a] (b) {first receiver\\changes};
+\node[draw=readergold,fill=readergold!15,rounded corners,align=center,minimum width=2.8cm,right=of b] (c) {different\\economy};
+\draw[->] (p)--(a); \draw[->] (a)--(b); \draw[->] (b)--(c);
+\end{tikzpicture}
+\end{center}
+
+\scenequestion{Which conventions are harmless notation, and which ones change
+the economy being solved?}
+
+\section*{World One: the capital clock}
+
+Suppose a machine costs one unit to install at the end of quarter $t$ and
+depreciates by five percent per quarter. If the economy begins with
+$K_t=100$ and installs $I_t=5$, then
+\begin{equation}
+K_{t+1}=0.95(100)+5=100.
+\label{eq:sme-bgs-candidate-capital-clock}
+\end{equation}
+The machine installed today belongs to $K_{t+1}$, not to the capital stock
+that produced during the already-started quarter. A source or code convention
+that lets $I_t$ produce in $Y_t$ first changes the production function and the
+capital return. This is not a cosmetic index choice: the bank receives a rental
+payoff one period too early.
+
+The limiting cases confirm the timing. If $I_t=0$, the stock falls to 95. If
+$\delta=0$, the inherited stock survives unchanged. These results provide the
+same timing check needed for the full C.75--C.79 family.
+
+\section*{World Two: how future bank net worth is discounted}
+
+Consider one extra unit of bank net worth tomorrow. Under one convention, the
+banker exits with probability $1-\sigma$; if it survives, the unit supports
+future assets. Its value is
+\begin{equation}
+\Omega_{t+1}=(1-\sigma)+\sigma
+\frac{\partial V_{t+1}}{\partial N_{t+1}}.
+\label{eq:sme-bgs-candidate-omega}
+\end{equation}
+Omitting the continuation derivative, or taking it with respect to a different
+state, changes the current bank shadow value even when all reported parameters
+are unchanged. That difference enters the bank's excess-return condition before
+it reaches the observation equation. Both conventions can produce a finite
+likelihood because each likelihood evaluates a different candidate economy.
+
+The distinction has both an economic and an algebraic check. If bank capacity
+is slack and the continuation derivative carries no capacity value, that term
+cannot create a positive spread by itself. If capacity binds, one additional
+unit of internal funds may be worth more than one unit paid directly to the
+household. The source derivation and the code's state transition must therefore
+agree on whether $\Omega$ combines the exit payoff with this continuation value
+and on which net-worth state the derivative is taken.
+
+\section*{World Three: what does an entering bank inherit?}
+
+Suppose total valued assets are 170 and an entrant is capitalized at ten
+percent. If the base is total assets, entrant net worth is 17. If the base is
+bank-held assets of 100, entrant net worth is 10. Both calculations can be
+described as ``ten percent capitalization.'' They imply different persistence
+of bank net worth and therefore different capacity in the next purchase.
+
+\begin{equation}
+N^{\rm total}=0.10(170)=17,
+\qquad
+N^{\rm bank}=0.10(100)=10.
+\label{eq:sme-bgs-candidate-entrant-base}
+\end{equation}
+The first downstream receiver is the bank capacity equation. A later posterior
+or impulse response cannot settle the intended base by itself; it can only show
+the consequences of the two declared choices.
+
+\section*{World Four: an investment shock needs a receiver}
+
+An innovation earns the name investment shock only after its economic effect
+is specified. In one candidate it enters the capital-goods price or
+adjustment-cost condition:
+\begin{equation}
+Q_t-1-\kappa(I_t-\bar I)=\varepsilon^I_t.
+\label{eq:sme-bgs-candidate-investment-shock}
+\end{equation}
+In another it enters capital accumulation directly:
+\begin{equation}
+K_{t+1}=(1-\delta)K_t+I_t+\varepsilon^I_t.
+\label{eq:sme-bgs-candidate-shock-receiver}
+\end{equation}
+The shared name conceals different physical mechanisms. The first innovation
+changes the cost of installing a machine; the second creates capital. The
+equation in which the shock first appears therefore distinguishes a financial
+response from an exogenous addition to productive capacity.
+
+\section*{World Five: the long bond's payoff and units}
+
+A long bond priced at $q_t$ cannot be interpreted until its coupon and resale
+units are declared. If it pays one nominal unit at $t+1$, that coupon buys
+$1/P_{t+1}$ units of goods when received. A simple perpetuity-like real return
+is therefore
+\begin{equation}
+R^b_{t+1}=\frac{1/P_{t+1}+q_{t+1}}{q_t}.
+\label{eq:sme-bgs-candidate-bond-return}
+\end{equation}
+Scaling the coupon by annualized output, or treating $q$ as a yield rather than
+a price, changes both the bank-return equation and the bond-pricing equation.
+The units expose the mismatch without requiring posterior evidence: a gross
+return is dimensionless, so its coupon and price must first be expressed in
+compatible real units.
+
+\section*{World Six: a zero stock is not a log deviation}
+
+Suppose steady-state liquidity is zero, $\bar L=0$. Then
+$\log L_t-\log\bar L$ is undefined. The level deviation $L_t-\bar L$ is well
+defined, and a GDP-scaled observation $100L_t/Y_t$ may also be defined, but
+they represent different quantities:
+\begin{equation}
+\bar L=0\quad\Longrightarrow\quad
+\log L_t-\log\bar L\ \text{is undefined},
+\qquad
+\widetilde L_t=100\frac{L_t}{Y_t}\ \text{may be defined}.
+\label{eq:sme-bgs-candidate-zero-liquidity}
+\end{equation}
+The declared transformation enters both the state transition and the
+measurement equation. A filtered series with nonzero values cannot make an
+undefined log deviation into a valid structural state.
+
+\section*{What can settle a branch?}
+
+An explicit convention in an author equation, a complete executable model, or
+a derivation that propagates the convention through every affected equation can
+establish one interpretation. A likelihood comparison can show that two
+candidate economies imply different data distributions, but without source
+support it cannot identify which convention the author intended. A replay can
+reproduce a table conditional on one candidate; reproduction does not make that
+candidate unique.
+
+The detailed Appendix C derivations can now be organized by their economic
+content. A return equation must declare its payoff, units, and date. A net-worth
+equation must declare the asset base it scales. A liquidity equation must say
+whether the quantity is a level, deviation, or observation. A regime equation
+must satisfy its notional-rate inequalities on the path it generates. These
+questions matter more than the ninety-six row numbers because they identify
+what each equation determines and where its result enters next.
+
+The six alternatives define a small, explicit family of candidate economies.
+They can be compared, ranked by support from the public sources, and left
+unresolved where that support does not distinguish them. Convenience cannot
+turn one candidate's numerical results into results from a unique BGS economy.
+
+\sceneturn{The ambiguities now define bounded candidate economies. The next step distinguishes computations that compare candidates, reproduce one candidate's results, and test whether a candidate's lower-bound path is internally consistent.}
+\end{teachingscene}

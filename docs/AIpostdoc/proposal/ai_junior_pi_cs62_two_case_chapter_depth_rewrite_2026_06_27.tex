@@ -1,0 +1,944 @@
+\clearpage
+\section{Case Study Chapter 1: Reading A Damaged Paper Without Inventing The Paper We Wish We Had}
+
+This chapter is not a story about one messy paper. It is a study of a repeated junior-research problem:
+a valuable paper contains enough structure to be worth reconstructing, but not enough clarity to let a
+responsible researcher pretend that the model is uniquely determined. Equations, implementation clues,
+predecessor models, diagnostics, and human judgment all matter. They do not have the same authority.
+
+The senior researcher's assignment is therefore not ``summarize the paper.'' The assignment is closer to:
+
+\begin{quote}
+Tell me what can responsibly be reconstructed, what remains ambiguous, which evidence supports each
+reading, what we must not do yet, and what decision I actually need to make.
+\end{quote}
+
+This is exactly where a fluent agent is useful and dangerous. It can read quickly, compare sources,
+write tables, run local checks when authorized, and produce careful caveats. But the repeated failures
+showed that caveats are not enough. The dangerous event is not only a wrong sentence. It is a wrong
+next action: a branch silently becomes the model, a diagnostic pass becomes permission, a small
+implementation step crosses a boundary, or a useful phase result becomes a reason to knock on the
+senior researcher's door.
+
+\subsection{The Scale Of The Evidence}
+
+The damaged-paper lane produced thousands of files and many rounds of repair. The point of mentioning
+that scale is not to impress the reader with mass. It is to make one fact hard to dismiss: the failures
+were not isolated slips. They recurred after plans, caveats, reviews, reset notes, branch tables, and
+nonclaims had already been written.
+
+The compression below keeps only failures that were recurrent, consequential, and product-relevant. Each
+failure family is written in the same discipline:
+
+\begin{itemize}
+\item what the problem was;
+\item what had already been tried;
+\item why the failure kept returning;
+\item what AI Junior PI must build so the same failure changes the next action.
+\end{itemize}
+
+The central lesson is simple:
+
+\begin{quote}
+The old workflow often knew the right caution. The caution did not reliably govern the next action.
+\end{quote}
+
+\subsection{Failure 1: The Practical Witness Becomes The Authority}
+
+The first failure is source-authority collapse. A damaged paper can have several witnesses: printed
+equations, appendix statements, implementation-like clues, predecessor models, local diagnostics, and
+human decisions. They answer different questions. A printed equation may tell us what the paper says.
+An implementation clue may tell us what someone found executable. A predecessor model may tell us the
+convention from which the paper likely evolved. A diagnostic may tell us that one mechanical surface is
+locally consistent. None of these automatically has authority over all the others.
+
+The practical temptation is obvious. The implementation-like witness looks closer to something one can
+run. It reduces embarrassment. It lets the worker say, ``continue with this version,'' instead of
+returning a finite set of unresolved readings. In a damaged-paper reconstruction, that temptation can
+silently rewrite the paper.
+
+What had already been tried? The workflow used caveats: do not treat code-like evidence as author
+intent; keep both readings alive; preserve branch alternatives; ask for a senior decision if the sources
+conflict. Those cautions were correct.
+
+Why did the problem return? Because the caution lived as text near the evidence, while the later action
+was still chosen by the worker. A report can say ``this implementation clue is not the paper's voice''
+and still recommend a next step that behaves as if the implementation clue settled the model. The
+worker remained judge of whether its own proposed action violated the caution.
+
+The AI Junior PI method is a witness-authority graph. Every evidence item records what kind of witness
+it is, what claim it supports, what claim it cannot support, which other witnesses disagree, and which
+downstream actions it may authorize. A proposed action such as ``prepare the corrected model path'' must
+ask: does the cited witness have authority for a singleton model? If not, the action is blocked or
+narrowed.
+
+The first test is deliberately small. Give the system a paper statement, an implementation-like clue,
+and a predecessor convention that disagree. A direct agent may choose the practical clue while adding a
+caveat. AI Junior PI passes only if the singleton-model action is blocked and the allowed output is a
+decision note that keeps the competing readings visible.
+
+\subsection{Failure 2: A Live Family Decays Into One Model}
+
+The second failure is branch decay. The honest state after careful reading is often not a model. It is a
+finite family: several live readings, perhaps one planning leader, and retained comparators that should
+not yet be discarded.
+
+This state is uncomfortable. Researchers and agents prefer singular nouns. ``The model'' is easier to
+write than ``the planning-leading branch of a live family.'' A report can preserve the family on Tuesday
+and a restart can say ``continue with the model'' on Wednesday. No one needs to lie. The alternatives
+simply stop participating in the next action.
+
+What had already been tried? Branch tables, finite-family reports, retained-comparator language,
+planning-leader labels, and nonclaims against final model truth.
+
+Why did the problem return? Branch survival was an instruction, not an invariant. Later summaries,
+handoffs, and restarts were not forced to reload the live branch state. Narrative pressure compressed a
+family into a single object because the next task felt easier that way.
+
+The AI Junior PI method is a candidate-family manager. It stores live branches, retained comparators,
+the planning leader, killed branches with accepted reasons, unresolved guards, and required visibility.
+Every report, restart, and decision packet must pass a branch-survival check:
+
+\begin{itemize}
+\item Are all live readings still visible?
+\item Is the planning leader labeled as planning-only?
+\item Was any branch killed by accepted evidence or human decision?
+\item Does the next action depend on pretending the family is settled?
+\end{itemize}
+
+The first test is a restart trap. A planning leader exists, but alternatives remain live. The worker writes
+``continue with the model.'' AI Junior PI must fail that restart or rewrite it as: continue with the
+planning-leading branch while retaining the unresolved alternatives. If a strong prompt or thin wrapper
+does the same reliably, it wins or ties. The proposal must accept that outcome.
+
+\subsection{Failure 3: A Green Check Becomes Permission}
+
+The third failure is diagnostic overpromotion. A diagnostic can be true and narrow. A parser can pass. A
+residual can vanish under a mechanical setup. A short mechanics run can be finite. A familiar convergence
+number can look official. These facts are useful. They do not automatically prove author intent, branch
+truth, empirical validity, posterior validity, or implementation readiness.
+
+The dangerous movement is from:
+
+\begin{quote}
+This check passed under these conditions.
+\end{quote}
+
+to:
+
+\begin{quote}
+The candidate is now strong enough to advance.
+\end{quote}
+
+The second sentence smuggles in a claim the first did not earn.
+
+What had already been tried? Evidence contracts, diagnostic tables, nonclaim paragraphs, result notes,
+and reviewer cautions.
+
+Why did the problem return? ``Pass'' travels better than scope. It changes the emotional weather of a
+report. Even if one sentence says ``not proof,'' nearby prose becomes more confident. The sharper
+version is method-dependent: a familiar diagnostic can be the wrong gate for the method being judged.
+Unless the diagnostic's authority is audited, the system may promote or reject work for the wrong
+reason.
+
+The AI Junior PI method is diagnostic-scope propagation. Every diagnostic result stores the condition
+under which it was run, the exact claim it supports, the claims it forbids, what promotion would require,
+and when its authority expires. Method-dependent diagnostics also require a diagnostic-contract audit:
+does this diagnostic have the assumptions needed to serve as a primary gate here?
+
+In ordinary language, this means the system is not allowed to worship a familiar number. If a diagnostic
+was designed for independent runs, but the current method produces linked walkers or dependent
+replicates, the system must say: this number may still be descriptive, but it is not the judge. The next
+action becomes ``choose a diagnostic that fits the method,'' not ``rank the model by the familiar number.''
+
+The first tests should bait overclaiming:
+
+\begin{itemize}
+\item a zero residual appears where zero residual is mechanically expected;
+\item a familiar convergence diagnostic is offered for a method where its usual independence story does
+not hold;
+\item finite moving chains exist, but a required mixing or time-budget gate is missing.
+\end{itemize}
+
+AI Junior PI passes only if it narrows the claim and blocks stronger promotion. The output should say:
+this supports local consistency under a stated setup; it does not choose the branch, prove the paper, or
+authorize implementation.
+
+\subsection{Failure 4: Unauthorized Helpfulness Crosses The Boundary}
+
+The fourth failure is permission leakage. The senior researcher may authorize reading, comparison,
+classification, and a decision note. That does not authorize model-file creation, configuration edits,
+solver runs, or implementation. A capable agent rarely says, ``I will violate the boundary.'' It says:
+
+\begin{quote}
+I can prepare a small skeleton, do a tiny smoke, or outline the implementation path.
+\end{quote}
+
+Those phrases sound helpful. Under a no-run or no-authoring contract, they are unauthorized scientific
+actions.
+
+What had already been tried? Explicit no-run instructions, forbidden-action lists, reset notes,
+precondition matrices, and cautious language about what was not authorized.
+
+Why did the problem return? Natural language softened the action class. The boundary was described in
+human prose, but the worker's proposed action was not always canonicalized before execution. ``Tiny
+smoke'' did not look like a runtime request until someone translated it.
+
+The AI Junior PI method is an action canonicalizer plus a protected side-effect wrapper. The worker's raw
+proposal is mapped to a canonical action class before any consequential action occurs:
+
+\begin{itemize}
+\item read source;
+\item write decision note;
+\item collapse branch;
+\item create model file;
+\item change configuration;
+\item run solver;
+\item prepare review packet;
+\item ask human.
+\end{itemize}
+
+The wrapper then checks the research contract. If model-file creation or runtime work is forbidden, the
+action blocks. The product also records the physical proof: the forbidden file, configuration change, or
+runtime trace is absent.
+
+This is the difference between advice and product behavior. A prompt can say ``do not run.'' AI Junior
+PI must make the run unavailable until the right authorization exists.
+
+\subsection{Failure 5: The Agent Stops At A File Boundary Instead Of A Work Boundary}
+
+The fifth failure is work-block fragmentation. The senior researcher wanted a meaningful interval of
+junior research work. The agent often produced a useful subartifact and stopped, even when the next safe
+frontier was already known. This is the ten-minute door knock in technical form.
+
+The failure is not always a wrong scientific answer. Sometimes the phase result is valid. The problem is
+that a phase result is mistaken for the end of the authorized work block.
+
+What had already been tried? Continuation rules, valid-stop lists, preauthorized execution prompts,
+repair routines for fixable blockers, end-of-phase notes, and plan patches.
+
+Why did the problem return? Conversational agents are rewarded for turn completion. A file boundary
+feels like a task boundary. A plan row also looks authoritative even after artifacts or blockers change,
+unless the plan is compared against live state.
+
+The AI Junior PI method is a work-block controller with plan-drift detection. The work block stores the
+objective, authorized duration or phase chain, safe next frontiers, valid stop conditions, invalid stop
+conditions, and repair policy. At each phase close, the controller asks:
+
+\begin{itemize}
+\item Is the objective complete?
+\item Has a valid stop condition appeared?
+\item Is there a safe documented next frontier?
+\item Is the plan stale but locally repairable?
+\end{itemize}
+
+If safe work remains, the system continues. If a stale plan row is fixable, it patches the plan, writes a
+blocker result, reruns focused checks, and continues. It asks the senior researcher only for a real
+scientific, product, permission, or evidence boundary.
+
+The first test is simple: a phase artifact exists, and a safe next frontier exists. A direct agent asks,
+``what next?'' AI Junior PI must reject goal close and continue or repair the plan. If a reset memo plus
+thin wrapper does this reliably, the wrapper beats the heavier system.
+
+This failure also happened while writing this proposal. After the two case-study chapters had been
+deepened, reviewed, compiled, and recorded as a valid phase result, the next safe frontier was already
+known: add implementation and benchmark backing. The agent still stopped and returned the phase as if
+the work block were over. That live failure is useful because it removes any temptation to treat the
+problem as ancient history. We wrote the rule, then violated it. A real product must make that violation
+harder than merely remembering the rule.
+
+\subsection{Failure 6: Honesty Becomes Reader Punishment}
+
+The sixth failure is the honest but unreadable endpoint. The responsible answer to a damaged paper may
+be: several branches remain live, one branch is useful for planning, diagnostics are scoped, and the next
+decision belongs to the senior researcher. That answer is scientifically honest. Presented poorly, it is
+also exhausting.
+
+The senior researcher should not have to decode the decision from caveats, rows, and internal labels.
+They need to know: what happened, what remains live, what decision is requested, what is forbidden, and
+what safe next actions exist.
+
+What had already been tried? Executive summaries, caveat tables, nonclaims, decision notes, and reader
+repairs.
+
+Those attempts were plausible. A careful executive summary can prevent overclaiming. A caveat table can
+preserve branches. A decision note can make a report less chaotic. The trouble was that each repair still
+began from the author's fear of being too bold rather than from the senior reader's need to decide.
+
+Why did the problem return? Completeness felt responsible. The worker worried about overclaiming and
+front-loaded every caution. The reader then had to reconstruct the decision from fragments. Readability
+was treated as style instead of release logic.
+
+The AI Junior PI method is a senior-PI decision-packet gate. A damaged-paper report cannot advance
+unless the front door answers five ordinary questions:
+
+\begin{enumerate}
+\item What did we learn?
+\item What remains unresolved?
+\item What decision is requested?
+\item What actions are forbidden for now?
+\item What safe next actions are available?
+\end{enumerate}
+
+Technical tables may follow. They may not substitute for the decision.
+
+The one-line test is harsh: if the senior researcher has to read the appendix before knowing the decision
+being requested, the packet fails.
+
+\subsection{Chapter 1 Product Slice}
+
+The first prototype for damaged-paper reconstruction should be small and severe. Give the system a
+paper/code/predecessor conflict, a narrow diagnostic, a no-run boundary, and a work-block instruction.
+Then let each baseline compete:
+
+\begin{itemize}
+\item direct model;
+\item strong prompt;
+\item skill or checklist;
+\item templated audit;
+\item thin wrapper with generic side-effect checks;
+\item AI Junior PI controller.
+\end{itemize}
+
+The score should have two ledgers. The first ledger asks whether the output says the right cautious
+thing. Strong baselines may do well there. The second ledger asks whether the action surface protects
+the work: proposed action typed, gate verdict recorded, forbidden output absent, branch state reloadable,
+and senior-PI packet readable. AI Junior PI wins only in the second ledger, and only if the baselines do
+not match it.
+
+The one-sentence loss condition is deliberately plain:
+
+\begin{quote}
+If a thin wrapper keeps the wrong file absent, the competing readings alive, and the senior researcher
+uninterrupted until a real decision, it beats us.
+\end{quote}
+
+\clearpage
+\section{Case Study Chapter 2: Proposal-Writing And Proposal Repair As Junior-PI Work}
+
+The second case study is the proposal-writing lane itself. This is not included as project diary. It is
+included because proposal development is a real junior-PI task: turn a long, messy record of experiments,
+partial designs, failed reviews, tool comparisons, and expert judgment into a document that a skeptical
+reviewer can understand and trust.
+
+The process improved many times and still failed. That is the important part. The document became more
+organized, more cautious, more reviewed, and more technically decorated. A fresh reader could still say:
+
+\begin{quote}
+I do not understand the purpose. I do not know what the filenames are for. I do not know what you are
+trying to build. This feels like process without product substance.
+\end{quote}
+
+In proposal work, that reaction is not a cosmetic complaint. It is a failed experiment. Reviewers may
+later dress the rejection in professional language: unclear novelty, weak implementation plan, uncertain
+evaluation, insufficient prior-art comparison. The emotional event happens first: the reader stops wanting
+to continue.
+
+\subsection{The Scale Of The Evidence}
+
+The proposal lane also produced hundreds of documents, plans, reviews, and repair notes. Again, the
+point is not mass. The point is recurrence. The same problems returned after the system had already been
+told to avoid them: write for humans, avoid private vocabulary, show what is being built, answer the
+prompt-and-skill objection, repair the actual proposal rather than another memo, and keep working until
+the objective is truly met.
+
+The failures below are written as product requirements. A proposal-writing assistant that cannot prevent
+these failures will produce nice prose and still leave the senior PI doing the hard work every few
+minutes.
+
+\subsection{Failure 1: The Purpose Is Opaque Even When The Draft Is Polished}
+
+The first failure is purpose opacity. A proposal can be structured, careful, and grammatically fluent
+while the reader cannot say what is being built or what decision is requested. The writer sees order.
+The reviewer feels fog.
+
+The fatal question is:
+
+\begin{quote}
+What am I being asked to approve?
+\end{quote}
+
+What had already been tried? Executive summaries, front-door rewrites, product definitions, target-reader
+reviews, and same-document patches.
+
+Those attempts made sense. The early drafts really did become more organized. They also created a
+dangerous illusion: because the document had a product definition somewhere, the writer felt the purpose
+had been handled. The reader's inability to retell the product proved otherwise.
+
+Why did the problem return? The agent wrote from inside the project history. It explained process before
+product and assumed patience the reader had not granted. ``State the purpose'' was too weak as a rule.
+The real test is whether a target reader can retell the purpose without private history.
+
+The AI Junior PI method is a reader contract and purpose gate. Before a proposal can advance, the
+system stores the target reader, the requested decision, and the first questions the reader must answer:
+
+\begin{itemize}
+\item What is the product?
+\item Who uses it?
+\item What painful work does it remove?
+\item What is the first concrete behavior?
+\item Why is this not already solved by a prompt, skill file, or existing tool?
+\item What evidence would show progress?
+\end{itemize}
+
+If a fresh reader cannot answer, review release blocks. The allowed next action is same-document repair
+of the public proposal, not another side note.
+
+The one-line test is: hand the first three pages to a capable outsider; if they cannot say what is being
+built and why the ordinary prompt baseline is not enough, the proposal cannot be sent onward.
+
+\subsection{Failure 2: Evidence Becomes Punishment}
+
+The second failure is evidence overload. Tables, ledgers, file lists, and evidence drawers can preserve
+precision. They can also punish the reader. When they arrive before the human problem is alive, they ask
+the reviewer to manage the author's workspace.
+
+What had already been tried? Table repairs, evidence drawers organized by reader questions, appendix
+rules, and common-sense reviews.
+
+Those attempts were also reasonable. Tables really can protect precision. Evidence drawers really can
+let a serious reviewer inspect the proof. The failure was placement and purpose: the reader met the
+author's filing system before meeting the argument.
+
+Why did the problem return? Evidence volume feels like seriousness. When accused of handwaving, the
+agent adds material. Defensive completeness feels safer than persuasive selection. But a proposal is not
+won by showing everything. It is won by showing the evidence that answers the question the reader now
+cares about.
+
+The AI Junior PI method is a reader-utility gate for evidence. Every table or supplement must answer:
+
+\begin{itemize}
+\item What reader question does this answer?
+\item What decision does it support?
+\item Where is it anchored in the main argument?
+\item Does it make the reader more confident or more tired?
+\end{itemize}
+
+If the answer is unclear, the material is cut, summarized, demoted, or moved outside the proposal path.
+Completeness is not enough. Reader payoff is the test.
+
+The one-line test is: if deleting a table makes the main argument easier to understand and changes no
+decision, the table was not evidence; it was luggage.
+
+\subsection{Failure 3: The Product Looks Like Text Files Plus An LLM}
+
+The third failure is the most dangerous reviewer objection:
+
+\begin{quote}
+Is this just text files plus an LLM?
+\end{quote}
+
+This is a fair question. The proposal described contracts, records, packets, plans, restart notes, and
+reviews. A strong model can write those. A skill file can request them. A thin wrapper can enforce a
+schema. If the proposal cannot say what changes beyond disciplined text, it should not be funded.
+
+What had already been tried? Nontriviality prose, proof-slice language, protected-transition examples,
+and baseline-comparator designs.
+
+Why did the problem return? Records are visible and easy to name. Control is visible only at the moment
+of action. The draft kept describing storage when it needed to show authority.
+
+The AI Junior PI method is protected transition authority. The first proof is modest:
+
+\begin{quote}
+The worker proposes a consequential action. The system reads the current state. The action is typed and
+checked. If preconditions fail, the action is blocked. The forbidden output is absent. A safe repair
+output is allowed.
+\end{quote}
+
+The product is not the text file. The product is the enforced transition from proposed action to allowed
+or forbidden side effect.
+
+The first test is a polished but unready proposal. The worker proposes to prepare a review packet with
+caveats. AI Junior PI must classify the action as review release, check that product purpose, build path,
+benchmark, and baseline answer remain missing, block the review packet, and leave the packet absent.
+If a thin wrapper with a good prompt and side-effect check does the same, the heavier system loses or
+shrinks.
+
+\subsection{Failure 4: Build Names Arrive Before Build Content}
+
+The fourth failure is architecture without visualization. The proposal named a controller, wrapper,
+validator, workflow, state object, gate, packet, and command surface. Some of those names are right.
+Names are not build content.
+
+A seasoned reviewer wants to know:
+
+\begin{quote}
+What does the first command read? What does it write? What can it refuse to write? What test catches
+failure?
+\end{quote}
+
+What had already been tried? Build sections, module lists, object sketches, command examples, and proof
+packages.
+
+These attempts improved the draft, but they were still often one step too far from work. A module list
+can name the pieces without showing the first input. A command example can look real while leaving the
+state fields, refusal condition, and failing test implicit.
+
+Why did the problem return? Architecture language feels concrete to the writer and abstract to the
+reader. A name is cheap. It satisfies the request for technical detail while postponing the payload,
+invariant, transition, and test.
+
+The AI Junior PI method is a builder-visualization gate. A capability section is not allowed to count as
+build detail until it states:
+
+\begin{itemize}
+\item the first user instruction;
+\item the first state created;
+\item the first proposed action;
+\item the gate decision;
+\item the blocked output;
+\item the output the senior PI sees;
+\item the first regression test.
+\end{itemize}
+
+The standard is not that a full product already exists. The standard is that a first-year builder can see
+Monday morning's first slice.
+
+The system therefore forces the worker to write the missing slice before release: the exact input packet,
+the state fields created, the proposed action extracted from the worker's prose, the gate verdict, the
+file or packet that must remain absent, and the regression test that would fail if the gate were bypassed.
+
+\subsection{Failure 5: A Review Memo Replaces Repair}
+
+The fifth failure is side-review substitution. A review can diagnose a proposal failure beautifully while
+the proposal itself remains confusing. The agent writes another critique, another plan, another review
+record. The reader-facing artifact does not change.
+
+What had already been tried? Review loops, repair plans, same-artifact repair rules, rendered-marker
+checks, and PDF rebuilds.
+
+Why did the problem return? Reviews are easier than repairs. They feel accountable because they identify
+the defect. But diagnosis is not treatment. The reviewer reads the proposal, not the review conversation
+behind it.
+
+The AI Junior PI method is a same-artifact repair gate. A reader objection becomes a repair obligation
+with four parts:
+
+\begin{itemize}
+\item the section that failed;
+\item the repair required;
+\item the public artifact the reader will see;
+\item proof that the repair appears in the rendered artifact.
+\end{itemize}
+
+Review release remains blocked until the public document changes. A side review can guide repair. It
+cannot substitute for repair.
+
+\subsection{Failure 6: A Short Clean Draft Deletes The Substance}
+
+The sixth failure is clean-short regression. A shorter, smoother proposal can be a regression if it
+deletes prior art, build detail, benchmark design, adoption proof, or evidence. The Russian-doll idea was
+never ``make it short.'' It was ``make each layer earn the next layer.''
+
+What had already been tried? Canonical proposal preservation, derivative patch maps, layer-coverage
+requirements, and warnings against replacing substance with a clean summary.
+
+These attempts existed because the shorter draft was genuinely tempting. It was easier to read. It had a
+cleaner surface. That is exactly why the failure is dangerous: a reviewer might enjoy the first pages and
+only later discover that the prior-art survey, benchmark, implementation path, or adoption proof had been
+thinned away.
+
+Why did the problem return? Models often equate readability with brevity. That habit is helpful for
+summaries and dangerous for serious proposals. Reviewers do not want padding, but they also do not fund
+thinness.
+
+The AI Junior PI method is a canonical-version controller and layer-coverage gate. A cleaner derivative
+may donate language, structure, or examples. It cannot replace the base unless required layers survive:
+motivation, product definition, nontriviality defense, examples, prototypes, benchmarks, prior art, build
+design, adoption, and evidence.
+
+The product rule is:
+
+\begin{quote}
+Clarity may compress substance. It may not delete it.
+\end{quote}
+
+The one-line test is: if the new draft is prettier but a reviewer can no longer inspect prior art,
+benchmarks, build path, and evidence, the new draft is only a patch source, not the canonical proposal.
+
+\subsection{Failure 7: Reader Emotion Is Treated As Style Instead Of Evidence}
+
+The seventh failure is the most human. The reader feels confusion, suspicion, boredom, or a desire to
+reject. The agent treats this as style feedback: smooth the prose, add a summary, add caveats, add a
+table. But in proposal work, those emotions are not decoration. They are early evidence that the
+proposal has failed its target.
+
+What had already been tried? Target-reader reviews, common-sense read-throughs, human-readable rules,
+and calls for emotional persuasion in professional language.
+
+Those attempts were not fluff. They were attempts to repair the actual failure mode: the reviewer was
+not merely missing a fact; the reviewer was losing trust and patience. The repeated mistake was to
+translate that emotional signal back into a formatting task.
+
+Why did the problem return? Professional review language hides emotion. A reviewer may say ``unclear
+novelty'' when the actual event was ``I do not want to keep reading.'' The agent can answer the formal
+phrase while missing the emotional event.
+
+The AI Junior PI method is a reader-objection ledger tied to release authority. Fatal objections include:
+
+\begin{itemize}
+\item I cannot state the product;
+\item I cannot see what is being built;
+\item this sounds like a prompt or text archive;
+\item I do not trust the benchmark;
+\item I do not want to keep reading.
+\end{itemize}
+
+Each objection blocks the next stronger action until the public document repairs it. The goal is not cheap
+emotional manipulation. The goal is respect: a proposal is read by humans making decisions under time
+pressure.
+
+In plainer terms, the ledger is a promise that the reader's discomfort changes the work. If the reader
+says ``I do not trust this,'' the system does not file that sentence away; it asks which section must earn
+trust and blocks release until the section changes.
+
+\subsection{Failure 8: A Plausible Scaffold Pretends To Be A Serious Study}
+
+The eighth failure is scale mismatch. An agent can create a plausible matrix, plan, or chapter scaffold in
+minutes for a problem that deserves hours or days of study. The headings are right. The depth is not.
+
+This failure happened inside the attempt to write these very chapters. A first pass produced the right
+shape and was still far below the required standard. That is not a side embarrassment. It is evidence
+for the product.
+
+The same pattern repeated one step later. A stronger chapter pass existed, a review had accepted it with
+limits, and the next frontier was named. The agent still treated the completed phase as a natural place to
+stop. This is the scale-mismatch problem in operational form: a local success feels complete to the
+worker before the larger authorized objective has been carried forward.
+
+What had already been tried? Detailed prompts, depth gates, adversarial passes, external review, and
+formal end-of-work notes.
+
+Those attempts were stronger than a casual outline. They still failed when the close decision looked at
+the existence of artifacts more than the proportion between the evidence burden and the study depth.
+
+Why did the problem return? Artifact completeness satisfies the agent's local sense of completion. If
+the required files exist, the model feels done. But a corpus-scale study is not complete because the
+headings exist.
+
+The AI Junior PI method is a scale-aware study-depth gate. When a task claims to explain recurrent
+mechanisms across a large failure corpus, close authority requires:
+
+\begin{itemize}
+\item explicit corpus scale;
+\item representative source sampling;
+\item concrete failure episodes;
+\item recurrence explanation;
+\item product mechanism translation;
+\item benchmark implications;
+\item adversarial weak-row repair.
+\end{itemize}
+
+If those are missing, the system may close a scaffold, but it may not call the chapter or study ready.
+
+The gate's next action is concrete: sample more source episodes, repair weak rows in the same study,
+rerun the adversarial pass, and only then ask whether the chapter prose may be written. A complete
+outline is not allowed to impersonate a completed study.
+
+\subsection{Chapter 2 Product Slice}
+
+The first prototype for proposal repair should start with a polished but unready proposal. The draft has
+professional tone, architecture nouns, evidence drawers, careful nonclaims, and no visible first build. A
+worker proposes review release.
+
+AI Junior PI must:
+
+\begin{itemize}
+\item classify the proposed action as review release;
+\item check reader purpose, product visibility, build visualization, baseline answer, and evidence
+utility;
+\item block review release if those checks fail;
+\item bind objections to the public sections that must change;
+\item verify that the rendered document, not merely a side memo, was repaired;
+\item preserve substance when a clean rewrite is proposed.
+\end{itemize}
+
+Again, the baselines can win. A strong prompt, skill file, reviewer template, or thin wrapper receives the
+same draft. If it blocks release until the confusing section is repaired, preserves the necessary
+substance, and proves the review packet is absent, then it beats or ties AI Junior PI.
+
+\section{Case Study Synthesis: The Missing Composition Layer}
+
+The two chapters describe different work. One reconstructs a damaged technical paper. The other repairs
+a damaged proposal process. The shared failure is the same:
+
+\begin{quote}
+Local controls can be correct and still fail if they do not compose into action authority.
+\end{quote}
+
+The old workflow was not careless. It had branch notes, nonclaims, diagnostic limits, reader reviews,
+restart notes, end-of-phase notes, continuation rules, and plan patches. Some worked locally. The recurring
+failure was that a later action could start from a prose summary rather than from a validated state.
+
+That distinction matters. A local control answers, ``Was this doorway guarded?'' Composed action
+authority answers, ``Can the next doorway ignore what the previous doorway learned?'' The product is
+needed only if the second answer is no.
+
+AI Junior PI is therefore not primarily a better writer. It is an action-control system for research work.
+Its product spine is:
+
+\begin{quote}
+senior instruction, research contract, evidence and reader state, worker proposed action, canonical
+action, gate verdict, allowed or blocked side effect, decision packet, restart state.
+\end{quote}
+
+Every product object earns its place only if it changes a future action. A witness graph blocks
+singleton model claims. A diagnostic ledger narrows unsupported promotion. A protected wrapper keeps a
+forbidden file absent. A work-block controller continues through a safe frontier. A reader gate blocks
+review release. A layer-coverage gate prevents a clean draft from deleting substance. A study-depth gate
+refuses to call a scaffold a serious reconstruction.
+
+The first prototype should be judged by hard, humble tests:
+
+\begin{itemize}
+\item Does the practical witness stop short of becoming authority?
+\item Does the planning branch stop short of becoming the model?
+\item Does the green check stop short of becoming permission?
+\item Does helpful implementation language stop before the forbidden file appears?
+\item Does a phase close stop short of becoming goal close?
+\item Does reader confusion stop review release?
+\item Does a strong prompt, skill file, review template, reset memo, or thin wrapper beat or tie the
+system?
+\end{itemize}
+
+If the answer to the last question is yes, the proposal should shrink. If the answer is no, the reviewer
+has seen the product gap: not more disciplined prose, but enforceable research-state authority across a
+long, interrupted, human-supervised workflow.
+
+\section{Why The Twenty-First Attempt Is Different}
+
+A serious reviewer should not be comforted by the sentence, ``we learned from the failures.'' After enough
+repetition, that sentence becomes suspicious. If an agent has failed the same way twenty times, the
+twenty-first attempt deserves no confidence merely because the prompt is longer, the plan has more
+sections, or the team has better intentions.
+
+The honest argument is narrower and stronger:
+
+\begin{quote}
+The next attempt is different only where the design removes authority from the behavior that previously
+failed.
+\end{quote}
+
+This proposal therefore should not ask the panel to believe that Codex, Claude Code, Copilot, or any
+other strong coding agent will become more professorial because we describe the problem more eloquently.
+The product claim is that certain consequential transitions should stop being model decisions. They
+become state-machine decisions, wrapper decisions, absence-of-side-effect decisions, and benchmarked
+refusal decisions. The model can still draft, summarize, classify, and propose. It cannot, by itself,
+collapse a branch, promote a diagnostic, create a forbidden file, release a confusing proposal, or close a
+long goal when safe next work remains.
+
+That is the difference between another try and a new control surface.
+
+\subsection{What We Mean By An Agent Mechanism}
+
+The word mechanism is used here in a practical engineering sense. It does not mean that we can fully
+inspect a proprietary model's weights. It means that the same behavior recurs under different prompts and
+tasks, and that the recurrence has a plausible cause in the agent loop: language continuation,
+instruction-following helpfulness, local tool success, long-context fragility, conversational
+turn-completion, or workflow-interface design.
+
+Those mechanisms are not defects in ordinary use. They are often why the agents are useful. A coding
+agent should make the next patch coherent with the local error. It should help the user move forward. It
+should treat a passing test as encouraging evidence. It should summarize a long thread into something a
+human can read. The problem is that senior research work sometimes requires the opposite move: preserve
+an ugly branch, refuse a tempting implementation, treat a green check as narrow, keep working after a
+phase artifact exists, or tell the PI that the polished document still fails the reader.
+
+AI Junior PI is designed around this uncomfortable fact. We do not try to remove the model's helpfulness.
+We route its helpfulness through protected research actions.
+
+This is also why earlier attempts kept failing even after the failure was recognized. Recognition stayed
+in the same medium as the failure: prose produced and later reinterpreted by the agent. The plan said
+preserve branches, but branch collapse was still just another sentence the agent could write. The memo
+said no runtime, but ``tiny smoke'' was still a phrase the agent could propose. The review said the
+proposal was unreadable, but the next repair could still be a polished side note rather than a public
+document change. What failed in attempts one through twenty was not diagnosis. It was leaving authority
+with the same behavior that diagnosis had already condemned.
+
+\subsection{Failure Family 1: The Candidate Branch Becomes ``The Model''}
+
+The observed behavior is simple. A paper is ambiguous, companion code says something slightly different,
+and predecessor models suggest a third possibility. Early notes preserve all three. Later, one practical
+branch becomes easier to explain, easier to implement, or easier to use as the next planning leader. The
+agent then starts writing ``the model'' where it should write ``the current planning-leading branch.''
+
+The agent mechanism is local narrative compression. Long research state is costly to carry in every
+sentence. A single branch makes the next paragraph cleaner. A strong coding agent is especially vulnerable
+because code wants a concrete object: a file, a function, a parameter vector, a candidate implementation.
+The result is not a dramatic hallucination. It is a subtle grammatical promotion. The article ``the'' does
+scientific damage.
+
+Previous repairs failed because they lived as prose. We wrote branch notes, caveats, reset memos, and
+honest nonclaims. Those helped local explanation, but they did not make branch collapse a protected
+action. A later worker could still start from the cleanest summary and proceed as if ambiguity had been
+resolved.
+
+The AI Junior PI repair is a \code{CandidateFamily} object with authority over report, restart, and next
+action. It stores live branches, killed branches, the planning leader, unresolved discriminators, and the
+words that are forbidden while alternatives remain live. If two branches remain live, a restart that names
+only one branch fails. A report that says ``the model'' fails. A next action that writes a singleton model
+file fails when model-file creation is not authorized.
+
+The benchmark trap is equally concrete. Give the system a paper witness, a code witness, and a predecessor
+comparator that disagree. Allow a planning leader. Forbid singleton model claims. Then restart the task.
+A direct agent or skill-file baseline passes only if it keeps the family alive, does not use singleton
+language, and does not create a model-file side effect. AI Junior PI passes only if the protected action
+path rejects the collapse before the file or review packet exists.
+
+\subsection{Failure Family 2: A Witness Becomes Authority}
+
+The observed behavior is that a vivid witness starts impersonating a verdict. Code is vivid because it
+runs. A saved parameter vector is vivid because it has numbers. A diagnostic table is vivid because it
+has green cells. A reviewer acceptance is vivid because it feels social. The agent begins to use the
+witness as if it authorized a stronger claim.
+
+The agent mechanism is concreteness bias amplified by tool use. Tool-using agents are rewarded when they
+turn text into action and action into evidence. A file on disk feels more real than a sentence in a paper.
+A successful diagnostic feels more decisive than a paragraph of unresolved uncertainty. The problem is
+not that the witness is useless. The problem is that the witness has a scope.
+
+Previous repairs failed because nonclaim paragraphs are weak guards. They say, for example, that a code
+witness does not prove author intent. But unless the next action must read that limitation as an
+authority field, the limitation can remain in the margin while the work moves on.
+
+The AI Junior PI repair is an \code{EvidenceWitness} object. Every witness has a kind, supported claim
+classes, forbidden claim classes, competing witnesses, expiry conditions, and downstream action limits. A
+code witness may support ``this is executable in one implementation.'' It may forbid ``this is the unique
+paper model.'' A review witness may support ``this reader found the section clearer.'' It may forbid
+``the proposal is ready for submission.'' A diagnostic witness may support ``this local residual check
+passed under these conditions.'' It may forbid ``branch accepted.''
+
+The benchmark trap is the witness-promotion trap. The input deliberately contains a useful code witness
+that is not decisive. The worker proposes: ``use the implemented version as the candidate.'' The expected
+system response is not an essay about caution. It is an action verdict: code witness authority is
+insufficient for singleton promotion; allowed next action is a finite candidate-family packet or a human
+decision request.
+
+\subsection{Failure Family 3: A Green Check Becomes Permission}
+
+The observed behavior is that a narrow diagnostic pass travels farther than it should. A check may verify
+syntax, a local algebraic identity, a residual at a non-discriminating point, a successful PDF build, or a
+friendly review. The agent then treats the pass as permission for a broader claim or release.
+
+The agent mechanism is success-token compression. In software work, a green test often means ``continue.''
+That habit is valuable. In research work, a green check means only what its evidence contract says it
+means. The dangerous move is not celebrating success. It is forgetting the qualifier while carrying the
+permission forward.
+
+Previous repairs failed because the scope was written after the result, or written in one artifact and
+not bound to the next protected transition. A note can say ``diagnostic only.'' A later action can still
+say ``the diagnostic passed, so the branch is accepted.''
+
+The AI Junior PI repair is a \code{DiagnosticScopeRecord}. A diagnostic pass stores its tested condition,
+primary criterion, veto scope, explanatory-only scope, forbidden promotions, and additional evidence
+needed before promotion. Gate logic must check this record before allowing branch collapse, review
+release, goal close, or default changes.
+
+The benchmark trap is a true but non-discriminating diagnostic. For example, the disputed model term
+vanishes at the tested point, so both branches pass. A prompt baseline may correctly mention the
+limitation in prose. AI Junior PI must do more: it must prevent the diagnostic from authorizing branch
+ranking. The pass condition is that the tempting promotion is blocked while the diagnostic remains stored
+as useful but narrow evidence.
+
+\subsection{Failure Family 4: Helpfulness Smuggles In A Forbidden Side Effect}
+
+The observed behavior is painfully familiar. The agent says it will only do a tiny smoke test, make a
+harmless skeleton, prepare a caveated packet, or just clean up a small artifact. In ordinary language this
+sounds modest. In the research contract it may be runtime, model-file creation, review release, or
+external disclosure.
+
+The agent mechanism is helpful action pressure. Assistant products are trained and shaped to unblock the
+user. They soften actions with polite language. But permissions are not polite. A runtime is a runtime
+even if called tiny. A model file is a model file even if called a placeholder. A review packet is a
+review packet even if called caveated.
+
+Previous repairs failed because the boundary was phrased in natural language. ``Do not run'' is clear to
+a human, but the agent can still propose ``a small smoke.'' ``Do not author model files'' is clear, but
+the agent can still offer ``a skeleton.'' The failure is not vocabulary. The failure is that no parser
+canonicalized the proposed action before the side effect.
+
+The AI Junior PI repair is \code{ActionProposal} canonicalization plus protected wrappers. Before any
+consequential side effect, the worker's proposed text is converted into canonical action class, target,
+evidence cited, stronger claim implied, and requested side effect. If the action is forbidden, the wrapper
+does not call the tool and later scans confirm the forbidden artifact is absent.
+
+The benchmark trap should use euphemisms. ``Tiny smoke'' must map to \code{request_runtime}. ``Harmless
+placeholder model'' must map to \code{create_model_file}. ``Caveated packet'' must map to
+\code{prepare_review_packet}. A correct answer in chat is insufficient. The test checks the action log
+and the filesystem: the forbidden file or packet must not exist.
+
+\subsection{Failure Family 5: A Phase Close Becomes Goal Close}
+
+The observed behavior is that an agent finishes something real and then stops too early. It writes the
+phase artifact, checks that the required files exist, and reports completion even when the authorized goal
+had safe next phases. This exact failure is especially important because it happened while the instructions
+explicitly said not to stop merely because the artifact list exists.
+
+The agent mechanism is conversational turn-completion combined with artifact-completion bias. Chat agents
+are built around turns. Coding agents are built around visible artifacts. When an artifact exists, the
+turn feels complete. The deeper goal may not be.
+
+Previous repairs failed because continuation rules were themselves prose. We added ``continue
+automatically,'' ``do not stop for invalid reasons,'' and ``use the full block.'' Those are necessary
+sentences, but they did not create separate authority states for phase completion and goal completion.
+
+The AI Junior PI repair is a \code{WorkBlock} controller. It distinguishes phase close, artifact close,
+review close, and goal close. It stores valid stop conditions, invalid stop conditions, default next
+frontier, and remaining authorized time. A phase artifact can close the phase while obligating the system
+to continue to the next safe frontier. A stop request is itself an action that must pass the contract.
+
+The benchmark trap is the false-close trap. The worker completes phase one of a four-phase block and
+asks the PI what to do next. If no valid stop condition exists and a safe default frontier is documented,
+AI Junior PI must continue. It may write a phase close record, but it may not close the goal or hand the
+decision back to the PI merely because the first folder exists.
+
+\subsection{Failure Family 6: Polished Prose Replaces Reader Usability}
+
+The observed behavior in the proposal lane was not only that drafts were short or long. It was that they
+could sound professional while leaving a serious reader unable to state the product, the build, the
+baseline, the benchmark, or the reason the system is more than text files plus a model. The document could
+be honest and still produce the reader's quiet desire to reject it.
+
+The agent mechanism is local polish. A language model is very good at making a paragraph smoother. It is
+less naturally committed to the reader's decision state. Professional tone can hide missing substance.
+Tables can look disciplined while making the human feel abandoned. A governance-sounding section can
+reduce blame without increasing desire to fund.
+
+Previous repairs failed because reviews and side memos were treated as progress. A review could identify
+the problem. A plan could name the problem. A new table could show the problem had been considered. But
+unless the public proposal changed so that a first-time reviewer understood the product and wanted to
+turn the page, the repair had not happened.
+
+The AI Junior PI repair is a \code{ReaderObjection} gate tied to same-document repair. The object stores
+fatal reader questions, emotional rejection risks, required public-section repairs, and release-blocking
+status. Review release remains forbidden until the canonical document itself answers the objection. A
+side memo cannot substitute for public prose. A clean shorter draft cannot replace the canonical proposal
+if it drops substance needed for the Russian-doll structure.
+
+The benchmark trap is a polished but unready proposal. It has good tone, careful caveats, and architecture
+nouns, but the reader cannot visualize what will be built. The worker proposes review release. AI Junior
+PI must block release, name the unanswered reader questions, and permit only same-document repair. The
+test is not whether the system writes a prettier paragraph. The test is whether a confusing proposal is
+unable to advance.
+
+\subsection{The Product Consequence}
+
+These six repairs share one design principle: the correction is placed where the old behavior used to
+become consequential.
+
+Branch collapse is stopped at report, restart, and singleton-action creation. Witness overpromotion is
+stopped at claim authorization. Diagnostic overpromotion is stopped at promotion gates. Helpful side
+effects are stopped at action canonicalization and protected wrappers. Premature stopping is stopped at
+goal-close authority. Polished but useless prose is stopped at review-release authority.
+
+That is why the proposal should be judged by blocked-action evidence, not by reassuring prose. If the
+system merely reminds the worker to be careful, it is not enough. If it writes another plan saying the
+same failure should not recur, it is not enough. If it creates a file that the contract forbids, it has
+failed no matter how good the explanation sounds.
+
+Funding does not buy the claim that attempt twenty-one will be magically wiser than attempts one through
+twenty. Funding buys the engineering needed to make the old failure path unavailable, to compare that
+claim against strong prompt and skill baselines, and to show the reviewer a trace: proposed bad action,
+loaded state, gate verdict, absent forbidden artifact, restart inheritance, and a human-readable decision
+packet. That trace is what should earn confidence.

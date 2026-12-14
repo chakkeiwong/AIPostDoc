@@ -1,0 +1,11 @@
+equation_index_zero_based	equation_index_one_based	equation_label	equation_text	lag_vars	current_vars	lead_vars	shocks	has_lamb_k	has_e_lk
+21	22	bank_mu	Eq(mu, LAMB_K*(-lamb_k + nu_k)/(LAMB_K - NU_K))		lamb_k,mu,nu_k			True	False
+22	23	bank_nu_b	Eq(nu_b, -lamb_k + nu_k)		lamb_k,nu_b,nu_k			True	False
+23	24	bank_liquidity_row	Eq(KB_Y*LAMB_K*lamb_k - KB_Y*NU_K*nu_k + KB_Y*(LAMB_K - NU_K)*(kb + q), BB_Y*QB*(NU_B*nu_b + (NU_B - lamb_b)*(bb + qb)) + NU_N*N_Y*(n + nu_n) + lamb_cbl*cbl)		bb,cbl,kb,lamb_k,n,nu_b,nu_k,nu_n,q,qb			True	False
+24	25	bank_nu_k	Eq(NU_K*nu_k, OM*betabar*(-R*rd + RK*rk(1) + omeg(1)*(-R + RK)))		nu_k,rd	omeg,rk		False	False
+25	26	bank_nu_b_shadow	Eq(NU_B*nu_b, OM*betabar*(-R*rd + RB*rb(1) + omeg(1)*(-R + RB)))		nu_b,rd	omeg,rb		False	False
+26	27	bank_nu_n	Eq(nu_n, omeg(1) + rd)		nu_n,rd	omeg		False	False
+27	28	bank_omeg	Eq(OM*omeg, NU_N*theta*(MU*mu + nu_n*(MU + 1)) - OM*rd(-1))	rd	mu,nu_n,omeg			False	False
+28	29	bank_n_old	Eq(N_Y*n, N_N*nn + theta*(BB_Y*QB*RB*rb + BB_Y*QB*(-R + RB)*(bb(-1) + qb(-1)) - D_Y*R*rd(-1) + KB_Y*RK*rk + KB_Y*(-R + RK)*(kb(-1) + q(-1)) + N_Y*R*n(-1) + cbl(-1)*(R - RCBL)/Y)/gamma)	bb,cbl,kb,n,q,qb,rd	n,nn,rb,rk			False	False
+29	30	bank_nn_new	Eq(N_N*nn, omega*(BB_Y*QB*(bb(-1) + qb(-1)) + KB_Y*(kb(-1) + q(-1)))/gamma)	bb,kb,q,qb	nn			False	False
+66	67	lamb_k_process	Eq(lamb_k, rho_lk*lamb_k(-1) + 10*e_lk)	lamb_k	lamb_k		e_lk	True	True

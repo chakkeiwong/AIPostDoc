@@ -1,0 +1,357 @@
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                 208
+
+Therefore the spread response in the notional rule still changes rts . The actual current rate is pinned,
+but the notional rule uses the spread to determine how far below the bound conventional policy
+would like to be. That distance then affects expected spell duration and, if the endogenous-QE rule
+is active, the scale of asset purchases.
+    The endogenous capital-purchase response can be read as a partial replacement for the missing
+conventional-rate movement:
+                                       ϕk 1 − ρk,1 − ρk,2                
+                          ∆QE,K ≡                           gapZ       Z
+                                                               t − ρgapt−1 .                        (14.31)
+                           t
+                                     1 − ϕk   1−ρ
+Similarly, the bond-purchase response is
+                                       ϕb 1 − ρb,1 − ρb,2               
+                          ∆QE,B ≡                          gapZ       Z
+                                                              t − ρgapt−1 .                         (14.32)
+                           t
+                                     1 − ϕb   1−ρ
+These two impulses enter the purchase processes:
+                          fcb,t = ρk,1 K
+                          K                           fcb,t−2 + ∆QE,K + ϵQEK ,
+                                       fcb,t−1 + ρk,2 K                                             (14.33)
+                                                                 t       t
+                          ecb,t = ρb,1 B
+                          B                           ecb,t−2 + ∆QE,B + ϵQEB .
+                                       ecb,t−1 + ρb,2 B                                             (14.34)
+                                                                 t       t
+
+The sign of the response depends on the policy parameters. If ϕk and ϕb are positive and less than
+one, a deeper shadow-rate shortfall raises the purchase impulse. If either coefficient is zero, that
+asset class has no endogenous lower-bound response and only the autoregressive purchase state plus
+its innovation remains.
+     The purchase process is still not the asset-clearing quantity itself. The GDP-scaled observed
+purchase variables are linked to model residuals by
+
+                                 fcb,t = xk,t   QK      ecb,t = xb,t   Qb B
+                                 K                 ,    B                   .                       (14.35)
+                                                4Y                     4Y
+Solving these relations for the model residuals gives
+                                          4Y f                   4Y e
+                                 xk,t =      Kcb,t ,    xb,t =        Bcb,t .                       (14.36)
+                                          QK                     Qb B
+Those residuals enter the asset-clearing identities:
+                                           Kb        Kh
+                                      kt =    kb,t +     kh,t + xk,t ,                              (14.37)
+                                           K          K
+                                           Bb        Bh
+                                      bt =    bb,t +    bh,t + xb,t .                               (14.38)
+                                           B         B
+Thus a lower-bound QE response moves the composition of asset holdings. It does not enter the
+bank incentive constraint as an extra term unless the change in clearing changes the bank-held
+quantities kb,t and bb,t .
+   The bank balance-sheet capacity relation used in this local accounting translates bank-held asset
+quantities into a constraint margin. In the declared linear convention,
+
+         Kb (λ
+             b − νb ) + (λ − ν )K (qt + k ) = Qb B {ν νb + (ν − λ )(q b + b )}
+               k,t k,t    k   k  b       b,t      b b b,t    b   b   t     b,t
+                                                       + (νL + λL )Lqt + νn N (νbn,t + nt ).        (14.39)
+
+This display is a local capacity relation, not by itself proof that the printed source, its level ancestors,
+and the supplied YAML define one identical system. Central-bank capital purchases can relax
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                          209
+
+private asset demand only through the equilibrium quantities and prices in this relation. Liquidity
+support is different: Lqt appears directly as an absolute-deviation support object. Their different
+entry points matter at the bound.
+    The date-t transmission accounting for a binding lower-bound spell is therefore
+
+                                                 rts < 0 ⇒ rtn = 0, gapZ
+                                                                       t = −rt
+                                                                             s
+
+                                                                    ⇓
+                                           F F Rt   = R̄obs   and       rtd = −Et πt+1 + vu,t
+                                                                    ⇓
+                         sprt = Et rt+1
+                                    k   − rtd           feeds the notional rule and expected spell
+                                                                    ⇓
+                          gapZ       Z
+                             t − ρgapt−1             can feed endogenous QE purchase processes
+                                                                    ⇓
+                                 K
+                                 fcb,t , B
+                                         ecb,t      map into xk,t , xb,t through GDP scaling
+                                                                    ⇓
+       kb,t , bb,t , qt , qtb , Lqt , Nt   change the inputs to the bank balance-sheet capacity relation.
+
+This chain is a compact local test for a candidate implementation. It must identify where the
+shortfall is computed, whether the federal funds rate observes rtn or rts , how QE shares become asset
+residuals, and how those residuals affect bank-held quantities. Passing this chain does not establish
+a complete BGS system; it shows whether this particular transmission route is mathematically
+interpretable.
+
+
+14.5       Three Lower-Bound Candidate Diagnostics
+
+What does each of the three diagnostics test?
+
+                       input object                                         diagnostic           bounded
+                                                    calculation
+                                                                                                conclusion
+
+
+Visual. The three diagnostics complement one another; none is a single pass/fail ladder.
+
+   The worked date has separated the sender of the policy shortfall from its receivers. We can
+now test the three common misreadings one at a time: using the shadow rate in private pricing,
+confusing a purchase with liquidity, and letting a measurement row stand in for a structural row.
+   A reconstruction can fail the lower-bound block in three mathematically different ways. It is
+useful to keep these failures separate because they can produce similar-looking simulations while
+changing different equations.
+   The first failure is shadow-rate private pricing. The correct private return chain is
+
+             max      Fisher/deposit bridge Euler and bank values
+         rts −−→ rtn −−−−−−−−−−−−−−−−−→ rtd −−−−−−−−−−−−−−−−−→ ct , νk,t , νb,t , Nt .                       (14.40)
+
+The shadow-pricing mistake replaces the first two arrows by
+                                                                directly
+                                                           rts −−−−−−→ rtd .                                 (14.41)
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                           210
+
+During a binding spell the difference is exactly the shortfall:
+
+                              rtd,shadow − rtd,actual = rts − rtn = −gapZ
+                                                                        t .                   (14.42)
+
+Thus the diagnostic is simple: set rts < 0. If the candidate’s deposit return or Euler real return
+moves one-for-one with that negative value after the max operator has already fixed rtn = 0, the
+model is pricing private contracts with the shadow rate rather than the actual policy rate.
+   The second failure is observed-shadow-rate measurement. The correct measurement equation is
+
+                                           F F Rt = R̄obs + rtn .                             (14.43)
+
+The mistaken measurement equation is
+
+                                         F F Rtshadow = R̄obs + rts .                         (14.44)
+
+At the bound this creates an observed-rate residual
+
+                             F F Rtshadow − F F Rt = rts − rtn = −gapZ
+                                                                     t .                      (14.45)
+
+This error is empirical rather than purely theoretical. It makes the observed federal funds rate fall
+below the lower bound whenever the notional rate is negative. A likelihood routine might compensate
+by changing the policy shock, measurement error, or spell duration, but the compensation would be
+hiding a wrong observation equation.
+    The third failure is QE-scaling feedback. The correct purchase chain is
+
+                 t −→ Kcb,t , Bcb,t −→ xk,t , xb,t −→ Kb,t , Bb,t through asset clearing.
+              gapZ                                                                            (14.46)
+                      f       e
+
+The scaling mistake inserts the observed GDP-scaled quantities directly into bank balance-sheet
+equations:
+                               directly
+                 K             −−−−−→ Qt Kb,t , Qbt Bb,t , or the incentive constraint.
+                         ecb,t −
+                 fcb,t , B                                                              (14.47)
+The unit error is visible by comparing
+                                          4Y f
+                                 xk,t =      Kcb,t        with       K
+                                                                     fcb,t .                  (14.48)
+                                          QK
+Unless 4Y /(QK) = 1, the two objects are not numerically or economically identical. The same check
+applies to bonds with 4Y /(Qb B). A candidate that drops this conversion is not merely choosing a
+different normalization; it changes the scale of central-bank purchases relative to the asset market.
+    The three diagnostics can be summarized by the following equations:
+
+                                     ∆dt ≡ rtd,cand − rtd,actual ,                            (14.49)
+                                 ∆Ft F R ≡ F F Rtcand − (R̄obs + rtn ),                       (14.50)
+                                                     4Y f
+                                 ∆QE,K
+                                  t      ≡ xcand
+                                            k,t −       Kcb,t .                               (14.51)
+                                                    QK
+For a source-faithful BGS lower-bound candidate, the expected diagnostic values are
+
+                              ∆dt = 0,        ∆Ft F R = 0,       ∆QE,K
+                                                                  t    = 0,                   (14.52)
+
+with the analogous bond-purchase condition for xb,t . These are local equation-level checks, not
+sufficient conditions for the whole model. They are nevertheless valuable because each one isolates
+a specific mistaken interpretation of C.80 and the QE measurement rows.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                     211
+
+14.6      BGS Composition Statement
+
+Which foundations and BGS additions define the assembled economy?
+
+              GK bank friction       SW macro carrier       OBC regime path        BGS assembly
+
+
+
+Visual. The diagram identifies the inherited and new blocks that a complete BGS reconstruction must
+reconcile.
+    Those diagnostics establish the interfaces that must be preserved, but they do not yet show
+where the interfaces come from in the published model. To locate their source, we must separate
+the inherited SW and GK objects from the policy, liquidity, QE, and measurement additions made
+in BGS.
+    BGS explicitly states that its model combines SW2007 and GK2013. It uses the SW medium-
+scale environment for habits, investment adjustment costs, variable utilization, price and wage
+Calvo frictions with indexation, and the empirical observable structure. It uses the GK banking
+environment for intermediaries, net worth, leverage limits, asset spreads, and central-bank purchases.
+It then adds conventional monetary policy with a lower bound, central-bank purchases of government
+bonds and private capital claims, and emergency liquidity injections.
+    Before entering Appendix C, keep one causal chain in view. Each family of rows must supply an
+economic object needed by the next family; otherwise ninety-six equations quickly become ninety-six
+unrelated facts:
+
+     Row family                  Economic object supplied                 Question answered next
+     C.1–C.21                    household, firm, return, and resource  what do banks trade, and in
+                                 objects                                which units and dates?
+     C.22–C.38                   bank value, incentive, liquidity, and  how does scarce net worth turn
+                                 balance-sheet rows                     asset purchases into spreads?
+     C.39–C.51                   policy, lower-bound, fiscal, clearing, which rate and which asset quan-
+                                 and measurement hooks                  tity are actually observed?
+     C.52–C.68                   SW-derived linear macro carrier        how does the financial wedge
+                                                                        reach investment, inflation, and
+                                                                        consumption?
+     C.69–C.77                   linearized bank shadows and net- which branch choices change the
+                                 worth laws                             financial mechanism rather than
+                                                                        its notation?
+     C.78–C.96                   fiscal, bond, QE, liquidity, and shock can the full candidate name ev-
+                                 processes                              ery state, receiver, and normal-
+                                                                        ization?
+
+   Each family states its source row, unpacks the compressed transition, explains the economic
+meaning, and shows where the resulting quantity enters next. The composition statement tells
+us which mechanism each family inherits; the source-order derivation must now supply the dated
+household and firm payoffs on which the first bank equations operate.
+The chapter follows the source-order household and firm construction through the incentive constraint,
+liquidity value, policy and measurement hooks, the nonfinancial and financial transmission guides, the
+local ambiguity test, the state-role map, and the post-C.96 closure obligation. Sections marked Full
+derivation retain coefficient-level algebra when a sign, timing choice, or implementation needs it. They
+deepen the same economic object rather than introducing a second BGS model.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                         212
+
+14.7      BGS Appendix C.1–C.2 In Source Order
+
+How do C.1–C.21 progress from household composition to the payoffs supplied to
+banks?
+                                                                      C.15–C.21          payoffs sup-
+                C.1–C.6 household            C.7–C.14 firms          prices/wages       plied to banks
+
+
+
+
+Visual. The rows form a choice-and-payoff sequence rather than a disconnected list.
+
+    The composition statement names the inherited pieces but does not yet provide the objects
+passed between them. This section supplies their dated level objects. Only after those objects exist
+can the incentive constraint and liquidity term below be interpreted as claims on something physical.
+    Before the bank equations can be interpreted, the objects that banks trade must be defined.
+Appendix C begins with households and firms for that reason. The household block defines the
+stochastic discount factor, the deposit return, direct holdings of capital claims and bonds, and the
+marginal rate of substitution that later appears in the wage Phillips curve. The firm block defines
+effective capital, the capital return paid to asset holders, investment adjustment costs, price-setting
+frictions, and wage-setting frictions. The BGS bank block then prices claims on top of these objects.
+    The economic question for this family is concrete: what exactly is a bank buying, and when does
+it pay? The household rows provide the intertemporal price and the outside-arbitrage alternative.
+The firm rows provide capital services, marginal cost, and the payoff on the capital claim. Only
+after those payoffs are defined can the bank’s value function and incentive constraint have physical
+meaning. Appendix C begins with households and firms for dependency reasons, not because the
+paper temporarily forgot its financial subject.
+    The key reader discipline is to keep the date of each stock clear. BGS uses end-of-period stock
+notation: Dt , Kh,t , Bh,t , Kb,t , and Bb,t are quantities chosen at the end of period t and carried into
+the next payoff date. Returns such as Rt+1    k   and Rt+1
+                                                         b   are realized after shocks at the beginning of
+period t + 1. This convention is the hidden link between the household direct-holding equations, the
+bank net-worth law, and the return-on-capital row.
+
+14.7.1     Household Composition And Utility
+
+Why are two household types aggregated, and how does their composition enter utility
+and consumption?
+
+                 two house-                   aggregation
+                                                                     marginal utility       asset pricing
+                 hold types                     weights
+
+
+Visual. Aggregation weights determine which household margin prices assets.
+
+    BGS follows the GK household composition. A household contains workers and bankers. Workers
+supply labor and receive wages each period. Bankers operate financial intermediaries, accumulate
+net worth while they remain in the banking sector, and return wealth to the household when they
+exit. Perfect within-household insurance makes the consumption stream common across member
+types. The household objective is
+                                   ∞
+                                             t (Ci,t − hCt−1 )           σc − 1 1+σl
+                                                              1−σc                     
+                                                                     exp                                    (14.53)
+                                   X
+                              E0         β                                     L     .
+                                   t=0
+                                                     1 − σc              1 + σl i,t
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                      213
+
+The exponential labor term is the SW preference specification. It is a compact way to generate
+the labor term in the consumption Euler equation after the growth-normalized marginal utility is
+log-linearized. For notation, define
+                                                                  σc − 1 1+σl
+                                                                                   
+                              Xt ≡ Ct − hCt−1 ,          Et ≡ exp       L     .                          (14.54)
+                                                                  1 + σl t
+Then the marginal utility of consumption is
+
+                                                 UC,t = Xt−σc Et .                                       (14.55)
+
+The labor derivative carries the disutility sign:
+                                              ∂Ut
+                                                  = −Xt1−σc Et Lσt l .                                   (14.56)
+                                              ∂Lt
+Because the source writes utility with the SW exponential transformation, the labor first-order
+condition simplifies after dividing by marginal utility and using the sign convention for labor
+disutility. The efficient wage object that appears later is
+
+                                       Wth = Xt Lσt l = (Ct − hCt−1 )Lσt l .                             (14.57)
+
+Thus Wth is not a union wage. It is the household marginal-rate-of-substitution wage, the wage that
+would prevail absent wage-setting power.
+
+14.7.2      Budget Constraint And Shadow Prices
+
+Which uses and sources of funds share the household budget multiplier?
+
+                 income and              one budget
+                   payoffs                                       shadow value            asset choices
+                                         constraint
+
+
+
+Visual. All household asset first-order conditions arise from one resource constraint.
+
+    The household saves in bank deposits, direct capital claims, and direct government bonds.
+Deposits are one-period claims. Capital claims and government bonds are long-lived assets priced
+by Qt and Qbt . Direct household holdings are costly when they move away from their reference
+levels. A compact real budget constraint is
+                     Dt            κ                           κ
+                                                                                               
+                 Ct + d + Qt Kh,t + (Kh,t − K̄h )2 + Qbt Bh,t + (Bh,t − B̄h )2
+                     Rt            2                           2
+                            = Dt−1 + Wt Lt + Rtk Qt−1 Kh,t−1 + Rtb Qbt−1 Bh,t−1 − Tt + Πt .              (14.58)
+
+Here Πt denotes profits transferred to the household, not gross inflation. Gross inflation is written
+separately as the price-level ratio in the rest of the chapter. This distinction matters because the
+same Greek letter is often used in macro papers for profits and inflation in different contexts.
+    Let Λt be the multiplier on the real budget constraint. The deposit choice compares the current
+cost of an end-of-period deposit with its next period payoff. The current marginal cost of increasing
+Dt is Λt /Rtd . The next-period payoff is one unit of real resources, valued at Et βΛt+1 . The deposit
+FOC is therefore
+                                            Λt
+                                                = βEt Λt+1 .                                   (14.59)
+                                            Rtd
+

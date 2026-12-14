@@ -1,0 +1,5 @@
+# D333 Node 001: True Prefix Boundary And Regime
+
+Verdict: `D333_EXACT_BOUNDARY_LOCALIZED_PERIODIC_DIAGNOSTIC_RECORDED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d333_true_prefix_boundary_regime_diagnostic_2026_07_02/run/d333_true_prefix_boundary_regime_diagnostic_result.json`.

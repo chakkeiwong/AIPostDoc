@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynaremcp.local/schemas/ai_junior_pi_phase5c_source_discovery_authorization.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "authorization_status", "authorizer_role", "issued_at",
+    "authorization_line", "authorization_request", "packet_manifest",
+    "source_search_contract", "allows_source_discovery",
+    "allows_source_capture", "allows_source_selection", "allows_task_construction",
+    "allows_evaluator_anchor_creation", "allows_custody_operation",
+    "maximum_total_requests", "maximum_retries", "maximum_redirects",
+    "constructor_model_actions", "reviewer_model_actions", "condition_model_actions",
+    "stop_after", "non_claims"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai_junior_pi_phase5c_source_discovery_authorization.v1"},
+    "authorization_status": {"const": "exact_source_discovery_only_authorization"},
+    "authorizer_role": {"const": "human_PI_supervisor_attested_not_cryptographically_proven"},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "authorization_line": {"type": "string", "minLength": 100, "maxLength": 4096},
+    "authorization_request": {"$ref": "#/$defs/binding"},
+    "packet_manifest": {"$ref": "#/$defs/binding"},
+    "source_search_contract": {"$ref": "#/$defs/binding"},
+    "allows_source_discovery": {"const": true},
+    "allows_source_capture": {"const": false},
+    "allows_source_selection": {"const": false},
+    "allows_task_construction": {"const": false},
+    "allows_evaluator_anchor_creation": {"const": false},
+    "allows_custody_operation": {"const": false},
+    "maximum_total_requests": {"const": 16},
+    "maximum_retries": {"const": 0},
+    "maximum_redirects": {"const": 0},
+    "constructor_model_actions": {"const": 0},
+    "reviewer_model_actions": {"const": 0},
+    "condition_model_actions": {"const": 0},
+    "stop_after": {"const": "validated_non_selecting_source_discovery_inventory"},
+    "non_claims": {
+      "type": "array", "minItems": 7, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1},
+      "allOf": [
+        {"contains": {"const": "human_identity_not_cryptographically_authenticated"}},
+        {"contains": {"const": "source_bytes_not_captured"}},
+        {"contains": {"const": "source_selection_not_authorized"}},
+        {"contains": {"const": "task_construction_not_authorized"}},
+        {"contains": {"const": "evaluator_custody_not_established"}},
+        {"contains": {"const": "F2_not_authorized"}},
+        {"contains": {"const": "F6_not_authorized"}}
+      ]
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "path": {"type": "string", "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[\\\\\\r\\n\\u0000])[^/]+(?:/[^/]+)*$"},
+    "binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

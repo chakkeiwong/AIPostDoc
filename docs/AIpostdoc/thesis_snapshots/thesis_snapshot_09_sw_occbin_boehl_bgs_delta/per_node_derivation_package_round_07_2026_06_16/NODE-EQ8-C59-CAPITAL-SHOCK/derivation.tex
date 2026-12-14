@@ -1,0 +1,80 @@
+\section*{Node: \texttt{NODE-EQ8-C59-CAPITAL-SHOCK}}
+
+\subsection*{Question}
+
+The node asks whether the investment-shock term in BGS C.59 should carry the
+full BGS source/YAML normalization factor or the smaller SW/Pfeifer
+executable-code comparator coefficient.
+
+\subsection*{Normalized Capital Law}
+
+Write the capital law as
+\begin{equation}
+k_t=(1-\kappa_i)k_{t-1}+\kappa_i i_t+A_i v_{i,t},
+\qquad
+\kappa_i=1-\frac{1-\delta}{\gamma}.
+\label{eq:r7-eq8-normal}
+\end{equation}
+All branches agree on the timing and on \(\kappa_i\). They differ only in
+\(A_i\).
+
+\subsection*{BGS Source/YAML Branch}
+
+BGS C.59 and YAML lines 45 and 104 use the full source shock
+normalization. In the paper's displayed notation, the operative coefficient is
+\begin{equation}
+A_i^{BGS}
+=\left(1-\frac{1-\delta}{\gamma}\right)
+(1+\beta)\gamma^2S'' .
+\label{eq:r7-eq8-bgs-coeff-paper}
+\end{equation}
+In YAML notation this appears as
+\begin{equation}
+A_i^{YAML}
+=k_1(1+\bar\beta\gamma)\gamma^2\varphi_{i},
+\label{eq:r7-eq8-bgs-coeff-yaml}
+\end{equation}
+where \(k_1\) is the YAML counterpart of \(\kappa_i\), and
+\(\varphi_i\) is the code counterpart of \(S''\).
+
+\subsection*{SW/Pfeifer Comparator}
+
+The retained SW/Pfeifer executable comparator uses
+\begin{equation}
+A_i^{SWcode}
+=\left(1-\frac{1-\delta}{\gamma}\right)\gamma^2S'' .
+\label{eq:r7-eq8-swcode}
+\end{equation}
+The difference relative to BGS is
+\begin{equation}
+A_i^{BGS}-A_i^{SWcode}
+=\left(1-\frac{1-\delta}{\gamma}\right)\beta\gamma^2S''
+\label{eq:r7-eq8-delta-paper}
+\end{equation}
+in the paper's simplified \((1+\beta)\) notation, with the analogous
+\(\bar\beta\gamma\) factor in YAML.
+
+\subsection*{Interpretation}
+
+This is not a timing branch. It is a shock-normalization branch. If
+\(v_{i,t}\) is the primitive investment-specific technology shock entering
+the capital law, the BGS source/YAML coefficient carries the full
+normalization. If \(v_{i,t}\) has already been divided into investment-Euler
+units, the smaller coefficient can appear. A model file must state which shock
+unit it uses.
+
+\subsection*{Model Consequence}
+
+The branch changes the response of installed capital to an investment shock.
+That response moves effective capital, marginal product, the capital return
+C.62, and the bank shadow value of capital C.72. Treating this as a harmless
+notation difference would understate a real propagation channel.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+EQ8_C59_BGS_SOURCE_YAML_FACTOR_BRANCH_FAVORED_FOR_BGS_TARGET
+EQ8_C59_SW_PFEIFER_NO_FACTOR_COMPARATOR_RETAINED
+EQ8_C59_IS_SHOCK_UNIT_BRANCH_NOT_TIMING_BRANCH
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+\end{verbatim}

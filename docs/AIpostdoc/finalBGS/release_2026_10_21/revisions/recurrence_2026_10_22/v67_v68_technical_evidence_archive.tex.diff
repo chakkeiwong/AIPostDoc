@@ -1,0 +1,207 @@
+--- v67/technical_evidence_archive.tex
++++ working/technical_evidence_archive.tex
+@@ -1127,21 +1127,22 @@
+ the known object within a declared tolerance. Such a test would be useful here,
+ especially for separating sampler geometry from model misspecification.
+ 
++\Needspace{18\baselineskip}
+ \subsection*{Holding the observation equation fixed}
+ 
+ Recall the distinction between an economic state and its recorded observation.
+-For this comparison, write the observation equation locally as
++For this comparison, let $x_t$ be the model state, let $g$ apply the specified
++observation map and units, let $y_t$ be the recorded vector, and let $v_t$ be
++measurement error. The matrix $R$ contains measurement-error variances on its
++diagonal and covariances off the diagonal. The observation equation is
+ \[
+  y_t=g(x_t)+v_t,\qquad E[v_t]=0,\qquad
+  \operatorname{Var}(v_t)=R.
+ \]
+-Here $x_t$ is the model state, $g$ applies the specified observation map and
+-units, $y_t$ is the recorded vector, and $v_t$ is measurement error. Structural
+-shocks move $x_t$ through the economic equations; measurement error separates
+-$y_t$ from $g(x_t)$ without being another structural shock. The matrix $R$
+-contains measurement-error variances on its diagonal and covariances off the
+-diagonal. Holding $R$ fixed means using the same matrix in the two likelihoods,
+-including when the realized synthetic sample happens to vary little.
++Structural shocks move $x_t$ through the economic equations; measurement error
++separates $y_t$ from $g(x_t)$ without being another structural shock. Holding
++$R$ fixed means using the same matrix in the two likelihoods, including when
++the realized synthetic sample happens to vary little.
+ 
+ The scalar Gaussian case makes the issue concrete. Conditional on a known
+ predicted observation $\mu_t$ and measurement variance $r>0$, its log-density
+@@ -1543,7 +1544,7 @@
+ 
+ After these repairs, the positive result can be stated precisely. On the tested
+ paths, pydsge and Dynare evaluate the same synthetic likelihood objects to
+-numerical tolerance. D198 repaired the low-amplitude shock-scale contract,
++numerical tolerance. D198 matched the low-amplitude generating and evaluation scales,
+ and the scale-consistent truth beats both the previous full-sigma reference and
+ the prior recovery points on the three tested samples. This does not establish parameter recovery for the selected BGS candidate. The
+ accepted synthetic paths are
+@@ -1555,22 +1556,24 @@
+ matching shock scales. The next question is whether the sampled posterior
+ can reliably describe uncertainty about those scales and other parameters.
+ 
+-At that stage, a closure audit identified seven completed parts of
+-the accepted-amplitude analysis: the package-local
+-pydsge surface exists, the accepted shock scale is declared, the fixed
+-measurement-covariance contract is explicit, the scale-consistent truth vector
+-beats the earlier misdeclared recovery points, the selected pydsge--Dynare
+-likelihood replays agree tightly, the lower-level Dynare route now cleanly
+-replays all twelve D198 selected points, and the limitations are stated. Three
++A later review brought together seven results from this accepted-amplitude
++analysis: an executable local pydsge model, a declared shock scale, a fixed
++measurement covariance, a scale-consistent truth vector that exceeds the
++earlier misdeclared comparison points, close selected-point likelihood
++agreement, clean lower-level Dynare replay of all twelve D198 selected points,
++and explicit limits on their interpretation. The chain and Dynare details
++below explain the latter results.
++
++Three
+ parts were still missing for full-BGS validation. First, the evaluated code
+ was a restricted B16 bridge; it did not implement the selected final
+ active-liquidity candidate. Second, the recovery criterion needed to specify
+ more than a local preflight rule: it needed declared tolerances, target
+ objects, sample ladder, seeds, and veto diagnostics tied to the selected final
+ candidate. Third, no posterior or accepted equivalent known-truth validation
+-had been run for that selected final candidate. Closing that gap required either
+-a bounded publication-grade accepted-amplitude recovery protocol or a carefully
+-defended infeasibility result with substitute evidence.
++had been run for that selected final candidate. Answering those questions required a repeated-data recovery study at a
++declared amplitude, or an explanation of why such a study was infeasible and
++what alternative evidence could establish.
+ 
+ \subsection*{What can the generated-data chains tell us?}
+ 
+@@ -1582,9 +1585,9 @@
+ does not certify posterior moments. But a known-truth validation asks a different question: after
+ generating data from a known vector, does the estimation or
+ accepted-equivalent validation procedure recover the generated object under a
+-declared tolerance? The existing low-amplitude synthetic evidence passes the
+-truth-semantics row, the selected-point pydsge--Dynare replay row, and the
+-empirical posterior-interpretation row. At this point in the sequence, a
++declared tolerance? The low-amplitude experiment now has a correctly specified generating vector
++and selected-point likelihood agreement. The empirical-data chain summaries
++provide separate, limited evidence about sampling on the historical data. At this point in the sequence, a
+ generated-data posterior run and an accepted recovery criterion were still
+ missing. The following runs supplied the former for restricted B16; they did
+ not establish recovery for the selected final active-liquidity candidate.
+@@ -1741,10 +1744,10 @@
+ and the worst best-minus-truth target gap rises to about \(29.6\). The worst
+ split-chain row is \(LEV\) for seed 19601, with \(\hat R\approx1.501\) and
+ early--late drift about \(1.506\) within-chain standard deviations. Thus the
+-unresolved issue is no longer whether the synthetic posterior route can run. It is
+-whether a repaired recovery/convergence protocol can make the generated-data
+-truth a successful target, or whether the project needs an explicit
+-infeasibility or substitute-evidence result.
++unresolved issue is no longer whether the synthetic posterior route can run. It is whether the chains adequately explore each generated-data posterior
++and whether the resulting estimates or intervals have defensible repeated-data
++properties. If that assessment is infeasible, the missing evidence and the
++scope of any substitute calculation must be stated.
+ 
+ The historical protocol diagnosis recorded increasing best-found objectives
+ and changing interval counts. Those observations cannot decide whether a
+@@ -1797,9 +1800,9 @@
+ selected-point likelihood matches are evidence about code consistency, not
+ known-truth validation.
+ 
++\Needspace{13\baselineskip}
+ \subsection*{Extracting the same likelihood without a reporting failure}
+ 
+-\Needspace{9\baselineskip}
+ We also localized the Dynare teardown warning. A package-local test copied one
+ scale-consistent synthetic replay and tried several nearby Dynare command
+ variants. Each variant reproduced the same initial objective value,
+@@ -1809,7 +1812,7 @@
+ but each returned before normal Octave control reached a marker placed after
+ the Dynare call. That showed that the selected-point objective was stable, but
+ that the full Dynare \code{estimation(...)} reporting tail was not a clean
+-automation route on this machine.
++automation route in that historical environment.
+ 
+ A later repair bypassed that reporting tail without changing the model, data,
+ mode file, priors, or observation window. The repaired route lets Dynare build
+@@ -2041,11 +2044,9 @@
+ Appendix-J-style no-CBL branch is source-backed and mechanically runnable, but
+ it is a robustness target, not the main Section 5 target. A joint
+ \(\lambda_{CBL}\)/\(\mathrm{NU}_{CBL}\) reparameterization would be a model-change
+-branch, not the current source-faithful reconstruction. Thus the honest
+-candidate-surface decision is: no current surface is ready to select
+-final BGS candidate. That does not erase the limited-B16 evidence; it locates
+-it correctly. In plain economic language, the limited B16 bridge is not the
+-selected final BGS candidate.
++branch, not the current source-faithful reconstruction. At that stage, none of the four models had enough support to serve as the
++final BGS reconstruction. Limited B16 remained useful for the narrower
++cross-program and generated-data calculations already described.
+ 
+ A follow-up criterion for selecting the restricted surface made the implication explicit at
+ that time. Ordinary active \(\lambda_{CBL}\)/full-54 restoration was not
+@@ -2175,13 +2176,11 @@
+ headline dates are directly flagged, and the two non-direct investment dates
+ are each one quarter away from a flagged lower-bound date.
+ 
+-The conclusion is not that the independent regenerated quantities prove the
+-published table wrong. The conclusion is more disciplined and more useful:
+-the bounded independent regeneration has moved the problem from ``we do not
+-have a fresh quantity pipeline'' to ``the fresh quantity pipeline is operating
+-inside the lower-bound regime-validation failure neighborhood.'' Therefore the
+-unresolved scientific issue is structural lower-bound validation, not mere table
+-generation.
++The local calculation now produces the headline-style quantities, but the
++dates that determine them lie on or near failed lower-bound events. Their
++economic interpretation therefore depends on resolving the regime calculation
++or bounding its error. This evidence concerns the local reconstruction and
++does not establish that the published table is wrong.
+ 
+ \section{Official-Mask OBC Validation Result}
+ % BGS-VISUAL-P227 (D247)
+@@ -2321,13 +2320,11 @@
+ are on or within one quarter of the failure neighborhood. Thus the current
+ objects do not give a numerical bound saying that the fallback approximation
+ error is harmless at the very dates used to form the headline QE/CBL effects.
+-This fixes the wording of the economic conclusion. The exact lower-bound and
+-structural effect-size claims are not open ordinary debugging tasks for the
+-restricted report; they are stated limitations because the exact regime test
+-failed. The live reproducibility question is
+-narrower: whether the fresh counterfactual regeneration route and its inputs
+-are documented well enough to reproduce the local fallback calculation.
+-Replaying the stored author output remains a separate result.
++These failed regime checks are a substantive limit on interpreting the local
++counterfactual, rather than an unrecorded software issue. Its fallback
++calculation can still be documented and reproduced. Exact effect sizes require
++new regime evidence; explicitly approximate effect sizes require a defensible
++error bound. Replaying the stored author output remains a separate result.
+ 
+ The post-D286 boundary check makes the reopening standard explicit. The old
+ concern that this might merely be stale extraction evidence is now weaker:
+@@ -2398,17 +2395,17 @@
+ fails the tested conditions. This is separate from the D140 author-output
+ replay and from the earlier B16 diagnostics.
+ 
+-D388 asks whether this is merely an unfinished debugging analysis. Under the
+-current evidence it is not. The four legitimate reopening routes would be a
+-corrected official lower-bound object with source provenance, an accepted
+-exact timing-aware comparator for the full official path, a quantitative
+-approximation-error object that passes the declared bound, or a new
+-source-backed OBC interpretation that changes the object being evaluated.
+-None is available in the current package. Therefore structural QE/CBL
+-effect-size validation remains unsupported, rather than being an ordinary
+-debugging task. The OBC evidence defines the limits of the tested local
+-approximations; it does not provide an accepted quantitative error bound or
+-an independent exact regeneration of the author headline.
++D388 separates a documented failure of these paths from an unspecified
++promise of further debugging. It identifies four ways new evidence could
++change the assessment: a corrected official lower-bound specification supported
++by sources; an accepted exact, timing-aware comparator for the full official
++path; a quantitative approximation-error calculation satisfying the declared
++bound; or a source-backed OBC interpretation that changes the equations or
++inputs being evaluated. None is available in the current package. Structural
++QE/CBL effect-size validation therefore remains unsupported. The existing
++OBC results describe the tested local approximations; they supply neither an
++accepted quantitative error bound nor an independent exact regeneration of
++the author headline.
+ 
+ % Executive decision prose is retained in the source history but not rendered:
+ % Part VI is the single scientific landing. The numerical sections above and

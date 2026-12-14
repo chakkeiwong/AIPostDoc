@@ -1,0 +1,106 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+174
+and
+"
+P11
+P12
+P21
+P22
+#
+Et
+"
+st
+ct+1
+#
+=
+"
+M11
+0
+M21
+I
+# "
+st−1
+ct
+#
++
+"
+h0,s
+h0,c
+#
+¯r
+when binding.
+(11.26)
+For a candidate spell, define
+ct = f(l, k, st−1),
+(11.27)
+st = g(l, k, st−1).
+(11.28)
+For fixed (l, k), both functions are affine in the inherited state:
+f(l, k, st−1) = ef(l, k)st−1 + ¯f(l, k)¯r,
+(11.29)
+g(l, k, st−1) = eg(l, k)st−1 + ¯g(l, k)¯r.
+(11.30)
+The recursion starts from the stable ordinary solution:
+f(0, 0, s) = Ωs,
+g(0, 0, s) = Gs,
+¯f(0, 0) = ¯g(0, 0) = 0,
+where G is the ordinary state-transition matrix in these coordinates. When k = 0 there is no
+binding spell, so l is redundant and the same base maps apply. The zero intercepts use steady-state
+deviation coordinates and no future unknown innovations. When k > 0, these maps can be computed
+recursively, provided every displayed state block is nonsingular. If l > 0, today is still slack, and next
+period’s control map is f(l −1, k, ·). If l = 0, today binds, and the next control map is f(0, k −1, ·).
+For the binding case, abbreviate the next map’s coefficients by F = ef(0, k −1) and b = ¯f(0, k −1),
+so that Etct+1 = Fst + b¯r on the assumed path. The upper block row becomes
+P11st + P12(Fst + b¯r) = M11st−1 + h0,s¯r,
+(P11 + P12F)st = M11st−1 + (h0,s −P12b)¯r.
+Once this row determines st, the lower row recovers the control:
+ct = (P21 + P22F)st −M21st−1 + (P22b −h0,c)¯r.
+For a slack current date, the same substitution uses hatted coefficients, no current binding constant,
+and the next map (l −1, k). Restoring the arguments gives the two cases
+g(l, k, s) =
+
+
+
+
+
+
+bP11 + bP12 ef(l −1, k)
+−1 
+c
+M11s −bP12 ¯f(l −1, k)¯r
+
+,
+l > 0,
+
+P11 + P12 ef(0, k −1)
+−1 
+M11s + h0,s¯r −P12 ¯f(0, k −1)¯r
+
+,
+l = 0,
+(11.31)
+f(l, k, s) =
+
+
+
+
+bP21 + bP22 ef(l −1, k)
+
+g(l, k, s) −c
+M21s + bP22 ¯f(l −1, k)¯r,
+l > 0,
+
+P21 + P22 ef(0, k −1)
+
+g(l, k, s) −M21s + P22 ¯f(0, k −1)¯r −h0,c¯r,
+l = 0.
+(11.32)
+For each pair (l, k), these equations store slopes and intercepts mapping inherited states into current
+controls and next states. The l > 0 branch removes one slack date; the l = 0 branch removes one
+binding date. During estimation, a candidate can therefore be evaluated with a stored affine map
+and then tested against both regime inequalities above, including the full ordinary tail, without
+resolving its anticipated path from scratch.
+Boehl’s printed equations (28)–(29) attach the unhatted blocks to l > 0 and the hatted blocks
+plus h0 to l = 0. That assignment is the reverse of his printed slack and binding systems (22)–(23).
+The branches above follow direct substitution into those regime systems: slack dates use the hatted
+blocks and binding dates use the unhatted blocks plus the bound forcing.

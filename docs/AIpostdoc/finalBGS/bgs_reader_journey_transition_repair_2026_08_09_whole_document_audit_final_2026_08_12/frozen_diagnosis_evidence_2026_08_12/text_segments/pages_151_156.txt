@@ -1,0 +1,322 @@
+CHAPTER 8. WHY A MAXIMUM OPERATOR DOES NOT SOLVE THE ECONOMY                                        136
+
+The superscript reminds us that this solution is conditional on the one-period guess. It has not
+passed the regime test yet.
+   Now guess that the floor binds today and tomorrow. Tomorrow’s binding equation is
+
+                                      Et qt+1 = aEt qt+2 + ρqt + Et ut+1 .                        (8.10)
+
+The spell ends at t + 2, so use Et qt+2 = s1 Et qt+1 + s0 . Substitute and collect the expected tomorrow
+value:
+
+                                 (1 − as1 )Et qt+1 = ρqt + Et ut+1 + as0 ,                        (8.11)
+                                                     ρqt + Et ut+1 + as0
+                                           Et qt+1 =                      .                       (8.12)
+                                                           1 − as1
+Place this value into today’s binding equation and solve for qt :
+
+                                                              a(Et ut+1 + as0 )
+                                              ρqt−1 + ut +
+                                  (2)                             1 − as1
+                                 qt     =                       aρ              .                 (8.13)
+                                                           1−
+                                                              1 − as1
+Today’s actual rate is zero under both guesses. The two solutions nevertheless differ because the
+two-period world changes Et qt+1 . That is the step a date-by-date clipping exercise misses.
+
+
+Let the guesses refute themselves
+Take
+                           a = 0.5,     ρ = 0.2,         ϕ = 1,     s1 = 0.4,   s0 = 0.2,
+with qt−1 = 0, ut = −1, and Et ut+1 = 0. Here ϕ is the response of the notional policy rate to the
+asset-price state; the financial chapter uses ϕt for the adjusted bank-leverage coefficient, a different
+object. The one-period formula gives
+
+                                        (1)       −1 + 0.5(0.2)
+                                       qt     =                 = −1.125.                         (8.14)
+                                                  1 − 0.5(0.4)
+
+Its proposed ordinary continuation is
+
+                                 Et qt+1 = 0.4(−1.125) + 0.2 = −0.25.
+
+Since ist+1 = ϕqt+1 , the notional rate is still negative tomorrow. The guess says tomorrow is slack,
+while its own solution says tomorrow wants to bind. The one-period guess refutes itself.
+   The two-period calculation gives approximately
+                     (2)
+                    qt     = −1.0714,          Et qt+1 = −0.1429,           Et qt+2 = 0.1429.     (8.15)
+
+With a zero bound and ϕ = 1, the notional object is negative today and tomorrow, then positive
+after the proposed spell. The illustrative two-period path passes its sign pattern. These numbers
+are not a BGS calibration; they make the logical test visible.
+    For any candidate path, define the notional distance from the bound
+                                                   (k)
+                                                  χj     ≡ ist+j (k) − 0.                         (8.16)
+CHAPTER 8. WHY A MAXIMUM OPERATOR DOES NOT SOLVE THE ECONOMY                                               137
+
+                                (1)              (1)
+A one-period spell needs χ0 < 0 and χ1 ≥ 0. A two-period spell needs
+                                       (2)              (2)             (2)
+                                      χ0 < 0,          χ1 < 0,        χ2 ≥ 0.                            (8.17)
+
+We assign the knife-edge χ = 0 to the slack regime. The binding rule is therefore used for χ < 0
+and the slack rule for χ ≥ 0 throughout; at equality the lower-bound operator gives the same actual
+rate either way. The inequalities are not labels added after a plot is drawn. They are the conditions
+that make the chosen equations valid on each date.
+
+
+From the paper calculation to OccBin
+The full model has many forward-looking variables, but the experiment is the same. Choose a
+candidate sequence of slack and binding dates. Solve backward from a future ordinary solution
+because the last binding date needs to know what follows it. Then simulate forward from the
+inherited state and calculate the notional rate on every date. If one sign disagrees with the proposed
+regime, revise the sequence and solve again.
+    The calculation therefore follows four steps:
+
+       guess a spell −→ solve it backward −→ simulate it forward −→ check every sign.                    (8.18)
+
+OccBin organizes these steps for a piecewise-linear system. It cannot decide whether the household,
+bank, policy, or measurement equations describe the economy correctly. Nor does one finite computed
+path by itself establish an equilibrium. Its role is narrower: conditional on the declared model,
+OccBin checks whether the proposed regime path satisfies its own inequalities.
+A clipped rate can be perfectly finite and perfectly self-contradictory. The graph does not blush when
+tomorrow’s label disagrees with tomorrow’s notional rate; the sign test has to do that work.
+The candidate spell is now an economic proposition with a testable exit, not a clipped rate series.
+The next chapter keeps the same binding and slack inequalities but stores the repeated transitions as
+reusable maps for possible start dates and durations. That representation changes the cost of the
+calculation, not the object being tested.
+
+
+
+
+8.1      Two rates with two different jobs
+
+which rate selects the regime and which rate households and banks actually trade?
+
+                              notional policy rate                    actual traded rate
+
+
+
+
+                                 observed rate                       one distinct job each
+
+
+
+Visual. notional, actual, and observed rates are distinct objects.
+
+   The failed one-period guess shows exactly why the maximum operator is insufficient: one number
+must tell us which equation the unconstrained policy rule wants, while another must tell households
+CHAPTER 8. WHY A MAXIMUM OPERATOR DOES NOT SOLVE THE ECONOMY                                              138
+
+and banks which return they can actually trade. Let rts be that notional policy-rule rate and let rtn
+be the actual rate households and banks face. With a normalized zero lower bound,
+
+                                                   rtn = max{0, rts }.                                  (8.19)
+
+The notional rate answers a counterfactual: what rate would the feedback rule choose if it were
+unconstrained? Its sign selects the regime. The actual rate is the constrained policy instrument
+inserted into Euler equations, funding costs, and measurement relations.
+    These jobs cannot be merged. During a binding episode the actual rate is zero, but the notional
+rate may be sharply negative. Replacing the notional series by the actual series in the regime test
+makes every binding observation look as if it were exactly on, rather than below, the threshold.
+Replacing the actual rate by the notional rate in household pricing lets agents earn an infeasible
+negative instrument rate.
+    The distinction resolves what each rate does at one date, but it leaves the central difficulty
+untouched: how many future dates use the binding equation? Because private choices today
+depend on those future rates, duration must be determined before the two rate objects can be used
+consistently along a path.
+
+
+8.2      Generalize the scalar test, then leave it behind
+
+what must change when the zero-bound example is written for an arbitrary floor?
+
+                 zero-bound                                        slack and
+                                        arbitrary floor r̄                          vector row stacks
+                 inequalities                                    binding rows
+
+
+
+Visual. the floor changes the binding-row forcing term, while the path-consistency test is unchanged.
+
+    The preceding scalar calculation established that today’s choice changes with the expected
+binding duration even when today’s traded rate is unchanged. To carry that result into a vector
+model, write its two regime equations for an arbitrary floor r̄. Their coefficients will become the slack
+and binding row stacks; the longer scalar substitutions are retained in the technical concordance.
+    Keep the same expectational skeleton. The variable qt is a composite forward-looking demand
+or price response, a measures how strongly its expected future value matters, ρqt−1 carries inherited
+conditions, and ut is today’s disturbance. At an arbitrary floor it satisfies
+
+                                qt = aEt qt+1 + ρqt−1 − σrtn + ut ,        0 < a < 1,                   (8.20)
+
+where σ measures the sensitivity of qt to the policy rate. The earlier GK scene uses the unsubscripted
+σ for the banker survival probability, while later in this chapter σt denotes a discrete regime label.
+These are three distinct source conventions; context and the subscript determine which one applies.
+    Let the notional rule be rts = ϕqt . When policy is slack, rtn = ϕqt . When the bound binds, rtn = r̄,
+where r̄ is the lower bound. Here ϕ is a policy-response coefficient, not the adjusted bank-leverage
+object ϕt used in the preceding QE mechanism. Substitution gives two linear versions of the same
+expectational equation:
+
+                   (1 + σϕ)qt − aEt qt+1 = ρqt−1 + ut                               (slack),            (8.21)
+                                qt − aEt qt+1 = ρqt−1 − σr̄ + ut                    (binding).          (8.22)
+CHAPTER 8. WHY A MAXIMUM OPERATOR DOES NOT SOLVE THE ECONOMY                                         139
+
+This is the first generalization. The slack row substitutes the feedback rule ϕqt and adds σϕqt to
+the left side; the binding row inserts the arbitrary floor r̄. The expected value remains in both rows.
+These two rows, rather than another scalar story, are the objects the vector system will stack.
+    Suppose that after the proposed spell the ordinary solution can be summarized locally as
+                                              Et qt+1 = s1 qt + s0 .                               (8.23)
+This is a terminal rule, not a third regime. It says that once the proposed binding episode has
+ended, the ordinary solution maps the state inherited at that date into the next expected value.
+The constants s1 and s0 collect the continuation response and the future forcing terms.
+
+
+8.3     Stack the named equations into regime matrices
+
+how do the scalar regime conditions become a vector solution rule?
+
+              named economic         slack and binding            backward         forward sign
+                 equations               row stacks            conditional rules    verification
+
+
+Visual. the vector matrices preserve the scalar selector while making every changed economic row
+explicit.
+
+    Before stacking the equations, record the selector once. Let σt ∈ {S, B} denote a proposed slack
+or binding regime. A fixed sequence (σ1 , . . . , σT ) selects one linear system at each date. The last
+binding date depends on the ordinary continuation that follows it, so the conditional rules are solved
+backward. Their implied path is then simulated forward because only the notional-rate signs can
+validate the proposed labels:
+                          guess labels −→ solve continuation rules backward
+                          −→ generate the path forward −→ test every label.
+   For the scalar example, define the notional distance from the bound under a candidate k-period
+spell:
+                                          (k)      (k)
+                                         χj ≡ ϕqt+j − r̄.                                   (8.24)
+A one-period spell is admissible only if
+                                             (1)                (1)
+                                           χ0 < 0,             χ1 ≥ 0.                             (8.25)
+A two-period spell is admissible only if
+                                     (2)                 (2)            (2)
+                                  χ0 < 0,           χ1 < 0,           χ2 ≥ 0.                      (8.26)
+If any sign fails, the candidate path refutes itself. This compact restatement closes the scalar route:
+the regime sequence is an equilibrium object pinned down by the model-implied notional path, not
+an extra shock or an analyst’s narrative choice.
+    The distinct contribution begins with the vector representation. Let Xt be an n × 1 vector
+containing the model variables. For each regime, Aσ , B σ , and C σ are n × n coefficient matrices; Dσ
+is an n × 1 constant vector. Once the regime label is fixed, all household, firm, bank, and policy
+rows are linear:
+                                AS Et Xt+1 + B S Xt + C S Xt−1 + DS = 0,                           (8.27)
+                               A Et Xt+1 + B Xt + C Xt−1 + D = 0.
+                                 B                 B           B              B
+                                                                                                   (8.28)
+CHAPTER 8. WHY A MAXIMUM OPERATOR DOES NOT SOLVE THE ECONOMY                                               140
+
+    Before using these blocks, count what each one contains. Let nx be the number of endogenous
+variables in Xt , ne the number of innovations, and nr the number of equilibrium rows. In a square
+solved system, nr = nx , and
+
+                    Aσ , B σ , C σ ∈ Rnx ×nx ,               Dσ ∈ Rnx ×1 ,             E σ ∈ Rnx ×ne ,   (8.29)
+   where E σ εt is added when shocks are written explicitly. Columns of Xt are ordered variables,
+not equations; rows of Aσ , B σ , and C σ are equilibrium conditions. Predetermined capital and
+bank-net-worth states enter the inherited Xt−1 block, while consumption, inflation, and the policy
+rate can enter the current and expected blocks. A dimensionally valid matrix is therefore not yet an
+economically valid matrix: the row must still be mapped to the choice or accounting identity that
+produced it.
+    Here is that mapping for the small New Keynesian example used above. With Xt = (xt , πt , it )′ ,
+the slack rows can be written schematically as
+                                 xt − Et xt+1 +σ −1 (it − Et πt+1 ) = 0,                                 (8.30)
+                                 |     {z        }             |        {z         }
+                                     IS row                        real-rate row
+                                                     πt − βEt πt+1 −κxt = 0,                             (8.31)
+                                                     |         {z          }
+                                                         Phillips row
+
+                                                         it − ϕπ πt − ϕx xt = 0.                         (8.32)
+                                                         |            {z           }
+                                                                policy row
+
+The first row is the household demand condition, the second is price setting, and the third is the
+notional policy rule. The binding regime keeps the same IS and Phillips rows but replaces the policy
+row by it = ī:
+                                            it − ī   = 0.                                    (8.33)
+                                                     | {z }
+                                            binding policy row
+
+When these rows are stacked, the policy row is the only row that changes between B and S in
+this toy system. The lower-bound selector therefore changes a named economic equation, not an
+arbitrary matrix entry. This row map is the safeguard against silently treating the actual rate as
+the notional rate in the household Euler equation. The matrices do not introduce new economics.
+They stack the equations already derived. The superscript changes only the rows affected by the
+lower bound.
+    Suppose the backward calculation has already obtained next period’s conditional rule:
+                                        Xt+1 = Pt+1 Xt + Rt+1 .                                          (8.34)
+The matrix Pt+1 maps today’s vector into tomorrow’s conditional vector; Rt+1 collects constants
+and forcing terms. This is the vector counterpart of writing tomorrow’s scalar value as a linear
+function of today’s qt .
+   Substitute it into the row for today’s guessed regime σt :
+                       (Aσt Pt+1 + B σt )Xt + C σt Xt−1 + Aσt Rt+1 + Dσt = 0.                            (8.35)
+Define the current coefficient matrix
+                                            Mt ≡ Aσt Pt+1 + B σt .
+Then the preceding equation says
+                                Mt Xt = −C σt Xt−1 − Aσt Rt+1 − Dσt .                                    (8.36)
+CHAPTER 8. WHY A MAXIMUM OPERATOR DOES NOT SOLVE THE ECONOMY                                      141
+
+If Mt is nonsingular, multiply by Mt−1 and match the coefficient on the inherited vector Xt−1 and
+the remaining constant. Today’s rule is
+
+                            Pt = −(Aσt Pt+1 + B σt )−1 C σt ,                                   (8.37)
+                                                   σt −1
+                            Rt = −(A Pt+1 + B )
+                                      σt
+                                                           (A Rt+1 + D ).
+                                                              σt      σt
+                                                                                                (8.38)
+
+This is the solve step. It determines the rule conditional on the guessed regime; it does not prove
+the guess. Starting from the observed or declared initial state, forward simulation applies the stored
+Pt , Rt rules and reconstructs the notional rate at every date. The sign test is the verify step. A
+maximum operator tells us the two candidate rows; the backward and forward calculations find
+whether a consistent sequence of those rows exists.
+     If Mt is singular, the displayed inverse is unavailable. That does not mean the economy has
+discovered a third regime. Static identities or a poor state–control partition may make the stacked
+matrix singular. Expose the redundant or algebraic rows and choose an independent state–control
+partition before applying the same spell logic. The rank-revealing reduction must retain the
+independent rows, the transformed state and control blocks, and the map back to the original
+variables.
+
+A two-equation singular example. The rank issue is easiest to see in a system whose economics
+is perfectly ordinary. Let st−1 be an inherited capital state and ct a current control. Suppose the
+two written rows are
+
+                                              ct − st−1 = 0,                                    (8.39)
+                                            2ct − 2st−1 = 0.                                    (8.40)
+
+The second row is twice the first: it is a redundant accounting identity, not a second behavioral
+condition. The coefficient matrix on ct is M = [ 12 ], which has rank one and cannot be inverted as a
+two-by-two square block. Nevertheless the equilibrium set is clear: ct = st−1 .
+   To expose that set, premultiply by the orthogonal matrix
+
+                                              1
+                                                   "          #
+                                                  1 2
+                                           Q= √        .                                        (8.41)
+                                                5 −2 1
+
+The transformed left-hand side is           " #        "√ #
+                                             1           5
+                                           Q   c =         ct .                                 (8.42)
+                                             2 t        0
+The first transformed row contains the independent equation     √ and the√ second row contains only
+zero. Dropping the zero row after recording its identity leaves 5ct = 5st−1 , hence ct = st−1 . The
+transformation has not changed the equilibrium set: Q is invertible, and the zero row was already
+implied by the first row.
+    In a full QL preprocessing step, column permutations put the rank-bearing controls first, row
+transformations expose the independent rows, and the transformed blocks are partitioned into state,
+control, constant, and shock parts. The necessary assumptions are explicit: the retained control
+block must have full column rank, the stated redundant rows must truly be linear combinations
+under the same timing, and the recovery map back to the original variables must be recorded. Failure
+of any of these conditions is different from an economic failure. It is either a wrong constrained
+object or a numerical partition failure, and it must not be reported as evidence that the lower-bound
+mechanism has no solution.
+

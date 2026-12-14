@@ -1,0 +1,180 @@
+{
+  "schema_version": "bgs_branch_test_results.v1",
+  "created_at": "2026-05-15T21:00:25+08:00",
+  "iteration": 4,
+  "policy": "Closure diagnostics and witness-fidelity correction only. Branches are candidate forensic worlds, not corrected models.",
+  "scope": {
+    "writes_only_under": "/tmp/dynaremcp_bgs_real_test",
+    "repo_modified": false,
+    "external_downloads": false,
+    "external_code_execution": false,
+    "pydsge_run": false,
+    "dynare_run": false,
+    "tfp_run": false
+  },
+  "audit_corrections": [
+    {
+      "id": "ITER04-AUDIT-LAMB-B-001",
+      "issue": "Diagnostic branches declared lamb_b as endogenous, while YAML parafunc defines lamb_b as a steady parameter.",
+      "evidence": [
+        "YAML line 56 uses lamb_b in C.71",
+        "YAML parafunc line 202 defines lamb_b",
+        "Paper C.27-C.31 and C.71 treat lambda_b as steady bond divertibility"
+      ],
+      "fix": "Moved lamb_b from var declaration to parameters in iter03-a/b/c diagnostic_candidate_mod.mod and assigned placeholder lamb_b=0.05.",
+      "claim_limit": "Witness-fidelity correction for diagnostic instruments only."
+    }
+  ],
+  "branches": [
+    {
+      "branch_id": "bgs-branch-iter04-a",
+      "base_branch": "bgs-branch-iter03-a",
+      "status": "dominant_surviving_world_for_next_closure_slice",
+      "assumptions": [
+        "C.75 primitive/YAML-minus",
+        "C.76 visual/YAML old-banker law",
+        "C.77 paper-bank-held asset base",
+        "lamb_b steady parameter from YAML parafunc"
+      ],
+      "included_equations": [
+        "C.69-C.77 banking block"
+      ],
+      "required_closure_blocks": [
+        "household portfolio shares",
+        "asset-market/QE",
+        "fiscal/bond",
+        "real-side return",
+        "monetary/OBC",
+        "shock processes"
+      ],
+      "tests": [
+        {
+          "id": "ITER04-A-T1",
+          "type": "source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "analyze-model-source ok after lamb_b correction"
+        },
+        {
+          "id": "ITER04-A-T2",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "inspect-timing ok; forward omeg/rb/rk; states bb/cbl/kb/n/q/qb/rd"
+        },
+        {
+          "id": "ITER04-A-T3",
+          "type": "bounded_residual_smoke",
+          "result": "pass_diagnostic_only",
+          "evidence": "explicit zero placeholders max_abs_residual 0.0"
+        },
+        {
+          "id": "ITER04-A-T4",
+          "type": "closure_checklist",
+          "result": "requires_surrounding_closure",
+          "evidence": "17 banking variables require surrounding blocks for q,kb,qb,bb,cbl,rd,rk,rb,lamb_k"
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 5,
+        "witness_consistency": 5,
+        "diagnostic_success": 3,
+        "closure_without_invention": 2,
+        "economic_plausibility": 5,
+        "minimal_assumptions": 3,
+        "tfp_portability": 2
+      },
+      "loop_back_actions": [
+        "Derive bounded surrounding closure slice C.71-C.83 plus YAML lines 34-35, 71-77, 120-144.",
+        "Do not promote to full model until closure slice passes."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter04-b",
+      "base_branch": "bgs-branch-iter03-b",
+      "status": "survives_as_shortcut_or_special_case",
+      "assumptions": [
+        "C.75 primitive/YAML-minus",
+        "C.77 YAML aggregate k/b literal",
+        "lamb_b steady parameter from YAML parafunc"
+      ],
+      "included_equations": [
+        "C.69-C.77 with YAML aggregate C.77"
+      ],
+      "required_closure_blocks": [
+        "asset-market/QE alias conditions",
+        "aggregate capital/debt closure",
+        "same surrounding blocks as iter04-a"
+      ],
+      "tests": [
+        {
+          "id": "ITER04-B-T1",
+          "type": "source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "analyze-model-source ok after lamb_b correction"
+        },
+        {
+          "id": "ITER04-B-T2",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "inspect-timing ok with additional k,b states"
+        },
+        {
+          "id": "ITER04-B-T3",
+          "type": "closure_checklist",
+          "result": "does_not_reduce_closure_burden",
+          "evidence": "aggregate k/b require the same market-clearing/QE blocks and alias restrictions"
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 3,
+        "witness_consistency": 5,
+        "diagnostic_success": 3,
+        "closure_without_invention": 2,
+        "economic_plausibility": 2,
+        "minimal_assumptions": 2,
+        "tfp_portability": 1
+      },
+      "loop_back_actions": [
+        "Keep as shortcut/source-runtime explanation branch.",
+        "Do not use as dominant unless alias conditions are justified."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter04-c",
+      "base_branch": "reduced_banking_map",
+      "status": "reduced_diagnostic_only",
+      "assumptions": [
+        "Prices, returns, policy, and QE paths may be exogenous diagnostic drivers",
+        "No equilibrium closure claim"
+      ],
+      "included_equations": [
+        "C.69-C.77 as banking map only"
+      ],
+      "required_closure_blocks": [
+        "explicit exogenous driver contract if used as unit test"
+      ],
+      "tests": [
+        {
+          "id": "ITER04-C-T1",
+          "type": "closure_checklist",
+          "result": "unit_test_possible_not_equilibrium",
+          "evidence": "Reducing by exogenizing drivers can create a microscope but removes equilibrium DSGE content."
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 4,
+        "witness_consistency": 3,
+        "diagnostic_success": 2,
+        "closure_without_invention": 3,
+        "economic_plausibility": 2,
+        "minimal_assumptions": 1,
+        "tfp_portability": 2
+      },
+      "loop_back_actions": [
+        "Use only as explicitly reduced unit-test branch if needed.",
+        "Do not treat as BGS prototype."
+      ]
+    }
+  ],
+  "iteration_decision": "loop_back_to_phase4_surrounding_asset_market_qe_fiscal_policy_closure_slice",
+  "iteration_decision_reason": "Dominant banking world survived and diagnostic instruments were corrected, but closure requires surrounding household, market-clearing, fiscal/bond, real-side, policy/OBC, and shock blocks. Full Dynare/TFP/data readiness remains blocked."
+}

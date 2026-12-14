@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+
+\title{BGS Foundation v2: A New Keynesian ZLB/OBC Spine Before QE Extensions}
+\author{AI-PostDoc Foundation Package}
+\date{2026-05-25}
+
+\newcommand{\metadata}[1]{\par\noindent\textbf{Equation metadata.}\par
+\begingroup\footnotesize\ttfamily\raggedright\detokenize{#1}\par\endgroup}
+\newcommand{\sourceref}[1]{\par\noindent\textbf{Visible source reference.} #1\par}
+
+\begin{document}
+\maketitle
+
+\section{Objective And Boundary}
+
+This foundation chapter teaches the accepted primary baseline before BGS-specific material:
+Guerrieri and Iacoviello's OccBin New Keynesian zero-lower-bound model and its companion
+\texttt{model\_dnk} code pair. The substrate review accepted this baseline as
+\texttt{PF-001}. The chapter does not claim that BGS is corrected, does not run pydsge or Dynare,
+and does not write Snapshot 07.
+
+The package deliberately treats Sims-Wu QE, Smets-Wouters medium-scale frictions, and the BGS
+banking/QE apparatus as extensions. They are mapped in \texttt{project\_extension\_map.md}; the
+BGS habit-growth and banking derivations remain blocked and therefore are not displayed here as
+foundation mathematics.
+
+\section{Baseline Economy}
+
+The primary baseline has a representative household, firms with New Keynesian price setting,
+government debt and spending, a notional monetary-policy rule, and an actual policy rate subject to
+a lower bound. The point of the foundation is not that this small model is BGS. The point is that it
+teaches the policy-rate/OBC skeleton on which BGS-specific QE and banking deviations can later be
+placed.
+
+\subsection{Intertemporal Demand}
+
+\sourceref{SRC-001/SEQ-002, Guerrieri-Iacoviello (2015), Section 5.1; code witness SRC-002/CODE-001/CB-001, \texttt{dnk.mod} equation 2.}
+\metadata{foundation_equation_id=FEQ-NK-002; source_id=SRC-001,SRC-002; source_equation_id=SEQ-002; notation_ids=NOT-001,NOT-004,NOT-005,NOT-006; derivation_obligation_id=DER-002; derivation_status=complete; code_alignment_id=CB-001; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+u_{c,t}=\beta E_t\!\left[u_{c,t+1}\frac{R_t}{\Pi_{t+1}}\right].
+\label{eq:feq-nk-002}
+\end{equation}
+
+Equation \eqref{eq:feq-nk-002} is the baseline bond Euler condition. It teaches the object that
+later becomes harder in BGS: the relevant short rate enters intertemporal substitution through the
+expected real return. The companion code writes the same relation in log/exponential form as
+\texttt{exp(uc)=BETA*exp(r-dp(+1)+uc(+1))}; the expectation operator belongs to the paper-level
+equilibrium notation.
+
+\subsection{Price Setting}
+
+\sourceref{SRC-002/SEQ-003, OccBin companion \texttt{Equations.tex} tag (8) and \texttt{dnk.mod} equation 8.}
+\metadata{foundation_equation_id=FEQ-NK-003; source_id=SRC-002; source_equation_id=SEQ-003; notation_ids=NOT-007,NOT-008,NOT-009,NOT-010; derivation_obligation_id=DER-003; derivation_status=complete; code_alignment_id=CB-002; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+\log \Pi_t-\iota_p\log \Pi_{t-1}
+=\beta\!\left(E_t\log \Pi_{t+1}-\iota_p\log \Pi_t\right)
+-\varepsilon_p\log\!\left(\frac{X_{p,t}}{X_p}\right)+u_{p,t}.
+\label{eq:feq-nk-003}
+\end{equation}
+
+This Phillips-curve equation is kept source-level rather than replaced by a generic textbook
+formula. The inspected code has the same inflation-indexation and markup-gap structure but omits
+an explicit displayed price-markup shock in the baseline code line; that omission is a code
+alignment caveat, not license to silently rewrite the equation.
+
+\subsection{Notional Monetary Policy}
+
+\sourceref{SRC-001/SRC-002/SEQ-004, Guerrieri-Iacoviello (2015) Eq. (18), \texttt{Equations.tex} tag (10), and \texttt{dnk.mod} equation 10.}
+\metadata{foundation_equation_id=FEQ-NK-004; source_id=SRC-001,SRC-002; source_equation_id=SEQ-004; notation_ids=NOT-005,NOT-007,NOT-011,NOT-012,NOT-013; derivation_obligation_id=DER-004; derivation_status=complete; code_alignment_id=CB-003; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+Z_t=R\left(\frac{\Pi_t}{\Pi}\right)^{\phi_\pi}
+\left(\frac{Y_t}{Y}\right)^{\phi_y}.
+\label{eq:feq-nk-004}
+\end{equation}
+
+The rule defines a notional or desired policy rate. The companion code uses a smoothed log rule
+for \texttt{rnot}; that implementation detail matters for later BGS mapping because BGS also
+distinguishes a shadow/notional rate from the constrained actual rate.
+
+\section{The Lower-Bound Spine}
+
+\subsection{Slack Regime}
+
+\sourceref{SRC-001/SRC-002/SEQ-005, Guerrieri-Iacoviello (2015) Eq. (19) regime discussion and \texttt{dnk.mod} equality \texttt{r=rnot}.}
+\metadata{foundation_equation_id=FEQ-NK-005; source_id=SRC-001,SRC-002; source_equation_id=SEQ-005; notation_ids=NOT-005,NOT-012; derivation_obligation_id=DER-005; derivation_status=complete; code_alignment_id=CB-004; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+R_t=Z_t.
+\label{eq:feq-nk-005}
+\end{equation}
+
+When the lower bound is slack, the actual gross policy rate equals the notional rate. In the code
+notation this is the reference-regime line \texttt{r=rnot}.
+
+\subsection{Binding Regime}
+
+\sourceref{SRC-001/SRC-002/SEQ-006, Guerrieri-Iacoviello (2015) Eq. (19) and \texttt{dnk\_zlb.mod} line \texttt{r=0}.}
+\metadata{foundation_equation_id=FEQ-NK-006; source_id=SRC-001,SRC-002; source_equation_id=SEQ-006; notation_ids=NOT-005,NOT-012,NOT-014; derivation_obligation_id=DER-006; derivation_status=complete; code_alignment_id=CB-005; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+R_t=\max\{Z_t,1\}.
+\label{eq:feq-nk-006}
+\end{equation}
+
+The gross lower bound of one corresponds to a zero net/log lower-bound value in the constrained
+code. This conversion is not optional: it is the difference between a mathematically meaningful
+mapping and a fake source-to-code alignment.
+
+\subsection{OccBin Regime Selection}
+
+\sourceref{SRC-001/SRC-002/SEQ-007, Guerrieri-Iacoviello (2015) Section 2 and Section 5 regime mapping; \texttt{runsim\_dnk.m} constraint strings.}
+\metadata{foundation_equation_id=FEQ-NK-007; source_id=SRC-001,SRC-002; source_equation_id=SEQ-007; notation_ids=NOT-005,NOT-012,NOT-014,NOT-015; derivation_obligation_id=DER-007; derivation_status=complete; code_alignment_id=CB-006; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+\begin{cases}
+M_1:\ r_t=rnot_t,\\
+M_2:\ r_t=0.
+\end{cases}
+\label{eq:feq-nk-007}
+\end{equation}
+
+The baseline OBC idea is a regime switch, not a single unconstrained linear policy equation. The
+driver inspected in the substrate uses a violation condition based on the code's net/log
+steady-state convention and a relaxation condition based on the notional rate.
+
+\section{Real-Side Blocks Needed For The Baseline}
+
+\sourceref{SRC-002/SEQ-008, OccBin companion \texttt{Equations.tex} tag (1) and \texttt{dnk.mod} equation 1.}
+\metadata{foundation_equation_id=FEQ-NK-008; source_id=SRC-002; source_equation_id=SEQ-008; notation_ids=NOT-016,NOT-017,NOT-018,NOT-019; derivation_obligation_id=DER-008; derivation_status=complete; code_alignment_id=CB-007; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+c_t+k_t=w_t n_t+\left(RR_t z_t+1-\delta\right)k_{t-1}
+\left(1-\frac{1}{X_t}\right)Y_t-\tau_tY-b_tY+R_{t-1}b_{t-1}Y.
+\label{eq:feq-nk-008}
+\end{equation}
+
+This is the source-level resource/budget relation from the companion equations. The chapter does
+not replace it by a simplified textbook identity. Any later simplification must be recorded as a
+separate transformation row.
+
+\sourceref{SRC-002/SEQ-009, OccBin companion \texttt{Equations.tex} tags (5)-(7) and \texttt{dnk.mod} equations 5-7.}
+\metadata{foundation_equation_id=FEQ-NK-009; source_id=SRC-002; source_equation_id=SEQ-009; notation_ids=NOT-011,NOT-018,NOT-020,NOT-021; derivation_obligation_id=DER-009; derivation_status=complete; code_alignment_id=CB-008; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+Y_t=A_t n_t^{1-\alpha}\left(z_t k_{t-1}\right)^\alpha.
+\label{eq:feq-nk-009}
+\end{equation}
+
+The production block supplies the real-side state variables that the policy rule and lower-bound
+logic act upon. For BGS, this baseline will later be enriched by Smets-Wouters habit, investment,
+price/wage, and utilization structure; those enrichments are not solved in this chapter unless
+their derivation rows are completed.
+
+\section{How BGS Enters Later}
+
+The BGS paper should enter a thesis as a sequence of variations on this spine:
+
+\begin{itemize}
+\item its Taylor rule adds output-gap growth and spread terms to the notional-rate block;
+\item its lower-bound and pydsge constraint machinery must map to the baseline's actual versus
+notional rate distinction;
+\item its exogenous and endogenous QE rules are balance-sheet quantity extensions, not baseline
+NK/ZLB equations;
+\item its banking block introduces net worth, divertibility, and liquidity-injection mechanisms
+that are absent from the primary foundation.
+\end{itemize}
+
+The current package has enough foundation structure to prevent the failed Snapshot 06 pattern:
+BGS cannot be narrated as a logbook of artifacts. It must be read as a project-specific macro-finance
+extension whose claims are either mapped to the baseline equations above, mapped to Sims-Wu or
+Smets-Wouters extension equations, or placed in explicit derivation gaps.
+
+\end{document}

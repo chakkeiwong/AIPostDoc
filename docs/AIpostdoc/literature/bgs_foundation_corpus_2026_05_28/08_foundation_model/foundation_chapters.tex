@@ -1,0 +1,231 @@
+\section{A Foundation Model For QE Through Constrained Banks}
+
+This section gives the foundation model for the BGS benchmark lane. The primary source is Gertler
+and Karadi (2013), especially Sections 2 and 3. The purpose is to explain the constrained-bank
+large-scale asset purchase mechanism before turning to the richer BGS implementation. This section
+does not claim empirical replication, executable validation, or Snapshot authorization.
+
+\subsection{Why This Model Comes First}
+
+Large-scale asset purchases are not automatically powerful in a frictionless asset-pricing model.
+If households and intermediaries can freely arbitrage across assets, a central bank swap of short
+safe liabilities for long assets mostly changes who holds the assets. A foundation model for BGS
+therefore has to explain why neutrality fails.
+
+Gertler and Karadi (2013) supply that foundation. Banks hold private securities and long-term
+government bonds, but their ability to finance those assets is limited by an incentive constraint.
+When the constraint binds, asset returns can exceed the safe return. Central-bank purchases then
+matter because the central bank can absorb assets without facing the same private balance-sheet
+constraint. Smets and Wouters (2007) later provide the richer macro backbone, and BGS adds the
+ZLB/OBC and estimation layers. Those are extensions to this mechanism, not substitutes for it.
+
+\subsection{Households And The Pricing Kernel}
+
+The household contains workers and bankers. Workers supply labor; bankers manage intermediaries and
+eventually transfer retained earnings back to the household. Perfect consumption insurance inside
+the household keeps the aggregate model tractable while allowing bankers to face financial
+frictions.
+
+The household saving condition defines the stochastic discount factor. Following Gertler and
+Karadi (2013, eq. 4),
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-001; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-004; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-006; code_alignment_id=ALIGN-007; code_alignment_status=static_no_run
+E_t \Lambda_{t,t+1} R_{t+1}=1,
+\qquad
+\Lambda_{t,t+1}=\beta \frac{u_{C,t+1}}{u_{C,t}} .
+\label{eq:sdf}
+\end{equation}
+This is the safe-rate benchmark. The bank spread equations below are meaningful because they are
+measured relative to this household pricing condition.
+
+\subsection{Banks, Net Worth, And Franchise Value}
+
+A bank holds claims on private capital and long-term government bonds. It funds these assets with
+net worth and deposits. Gertler and Karadi (2013, eqs. 7--8) write
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-002; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-007,SEQ-GK2013-008; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-009,DER-DU-010; code_alignment_id=ALIGN-002,ALIGN-010; code_alignment_status=static_no_run
+Q_t s_t + q_t b_t = n_t+d_t,
+\qquad
+n_t=R^k_t Q_{t-1}s_{t-1}+R^b_t q_{t-1}b_{t-1}-R_t d_{t-1}.
+\label{eq:bank-balance-net-worth}
+\end{equation}
+The timing is central. Net worth rises when past asset returns exceed the deposit cost and falls
+when asset returns disappoint. A crisis is therefore a shock to future intermediation capacity, not
+only a shock to current asset prices.
+
+Bankers survive with probability $\sigma$ and exit with probability $1-\sigma$. Retained earnings
+matter because continuing bankers can use them to relax future balance-sheet constraints. Gertler
+and Karadi (2013, eq. 9) write the banker value as
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-003; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-009,SEQ-GK2013-D069; notation_ids=accepted_MS05,accepted_MS05_delta; derivation_obligation_id=DER-DU-011,DER-DU-069,DER-DU-070; code_alignment_id=ALIGN-003; code_alignment_status=static_no_run
+V_t=E_t\sum_{i\geq 1}(1-\sigma)\sigma^{i-1}\Lambda_{t,t+i}n_{t+i}.
+\label{eq:banker-value}
+\end{equation}
+The survival weights are part of the economics: a continuing banker values net worth as balance
+sheet capacity, while an exiting banker pays it back to the household.
+
+\subsection{The Incentive Constraint}
+
+The agency friction is simple. A banker can divert a fraction of assets. Private securities are
+easier to divert than government bonds, so the private-security diversion rate is $\theta$ and the
+government-bond diversion rate is $\Delta\theta$, with $0\leq\Delta<1$. Depositors lend only if the
+banker's continuation value exceeds the value of divertible assets. Gertler and Karadi (2013,
+eq. 10) state
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-004; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-010,SEQ-GK2013-D072; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-012,DER-DU-072; code_alignment_id=ALIGN-003; code_alignment_status=static_no_run
+V_t \geq \theta Q_t s_t + \Delta\theta q_t b_t .
+\label{eq:incentive}
+\end{equation}
+This is the source of limits to arbitrage. As the bank expands its asset portfolio by issuing
+deposits, the gain from diversion rises. Depositors respond by limiting the asset portfolio that
+can be supported by a given amount of net worth.
+
+\subsection{Spreads And The Bank-Adjusted Discount Factor}
+
+Let $\lambda_t$ be the multiplier on the incentive constraint. The bank prices risky assets using
+the household discount factor multiplied by the shadow value of bank net worth. Gertler and Karadi
+(2013, eqs. 11 and 16) define
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-005; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-011,SEQ-GK2013-017,SEQ-GK2013-D073,SEQ-GK2013-D074; notation_ids=accepted_MS05,accepted_MS05_delta; derivation_obligation_id=DER-DU-013,DER-DU-019,DER-DU-073,DER-DU-074; code_alignment_id=ALIGN-009; code_alignment_status=static_no_run
+\widetilde{\Lambda}_{t,t+1}=\Lambda_{t,t+1}\Omega_{t+1},
+\qquad
+\Omega_{t+1}=1-\sigma+\sigma\frac{\partial V_{t+1}}{\partial n_{t+1}} .
+\label{eq:bank-sdf}
+\end{equation}
+The term $\Omega_{t+1}$ captures the continuation value of one more unit of bank net worth.
+
+With this bank-adjusted stochastic discount factor, Gertler and Karadi (2013, eqs. 12--13)
+characterize expected excess returns:
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-006; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-012,SEQ-GK2013-013,SEQ-GK2013-D077,SEQ-GK2013-D078; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-014,DER-DU-015,DER-DU-077,DER-DU-078; code_alignment_id=ALIGN-004,ALIGN-005; code_alignment_status=static_no_run
+E_t\widetilde{\Lambda}_{t,t+1}(R^k_{t+1}-R_{t+1})
+=\frac{\lambda_t}{1+\lambda_t}\theta,
+\qquad
+E_t\widetilde{\Lambda}_{t,t+1}(R^b_{t+1}-R_{t+1})
+=\Delta\frac{\lambda_t}{1+\lambda_t}\theta .
+\label{eq:spread-focs}
+\end{equation}
+If the constraint is slack, $\lambda_t=0$ and discounted excess returns are zero. If it binds, both
+excess returns are positive. Because government bonds are less exposed to the diversion friction,
+their spread is smaller. Combining the two first-order conditions gives the relation emphasized by
+Gertler and Karadi (2013, eq. 22):
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-007; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-014,SEQ-GK2013-024,SEQ-GK2013-D079; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-016,DER-DU-026,DER-DU-079; code_alignment_id=ALIGN-005; code_alignment_status=static_no_run
+E_t\widetilde{\Lambda}_{t,t+1}(R^b_{t+1}-R_{t+1})
+=\Delta E_t\widetilde{\Lambda}_{t,t+1}(R^k_{t+1}-R_{t+1}).
+\label{eq:relative-spreads}
+\end{equation}
+
+\subsection{From Individual Banks To Aggregate Capacity}
+
+When the incentive constraint binds, it can be written as an adjusted portfolio-capacity condition.
+Gertler and Karadi (2013, eqs. 14--15) give
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-008; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-015,SEQ-GK2013-016,SEQ-GK2013-D082,SEQ-GK2013-D083; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-017,DER-DU-018,DER-DU-082,DER-DU-083; code_alignment_id=ALIGN-003; code_alignment_status=static_no_run
+Q_t s_t+\Delta q_t b_t=\phi_t n_t,
+\qquad
+\phi_t=
+\frac{E_t\widetilde{\Lambda}_{t,t+1}R_{t+1}}
+{\theta-E_t\widetilde{\Lambda}_{t,t+1}(R^k_{t+1}-R_{t+1})}.
+\label{eq:leverage}
+\end{equation}
+The left side weights government bonds by $\Delta$ because their arbitrage friction is weaker.
+Aggregating across banks yields Gertler and Karadi (2013, eq. 17):
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-009; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-018,SEQ-GK2013-D084; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-020,DER-DU-084; code_alignment_id=ALIGN-003,ALIGN-012; code_alignment_status=static_no_run
+Q_t S^p_t+\Delta q_t B^p_t\leq \phi_t N_t .
+\label{eq:aggregate-bank-constraint}
+\end{equation}
+Aggregate net worth follows surviving bankers' retained earnings plus transfers to new bankers.
+Gertler and Karadi (2013, eq. 18) write
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-010; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-019,SEQ-GK2013-D085,SEQ-GK2013-D086; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-021,DER-DU-085,DER-DU-086; code_alignment_id=ALIGN-010; code_alignment_status=static_no_run
+N_t=\sigma\left[
+(R^k_t-R_t)\frac{Q_{t-1}S^p_{t-1}}{N_{t-1}}
++(R^b_t-R_t)\frac{q_{t-1}B^p_{t-1}}{N_{t-1}}
++R_t\right]N_{t-1}+X_t .
+\label{eq:aggregate-net-worth}
+\end{equation}
+This is the financial accelerator. Asset-return losses reduce $N_t$; lower net worth tightens
+intermediary capacity; tighter capacity raises spreads; higher spreads raise the cost of capital
+and depress investment.
+
+\subsection{Central-Bank Purchases}
+
+The central bank can buy private securities and long-term government bonds by issuing safe short
+liabilities. Gertler and Karadi (2013, eqs. 19--20) write
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-011; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-020,SEQ-GK2013-021,SEQ-GK2013-022,SEQ-GK2013-D087,SEQ-GK2013-D088; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-022,DER-DU-023,DER-DU-024,DER-DU-087,DER-DU-088; code_alignment_id=ALIGN-012; code_alignment_status=static_no_run
+Q_t S^g_t+q_t B^g_t=D^g_t,
+\qquad
+S_t=S^p_t+S^g_t,
+\qquad
+B_t=B^p_t+B^g_t .
+\label{eq:cb-balance-sheet}
+\end{equation}
+Substituting market clearing into the aggregate bank constraint gives Gertler and Karadi's
+(2013, eq. 21) purchase-effect inequality:
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-012; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-023,SEQ-GK2013-D089; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-025,DER-DU-089,DER-DU-090,DER-DU-091,DER-DU-092; code_alignment_id=ALIGN-012,ALIGN-004,ALIGN-005; code_alignment_status=static_no_run
+Q_t S_t\leq \phi_t N_t+Q_t S^g_t+\Delta(q_t B^g_t-q_t B_t).
+\label{eq:qe-inequality}
+\end{equation}
+This inequality explains why QE is state-contingent. If the bank constraint is slack, private
+intermediation adjusts and purchases are neutral aside from costs. If the constraint binds,
+central-bank purchases raise demand for private securities and lower the excess return on capital.
+Private-security purchases enter directly through $Q_tS^g_t$; bond purchases enter through the
+weaker $\Delta q_tB^g_t$ channel.
+
+\subsection{Household Arbitrage Limits}
+
+The benchmark also permits direct household security holdings, but subject to convex transaction
+costs. Gertler and Karadi (2013, eq. 23) imply
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-013; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-026,SEQ-GK2013-D094,SEQ-GK2013-D095,SEQ-GK2013-D098; notation_ids=accepted_MS05,accepted_MS05_delta; derivation_obligation_id=DER-DU-028,DER-DU-094,DER-DU-095,DER-DU-098; code_alignment_id=ALIGN-013; code_alignment_status=static_no_run
+S^h_t=S^h+\frac{E_t\Lambda_{t,t+1}(R^k_{t+1}-R_{t+1})}{\kappa},
+\qquad
+B^h_t=B^h+\frac{E_t\Lambda_{t,t+1}(R^b_{t+1}-R_{t+1})}{\kappa}.
+\label{eq:household-asset-demands}
+\end{equation}
+As $\kappa$ falls, households arbitrage more elastically and offset central-bank purchases more
+strongly. With household holdings included, Gertler and Karadi (2013, eqs. 24--25) write
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-014; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-027,SEQ-GK2013-028,SEQ-GK2013-D096,SEQ-GK2013-D097; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-029,DER-DU-030,DER-DU-096,DER-DU-097; code_alignment_id=ALIGN-012; code_alignment_status=static_no_run
+S_t=S^p_t+S^h_t+S^g_t,\qquad
+B_t=B^p_t+B^h_t+B^g_t,
+\qquad
+Q_t(S_t-S^h_t)\leq \phi_t N_t+Q_tS^g_t+\Delta q_t[B^g_t-(B_t-B^h_t)].
+\label{eq:household-market-clearing}
+\end{equation}
+QE has force only when arbitrage is limited on both sides: banks must be balance-sheet
+constrained, and households must not fully undo the central bank's portfolio shift.
+
+\subsection{Minimal DSGE Closure And The BGS Boundary}
+
+The finance block becomes a DSGE benchmark once it is connected to capital accumulation,
+investment, pricing, policy, resource allocation, and market clearing. Gertler and Karadi
+(2013, eq. 32) use the capital accumulation law
+\begin{equation}
+% foundation_equation_id=FEQ-MS08-015; source_id=SRC-BGS-001; source_equation_id=SEQ-GK2013-032,SEQ-GK2013-D099; notation_ids=accepted_MS05; derivation_obligation_id=DER-DU-034,DER-DU-099; code_alignment_id=ALIGN-015; code_alignment_status=static_no_run
+K_{t+1}=\xi_{t+1}\left[I_t+(1-\delta)K_t\right].
+\label{eq:capital-accumulation}
+\end{equation}
+Capital producers make $Q_t$ the margin through which spreads affect investment. Retail firms add
+Calvo price rigidity, so financial shocks affect inflation and output dynamics. Government policy
+uses a Taylor rule and Fisher relation in normal times, with LSAP rules in crisis states.
+
+For BGS, this foundation order matters. GK2013 supplies the constrained-bank QE mechanism. Smets
+and Wouters (2007) supplies the richer macro backbone. BGS adds ZLB/OBC solution, balance-sheet
+observables, liquidity injections, and Bayesian estimation. The available code and replication
+sources remain static no-run witnesses until a separate executable plan authorizes pydsge, Dynare,
+likelihood, posterior, MCMC, HMC, or long compute.
+
+\subsection{Takeaway}
+
+The benchmark claim is not merely that central-bank purchases move yields. It is more specific:
+central-bank purchases matter when private intermediation is constrained and households do not
+fully arbitrage away the portfolio shift. Bank net worth converts asset-return shocks into
+intermediation capacity. The incentive constraint converts scarce net worth into positive excess
+returns. The central bank matters because it can intermediate without the same private
+balance-sheet constraint. The asset purchased matters because private securities and government
+bonds relax the banking constraint with different strength.

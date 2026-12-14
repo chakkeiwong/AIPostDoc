@@ -1,0 +1,722 @@
+\part{Perturbation beyond one local Taylor rule}
+
+\section{Why perturbation belongs in a survey of neural solvers}
+
+The classical methods in the preceding Part made one fact unavoidable: a
+solver is not just a function class.  It is also a choice of domain, equations,
+integration rule, and accuracy test.  Perturbation makes a particularly sharp
+comparison with neural methods because it takes almost the opposite bargain.
+A neural network begins with a flexible function and asks the equilibrium
+equations to shape it.  Perturbation begins with the equilibrium equations at
+one reference economy and asks their derivatives to determine the function
+nearby.
+
+That bargain is attractive.  A first- or second-order perturbation solution can
+be computed quickly even when the state vector is large.  It supplies levels,
+slopes, curvature, and risk corrections rather than a cloud of unrelated
+labels.  These are precisely the objects that could make the early stages of
+neural training easier.  The danger is equally clear.  A local Taylor rule can
+be extremely precise at its center and badly wrong where a nonlinear model
+spends economically important time.  Training a network on more points from
+the same wrong polynomial would spread the error, not cure it.
+
+We therefore carry one question through this Part:
+
+\begin{quote}
+How can perturbation provide a wider and more informative training surface
+without turning local agreement into a false claim of global accuracy?
+\end{quote}
+
+Answering it requires more than saying ``use higher order.''  We must first see
+what is expanded, why first order ignores risk, what second and higher orders
+add, why recursive simulation can become unstable, and why stability still
+does not imply accuracy.  Only then can we understand the literature's more
+ambitious repairs: changing variables, moving the center, expanding along a
+deterministic path, solving separate regimes, differentiating a distribution,
+or recomputing a local solution at an arbitrary point.
+
+\section{The local construction: what is actually expanded?}
+
+\subsection{From equilibrium equations to a policy function}
+
+The constrained household cannot itself serve as the standard derivation
+laboratory for this step. At the borrowing boundary its policy changes regime,
+so the derivative required by a single smooth Taylor expansion does not exist.
+We therefore change models temporarily. In this section the economy is a
+generic smooth, interior growth model with a deterministic steady state. What
+will transfer back to the household is the meaning of local levels, slopes,
+curvature, and risk corrections. What will not transfer across its kink is one
+smooth derivative system; that limitation returns in the regime section.
+
+Consider a smooth dynamic model whose equilibrium conditions can be collected
+as
+\begin{equation}
+ \E_t F(y_{t+1},y_t,x_{t+1},x_t;\vartheta)=0.       \label{eq:perturb_equilibrium}
+\end{equation}
+Here $x_t\in\R^{n_x}$ contains predetermined states, $y_t\in\R^{n_y}$
+contains controls or jump variables, and $\vartheta$ contains structural
+parameters. Exogenous innovations enter the state transition with a scalar
+bookkeeping parameter $\lambda$:
+\begin{equation}
+ x_{t+1}=h(x_t,\lambda;\vartheta)+\lambda\eta\varepsilon_{t+1},
+ \qquad
+ y_t=g(x_t,\lambda;\vartheta),                       \label{eq:perturb_policy}
+\end{equation}
+where $\E_t\varepsilon_{t+1}=0$ and its covariance is normalized. We use
+$\lambda$ here so that the perturbation path is not confused with the
+household's income-volatility parameter $\sigma$. Multiplying the innovation by
+$\lambda$ does not assert that actual volatility is small. It creates a path
+from a deterministic economy at $\lambda=0$ to the calibrated stochastic
+economy, evaluated at $\lambda=1$.
+
+Let $(\bar x,\bar y)$ solve the deterministic steady-state equations.  Substitute
+the unknown policies in \eqref{eq:perturb_equilibrium}.  This defines a residual
+mapping
+\begin{equation}
+ \mathcal R(x,\lambda;g,h,\vartheta)=0.              \label{eq:perturb_residual_map}
+\end{equation}
+The perturbation algorithm differentiates this identity at
+$(x,\lambda)=(\bar x,0)$. Because the identity must hold for nearby states and
+shock scales, its derivatives must also vanish there.  Those derivative
+equations determine derivatives of $g$ and $h$ without solving the policy on a
+grid \citep{schmittgrohe2004second}.
+
+This is the source of perturbation's favorable dimensional scaling.  It solves
+systems for local coefficients rather than evaluating every combination of
+state-grid nodes.  It is also the source of locality.  All information enters
+through derivatives at one economic reference point.
+
+\subsection{First order: fast, informative, and certainty equivalent}
+
+Write deviations as $\widehat x=x-\bar x$.  A first-order policy has the form
+\begin{align}
+ g^{(1)}(x,\lambda)
+   &=\bar y+g_x\widehat x+g_\lambda\lambda, \\
+ h^{(1)}(x,\lambda)
+   &=\bar x+h_x\widehat x+h_\lambda\lambda.           \label{eq:first_order_policy}
+\end{align}
+Differentiating \eqref{eq:perturb_residual_map} with respect to $x$ produces
+the linear rational-expectations system for $g_x$ and $h_x$.  Differentiating
+with respect to $\lambda$ produces a homogeneous system. Under the same
+uniqueness conditions used to select the stable linear solution,
+\begin{equation}
+ g_\lambda=0,\qquad h_\lambda=0.                      \label{eq:certainty_equivalence}
+\end{equation}
+
+Equation \eqref{eq:certainty_equivalence} is certainty equivalence in its
+precise perturbation sense.  The first-order policy reacts to realized shocks
+through the state transition, but changing shock variance does not shift its
+constant term.  Expected endogenous variables therefore sit at their
+deterministic steady-state values to first order.  This is adequate for many
+local impulse responses.  It is inadequate when precautionary saving, risk
+premia, welfare, or volatility-dependent policy is the object of interest.
+
+The distinction matters for neural training.  First-order coefficients are
+valuable slopes and a stable coordinate system.  They are not labels for the
+level effects of uncertainty.  A network trained only to reproduce them cannot
+discover those effects from the teacher, no matter how low its supervised loss
+becomes.
+
+\subsection{Second order: curvature and the first risk correction}
+
+A second-order control rule can be written compactly as
+\begin{equation}
+ g^{(2)}(x,\lambda)
+ =\bar y+g_x\widehat x
+  +\frac12 G_{xx}(\widehat x\otimes\widehat x)
+  +\frac12 g_{\lambda\lambda}\lambda^2,                \label{eq:second_order_policy}
+\end{equation}
+with an analogous transition rule containing $H_{xx}$ and
+$h_{\lambda\lambda}$. The Kronecker product collects all quadratic state
+interactions.  The one-half factors are Taylor coefficients; dropping them
+changes the approximation.
+
+The curvature tensors are found by differentiating the residual twice with
+respect to the states.  The volatility terms follow from differentiating twice
+with respect to $\lambda$. Once the first-order solution is known, these are
+linear systems in the new coefficients.  Schmitt-Grohe and Uribe prove two
+useful structural facts.  The state slopes and curvatures through second order
+are the same as in the deterministic counterpart, while uncertainty changes
+the constant through $g_{\lambda\lambda}$ and $h_{\lambda\lambda}$; cross terms
+between one state derivative and one shock-scale derivative vanish
+\citep{schmittgrohe2004second}.
+
+The result explains both the strength and the limit of a second-order teacher.
+It supplies a coherent local jet: level, slope, curvature, and the leading
+volatility shift all satisfy differentiated equilibrium equations at the
+center.  It does not state that the quadratic polynomial satisfies the original
+nonlinear equations far from the center.
+
+\subsection{Higher order adds local information, not a larger warranty}
+
+At third and higher orders, the pattern continues.  Once coefficients through
+order $q-1$ are known, order $q$ solves a linear system whose forcing contains
+lower-order coefficients, shock moments, and derivatives of $F$ through order
+$q$.  Third order permits risk to alter slopes and can represent conditional
+skewness; fourth and fifth order add further interactions and tail-sensitive
+terms.  The literature includes implementations through fifth order
+\citep{levintal2017fifth}; that paper is used here to establish the method's
+identity and order, not for an uninspected accuracy claim.
+
+Two ideas must not be confused.  Increasing order reduces the local truncation
+error under smoothness and inside the convergence neighborhood.  It does not
+guarantee that the neighborhood is economically wide, that the Taylor series
+converges at the evaluated state, or that a finite polynomial has sensible
+tails.  Indeed, a higher-order polynomial can behave worse in recursive
+simulation even while matching more derivatives exactly at the center.
+
+\begin{takeaway}
+Perturbation order measures how many local derivative conditions are retained.
+It is not a measure of state-space coverage.  A useful neural teacher needs
+both correct local coefficients and a justified rule for where those
+coefficients may be trusted.
+\end{takeaway}
+
+\section{Why a correct local polynomial can produce a bad simulation}
+
+\subsection{Recursive substitution creates terms the derivation discarded}
+
+Suppose a scalar state has the second-order approximation
+\begin{equation}
+ \widehat x_{t+1}=a\widehat x_t+b\widehat x_t^2
+                    +\lambda\varepsilon_{t+1}.       \label{eq:naive_quadratic_recursion}
+\end{equation}
+The coefficient $b$ is an order-two object.  If the full right-hand side is
+substituted into its own square next period, the recursion creates cubic and
+quartic products such as $2ab\widehat x_t^3$ and $b^3\widehat x_t^4$.  A
+second-order derivation never determined those terms.  Repeated simulation
+nevertheless feeds them back as if it had.
+
+This order contamination is one reason higher-order simulations can explode.
+A second reason is geometric.  A quadratic that is increasing, convex, and
+locally stable at its fixed point must eventually grow faster than the
+45-degree line.  The local derivatives can all be correct while the polynomial
+creates a distant unstable region.  Den Haan and De Wind make this point with
+simple policy functions before showing it in dynamic models
+\citep{denhaan2012stable}.
+
+\subsection{Pruning: preserve the retained order during simulation}
+
+Pruning separates the state by perturbation order.  In the scalar example,
+write $\widehat x_t=x_t^{[1]}+x_t^{[2]}$, where the brackets denote first- and
+second-order contributions.  A pruned recursion has the schematic form
+\begin{align}
+ x_{t+1}^{[1]}
+   &=a x_t^{[1]}+\lambda\varepsilon_{t+1}, \\
+ x_{t+1}^{[2]}
+   &=a x_t^{[2]}+b\bigl(x_t^{[1]}\bigr)^2+c\lambda^2. \label{eq:pruned_recursion}
+\end{align}
+The quadratic forcing sees only the first-order state.  Feeding
+$x_t^{[2]}$ into it would create third- and fourth-order products.  Controls
+are evaluated with the same accounting.  Kim, Kim, Schaumburg, and Sims develop
+this logic for second-order accurate solutions; Andreasen, Fernandez-Villaverde,
+and Rubio-Ramirez generalize the pruned state-space construction and study its
+moments and stability at higher orders
+\citep{kim2008second,andreasen2018pruned}.
+
+Pruning is not an arbitrary clip.  It is an order-consistent recursion for the
+truncated expansion.  Under stated conditions it restores well-defined
+statistical behavior and makes moment-based or simulation-based downstream
+work possible.  But it solves a stability problem, not the original
+approximation problem.  If $b$ gives a wrong sign away from the center, pruning
+can produce a stable path with that wrong sign.
+
+This gives us three distinct accuracy questions:
+
+\begin{enumerate}
+  \item \emph{local coefficient accuracy}: do the level and derivatives satisfy
+        the differentiated equilibrium equations at the center?
+  \item \emph{simulation stability}: does recursive evaluation remain finite
+        and preserve the retained perturbation order?
+  \item \emph{global equilibrium accuracy}: are fresh residuals and policy or
+        value errors small over the economically relevant domain?
+\end{enumerate}
+
+Evidence for one is not evidence for the others.
+
+\subsection{Changing the basis rather than the recursion}
+
+Pruning retains the Taylor coefficients and changes how their order components
+propagate.  A different repair changes the approximation basis.  Transformed
+perturbation multiplies nonlinear monomials by a decaying function, for example
+\begin{equation}
+ \Phi_\tau(\widehat x)
+ =\exp\!\left(-\tau\|\widetilde x\|^2\right),        \label{eq:transformed_decay}
+\end{equation}
+and uses
+\begin{equation}
+ h^{\mathrm{TP}}(x)
+ =\bar x+h_x\widehat x
+ +\Phi_\tau(\widehat x)
+   \sum_{q=2}^{Q}H_q\widehat x^{\otimes q}.         \label{eq:transformed_policy}
+\end{equation}
+Near the center, the decay factor preserves the retained local derivative
+order.  Far away, nonlinear terms vanish and the rule returns toward its
+linear component instead of letting polynomial tails dominate.
+
+Blasques and Nientker establish stability and ergodicity results under stated
+conditions, local error orders matching regular perturbation, and convergence
+on compact analytic domains as approximation order increases and the
+transformation is relaxed.  Their examples compare path, Euler, and moment
+errors with regular and pruned perturbation \citep{blasques2019transformed}.
+The decay parameter $\tau$ is a new scientific choice.  Selecting it by Euler
+errors on a declared domain is meaningful; selecting it because paths look
+calm is not enough.
+
+Transformed perturbation suggests a useful design principle for neural
+training: preserve trustworthy local jets, but prevent their high-order tails
+from dictating labels where no evidence supports them.  It remains a candidate
+teacher, not a global oracle.
+
+\section{Move the neighborhood instead of merely increasing its order}
+
+\subsection{Variable transformations change what ``nearby'' means}
+
+A Taylor approximation depends on coordinates.  Approximating consumption in
+levels, logs, or a bounded transform produces different finite-order policies
+even though an exact solution could be written in any of them.  Fernandez-
+Villaverde and Rubio-Ramirez study changes of variables precisely as an
+accuracy device for perturbation \citep{fernandezvillaverde2006change}; this
+survey uses that paper for the method's identity and scope because its full
+technical text was not available in the campaign.  Positivity-preserving log coordinates
+and transformations that reduce curvature can keep a local polynomial from
+spending its degree on known geometry.
+
+This is not free accuracy.  A transformation changes derivative scales,
+remainder geometry, and how constraints appear.  Its inverse can amplify
+errors.  For neural training the transformation must be part of the target
+definition, not an undocumented preprocessing choice.
+
+\subsection{The risky steady state: center the approximation where risk matters}
+
+The deterministic steady state asks what constant allocation survives when
+future shocks are absent.  In a portfolio or precautionary-saving problem, that
+may be a poor center for the stochastic economy.  The risky steady state asks
+for constant current choices while agents internalize future risk.  Risk premia
+and precautionary motives can therefore move it away from the deterministic
+point \citep{coeurdacier2011risky}.
+
+Expanding around this risk-adjusted center can reduce a large constant
+displacement before any state polynomial is fitted.  It is especially relevant
+when the main local error comes from being centered on the wrong mean behavior.
+Yet the risky steady state is not generally the ergodic mean, and it can be
+difficult or nonunique.  It remains one local chart.  A neural teacher built
+around it needs an existence check, a definition of which risk is internalized,
+and the same off-center residual tests required of any other chart.
+
+\subsection{A deterministic path replaces one point by a moving center}
+
+Now suppose the current state is far from the steady state because the economy
+is in a transition, but the deterministic perfect-foresight path back toward a
+long-run point is meaningful.  Ajevskis replaces the constant zeroth-order
+solution by that entire path.  Around it, the stochastic solution is expanded
+in shock scale:
+\begin{align}
+ y_t&=y_t^{(0)}+\lambda y_t^{(1)}+\lambda^2y_t^{(2)}+\cdots,\\
+ x_t&=x_t^{(0)}+\lambda x_t^{(1)}+\lambda^2x_t^{(2)}+\cdots. \label{eq:pathwise_expansion}
+\end{align}
+The zeroth-order sequence satisfies the nonlinear deterministic equilibrium.
+At each higher order, the unknown coefficients solve time-varying linear
+rational-expectations systems.  The homogeneous matrices are derivatives of
+the model evaluated along the path; lower-order solutions provide the forcing
+at higher orders \citep{ajevskis2017semiglobal}.
+
+The construction is called semi-global because it can start far from the steady
+state wherever a valid deterministic path is available.  The qualifier matters.
+It is local in $\lambda$, local around that path, dependent on terminal
+conditions, and vulnerable when the time-varying systems lose determinacy or
+conditioning.  It is global in state variables only to the extent that the
+deterministic path itself is a valid global object.
+
+For neural training, pathwise perturbation offers something a steady-state
+teacher cannot: a source-grounded local target at a deliberately selected
+off-steady-state anchor.  The anchor is admissible only if the deterministic
+path, terminal rule, time-varying coefficient systems, and residual checks pass.
+If any of these fail, the teacher is unavailable.  The failure is not evidence
+that the neural policy is wrong.
+
+\subsection{Bounded variables need a representation that knows the bound}
+
+Polynomial policies do not automatically respect a zero lower bound, an upper
+inflation bound, or another known range. Andreasen and Kronborg's extended
+perturbation method begins with a decomposition of the true policy into a
+certainty-equivalent component and a stochastic correction. It computes the
+nonlinear certainty-equivalent component by the extended-path method at each
+state, while standard perturbation approximates the uncertainty correction
+locally \citep{andreasenkronborg2022extended}.
+
+This division matters in their New Keynesian applications. The extended-path
+component preserves an upper inflation bound implied by Calvo pricing that a
+finite Taylor polynomial can miss. For the zero lower bound, the model first
+replaces the kinked shadow-rate specification with a stated smooth nonlinear
+Taylor rule; extended perturbation then solves that modified smooth model. The
+new ingredient is therefore not merely another Taylor order or a generic
+bounded-output transform. It is a global-in-state deterministic calculation
+plus a local stochastic correction. The correction can still destabilize
+orders above two, so the paper supplies a stability test and a distance-based
+damping repair. A neural analogue must state whether it preserves the original
+model or, as in the smooth ZLB application, changes the policy rule being
+solved.
+
+\section{Nonsmooth models: cover regimes instead of smoothing away the kink}
+
+We can now return to the household. Its borrowing limit was not a minor detail
+set aside for convenience; it marks the place where the smooth laboratory
+stops transferring. A smooth Taylor expansion cannot cross a point where the equilibrium mapping
+changes derivative because a constraint begins to bind.  There is no single
+derivative at the kink for higher order to recover.  Occasionally binding
+models therefore require a different form of coverage.
+
+OccBin linearizes the model separately in a reference regime and an alternative
+regime.  Starting from a shock and current state, it guesses the future sequence
+of regimes, solves the concatenated perfect-foresight path, checks whether the
+implied inequalities agree with the guess, and iterates.  Expectations thus
+reflect the anticipated duration of the binding regime.  This is not the naive
+splicing of two static linear rules \citep{guerrieri2015occbin}.
+
+In investment-bound and zero-lower-bound examples, the piecewise-linear method
+can match a fully nonlinear reference closely and dramatically improve on a
+linear solution that ignores the constraint.  It still omits precautionary and
+other within-regime curvature effects.  Its accuracy deteriorates with the
+model, shock, persistence, and linearization point.  Stable regime iteration is
+therefore not a global accuracy certificate.
+
+For a neural solver, regime-specific local teachers are useful only if the
+regime is part of the economic state.  Hard switching may be necessary at exact
+complementarity boundaries.  Smooth averaging can create a policy that belongs
+to neither regime and violates the constraint.  A gating mechanism must use
+feasibility and expected-regime consistency, not simply choose whichever
+teacher is closest to the network's current output.
+
+Markov-switching perturbation addresses a related but distinct problem: regime
+changes are stochastic states rather than occasionally binding inequalities.
+Foerster, Rubio-Ramirez, Waggoner, and Zha derive perturbation systems that
+condition the local solution on Markov regimes \citep{foerster2016markov}.
+That paper's identity and scope are included here, but its full text was not
+available in this campaign; no uninspected theorem is used in the argument.
+
+\section{High dimension: perturb directions, not every grid point}
+
+Heterogeneous-agent models appear hostile to perturbation because the state
+includes a distribution.  The literature's response is not to construct a
+dense Taylor tensor over every histogram bin without structure.
+
+Reiter first solves the stationary heterogeneous-agent economy without
+aggregate risk using projection, then perturbs aggregate dynamics around that
+stationary equilibrium \citep{reiter2009projection}.  Bayer and Luetticke use
+sparse functional representations for the distributional objects and apply
+the Schmitt-Grohe--Uribe perturbation step to aggregate dynamics
+\citep{bayerluetticke2020}.  These methods combine a global or projected
+cross-sectional calculation with a local aggregate-risk calculation.  They do
+not make aggregate shocks global.
+
+Bhandari, Bourany, Evans, and Golosov make the derivative structure more
+explicit.  They perturb the theoretical law of motion for the distribution
+using directional and distributional derivatives before numerical
+discretization.  Kinks in household policies and mass points in the invariant
+distribution enter through generalized derivatives.  First- and second-order
+aggregate responses then solve structured linear systems, with extensions to
+transition dynamics, volatility shocks, and portfolios
+\citep{bhandari2023perturbational}.
+
+The method remains local near the no-aggregate-risk invariant distribution and
+for small aggregate shocks.  Its relevance to neural training lies elsewhere:
+it shows that a local teacher need not materialize every entry of an enormous
+dense Hessian.  Economically chosen directions can supply derivatives of
+aggregates and distributional summaries.  A neural representation can learn
+the remaining high-dimensional map while those directions act as structured
+local information.
+
+\section{Taylor projection: recompute the local solution where it is needed}
+
+The previous methods moved the center to a risky steady state, a deterministic
+path, or a regime.  Taylor projection asks a more direct question: why must a
+local derivative solution be computed only at a steady state?
+
+Let a polynomial policy with coefficients $\Theta$ induce equilibrium residual
+$R(x;\Theta)$.  Standard collocation selects $\Theta$ so the residual vanishes
+at many grid points.  Taylor projection selects it so the residual and its
+derivatives vanish at one chosen point $x_0$:
+\begin{equation}
+ R(x_0;\Theta)=0,\quad
+ D_xR(x_0;\Theta)=0,\quad\ldots\quad,
+ D_x^qR(x_0;\Theta)=0.                              \label{eq:taylor_projection_conditions}
+\end{equation}
+All coefficients are solved together by a sparse Newton or least-squares
+system.  The method resembles perturbation, but $x_0$ can be an arbitrary
+admissible state and actual volatility need not be switched off.  Levintal
+interprets the construction as a projection whose directions are the Dirac
+delta at $x_0$ and its derivatives, and proves convergence to the local Taylor
+series under regularity and derivative-decay conditions
+\citep{levintal2018taylor}.
+
+This yields the most direct bridge between local and global methods in the
+perturbation literature.  One local solution remains local.  But local
+solutions can be recomputed at several strategically chosen centers.  The
+paper explicitly notes that a globally accurate policy would require multiple
+local solutions over the state space; equation
+\eqref{eq:taylor_projection_conditions} alone cannot provide global accuracy.
+
+Taylor projection also clarifies what a residual jet is.  A coefficient jet
+from ordinary perturbation differentiates equilibrium at a fixed canonical
+center.  A residual jet evaluates $R,D_xR,\ldots$ at the point being checked.
+Taylor projection uses such a jet to solve a new local polynomial.  A neural
+residual-jet diagnostic only tests the network there.  These are not the same
+operation.
+
+The cost shifts from grid size to high-order differentiation and a sparse
+nonlinear solve.  A good initial guess remains important, and occasionally
+binding constraints violate the smoothness assumed by the stated algorithm.
+The method is therefore a plausible chart generator, not a universal solver.
+
+\section{What the current \texttt{dsge\_hmc} stack already contains}
+
+The comparison with local code must use the actual baseline, not a shorthand
+description.  At commit
+\texttt{4da47bb027d6b019d607b4c2f40af8ff8aef3d36}, the perturbation and neural
+stack already contains the following elements:
+
+\begin{enumerate}
+  \item first-order policy and transition coefficients solved with generalized
+        eigenvalue and determinacy checks;
+  \item second-order curvature tensors and stochastic steady-state shifts;
+  \item differentiable coefficient maps with adjoint/implicit derivatives over
+        structural parameters;
+  \item reason-coded parameter-row checks for nonfinite inputs and derivatives,
+        Blanchard--Kahn failure or a thin stability margin, first-order,
+        second-order, and volatility-equation residuals, and nonfinite or
+        explosive coefficients;
+  \item pruned second-order state transitions and controls in downstream SGU
+        simulation, value, and filtering paths;
+  \item supervised neural pretraining on the local value target
+        \begin{equation}
+        y^{\mathrm{teach}}(x,\vartheta)
+        =g_x(\vartheta)x
+         +\frac12G_{xx}(\vartheta)(x\otimes x)
+         +\frac12g_{\sigma\sigma}(\vartheta);       \label{eq:local_teacher_target}
+        \end{equation}
+        where the implementation's conventional $g_{\sigma\sigma}$ name
+        corresponds to the $g_{\lambda\lambda}$ shock-scale coefficient used
+        in this Part's notation;
+  \item a curriculum that uses the first-order target before enabling the full
+        second-order target in larger models;
+  \item a single-branch residual architecture of the form
+        $g=g_{\mathrm{pert}}+\Delta_\theta$;
+  \item local coefficient, equilibrium-residual, and residual-jet diagnostics;
+        and
+  \item a documented deterministic-path perturbation-jet comparator.
+\end{enumerate}
+
+The final item needs a careful status label.  Chapter 7 documents the Ajevskis-
+style deterministic path, time-varying perturbation systems, admissibility
+conditions, and neural-jet comparison.  A repository-wide source and test
+search found no executable pathwise perturbation solver.  It is therefore
+\emph{documented only}, not an implemented training source.
+
+This baseline rules out several false novelty claims.  Second order, pruning,
+supervised warm starts, a first-order curriculum, perturbation correction,
+coefficient-domain screening, residual jets, and a mathematical pathwise
+comparator cannot be proposed as if the code lacks them.  The missing frontier
+is a source-faithful way to create and select more than one admissible local
+chart, then use equilibrium residuals to correct rather than merely imitate
+those charts.
+
+\begin{boundary}
+Code inspection establishes what the repository computes or documents.  It
+does not certify that thresholds, curricula, coefficients, or downstream
+policies are accurate for a particular model.  No solver, training, GPU,
+filter, likelihood, or HMC run was performed for this survey.
+\end{boundary}
+
+\section{From one teacher to a perturbation atlas}
+
+\subsection{Why a single wider polynomial is the wrong abstraction}
+
+The literature does not offer one operation that turns perturbation into a
+global method.  It offers several ways to build better local objects:
+
+\begin{itemize}
+  \item a safer basis can control polynomial tails;
+  \item a risky steady state can reduce a risk-induced center error;
+  \item a deterministic path can anchor an off-steady-state transition;
+  \item separate local systems can represent regimes;
+  \item distributional directions can preserve high-dimensional structure; and
+  \item Taylor projection can recompute a residual-consistent polynomial at an
+        arbitrary smooth center.
+\end{itemize}
+
+These are charts in the mathematical sense: local descriptions with stated
+domains.  The natural synthesis is therefore not one very high-order polynomial
+but an atlas of locally admissible policies.
+
+Let $P_k(s,\vartheta)$ denote chart $k$.  Its center may be a deterministic or
+risky steady state, a point on a deterministic path, or a smooth regime-specific
+anchor.  Let $\Delta_k$ be a neural correction, and let $g_{\mathrm{free}}$ be a
+neural policy used where no perturbation chart is admissible.  A candidate
+combined policy is
+\begin{equation}
+ g(s,\vartheta)
+ =\sum_{k=1}^{K}\omega_k(s,\vartheta)
+       \left[P_k(s,\vartheta)+\Delta_k(s,\vartheta)\right]
+  +\omega_0(s,\vartheta)g_{\mathrm{free}}(s,\vartheta),
+ \qquad
+ \sum_{k=0}^{K}\omega_k=1.                         \label{eq:perturbation_atlas}
+\end{equation}
+
+Equation \eqref{eq:perturbation_atlas} is a proposal derived from the comparison
+of literatures.  No inspected paper establishes it as a convergent or superior
+economic solution method.
+
+\subsection{Chart admission must be independent of teacher agreement}
+
+A gate that selects the chart closest to the network would be circular.  The
+network and teacher could agree because they share the same error.  Admission
+must use information tied to the equilibrium and the chart construction:
+
+\begin{enumerate}
+  \item \emph{center and distance}: is the state inside a predeclared scaled
+        neighborhood or path tube?
+  \item \emph{coefficient conditioning}: did determinacy, derivative systems,
+        and numerical residual checks pass?
+  \item \emph{feasibility and regime}: does the chart respect bounds,
+        complementarity, and expected regime duration?
+  \item \emph{remainder evidence}: are omitted Taylor terms or differences
+        between adjacent orders controlled enough to nominate the chart?
+  \item \emph{fresh equilibrium residual}: when the chart is substituted into
+        the original equations with fresh integration draws, is its residual
+        below a threshold fixed without looking at the neural candidate?
+\end{enumerate}
+
+Distance alone is insufficient because a kink or indeterminate derivative can
+sit arbitrarily close to the center.  A coefficient-domain classifier alone is
+also insufficient because it screens parameter rows and local coefficient
+systems, not every state where the polynomial is evaluated.
+
+Hard gating is appropriate when regimes cannot be blended without violating an
+inequality.  Smooth weights may be appropriate for overlapping smooth charts,
+but their weighted average must itself be checked: equilibrium is nonlinear,
+so a convex combination of two low-residual policies need not have a low
+residual.
+
+\subsection{Correct the economic residual, not just the teacher label}
+
+Near an admissible chart, the network can learn a smaller function
+$\Delta_k=g-P_k$ rather than the entire policy.  The chart supplies a coordinate
+system and local shape.  The correction should be trained primarily through
+the original equilibrium residual, with teacher supervision used as a warm
+start or local regularizer.  Otherwise the network is rewarded for copying
+precisely where the teacher is wrong.
+
+A useful local objective has the schematic form
+\begin{equation}
+ \mathcal L_k
+ =\E_{s\sim\mu_k}
+   \left[\|r(s;P_k+\Delta_k)\|_{W_r}^2
+   +\lambda_k(s)\|\Delta_k(s)\|_{W_g}^2\right],     \label{eq:chart_correction_loss}
+\end{equation}
+where $\lambda_k(s)$ is large only where independent diagnostics support the
+chart.  It must decrease, not increase, as chart evidence weakens.  If no chart
+passes, $g_{\mathrm{free}}$ learns from equilibrium equations and feasibility
+conditions without a perturbation label.
+
+Derivative targets can be useful at the center because perturbation supplies a
+coherent jet.  They should not be extended across the full training domain by
+evaluating the same polynomial repeatedly.  Away from the center, a fresh
+residual jet or a newly solved Taylor-projection/pathwise chart is the relevant
+object.
+
+\subsection{Choose new charts where current evidence fails}
+
+An atlas does not require a dense grid of centers.  Begin with the current
+steady-state chart and evaluate fresh residuals on a mixed domain.  Candidate
+new centers are states where at least one of three events occurs:
+
+\begin{enumerate}
+  \item the current chart becomes inadmissible or its residual rises;
+  \item the neural correction becomes large or strongly curved; or
+  \item a scientifically important boundary, regime, or transition is poorly
+        covered by sampled states.
+\end{enumerate}
+
+At such a state, the next chart type is chosen by the diagnosed failure.  A
+risk-induced center displacement suggests a risky steady state.  A transition
+suggests a deterministic-path expansion.  A smooth arbitrary point suggests
+Taylor projection.  A kink suggests a regime-specific method rather than a
+higher Taylor order.  Explosive polynomial tails suggest a transformed basis,
+but only after confirming that the underlying local coefficients are useful.
+
+This is adaptive domain construction in the spirit of projection, but the
+local approximants carry derivative structure.  Residuals choose where more
+information is needed; they do not automatically prove that a newly fitted
+chart is correct.
+
+\section{A fair future comparison}
+
+The proposed atlas changes several things at once.  A future experiment would
+be uninterpretable if it compared the full construction only with a weak
+first-order baseline.  The minimum ladder is:
+
+\begin{enumerate}
+  \item first-order perturbation about one deterministic steady state;
+  \item the current second-order, pruned, domain-screened teacher and neural
+        warm start;
+  \item the same teacher with higher order or a safer basis, one change at a
+        time;
+  \item one residual-selected pathwise or Taylor-projection chart;
+  \item several hard-switched local charts without neural correction;
+  \item a smooth atlas only where chart overlap is mathematically admissible;
+  \item the gated atlas with residual corrections; and
+  \item an unconstrained neural solver trained on the same states, residual
+        evaluations, optimizer budget, and random seeds.
+\end{enumerate}
+
+The primary criterion is not teacher loss.  On declared state and parameter
+strata, the candidate must improve fresh, accurately integrated equilibrium
+residuals and policy or value error against an independent accurate reference
+where one is tractable.  Feasibility, regime consistency, nonfinite values,
+determinacy, and downstream numerical validity are veto diagnostics.  Runtime,
+coefficient agreement, chart count, correction size, and training loss explain
+the result but cannot promote it alone.
+
+The comparison must also distinguish nomination from ranking.  With few seeds
+or short runs, observed differences are descriptive.  A claim that one
+stochastic training design is better requires predeclared uncertainty analysis.
+Even a passing atlas would establish accuracy only over its tested domain and
+models.  It would not make perturbation or the neural policy globally correct
+by definition.
+
+\begin{takeaway}
+The literature supports a concrete research direction: use perturbation as a
+set of reason-coded local coordinate systems, learn equilibrium-residual
+corrections, and leave a free neural branch where no chart is trustworthy.  It
+does not support calling that construction a global solution before independent
+broad-domain validation.
+\end{takeaway}
+
+\section{What this perturbation literature changes}
+
+We can now answer the question that opened the Part.  Perturbation can provide
+better neural training in four increasingly ambitious ways.
+
+First, its local coefficients provide a disciplined warm start: a level, slope,
+curvature, and risk correction tied to differentiated equilibrium equations.
+The current code already uses this idea.
+
+Second, stable recursion and safer bases can prevent a locally useful teacher
+from generating pathological training labels.  Stability remains a screen,
+not evidence of global accuracy.
+
+Third, risky centers, deterministic paths, regimes, distributional directions,
+and Taylor projection can place new local information where one steady-state
+Taylor rule is weak.  Each construction has its own admissibility conditions
+and its own residual check.
+
+Fourth, a neural residual correction can connect those local charts and cover
+regions in which none is admissible.  This final step is the survey's synthesis,
+not a result already proved in the perturbation literature.
+
+The remaining Parts return to the Maliar method and its neural competitors with
+a sharper baseline.  The relevant contrast is no longer ``local perturbation
+versus global neural network.''  It is between different ways of combining
+local structure, broad state coverage, equilibrium enforcement, and independent
+validation.

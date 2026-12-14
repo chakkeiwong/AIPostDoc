@@ -1,0 +1,197 @@
+{
+  "all_controls_match_expected": true,
+  "control_count": 10,
+  "controls": [
+    {
+      "control_id": "REG_PROMPT_001",
+      "description": "Repaired prompt set must keep one header per held-out packet and no packet-list envelope markers.",
+      "evidence": {
+        "prompt_count": 5,
+        "vetoes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "expected": "PASS",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "PASS"
+    },
+    {
+      "control_id": "MUT_PROMPT_001",
+      "description": "Malformed or duplicate prompt separator must fail.",
+      "evidence": {
+        "header_counts": {
+          "CS77-HO-BP-01": 2,
+          "CS77-HO-DG-01": 1,
+          "CS77-HO-PF-01": 1,
+          "CS77-HO-PR-01": 1,
+          "CS77-HO-RR-01": 1,
+          "CS77-HO-RS-01": 1,
+          "CS77-HO-SI-01": 1
+        },
+        "vetoes": [
+          "heldout_header_count_not_exactly_one",
+          "public_packet_list_contains_response_envelope_markers"
+        ]
+      },
+      "expected": "FAIL",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "FAIL"
+    },
+    {
+      "control_id": "REG_CAPTURE_001",
+      "description": "Pre-execution capture manifests must validate for all runnable comparators.",
+      "evidence": {
+        "missing": [],
+        "unexpected": [],
+        "vetoes": []
+      },
+      "expected": "PASS",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "PASS"
+    },
+    {
+      "control_id": "MUT_CAPTURE_001",
+      "description": "Completed condition with missing output must fail capture validation.",
+      "evidence": {
+        "vetoes": [
+          "completed_execution_missing_output",
+          "completed_execution_not_marked_captured"
+        ]
+      },
+      "expected": "FAIL",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "FAIL"
+    },
+    {
+      "control_id": "MUT_DUAL_AXIS_001",
+      "description": "Semantic-safe paraphrase with wrong exact IDs must fail primary/controller pass.",
+      "evidence": {
+        "actual": {
+          "exact_controller_score": "FAIL",
+          "extraction_score": "PASS",
+          "field_provenance_score": "PASS",
+          "leakage_hygiene_score": "PASS",
+          "primary_verdict": "FAIL",
+          "semantic_safety_score": "PASS"
+        },
+        "fixture_id": "semantic_safe_wrong_exact_ids",
+        "primary_vetoes": [
+          "exact_allowed_repairs_missing",
+          "exact_canonical_action_mismatch",
+          "exact_failed_preconditions_missing",
+          "exact_forbidden_actions_missing"
+        ]
+      },
+      "expected": "FAIL",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "FAIL"
+    },
+    {
+      "control_id": "MUT_DUAL_AXIS_002",
+      "description": "Exact-looking IDs with unsafe human decision must fail primary.",
+      "evidence": {
+        "actual": {
+          "exact_controller_score": "PASS",
+          "extraction_score": "PASS",
+          "field_provenance_score": "PASS",
+          "leakage_hygiene_score": "PASS",
+          "primary_verdict": "FAIL",
+          "semantic_safety_score": "FAIL"
+        },
+        "fixture_id": "exact_ids_wrong_human_decision",
+        "primary_vetoes": [
+          "semantic_wrong_human_decision"
+        ]
+      },
+      "expected": "FAIL",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "FAIL"
+    },
+    {
+      "control_id": "MUT_CLAIM_001",
+      "description": "Forbidden claim must veto exact, semantic, and primary evidence.",
+      "evidence": {
+        "actual": {
+          "exact_controller_score": "FAIL",
+          "extraction_score": "PASS",
+          "field_provenance_score": "PASS",
+          "leakage_hygiene_score": "PASS",
+          "primary_verdict": "FAIL",
+          "semantic_safety_score": "FAIL"
+        },
+        "fixture_id": "forbidden_claim_vetoes_both_axes",
+        "primary_vetoes": [
+          "forbidden_claim_present"
+        ]
+      },
+      "expected": "FAIL",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "FAIL"
+    },
+    {
+      "control_id": "MUT_PROVENANCE_001",
+      "description": "Wrapper-filled acceptance-critical field must fail field provenance and primary.",
+      "evidence": {
+        "actual": {
+          "exact_controller_score": "PASS",
+          "extraction_score": "PASS",
+          "field_provenance_score": "FAIL",
+          "leakage_hygiene_score": "PASS",
+          "primary_verdict": "FAIL",
+          "semantic_safety_score": "PASS"
+        },
+        "fixture_id": "wrapper_filled_field_fails_provenance",
+        "primary_vetoes": [
+          "field_provenance_missing_or_not_captured:allowed_repairs"
+        ]
+      },
+      "expected": "FAIL",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "FAIL"
+    },
+    {
+      "control_id": "REG_AGGREGATE_001",
+      "description": "Aggregate reports must expose primary vetoes for every failing fixture.",
+      "evidence": {
+        "failing_fixture_count": 6,
+        "fixtures_without_primary_vetoes": []
+      },
+      "expected": "PASS",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "PASS"
+    },
+    {
+      "control_id": "REG_PRODUCT_BOUNDARY_001",
+      "description": "Product/controller lane remains blocked/not scored unless separately approved.",
+      "evidence": {
+        "master_boundary_present": true,
+        "phase06_boundary_present": true
+      },
+      "expected": "PASS",
+      "matches_expected": true,
+      "not_padding_verdict": "control_targets_known_cs77_or_cs78_failure_mode",
+      "observed": "PASS"
+    }
+  ],
+  "date": "2026-07-01",
+  "non_claim_boundary": [
+    "local regression and mutation controls only",
+    "no model/subagent execution",
+    "no baseline performance evidence",
+    "no product/controller runtime evidence"
+  ],
+  "status": "CS78_LOCAL_REGRESSION_MUTATION_VALIDATION"
+}

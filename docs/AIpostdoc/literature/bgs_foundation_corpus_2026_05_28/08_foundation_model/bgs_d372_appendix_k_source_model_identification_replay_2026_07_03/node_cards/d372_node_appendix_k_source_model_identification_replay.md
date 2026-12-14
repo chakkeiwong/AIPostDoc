@@ -1,0 +1,5 @@
+# D372 Node: Appendix K Source/Model Identification Replay
+
+Route: `ridge_supported_source_model_audit_next`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d372_appendix_k_source_model_identification_replay_2026_07_03/run/d372_appendix_k_source_model_identification_replay_result.json`.

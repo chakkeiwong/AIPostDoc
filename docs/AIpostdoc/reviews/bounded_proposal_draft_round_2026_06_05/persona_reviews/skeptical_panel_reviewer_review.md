@@ -1,0 +1,17 @@
+VERDICT: PASS
+
+| test | answer |
+| --- | --- |
+| Retell Test: what is this artifact about, in plain language? | It proposes a small control loop for AI research work: when an artifact is weak, the system should block it, force repair of that same artifact, save the exact next step, and resume from there later instead of drifting into unrelated but plausible work. |
+| Who is the intended reader/user? | A skeptical PI, builder, or funder deciding whether this narrow one-week slice is worth further review and possible buildout. |
+| Decision Test: what decision is the artifact asking the reader to make? | Whether this bounded first-slice proposal is clear and concrete enough to advance to a separate persuasive reader-pull review. |
+| Page-Proportion Test: how many pages/screens, how many carry the actual argument, where does patience run out? | Roughly one screen/page. Most of it carries the argument. Patience starts to run out at the fixture summary because the reader is told the weak/repaired opening worked, but does not get to see the actual before/after text. |
+| Two-Minute Memory Test: what do you remember after reading? | AI agents drift into busywork; this proposal wants a guardrail that blocks weak artifacts, requires same-artifact repair, and preserves a resume frontier. One bounded fixture was observed, and the ask is only to advance to a stronger review, not to approve a product. |
+| Confusion Ledger: first confusing page/paragraph and repeated confusions | First confusion appears in the fixture terminology: “objective contract,” “same-artifact repair,” and especially “resume frontier” are intelligible in context but still feel house-defined rather than plainly demonstrated. Repeated confusion: the artifact summarizes the fixture rather than showing the actual weak opening and repaired opening side by side. |
+| No-Rescue Rule: did you need outside context, source files, repo history, or governance claims? | No. The artifact is self-contained enough to understand the ask and the claimed evidence. |
+| Common-Sense Veto: what ordinary reader expectation fails, if any? | The main ordinary-reader expectation that fails is “show me the thing.” A skeptical reader naturally wants the actual weak opening and repaired opening, not only a narrated verdict table. |
+| Approval Decision: what approval decision is requested? | Advance this narrow Workbench proposal to a persuasive reader-pull review. |
+| Strongest Objection: what is the strongest reason to reject? | The evidence is still one level too summarized: it reports that the fixture blocked, repaired, and resumed correctly, but does not visibly demonstrate the weak artifact and repaired artifact themselves, so the reader cannot fully test whether the claimed proof is substantive or just well-described. |
+| Reader-Pull Note: is the artifact merely understandable, or does it also seem worth continuing to a persuasive-proposal review? | It is understandable and worth continuing to a persuasive-proposal review, but only narrowly. It clears the threshold for “this may be worth hearing out,” not for “this is already convincing.” |
+
+This passes because the ask is bounded, the non-claims are disciplined, and the reader can understand the proposed mechanism and next-step decision without outside rescue. It should advance, but the next review should demand a concrete before/after exhibit rather than another summarized account.

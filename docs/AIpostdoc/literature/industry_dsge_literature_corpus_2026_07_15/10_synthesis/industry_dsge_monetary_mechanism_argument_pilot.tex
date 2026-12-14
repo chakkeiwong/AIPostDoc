@@ -1,0 +1,604 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=ochre,urlcolor=navy]{hyperref}
+
+\definecolor{ink}{HTML}{18252D}
+\definecolor{navy}{HTML}{183B56}
+\definecolor{ochre}{HTML}{A85F17}
+\definecolor{moss}{HTML}{4D6B55}
+\definecolor{paper}{HTML}{F4F0E7}
+\definecolor{mist}{HTML}{E7EEF0}
+\definecolor{rose}{HTML}{F2E3DE}
+\color{ink}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.58em}
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.2em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=0.25em,topsep=0.25em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newtcolorbox{frontierbox}{colback=paper,colframe=ochre,boxrule=0.8pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newtcolorbox{findingbox}{colback=mist,colframe=navy,boxrule=0.8pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newtcolorbox{vetobox}{colback=rose,colframe=ochre,boxrule=0.8pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+
+\newcommand{\BCRM}{Bouakez--Cardia--Ruge-Murcia}
+\newcommand{\NS}{Nakamura--Steinsson}
+\newcommand{\Rubbo}{Rubbo}
+\newcommand{\PSW}{Pasten--Schoenle--Weber}
+\newcommand{\FSW}{Foerster--Sarte--Watson}
+\newcommand{\BF}{Baqaee--Farhi}
+\newcommand{\BHK}{Barsky--House--Kimball}
+\newcommand{\CM}{Cantelmo--Melina}
+
+\title{\vspace{-2em}\textbf{What Makes Industries Respond Differently to Monetary Policy?}\\[0.35em]
+\large An argument-first reading of the industry-DSGE literature}
+\author{Industry-DSGE literature program}
+\date{18 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{frontierbox}
+\textbf{The question before the literature.}
+When a monetary-policy disturbance moves industries by different amounts, what
+part of that dispersion is due to nominal rigidity, what part is transmitted by
+production networks, and what part reflects real adjustment margins such as
+durability and labor mobility? The literature does not answer this by adding
+more sectors to a representative model. It answers it by changing the shock,
+the industry object, the equilibrium closure, and the observable response at
+the same time. This chapter follows that sequence and ends with the smallest
+research design that could separate the mechanisms.
+\end{frontierbox}
+
+\begin{abstract}
+Industry responses are scientifically useful only if their differences reveal
+something about the disturbance and its transmission. A common movement in
+industry output is not automatically an aggregate shock: a sector-specific
+shock can travel through an input network and create comovement. Conversely,
+an integrated multisector monetary model can generate large sectoral impulse
+responses while leaving aggregate dynamics nearly unchanged. The next question
+is therefore not whether heterogeneity exists, but which mechanism generates it.
+
+The reading proceeds through eight technically inspected source units. A dynamic
+real-network model first separates common innovation from propagated sector
+shocks. A multisector monetary DSGE then adds capital, materials, and nominal
+adjustment. Micro-calibrated state-dependent pricing shows why mean frequency
+is a weak comparator. A durable-goods model supplies a wrong-sign veto. Network
+Phillips curves and rigidity-adjusted centrality show that nominal and network
+mechanisms interact. Sectoral labor mobility adds a real reallocation margin.
+Finally, a supply-demand framework states what response objects could
+discriminate the mechanisms. The resulting research frontier is a nested
+industry monetary-shock design, not a selected or build-ready benchmark.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{The puzzle is not heterogeneity; it is interpretation}
+
+Suppose a central-bank tightening lowers output in one industry by two percent,
+in another by one percent, and barely moves a third. The cross-sectional pattern
+looks informative. It is not yet a mechanism. The first industry may be a
+sticky-price producer that adjusts quantity; it may be a supplier whose price
+wedge propagates through customers; or it may have a durable stock and a slow
+labor reallocation margin. The same observed ranking can therefore be generated
+by different structural stories.
+
+This is why a one-sector impulse response is insufficient for the present
+question. Aggregation can hide the very relative prices, factor movements, and
+supplier exposures that distinguish the mechanisms. But disaggregation alone is
+not enough either. If the shock is not identified, if gross output is confused
+with value added, or if the production network is treated as causal exposure
+when it is an equilibrium object, the industry panel only produces a more
+detailed ambiguity.
+
+The chapter keeps three candidate explanations live:
+
+\begin{enumerate}
+\item \textbf{Nominal adjustment.} Price or wage rigidity makes some industries
+absorb a demand disturbance through quantities and makes their marginal-cost
+wedges matter for other industries.
+\item \textbf{Network propagation.} Supplier and customer linkages transmit
+prices, demand, and productivity shocks, changing both the magnitude and sign of
+industry responses.
+\item \textbf{Real adjustment.} Durable stocks, capital adjustment, and labor
+mobility determine how quickly an industry can reallocate quantities and how
+large a relative-price movement is required.
+\end{enumerate}
+
+The mechanisms may coexist. The scientific task is to construct nested
+comparators that identify their marginal contribution rather than to declare one
+mechanism the winner from a single cross-sectional coefficient.
+
+\section{First turn: common movement is not a common shock}
+
+The first necessary distinction comes from \FSW{}'s study of 117 U.S.
+industrial-production series matched to input-output tables
+\citep{fsw2008}. A statistical factor model begins with
+
+\begin{equation}
+X_t = \Lambda F_t + u_t,
+\label{eq:fsw-factor}
+\end{equation}
+
+where $X_t$ is the vector of industry growth rates, $F_t$ is a low-dimensional
+common factor, and $u_t$ is the residual. Equation \eqref{eq:fsw-factor} is a
+statistical representation: it measures common covariance, but does not say
+whether the common movement came from a common primitive shock.
+
+Why can the distinction matter? In \FSW{}'s multisector production system,
+industry $j$ combines capital, labor, and intermediate inputs from suppliers
+$i$. In the notation used by the source, the supplier-by-user matrix determines
+which industry sales enter another industry's production recipe. A sector shock
+can therefore generate correlated growth even when the primitive sector shocks
+are uncorrelated.
+
+The source's dynamic approximation makes the propagation step explicit:
+
+\begin{equation}
+X_t = \Phi X_{t-1} + \Pi\varepsilon_t + \Xi\varepsilon_{t-1}.
+\label{eq:fsw-dynamics}
+\end{equation}
+
+Here $\varepsilon_t$ is the vector of primitive productivity innovations, while
+$\Phi$, $\Pi$, and $\Xi$ depend on capital, labor, preferences, depreciation,
+and the input-output structure. The role of equation \eqref{eq:fsw-dynamics}
+is not to provide a ready-to-run model: the generalized solution appendix and
+author code were not recovered. Its role is conceptual and inferential. The
+observed covariance of $X_t$ is a mixture of primitive shocks and the dynamic
+map that carries them across industries.
+
+\FSW{} then imposes the structural decomposition in
+equation~\eqref{eq:fsw-structural},
+
+\begin{equation}
+\varepsilon_t = \Lambda_s S_t + v_t,
+\qquad
+\operatorname{Cov}(v_t)=\Sigma_v\text{ diagonal},
+\label{eq:fsw-structural}
+\end{equation}
+
+and filters the observed data using the calibrated transition system before
+re-estimating common factors. Under its benchmark, structural aggregate shocks
+explain 69 percent of post-1984 aggregate industrial-production variance,
+rather than the 87 percent attributed to raw statistical factors. The gap is
+the empirical importance of propagation for interpretation.
+
+The result is conditional. Changing quarterly depreciation moves the reported
+post-1984 aggregate-shock share to roughly 30 percent. The source's “aggregate
+shock” is a pervasive productivity innovation inside this model, not an
+identified monetary-policy shock. The first literature lesson is therefore a
+design requirement:
+
+\begin{findingbox}
+\textbf{A response vector cannot identify a mechanism until the shock and the
+propagation system are specified together.} A factor, a network simulation, or
+an industry ranking alone is not a causal monetary-transmission object.
+\end{findingbox}
+
+This turn is necessary because every later monetary model uses an industry
+pattern as evidence. Without it, a larger model can simply convert propagated
+covariance into a more elaborate causal story.
+
+\section{Second turn: one monetary model can be heterogeneous and aggregate-equivalent}
+
+\BCRM{} adds nominal policy to the multisector structure
+\citep{bcrm2009}. Each sector combines capital, differentiated labor, a
+supplier-weighted material bundle, and a sector-specific investment bundle.
+The production block can be represented schematically by
+equation~\eqref{eq:bcrm-production}:
+
+\begin{equation}
+y_{jt}=k_{jt}^{\alpha_j}(z_t n_{jt})^{\nu_j}H_{jt}^{\gamma_j},
+\qquad
+\alpha_j+\nu_j+\gamma_j=1,
+\label{eq:bcrm-production}
+\end{equation}
+
+where $H_{jt}$ is the material composite. The material and investment shares
+come from different input-output accounting objects. That distinction matters:
+the Use Table disciplines intermediate purchases, while the Capital Flow Table
+disciplines investment-goods purchases. A model that uses one matrix for both
+silently changes the propagation mechanism.
+
+The nominal wedge is sector-specific. \BCRM{} uses Rotemberg price adjustment
+costs on sales, including final, investment, and material transactions. A
+sticky sector therefore affects customers through both its own price and the
+prices of inputs entering other sectors. Sectoral labor and capital can move,
+but only subject to finite substitution and adjustment costs.
+
+The source's monetary experiment produces large differences in composition:
+construction and durable manufacturing respond most on impact, services respond
+more persistently, and other sectors move through material and investment demand.
+Yet the multisector and symmetric models have similar aggregate volatility,
+persistence, and monetary impulse responses. This is not a contradiction. It
+means that industry detail can be valuable for mechanism and policy incidence
+even when it adds little aggregate forecasting content.
+
+The source also supplies a necessary warning. The estimated model fails the
+overidentifying restriction test, has poor hours and wage dynamics, and does not
+produce a conventional liquidity effect. Its price-adjustment coefficients are
+structural parameters conditional on the full model and moment set, not direct
+price-duration measurements. The source establishes a candidate architecture,
+not an accepted empirical benchmark.
+
+The unresolved question after \BCRM{} is precise: if nominal heterogeneity is
+the explanation, which feature of price adjustment matters, and how can it be
+distinguished from the input and real-adjustment margins that the model also
+contains?
+
+\section{Third turn: the average price-change frequency is not the mechanism}
+
+\NS{} answer that question with a micro-calibrated, state-dependent pricing
+model \citep{ns2010}. Firms differ in the frequency and size of price changes,
+and intermediate inputs make desired prices depend on other firms' prices. The
+model's central lesson is not a single number; it is that the mapping from
+frequency to non-neutrality depends on the state-selection process.
+
+With a menu cost, the firms furthest from their desired price are selected to
+adjust. Two sectors with the same average frequency can therefore have
+different output effects if one reaches that frequency through large menu costs
+and the other through larger idiosyncratic shocks. The relevant calibration must
+match both frequency and absolute size.
+
+The intermediate-input experiment changes the qualitative response as well as
+the variance. Without inputs, sticky-price sectors can expand while flexible
+sectors contract as expenditure shifts. With inputs, desired prices become
+mutually dependent and the sectoral responses move closer together. The network
+therefore changes signs and comovement, not just an aggregate multiplier.
+
+The paper's famous amplification is also comparator-dependent. Relative to a
+single sector calibrated to the mean frequency, a 14-sector model produces about
+three times as much real value-added variance. A single-sector model calibrated
+to the median frequency is already close to the multisector result. The
+scientific implication is direct:
+
+\begin{vetobox}
+\textbf{Veto against a frequency-only test.} A mean rigidity statistic cannot
+serve as the representative-sector comparator when the frequency distribution
+is skewed and state-dependent selection is part of the mechanism.
+\end{vetobox}
+
+\NS{} therefore changes the research question from “are prices sticky?” to
+“which state-dependent pricing and input-cost objects generate the observed
+industry response, relative to which distribution-preserving comparator?” That
+question cannot be answered from \BCRM{}'s aggregate fit.
+
+\section{Fourth turn: durability can reverse the sign}
+
+The nominal story encounters a sharp diagnostic in \BHK{}'s durable-goods
+analysis \citep{bhk2007}. A durable is a stock, while purchases are a flow, as
+shown in equation~\eqref{eq:bhk-stock}:
+
+\begin{equation}
+D_{t+1}=(1-\delta)D_t+I_{Dt}.
+\label{eq:bhk-stock}
+\end{equation}
+
+The household values the service flow from the stock. When $\delta$ is small,
+current purchases are a small adjustment to a large stock, and the shadow value
+of a durable can move differently from the marginal value of nondurable
+consumption. Under the source's polar flexible-price, mobile-factor benchmark,
+a temporary marginal-cost movement can make flexible-price durable output fall
+while aggregate employment rises. The sign is a model veto, not an empirical
+estimate.
+
+Why is a sign veto more useful than another fit statistic? A model can match
+aggregate volatility while predicting the wrong relative response. If the
+project later claims that a flexible-price durable expands after a contraction,
+it must add a mechanism capable of repairing the source's sign: sector-specific
+labor, demand or production complementarity, credit constraints, sticky wages,
+or another explicitly modeled margin. Merely adding more input linkages is not
+the repair.
+
+Durability also changes the meaning of “industry output.” A durable purchase,
+the durable stock, and a service flow are different observables. Comparing one
+paper's purchase response with another paper's value-added response can create a
+sign disagreement that is purely an accounting mismatch.
+
+\section{Fifth turn: networks and rigidity interact}
+
+\PSW{} return to detailed industry networks and heterogeneous price rigidity
+\citep{psw2017}. Their effective centrality weights suppliers by the price
+responsiveness of customer industries. A physically central supplier is not
+necessarily central for a monetary or nominal transmission question: a long
+chain of flexible customers can attenuate a price wedge, while a smaller network
+position connected to rigid customers can carry a larger effective response.
+
+Their analytical and calibrated comparisons establish three separate objects:
+
+\begin{enumerate}
+\item physical network size and input shares;
+\item nominal rigidity, including its cross-industry distribution; and
+\item the dynamic impulse-response norm produced by the policy rule and the
+full equilibrium system.
+\end{enumerate}
+
+The source's 341-sector calibration is informative precisely because it keeps
+these objects separate. Its mean-frequency homogeneous Calvo comparator is not
+the only possible aggregate benchmark, and its manufacturing shock exercise is
+not an identified monetary shock. The paper therefore complements \NS{} rather
+than replacing it: \NS{} makes state-dependent price adjustment central, while
+\PSW{} shows that the same nominal margin changes the effective network map.
+
+This interaction creates a useful non-nesting warning. A regression of industry
+responses on input centrality and estimated rigidity cannot be read as two
+independent causal coefficients if rigidity changes the economically relevant
+centrality itself. The later model must either derive the interaction or state
+that the coefficients are descriptive conditional correlations.
+
+\section{Sixth turn: the network changes the policy object}
+
+\Rubbo{} makes the previous interaction explicit in a network New Keynesian
+model \citep{rubbo2023}. The source uses a user-by-supplier input matrix and a
+Leontief inverse. In a compact notation, the network-adjusted sectoral Phillips
+system has the form
+
+\begin{equation}
+\boldsymbol{\pi}_t
+=\beta\mathbb{E}_t\boldsymbol{\pi}_{t+1}
++\mathcal{K}\,\boldsymbol{mc}_t
++\mathcal{R}\,\boldsymbol{\pi}_{t-1},
+\label{eq:rubbo-vector-pc}
+\end{equation}
+
+where the matrices $\mathcal{K}$ and $\mathcal{R}$ combine sectoral rigidity,
+input-network exposure, and the price-adjustment transformation. Equation
+\eqref{eq:rubbo-vector-pc} is a source-grounded notation-preserving summary of
+the vector Phillips-curve block, not a claim that all sources share Rubbo's
+exact notation or timing.
+
+The policy implication is more important than the matrix label. There is no
+unique aggregate inflation object until the researcher chooses how sectoral
+prices, wages, sales weights, and rigidity enter the index. A CPI, a PPI, a wage
+index, and Rubbo's divine-coincidence index answer different questions. A policy
+rule that stabilizes one can leave another distorted.
+
+\Rubbo{} therefore changes the response target. “Industry response to monetary
+policy” must name the price object and the policy loss, not only output. The
+network can flatten sectoral Phillips curves, transmit productivity wedges, and
+alter the policy-relevant inflation index. This is an equilibrium and welfare
+claim within a mobile-labor, Calvo, efficient-steady-state environment; it is
+not a universal empirical aggregation rule.
+
+\section{Seventh turn: labor mobility is part of the estimand}
+
+\CM{} isolate a real adjustment margin that is easy to hide in an aggregate
+model: the elasticity of labor reallocation across sectors
+\citep{cm2023}. In their two-sector environment, relative labor supply maps
+relative hours into relative wages. The source's equation (27), after combining
+the labor-supply and sectoral pricing equations under equal nominal parameters,
+can be written as equation~\eqref{eq:cm-relative-price}. To keep this chapter's
+notation readable, the source's coefficient symbols are renamed locally as
+$\varpi_1$ and $\varpi_2$; the renaming changes no economic content:
+
+\begin{equation}
+\begin{aligned}
+\widehat Q_t
+={}& \frac{\varpi_1}{\lambda}
+      \bigl(\widehat N_t^D-\widehat N_t^C\bigr)
+      -\varpi_1\bigl(\widehat e_t^{A,D}-\widehat e_t^{A,C}\bigr) \\
+   &+\varpi_2\beta\mathbb{E}_t
+      \bigl[\widehat\Pi_{t+1}^D-\widehat\Pi_{t+1}^C\bigr]
+      +\varpi_2\widehat Q_{t-1},
+      \\[-0.2em]
+\varpi_1={}&\frac{1-\epsilon}{\vartheta+1-\epsilon},
+\qquad
+\varpi_2=\frac{\vartheta}{\vartheta+1-\epsilon}.
+\end{aligned}
+\label{eq:cm-relative-price}
+\end{equation}
+
+Here $Q_t$ is the durable-to-nondurable relative price, $N^D$ and $N^C$ are
+sectoral hours, $e^{A,j}$ are sectoral productivity terms, and $\Pi^j$ are
+sectoral inflation rates. The source's comparative static is transparent:
+as $\lambda\to\infty$, the current relative-hours term vanishes; lower
+mobility makes a given asymmetric reallocation generate a larger relative-price
+movement. The display is a source equation, not an empirical industry equation.
+
+This matters because an aggregate monetary shock can induce broad comovement
+and conceal mobility. Asymmetric sectoral shocks expose it. A model that compares
+sectoral responses without specifying whether labor is mobile, segmented, or
+subject to a CES reallocation cost is changing the estimand while appearing to
+change only a calibration.
+
+\CM{}'s welfare results are also easy to misread. The reported “10 percent” is
+a proportional increase in a small Ramsey-relative consumption-equivalent loss,
+not a ten-percent permanent consumption loss. The source is a normative,
+two-sector, model-identified exercise, not evidence that one industry monetary
+shock has been causally identified. Its contribution is to force mobility into
+the mechanism comparison.
+
+\section{Eighth turn: quantity responses do not classify the shock}
+
+\BF{} provide the final bridge from model mechanisms to empirical design
+\citep{bf2022}. Their supply-demand framework distinguishes a shock to feasible
+production from a shock to expenditure at fixed prices and income. The local
+Hulten-style identity in equation~\eqref{eq:bf-hulten} maps primitive
+productivity and factor-supply movements into output:
+
+\begin{equation}
+d\log Y
+=\sum_i\lambda_i\,d\log A_i
+ +\sum_f\lambda_f\,d\log L_f,
+\label{eq:bf-hulten}
+\end{equation}
+
+while a rigid-wage factor market obeys the local capacity/slack restriction in
+equation~\eqref{eq:bf-slack}:
+
+\begin{equation}
+d\log L_f
+=\min\{d\log\lambda_f+d\log E,\ d\log\overline L_f\}.
+\label{eq:bf-slack}
+\end{equation}
+
+The point is not that these equations identify shocks from observables. They
+show why an industry output decline is compatible with both supply and demand
+disturbances. The source's local inflation decomposition says that an isolated
+negative supply movement is inflationary while an isolated negative aggregate-
+demand shifter is deflationary, under a stated equilibrium contract. Mixed
+shocks, sectoral demand composition, wage floors, and measurement prevent a
+direct sign classifier.
+
+The empirical response vector must therefore include more than output. Price
+direction, employment or hours, wages, and network-adjusted factor exposure are
+potentially discriminating. None is sufficient alone: price changes combine
+shocks, marginal demand responses are counterfactual, and network weights depend
+on the accounting and elasticity contract.
+
+\section{What the sequence changes}
+
+The eight sources are not eight independent summaries. Each removes a tempting
+but invalid shortcut:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{R{0.22\textwidth} Y Y}
+\toprule
+Source turn & What it establishes & What it makes necessary next \\
+\midrule
+\FSW{} & Common covariance can be propagated sector shocks & Joint shock and network specification \\
+\BCRM{} & Industry detail can matter with aggregate equivalence & Separate nominal, network, and real margins \\
+\NS{} & Mean price frequency is a weak comparator & Distribution- and state-preserving nominal controls \\
+\BHK{} & A durable sign can falsify a simple sticky-price story & Explicit stock-flow and adjustment margins \\
+\PSW{} & Rigidity changes effective network centrality & Model interaction, not additive exposure coefficients \\
+\Rubbo{} & The network changes the Phillips curve and policy index & Name the price object and welfare target \\
+\CM{} & Mobility changes asymmetric relative-price adjustment & Treat labor mobility as an estimand \\
+\BF{} & Quantity declines do not identify supply or demand & Use a response vector and an identified shock \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The resulting view is narrower than “build a multisector DSGE.” A credible
+industry response study must specify, before construction:
+
+\begin{itemize}
+\item the identified disturbance and its information set;
+\item the industry object and whether outcomes are gross output, value added,
+prices, employment, wages, investment, or stocks;
+\item the network orientation, vintage, valuation, and aggregation rule;
+\item the nominal adjustment regime and its distributional comparator;
+\item the labor, capital, and durable adjustment margins; and
+\item the nested counterfactual that removes one mechanism while preserving the
+others.
+\end{itemize}
+
+\section{The smallest research program now justified}
+
+The literature supports a research design, not yet a model choice. The first
+candidate is an identified monetary-shock industry response vector with a
+nested structural decomposition:
+
+\begin{enumerate}
+\item a symmetric or representative-sector nominal benchmark;
+\item heterogeneous nominal rigidity with no production-network propagation;
+\item the same nominal structure with fixed production and capital-use networks;
+\item the network model with measured or disciplined labor mobility and durable
+adjustment where the outcome requires it.
+\end{enumerate}
+
+The primary outcomes should be industry price or inflation, gross output or
+value added, employment or hours, wages, and investment or durable expenditure
+when applicable. The discriminating predictions are not one universal sign;
+they are changes in relative magnitude, timing, and sign across the nested
+comparators.
+
+The candidate is not ready for construction. The following choices remain open:
+
+\begin{itemize}
+\item which external or narrative monetary shock supplies identification;
+\item whether the target universe is production industries, consumption-price
+groups, or a matched subset;
+\item which current input-output vintage and gross-output/value-added bridge is
+defensible;
+\item how price rigidity, wage rigidity, and mobility are measured independently;
+\item whether a durable or financial margin is essential for the selected
+outcome; and
+\item whether the data can distinguish a network-transmitted nominal wedge from
+a correlated sector shock.
+\end{itemize}
+
+\begin{frontierbox}
+\textbf{PI decision.} Select or reject the monetary-response program only after
+an identification subpass resolves the shock, industry object, and observable
+contract. If those cannot be resolved, the project should not build a larger
+DSGE. It should narrow to a source-grounded mechanism comparison or choose a
+different disturbance family.
+\end{frontierbox}
+
+\section{Source boundaries and reading route}
+
+The chapter is an argument-first pilot built from the existing L2 technical
+reading set. It preserves the full evidence-rich dossier at
+\texttt{industry\_dsge\_literature\_dossier.tex}; it is not a replacement or a
+claim of exhaustive coverage. Source results, local synthesis, and open
+questions are deliberately distinguished. \FSW{} and \BCRM{} are working-paper
+versions in the local corpus; \BHK{} and \CM{} retain final-version or appendix
+limits recorded in their reading notes. No code, model, calibration, simulation,
+estimation, or benchmark selection was executed for this chapter.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{99}
+
+\bibitem[Baqaee and Farhi(2022)]{bf2022}
+Baqaee, D. and E. Farhi (2022).
+\newblock Supply and demand in disaggregated Keynesian economies with an application to the COVID-19 crisis.
+\newblock \emph{American Economic Review}, 112(5), 1397--1436.
+\newblock Local technical source: February 2021 NBER Working Paper 27152; final-version and replication limits remain.
+
+\bibitem[Barsky et al.(2007)]{bhk2007}
+Barsky, R., C. L. House, and M. S. Kimball (2007).
+\newblock Sticky-price models and durable goods.
+\newblock \emph{American Economic Review}, 97(3), 984--998.
+\newblock Equations and sign results in this chapter follow the technically read 2003 NBER Working Paper 9832; the final successor was not technically inspected.
+
+\bibitem[Bouakez et al.(2009)]{bcrm2009}
+Bouakez, H., E. Cardia, and F. Ruge-Murcia (2009).
+\newblock The transmission of monetary policy in a multisector economy.
+\newblock \emph{International Economic Review}, 50(4), 1243--1266.
+\newblock Local equations follow the July 2005 CIREQ working-paper version.
+
+\bibitem[Cantelmo and Melina(2023)]{cm2023}
+Cantelmo, A. and G. Melina (2023).
+\newblock Sectoral labor mobility and optimal monetary policy.
+\newblock \emph{Macroeconomic Dynamics}, 27(1), 1--26.
+\newblock Technical equations follow the November 2020 arXiv version and appendices; the final article was metadata-verified but not technically read.
+
+\bibitem[Foerster et al.(2008)]{fsw2008}
+Foerster, A. T., P.-D. G. Sarte, and M. W. Watson (2008).
+\newblock Sectoral vs. aggregate shocks: A structural factor analysis of industrial production.
+\newblock NBER Working Paper 14389.
+\newblock The main paper and Appendix A were technically read; the generalized solution companion and code were not recovered.
+
+\bibitem[Nakamura and Steinsson(2010)]{ns2010}
+Nakamura, E. and J. Steinsson (2010).
+\newblock Monetary non-neutrality in a multisector menu cost model.
+\newblock \emph{Quarterly Journal of Economics}, 125(3), 961--1013.
+\newblock Local equations follow the durable NBER Working Paper 14001.
+
+\bibitem[Pasten et al.(2017)]{psw2017}
+Pasten, E., R. Schoenle, and M. Weber (2017).
+\newblock Price rigidity and the origins of aggregate fluctuations.
+\newblock NBER Working Paper 23750, revised August 2018.
+\newblock Main text and embedded online appendix were technically read; code and confidential calibration data were not available.
+
+\bibitem[Rubbo(2023)]{rubbo2023}
+Rubbo, E. (2023).
+\newblock Networks, Phillips curves, and monetary policy.
+\newblock \emph{Econometrica}, 91(4), 1417--1455.
+\newblock Main paper and official online appendix were technically read; no numerical replication was executed.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+# D301 Node 001: Active-Lambda Train/Holdout Identification Validation
+
+Verdict: `D301_ACTIVE_LAMBDA_HOLDOUT_RIDGE_VALIDATED_WITH_LIMITS`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d301_active_lambda_train_holdout_identification_validation_2026_07_02/run/d301_active_lambda_train_holdout_identification_validation_result.json`.

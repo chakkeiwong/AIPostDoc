@@ -1,0 +1,332 @@
+\part{Five unresolved design questions}
+
+The method survey now permits synthesis without pretending that the reported
+error numbers form a tournament. Across the classical, perturbation, Maliar,
+and neighboring neural literatures, the open issues collect into five
+questions: which population loss is estimated, which states receive evidence,
+how constraints select regimes, which structure the representation should
+encode, and what independent test makes a small residual meaningful. These
+questions organize the comparison because an answer to one does not silently
+answer the others.
+
+\section{Integration: which stochastic loss has the intended population target?}
+
+Return to a conditional equilibrium residual
+\begin{equation}
+ r(s;\theta)=\E[f(s,\varepsilon;\theta)\mid s]               \label{eq:synthesis-residual}
+\end{equation}
+and the population objective
+\begin{equation}
+ \mathcal L(\theta)=\E_{s\sim\mu}[r(s;\theta)^2].             \label{eq:synthesis-loss}
+\end{equation}
+With $N$ conditionally independent shock draws, the most obvious estimator
+squares their sample mean:
+\begin{equation}
+ \widehat r_N^2=\left(\frac1N\sum_{i=1}^{N}f_i\right)^2.
+ \label{eq:sample-mean-square-estimator}
+\end{equation}
+Conditionally on $s$,
+\begin{equation}
+ \E[\widehat r_N^2\mid s]
+ =r(s;\theta)^2+\frac{\operatorname{Var}(f\mid s)}{N}.       \label{eq:diagonal-bias}
+\end{equation}
+The finite-$N$ optimizer is therefore pushed toward small conditional variance
+as well as a small conditional mean. That is a different objective.
+
+Rainforth et al. show why this phenomenon is general: a noisy inner Monte Carlo
+estimate inserted into a nonlinear outer function usually creates bias, and
+holding the inner sample size fixed can prevent convergence to the desired
+nested target \citep{rainforth2018nesting}. Their results do not provide a
+universal correction. Maliar's quadratic outer function is special because
+independent replication yields
+\begin{equation}
+ \E[f_1f_2\mid s]=\E[f_1\mid s]\E[f_2\mid s]=r(s;\theta)^2.   \label{eq:aio-reprise}
+\end{equation}
+
+Pascal generalizes the same idea. Removing every diagonal product from the
+sample-mean square gives
+\begin{equation}
+ \widehat L_{\mathrm{off}}
+ =\frac{1}{N(N-1)}\sum_{i\ne j}f_if_j,                       \label{eq:offdiagonal}
+\end{equation}
+which is unbiased for $r^2$ under conditional independence and the required
+moments \citep{pascal2024bcmc}. Maliar's AiO estimator is the $N=2$ case. With
+more draws, all off-diagonal pairs are reused; finite estimates can be negative,
+and the variance/cost comparison depends on the residual distribution. Pascal's
+stronger minimum-variance results require additional assumptions and cannot be
+exported automatically to kinked equilibrium residuals.
+
+Judd, Maliar, and Maliar provide the complementary numerical lesson:
+integration accuracy can dominate policy accuracy even when regression is
+stable \citep{judd2011stable}. Taken together, the papers support a clean
+comparison between two-draw AiO, larger off-diagonal estimators, and accurate
+test-time quadrature. They do not establish that the largest $N$ is best; more
+shock evaluations compete with more states or optimizer steps under a fixed
+budget.
+
+\begin{takeaway}
+The integration literature supports a target-preserving extension, not a
+generic variance-reduction slogan. Keep the population residual fixed, compare
+AiO and off-diagonal estimators at matched function-evaluation cost, and judge
+the resulting policy with substantially more accurate fresh integration.
+\end{takeaway}
+
+\section{State coverage: should the solver learn only where its current policy goes?}
+
+Simulation-based state selection is one of the longest continuities in this
+literature. PEA, generalized stochastic simulation, DEQN, Maliar, DeepHAM, and
+the homotopy paper all use the current policy to generate economically relevant
+states. This avoids wasting effort on impossible corners of a large rectangle.
+It can also create a self-confirming loop:
+
+\begin{equation}
+ \text{current policy}
+ \longrightarrow \text{visited states}
+ \longrightarrow \text{training loss}
+ \longrightarrow \text{updated policy}.                    \label{eq:policy-state-loop}
+\end{equation}
+
+If the current policy never visits a binding constraint or rare shock region,
+the training distribution provides no evidence there. A small loss under the
+policy-induced measure $\mu_\theta$ need not imply a small residual under a
+broader domain measure $\nu$:
+\begin{equation}
+ \E_{s\sim\mu_\theta}[r(s;\theta)^2]\ll1
+ \quad\not\Rightarrow\quad
+ \E_{s\sim\nu}[r(s;\theta)^2]\ll1.                          \label{eq:coverage-nonimp}
+\end{equation}
+
+The classical sparse-domain paper offers one repair: simulate to locate a
+high-probability region, construct an explicit enclosure, and solve on nodes
+throughout it \citep{judd2014smolyak}. DEQN permits direct state sampling when
+a domain is known. The homotopy paper attacks a more dynamic version of the
+problem: an unstable early policy generates nonsensical states, so it changes
+the economy gradually. These are three different interventions: broaden the
+domain, change the sampler, or change the path of target problems.
+
+A defensible neural state mixture would include:
+\begin{equation}
+ \nu = \omega_e\mu_\theta
+      +\omega_x\nu_{\mathrm{explore}}
+      +\omega_b\nu_{\mathrm{boundary}}
+      +\omega_a\nu_{\mathrm{adaptive}},                    \label{eq:state-mixture}
+\end{equation}
+where the weights sum to one. Ergodic states preserve relevance; exploratory
+states stop the domain from collapsing; boundary states target regime changes;
+adaptive states are nominated by fresh residuals. Importance weights are
+needed if the desired population objective is defined under another measure.
+
+The literature does not determine these weights or prove that residual-based
+adaptation improves the policy. It supports the mechanism and the diagnostic:
+coverage must be reported separately on ordinary, tail, and boundary regions.
+The correct conclusion from an adaptive sampler is not that it is ``more
+global,'' but that it has passed specified tests outside the policy's own state
+distribution.
+
+\section{Constraints: penalties, complementarity, or exact architecture?}
+
+Three questions are often combined under constraint handling:
+
+\begin{enumerate}
+  \item Is a variable feasible, such as consumption being positive?
+  \item Does an identity hold, such as a resource constraint or market clearing?
+  \item Is the correct regime selected, such as a multiplier--slack pair being
+        complementary?
+\end{enumerate}
+
+An output transformation can enforce the first. Computing one allocation as a
+remainder can enforce the second. The third requires a correct inequality and
+zero-product relation, often represented with a complementarity function or a
+semismooth solve. A single penalty term is not equally suited to all three.
+
+DEQN uses positive output transformations for selected variables and explicit
+KKT residuals. Maliar's constrained Euler route uses Fischer--Burmeister. The
+homotopy paper moves market clearing and selected borrowing relations into the
+architecture. Its comparison of a simple market-clearing architecture and a
+solver-based layer shows why this can matter: exact feasibility removes one
+source of training tradeoff, while the remaining Euler/KKT conditions can be
+measured separately.
+
+The improvement principle is conditional. An exact layer is preferred when it
+is algebraically valid, numerically stable, and does not discard an equilibrium
+branch. A penalty remains necessary when no safe parameterization exists. A
+smooth approximation to complementarity changes the zero set unless the
+smoothing parameter tends to zero. And exact enforcement of a wrongly derived
+condition is worse than a visible residual, as the missing return factor in the
+Maliar Bellman formula illustrates.
+
+\begin{boundary}
+The literature supports moving true identities out of a multi-objective loss.
+It does not support eliminating every constraint with a softplus or treating a
+smoothed complementarity equation as exact. The claimed target, the computed
+zero set, and differentiability must be checked separately.
+\end{boundary}
+
+\section{Representation and optimization: what should the network not have to learn?}
+
+A dense network can approximate many functions in principle. That statement
+does not say how much data or optimization is required, whether an economic
+symmetry is preserved, or whether derivatives are accurate. The comparison
+literature supplies three increasingly strong forms of structure.
+
+DeepHAM builds permutation invariance into the distributional state and learns
+which aggregate moments matter. High-dimensional model representation assumes
+that important interactions are mostly low order and adaptively refines the
+component functions. Economic network layers impose market clearing or other
+identities exactly. All three reduce the generic learning burden, but each makes
+a different substantive assumption: invariance, interaction sparsity, or exact
+algebraic solvability.
+
+The conditional cross-domain literature suggests two further changes. Sobolev
+training fits derivatives as well as function values \citep{czarnecki2017sobolev};
+GradNorm adjusts loss weights using gradient magnitudes \citep{chen2018gradnorm};
+PCGrad projects gradients when objectives conflict \citep{yu2020pcgrad}. These
+mechanisms are relevant when a downstream computation needs
+sensitivities or when one residual dominates a multi-equation loss. They have
+not been shown to improve a Maliar-style economic solver. Moreover, derivative
+supervision requires trustworthy derivative targets, and altering gradients can
+change which compromise among incompatible residuals the optimizer reaches.
+
+Thus representation should be tested before generic optimization machinery:
+
+\begin{enumerate}
+  \item enforce undisputed identities and symmetries;
+  \item test whether low-dimensional or low-order economic structure is
+        adequate;
+  \item scale residuals in economically interpretable units;
+  \item inspect per-equation and per-regime gradients; and
+  \item introduce derivative or multi-task methods only for a diagnosed failure.
+\end{enumerate}
+
+This order follows from the literature. It prevents an optimizer from being
+asked to compensate for a representation that violates the economics.
+
+\section{Validation: when does a small residual mean a good solution?}
+
+Each method family tends to emphasize the diagnostic closest to its objective:
+Euler errors for time iteration and PEA, Bellman errors for DeepHAM, KKT and
+relative equilibrium residuals for DEQN, PDE and derivative norms for
+Deep-MacroFin. These diagnostics are valuable but not interchangeable.
+
+Judd, Maliar, and Maliar (2017) sharpen the general warning by constructing
+lower bounds on approximation error \citep{judd2017lower}. A large lower bound
+proves that an approximation is inaccurate; a small lower bound is only a
+necessary condition and does not certify accuracy. The main article was not
+technically accessible in this campaign, so the survey uses its checked
+published abstract for this bounded point and does not reproduce its theorem.
+
+A useful validation ladder is:
+
+\begin{enumerate}
+  \item recompute every equilibrium condition on fresh states;
+  \item use substantially more accurate shock integration than training;
+  \item report each residual separately and in economically interpretable units;
+  \item stratify errors by ordinary, tail, and constraint-boundary states;
+  \item compare policy or value functions with an analytic or high-accuracy
+        reference where one exists;
+  \item test long simulations, invariants, and economically relevant moments;
+  \item when derivatives matter, test them directly rather than infer them from
+        function loss; and
+  \item for a parameter-conditioned solver, hold out parameter values as well
+        as states.
+\end{enumerate}
+
+Kase, Melosi, and Rottner and Winberry show why repeated solution and estimation
+can be connected \citep{kase2022estimating,winberry2018method}. They do not show
+that solver residuals automatically imply likelihood or posterior accuracy.
+Downstream statistical validation is a later and stricter question. In the
+present literature-only survey, it motivates a future test but cannot promote
+one solver.
+
+\section{Cross-method comparison after the methods have been taught}
+
+The common dimensions can now be used without asking a table to introduce the
+methods. Tables~\ref{tab:method-targets} and \ref{tab:method-evidence} record the
+defining contrasts in two passes; they are retrieval aids for the preceding
+argument, not substitutes for it.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{24mm}YYY@{}}
+\toprule
+Method & Learned or approximated object & State construction & Expectation or integration \\
+\midrule
+PEA & Conditional expectation & Policy-generated simulation & Future realizations and regression \\
+Simulation projection & Polynomial policy or expectation & Ergodic simulation & Quadrature or Monte Carlo \\
+Smolyak domain & Policy on explicit sparse enclosure & Simulation locates enclosure & Declared quadrature \\
+One-center perturbation & Local policy jet & Deterministic or risky center & Shock moments enter derivative systems \\
+Perturbation atlas & Several admissible local policies plus correction & Centers, paths, regimes, and uncovered states & Chart-specific integration plus fresh residual checks \\
+Maliar AiO & Policy, value, or auxiliary expectation & Stochastic training states & Independent shock products \\
+DEQN & Complete equilibrium-function vector & Simulated episodes & Explicit residual integration \\
+DeepHAM & Learned moments, policy, and value & Simulated stationary distribution & Multi-period Monte Carlo paths \\
+Neural PEA & Conditional expectations & Simulated paths with moving bounds & Learned expectation targets \\
+HDMR/DDSG & Low-dimensional policy components & Adaptive sparse domain & Conventional quadrature \\
+Exact layers / continuation & Functions along neighboring economies & Parallel simulated paths & Model-specific residual integration \\
+Deep-MacroFin & Continuous-time PDE/HJB functions & Collocation domain & Automatic state derivatives, not AiO \\
+\bottomrule
+\end{tabularx}
+\caption{The methods do not approximate the same object or use the same state
+and integration construction.}
+\label{tab:method-targets}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{24mm}YYY@{}}
+\toprule
+Method & Constraint and update logic & Strongest demonstrated point & Main comparison limit \\
+\midrule
+PEA & Euler inversion and regression fixed point & Economically selected forecast target & Form, conditioning, and endogenous coverage \\
+Simulation projection & Stable regression and damped update & Separates fitting from integration & Polynomial capacity and simulated domain \\
+Smolyak domain & Fixed-point or time iteration & Systematic anisotropy and enclosure & Grid cost and rare-state omission \\
+One-center perturbation & Coefficient solve and pruned simulation & Fast coherent local derivatives & Locality, polynomial tails, and smoothness \\
+Perturbation atlas & Gated charts and residual correction & Untested route from local structure to wider coverage & No convergence or global-accuracy result \\
+Maliar AiO & SGD on three objective families & Exact two-draw squared-mean identity & Limited controlled solver comparisons \\
+DEQN & Joint net, KKT penalties, positive outputs & Large constrained OLG demonstration & Architecture and ergodic-domain dependence \\
+DeepHAM & Alternating value and policy updates & Permutation-invariant learned moments & Several components change together \\
+Neural PEA & Moving bounds and iterative fitting & Modern neural PEA in ill-conditioned model & Specialized initialization and application \\
+HDMR/DDSG & Parallel time iteration and nonlinear solves & Structured IRBC examples to 300 states & Strong structure and large hardware \\
+Exact layers / continuation & Exact layers and continuation & Stabilizes hard multi-asset training & Schedule necessity and generality unproved \\
+Deep-MacroFin & PDE loss and time stepping & Derivative and free-boundary diagnostics & Continuous-time target is not AiO \\
+\bottomrule
+\end{tabularx}
+\caption{Reported dimensions and residuals describe source-specific evidence;
+they do not form a controlled ranking.}
+\label{tab:method-evidence}
+\end{table}
+
+\section{What the literature establishes at this point}
+
+Six conclusions survive the non-comparability of headline numbers.
+
+First, the function representation is not the method. Classical and neural
+papers succeed or fail through the combination of representation, state domain,
+integration, update, constraints, and verification.
+
+Second, Maliar's AiO identity is a precise integration contribution. It does
+not resolve state coverage, representation, constraint derivation, or
+validation. Those weaknesses are not speculative; other papers treat them as
+primary design problems.
+
+Third, economic structure can be more valuable than generic network scale.
+DeepHAM's permutation invariance, sparse low-order interactions, exact market
+clearing, and homotopy all reduce a distinct learning burden.
+
+Fourth, published residual numbers cannot be ordered across these papers. The
+models, target functions, domains, integration rules, hardware, and error
+definitions differ. The literature demonstrates feasibility and mechanisms,
+not a statistically supported universal winner.
+
+Fifth, perturbation contributes more than a weak linear benchmark.  Its local
+levels and derivatives can warm-start a neural policy, while transformed
+bases, alternative centers, deterministic paths, regimes, distributional
+directions, and Taylor projection show how additional local charts might be
+constructed.  No inspected paper establishes that their mixture is global.
+
+Sixth, the most defensible improvements are component hypotheses. Integration,
+coverage, exact identities, representation, chart construction, residual
+correction, and validation can be varied one at a time around a source-faithful
+baseline. That is the research program the survey can derive without
+pretending it has already been run.

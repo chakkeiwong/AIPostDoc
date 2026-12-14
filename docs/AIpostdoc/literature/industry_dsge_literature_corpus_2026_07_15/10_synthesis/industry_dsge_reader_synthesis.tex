@@ -1,0 +1,1219 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tcolorbox}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=deepblue,citecolor=rust,urlcolor=deepblue]{hyperref}
+
+\hypersetup{
+  pdftitle={How Shocks Become Industry Responses: A Mechanism-Led Literature Synthesis},
+  pdfauthor={DynareMCP AI Junior PI Research Lane},
+  pdfsubject={Industry responses in DSGE and production-network frameworks},
+  bookmarksdepth=2
+}
+
+\definecolor{ink}{HTML}{17262E}
+\definecolor{deepblue}{HTML}{173F57}
+\definecolor{rust}{HTML}{A14F2B}
+\definecolor{moss}{HTML}{526B55}
+\definecolor{sand}{HTML}{F3EDE0}
+\definecolor{sky}{HTML}{E5EEF1}
+\definecolor{sage}{HTML}{E8EEE7}
+\definecolor{blush}{HTML}{F3E5DF}
+\definecolor{rulegray}{HTML}{B7C2C7}
+\color{ink}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.62em}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.24em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.65em,itemsep=0.27em,topsep=0.25em}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\raggedbottom
+
+\newtcolorbox{puzzlebox}{
+  colback=sand,colframe=rust,boxrule=0.9pt,arc=1mm,
+  left=3mm,right=3mm,top=2.2mm,bottom=2.2mm}
+\newtcolorbox{synthesisbox}{
+  colback=sky,colframe=deepblue,boxrule=0.8pt,arc=1mm,
+  left=3mm,right=3mm,top=2.2mm,bottom=2.2mm}
+\newtcolorbox{sourcebox}{
+  colback=sage,colframe=moss,boxrule=0.7pt,arc=1mm,
+  left=3mm,right=3mm,top=2.2mm,bottom=2.2mm}
+\newtcolorbox{boundarybox}{
+  colback=blush,colframe=rust,boxrule=0.7pt,arc=1mm,
+  left=3mm,right=3mm,top=2.2mm,bottom=2.2mm}
+
+\newcommand{\sourceclaim}{\textsc{Source evidence.}}
+\newcommand{\synthesisclaim}{\textsc{Cross-source inference.}}
+\newcommand{\openclaim}{\textsc{Open question.}}
+\newcommand{\IO}{input--output}
+
+\title{\vspace{-2.2em}\textbf{How Shocks Become Industry Responses}\\[0.4em]
+\large A mechanism-led synthesis for choosing an industry-DSGE research question\\[0.55em]
+\normalsize Recommended question, not yet selected}
+\author{DynareMCP AI Junior PI research lane}
+\date{18 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{boundarybox}
+\textbf{Orientation map, not the full reader edition.}
+This abridged synthesis is a route into the argument.  It does not preserve or
+teach the complete technical source units and must not replace the full-content
+reader edition, \emph{Industry Responses in DSGE Frameworks}, or the original
+technical dossier.  Use it to preview the puzzle and decision; use the
+115-page full-content edition for the literature program itself.
+\end{boundarybox}
+
+\begin{puzzlebox}
+\textbf{The puzzle in one sentence.}
+A granular public order can expand the recipient and its upstream suppliers
+while contracting downstream customers after input prices and wages rise.
+The network says who is connected; it does not say why the connected industries
+move in opposite directions.
+\end{puzzlebox}
+
+\begin{abstract}
+This synthesis asks what must be learned before building a DSGE model of
+heterogeneous industry responses.  The literature's common lesson is that an
+industry response is created by a chain: agents learn about a disturbance,
+predetermined exposure distributes it, prices and factors translate it into
+equilibrium incidence, dynamic adjustment shapes the path, and accounting
+choices determine what the researcher records.  No one link can stand in for
+the whole chain.
+
+The sharpest unresolved application is public procurement.  Existing work
+already establishes network incidence, aggregate and sector-origin fiscal
+comparators, recipient growth, and several nominal and factor-market
+mechanisms.  The live contribution is therefore not ``add a production
+network.''  It is to hold one granular treatment and one recipient--supplier--
+customer response vector fixed while asking which combination of information
+timing, demand composition, recipient characteristics, relative-price
+adjustment, nominal rigidity, and labor mobility explains the joint signs.
+Capacity or decreasing returns enters only if those closer explanations fail.
+
+A serious alternative compares precautionary pricing, directly observed
+inaction, and supplier rewiring after a common industry-uncertainty treatment.
+It ranks lower because treatment equivalence, proprietary data, latent action
+states, and link measurement make the same-treatment test substantially harder.
+The document ends with the precise PI decision and falsifiers.  It does not
+select a benchmark or authorize model construction.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{One order, three industry responses}
+
+Imagine a manufacturer receives a large government contract.  The immediate
+story seems simple: the recipient raises production and employment, orders more
+intermediate inputs, and thereby raises activity at its suppliers.  If that
+were the entire equilibrium, customers that buy from those suppliers would
+also expand or at least remain unaffected.
+
+The closest fiscal-network evidence does not deliver that monotone pattern.
+Recipient and upstream activity rise, but downstream-customer activity can
+fall, with supplier prices and wages rising along the way
+\citep{bct2023}.  That is a more useful research object than the broad question
+``how do macro factors affect industries?'' because it forces explanations to
+account for several outcomes at once.  A mechanism that matches recipient
+output but misses downstream prices has not explained the puzzle.  A mechanism
+that matches the signs but only after moving the treatment date has changed the
+experiment.
+
+The observable target is best written as a response vector rather than a
+single multiplier.  For horizon $h$, define
+\begin{equation}
+  \mathcal{R}_h
+  = \left(
+  \Delta q^R_h,\Delta q^U_h,\Delta q^D_h,
+  \Delta p^R_h,\Delta p^U_h,\Delta p^D_h,
+  \Delta w^R_h,\Delta w^U_h,\Delta w^D_h
+  \right),
+  \label{eq:response-vector}
+\end{equation}
+where $R$, $U$, and $D$ denote recipient, upstream-supplier, and
+downstream-customer groups; $q$, $p$, and $w$ denote a quantity, an industry
+price, and a wage under explicitly frozen measurement definitions.  Equation
+\eqref{eq:response-vector} is a local definition of the empirical target, not a
+claim that the existing papers estimate every element on a common sample.  Its
+purpose is to prevent one favorable coefficient from substituting for the
+joint pattern that the model must confront.
+
+\begin{sourcebox}
+\sourceclaim{} The procurement-network evidence is relative and dynamic: it
+uses a granular treatment and network position to trace heterogeneous industry
+responses \citep{bct2023}.  Other fiscal sources identify different objects:
+relative manufacturing incidence \citep{nr2011}, aggregate fiscal-news timing
+\citep{ramey2011}, multisector aggregate multipliers \citep{brs2023},
+sector-origin differences \citep{brso2025}, allocation under fixed prices
+\citep{fps2024}, and recipient firm growth after close auctions
+\citep{ffs2015}.  These are evidence for a comparator ladder, not estimates of
+one interchangeable shock.
+\end{sourcebox}
+
+This distinction supplies the document's spine.  We first ask how a disturbance
+enters agents' information.  We then ask where exposure lies, how equilibrium
+adjustment transforms exposure into prices, wages, and quantities, and how the
+result is measured.  Only after those links are explicit can we ask which model
+family is adequate.
+
+\begin{figure}[H]
+\centering
+\begin{tabularx}{0.98\textwidth}{@{}Y c Y c Y@{}}
+\cellcolor{sand}\textbf{1. Information}\\What is learned, by whom, and when?
+& $\longrightarrow$
+& \cellcolor{sky}\textbf{2. Exposure}\\Who buys from or sells to the treated unit?
+& $\longrightarrow$
+& \cellcolor{sage}\textbf{3. Translation}\\How do prices, wages, factors, and adjustment react?
+\\[0.9em]
+\multicolumn{1}{c}{$\downarrow$} && \multicolumn{1}{c}{$\downarrow$} && \multicolumn{1}{c}{$\downarrow$}\\[-0.2em]
+\cellcolor{blush}\textbf{Treatment clock}\\Opportunity, award, obligation, outflow, delivery, or payment
+&& \cellcolor{blush}\textbf{Network object}\\Direct use, total requirements, observed share, or model elasticity
+&& \cellcolor{blush}\textbf{Observed response}\\Gross output, value added, employment, price, wage, or investment
+\end{tabularx}
+\caption{The causal spine.  The arrows are research obligations, not a claim
+that the stages are recursive in equilibrium.}
+\label{fig:causal-spine}
+\end{figure}
+
+The literature is useful precisely because different papers illuminate
+different arrows in Figure~\ref{fig:causal-spine}.  The mistake in a
+paper-by-paper survey is to leave those arrows implicit and ask the reader to
+construct them.  Here the arrows organize the evidence; papers enter only where
+they establish, qualify, or fail to establish a link.
+
+\section{Why a network is necessary but not sufficient}
+
+An \IO{} table answers a connection question.  Let $\Omega$ be a nonnegative
+$J\times J$ matrix whose row $i$, column $j$ entry records the use of input $j$
+by industry $i$ under a stated valuation and normalization.  When
+$\rho(\Omega)<1$, the Leontief inverse exists and can be expanded as
+\begin{equation}
+  L=(I-\Omega)^{-1}=I+\Omega+\Omega^2+\cdots.
+  \label{eq:leontief-reader}
+\end{equation}
+The identity term records own exposure, $\Omega$ direct links, and
+$\Omega^n$ paths of length $n$.  This is an accounting propagation object under
+fixed coefficients.  It does not contain expectations, price adjustment,
+factor scarcity, substitution, inventories, capital accumulation, or monetary
+and fiscal policy.  It is therefore neither an impulse response nor a welfare
+measure \citep{beaio2009}.
+
+The difference between exposure and behavior can be made concrete.  Suppose a
+supplier receives more final demand.  Equation~\eqref{eq:leontief-reader} tells
+us which intermediate requirements are implicated if technology is fixed.  It
+does not determine whether the supplier meets the order by using slack labor,
+bidding workers away from customers, raising prices, substituting inputs,
+drawing down inventories, delaying other orders, or expanding capacity.  Each
+choice changes the downstream response while leaving the network map
+unchanged.
+
+This is why network centrality is scientifically useful but cannot be the
+mission.  Static network models clarify higher-order exposure, aggregation,
+and diversification \citep{aot2010}.  Dynamic real models add sectoral capital
+and persistence \citep{fsw2008}.  Nominal network models show how input costs
+and heterogeneous price rigidity enter Phillips curves and policy trade-offs
+\citep{rubbo2023,psw2017}.  None of those strengths identifies a procurement
+shock or settles the recipient--supplier--customer signs.
+
+\begin{synthesisbox}
+\synthesisclaim{} A production network is the common map on which competing
+mechanisms operate.  It belongs in the comparison set because it locates direct
+and indirect exposure.  It cannot be promoted to the explanation because the
+same map supports different quantity and price responses under different
+information, adjustment, factor-market, and measurement assumptions.
+\end{synthesisbox}
+
+There is a second reason to resist ``network'' as a complete explanation.  The
+measured matrix is not unique.  Industries group establishments by production
+process; commodities group products.  Make and use tables are rectangular
+before transformation.  Domestic and total requirements treat imports
+differently.  Redefinition and valuation alter entries.  Balanced accounts can
+include allocations and residual reconciliation.  A coefficient may therefore
+change because the accounting object changed, not because the economy's
+behavior changed \citep{beaio2009}.
+
+The right baseline is consequently layered.  Begin with direct exposure and a
+fixed-coefficient inverse.  Add one behavioral margin at a time.  A model earns
+complexity only when a simpler layer cannot account for a prespecified element
+of $\mathcal{R}_h$.  This nesting principle will later determine the fiscal
+comparator ladder.
+
+\section{The analytical anatomy of an industry response}
+
+The causal spine has five analytical joints.  They are not five independent
+research projects.  They are five places where an apparently similar shock can
+turn into a different response.
+
+\subsection{Shock identity and information timing}
+
+``Government spending shock'' can refer to news about a future program, an
+opportunity notice, an award decision, an obligation, a constructed monthly
+outflow, actual production, delivery, acceptance, or payment.  Agents can react
+before the national accounts record spending.  Conversely, an administrative
+date can occur after agencies, bidders, suppliers, or markets already learned
+the relevant information.
+
+This is not semantic caution.  In aggregate fiscal evidence, narrative defense
+news and professional forecasts predict conventional spending-first VAR
+innovations; shifting the date while holding the historical episode fixed can
+change consumption and product-wage signs \citep{ramey2011}.  A correctly
+recorded Wold innovation can also mix structural news when agents observe a
+richer information set than the econometrician \citep{lwy2013}.  Treatment
+timing therefore enters the interpretation of every later mechanism.
+
+Model innovations, recovered residuals, calibrated episode vectors, narrative
+events, high-frequency surprises, industry residuals, and historical proxies
+have different evidentiary status.  A model innovation is suitable for a
+conditional mechanism experiment.  A recovered residual is the disturbance
+needed to reconcile observables with a maintained model and may absorb omitted
+wedges.  An event or exposure design can strengthen empirical timing while
+retaining an exclusion problem.  Calling all three objects ``shocks'' does not
+make them comparable.
+
+\subsection{Network exposure}
+
+Once the treatment is defined, the researcher must state who is exposed and
+through which direction.  A recipient is directly treated.  Its suppliers are
+upstream because the recipient buys from them.  The suppliers' other customers
+are downstream relative to the supplier shock.  A row/column convention error
+can reverse that interpretation, while a contemporaneous network share can
+itself respond to the treatment.
+
+Predetermined exposure solves only part of the problem.  Fixed historical
+government-demand shares can isolate relative manufacturing incidence, but
+year fixed effects deliberately remove the aggregate response
+\citep{nr2011}.  A total-requirements coefficient can trace higher-order
+accounting exposure, but assumes proportional inputs and no behavioral
+substitution.  An endogenous supplier share can reveal rewiring, but then it
+cannot simultaneously serve as a fixed treatment weight.  The exposure object
+must be matched to the causal claim.
+
+\subsection{Prices, wages, and factor mobility}
+
+Connection becomes incidence through equilibrium prices.  A supplier facing
+new public demand may raise its output price.  Customers then face a higher
+input cost and may contract even though aggregate demand increased.  If labor
+is mobile, the supplier can also bid workers away from other industries; if
+labor is segmented, relative wages and quantities adjust differently.  If
+nominal prices or wages are sticky, the location and form of rigidity determine
+where the real adjustment appears.
+
+The price-setting regime is not a cosmetic calibration choice.  Rotemberg,
+Calvo, and menu-cost models assign different meanings to observed adjustment
+frequency.  Menu-cost selection can make a flexible-looking group respond
+differently from a Calvo group with the same average frequency
+\citep{ns2010}.  In a network Phillips-curve system, supplier price rigidity
+changes downstream marginal costs \citep{rubbo2023,psw2017}.  In durable-goods
+models, putting stickiness in the durable or nondurable sector can change both
+the aggregate response and the sign of durable production even when the total
+sticky share is held fixed \citep{bhk2007}.
+
+Labor mobility has a similarly structural role.  A representative-household
+CES mobility parameter maps relative hours into relative wages and policy
+pressure; it is not direct evidence on worker switching, geography,
+occupations, or search frictions \citep{cm2023}.  Public-demand concentration
+and sluggish sector switching are already a known neighboring mechanism, but
+the exact Proebsting (2022) source is not technically read in this corpus.  The
+current evidence therefore supports mobility as a mandatory comparator and a
+novelty warning, not as the presumed contribution.
+
+\subsection{Dynamic adjustment, durability, capital, and inaction}
+
+Industry responses are paths, not impact signs.  Capital is predetermined;
+investment changes future capacity.  Durable expenditure purchases a stock of
+services rather than a contemporaneous flow.  Fixed adjustment costs can create
+inaction followed by catch-up.  Irreversibility and time to build alter both
+the onset and reversal of responses.  A temporary contraction and rebound can
+therefore arise without a production network, and a delayed peak need not imply
+anticipated demand.
+
+The literature supplies sharp warnings.  Durable-goods structure can generate
+a wrong-sign veto for an otherwise standard sticky-price model
+\citep{bhk2007}.  Firm heterogeneity can make financially risky firms respond
+less to a monetary easing even while the full frictional economy responds more
+than a frictionless representative-firm comparator \citep{ow2020}.  Non-convex
+adjustment can produce pause, rebound, and overshoot after volatility events,
+but the associated partial-equilibrium evidence does not identify a primitive
+uncertainty shock or close general equilibrium \citep{bloom2009}.  Dynamics
+thus discriminate mechanisms only when the treatment and comparator remain
+fixed.
+
+\subsection{Outcome and accounting measurement}
+
+The last joint is measurement.  Gross output includes intermediate sales;
+value added does not.  A product wage deflates nominal pay by the industry's
+output price; a consumption wage uses a household consumption deflator.  An
+industry PPI, consumer price, GDP deflator, and welfare-relevant price index can
+move differently.  Employment, hours, production, investment, orders, and
+inventories reveal different margins.
+
+These distinctions can reverse a verbal conclusion.  The fiscal industry
+evidence reports a relative product-wage object, not a consumption wage
+\citep{nr2011}.  A network can amplify gross-output requirements while the GDP
+multiplier remains modest because intermediate purchases net out of value
+added.  An aggregate fit can coexist with wrong sectoral signs, as the original
+multisector monetary literature makes clear \citep{bcrm2009}.  Measurement is
+therefore part of the model--evidence bridge, not a final data-cleaning step.
+
+\begin{boundarybox}
+\textbf{The central discipline.}
+For every claimed industry response, freeze six objects together: the
+information date, primitive or empirical treatment, exposure map, equilibrium
+margin, outcome definition, and comparator.  Changing one object creates a new
+comparison even if the paper uses the same word for the shock or sector.
+\end{boundarybox}
+
+\section{What survives across model families}
+
+The inspected model families disagree on adjustment, aggregation, and shock
+identity, but they do not leave us without knowledge.  Five findings survive at
+the level needed to choose a research question.
+
+\subsection{Indirect exposure is real, but its quantitative meaning is local}
+
+Intermediate-input connections carry shocks and cost movements beyond the
+originating industry.  This result appears in static aggregation theory,
+dynamic real models, multisector monetary models, network New Keynesian models,
+fiscal incidence designs, uncertainty models, and international networks
+\citep{aot2010,fsw2008,bcrm2009,rubbo2023,psw2017,bct2023,cc2025,hlpn2025}.
+What is not common is the object being propagated.  It may be productivity,
+nominal demand, a monetary innovation, procurement demand, expected volatility,
+or a recovered accounting wedge.  It may affect gross output, value added,
+prices, welfare, or cross-country covariance.  Agreement that indirect
+exposure matters is therefore qualitative mechanism evidence, not a portable
+multiplier.
+
+\subsection{Relative prices and factor incidence are part of the mechanism}
+
+A quantity response cannot identify whether the primitive disturbance was
+supply or demand, nor whether downstream contraction reflects scarcity,
+nominal rigidity, labor reallocation, markups, or substitution.  Price and
+factor-state diagnostics are required.  Disaggregated Keynesian analysis makes
+this point starkly: both supply and demand disturbances can lower quantities,
+while their implications for prices and tight or slack factors differ
+\citep{bf2022}.  Fiscal evidence then gives the distinction empirical force by
+showing that sector origin, public-demand composition, prices, and wages alter
+incidence \citep{brso2025,bigg2024,bct2023}.
+
+\subsection{Timing is an identifying assumption, not a robustness footnote}
+
+Responses can begin before spending is recorded or after the date selected by
+the econometrician.  A predictive rotation, market-return proxy, or large
+information set can expose missing information, but none automatically supplies
+the first date on which firms learned about a contract
+\citep{ramey2011,lwy2013,fisherpeters2010,benzeevpappa2017,fornigambetti2010}.
+The timing question survives every model family because expectations enter any
+dynamic equilibrium, even when the source's main concern is not foresight.
+
+\subsection{Aggregate fit does not validate industry structure}
+
+Two models can fit an aggregate response while disagreeing on sectoral signs,
+shock origin, or the layer in which friction resides.  Multisector monetary
+models can resemble aggregate one-sector responses while missing sectoral
+quantities \citep{bcrm2009}.  Different representative-sector frequency
+choices can nearly reproduce or sharply understate multisector non-neutrality
+\citep{ns2010}.  A Cobb--Douglas comparator can match a combined GDP decline
+while changing the supply/demand split and slack incidence \citep{bf2022}.
+Industry observables and nested mechanism tests are therefore promotion
+criteria; aggregate fit is at most a screen.
+
+\subsection{A credible project must align treatment, model, and measurement}
+
+The empirical shock, the model shock, and the accounting exposure need not be
+the same object.  Option-implied volatility residuals and productivity-
+volatility innovations differ.  Procurement obligations and an equal-month
+outflow path differ.  A total-requirements coefficient and a production
+elasticity differ.  Recovered wedges that force a model to fit observables do
+not externally identify the causal disturbance \citep{cc2025,bct2023,beaio2009,hlpn2025}.
+The eventual model must therefore be chosen after the empirical target, with an
+explicit bridge between each object.
+
+\begin{synthesisbox}
+\textbf{Robust cross-family verdict.}
+Industries differ because exposure is heterogeneous, but their responses are
+joint products of the treatment clock, network position, relative-price and
+factor adjustment, dynamic state variables, and measurement.  The literature
+supports this anatomy.  It does not support one generic ``multisector DSGE'' or
+one friction as the universal explanation.
+\end{synthesisbox}
+
+\section{The disagreements that actually choose a model}
+
+The literature contains many technical differences.  Only a subset can change
+the research design.  Table~\ref{tab:disagreements} turns the most consequential
+ones into discriminating questions.  This is more useful than asking which
+paper is ``the benchmark,'' because no inspected model family dominates on
+shock identification, industry detail, dynamics, nominal adjustment, factor
+mobility, and empirical observability at once.
+
+\begin{table}[H]
+\small
+\centering
+\caption{Assumptions that change sign, timing, incidence, or interpretation}
+\label{tab:disagreements}
+\begin{tabularx}{\textwidth}{@{}R{0.18\textwidth}Y Y@{}}
+\toprule
+Decision margin & Why it changes the answer & What must be held fixed or observed \\
+\midrule
+Shock and news date & Anticipation can move hiring and prices before recorded spending; a delayed date can reverse signs & Historical information set, event clock, persistence, and treatment normalization \\
+Network object & Direct use, total requirements, model elasticities, and endogenous supplier shares are different objects & Direction, vintage, valuation, import treatment, and predetermination \\
+Price adjustment & Calvo, Rotemberg, and menu-cost selection imply different marginal-cost transmission for similar average frequencies & Regime, location of stickiness, frequency mapping, and representative-sector comparator \\
+Labor mobility & Mobile labor can spread quantities; segmented labor can shift relative wages and crowd out other industries & Worker-movement evidence, wage deflator, geography/occupation, and mobility parameter \\
+Capital and durability & Predetermined capital, stock-flow demand, and investment costs change impact and persistence & Initial state, depreciation, installation costs, and service-flow measurement \\
+Non-convex adjustment & Inaction can create pause--rebound paths without a network or identified second-moment shock & Action indicators, adjustment thresholds, first-moment controls, and common treatment \\
+Factor slack or scarcity & The same quantity decline can reflect supply damage, weak demand, or competition for scarce inputs & Prices, wages, utilization, employment, and factor tightness \\
+Aggregation & Gross output, value added, CPI, PPI, and welfare weights produce different amplification and incidence & Numerator, denominator, index weights, and industry/commodity unit \\
+Comparator class & Within-friction rankings and friction-removal comparisons can point in opposite directions & Naive, strongest classical, plain mechanism, and enhanced mechanism arms \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Several common shortcuts fail this table.  Sector count is not model adequacy:
+hundreds of price-setting sectors with mobile labor may say little about
+industry employment, while a two-sector durable model can reveal a decisive
+wrong-sign mechanism.  Price frequency is not a sufficient statistic when the
+adjustment rule selects which firms move.  A labor-mobility elasticity is not
+observed worker flow.  A balanced \IO{} account is not cell-level causal
+evidence.  A strong first stage does not prove surprise timing or exclusion.
+And a hard screen passed by several models does not rank them.
+
+These disagreements imply a baseline ladder rather than a benchmark by
+reputation.  For any selected treatment, compare:
+
+\begin{enumerate}
+  \item direct exposure with no behavioral propagation;
+  \item a fixed-coefficient requirements calculation;
+  \item the strongest quantity-only flexible-price equilibrium;
+  \item one-margin relative-price or nominal-composition models;
+  \item factor-mobility and recipient-characteristic variants; and
+  \item capacity or decreasing returns only after the preceding arms fail.
+\end{enumerate}
+
+Each rung must face the same treatment, response definitions, horizon, and
+exposure map.  Otherwise a favorable comparison cannot tell whether the added
+mechanism or the changed experiment produced the result.
+
+\section{The fiscal evidence chain}
+
+The fiscal branch ranks first not because it has the largest bibliography, but
+because it comes closest to supplying a common treatment, a multivariate
+industry response, public data, and falsifiable competing explanations.  The
+evidence chain has four links.
+
+\subsection{Link 1: relative industry incidence exists}
+
+Government-demand exposure predicts heterogeneous manufacturing responses,
+including output, employment, prices, product wages, productivity, and markups
+\citep{nr2011}.  The design is intentionally relative: year fixed effects
+remove the aggregate fiscal response.  It establishes that industries do not
+move uniformly, while leaving aggregate multipliers and first-information
+timing outside its estimand.
+
+This link blocks a project whose only claim is that fiscal policy has
+heterogeneous industry effects.  It also demonstrates why wages and prices must
+be defined carefully.  A product wage and consumption wage can have different
+signs because the output-price deflator is itself part of the response.
+
+\subsection{Link 2: composition and sector origin matter}
+
+Multisector equilibrium work shows that the aggregate spending multiplier
+depends on public-demand composition and cross-sector structure
+\citep{brs2023}.  Sector-origin analysis then shows that spending in different
+industries produces different multipliers through relative-price adjustment,
+not through the industry label alone \citep{brso2025}.  The \emph{Big G}
+framework adds a compact nominal-composition comparator: concentrated public
+demand and rigidity can create different incidence even without a separately
+measured supplier-capacity state \citep{bigg2024}.
+
+Together these results reorder the mechanism search.  Before invoking physical
+capacity, ask whether public demand falls on different input bundles, whether
+the treated suppliers raise relative prices, where nominal rigidity resides,
+and how labor can move.  Capacity remains possible, but it is not the first
+unmodeled residual.
+
+\subsection{Link 3: granular procurement reveals directional propagation}
+
+Procurement-network evidence moves beyond broad industry exposure by separating
+recipient, upstream, and downstream positions and tracing dynamic quantity,
+price, and wage responses \citep{bct2023}.  The downstream contraction after
+supplier prices and wages rise is the live sign puzzle.  It is consistent with
+an input-cost crowd-out account, but not uniquely diagnostic of one.
+
+Several mechanisms can generate that sequence:
+
+\begin{itemize}
+  \item recipient demand raises suppliers' marginal cost under decreasing
+  returns or scarce capacity;
+  \item sticky supplier prices delay or redistribute cost adjustment;
+  \item mobile labor is bid toward recipients and suppliers;
+  \item segmented labor raises wages and limits quantity expansion;
+  \item customers substitute away from more expensive inputs; or
+  \item markups, inventories, and recipient selection alter pass-through.
+\end{itemize}
+
+The response vector narrows the mechanism set, because an explanation must
+match price, wage, and quantity timing jointly.  It does not point-identify one
+friction.  Split-sample estimates can further nominate heterogeneity, but wide
+bands and changing composition prevent those splits from becoming calibration
+truth.
+
+\subsection{Link 4: recipient growth and allocation evidence constrain the story}
+
+Close procurement auctions reveal that winning raises recipient firm growth and
+employment after a winner is resolved \citep{ffs2015}.  This is strong evidence
+about the recipient margin, but persistence in employment does not measure a
+physical capacity state or establish aggregate network propagation.  Public
+purchase allocation models trace granular income and demand incidence
+\citep{fps2024}; their labor rationing object is an allocation rule, not
+supplier capacity.  These sources therefore constrain how recipient selection
+and household incidence enter the comparison, while refusing an easy capacity
+interpretation.
+
+\begin{synthesisbox}
+\textbf{What the fiscal chain establishes together.}
+Fiscal industry incidence is not open territory.  Relative exposure,
+composition, sector origin, network direction, recipient growth, prices, and
+wages are already in the evidence base.  The surviving problem is to reconcile
+one common treatment and response vector across these margins and discriminate
+the mechanism.  A new model that merely reproduces heterogeneous fiscal
+responses would be redundant.
+\end{synthesisbox}
+
+\section{A common-treatment comparator ladder}
+
+The fiscal question becomes tractable when it is stated as a sequence of
+possible explanations rather than a contest among full models.  Let
+$\widehat{\mathcal{R}}_h^{(m)}$ denote the response vector predicted by
+comparator $m$ under the same treatment $z_t$, exposure matrix $W_0$, and
+measurement map $M$.  The diagnostic discrepancy is
+\begin{equation}
+  d_m
+  = \sum_{h\in\mathcal{H}}
+  \left(\widehat{\mathcal{R}}_h^{\mathrm{data}}
+  -\widehat{\mathcal{R}}_h^{(m)}\right)^{\!\prime}
+  Q_h
+  \left(\widehat{\mathcal{R}}_h^{\mathrm{data}}
+  -\widehat{\mathcal{R}}_h^{(m)}\right),
+  \label{eq:comparator-distance}
+\end{equation}
+where $Q_h$ is a predeclared positive semidefinite weighting matrix.  Equation
+\eqref{eq:comparator-distance} is a design schematic, not an estimated
+criterion or a commitment to minimum distance.  It makes one discipline
+visible: a reduction in discrepancy is attributable to mechanism $m$ only if
+the treatment, exposure, outcomes, horizon, and weighting rule remain fixed.
+
+The ladder should proceed from closest explanations to more demanding ones.
+
+\begin{table}[H]
+\small
+\centering
+\caption{Fiscal mechanism ladder under a common treatment}
+\label{tab:fiscal-ladder}
+\begin{tabularx}{\textwidth}{@{}R{0.08\textwidth}R{0.25\textwidth}Y Y@{}}
+\toprule
+Rung & Mechanism added & What it can explain & Evidence that forces the next rung \\
+\midrule
+0 & Direct and total-requirements exposure & Mechanical recipient, supplier, and customer connection & Dynamic prices, wages, substitution, or signs inconsistent with fixed coefficients \\
+1 & Quantity-only flexible-price equilibrium & Resource reallocation and indirect demand with no nominal wedge & Price/wage timing or downstream contraction remains wrong \\
+2 & Public-demand composition and recipient characteristics & Which goods government buys and which firms win & Joint signs persist within matched composition and recipient groups \\
+3 & Relative-price and nominal-composition adjustment & Supplier pass-through, sticky-price incidence, and location of rigidity & Wages and quantities remain inconsistent across horizons \\
+4 & Labor mobility or segmentation & Relative wages, worker reallocation, and factor scarcity & Direct movement evidence rejects the implied labor allocation \\
+5 & Capacity or decreasing returns & Rising marginal costs and crowd-out after closer margins are exhausted & Capacity proxies or nonlinear responses fail to distinguish the margin \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The ordering in Table~\ref{tab:fiscal-ladder} is a scientific claim about
+burden of proof, not a conclusion
+that capacity is absent.  Demand composition, recipient selection, relative
+prices, nominal adjustment, and mobility already have close source support and
+can change the same observables.  Adding capacity first would let a latent state
+absorb discrepancies that simpler measured margins might explain.
+
+The ladder also protects against false promotion.  A rung survives if it is
+compatible with the response vector and its veto diagnostics.  It is not
+``best'' merely because its descriptive fit is smallest in one sample.  A
+defensible ranking would require predeclared weights, uncertainty on response
+differences, and downstream validation.  At the literature stage, the ladder
+defines tests and falsifiers; it does not rank calibrated models.
+
+\section{Why procurement timing is an identification gate}
+
+The fiscal mechanism cannot be interpreted until the researcher knows what the
+treatment date means.  This does not turn timing into a second project.  It
+places an identification gate in front of the mechanism comparison.
+
+\subsection{A contract has several clocks}
+
+Consider one procurement episode.  An agency may advertise an opportunity,
+issue or revise a solicitation, select a winner, record a base award, modify an
+obligation, schedule performance, receive delivery, accept an invoice, and
+make payment.  A research dataset may instead allocate total obligated value
+uniformly across contract months.  These dates answer different questions:
+
+\begin{itemize}
+  \item \textbf{Opportunity or solicitation} can inform all prospective
+  bidders and their suppliers, but may not reveal the winner or final amount.
+  \item \textbf{Award or base action} resolves recipient identity, but active
+  bidders may already have planned labor and supplier orders.
+  \item \textbf{Obligation modification} records an administrative commitment;
+  its economic content depends on whether it adds, rescopes, or merely records
+  value.
+  \item \textbf{Performance bounds} describe a contractual schedule, not
+  necessarily actual production, delivery, or public information.
+  \item \textbf{Allocated outflow} supplies a smooth treatment path for
+  estimation, but is a construction rather than an observed event.
+  \item \textbf{Delivery, acceptance, invoice, and payment} may be economically
+  important but are absent or incomplete in the inspected public schema.
+\end{itemize}
+
+The source and public-schema inspection therefore support a set of observable
+administrative clocks, not the first private-information date for every firm
+\citep{usproclock2026,bct2023}.  Publication delays, latest-version APIs, and
+incomplete historical linkage further separate event occurrence from public
+availability.
+
+\subsection{The same spending path can imply different dynamics}
+
+Suppose the present value of procurement demand is held fixed.  Under surprise
+current demand, recipients react when production begins.  Under news about
+future demand, they can post vacancies, order inputs, change prices, finance
+investment, or reserve capacity earlier.  Suppliers and customers may learn at
+different dates.  A monthly outflow path that ignores those expectations can
+attribute pre-production adjustment to the wrong equilibrium margin.
+
+Aggregate fiscal evidence makes this more than a theoretical possibility.
+Defense news and forecast errors carry information before spending realization,
+and conventional VAR innovations can be forecastable \citep{ramey2011}.
+Fiscal-foresight theory shows that the econometrician's innovation need not span
+agents' structural news \citep{lwy2013}.  Stock returns can provide forward-
+looking information, but portfolio membership and direct asset-pricing channels
+create separate identification requirements \citep{fisherpeters2010}.
+Maximum-FEVD rotations and large-factor systems can reveal predictive
+components omitted from a small VAR, while their selection criteria and
+aggregate frequency do not create a contract-level clock
+\citep{benzeevpappa2017,fornigambetti2010}.
+
+The implication is precise: flat pre-trends around an award or obligation date
+do not by themselves prove surprise.  They may reflect low power, aggregation,
+offsetting early responses, or an information date outside the window.
+Conversely, pre-response does not automatically invalidate the treatment; it
+may reveal anticipation that the structural experiment must represent.
+
+\subsection{The timing comparator}
+
+A credible empirical workstream would keep the contract sample, exposure
+weights, controls, outcome definitions, and response horizon fixed while
+comparing:
+
+\begin{enumerate}
+  \item archived opportunity or solicitation dates;
+  \item winner-specific award or base-action dates;
+  \item economically classified obligation modifications;
+  \item the equal-month outflow allocation used in the closest network design;
+  \item a distributed anticipated-news representation; and
+  \item placebo dates and contractual schedule bounds.
+\end{enumerate}
+
+This ladder is not guaranteed to identify first information.  Its purpose is
+to show whether the industry response is robust to economically distinct clocks
+and whether observed anticipation must enter a later model.  Market or
+factor-based information proxies can augment the ladder only after real-time
+construction, relevance, and direct channels are defended.
+
+\begin{boundarybox}
+\textbf{Timing vetoes.}
+The design fails if it relabels performance bounds as delivery, accounting
+balances as payment, or a predictive rotation as a contract announcement.  It
+also fails as structural-news evidence if richer information sets destabilize
+the innovation, future award status enters a historical portfolio, or the
+result depends on switching among returns, abnormal returns, and valuation
+levels without a defended estimand.
+\end{boundarybox}
+
+The timing branch closes a logical gap in the fiscal spine.  If responses are
+stable across defensible clocks and begin only after realized performance, a
+surprise-demand interpretation becomes more credible.  If opportunity or award
+dates predict earlier price, hiring, or input orders, a news treatment belongs
+in the foundation.  If no defensible linkage can separate anticipation from
+endogenous award timing, the structural mechanism claim is blocked even though
+descriptive procurement incidence remains interesting.
+
+\section{The uncertainty alternative}
+
+The strongest alternative asks a parallel question: under one defensible
+industry second-moment treatment, do firms respond mainly through precautionary
+prices on stable links, non-convex inaction within existing relationships, or
+supplier rewiring?  This branch is scientifically serious because each margin
+can generate different price, quantity, and dynamic patterns.  It ranks below
+the fiscal question because the same-treatment evidence is harder to assemble.
+
+\subsection{Why generic uncertainty incidence is already occupied}
+
+Industry option-implied-volatility residuals have been used to trace employment
+and producer-price responses through production networks
+\citep{cc2025}.  The reported pattern includes contractions in own, supplier,
+and customer employment, while supplier PPI falls and own/customer PPI rises.
+A calibrated higher-order network model supplies a precautionary-pricing
+interpretation.  That work means a new project cannot claim novelty merely by
+adding uncertainty to a multisector New Keynesian model or documenting
+heterogeneous network incidence.
+
+Nor is precautionary pricing an empty verbal benchmark.  Fixed-network
+general-equilibrium work derives a variance/covariance pricing wedge and an
+effective network multiplier under volatility shocks \citep{saijo2025}.  The
+empirical and model treatments in these sources are not the same object, so the
+mechanism is not validated by their resemblance.  But a pricing-only comparator
+is mandatory before a more complex inaction or rewiring claim.
+
+\subsection{Three mechanisms, one required treatment}
+
+The mechanisms make different predictions:
+
+\begin{itemize}
+  \item \textbf{Precautionary pricing on fixed links} changes markups and
+  pass-through as firms protect against uncertain marginal costs.  Supplier
+  shares need not move.
+  \item \textbf{Non-convex adjustment} creates regions of inaction, followed by
+  synchronized catch-up when thresholds are crossed.  Direct action measures
+  should display pauses, hazards, or reversals rather than only smooth average
+  contractions \citep{bloom2009}.
+  \item \textbf{Supplier rewiring} trades current efficiency against exposure
+  to disruption risk.  Input shares and Domar importance become endogenous,
+  so the original network cannot be treated as a fixed propagation map
+  \citep{kmnt2024}.
+\end{itemize}
+
+The comparison is informative only if these mechanisms face the same treatment,
+initial network, normalization, sample, and horizon.  Otherwise a difference
+between option-implied volatility, realized supplier volatility, conditional
+industrial-production volatility, or constructed productivity volatility can
+masquerade as a mechanism difference.
+
+Expected and realized volatility add another split.  News about future variance
+is not the same object as a current spike in realized volatility
+\citep{bdg2020}.  Public hierarchical-volatility measures can make exploratory
+measurement feasible, but a BVAR innovation can still combine volatility news,
+first-moment news, and conditional-mean misspecification \citep{ctu2025}.
+Partner-volatility evidence already covers investment, hiring, working capital,
+and time-to-build proxies, while leaving the model's inaction threshold latent
+\citep{grigorissegal2026}.  Merely adding those outcomes would not produce the
+required direct mechanism discriminator.
+
+\subsection{Why feasibility is lower}
+
+The closest industry treatment uses proprietary OptionMetrics coverage, which
+selects public issuers.  A public substitute changes the estimand and requires
+a new identification audit.  Direct inaction states and reviewed industry-level
+adjustment thresholds are missing.  Establishment entry, private-firm hiring,
+and supplier-link changes are not automatically visible in public-firm panels.
+High-frequency link data are costly, while annual \IO{} shares may be too slow
+for the response horizon.
+
+The treatment can also retain first-moment cash-flow, financing, regulatory,
+ownership, or technology news.  A third-order calibrated model that matches
+qualitative signs cannot prove that the empirical residual is a primitive
+variance shock.  If supplier shares move within the window, fixed exposure is a
+post-treatment outcome; if they do not move, the rewiring arm may add no value.
+These are identification and observability problems, not reasons to solve a
+larger model.
+
+\begin{synthesisbox}
+\textbf{Uncertainty decision.}
+Retain the branch only as a same-treatment discrimination among prices, direct
+action, and links.  It is falsified if the pricing-only comparator explains the
+expanded response vector, no pause--rebound or reallocation pattern is present,
+first-moment news explains the treatment, or link movement cannot be observed
+at a relevant frequency.  The branch remains interesting, but it is less
+feasible than the fiscal common-treatment program.
+\end{synthesisbox}
+
+\section{From literature to a research question}
+
+The evidence does not select a full model.  It selects a sharper question and a
+sequence in which the question should be attacked.
+
+\begin{puzzlebox}
+\textbf{Recommended research question.}
+How much of the recipient, upstream-supplier, and downstream-customer
+price--wage--quantity response to a common granular public-procurement demand
+treatment is explained by information timing, public-demand composition,
+recipient characteristics, relative-price adjustment, nominal rigidity, and
+labor mobility; and does any residual joint response require capacity or
+decreasing returns?
+\end{puzzlebox}
+
+This formulation is deliberately demanding in four ways.  First, it freezes a
+common granular treatment rather than pooling aggregate defense news, annual
+industry exposure, and contract outflows.  Second, it treats
+$\mathcal{R}_h$ as a joint target rather than selecting one multiplier.  Third,
+it asks closer measured and theoretically occupied mechanisms to earn or lose
+explanatory power before adding a latent capacity state.  Fourth, it embeds
+procurement timing as the identification gate for every structural
+interpretation.
+
+The expected contribution is not first evidence of fiscal network incidence.
+It is a reconciliation of fiscal treatment, information timing, relative-price
+incidence, and recipient/supplier/customer responses, followed by mechanism
+discrimination only if a residual remains.  A successful result could be
+negative: a compact composition-and-price comparator may explain the puzzle and
+make a larger capacity model unnecessary.  That would still answer the research
+question.
+
+\subsection{What would falsify the recommendation?}
+
+The recommended program loses its contribution if any of the following occurs:
+
+\begin{itemize}
+  \item the published response vector cannot be reproduced or mapped to a
+  defensible common treatment;
+  \item a strong quantity-only, demand-composition, recipient-characteristic,
+  or one-margin nominal comparator already matches the joint sign and timing
+  pattern;
+  \item accessible prices, wages, quantities, and worker movements leave the
+  proposed mechanisms observationally equivalent;
+  \item the result matches signs but not horizons or magnitudes under a
+  predeclared comparison;
+  \item event linkage cannot distinguish anticipation from endogenous
+  procurement timing; or
+  \item an existing technically inspected neighbor already estimates the same
+  response vector and nests the same mechanism ladder.
+\end{itemize}
+
+\citet{proebsting2022} is a specific conditional obligation.  Its identity and an
+accepted-version endpoint were verified, but the manuscript was not recovered
+and technically read.  If labor segmentation remains a claimed contribution,
+that source must be recovered and inspected before novelty or equation transfer
+is asserted.  This does not block selection of the broader observable-vector
+question because mobility is one comparator, not its premise.
+
+\subsection{Why other broad branches are not ranked}
+
+The decision is not a declaration that monetary, energy, finance, foreign,
+uncertainty, or supply questions are unimportant.  They fail the current
+decision screen for specific reasons.  Generic monetary-network transmission
+is mature and needs a sharper puzzle than heterogeneous responses.  Generic
+foreign-price network policy is already modeled in an open-economy setting
+\citep{agddgq2026}; a contribution would need identified incidence or a
+different mechanism.  Foreign-demand incidence carries unresolved redundancy
+risk because a direct neighbor is metadata-only in this corpus
+\citep{dhyne2022}.  Energy lacks a technically read identification spine here.
+Industry finance has strong firm-level evidence but no reviewed firm-to-industry
+aggregation in the inspected branch \citep{ow2020}.  The uncertainty branch
+survives only in its narrower same-treatment form.
+
+This is a ranking for the next research decision, not a permanent ordering of
+topics.  New data access, source recovery, or a sharper empirical puzzle could
+change it.  Within current evidence, the fiscal program combines the strongest
+observable puzzle with the most feasible path to a discriminating answer.
+
+\section{The PI decision and the next frontier}
+
+The literature program has reached a real human decision boundary.  The PI
+should choose one of four actions.
+
+\begin{table}[H]
+\small
+\centering
+\caption{Decision choices and immediate consequences}
+\begin{tabularx}{\textwidth}{@{}R{0.18\textwidth}Y Y@{}}
+\toprule
+Choice & Scientific meaning & Next authorized frontier \\
+\midrule
+Select the recommended question & Fiscal treatment, timing, and mechanism reconciliation becomes the mission & Freeze empirical target and data feasibility; then compare canonical foundations and executable baselines \\
+Revise it & The fiscal puzzle remains, but treatment, outcomes, mechanism, or scope changes & Return the revised tuple to a bounded closest-neighbor and feasibility check \\
+Select the uncertainty alternative & Prioritize the price--action--link discriminator despite lower feasibility & Test treatment equivalence, direct action observability, network stability, and link-data feasibility first \\
+Stop or defer & Neither program warrants further work now & Preserve the corpus and reader synthesis; no build follows \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+If the recommended question is selected, the next step is not to write a Dynare
+file.  L5 begins with an empirical-target and data-feasibility freeze.  It must
+define the treatment clock, sample, exposure map, response vector, horizon,
+uncertainty requirements, and reproduction target.  Only then should the lane
+compare canonical model foundations and executable code, choose the smallest
+adequate foundation, create a source-led study copy, derive its equations, and
+align the baseline code.
+
+\begin{boundarybox}
+\textbf{No-build boundary.}
+This synthesis does not select a primary benchmark, establish novelty or causal
+validity, or authorize project derivation, DSGE/Dynare authoring, calibration,
+simulation, estimation, or policy claims.  Those actions remain blocked until
+the PI selects or revises a research question and the subsequent foundation
+gates pass.
+\end{boundarybox}
+
+The intellectual result is narrower and more useful than a model choice.  We
+now know what a model would have to explain, which simpler mechanisms it must
+beat, which empirical clocks can invalidate its interpretation, and what
+evidence would end the project before complexity accumulates.
+
+\appendix
+\section{Evidence map: sources as roles, not chapters}
+
+Table~\ref{tab:source-roles} maps the corpus into the argument.  It is not a
+quality ranking.  A source can be technically strong while answering a
+different object from the recommended question.
+
+\begin{longtable}{@{}R{0.16\textwidth}R{0.29\textwidth}R{0.28\textwidth}R{0.19\textwidth}@{}}
+\caption{Compact source-role map}\label{tab:source-roles}\\
+\toprule
+Role in the spine & Principal sources & What the role contributes & Boundary \\
+\midrule
+\endfirsthead
+\toprule
+Role in the spine & Principal sources & What the role contributes & Boundary \\
+\midrule
+\endhead
+Network exposure and aggregation
+& \citet{aot2010}, \citet{beaio2009}, \citet{fsw2008}
+& Higher-order exposure, diversification, dynamic real propagation, and accounting construction
+& Not a shock, behavioral elasticity, causal multiplier, or complete equilibrium \\
+Nominal and relative-price translation
+& \citet{bcrm2009}, \citet{ns2010}, \citet{rubbo2023}, \citet{psw2017}, \citet{bhk2007}
+& Materials, heterogeneous adjustment, network Phillips curves, rigidity-adjusted shock origins, and sign vetoes
+& Different sectors, shocks, adjustment regimes, and capital/durability structures \\
+Factors, slack, finance, and dynamic adjustment
+& \citet{bf2022}, \citet{cm2023}, \citet{ow2020}, \citet{bloom2009}
+& Supply/demand taxonomy, labor mobility, balance-sheet incidence, and non-convex response paths
+& Often static, two-sector, firm-level, or partial equilibrium rather than procurement-network evidence \\
+Fiscal incidence and composition
+& \citet{nr2011}, \citet{bct2023}, \citet{brs2023}, \citet{brso2025}, \citet{bigg2024}, \citet{fps2024}, \citet{ffs2015}
+& Relative industry response, directional procurement incidence, sector origin, nominal composition, allocation, and recipient growth
+& Treatments, frequencies, outcomes, and aggregate/relative estimands differ \\
+Fiscal information timing
+& \citet{ramey2011}, \citet{lwy2013}, \citet{fisherpeters2010}, \citet{benzeevpappa2017}, \citet{fornigambetti2010}, \citet{usproclock2026}
+& News versus realization, information-span tests, market and predictive proxies, and administrative clocks
+& No method automatically reveals the first contract-information date \\
+Uncertainty mechanism
+& \citet{cc2025}, \citet{bdg2020}, \citet{kmnt2024}, \citet{ctu2025}, \citet{grigorissegal2026}, \citet{saijo2025}
+& Network incidence, second-moment distinction, endogenous links, public volatility measurement, real options, and precautionary pricing
+& Treatments are non-equivalent; direct inaction and high-frequency links remain difficult \\
+International and omitted-branch comparators
+& \citet{hlpn2025}, \citet{agddgq2026}, \citet{dhyne2022}
+& Covariance-versus-transmission discipline, open-economy price wedges, and foreign-demand novelty warning
+& Recovered or imposed wedges are not identified historical shocks; one direct neighbor is unread \\
+\bottomrule
+\end{longtable}
+
+\section{Source, version, and inference boundaries}
+
+The full 102-page technical dossier is the source/evidence companion to this
+reader synthesis.  It records equation-level readings, paper-version deltas,
+source-code inspection, access blockers, detailed assumptions, hashes, and
+nonclaims.  The durable corpus manifest and PI reading notes remain controlling
+for exact provenance.
+
+The most consequential version limits for this synthesis are:
+
+\begin{itemize}
+  \item several canonical readings use working-paper or author versions when
+  the final article was closed; final-version deltas are not silently assumed;
+  \item no cited source code, model, regression, calibration, or simulation was
+  executed in this literature lane;
+  \item final replication packages were sometimes identified and inspected
+  selectively, but package existence is not code fidelity or reproduced
+  evidence;
+  \item Proebsting (2022) and Dhyne et al. (2022) are access/metadata warnings,
+  not technical evidence;
+  \item the public procurement schema supplies administrative events and
+  accounting states, not verified delivery, acceptance, invoice, payment, or
+  universal first-information dates;
+  \item OptionMetrics dependence and selected public-issuer coverage remain
+  feasibility limits for the uncertainty branch; and
+  \item no current BEA network vintage, valuation, concordance, or technology
+  transformation has been selected for a project model.
+\end{itemize}
+
+Three labels govern the prose.  \sourceclaim{} identifies an inspected result
+or source-defined object.  \synthesisclaim{} identifies an inference obtained
+by comparing source objects.  \openclaim{} identifies an empirical,
+mathematical, numerical, access, or code-alignment issue not established by the
+current corpus.  Citations support the first two at the level documented in the
+technical companion; they do not certify scientific truth.
+
+\section{Nonclaims}
+
+This synthesis does not establish exhaustive literature coverage, exact
+replication, code fidelity, numerical validation, or a unique primitive fiscal
+or uncertainty shock.  It also does not establish causal validity of the
+recommended design, a transferable aggregate multiplier, novelty, a primary
+model benchmark, optimal policy, the PI's final selection, or readiness to
+derive, calibrate, simulate, or estimate a project model.
+
+It also does not claim that the recommended mechanism ladder is the only
+possible ordering.  The ordering follows the present source evidence and burden
+of proof: measured composition, prices, recipient characteristics, and labor
+mobility should be tested before an unobserved capacity state absorbs their
+variation.  Evidence that directly measures binding capacity or rules out the
+closer comparators would overturn that order.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem[Acemoglu et al.(2010)]{aot2010}
+Acemoglu, D., Ozdaglar, A., and Tahbaz-Salehi, A. (2010).
+Cascades in networks and aggregate volatility. NBER Working Paper 16516.
+
+\bibitem[Aguilar et al.(2026)]{agddgq2026}
+Aguilar, P., Dominguez-Diaz, R., Gallegos, J.-E., and Quintana, J. (2026).
+The transmission of foreign shocks in a networked economy. Banco de Espana
+Working Paper 2607.
+
+\bibitem[Baqaee and Farhi(2022)]{bf2022}
+Baqaee, D., and Farhi, E. (2022). Supply and demand in disaggregated Keynesian
+economies with an application to the COVID-19 crisis. \emph{AER}, 112(5).
+
+\bibitem[Barattieri et al.(2023)]{bct2023}
+Barattieri, A., Cacciatore, M., and Traum, N. (2023). Estimating the effects of
+government spending through the production network. NBER Working Paper 31680.
+
+\bibitem[Barsky et al.(2007)]{bhk2007}
+Barsky, R., House, C., and Kimball, M. (2007). Sticky-price models and durable
+goods. \emph{AER}, 97(3).
+
+\bibitem[Ben Zeev and Pappa(2017)]{benzeevpappa2017}
+Ben Zeev, N., and Pappa, E. (2017). Chronicle of a war foretold: The
+macroeconomic effects of anticipated defence spending shocks. \emph{Economic
+Journal}, 127(603).
+
+\bibitem[Berger et al.(2020)]{bdg2020}
+Berger, D., Dew-Becker, I., and Giglio, S. (2020). Uncertainty shocks as
+second-moment news shocks. \emph{Review of Economic Studies}, 87(1).
+
+\bibitem[Bloom(2009)]{bloom2009}
+Bloom, N. (2009). The impact of uncertainty shocks. \emph{Econometrica}, 77(3).
+
+\bibitem[Bouakez et al.(2009)]{bcrm2009}
+Bouakez, H., Cardia, E., and Ruge-Murcia, F. (2009). The transmission of
+monetary policy in a multi-sector economy. \emph{IER}, 50(4).
+
+\bibitem[Bouakez et al.(2023)]{brs2023}
+Bouakez, H., Rachedi, O., and Santoro, E. (2023). The government spending
+multiplier in a multisector economy. \emph{AEJ: Macro}, 15(1).
+
+\bibitem[Bouakez et al.(2025)]{brso2025}
+Bouakez, H., Rachedi, O., and Santoro, E. (2025). The sectoral origins of
+heterogeneous spending multipliers. \emph{Journal of Public Economics}, 248.
+
+\bibitem[Cacciatore and Candian(2025)]{cc2025}
+Cacciatore, M., and Candian, G. (2025). Uncertainty through the production
+network: Sectoral origins and macroeconomic implications. NBER WP 33953.
+
+\bibitem[Cantelmo and Melina(2023)]{cm2023}
+Cantelmo, A., and Melina, G. (2023). Sectoral labor mobility and optimal
+monetary policy. \emph{Macroeconomic Dynamics}, 27(1).
+
+\bibitem[Castelnuovo et al.(2025)]{ctu2025}
+Castelnuovo, E., Tuzcuoglu, K., and Uzeda, L. (2025). Sectoral uncertainty: A
+hierarchical-volatility approach. \emph{JBES}, 43(4).
+
+\bibitem[Cox et al.(2024)]{bigg2024}
+Cox, L., Mueller, G., Pasten, E., Schoenle, R., and Weber, M. (2024). Big G.
+\emph{Journal of Political Economy}, 132(10).
+
+\bibitem[Dhyne et al.(2022)]{dhyne2022}
+Dhyne, E., Kikkawa, A., Komatsu, T., Mogstad, M., and Tintelnot, F. (2022).
+Foreign demand shocks to production networks: Firm responses and worker
+impacts. SSRN metadata record; full text not technically read.
+
+\bibitem[Ferraz et al.(2015)]{ffs2015}
+Ferraz, C., Finan, F., and Szerman, D. (2015). Procuring firm growth: The
+effects of government purchases on firm dynamics. NBER WP 21219.
+
+\bibitem[Fisher and Peters(2010)]{fisherpeters2010}
+Fisher, J., and Peters, R. (2010). Using stock returns to identify government
+spending shocks. \emph{Economic Journal}, 120(544).
+
+\bibitem[Flynn et al.(2024)]{fps2024}
+Flynn, J., Patterson, C., and Sturm, J. (2024). Fiscal policy in a networked
+economy. NBER Working Paper 29619, revised June 2024.
+
+\bibitem[Foerster et al.(2008)]{fsw2008}
+Foerster, A., Sarte, P.-D., and Watson, M. (2008). Sectoral vs. aggregate
+shocks: A structural factor analysis of industrial production. NBER WP 14389.
+
+\bibitem[Forni and Gambetti(2010)]{fornigambetti2010}
+Forni, M., and Gambetti, L. (2010). Fiscal foresight and the effects of
+government spending. UFAE and IAE Working Paper 851.10.
+
+\bibitem[Grigoris and Segal(2026)]{grigorissegal2026}
+Grigoris, F., and Segal, G. (2026). Investment under upstream and downstream
+uncertainty. \emph{Journal of Finance}, 81(1).
+
+\bibitem[Horowitz and Planting(2009)]{beaio2009}
+Horowitz, K., and Planting, M. (2009). \emph{Concepts and Methods of the U.S.
+Input-Output Accounts}. U.S. Bureau of Economic Analysis.
+
+\bibitem[Huo et al.(2025)]{hlpn2025}
+Huo, Z., Levchenko, A., and Pandalai-Nayar, N. (2025). International
+comovement in the global production network. \emph{Review of Economic Studies},
+92(1).
+
+\bibitem[Kopytov et al.(2024)]{kmnt2024}
+Kopytov, A., Mishra, B., Nimark, K., and Taschereau-Dumouchel, M. (2024).
+Endogenous production networks under supply chain uncertainty.
+\emph{Econometrica}, 92(5).
+
+\bibitem[Leeper et al.(2013)]{lwy2013}
+Leeper, E., Walker, T., and Yang, S.-C. (2013). Fiscal foresight and information
+flows. \emph{Econometrica}, 81(3).
+
+\bibitem[Nakamura and Steinsson(2010)]{ns2010}
+Nakamura, E., and Steinsson, J. (2010). Monetary non-neutrality in a
+multi-sector menu cost model. \emph{QJE}, 125(3).
+
+\bibitem[Nekarda and Ramey(2011)]{nr2011}
+Nekarda, C., and Ramey, V. (2011). Industry evidence on the effects of
+government spending. \emph{AEJ: Macro}, 3(1).
+
+\bibitem[Ottonello and Winberry(2020)]{ow2020}
+Ottonello, P., and Winberry, T. (2020). Financial heterogeneity and the
+investment channel of monetary policy. \emph{Econometrica}, 88(6).
+
+\bibitem[Pasten et al.(2017)]{psw2017}
+Pasten, E., Schoenle, R., and Weber, M. (2017). Price rigidity and the origins
+of aggregate fluctuations. NBER Working Paper 23750.
+
+\bibitem[Proebsting(2022)]{proebsting2022}
+Proebsting, C. (2022). Market segmentation and spending multipliers.
+\emph{Journal of Monetary Economics}, 128. Identity verified; manuscript not
+technically read in this corpus.
+
+\bibitem[Ramey(2011)]{ramey2011}
+Ramey, V. (2011). Identifying government spending shocks: It's all in the
+timing. \emph{QJE}, 126(1).
+
+\bibitem[Rubbo(2023)]{rubbo2023}
+Rubbo, E. (2023). Networks, Phillips curves, and monetary policy.
+\emph{Econometrica}, 91(4).
+
+\bibitem[Saijo(2025)]{saijo2025}
+Saijo, H. (2025). Volatility shocks in networks. Author working paper.
+
+\bibitem[USAspending and GSA(2026)]{usproclock2026}
+U.S. Department of the Treasury and U.S. General Services Administration
+(2026). USAspending/FPDS and SAM.gov public data dictionaries, schemas, APIs,
+and reporting documentation, inspected 17 July 2026.
+
+\end{thebibliography}
+
+\end{document}

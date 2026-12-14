@@ -1,0 +1,299 @@
+{
+  "schema_version": "audit_research_recipe.v1",
+  "paper_id": "hodrick-prescott-1981",
+  "evidence_contract": {
+    "schema_version": "audit_evidence_contract.v1",
+    "question": "Can the source-defined Hodrick-Prescott filtering operator, endpoint treatment, and finite-lambda behavior be reconstructed from the 1981 discussion paper on deterministic fixtures?",
+    "baseline": "The paper's lambda-infinity ordinary least-squares linear time trend limit.",
+    "primary_criterion": "The source-derived lambda-1600 operator passes the frozen first-order, independent-solver, invariance, symmetry, and objective vetoes and ranks ahead of the linear-trend limit on the declared fixture.",
+    "veto_diagnostics": [
+      "runtime_result_rejected",
+      "first_order_residual_above_1e-9",
+      "independent_solver_difference_above_1e-9",
+      "constant_or_linear_path_not_preserved",
+      "lambda_zero_not_identity",
+      "smoother_not_symmetric",
+      "source_candidate_fails_finite_lambda_objective"
+    ],
+    "explanatory_diagnostics": [
+      "lambda_400_1600_6400_sensitivity",
+      "large_lambda_linear_trend_proximity",
+      "candidate_objective_scores"
+    ],
+    "nonclaims": [
+      "not_complete_historical_empirical_replication",
+      "not_table_1_replication",
+      "not_figure_1_replication",
+      "not_1980_1981_1997_version_identity",
+      "not_universal_lambda_1600_default",
+      "not_universal_paper_replication_capability",
+      "not_product_readiness"
+    ],
+    "artifact_roles": [
+      "primary_source",
+      "technical_reading",
+      "source_derivation",
+      "candidate_definition",
+      "fresh_computation",
+      "numerical_validation",
+      "candidate_ranking",
+      "reader_report",
+      "code_package"
+    ],
+    "completion_outcome": "partial_replication"
+  },
+  "sources": [
+    {
+      "source_id": "hp81-primary",
+      "path": "sources/hodrick_prescott_1981_discussion_paper_451.pdf",
+      "sha256": "a076a4614f309792287b9cde535541518e31bc22727f77350521e6fd14860e28",
+      "role": "primary_filter_method_source"
+    }
+  ],
+  "foundation_artifacts": [
+    {
+      "artifact_id": "hp81-technical-reading",
+      "path": "foundation/technical_reading.md",
+      "sha256": "d820955bda6c09491af0121271598d46d4b783c589e9013e01348584982fa1b5",
+      "role": "pi_style_technical_reading",
+      "source_ids": [
+        "hp81-primary"
+      ],
+      "evidence_class": "input_source"
+    },
+    {
+      "artifact_id": "hp81-equation-inventory",
+      "path": "foundation/equation_inventory.md",
+      "sha256": "2fa80896d41adac684ded1e856854fa49c540a987221e881ff5f813d2f4dd118",
+      "role": "source_equation_inventory",
+      "source_ids": [
+        "hp81-primary"
+      ],
+      "evidence_class": "input_source"
+    },
+    {
+      "artifact_id": "hp81-endpoint-derivation",
+      "path": "foundation/endpoint_derivation.md",
+      "sha256": "389dea618aaf2db0e9b1a4cba66182cc092362f371170b30f3660cb413d3bab1",
+      "role": "source_led_endpoint_derivation",
+      "source_ids": [
+        "hp81-primary"
+      ],
+      "evidence_class": "input_source"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "source-hp",
+      "label": "Source HP operator",
+      "description": "The source-derived natural-endpoint HP operator at the paper's quarterly lambda of 1600.",
+      "source_ids": [
+        "hp81-primary"
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "source-hp-definition",
+          "path": "candidates/source_hp.md",
+          "sha256": "ad3cb0a7db56116ee498d8853d9afa6b4e4179c7c398e47391da7ce0f198bfd7",
+          "role": "candidate_definition",
+          "source_ids": [
+            "hp81-primary"
+          ],
+          "evidence_class": "input_source"
+        }
+      ]
+    },
+    {
+      "candidate_id": "linear-trend",
+      "label": "Linear time-trend limit",
+      "description": "The paper's source-named lambda-infinity limiting comparator.",
+      "source_ids": [
+        "hp81-primary"
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "linear-trend-definition",
+          "path": "candidates/linear_trend.md",
+          "sha256": "83ea7e7445fc0e9a135e224841e7ae09ce1a59e31dd7a6aab7f124ff985f2e44",
+          "role": "candidate_definition",
+          "source_ids": [
+            "hp81-primary"
+          ],
+          "evidence_class": "input_source"
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "mode": "command",
+    "trust_class": "locally_authored",
+    "script": "code/hp_filter_reconstruction.py",
+    "script_sha256": "a732fde5422f699827d2848a449cebe0c0d65d1ee7d0ff8b0f97174e5de9b811",
+    "arguments": [
+      "--out",
+      "{runtime_dir}"
+    ],
+    "timeout_seconds": 60,
+    "cpu_only": true,
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "outputs": [
+      {
+        "role": "hp_filter_reconstruction_result",
+        "path": "hp_result.json",
+        "evidence_class": "fresh_computation"
+      }
+    ]
+  },
+  "validation": {
+    "document": "hp_result.json",
+    "checks": [
+      {
+        "check_id": "runtime-accepted",
+        "pointer": "/accepted",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "dense-cg-veto",
+        "pointer": "/vetoes/dense_cg",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "first-order-veto",
+        "pointer": "/vetoes/first_order",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "constant-veto",
+        "pointer": "/vetoes/constant",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "linear-veto",
+        "pointer": "/vetoes/linear",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "lambda-zero-veto",
+        "pointer": "/vetoes/lambda_zero",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "symmetry-veto",
+        "pointer": "/vetoes/symmetry",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "objective-veto",
+        "pointer": "/vetoes/objective",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "solver-difference",
+        "pointer": "/diagnostics/max_dense_cg_difference",
+        "operator": "le",
+        "expected": 1e-9,
+        "veto": true
+      },
+      {
+        "check_id": "first-order-residual",
+        "pointer": "/diagnostics/max_first_order_residual",
+        "operator": "le",
+        "expected": 1e-9,
+        "veto": true
+      },
+      {
+        "check_id": "constant-invariance",
+        "pointer": "/diagnostics/constant_cycle_max",
+        "operator": "le",
+        "expected": 1e-9,
+        "veto": true
+      },
+      {
+        "check_id": "linear-invariance",
+        "pointer": "/diagnostics/linear_cycle_max",
+        "operator": "le",
+        "expected": 1e-9,
+        "veto": true
+      },
+      {
+        "check_id": "lambda-zero-identity",
+        "pointer": "/diagnostics/lambda_zero_identity_error",
+        "operator": "le",
+        "expected": 1e-12,
+        "veto": true
+      },
+      {
+        "check_id": "smoother-symmetry",
+        "pointer": "/diagnostics/smoother_symmetry_error",
+        "operator": "le",
+        "expected": 1e-9,
+        "veto": true
+      },
+      {
+        "check_id": "source-beats-linear",
+        "pointer": "/diagnostics/source_beats_linear_trend",
+        "operator": "eq",
+        "expected": true,
+        "veto": true
+      },
+      {
+        "check_id": "source-lambda",
+        "pointer": "/source_contract/lambda",
+        "operator": "eq",
+        "expected": 1600.0,
+        "veto": true
+      },
+      {
+        "check_id": "endpoint-contract",
+        "pointer": "/source_contract/endpoint_contract",
+        "operator": "eq",
+        "expected": "presample_elimination_to_T_minus_2_second_difference_matrix",
+        "veto": true
+      }
+    ]
+  },
+  "ranking": {
+    "document": "hp_result.json",
+    "score_pointer_template": "/candidates/{candidate_id}/score",
+    "direction": "minimize"
+  },
+  "report": {
+    "title": "Hodrick-Prescott 1981 Filter Reconstruction",
+    "summary": "A source-derived HP operator at lambda 1600 is tested on deterministic fixtures against the paper's linear-trend limit using independent solvers and analytical vetoes.",
+    "limitations": [
+      "The historical U.S. dataset was not reconstructed.",
+      "Table 1 and Figure 1 were not reconstructed.",
+      "The 1981 discussion paper was not proven byte-identical to the 1980 working paper or 1997 journal version.",
+      "The deterministic fixture does not establish the paper's empirical findings.",
+      "Lambda 1600 is paper- and quarterly-frequency-bound, not a universal default."
+    ],
+    "code_paths": [
+      "code/hp_filter_reconstruction.py",
+      "code/test_hp_filter_reconstruction.py"
+    ]
+  },
+  "run_manifest": {
+    "data_version": "deterministic-analytical-fixture-v1",
+    "random_seeds": "N/A: deterministic fixture with no stochastic draws",
+    "plan_file": "docs/plans/audit_replicate_final_product_program_2026_07_16/subplans/P5_hp_vertical_slice_execution.md",
+    "result_file": "docs/plans/audit_replicate_final_product_program_2026_07_16/results/P5_result.md"
+  }
+}

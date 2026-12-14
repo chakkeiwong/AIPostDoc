@@ -1,0 +1,5 @@
+# D338 Node 001: Same-Object Mapping And Shock Units
+
+Verdict: `D338_SAME_OBJECT_MAPPING_UNIT_CONTRACT_ACCEPTED_NEXT_ERROR_BOUND_AUTHORIZED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d338_same_object_obc_initial_state_and_shock_unit_audit_2026_07_02/run/d338_same_object_obc_initial_state_and_shock_unit_audit_result.json`.

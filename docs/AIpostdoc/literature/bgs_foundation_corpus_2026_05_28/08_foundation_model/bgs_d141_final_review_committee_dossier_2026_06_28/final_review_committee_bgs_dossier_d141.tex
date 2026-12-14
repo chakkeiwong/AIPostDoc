@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+
+\title{Final Review-Committee BGS Replication, Code, Derivation, And Verdict Dossier}
+\author{AI Postdoc Reconstruction Lane}
+\date{2026-06-28}
+
+\begin{document}
+\maketitle
+
+\section*{Executive Verdict}
+
+The review-committee verdict should be deliberately split by claim class.
+
+First, the public author-output path reproduces the headline LSAP
+counterfactual magnitudes reported in the paper. D140 loaded the public author
+metadata and stored result dictionary, followed the author \texttt{counterfactuals.py}
+sequence without running a new posterior, and obtained:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+target & paper claim & D140 author-output result \\
+\midrule
+annual inflation & about $-0.9$ & $-0.89652922667113$ \\
+investment & nearly $+8$ & $7.944702638945252$ \\
+consumption & about $-1.2$ & $-1.1551950065782763$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Second, the leading independent package-local B16 reconstruction has a
+pydsge-Dynare same-surface likelihood bridge with limits. D139A matched the B16
+raw/mode surface in pydsge and Dynare, with a likelihood residual of
+\texttt{0.05348621221992289} and a remaining objective gap explained mainly by
+the known prior-normalization/accounting residual.
+
+Third, the B16 candidate is the lead package-local code/report endpoint with
+strong-tau diagnostic support, but this is still not unique BGS truth. D137/D138
+certify only the strong-tau-with-limits endpoint, not active \texttt{lamb\_cbl},
+full Section 5/full-54 truth, independent Dynare counterfactuals, or posterior
+economic interpretation.
+
+\textbf{Final scientific verdict.} The paper's public author-output headline
+counterfactual is replicated with limits. Our independent B16 pydsge-Dynare
+reconstruction is internally bridged on a restricted/same-surface endpoint. The
+full unique BGS model remains unresolved because active CBL/full-54/independent
+counterfactual claim classes are not certified. The evidence does not justify
+accusing the published paper of a wrong headline LSAP counterfactual.
+
+\section*{What Was Actually Replicated}
+
+\subsection*{Author-Output Headline Counterfactual}
+
+D140 followed the author-code core:
+
+\begin{verbatim}
+load bgs_final0_meta.npz
+-> mod0.load_estim()
+-> load bgs_final0_res.npz
+-> simulate baseline
+-> switch off e_cbl
+-> switch off e_qe_b
+-> switch off e_qe_k
+-> compute all-LSAP effects as sim0 - sim4
+\end{verbatim}
+
+The stored public result dictionary contains \texttt{2000} draws:
+
+\begin{verbatim}
+pars=(2000,66), init=(2000,85), resid=(2000,87,11), flags=(2000,)
+\end{verbatim}
+
+The tested path used:
+
+\begin{verbatim}
+/home/chakwong/miniconda3/envs/bgs-pydsge-py38/bin/python
+\end{verbatim}
+
+The D140 full runtime completed in \texttt{409.692544} seconds. Baseline,
+no-CBL-no-QE-bond, and no-CBL-no-QE-bond-no-QE-capital paths had zero
+simulation flags. Two intermediate masks had \texttt{8/2000} flags; this is a
+numerical caveat, not a headline contradiction.
+
+\subsection*{Pydsge-Dynare Same-Surface Bridge}
+
+D139A answered a different question: can the leading package-local B16 surface
+be represented consistently in pydsge and Dynare?
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+component & value \\
+\midrule
+pydsge raw \texttt{lprob} & $-992.0206707582074$ \\
+pydsge likelihood & $-952.7910998947327$ \\
+pydsge prior & $-39.22957086347467$ \\
+Dynare objective & $-993.8438$ \\
+Dynare implied likelihood & $-952.8445861069526$ \\
+likelihood residual & $0.05348621221992289$ \\
+prior-normalization residual & $1.7696430295727268$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is good evidence for cross-implementation consistency on that surface. It
+is not evidence that B16 is the unique BGS model or that Dynare independently
+replicates the author-output counterfactual.
+
+\section*{Derivation, Typo, And Ambiguity Record}
+
+The reconstruction first built the source-led baseline:
+
+\begin{verbatim}
+GK2013 bank/QE foundation
+-> Smets-Wouters/Pfeifer macro backbone
+-> ZLB/OBC method layer
+-> BGS delta and ambiguity map
+\end{verbatim}
+
+The durable derivation and ambiguity record is part of the dossier:
+
+\begin{longtable}{p{0.34\textwidth}p{0.56\textwidth}}
+\toprule
+evidence & role \\
+\midrule
+baseline/delta atlas & source-led baseline and BGS delta atlas; source file is \texttt{bgs\_source\_math\_baseline\_delta\_atlas.md} plus PDF \\
+typo/ambiguity ledger & active typo/ambiguity ledger; source file is \texttt{bgs\_typo\_ambiguity\_branch\_ledger\_2026\_06\_09.md} \\
+node derivations & source-grounded derivations for live branch nodes; PDF is \texttt{master\_node\_derivations.pdf} \\
+CBL derivation note & CBL zero/effect derivation note; source file is \texttt{d83\_cbl\_derivation\_note.md} \\
+\bottomrule
+\end{longtable}
+
+The most important unresolved ambiguity classes are:
+
+\begin{longtable}{p{0.25\textwidth}p{0.33\textwidth}p{0.32\textwidth}}
+\toprule
+issue & status & consequence \\
+\midrule
+line 64/C.75 deposit-rate sign & unresolved conflict between printed equation and YAML/Euler reading & retain branch quarantine; no paper-error claim \\
+line 68/C.77 new-bank asset base & source-favored bank-held branch, YAML comparator retained & source-favored planning only \\
+SW/Pfeifer/BGS capital law coefficient & source-favored with executable comparator warning & keep branch warning visible \\
+CBL active/liquidity convention & unresolved executable/model-design issue & active \texttt{lamb\_cbl} not repaired \\
+OBC/ZLB method layer & static/source hook separated from runtime validation & no method overclaim \\
+\bottomrule
+\end{longtable}
+
+\section*{Code Modification Record}
+
+No original source YAML, data, or model file was edited as part of the final
+D139A/D140 evidence.
+
+All executable or diagnostic changes are package-local:
+
+\begin{longtable}{p{0.18\textwidth}p{0.34\textwidth}p{0.38\textwidth}}
+\toprule
+package & modification class & purpose \\
+\midrule
+D139A & package-local B16 YAML/data/mode copies and Dynare replay \texttt{.mod} files & same-surface pydsge-Dynare accounting \\
+D139A & generated mapping/accounting tables & document observable, parameter, prior, and objective bridge \\
+D140 & downloaded public author \texttt{meta} and \texttt{res} outputs into package & source-faithful author counterfactual runtime \\
+D140 & in-process compatibility shims & historical pydsge/grgrlib import compatibility \\
+D141 & report/index/validation files & committee-readable final synthesis \\
+\bottomrule
+\end{longtable}
+
+The final code index is:
+
+\begin{verbatim}
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/
+bgs_d141_final_review_committee_dossier_2026_06_28/
+final_code_reproducibility_index_d141.md
+\end{verbatim}
+
+\section*{Final Claim Taxonomy}
+
+\begin{longtable}{p{0.58\textwidth}p{0.32\textwidth}}
+\toprule
+claim & verdict \\
+\midrule
+BGS public author-output headline LSAP counterfactual & replicated with limits \\
+D139A pydsge-Dynare B16 raw/mode likelihood bridge & passed with limits \\
+D137/D138 strong-tau B16 endpoint & passed with limits \\
+detailed derivation/typo/ambiguity record & documented, unresolved nodes retained \\
+active \texttt{lamb\_cbl} repair & not certified \\
+full Section 5/full-54 BGS truth & not certified \\
+independent Dynare replication of author-output counterfactual & not certified \\
+posterior moments/economic interpretation for final BGS & not certified \\
+unique corrected BGS model & not certified \\
+justified accusation that published headline counterfactual is wrong & no \\
+\bottomrule
+\end{longtable}
+
+\section*{Scientific Verdict}
+
+The fairest scientific reading is that the published headline counterfactual is
+reproducible from the public author outputs, while our independent
+reconstruction remains a carefully documented partial reconstruction with
+explicit unresolved branches.
+
+The paper remains difficult to reconstruct because the text/code record has
+real ambiguities and because active-CBL/full-54 claim classes were not
+independently certified. But D140 materially changes the endpoint: the headline
+LSAP numbers themselves are no longer a credible target for accusation under the
+evidence we have. The correct final report is therefore not a paper-error
+report. It is a high-detail replication-and-limits dossier.
+
+\section*{Remaining Work If A Stronger Claim Is Required}
+
+A stronger project would need a separately authorized phase that proves or
+blocks:
+
+\begin{enumerate}
+\item independent Dynare counterfactual replication of the author-output headline path;
+\item active \texttt{lamb\_cbl} model-design resolution;
+\item full-54/full Section 5 model restoration;
+\item posterior economic moments and interpretation under the chosen final model;
+\item a source-faithful answer to each live ambiguity branch, especially line 64.
+\end{enumerate}
+
+Those are future stronger-claim gates. They are not prerequisites for the D141
+committee verdict above.
+
+\section*{Required Nonclaims}
+
+\begin{verbatim}
+No source YAML/data/model edit.
+No unique corrected BGS model.
+No active lamb_cbl repair.
+No full Section 5 BGS truth.
+No full 54-parameter BGS truth.
+No independent Dynare counterfactual replication.
+No posterior moment or economic interpretation claim.
+No claim that every BGS modeling choice is correct.
+No justified published-paper error accusation.
+\end{verbatim}
+
+\end{document}

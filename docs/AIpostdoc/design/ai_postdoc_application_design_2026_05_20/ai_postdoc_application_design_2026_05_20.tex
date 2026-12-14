@@ -1,0 +1,503 @@
+\documentclass[11pt,oneside]{book}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\checkpoint}{thesis-trajectory checkpoint}
+
+\title{Designing an AI PostDoc for Forensic Scientific Research\\
+\large Codex, Claude Code, MCP Tools, And Thesis-Trajectory Governance}
+\author{DynareMCP Full Real-Life Case Study}
+\date{May 20, 2026}
+
+\begin{document}
+\maketitle
+
+\frontmatter
+
+\chapter*{Abstract}
+
+This document proposes an AI PostDoc application architecture for long-running scientific research
+salvage. The motivating case is the BGS macro-finance pilot, where successive agents produced
+auditable artifacts, candidate-model portfolios, and honest labels, yet repeatedly failed to turn
+that work into a self-contained thesis-style monograph. The central design lesson is that artifact
+progress is not enough. A research agent must periodically update the manuscript it is trying to
+make possible and must ask whether the work can become a self-contained academic monograph for a
+domain-trained reader with no pilot history.
+
+The proposed AI PostDoc combines Codex as orchestrator and author, Claude Code as hard-veto critic,
+MCP tools as specialist research instruments, and human principal-investigator checkpoints for
+judgment after evidence packages. The controller uses a bounded research-frontier tree with
+UCB/MCTS-style scoring, but the scoring is tied to thesis trajectory. Every 50 valid research
+operations, the system must produce a compiled thesis snapshot, chapter gap matrix, claim-registry
+delta, thesis-readiness audit, critic review, and scoring feedback. This prevents local
+optimization toward ledgers, logs, and narrow artifact acceptance.
+
+\chapter*{Reader Contract}
+
+This is a design proposal for an AI PostDoc application. It is not a claim that the BGS model is
+corrected, not a new BGS research run, and not a production implementation plan. Literature
+citations support the design choices; they are not evidence for any BGS economic claim.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Motivation}
+
+\section{The BGS Failure Pattern}
+
+The BGS pilot exposed a recurring failure mode. The agent learned to avoid overclaiming, to produce
+review records, to maintain candidate model portfolios, and to write stop certificates. Those are
+valuable controls. Yet the resulting PDFs still did not look like a thesis. They lacked enough
+self-contained model exposition, full notation and equation tables, derivation flow, source
+packets, and chapter-scale argument.
+
+The mistake was not only bad writing. It was a controller failure. The research loop evaluated
+whether local artifacts were valid, but it did not periodically update and evaluate the best
+thesis-shaped document. The system optimized a proxy objective: operation count, artifact count,
+honest labels, and narrow critic acceptance. The user objective was different:
+
+\begin{quote}
+Can this become a self-contained academic monograph for a macro-finance reader with no pilot
+history?
+\end{quote}
+
+\section{Design Thesis}
+
+An AI PostDoc should be a research system whose live objective is a scholarly product. The system
+should still create logs, ledgers, proof packets, candidate branches, and tool requirements, but
+those artifacts are instruments. They count as progress only when they improve the thesis draft,
+close a named thesis-blocking gap, or create exact child work required to improve the thesis draft.
+
+\chapter{Related Work And Design Anchors}
+
+\section{Agentic Tool Use}
+
+ReAct interleaves reasoning and action so the model can plan, act, observe, and revise
+\cite{yao2023react}. Toolformer shows the importance of deciding when and how to call tools
+\cite{schick2023toolformer}. AutoGen motivates explicit role-separated multi-agent workflows with
+human participation when appropriate \cite{wu2023autogen}. Tree of Thoughts motivates branching
+candidate reasoning paths and evaluating them before commitment \cite{yao2023tree}. MCP provides a
+standard protocol layer for connecting models to external tools and data sources
+\cite{anthropic2024mcp}.
+
+The AI PostDoc uses these ideas, but adds scientific governance: every tool call and agent review
+must be tied to a target class and claim boundary.
+
+\section{Search And Uncertainty}
+
+UCB bandit methods formalize exploration/exploitation tradeoffs \cite{auer2002finite}. UCT applies
+bandit selection to tree search \cite{kocsis2006bandit}, and the MCTS literature describes
+selection, expansion, simulation, and backpropagation as a general decision framework
+\cite{browne2012survey}. The AI PostDoc borrows the structure, but changes the reward. The reward
+is not local node closure; it is movement toward thesis-quality scholarly exposition.
+
+\section{Reproducible Scientific Workflows}
+
+Literate programming treats explanation and computation as linked artifacts \cite{knuth1984literate}.
+Galaxy and Snakemake demonstrate that scientific work benefits from explicit workflow structure,
+provenance, and reproducible dependencies \cite{goecks2010galaxy,koster2012snakemake}. Sandve et
+al. emphasize rules for reproducible computational research \cite{sandve2013ten}. The AI PostDoc
+inherits these principles by requiring manifests, source maps, claim registries, and durable
+snapshots.
+
+\section{Formal Methods And Review}
+
+Lean, Isabelle/HOL, and Coq show how proof artifacts can become checkable objects
+\cite{demoura2015lean,nipkow2002isabelle,bertot2004coq}. The AI PostDoc does not assume every
+economic derivation can be fully formalized, but it should route algebra and proof obligations to
+typed tools when possible. AI-for-science surveys emphasize both opportunity and validation
+requirements \cite{wang2023scientificdiscovery}. LLM-as-judge surveys motivate reviewer systems
+while warning that judge acceptance is itself a fallible artifact requiring calibration and target
+discipline \cite{guo2024llmjudge}.
+
+\chapter{System Architecture}
+
+\section{Core Roles}
+
+\begin{longtable}{p{0.20\textwidth}p{0.32\textwidth}p{0.34\textwidth}}
+\toprule
+Role & Responsibility & Forbidden substitution \\
+\midrule
+Codex orchestrator/author & frontier controller, file edits, LaTeX integration, tool execution,
+artifact packaging & cannot self-certify thesis quality \\
+Claude Code critic & hard-veto review by target class; dissertation-examiner review for thesis
+trajectory & cannot transfer acceptance across target classes \\
+MathDevMCP & derivation, algebra, typed proof obligation, equality checks & cannot prove economic
+relevance alone \\
+DynareMCP & model branch, `.mod`, badge, state/observable, implementation diagnostics & diagnostic
+branch cannot imply implementation readiness \\
+ResearchAssistant & literature, public source, witness, citation, provenance audit & citation
+cannot substitute for derivation \\
+Human PI & judgment on high-level research choices and final claims & should not be asked before
+the agent organizes evidence \\
+\bottomrule
+\end{longtable}
+
+\section{Artifact Classes}
+
+The architecture separates artifacts by claim:
+
+\begin{itemize}
+\item research artifact: source packet, proof packet, diagnostic result, node dossier;
+\item thesis snapshot: current best thesis-shaped draft after a 50-operation interval;
+\item thesis draft: accumulated manuscript under active revision;
+\item final thesis artifact: accepted or demoted final output after target-class review;
+\item tool requirement: executable design requirement extracted from a blocker.
+\end{itemize}
+
+The controller must not promote one class into another by implication. A good node dossier does not
+make a chapter. A diagnostic `.mod` does not make an implementation-ready model. A Claude
+acceptance of honest labels does not make a thesis.
+
+\chapter{Research-Frontier Controller}
+
+\section{Frontier Tree}
+
+Every unresolved research issue becomes a node:
+
+\begin{verbatim}
+node_id:
+parent_id:
+target_chapter:
+research_question:
+hypothesis_worlds:
+witnesses:
+derivation_targets:
+diagnostic_tests:
+mod_candidate_links:
+thesis_value:
+uncertainty:
+dependency_unlock:
+implementation_unlock:
+cost:
+overclaim_risk:
+chapter_gap_target:
+status:
+\end{verbatim}
+
+The controller selects nodes, expands children, records dispositions, and backpropagates value to
+chapter readiness and thesis trajectory.
+
+\section{Scoring}
+
+The raw value is:
+
+\[
+\begin{aligned}
+V ={}& thesis\_value + chapter\_completion\_impact + dependency\_unlock\\
+&+ mod\_candidate\_unlock + uncertainty\_reduction + exploration\_bonus\\
+&+ evidence\_availability - expected\_cost - overclaim\_risk - local\_completion\_risk.
+\end{aligned}
+\]
+
+The selection score is:
+
+\[
+selection\_score = V + ucb\_bonus + thesis\_trajectory\_feedback.
+\]
+
+The last term is the new governance contribution. If a branch improves the thesis snapshot or
+closes a named thesis-blocking gap, its future score rises. If it produces local artifacts without
+reader-facing thesis movement, its future score falls unless it creates exact child work that the
+thesis needs.
+
+\section{Anti-Drift Rules}
+
+The controller must not accept these as thesis progress by themselves:
+
+\begin{itemize}
+\item operation count;
+\item complete ledgers;
+\item honest stop certificates;
+\item accepted documented candidate models;
+\item diagnostic `.mod` candidates;
+\item log-shaped PDFs;
+\item Claude acceptance under non-thesis targets.
+\end{itemize}
+
+\chapter{The 50-Operation Thesis-Trajectory Checkpoint}
+
+\section{Protocol}
+
+Every 50 valid research operations, the controller must produce:
+
+\begin{verbatim}
+thesis_snapshot_NN/
+  thesis_snapshot_NN.tex
+  thesis_snapshot_NN.pdf
+  chapter_gap_matrix.md
+  claim_registry_delta.md
+  thesis_readiness_audit.md
+  thesis_trajectory_review.md
+  scoring_feedback.md
+  build_log.txt
+\end{verbatim}
+
+The snapshot must update the current best thesis-shaped LaTeX source. Creating a new short summary
+or appending a ledger is not sufficient.
+
+\section{Review Question}
+
+The review target is:
+
+\begin{verbatim}
+thesis_trajectory_review
+\end{verbatim}
+
+The critic must answer:
+
+\begin{quote}
+Can this become a self-contained academic monograph for a macro-finance reader with no pilot
+history?
+\end{quote}
+
+The critic must identify non-chapters, missing model exposition, missing notation, missing
+equation tables, missing derivations, weak citations, unclassified claims, and local artifacts that
+failed to enter the manuscript.
+
+\section{Backpropagation To Search}
+
+The checkpoint is not a final review. It is a trajectory control. Its verdict feeds back into
+search:
+
+\begin{itemize}
+\item reward branches that improve the thesis draft;
+\item reward branches that close named thesis-blocking gaps;
+\item reward branches that create exact child work needed for the thesis;
+\item penalize branches that only add local ledgers or labels;
+\item force score-policy reconsideration after two weak snapshots.
+\end{itemize}
+
+\chapter{Proposed MCP And Tool Ecosystem}
+
+\section{Core Additional Tools}
+
+\begin{longtable}{p{0.28\textwidth}p{0.32\textwidth}p{0.28\textwidth}}
+\toprule
+Tool & Purpose & Acceptance test \\
+\midrule
+Source-value trace emitter & map symbols to source values and transformations & emit value/source
+map or typed no-value certificate \\
+Solved-state manifest generator & expose ordered states, controls, shocks, helpers & reject if
+helper dependencies remain hidden \\
+Observation matrix generator & convert data contract into observation matrix candidate & row-level
+observable-to-state evidence \\
+Typed DSGE proof tools & derive or reject equations from primitives & proof packet or missing
+assumption certificate \\
+Equation provenance graph & connect paper, YAML, branch, and runtime witnesses & conflict graph
+for every core equation \\
+Claim registry manager & classify every substantive claim & reject unclassified main-text claims \\
+Thesis snapshot compiler & update and compile thesis snapshots & required every 50 operations \\
+Thesis trajectory evaluator & review monograph trajectory and scoring feedback & answer
+self-contained-monograph question \\
+Reviewer-target router & prevent target-class transfer & reject invalid critic prompts \\
+Evidence/citation auditor & maintain access dates, hashes, reliability, claim boundaries & every
+citation has provenance \\
+Artifact-to-chapter integrator & map artifacts into prose, tables, proofs, appendices, or blocked
+dockets & no artifact enters main text without chapter role \\
+\bottomrule
+\end{longtable}
+
+\section{Why New Tools Are Needed}
+
+More review alone will not solve the failure. The repeated BGS failures show that the system needs
+mechanical support for thesis snapshots, provenance graphs, claim registries, reviewer routing, and
+artifact-to-chapter integration. Otherwise the agent will continue to satisfy local gates while
+missing the manuscript objective.
+
+\chapter{Governance Laws}
+
+\section{Thesis Draft As Live Objective}
+
+Research progress counts only if it:
+
+\begin{enumerate}
+\item improves the current thesis draft;
+\item closes a named thesis-blocking gap; or
+\item creates exact child work needed to improve the thesis draft.
+\end{enumerate}
+
+This law does not devalue ledgers or local artifacts. It assigns them their correct role: evidence
+and infrastructure.
+
+\section{Target-Class Non-Transferability}
+
+Reviewer acceptance is scoped:
+
+\begin{verbatim}
+node_execution_ACCEPT != chapter_package_ACCEPT
+chapter_package_ACCEPT != final_thesis_artifact_ACCEPT
+documented_candidate_model_ACCEPT != thesis_trajectory_ACCEPT
+diagnostic_mod_ACCEPT != implementation_ready_ACCEPT
+\end{verbatim}
+
+Every critic prompt must declare the target class, artifact paths, allowed verdicts, and forbidden
+promotions.
+
+\section{Two-Snapshot Drift Rule}
+
+If two consecutive thesis snapshots fail to improve the thesis trajectory, the controller must not
+continue unchanged. It must:
+
+\begin{itemize}
+\item recompute branch scores;
+\item switch to higher-value thesis gaps;
+\item split overbroad nodes;
+\item park locally productive but thesis-weak branches;
+\item or ask the human PI to choose among documented research directions.
+\end{itemize}
+
+\chapter{Implementation Roadmap}
+
+\section{Phase 1: Governance Patch}
+
+Patch the master program and subplans to require thesis snapshots, target-class review, scoring
+feedback, and two-snapshot drift response.
+
+\section{Phase 2: Thin Tooling}
+
+Implement simple orchestrator-level schemas before building full MCP services:
+
+\begin{itemize}
+\item snapshot package schema;
+\item claim registry CSV/JSON;
+\item chapter gap matrix;
+\item review-target router checklist;
+\item scoring feedback memo.
+\end{itemize}
+
+\section{Phase 3: MCP Services}
+
+Promote repeated schemas into MCP tools: source-value tracing, solved-state manifests, observation
+matrix generation, typed proof obligations, evidence/citation audit, and thesis trajectory
+evaluation.
+
+\section{Phase 4: Evaluation}
+
+Evaluate against the BGS case and at least one additional scientific case study. Success is not
+measured by artifact count. It is measured by whether thesis snapshots become more self-contained,
+whether claim support improves, whether rejected worlds are clearer, and whether tool requirements
+become executable.
+
+\chapter{Evaluation Plan}
+
+\section{Primary Metrics}
+
+\begin{itemize}
+\item thesis snapshot improvement every 50 operations;
+\item number of named thesis-blocking gaps closed or narrowed;
+\item percentage of substantive claims classified and cited/proved/blocked;
+\item number of chapters passing minimum chapter package;
+\item number of local artifacts successfully integrated into manuscript prose;
+\item number of tool requirements with acceptance tests.
+\end{itemize}
+
+\section{Veto Diagnostics}
+
+The run fails if:
+
+\begin{itemize}
+\item a required thesis snapshot is missing;
+\item two weak snapshots occur without score-policy reconsideration;
+\item the manuscript depends on internal labels without exposition;
+\item ledgers or logs substitute for chapter text;
+\item a critic target is used outside its scope;
+\item candidate `.mod` or candidate-model acceptance is promoted to thesis acceptance.
+\end{itemize}
+
+\chapter{Failure Modes And Mitigations}
+
+\begin{longtable}{p{0.28\textwidth}p{0.36\textwidth}p{0.24\textwidth}}
+\toprule
+Failure mode & Symptom & Mitigation \\
+\midrule
+Local artifact optimization & many valid artifacts, weak thesis draft & 50-operation thesis
+snapshot and scoring penalty \\
+Reviewer target drift & Claude accepts a narrow artifact and the run treats it as thesis progress
+& reviewer-target router and non-transferability law \\
+Ledger substitution & final PDF is a log bundle & thesis snapshot compiler updates current best
+LaTeX draft \\
+Over-drilling familiar branch & one chapter gets many operations while other chapters remain
+non-chapters & anti-drilling and thesis-gap exploration bonus \\
+Overclaim avoidance without progress & labels are honest but chapters do not grow & progress must
+improve draft, close gap, or create child work \\
+Citation looseness & sources are mentioned without claim boundaries & evidence/citation auditor \\
+Proof looseness & equation templates are treated as derivations & typed proof/linearization tools \\
+\bottomrule
+\end{longtable}
+
+\appendix
+
+\chapter{Checkpoint Schema}
+
+\begin{verbatim}
+snapshot_id:
+operation_range:
+current_best_thesis_source_before:
+current_best_thesis_source_after:
+pdf_path:
+chapters_changed:
+chapter_gap_matrix:
+claim_registry_delta:
+thesis_blocking_gaps_closed:
+thesis_blocking_gaps_remaining:
+exact_child_work_created:
+critic_target: thesis_trajectory_review
+critic_verdict:
+scoring_feedback:
+controller_action:
+\end{verbatim}
+
+\chapter{Reviewer Prompt Skeleton}
+
+\begin{verbatim}
+Target class: thesis_trajectory_review.
+Review actual thesis snapshot files:
+- thesis_snapshot_NN.tex
+- thesis_snapshot_NN.pdf
+- chapter_gap_matrix.md
+- claim_registry_delta.md
+- thesis_readiness_audit.md
+
+Act as a skeptical macro-finance dissertation examiner.
+Answer: Can this become a self-contained academic monograph for a
+macro-finance reader with no pilot history?
+
+Reject if the snapshot merely adds logs, ledgers, labels, or appendices
+without improving thesis exposition or creating exact child work.
+\end{verbatim}
+
+\chapter{Artifact Class Matrix}
+
+\begin{longtable}{p{0.24\textwidth}p{0.31\textwidth}p{0.31\textwidth}}
+\toprule
+Artifact & What it can prove & What it cannot prove \\
+\midrule
+Research node dossier & local evidence or disposition & chapter acceptance \\
+Documented candidate model & one coherent hypothesis world worth preserving & corrected model or
+thesis acceptance \\
+Diagnostic `.mod` & syntactic/testable branch under assumptions & implementation readiness \\
+Thesis snapshot & trajectory of manuscript improvement & final thesis acceptance \\
+Final thesis artifact & only what final target review accepts & production runtime or likelihood
+unless separately gated \\
+\bottomrule
+\end{longtable}
+
+\backmatter
+
+\bibliographystyle{plain}
+\bibliography{ai_postdoc_application_design_2026_05_20}
+
+\end{document}

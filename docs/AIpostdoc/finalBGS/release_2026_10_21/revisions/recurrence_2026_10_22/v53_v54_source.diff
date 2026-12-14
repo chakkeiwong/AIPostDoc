@@ -1,0 +1,298 @@
+--- v53/parts_v_vi_scientific_reader_route.tex
++++ v54/parts_v_vi_scientific_reader_route.tex
+@@ -58,7 +58,13 @@
+ series.  Let $x_t$ collect bank net worth, capital values, marginal cost,
+ notional policy rates, shocks, and the other latent variables.  Let $y_t$
+ collect the series that the econometrician can actually record.  The two laws
+-must be read together:
++must be read together. With $n_x$ states, $n_y$ observations and
++$n_\varepsilon$ economic innovations, $T_{s_t}$ is an $n_x\times n_x$
++transition matrix and $G_{s_t}$ is an $n_x\times n_\varepsilon$ shock-loading
++matrix. The vectors $c_{s_t}$ and $d$ have $n_x$ and $n_y$ entries,
++respectively, and $H$ is an $n_y\times n_x$ observation matrix. A prime
++denotes transpose. Let $\vartheta$ collect the structural parameters and
++$s_t$ identify the conditional regime spell. Then
+ \begin{equation}
+ \begin{aligned}
+ x_t&=c_{s_t}(\vartheta)+T_{s_t}(\vartheta)x_{t-1}+G_{s_t}(\vartheta)\varepsilon_t,\\
+@@ -90,6 +96,11 @@
+ 
+ The phrase ``the filter evaluates the model'' hides four distinct calculations.
+ Write the information available through date $t-1$ as $\mathcal Y_{t-1}$.
++In a subscript $t|r$, the first date names the state being estimated and the
++second names the last observation used. Thus $a_{t|t-1}$ is today's
++predicted state mean and $P_{t|t-1}$ its covariance before today's data;
++$a_{t|t}$ and $P_{t|t}$ incorporate those data. Here $P$ always denotes
++state uncertainty, not the aggregate price level.
+ For the reference calculation, assume a fixed regime, a Gaussian initial
+ state, serially independent Gaussian innovations and measurement errors that
+ are mutually independent and independent of the initial state. Before
+@@ -109,7 +120,12 @@
+            +G_{s_t}QG_{s_t}',
+ \label{eq:reader-p5-state-prediction-moments}
+ \end{align}
+-Here $a$ is a state mean, $P$ is a state covariance, and $Q$ is the covariance of the structural innovations.  The first line
++Here $Q=\operatorname{Var}(\varepsilon_t)$ is the
++$n_\varepsilon\times n_\varepsilon$ covariance of the structural
++innovations; it is not the capital price denoted by $Q_t$ in earlier
++chapters. The matrix $R=\operatorname{Var}(\eta_t)$ below is
++$n_y\times n_y$ measurement-error covariance, not a financial return.
++The first line
+ moves the center of yesterday's state distribution; the second moves its
+ uncertainty and adds the uncertainty created by today's shocks.
+ 
+@@ -263,7 +279,16 @@
+ 
+ Balance-sheet quantities require a different bridge. For a nominal asset stock
+ $A_t$ and positive steady-state nominal GDP $PY$, a GDP-scaled percentage
+-observation is, to first order,
++observation divides the asset stock by nominal output. Here $P$ and $Y$
++without dates are the steady price level and real output, so $PY$ is their
++product; this $P$ is no longer the filter covariance. For $\bar A>0$, define
++$\widehat A_t=\log(A_t/\bar A)$ and $p_t=\log(P_t/P)$, with
++$y_t^Y=\log(Y_t/Y)$ as above. The exact ratio can then be written
++\[
++\frac{A_t}{P_tY_t}
++=\frac{\bar A}{PY}\exp(\widehat A_t-p_t-y_t^Y).
++\]
++Using $e^u\simeq1+u$ around zero gives the first-order observation
+ \begin{equation}
+ A^{obs}_t=100\frac{A_t}{P_tY_t}
+ \simeq100\frac{\bar A}{PY}
+@@ -273,7 +298,13 @@
+ when $\bar A>0$.  If $\bar A=0$, as for the emergency-liquidity stock, the log
+ deviation $\widehat A_t$ does not exist; use the absolute deviation
+ $100A_t/(PY)$ instead, with $A_t$ measured in the same nominal units as
+-$P_tY_t$. If the denominator is annualized quarterly GDP, include its
++$P_tY_t$. This last expression is also first order: a movement in the
++denominator multiplies a stock whose steady value is zero. To see why the
++denominator otherwise matters, hold the asset stock fixed at $20$ and let
++nominal GDP rise from $100$ to $101$. The recorded share falls from
++$20\%$ to $100(20/101)\simeq19.802\%$ without any asset sale. The
++first-order formula gives about $19.801\%$ using the log change $\log(1.01)$.
++If the denominator is annualized quarterly GDP, include its
+ additional factor of four in both the baseline and the deviation.  Purchases (a flow), holdings (a stock), an asset-clearing
+ residual, and a measured ratio may share units but are not the same economic
+ object.
+@@ -335,7 +366,20 @@
+ {\int p(y_{1:T}\mid v,M)p(v\mid M)\,dv}.
+ \label{eq:panel-posterior}
+ \end{equation}
+-The denominator normalizes the density; the kernel omits only this constant.
++The integration variable $v$ ranges over the admissible structural parameter
++vectors; it is unrelated to the observation innovation $v_t$. Call the
++denominator $Z(M,y_{1:T})$ and assume $0<Z<\infty$. It averages the
++likelihood over the prior and makes the posterior integrate to one. It is
++constant in $\vartheta$ for this fixed model and dataset. In log units,
++\[
++\log p(\vartheta\mid y_{1:T},M)
++=K(\vartheta)-\log Z(M,y_{1:T}).
++\]
++Thus parameter comparisons within that posterior can use $K$ without
++computing $Z$. Comparisons of marginal likelihoods across models cannot
++discard $Z$, because it depends on the model and the data. This distinction
++also explains why a constant offset between two log kernels need not change
++their relative parameter weights, whereas a parameter-dependent offset does.
+ 
+ Equations \eqref{eq:panel-state-measurement}--
+ \eqref{eq:reader-p5-posterior-kernel} explain why two programs can disagree
+@@ -349,18 +393,18 @@
+ 
+ \subsection{Parameter coordinates, priors, and covariance}
+ 
+-The next translation is easy to mistake for statistical housekeeping.  It is
+-better understood as three translations of the same physical knob.  The
+-economist names a bounded quantity, such as a persistence between zero and
+-one.  The sampler moves an unconstrained numerical dial.  A prior says how
+-plausible different positions of the economic knob are, and a covariance says
+-how a local cloud of joint movements is shaped.  Translating the position but
+-not its density or its local scale describes a different experiment.
++The parameter proposals in this posterior must be expressed in the
++coordinates used by the economic equations. A persistence lies between zero
++and one, while a sampler may move an unrestricted real coordinate. Chapter~19
++showed why converting that coordinate also changes density and local width.
++Here the same conversion must be carried through the likelihood comparison:
++first recover the economic parameter, then its prior density and derived
++steady state, and finally the covariance of small parameter movements.
+ 
+ \begin{center}
+ \begin{tikzpicture}[>=Latex,node distance=5mm,every node/.style={font=\small}]
+-\node[readernode,minimum width=2.2cm] (z) {sampler dial\\$z$};
+-\node[readeraccent,right=of z,minimum width=2.2cm] (theta) {economic knob\\$\theta(z)$};
++\node[readernode,minimum width=2.2cm] (z) {sampler coordinate\\$z$};
++\node[readeraccent,right=of z,minimum width=2.2cm] (theta) {economic parameter\\$\theta(z)$};
+ \node[readernode,right=of theta,minimum width=2.45cm] (derived) {derived economy\\$\phi(\theta),\eta(\theta)$};
+ \node[readeraccent,right=of derived,minimum width=2.35cm] (score) {model prediction\\and likelihood};
+ \draw[->] (z)--(theta);
+@@ -376,7 +420,7 @@
+ 
+ We take the translations one at a time.
+ 
+-\subsubsection{First translation: from an unconstrained dial to an economic parameter}
++\subsubsection{First translation: from an unconstrained coordinate to an economic parameter}
+ 
+ Samplers often work on an unconstrained coordinate $z$ while the economic
+ parameter $\theta$ lies in $(a,b)$.  A complete bounded transform is
+@@ -420,13 +464,22 @@
+ \phi(\theta)=\frac{\eta(\theta)}{\lambda-\nu_k(\theta)},
+ \label{eq:reader-p5-derived-leverage}
+ \end{equation}
+-then the two programs must evaluate $\eta$, $\nu_k$, and $\phi$ from the same
++The two programs must therefore evaluate $\eta$, $\nu_k$, and $\phi$ from the same
+ transformed primitive vector in the same economic order.  Copying a stored
+ $\phi$ while changing $\theta$ compares different steady states even when the
+ primitive coordinates appear to match.
+-
+-Covariance must be translated through the same coordinate map.  Let
+-$J=\partial\theta/\partial z'$ at the mode.  For small movements,
++Recall the Chapter~19 illustration: with $\eta=0.4$ and $\lambda=0.5$,
++raising the derived $\nu_k$ from $0.3$ to $0.34$ raises $\phi$ from $2$
++to $2.5$. The comparison must detect that movement in both programs,
++not merely their agreement at the starting point. If $\lambda$ itself is
++varied, its current value must also enter the denominator.
++
++Covariance must be translated through the same coordinate map. We now let
++$\theta$ and $z$ collect $p$ economic and sampler coordinates, respectively;
++the preceding formulas used one scalar coordinate. Let
++$J=\partial\theta/\partial z'$ be the $p\times p$ Jacobian at the
++point around which proposals are made, and let $\Sigma_z$ and
++$\Sigma_\theta$ denote their local covariance matrices. For small movements,
+ $d\theta\simeq Jdz$, so
+ \begin{equation}
+ \Sigma_\theta\simeq J\Sigma_zJ',
+@@ -462,9 +515,9 @@
+ proposal covariance establishes that a local proposal can be drawn; it does
+ not establish identification or convergence.
+ 
+-The physical point is simple.  If a sampler moves bank survival, it must also
++If a sampler moves bank survival, it must also
+ move every steady-state leverage and continuation coefficient implied by bank
+-survival.  If one program turns the dial while another freezes those
++survival. If one program updates survival while another freezes those
+ consequences, their equal-looking parameter vectors describe different
+ economies.  The detailed evidence chapter supplies the coordinate-by-coordinate
+ program map and Hessian algebra; the three translations above are the premises
+@@ -474,6 +527,7 @@
+ it coordinate 17.  But coordinate 17 must still be translated before its
+ prior, covariance, or multiplier can be interpreted.}
+ 
++\Needspace{24\baselineskip}
+ \section{Four Different Uses Of The Computed Model}
+ % BGS-VISUAL-P077 (D084)
+ \BGSVisualPlacement{P077}
+@@ -501,6 +555,11 @@
+ tests whether the path solves the piecewise equations it claims to solve. A
+ finite path that fails this test remains a finite fallback, not an accepted
+ exact equilibrium.
++This statement assigns equality to the slack regime. The historical selector
++also permits equality in its contemporaneous binding test, as Chapter~19
++explained; reproducing it requires its actual convention. In either case,
++the remaining equilibrium equations, exit conditions and terminal
++continuation must hold as well.
+ 
+ The four answers need not agree. That is not a contradiction; they inspect
+ different objects. A program can reproduce a stored table but compute the
+@@ -510,7 +569,9 @@
+ 
+ \section*{A ridge that a headline table cannot reveal}
+ 
+-Suppose the data identify only the product $ab\approx1$. The parameter pairs
++For this separate illustration, let $a,b>0$ be two parameters, not the
++interval endpoints in the coordinate transformation. Suppose the data
++identify only their product $ab\approx1$. The parameter pairs
+ \[
+ (a,b)=(1,1),\qquad(2,0.5),\qquad(0.5,2)
+ \]
+@@ -644,6 +705,12 @@
+ $\sigma_j$.  In both cases the quantity actually computed differed from the
+ claimed known-truth quantity.  Those comparisons were wrong relative to their
+ stated target.
++The scale mismatch is squared in the covariance: for a unit-variance
++innovation $u_j$, generating $0.15\sigma_j u_j$ gives variance
++$0.0225\sigma_j^2$, while the declared truth uses $\sigma_j^2$.
++Recall that $Q$ enters the prediction variance through $GQG'$.
++Even with the same transition coefficients, those two shock declarations
++therefore assign different uncertainty to the observations.
+ 
+ After repairing the shock-name map, measurement covariance, and declared
+ shock scale, pydsge and Dynare evaluate the same active-liquidity generated-data
+@@ -661,6 +728,7 @@
+ ridge in that model can be interpreted as weak identification, we must state
+ which of those channels the generated object actually contains.
+ 
++\Needspace{26\baselineskip}
+ \section{Why active liquidity is not one switch}
+ % BGS-VISUAL-P083 (D090)
+ \BGSVisualPlacement{P083}
+@@ -669,7 +737,10 @@
+ it did not define what it means to switch liquidity off.  The liquidity block
+ illustrates how that software-level question reaches an economic definition
+ problem.  It is tempting to set a direct coefficient
+-$\lambda_{CBL}$ to zero and say that liquidity has been removed.  But the bank
++$\lambda_{CBL}$ to zero and say that liquidity has been removed. Here
++$L_t^q$ is the real liquidity stock and $\nu_{CBL}$ its marginal
++continuation value, the quantities denoted by $L_t^q$ and $\nu_L$ in
++Chapter~18. But the bank
+ constraint contains the effective contemporaneous coefficient
+ \begin{equation}
+ (\lambda_{CBL}+\nu_{CBL})L^q_t,
+@@ -689,8 +760,14 @@
+ $\lambda_{CBL}$ input; displaying seventeen digits would falsely suggest that
+ the rounded addends determine all of them.
+ 
+-The numbers above belong to the historical code helper. Write its bank
+-discount as $\bar\beta=\beta\gamma^{-\sigma_c}$; its recurrence is
++The numbers above belong to the historical code helper. Recall that
++$\theta$ now denotes banker survival, $\rho_{cbl}$ liquidity persistence,
++$\mu$ the incentive-constraint multiplier, and $\Omega$ the bank's
++valuation factor. The code's $R$ is its stationary gross deposit return,
++not the measurement-error covariance used earlier in this chapter.
++Household discounting $\beta$, gross trend growth $\gamma$ and consumption
++curvature $\sigma_c$ give the bank discount
++$\bar\beta=\beta\gamma^{-\sigma_c}$. Its recurrence is
+ \begin{equation*}
+ \nu_{CBL}^{YAML}=\bar\beta\theta\rho_{cbl}
+  [(1+\mu)\nu_{CBL}^{YAML}+\mu\lambda_{CBL}+\Omega R].
+--- v53/sme_scene_computation.tex
++++ v54/sme_scene_computation.tex
+@@ -7,12 +7,20 @@
+ 
+ \section{One Hidden State And One Observation}
+ 
+-Let $n_t$ denote bank net worth and let the model transition be
++Return to the bank whose wealth must be inferred from imperfect observations.
++For this scalar teaching example, measure net worth and the reported
++balance-sheet quantity in the same arbitrary units. These are illustrative
++values, not a BGS calibration. Let $n_t$ denote bank net worth and
++$\varepsilon_t$ an unanticipated change in it. The transition is
+ \begin{equation}
+ n_t=0.8n_{t-1}+\varepsilon_t.
+ \label{eq:sme-computation-transition}
+ \end{equation}
+-Suppose the database records a balance-sheet measure with noise:
++The coefficient $0.8$ carries part of yesterday's net worth into today's
++prediction. For example, a previous conditional mean of $10$ and a
++zero-mean innovation give a current prediction of $8$.
++Suppose the database records a balance-sheet measure with measurement
++error $\eta_t$, also in net-worth units:
+ \begin{equation}
+ y_t=n_t+\eta_t.
+ \label{eq:sme-computation-measurement}
+@@ -57,10 +65,14 @@
+ n_{t|t}=8+0.5(10-8)=9.
+ \label{eq:sme-computation-filter-update}
+ \end{equation}
+-The update moves halfway from the model prediction to the observation because
+-the two sources are declared equally uncertain. If $R$ were four times larger,
++Here $n_{t|t}$ denotes the conditional mean after observing date $t$;
++it does not mean that the hidden state is now known to equal $9$.
++The posterior variance is $V=(0.08)(0.08)/0.16=0.04$, so uncertainty
++remains around that estimate. The update moves halfway from the model
++prediction to the observation because the two sources are declared equally
++uncertain. Holding $P$ fixed, if $R$ were four times larger,
+ the update would move much less; if $P$ were four times larger, it would move
+-more. The formula is a statistical translation of the transition and
++more with $R$ held fixed. The formula is a statistical translation of the transition and
+ measurement declarations, not an additional economic law.
+ 
+ The state update answers how our estimate changes. The likelihood

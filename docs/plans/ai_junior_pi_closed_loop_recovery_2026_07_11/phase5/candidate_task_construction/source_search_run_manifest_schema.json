@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynaremcp.local/schemas/ai_junior_pi_phase5c_source_discovery_run.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "status", "blocker", "packet_manifest",
+    "authorization_record", "authorization_issued_at",
+    "authorization_file_mtime_ns", "run_root_created_wall_ns", "finished_wall_ns",
+    "started_at", "started_monotonic_ns", "finished_monotonic_ns",
+    "attempted_request_count", "captured_response_count", "total_observed_bytes",
+    "access_records", "source_capture_performed", "source_selection_performed",
+    "task_or_evaluator_material_created", "model_actions", "non_claims"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai_junior_pi_phase5c_source_discovery_run.v1"},
+    "status": {"enum": ["completed", "blocked"]},
+    "blocker": {"type": ["string", "null"], "maxLength": 80},
+    "packet_manifest": {"$ref": "#/$defs/packet_binding"},
+    "authorization_record": {"$ref": "#/$defs/authorization_binding"},
+    "authorization_issued_at": {"type": "string", "format": "date-time"},
+    "authorization_file_mtime_ns": {"type": "integer", "minimum": 1},
+    "run_root_created_wall_ns": {"type": "integer", "minimum": 1},
+    "finished_wall_ns": {"type": "integer", "minimum": 1},
+    "started_at": {"type": "string", "format": "date-time"},
+    "started_monotonic_ns": {"type": "integer", "minimum": 1},
+    "finished_monotonic_ns": {"type": "integer", "minimum": 1},
+    "attempted_request_count": {"type": "integer", "minimum": 1, "maximum": 16},
+    "captured_response_count": {"type": "integer", "minimum": 0, "maximum": 16},
+    "total_observed_bytes": {"type": "integer", "minimum": 0, "maximum": 16777216},
+    "access_records": {
+      "type": "array", "minItems": 1, "maxItems": 16,
+      "items": {"$ref": "#/$defs/access_binding"}
+    },
+    "source_capture_performed": {"const": false},
+    "source_selection_performed": {"const": false},
+    "task_or_evaluator_material_created": {"const": false},
+    "model_actions": {"const": 0},
+    "non_claims": {
+      "type": "array", "minItems": 7, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "completed"}}, "required": ["status"]},
+      "then": {"properties": {
+        "blocker": {"type": "null"},
+        "attempted_request_count": {"const": 16},
+        "captured_response_count": {"const": 16},
+        "access_records": {"minItems": 16, "maxItems": 16}
+      }},
+      "else": {"properties": {"blocker": {"type": "string", "minLength": 1}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "packet_binding": {"$ref": "#/$defs/generic_binding"},
+    "authorization_binding": {"$ref": "#/$defs/generic_binding"},
+    "generic_binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "access_binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^docs/plans/ai_junior_pi_closed_loop_recovery_2026_07_11/phase5/candidate_task_construction/source_discovery_run/access_records/Q-(BR|PP|RP|MX)-[0-9]{2}\\.json$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"type": "integer", "minimum": 1, "maximum": 16384}
+      }
+    }
+  }
+}

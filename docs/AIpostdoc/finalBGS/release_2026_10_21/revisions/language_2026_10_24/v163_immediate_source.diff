@@ -1,0 +1,204 @@
+--- v162/bgs_forensic_opening_repaired_main.tex
++++ v163/bgs_forensic_opening_repaired_main.tex
+@@ -15769,10 +15769,12 @@
+ diagram shows that feedback between solving and checking.
+ \BGSVisualPlacement{P136}
+ 
+-The second diagram follows the policy relation through time. On dates when
+-the notional rate crosses below the floor, the actual rate stays at the floor;
+-on other dates, it follows the notional rate. Those assignments select the
+-binding and slack equations used in the proposed sequence.
++The second diagram brings together the relations that determine the expected
++path: the policy rule, the actual-rate constraint, private-sector choices,
++and expected future regimes. On dates when the notional rate is below the
++floor, the actual rate stays at the floor; on other dates, it follows the
++notional rate. The binding and slack equations selected for the proposed
++sequence must agree with the path obtained by solving these relations jointly.
+ \BGSVisualPlacement{P137}
+ The source scalar model makes the feedback and the sign test explicit before
+ we carry them into household consumption and firms' pricing decisions.
+--- v162/errors_and_gaps_linear_synthesis.tex
++++ v163/errors_and_gaps_linear_synthesis.tex
+@@ -887,6 +887,7 @@
+ remains unestablished; zero runtime flags alone do not provide it. A regenerated author path satisfying the same equations, shocks, policy experiment, and regime inequalities would establish exact regime consistency, while an error
+ bound would support a stated approximation.
+ 
++\Needspace{24\baselineskip}
+ \subsection{Tables, figures, stored paths, and structural regeneration answer different questions}
+ 
+ \subsubsection{The captured sampler and the appendix description differ}
+--- v162/part_iv_candidate_and_evidence_archive.tex
++++ v163/part_iv_candidate_and_evidence_archive.tex
+@@ -1443,10 +1443,12 @@
+ 
+ The next section changes target to extracted paths from the historical
+ limited-B16 reconstruction. Its detailed regime failures concern that local
+-model under the author's cumulative masks, not \BGSRecord{D140}'s stored author draws.
++model after successively removing the shocks selected in the authors'
++counterfactual experiments. These tests do not evaluate the stored author draws in
++\BGSRecord{D140}.
+ 
+ \Needspace{27\baselineskip}
+-\section{Exact OBC Validation Of The Official Counterfactual Masks}
++\section{Lower-Bound Tests After Removing Shocks From The Local Reconstruction}
+ % BGS-VISUAL-P199 (D209)
+ \BGSVisualPlacement{P199}
+ 
+@@ -1456,7 +1458,9 @@
+ of those requirements. An OBC counterfactual additionally requires the path
+ to satisfy the inequalities of the lower-bound regime that the solver says
+ is active. The following tests concern the historical B16 reconstruction
+-under the author's cumulative masks.
++under the authors' cumulative shock removals. The code calls these selections
++masks: they set selected shock contributions to zero. They do not prescribe
++which dates bind at the lower bound; the solution must determine those dates.
+ 
+ Here the scientific outcome is a sign pattern, not visual similarity. For
+ every date labelled binding, the path must imply a notional rate on the
+@@ -1482,7 +1486,7 @@
+ still produce numbers, but those numbers are not the solution of an accepted
+ exact regime sequence.
+ 
+-For the tested B16 paths, applying the author's cumulative masks returned
++For the tested B16 paths, applying those cumulative shock removals returned
+ pydsge OBC flag \(1\). No exact \((l,k)\) pair was accepted in the tested
+ domain, and the selector returned a fallback path. Flag \(2\) marks
+ exhaustion of the fallback search bound; it does not by definition mean a
+@@ -1493,15 +1497,16 @@
+ The next calculation asked whether forcing nearby regime paths could remove
+ this concern.
+ The forced paths were finite, which is useful, but they were not numerically
+-equivalent to the official-mask path. The maximum all-state difference across
++equivalent to the path calculated with the authors' shock-removal selections. The maximum all-state difference across
+ the forced-regime diagnostic was
+ \[
+ 645.7162202379069,
+ \]
+ and the largest plotted-variable difference was roughly \(102.26\), occurring
+ for investment. This is not a harmless display-rounding difference. It says
+-that the choice between the official approximation and the closest forced
+-regime path materially changes the counterfactual path.
++that the choice between the fallback approximation under those shock
++removals and the closest forced regime path materially changes the counterfactual
++path.
+ 
+ The search was then widened. The widest tested search used the arguments
+ \[
+@@ -1513,7 +1518,7 @@
+ tests $l=0,\ldots,6$ and $k=1,\ldots,63$; the historical selector separately
+ checks whether a no-binding continuation suffices. Increasing these bounds
+ tests more candidate spells, but does not make any one of them admissible.
+-Even at that horizon, sixteen official masked rows were still flagged, no
++Even at that horizon, sixteen rows calculated with the authors' shock removals were still flagged, no
+ accepted BGS Dynare/OccBin counterfactual comparator was found, and the maximum plotted-variable difference between the original path and the wider-search calculation remained
+ \[
+ 99.46808934573954.
+@@ -1521,7 +1526,7 @@
+ 
+ The next question is whether this flag evidence is just an indexing or
+ selector error in pydsge. The event-level calculations answer that question more
+-directly. The official-mask runs generated 145 lower-bound flag events. Those
++directly. The local runs using those shock removals generated 145 lower-bound flag events. Those
+ events can fail for different reasons, because the efficient OBC selector is
+ checking a family of inequalities. The dominant reason in the current evidence
+ is the exit-to-slack inequality: 74 of the 145 events have a negative
+--- v162/technical_evidence_archive.tex
++++ v163/technical_evidence_archive.tex
+@@ -1937,6 +1937,7 @@
+ \code{sig_i}, so the generator fell back to unit shock standard deviations
+ before applying the amplitude scale;
+ \item the intermediate-amplitude comparison used a wrongly stated data-generating process, so its objective differences cannot establish failed recovery in the intended model;
++\Needspace{8\baselineskip}
+ \item[]\textit{Which repairs made the generating vector consistent?}
+ \item after the first repair corrected the shock-to-parameter map and
+ regenerated the samples, nearby points exceeded the still-misdeclared
+@@ -3239,12 +3240,12 @@
+ D.1 reports the exogenous shock-process estimates that complete the
+ main-paper Tables 1 and 2. Figures N.18--N.24 report traceplots for the 200
+ DE-MCMC chains. These calculations require access to the complete stored sampler, not merely the
+-2,000 stored parameter draws used in the first table comparison. \BGSRecord{D270} has now
++2,000 stored parameter draws used in the first table comparison. The work recorded in \BGSRecord{D270} has
+ captured the author-listed \code{bgs_final0_sampler.h5} file, verified its
+ 445,401,808-byte size and SHA256 hash, and rerun the exact author
+ \code{mcmc_summary()} routine. The main-paper Tables 1--2 can therefore be reproduced from the captured
+ sampler, and the Appendix D.1 shock table also matches the exact sampler summary at three decimals for all 19
+-printed rows. \BGSRecord{D270} also reconstructs the Appendix N.18--N.24 trace plots from the captured HDF sampler. Pixel-for-pixel agreement with the published pages has not been established,
++printed rows. The same work (\BGSRecord{D270}) also reconstructs the Appendix N.18--N.24 trace plots from the captured HDF sampler. Pixel-for-pixel agreement with the published pages has not been established,
+ and their availability does not resolve the
+ structure discrepancy between the appendix text and the HDF backend.
+ 
+@@ -3693,8 +3694,8 @@
+ The baseline files cannot supply these variant-specific results merely
+ by being relabeled: each extension changes the equations, sample, or
+ observations used in estimation.
+-\BGSRecord{D35} and \BGSRecord{D48} examine the endogenous-QE feedback
+-equation. \BGSRecord{D131} identifies source support for the pre-crisis
++The analyses in \BGSRecord{D35} and \BGSRecord{D48} examine the endogenous-QE feedback
++equation. The source comparison in \BGSRecord{D131} identifies support for the pre-crisis
+ variant without central-bank liquidity. These comparisons establish parts of
+ the model specification; they do not reproduce the published Appendix I or J
+ posterior estimates and figures using the corresponding models and samples.
+@@ -3737,7 +3738,7 @@
+ have not established a maximum.
+ 
+ Appendix L has a local approximation with finite numerical evaluations.
+-\BGSRecord{D412}--\BGSRecord{D415} show that its objective keeps increasing
++The calculations in \BGSRecord{D412}--\BGSRecord{D415} show that its objective keeps increasing
+ toward the tested boundaries, preventing initialization around an established
+ mode under the historical procedure. The private-loan-scale and
+ debt-stabilization checks in \BGSRecord{D418}--\BGSRecord{D419} do not remove
+@@ -3795,7 +3796,7 @@
+ to private-security purchases on published page 1039. The regenerated figure
+ has the same panel family and impulse-response interpretation. The earlier
+ comparison sheet uses a small subset of stored draws. A subsequent calculation
+-uses draws from the authors' saved sampler (\BGSRecord{D270}). \BGSRecord{D288} then matches the
++uses draws from the authors' saved sampler (\BGSRecord{D270}). The calculation in \BGSRecord{D288} then matches the
+ published draw count by generating 2,000 prior vectors separately
+ and selecting 2,000 posterior vectors from the author-listed sampler. The resulting calculation uses the published number of draws and the
+ authors' plotting method. Exact agreement with the published figure has not
+@@ -3806,7 +3807,7 @@
+ published page 1041. The regenerated figure has the same three-panel
+ structure and the same consumption-curvature comparison. The earlier
+ comparison sheet uses a small subset of stored draws. A subsequent calculation
+-uses draws from the authors' saved sampler (\BGSRecord{D270}). \BGSRecord{D288} then matches the
++uses draws from the authors' saved sampler (\BGSRecord{D270}). The calculation in \BGSRecord{D288} then matches the
+ published draw count by using 2,000 posterior draws from the
+ author-listed sampler. The resulting calculation uses the published number of draws and the
+ authors' plotting method. Exact agreement with the published figure remains
+@@ -5185,7 +5186,7 @@
+ author path regenerates the main-paper Figure 1 balance-sheet graph and the
+ Figure 2--3 counterfactual graph files, and \BGSRecord{D270} matches the printed Table
+ 1--2 posterior summaries by applying the authors' summary routine to their
+-stored draws. \BGSRecord{D288} reconstructs the impulse responses in Figures 4--5
++stored draws. The calculation in \BGSRecord{D288} reconstructs the impulse responses in Figures 4--5
+ using the authors' plotting procedure and the published draw counts,
+ and the report includes documented side-by-side comparison with the rendered
+ published figures. For Figures 4--5, the stored sample is available and the published draw counts
+--- v162/visual_master_catalog.tex
++++ v163/visual_master_catalog.tex
+@@ -1452,7 +1452,7 @@
+ % P199 / D209 / regime_margin
+ \expandafter\def\csname bgsvisual@P199\endcsname{%
+   \BGSVisualQuestion{Where do the local B16 paths violate their regime inequalities?}%
+-  \BGSVisualTimeline{restricted local model}{author shock masks}{inequality margin}{violated dates}{The tested paths from the restricted local reconstruction, historically labeled B16, fail the exact lower-bound regime conditions. This diagnostic does not evaluate the stored author draws used in the separate counterfactual replay (local record D140).}%
++  \BGSVisualFlow{local B16 model with selected shocks removed}{computed path and proposed regimes}{regime inequality margins}{dates with violated inequalities}{The tested paths from the restricted local reconstruction, historically labeled B16, fail the exact lower-bound regime conditions. This diagnostic does not evaluate the stored author draws used in the separate counterfactual replay (local record D140).}%
+ }
+ 
+ % P200 / D210 / replay_exactness
+@@ -1476,13 +1476,13 @@
+ % P203 / D213 / implementation_objects
+ \expandafter\def\csname bgsvisual@P203\endcsname{%
+   \BGSVisualQuestion{Which equations, data, parameters, and solution conventions must match?}%
+-  \BGSVisualLayer{model file}{parameters and data}{solver output}{scientific quantity}{Equivalence is established by matching mathematical objects, measurements, data, and parameter coordinates across two implementations.}%
++  \BGSVisualMatched{equations and timing}{parameters and transforms}{data and measurement equations}{initial conditions and solution rule}{These are inputs and conventions to match in both programs. Only then can differences in their calculated paths or likelihoods reveal an implementation mismatch.}%
+ }
+ 
+ % P204 / D214 / implementation_objects
+ \expandafter\def\csname bgsvisual@P204\endcsname{%
+-  \BGSVisualQuestion{How do YAML model definition, data, parameters/mode, covariance, MOD file, solution, observables, and likelihood relate?}%
+-  \BGSVisualLayer{model file}{parameters and data}{solver output}{scientific quantity}{Comparison requires coordinated model, measurement, data, and parameter objects.}%
++  \BGSVisualQuestion{How do model equations lead to a likelihood for the observed data?}%
++  \BGSVisualFlow{equations and parameters}{model solution}{predicted observations}{likelihood of the data}{YAML and MOD files encode the equations for the two programs. Measurement equations connect the solution to observations; the filter also requires the data, shock covariance, measurement-error distribution and initial-state law to evaluate the likelihood.}%
+ }
+ 
+ % P205 / D215 / restricted_surface

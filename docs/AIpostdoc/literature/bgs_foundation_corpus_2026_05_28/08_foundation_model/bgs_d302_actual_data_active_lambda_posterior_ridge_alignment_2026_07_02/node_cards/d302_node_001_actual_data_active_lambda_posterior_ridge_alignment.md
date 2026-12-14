@@ -1,0 +1,5 @@
+# D302 Node 001: Actual-Data Active-Lambda Posterior Ridge Alignment
+
+Verdict: `D302_ACTUAL_DATA_POSTERIOR_RIDGE_NOT_ALIGNED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d302_actual_data_active_lambda_posterior_ridge_alignment_2026_07_02/run/d302_actual_data_active_lambda_posterior_ridge_alignment_result.json`.

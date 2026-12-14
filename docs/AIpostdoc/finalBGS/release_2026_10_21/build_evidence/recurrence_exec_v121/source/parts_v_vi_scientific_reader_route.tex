@@ -1,0 +1,1429 @@
+\ifnum\bgsreaderoutefront=1
+The preceding repairs distinguish an accessible computation from a correctly
+specified economic calculation. We now reconnect the hidden bank balance
+sheet to the observed data, derive its prediction density, and use that
+same density to interpret implementation agreement and posterior evidence.
+
+Chapter 2 estimated an unobserved output gap from a noisy survey: a prediction
+of $0.8$ percent and a reading of $1.4$ percent, with equal prediction and
+measurement variances, gave an updated estimate of $1.1$ percent. The gain
+weighted the survey surprise; the predictive density scored that surprise
+before the update. The same distinction now matters for bank net worth and
+balance-sheet observations. We first derive the scalar state update and its
+predictive score, then carry both calculations into the full model, where
+$H$ selects combinations of hidden bank and policy states and
+$S=HPH'+R$ combines state uncertainty with observation noise. The scalar
+lesson assumes a fixed linear regime and independent Gaussian errors; regime
+changes require the additional path conditions developed earlier.
+
+\chapter{Testing the BGS Model: Likelihood, Data, and Simulation}
+% BGS-VISUAL-P076 (D083)
+\BGSVisualPlacement{P076}
+\label{ch:reader-computational-object}
+\chaptermark{Likelihood, Data, and Simulation}
+
+\wherebox{A likelihood comparison requires the same equations, timing, data,
+priors, and lower-bound solution rule in both programs. Fixing those choices
+lets us distinguish an implementation difference from a difference in the
+model or statistical assumptions.}
+
+\input{release_2026_10_21/source/sme_scene_computation}
+
+\Needspace{24\baselineskip}
+\section{From economic equations to observations}
+
+The scalar example has separated a hidden state, a noisy observation,
+a statistical update and a predictive density. The full model repeats
+these operations jointly for many quantities. Its covariance matrix must
+also describe how errors move together across those quantities.
+
+The calculation has a direction that is easier to remember than its matrix
+notation:
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=4mm,every node/.style={font=\small}]
+\node[readernode,minimum width=2.15cm] (predict) {predict\\hidden state};
+\node[readeraccent,right=of predict,minimum width=2.15cm] (observe) {predict\\observation};
+\node[readernode,right=of observe,minimum width=2.15cm] (surprise) {compare with data\\form surprise};
+\node[readeraccent,right=of surprise,minimum width=2.15cm] (update) {update\\state belief};
+\node[readernode,right=of update,minimum width=2.15cm] (score) {score surprise\\likelihood};
+\draw[->] (predict)--(observe); \draw[->] (observe)--(surprise);
+\draw[->] (surprise)--(update); \draw[->] (surprise.south) to[bend right=25] (score.south);
+\end{tikzpicture}
+\visualcaption{The measurement equation turns a hidden-state forecast into an
+observable forecast. The same standardized surprise both updates what we
+believe about the hidden state and contributes to the likelihood. The update is
+statistical conditioning, not another economic law.}
+\end{center}
+
+The full candidate writes the same idea for every hidden state and observed
+series.  Let $x_t$ collect bank net worth, capital values, marginal cost,
+notional policy rates, shocks, and the other latent variables.  Let $y_t$
+collect the series that the econometrician can actually record.  The two laws
+must be read together. With $n_x$ states, $n_y$ observations and
+$n_\varepsilon$ economic innovations, $T_{s_t}$ is an $n_x\times n_x$
+transition matrix and $G_{s_t}$ is an $n_x\times n_\varepsilon$ shock-loading
+matrix. The vectors $c_{s_t}$ and $d$ have $n_x$ and $n_y$ entries,
+respectively, and $H$ is an $n_y\times n_x$ observation matrix. A prime
+denotes transpose. Let $\vartheta$ collect the structural parameters and
+$s_t$ identify the conditional regime spell. Then
+\begin{equation}
+\begin{aligned}
+x_t&=c_{s_t}(\vartheta)+T_{s_t}(\vartheta)x_{t-1}+G_{s_t}(\vartheta)\varepsilon_t,\\
+y_t&=H(\vartheta)x_t+d(\vartheta)+\eta_t.
+\end{aligned}
+\label{eq:panel-state-measurement}
+\end{equation}
+$\vartheta$ is the structural parameter vector, $\varepsilon_t$ contains the
+economic innovations, and $s_t$ selects a conditional future spell, including
+its start and duration, from the current state and shocks. Merely naming the
+current date slack or binding need not determine this transition. The constant
+$c_{s_t}$ accommodates the nonzero floor in deviation coordinates; it could
+alternatively be represented by an explicitly augmented constant state.  The first line is the transition law: it moves the hidden economy
+from yesterday to today.  Its regime subscript matters because the transition
+changes with the lower-bound spell derived earlier.  The second line is the
+measurement law: it says what a statistical agency or financial database
+would record from that hidden economy.
+
+$H$ selects and transforms model variables into measured output, inflation,
+interest rates, balance sheets, and other series.  The constant $d$ supplies
+levels or trends, and $\eta_t$ is declared measurement error where the model
+uses it.  A GDP-scaled liquidity series cannot be inserted into a level bank
+constraint merely because both are stored in a vector.  The conversion belongs
+in $H$ or in an explicit economic definition.
+
+\Needspace{23\baselineskip}
+\subsection{From a prior state to one likelihood contribution}
+% BGS-VISUAL-P078 (D085)
+\BGSVisualPlacement{P078}
+
+The phrase ``the filter evaluates the model'' hides four distinct calculations.
+Write the information available through date $t-1$ as $\mathcal Y_{t-1}$.
+In a subscript $t|r$, the first date names the state being estimated and the
+second names the last observation used. Thus $a_{t|t-1}$ is today's
+predicted state mean and $P_{t|t-1}$ its covariance before today's data;
+$a_{t|t}$ and $P_{t|t}$ incorporate those data. In this filter calculation, $P$ denotes
+state uncertainty, not the aggregate price level.
+For the reference calculation, assume a fixed regime, a Gaussian initial
+state, serially independent Gaussian innovations and measurement errors that
+are mutually independent and independent of the initial state. Before
+observing $y_t$, the hidden state then has a predictive distribution
+\begin{equation}
+x_t\mid\mathcal Y_{t-1}\sim
+N(a_{t|t-1},P_{t|t-1}).
+\label{eq:reader-p5-state-prediction-distribution}
+\end{equation}
+For the linear transition in a fixed regime, prediction has two separate jobs.
+First move yesterday's best estimate through the economic transition.  Then
+move yesterday's uncertainty through the same transition and add the new
+shock uncertainty:
+\begin{align}
+a_{t|t-1}&=c_{s_t}+T_{s_t}a_{t-1|t-1},\\
+P_{t|t-1}&=T_{s_t}P_{t-1|t-1}T_{s_t}'
+           +G_{s_t}QG_{s_t}',
+\label{eq:reader-p5-state-prediction-moments}
+\end{align}
+Here $Q=\operatorname{Var}(\varepsilon_t)$ is the
+$n_\varepsilon\times n_\varepsilon$ covariance of the structural
+innovations; it is not the capital price denoted by $Q_t$ in earlier
+chapters. The matrix $R=\operatorname{Var}(\eta_t)$ below is
+$n_y\times n_y$ measurement-error covariance, not a financial return.
+The first line
+moves the center of yesterday's state distribution; the second moves its
+uncertainty and adds the uncertainty created by today's shocks.
+
+For the scalar bank example, take yesterday's state variance as $0.10$,
+the transition coefficient as $0.8$, and today's innovation variance as
+$0.016$. The predicted state variance is
+$P_{t|t-1}=0.8^2(0.10)+0.016=0.08$.
+Adding measurement variance $R=0.08$ gives the observation variance
+$S_t=0.16$ used above. The first $0.08$ expresses uncertainty about the
+bank itself; the second expresses noise in observing it. Both affect how
+surprising $y_t=10$ is, but only state uncertainty is propagated into
+tomorrow's bank net worth by the economic transition.
+
+The state prediction is still expressed in hidden economic variables.  The
+measurement equation now turns it into a prediction for recorded data.  Again
+there are two jobs: map the predicted mean through $H$, then map predicted
+state uncertainty through $H$ and add measurement noise:
+\begin{align}
+y_t\mid\mathcal Y_{t-1}&\sim N(\widehat y_t,S_t),\\
+\widehat y_t&=Ha_{t|t-1}+d,\\
+S_t&=HP_{t|t-1}H'+R,
+\label{eq:reader-p5-observation-prediction}
+\end{align}
+where $R$ is measurement-error covariance. Assume $S_t$ is positive
+definite for the inverse, determinant, and Gaussian density below; singular
+measurement systems need a different treatment. The dimensions provide a useful
+check: if $x_t$ has $n_x$ entries and $y_t$ has $n_y$, then $H$ is
+$n_y\times n_x$, $P$ is $n_x\times n_x$, and $S_t$ is
+$n_y\times n_y$.  State uncertainty and measurement
+uncertainty add in $S_t$ because both can make an observation differ from its
+predicted mean.  The innovation is
+\begin{equation}
+v_t=y_t-\widehat y_t.
+\label{eq:reader-p5-innovation}
+\end{equation}
+Its sign has a direct meaning: a positive balance-sheet innovation says the
+observed bank measure is above the value predicted from yesterday's inferred
+economy.
+
+The scalar square-completion argument extends to several states once we know
+how their errors covary with the observation errors. Write
+$e_t=x_t-a_{t|t-1}$ and, for the next calculation only, abbreviate
+$P_{t|t-1}$ to $P$. Since $v_t=He_t+\eta_t$ and measurement noise is
+independent of $e_t$, their joint predictive distribution is
+\[
+\begin{pmatrix}e_t\\v_t\end{pmatrix}\Bigm|\mathcal Y_{t-1}
+\sim N\!\left(0,
+\begin{bmatrix}P&PH'\\HP&S_t\end{bmatrix}\right).
+\]
+The upper-right block follows directly from
+$E[e_tv_t']=E[e_t(He_t+\eta_t)']=PH'$. Seek a correction $Kv_t$ such
+that the remaining state error $u_t=e_t-Kv_t$ no longer covaries with the
+observed surprise. Then
+\[
+\operatorname{Cov}(u_t,v_t)=PH'-KS_t=0
+\quad\Longrightarrow\quad K=PH'S_t^{-1}.
+\]
+Joint Gaussianity makes these uncorrelated errors independent. Consequently
+$E[u_t\mid v_t]=0$, so observing $v_t$ shifts the state mean by $Kv_t$.
+Its remaining variance is
+\[
+\begin{aligned}
+\operatorname{Var}(u_t)
+&=P-KHP-PH'K'+KS_tK'\\
+&=P-KS_tK',
+\end{aligned}
+\]
+where the last line uses $KS_t=PH'$ and its transpose. Restoring the date
+subscripts gives the gain, updated state mean, and updated uncertainty:
+\begin{align}
+K_t&=P_{t|t-1}H'S_t^{-1},\\
+a_{t|t}&=a_{t|t-1}+K_tv_t,\\
+P_{t|t}&=P_{t|t-1}-K_tS_tK_t'.
+\label{eq:reader-p5-filter-update}
+\end{align}
+The gain is large when a hidden state covaries strongly with the observed
+surprise and small when that surprise is noisy.  The update is therefore not a
+second economic law.  It is Bayesian conditioning under the transition and
+measurement laws already declared.
+
+Finally, the same predictive distribution supplies the period-$t$ log
+likelihood.  It is easier to read if its three charges are named before they
+are collected: one constant sets the Gaussian scale, one term charges for the
+declared volume of uncertainty, and one term charges for the observed miss.
+\begin{equation}
+\ell_t(\vartheta)
+=-\frac12\left[
+\underbrace{n_y\log(2\pi)}_{\text{Gaussian scale}}
++\underbrace{\log|S_t|}_{\text{predictive-volume charge}}
++\underbrace{v_t'S_t^{-1}v_t}_{\text{standardized miss}}
+\right].
+\label{eq:reader-p5-vector-likelihood}
+\end{equation}
+Summing $\ell_t$ over the common date window gives the likelihood used in
+\eqref{eq:reader-p5-likelihood}.  The determinant term rewards neither large
+nor small covariance mechanically; it charges the model for declaring a broad
+predictive distribution.  The quadratic term charges it for a surprise that
+is large relative to that distribution.  In the scalar case this last term is
+simply $(y_t-\widehat y_t)^2/S_t$: the squared forecast error divided by the
+variance the model said to expect.  That reduction is the quickest way to see
+why doubling an error is not automatically twice as damaging; the declared
+uncertainty matters as well.
+
+BGS is not globally linear because the regime path can change with the hidden
+state.  The ensemble filter replaces analytic moments by moments of simulated
+state and observation ensembles and can attach different conditional regime
+maps to ensemble members.  That is an approximation to the nonlinear
+filtering problem.  Equations
+\eqref{eq:reader-p5-state-prediction-distribution}--
+\eqref{eq:reader-p5-vector-likelihood} remain the exact linear-Gaussian
+reference: they show which distribution, innovation, covariance, update, and
+normalizing constant an ensemble approximation is trying to represent.
+
+\Needspace{23\baselineskip}
+\subsection{How model deviations become the recorded data}
+% BGS-VISUAL-P079 (D086)
+\BGSVisualPlacement{P079}
+
+The observation matrix $H$ cannot be understood from variable names alone.
+Here write $y_t^Y$ for the log deviation of real output, reserving $y_t$
+for the observed data vector used above. If output has a balanced-growth path with
+quarterly log trend $\bar\gamma$, the observed quarterly growth rate in
+percent is
+\begin{equation}
+g^{Y,obs}_t=100\left[\bar\gamma+y_t^Y-y_{t-1}^Y\right].
+\label{eq:reader-p5-output-growth-observable}
+\end{equation}
+Consumption, investment, and the real wage use the same difference-plus-trend
+logic with their own model variables.  If $\pi_t$ is the deviation of quarterly log inflation from its steady
+log rate $\bar\pi$,
+annualized inflation in percentage points is
+\begin{equation}
+\pi^{obs}_t=400(\bar\pi+\pi_t).
+\label{eq:reader-p5-inflation-observable}
+\end{equation}
+For rates, let $r^n_t=\log(R^n_t/\bar R)$ and
+$r^s_t=\log(R^s_t/\bar R)$ denote the actual and notional gross-rate log
+deviations. A gross floor $R_{\min}$ imposes
+$r^n_t=\max\{\log(R_{\min}/\bar R),r^s_t\}$.
+Under simple annualization of the quarterly net rate, the exact observation is
+\begin{equation}
+FFR^{obs}_t=400(\bar R e^{r^n_t}-1)
+\simeq400(\bar R-1)+400\bar R r^n_t.
+\label{eq:reader-p5-rate-observable}
+\end{equation}
+The notional rate is not observed when the floor binds. These are log-deviation
+coordinates for this derivation. The historical YAML uses a rate variable
+already in quarterly percentage points and adds its calibrated net-rate
+intercept; its observation equation therefore has no further factor of 100.
+Multiplication by four annualizes that quarterly percentage-point variable.
+The coordinate conversion must precede a code comparison.
+
+Balance-sheet quantities require a different bridge. For a nominal asset stock
+$A_t$ and positive steady-state nominal GDP $PY$, a GDP-scaled percentage
+observation divides the asset stock by nominal output. Here $P$ and $Y$
+without dates are the steady price level and real output, so $PY$ is their
+product; this $P$ is no longer the filter covariance. For $\bar A>0$, define
+$\widehat A_t=\log(A_t/\bar A)$ and $p_t=\log(P_t/P)$, with
+$y_t^Y=\log(Y_t/Y)$ as above. The exact ratio can then be written
+\[
+\frac{A_t}{P_tY_t}
+=\frac{\bar A}{PY}\exp(\widehat A_t-p_t-y_t^Y).
+\]
+Using $e^u\simeq1+u$ around zero gives the first-order observation
+\begin{equation}
+A^{obs}_t=100\frac{A_t}{P_tY_t}
+\simeq100\frac{\bar A}{PY}
+\left[1+\widehat A_t-p_t-y_t^Y\right]
+\label{eq:reader-p5-gdp-scaled-observable}
+\end{equation}
+when $\bar A>0$.  If $\bar A=0$, as for the emergency-liquidity stock, the log
+deviation $\widehat A_t$ does not exist; use the absolute deviation
+$100A_t/(PY)$ instead, with $A_t$ measured in the same nominal units as
+$P_tY_t$. This last expression is also first order: a movement in the
+denominator multiplies a stock whose steady value is zero. To see why the
+denominator otherwise matters, hold the asset stock fixed at $20$ and let
+nominal GDP rise from $100$ to $101$. The recorded share falls from
+$20\%$ to $100(20/101)\simeq19.802\%$ without any asset sale. The
+first-order formula gives about $19.801\%$ using the log change $\log(1.01)$.
+If the denominator is annualized quarterly GDP, include its
+additional factor of four in both the baseline and the deviation.  Purchases (a flow), holdings (a stock), an asset-clearing
+residual, and a measured ratio may share units but are not the same economic quantity.
+
+Potential output completes the policy observation. Let $y^f_t$ denote the
+log deviation of flexible-price output from the same output reference used
+for $y_t^Y$. Construct it by
+solving the same real household, capital, resource, and shock system with price
+and wage reset frictions removed and markup shocks excluded.  The policy-rule
+gap is then $y_t^Y-y^f_t$. It is not an observed detrended GDP series chosen
+after estimation.  This parallel flexible allocation is why the additional model
+closure is required before the policy rule or likelihood is fully defined.
+
+\Needspace{16\baselineskip}
+\subsection{From Prediction Densities To Parameter Evidence}
+
+The Gaussian density just derived includes uncertainty about the hidden
+state. A useful limiting case treats that state prediction as known.  Conditional on
+a fixed one-period state prediction $\widehat y_t$, suppose the only remaining
+uncertainty is Gaussian measurement error with variance $\sigma_\eta^2$.  The
+contribution of one observation is then
+\begin{equation}
+\ell_t
+=-\frac12\left[
+\log(2\pi\sigma_\eta^2)
+ +\frac{(y_t-\widehat y_t)^2}{\sigma_\eta^2}
+\right].
+\label{eq:reader-p5-scalar-likelihood}
+\end{equation}
+The first term records the scale of the declared noise; the second penalizes a
+prediction that misses the observation.  If the predicted hidden state is
+itself uncertain, the filter replaces $\sigma_\eta^2$ by the full predictive
+observation variance, which contains both state and measurement uncertainty.
+A full filter adds these contributions over dates while integrating over the
+hidden states.  Thus a likelihood
+comparison is not a vague score for a file: it asks whether two declared
+transitions, measurement maps, and uncertainty conventions assign similar
+probability to the same observed history.
+
+Given a regime solution, parameter point, and data window, a filter integrates
+over the hidden states and produces the likelihood
+\begin{equation}
+\ell(\vartheta;M,y_{1:T})
+=\log p(y_{1:T}\mid\vartheta,M),
+\label{eq:reader-p5-likelihood}
+\end{equation}
+\label{eq:panel-likelihood}
+where $M$ names the complete candidate model, including branch choices and
+solution rule.  The posterior kernel adds the prior:
+\begin{equation}
+K(\vartheta)=\ell(\vartheta;M,y_{1:T})
++\log p(\vartheta\mid M).
+\label{eq:reader-p5-posterior-kernel}
+\end{equation}
+
+For completeness, the normalized density represented by this log kernel is
+\begin{equation}
+p(\vartheta\mid y_{1:T},M)
+=\frac{p(y_{1:T}\mid\vartheta,M)p(\vartheta\mid M)}
+{\int p(y_{1:T}\mid v,M)p(v\mid M)\,dv}.
+\label{eq:panel-posterior}
+\end{equation}
+The integration variable $v$ ranges over the admissible structural parameter
+vectors; it is unrelated to the observation innovation $v_t$. Call the
+denominator $Z(M,y_{1:T})$ and assume $0<Z<\infty$. It averages the
+likelihood over the prior and makes the posterior integrate to one. It is
+constant in $\vartheta$ for this fixed model and dataset. In log units,
+\[
+\log p(\vartheta\mid y_{1:T},M)
+=K(\vartheta)-\log Z(M,y_{1:T}).
+\]
+Thus parameter comparisons within that posterior can use $K$ without
+computing $Z$. Comparisons of marginal likelihoods across models cannot
+discard $Z$, because it depends on the model and the data. This distinction
+also explains why a constant offset between two log kernels need not change
+their relative parameter weights, whereas a parameter-dependent offset does.
+
+Equations \eqref{eq:panel-state-measurement}--
+\eqref{eq:reader-p5-posterior-kernel} explain why two programs can disagree
+without disagreeing about the economics.  They may use different dates,
+observable transformations, parameter coordinates, prior normalizations, or
+regime paths.  Conversely, programs can agree perfectly on a deliberately
+shared but scientifically incomplete candidate.  Cross-software agreement
+tests numerical parity at the evaluated inputs; the source and derivation decide whether that
+identity is the target we intended.
+
+
+\Needspace{27\baselineskip}
+\subsection{Parameter coordinates, priors, and covariance}
+
+The parameter proposals in this posterior must be expressed in the
+coordinates used by the economic equations. A persistence lies between zero
+and one, while a sampler may move an unrestricted real coordinate. Chapter~19
+showed why converting that coordinate also changes density and local width.
+Here the same conversion must be carried through the likelihood comparison:
+first recover the economic parameter, then its prior density and derived
+steady state, and finally the covariance of small parameter movements.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=5mm,every node/.style={font=\small}]
+\node[readernode,minimum width=2.2cm] (z) {sampler coordinate\\$z$};
+\node[readeraccent,right=of z,minimum width=2.2cm] (theta) {economic parameter\\$\theta(z)$};
+\node[readernode,right=of theta,minimum width=2.45cm] (derived) {derived economy\\$\phi(\theta),\eta(\theta)$};
+\node[readeraccent,right=of derived,minimum width=2.35cm] (score) {model prediction\\and likelihood};
+\draw[->] (z)--(theta);
+\draw[->] (theta)--(derived);
+\draw[->] (derived)--(score);
+\draw[readergold,thick,->] ($(z.south)+(0,-4mm)$)--node[below,font=\scriptsize]{prior density and covariance move through the same map} ($(derived.south)+(0,-4mm)$);
+\end{tikzpicture}
+\visualcaption{Matching the printed value of $\theta$ is not enough. The prior
+density, local covariance, and every derived steady-state coefficient must
+travel through the same coordinate map before two programs evaluate the same
+economy.}
+\end{center}
+
+We take the translations one at a time.
+
+\subsubsection{First translation: from an unconstrained coordinate to an economic parameter}
+
+Samplers often work on an unconstrained coordinate $z$ while the economic
+parameter $\theta$ lies in $(a,b)$.  A complete bounded transform is
+\begin{align}
+s(z)&=\frac{1}{1+e^{-z}},\\
+\theta(z)&=a+(b-a)s(z),\\
+\frac{d\theta}{dz}&=(b-a)s(z)[1-s(z)].
+\label{eq:reader-p5-bounded-transform}
+\end{align}
+For example, a persistence constrained to $(0,1)$ is
+$\rho=s(z)$.  At $z=0$, $\rho=1/2$ and $d\rho/dz=1/4$; near either boundary,
+the derivative shrinks, so equal sampler steps produce smaller economic
+movements.
+
+\subsubsection{Second translation: carry the probability density with the parameter}
+
+If the declared prior density $p_\theta$ is on the economic parameter, the
+density in sampler coordinates is not merely $p_\theta(\theta(z))$.  Change of
+variables gives
+\begin{equation}
+\log p_z(z)=\log p_\theta(\theta(z))
++\log\left|\frac{d\theta}{dz}\right|.
+\label{eq:reader-p5-prior-jacobian}
+\end{equation}
+Omitting the Jacobian changes the posterior target.  Conversely, if the prior
+is declared directly on $z$, adding this Jacobian would also change the target.
+The report must therefore say which coordinate owns the prior before comparing
+posterior kernels.
+
+\subsubsection{Third translation: recompute economic consequences and local scale}
+
+The coordinate transform has moved the primitive parameter; the economic
+quantities built from that parameter must move with it.  Derived steady-state
+parameters are therefore recomputed after transformation. Recall the bank's
+binding incentive constraint: its continuation value must cover the value of
+assets it could divert. In the notation used here, $\eta$ is the marginal
+continuation value of net worth, $\nu_k$ is the excess continuation value of a
+private asset, and $\lambda$ is its divertible fraction. Thus the leverage
+coefficient, for $\eta>0$ and $\lambda>\nu_k$, is
+\begin{equation}
+\phi(\theta)=\frac{\eta(\theta)}{\lambda-\nu_k(\theta)},
+\label{eq:reader-p5-derived-leverage}
+\end{equation}
+The two programs must therefore evaluate $\eta$, $\nu_k$, and $\phi$ from the same
+transformed primitive vector in the same economic order.  Copying a stored
+$\phi$ while changing $\theta$ compares different steady states even when the
+primitive coordinates appear to match.
+Recall the Chapter~19 illustration: with $\eta=0.4$ and $\lambda=0.5$,
+raising the derived $\nu_k$ from $0.3$ to $0.34$ raises $\phi$ from $2$
+to $2.5$. The comparison must detect that movement in both programs,
+not merely their agreement at the starting point. If $\lambda$ itself is
+varied, its current value must also enter the denominator.
+
+Covariance must be translated through the same coordinate map. We now let
+$\theta$ and $z$ collect $p$ economic and sampler coordinates, respectively;
+the preceding formulas used one scalar coordinate. Let
+$J=\partial\theta/\partial z'$ be the $p\times p$ Jacobian at the
+point around which proposals are made, and let $\Sigma_z$ and
+$\Sigma_\theta$ denote their local covariance matrices. For small movements,
+$d\theta\simeq Jdz$, so
+\begin{equation}
+\Sigma_\theta\simeq J\Sigma_zJ',
+\qquad
+\Sigma_z\simeq J^{-1}\Sigma_\theta J^{-\prime}
+\label{eq:reader-p5-covariance-transform}
+\end{equation}
+when the relevant Jacobian is nonsingular. This transports a small proposal
+cloud; it is not automatically a transformation rule for posterior modes.
+Recall the scalar chain rule behind the earlier curvature calculation:
+if $f_z(z)=f_\theta(\theta(z))+g(z)$, then
+\[
+f_z''(z)=f_\theta''(\theta(z))[\theta'(z)]^2
+       +f_\theta'(\theta(z))\theta''(z)+g''(z).
+\]
+The first term transports curvature, the second allows for curvature of the
+coordinate map, and the third comes from transforming a density. With several
+parameters, products become matrix products and the second term sums the
+contribution of each transformed parameter. For a log posterior density
+$f_\theta(\theta)$, put
+$g(z)=\log|\det J(z)|$ and $f_z(z)=f_\theta(\theta(z))+g(z)$. The chain rule gives
+\begin{equation}
+\nabla_z^2 f_z
+=J'\nabla_\theta^2 f_\theta J
+ +\sum_i (\partial_{\theta_i}f_\theta)\nabla_z^2\theta_i
+ +\nabla_z^2 g.
+\label{eq:reader-p5-density-hessian}
+\end{equation}
+At a stationary point of $f_\theta$, the middle term vanishes, but the
+log-Jacobian curvature generally remains and that point need not be stationary
+for $f_z$. The simpler $J'H_\theta J$ rule applies at a stationary point to a
+composed scalar objective without a density-Jacobian term. A positive-definite
+proposal covariance establishes that a local proposal can be drawn; it does
+not establish identification or convergence.
+
+If a sampler moves bank survival, it must also
+move every steady-state leverage and continuation coefficient implied by bank
+survival. If one program updates survival while another freezes those
+consequences, their equal-looking parameter vectors describe different
+economies.  The detailed evidence chapter supplies the coordinate-by-coordinate
+program map and Hessian algebra; the three translations above are the premises
+needed to understand the evidence that follows.
+
+\gentleaside{A parameter does not become less economic because a sampler calls
+it coordinate 17.  But coordinate 17 must still be translated before its
+prior, covariance, or multiplier can be interpreted.}
+
+\Needspace{24\baselineskip}
+\section{Four Different Uses Of The Computed Model}
+% BGS-VISUAL-P077 (D084)
+\BGSVisualPlacement{P077}
+
+Keep the one hidden state in view. Four distinct questions can now be asked.
+
+\paragraph{Replay.} If stored draws, shocks, states, and a counterfactual path
+are read back through the published summary formula, do the printed headline
+numbers appear? This checks whether the saved results reproduce the reported
+summary. Regenerating the paths from the model equations is a separate test.
+
+\paragraph{Likelihood parity.} If pydsge and Dynare receive the same candidate,
+parameter vector, data, priors, transformations, and regime path, do they
+return the same likelihood? This tests whether two programs score the same specified model on the tested specification. It does not prove that the candidate is
+the intended BGS model.
+
+\paragraph{Posterior exploration.} If a chain moves through parameter space,
+does it explore the regions implied by the candidate and the data? A chain can
+replay a table while remaining on a narrow ridge. It can also explore a broad
+ridge while the model's regime path is not exact.
+
+\paragraph{Regime validation.} Does the notional rate lie below the lower bound
+on every declared binding date and at or above it on every declared slack date? This
+tests whether the path solves the piecewise equations it claims to solve. A
+finite path that fails this test remains a finite fallback, not an accepted
+exact equilibrium.
+This statement assigns equality to the slack regime. The historical selector
+also permits equality in its contemporaneous binding test, as Chapter~19
+explained; reproducing it requires its actual convention. In either case,
+the remaining equilibrium equations, exit conditions and terminal
+continuation must hold as well.
+
+The four answers need not agree. That is not a contradiction; they inspect
+different objects. A program can reproduce a stored table but compute the
+wrong likelihood. Two programs can agree on a likelihood while both use a
+misdated capital return. A posterior can mix over a ridge while every stored
+path uses the same failed regime mask.
+
+\section*{A ridge that a headline table cannot reveal}
+
+For this separate illustration, let $a,b>0$ be two parameters, not the
+interval endpoints in the coordinate transformation. Suppose the data
+identify only their product $ab\approx1$. The parameter pairs
+\[
+(a,b)=(1,1),\qquad(2,0.5),\qquad(0.5,2)
+\]
+can therefore produce similar observations. A chain that starts near $(1,1)$
+and never leaves it may reproduce the table exactly while saying nothing about
+the other portions of the ridge. A second chain can explore the ridge but
+produce the same posterior predictive mean. The table is a consequence of the
+candidate, not a map of its uncertainty.
+
+This distinction matters for the BGS magnitudes. Replaying the public path can
+establish that the released object contains investment near eight percent,
+inflation near minus 0.9 percentage points, and consumption near minus 1.2
+percent. It cannot establish that those magnitudes are uniquely determined by
+one fully identified posterior when branches, regime paths, and ridge
+directions remain open.
+
+\section*{What each result would change}
+% BGS-VISUAL-P249 (D300)
+\BGSVisualPlacement{P249}
+
+If replay failed, the claim that the public output contains the headline path
+would be weakened. If likelihood parity failed, we would first inspect whether
+the programs scored the same object before interpreting scientific differences.
+If posterior exploration were incomplete, uncertainty around nonlinear
+functionals would remain unmeasured. If the regime test failed, the exact
+structural interpretation of the path would be rejected even if replay and
+likelihood parity passed.
+
+These tests answer separate questions. Successful execution does not establish
+that the equations describe the intended model, and reproducing saved numbers
+does not show that the associated path is an equilibrium. The next chapter
+applies each test to the BGS calculations and states which conclusions survive.
+
+
+\Needspace{27\baselineskip}
+\section{What ``the same model'' requires}
+% BGS-VISUAL-P080 (D087)
+\BGSVisualPlacement{P080}
+
+Before comparing pydsge and Dynare, six economic and statistical choices must mean the
+same thing in both programs:
+\begin{enumerate}
+\item the structural equations and all helper definitions;
+\item the state ordering, predetermined variables, and timing;
+\item the branch choices for bank discounting, entrant assets, investment
+shock scaling, bonds, liquidity, and capital services;
+\item the lower-bound solution and regime selector;
+\item the observable names, transformations, data values, and date window;
+\item the parameter point, transformations, support, and separation of
+likelihood from prior density.
+\end{enumerate}
+
+This is why a chronology of software failures cannot be the reader's route.  A
+historical Python object may fail to load before any one of these scientific
+objects is evaluated.  A local compatibility shim that restores the old
+serialization meaning is then a connector repair.  It neither corrects nor
+corrupts the economic equations.  A sign or timing change inside the bank
+discount factor is different: it changes $T_{s_t}(\vartheta)$ and therefore the
+model being scored.
+
+The public BGS route could be loaded under a compatible historical pydsge
+environment without editing the original author-output objects.  This is
+positive access evidence.  The local Dynare files are translations produced by
+the reconstruction, not files supplied by BGS.  They create an independent
+software language in which to evaluate a declared candidate.
+
+\Needspace{25\baselineskip}
+\section{The restricted matched-model experiment}
+% BGS-VISUAL-P081 (D088)
+\BGSVisualPlacement{P081}
+
+The cleanest comparison freezes one candidate $M$, one parameter vector
+$\vartheta$, and one data path $y_{1:T}$.  Let the pydsge and Dynare posterior
+kernels be $K_P$ and $K_D$, with likelihoods $\ell_P,\ell_D$ and prior terms
+$\pi_P,\pi_D$.  Think of the comparison as two balances.  The likelihood
+balance asks how well the declared economy predicts the same data.  The prior
+balance asks how each program accounts for the same parameter values.  The
+posterior kernel adds the two.  If only the total differs, we do not yet know
+which balance caused it; the decomposition answers that question.
+
+The numerical comparison below uses the historical restricted B16 model for
+$M$. Its liquidity coefficient is fixed at $\lambda_{cbl}=0.149$ and its
+liquidity-value helper retains the historical YAML formula. The liquidity
+process and observation are present; fixing that coefficient does not disable
+the block. The later comparison in which the liquidity coefficient is varied
+is reported separately after the calculation. At one matched B16 parameter point, the recorded
+decompositions are
+\begin{align*}
+K_P&=-992.0206707582074,&
+\ell_P&=-952.7910998947327,&
+\pi_P&=-39.22957086347467,\\
+K_D&=-993.8438,&
+\ell_D&=-952.8445861069526,&
+\pi_D&=-40.9992138930474.
+\end{align*}
+Subtracting program $D$ from program $P$ gives
+\begin{equation}
+K_P-K_D=1.8231292,
+\quad
+\ell_P-\ell_D=0.0534862,
+\quad
+\pi_P-\pi_D=1.7696430.
+\label{eq:reader-p5-likelihood-decomposition}
+\end{equation}
+
+Almost all of the posterior-kernel difference is prior accounting.  The
+likelihood residual is about $0.0535$ log units at this point.  The later
+active-liquidity paper-consistent comparison probes four declared parameter
+points, including posterior-diagnostic locations and a pooled coordinate
+median.  All four pass the inherited residual tolerance; the worst absolute
+likelihood residual is about $0.326$ log units, below the predeclared
+one-log-unit diagnostic tolerance.
+
+The closely aligned likelihoods make an error specific to one program
+less plausible: an independently expressed version of the restricted model
+produces nearly the same values.  This does not make
+the restricted candidate the unique BGS model.  Both programs were
+deliberately instructed to evaluate it.
+
+\Needspace{27\baselineskip}
+\section{A generated-data experiment and two instructive failures}
+% BGS-VISUAL-P082 (D089)
+\BGSVisualPlacement{P082}
+
+A synthetic experiment should be simpler: generate data from a known
+parameter vector and ask whether each implementation scores the same generated
+object.  Two early attempts did not use the data-generating specification they
+claimed to test.
+
+First, the generator searched for shock names such as \code{e_i} in a
+parameter list whose standard-deviation entries were named \code{sig_i}.  The
+failed lookup invoked a fallback scale.  Second, shocks were generated at
+$0.15\sigma_j$ while the evaluator's ``truth'' vector declared full
+$\sigma_j$.  In both cases the quantity actually computed differed from the
+claimed known-truth quantity.  Those comparisons were wrong relative to their
+stated target.
+The scale mismatch is squared in the covariance: for a unit-variance
+innovation $u_j$, generating $0.15\sigma_j u_j$ gives variance
+$0.0225\sigma_j^2$, while the declared truth uses $\sigma_j^2$.
+Recall that $Q$ enters the prediction variance through $GQG'$.
+Even with the same transition coefficients, those two shock declarations
+therefore assign different uncertainty to the observations.
+
+After repairing the shock-name map, measurement covariance, and declared
+shock scale, pydsge and Dynare evaluate the same active-liquidity generated-data
+likelihoods to numerical tolerance.  Across a zero-shock path and two nonzero
+paths, the worst residual is about
+\begin{equation}
+3.83\times10^{-11}.
+\label{eq:reader-p5-synthetic-parity}
+\end{equation}
+The programs therefore agree closely on the likelihoods of these generated
+datasets at the tested parameter vectors. Whether estimation can recover the
+generating parameters is a separate question. To answer it, the generating
+model must be specified as fully as the model used in estimation. Liquidity
+enters current bank capacity, continuation value, retained earnings, its own
+persistence equation, and measurement. A ridge may reflect weak identification
+only after we have checked which of these channels is present in both models.
+
+\Needspace{26\baselineskip}
+\section{Why active liquidity is not one switch}
+% BGS-VISUAL-P083 (D090)
+\BGSVisualPlacement{P083}
+
+The generated-data repair held measurement covariance and shock scaling fixed;
+it did not define what it means to switch liquidity off.  The liquidity block
+illustrates how that software-level question reaches an economic definition
+problem.  It is tempting to set a direct coefficient
+$\lambda_{CBL}$ to zero and say that liquidity has been removed. Here
+$L_t^q$ is the real liquidity stock and $\nu_{CBL}$ its marginal
+continuation value, the quantities denoted by $L_t^q$ and $\nu_L$ in
+Chapter~18. But the bank
+constraint contains the effective contemporaneous coefficient
+\begin{equation}
+(\lambda_{CBL}+\nu_{CBL})L^q_t,
+\label{eq:reader-p5-liquidity-coefficient}
+\end{equation}
+and liquidity also affects continuation values and lagged retained earnings.
+At the positive-liquidity anchor used in the reconstruction,
+\begin{equation}
+\lambda_{CBL}=0.149,
+\qquad
+\nu_{CBL}=0.74106106027890639,
+\qquad
+\lambda_{CBL}+\nu_{CBL}\simeq0.8901.
+\label{eq:reader-p5-liquidity-anchor}
+\end{equation}
+The four-decimal sum matches the precision warranted by the rounded
+$\lambda_{CBL}$ input; displaying seventeen digits would falsely suggest that
+the rounded addends determine all of them.
+
+The numbers above belong to the historical code helper. Recall that
+$\theta$ now denotes banker survival, $\rho_{cbl}$ liquidity persistence,
+$\mu$ the incentive-constraint multiplier, and $\Omega$ the bank's
+valuation factor. The code's $R$ is its stationary gross deposit return,
+not the measurement-error covariance used earlier in this chapter.
+Household discounting $\beta$, gross trend growth $\gamma$ and consumption
+curvature $\sigma_c$ give the bank discount
+$\bar\beta=\beta\gamma^{-\sigma_c}$. Its recurrence is
+\begin{equation*}
+\nu_{CBL}^{YAML}=\bar\beta\theta\rho_{cbl}
+ [(1+\mu)\nu_{CBL}^{YAML}+\mu\lambda_{CBL}+\Omega R].
+\end{equation*}
+Collecting the shadow-value terms gives
+\begin{equation*}
+\nu_{CBL}^{YAML}=
+\frac{\bar\beta\theta\rho_{cbl}(\mu\lambda_{CBL}+\Omega R)}
+ {1-\bar\beta\theta\rho_{cbl}(1+\mu)}.
+\end{equation*}
+A nonzero denominator permits this algebraic solution; convergence of the
+continuation sum requires $|\bar\beta\theta\rho_{cbl}(1+\mu)|<1$.
+With nonnegative parameters and positive $\Omega R$, setting
+$\lambda_{CBL}=0$ leaves a positive value if $\rho_{cbl}>0$ and the feedback
+is below one. Setting $\rho_{cbl}=0$ sets this helper to zero.
+
+The source C.38 relation is different. Equations
+\eqref{eq:reader-bgs-liquidity-fixed-point}--
+\eqref{eq:reader-bgs-liquidity-closed-form} retain a current funding benefit
+$\beta\Omega(R^d-R^L)$ outside the persistence term. That benefit survives
+at $\rho_{cbl}=0$. Equation~\eqref{eq:reader-bgs-liquidity-yaml-helper}
+records the helper separately. Correcting this exposition does not change the
+historical model or regenerate its numerical results.
+
+A no-liquidity experiment must therefore specify the liquidity quantity in levels,
+its zero steady state, the direct incentive coefficient, continuation shadow
+value, persistence, retained-earnings equation, and GDP-scaled measurement
+relation together. A covariance repair or a longer chain cannot decide that
+economic definition.  Once the complete liquidity block is declared, the
+computational tests can tell us whether two programs evaluate it and whether
+the data distinguish its parameters.  They cannot supply the missing source
+choice themselves.
+
+\section{What this chapter establishes}
+
+The restricted model can be loaded, translated, and scored in two programs.
+At tested points, its likelihoods agree closely; on repaired generated data,
+they agree to numerical precision. The restricted model thus has two working
+implementations with closely matching likelihoods at the tested points. This
+agreement does not identify it as the unique full BGS specification, establish
+posterior identification, or validate an exact lower-bound counterfactual.
+
+The remaining questions are now carried forward inside this same evidence
+route: what the posterior distinguishes, what the released objects reproduce,
+whether the lower-bound path satisfies its own inequalities, and which published tables and figures can be reproduced from their corresponding inputs.  The next section begins
+with posterior geometry because a replay can reproduce a headline without
+identifying the mechanism that generated it; the later sections then carry
+that distinction into regime validity and the final diagnosis.
+
+\fi
+\ifnum\bgsreaderouteresults=1
+\chapter{What Do the Computed Results Actually Teach Us?}
+% BGS-VISUAL-P084 (D091)
+\BGSVisualPlacement{P084}
+\label{ch:reader-computed-results}
+
+\wherebox{The preceding chapter established a restricted computational model
+and separated implementation agreement from structural validity. This chapter
+now follows the evidence through its consequences: identification, public-output
+replay, exact lower-bound testing, and reproduction of the published tables and figures.}
+
+\input{release_2026_10_21/source/sme_scene_results}
+
+\section{Local ridge evidence and incomplete posterior exploration}
+
+The previous chapter's product example made the identification problem
+concrete: $(a,b)=(1,1)$ and $(2,0.5)$ can imply the same product even though
+they assign different roles to its two factors. Agreement between programs
+on that product cannot tell the factors apart. In BGS, the corresponding
+question concerns economic mechanisms: can the observations distinguish
+banker continuation from the disturbances propagated through the banks?
+
+Recall the bank's dated wealth calculation in
+equation~\eqref{eq:bgs-surviving-networth}. Asset payoffs, less deposit and
+liquidity repayments, leave wealth that continuing bankers retain. The BGS
+parameter $\theta$ is their survival probability; it weights both this
+surviving wealth and continuation value in
+equation~\eqref{eq:bgs-banker-value}. It is not the asset-diversion parameter
+also called $\theta$ in the GK source notation. Retained wealth enters
+aggregate bank net worth, which supports capital holdings through
+equation~\eqref{eq:bgs-capital-demand}. Changing continuation thus changes
+the transmission of asset returns through bank wealth and lending capacity;
+it is not simply a larger current shock.
+
+The investment-shock scale $\sigma_i$ enters elsewhere. It controls the
+innovation in the investment-efficiency process (BGS appendix equation~C.90).
+The resulting state enters the investment-choice condition (BGS appendix
+equation~C.58) and the capital-accumulation law (BGS appendix equation~C.59), with the same
+declared normalization in both equations. Investment changes installed
+capital and subsequent productive services; prices and capital returns also
+reach the banks holding those claims. These are different starting points
+in a connected economy, so their effects can overlap in the observed series.
+That overlap must be investigated rather than inferred from a label such
+as bank amplification.
+
+For a teaching illustration, hold the standardized shock realizations fixed
+and approximate the change in one conditional predicted observation near a
+given parameter point within a differentiable regime by
+\begin{equation}
+\Delta\widehat y_t\simeq a_t\Delta\theta+b_t\Delta\sigma_i,
+\label{eq:reader-p5-ridge-toy}
+\end{equation}
+where $a_t$ and $b_t$ denote local response weights in the units of that
+observation. Suppose both are positive in this illustration. A change
+$\Delta\sigma_i=-(a_t/b_t)\Delta\theta$ then leaves its prediction unchanged
+to first order. This is the additive local counterpart of the earlier
+product example. It does not say that a shock standard deviation raises an
+unconditional mean, or that BGS has positive response weights at every date.
+Similar predictions across the sample can produce a long region of similar
+likelihood; predictive variances, the prior, and other observations may still
+distinguish points along it. The schematic ridge below illustrates that
+possibility. The reported BGS calculations that follow determine what
+evidence actually supports it.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.85cm,>=Latex,every node/.style={font=\small}]
+\draw[->] (0,0)--(7.2,0) node[right] {banker survival $\theta$};
+\draw[->] (0,0)--(0,4.6) node[above,align=center] {investment-shock\\scale $\sigma_i$};
+\draw[readerblue,line width=4pt,opacity=.22]
+  plot[smooth] coordinates {(0.7,4.0) (1.5,3.5) (2.5,2.9) (3.6,2.3) (4.8,1.7) (6.3,1.0)};
+\draw[readerblue,very thick]
+  plot[smooth] coordinates {(0.7,4.0) (1.5,3.5) (2.5,2.9) (3.6,2.3) (4.8,1.7) (6.3,1.0)};
+\fill[readergold] (1.5,3.5) circle (2.3pt) node[above right] {start A};
+\fill[readergold] (3.6,2.3) circle (2.3pt) node[above right] {start B};
+\fill[readergold] (5.8,1.23) circle (2.3pt) node[above right] {start C};
+\draw[BrickRed,dashed] (1.5,3.5) ellipse (0.48 and 0.75);
+\node[align=center,text width=3.1cm] at (5.3,3.6) {similar fit along the ridge\\different causal attribution};
+\end{tikzpicture}
+\visualcaption{The data can locate a long high-posterior ridge without locating
+one point on it. A local covariance ellipse around one start may be unstable or
+misleading, while several economically different allocations of explanatory
+work retain similar fit.}
+\end{center}
+
+The captured author sampler is stored as $4500\times199\times54$: 4,500
+retained steps for each of 199 walkers, with 54 parameter coordinates at
+each step. A walker is one member of the sampling ensemble; these dimensions
+do not imply that all stored draws are independent. The appendix describes
+5,000 samples and 200 chains,
+so the dimensions of the saved draws differ from the appendix's description.  The
+author-style integrated-autocorrelation diagnostic is small under its stated
+convention, while conservative split-chain diagnostics are adverse; the
+largest reported split statistic is about $13.22$.  The sampler is useful for
+reproducing its own tables and for diagnosing geometry.  It does not show that
+the draws adequately explore the posterior for reliable inference.
+
+The next calculation changes the statistical target. Short sampling runs
+started at three positions along the proposed parameter ridge
+(\BGSRecord{D386}) use
+the 46-parameter active-liquidity candidate, not the 54-dimensional captured
+author sampler. They explore a proposed ridge in that candidate. Along it, banker continuation
+$\theta$ rises while investment- and monetary-policy-shock scales fall.
+The reported ridge coordinate measures displacement along this direction,
+not the level of any one parameter. Let $(\theta_0,\sigma_{i,0},\sigma_{r,0})$
+be the active-liquidity mode used as the reference in the diagnostic, and let
+$u\simeq(0.404,-0.532,-0.744)$ be the unit direction estimated from the local
+survival-versus-shock-scale trade-off (\BGSRecord{D384}). The projection used
+to compare the three sampling runs is
+\[
+\zeta=u^\top
+\begin{pmatrix}
+\theta/\theta_0-1\\
+\sigma_i/\sigma_{i,0}-1\\
+\sigma_r/\sigma_{r,0}-1
+\end{pmatrix}.
+\]
+It is dimensionless. Positive $\zeta$ moves toward greater banker survival
+and smaller shock scales; negative $\zeta$ moves in the reverse direction.
+Thus a negative coordinate is not a negative survival probability.
+Negative, central, and positive ridge-start chains end with approximate ridge
+medians
+\begin{equation}
+-0.099,\qquad -0.004,\qquad 0.099,
+\label{eq:reader-p5-ridge-medians}
+\end{equation}
+about $8.28$ pooled standard deviations apart, while their best posterior
+values remain comparable. The separation divides the largest minus smallest
+final-half median by the root-mean-square of the three runs' ridge-coordinate
+standard deviations. It measures separation relative to movement within the
+runs; it is not a confidence level. A rough ridge split diagnostic is about
+$3.82$. This compares dispersion between split groups with dispersion within
+them: a value far above one signals that the groups have not explored the
+same distribution under the tested protocol.
+The earlier value $13.22$ belongs to the separate author-sampler analysis.
+
+These 92-walker, 16-step local runs show that the three deliberately
+separated starts did not mix under the tested protocol. Comparable best
+posterior values support a local ridge interpretation, but short chains alone
+cannot establish non-identification or exclude other posterior regions.
+Separate profile calculations and the first-half-selected, second-half-scored
+synthetic comparison in the technical record supply local likelihood evidence;
+they are distinct from the chain diagnostics.
+
+This matters for the QE interpretation because different combinations of bank
+continuation and shock scales can assign different explanatory roles to the
+same observations. Longer, better-designed sampling is needed to assess
+posterior mass along and beyond the observed ridge. More discriminating data
+or profile evidence is needed to decide how sharply the model separates these
+mechanisms. Neither task is replaced by a replayed headline.
+
+\Needspace{27\baselineskip}
+\section{The released author output reproduces the mystery}
+% BGS-VISUAL-P085 (D092)
+\BGSVisualPlacement{P085}
+
+BGS's memorable counterfactual compares a baseline author-output path
+$x^0_{d,t}$ with a path $x^4_{d,t}$ after sequentially removing liquidity and
+asset-purchase shocks. Here $x$ names the outcome, $d$ a stored draw, and
+$t$ a date; the superscripts identify the two experiments. Inflation is stored
+in quarterly percentage-point units, while investment and consumption
+differences are already in percent. The factor $s_x$ therefore annualizes
+inflation by four and leaves the other outcomes unchanged. For each date
+$t$ in the retained $T_0$--$T_1$ window, whose date count is $T_1-T_0+1$,
+the released construction first averages the difference across the
+$D=2{,}000$ stored draws,
+\begin{equation}
+\bar{\Delta}^{x}_{t}=\frac{s_x}{D}\sum_{d=1}^{D}\left(x^0_{d,t}-x^4_{d,t}\right),\qquad s_{\mathrm{Infl}}=4,\quad s_i=s_c=1.
+\label{eq:reader-p5-window-effect}
+\end{equation}
+The reported headline is then the outcome-specific extremum of this date
+series over those $T_1-T_0+1$ dates: the minimum for inflation and consumption
+and the maximum for investment. Recall the earlier path example: taking the
+extremum after averaging retains a common date for all draws in that average.
+Averaging each draw's own extremum can combine different dates and computes
+a different statistic. Applying the released construction to the stored draws
+over 2004Q4--2019Q4 gives
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Outcome & Replayed effect & Published description \\
+\midrule
+Annual inflation & $-0.8965292$ percentage point & about $-0.9$ \\
+Investment & $+7.9447026$ percent & nearly $+8$ \\
+Consumption & $-1.1551950$ percent & about $-1.2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The released numerical results reproduce all three signs and their headline
+magnitudes. The puzzle therefore belongs to the reported calculation itself.
+The remaining question is whether the paths giving rise to those magnitudes
+satisfy the equations and lower-bound conditions of the model described in
+the paper.
+
+The replay of the authors' saved counterfactual calculations
+(\BGSRecord{D140}) begins from their draws, hidden states, shocks, masks, and
+counterfactual construction. It therefore checks that the reported results
+can be recovered from those saved inputs. It does not independently estimate the posterior or
+show that the imposed lower-bound masks solve the exact structural regime
+problem. The baseline and final all-LSAP-removal paths reported zero runtime
+flags. Two other paths, no monetary-policy shock after 2007Q4 and no CBL,
+each reported flags for 8 of 2,000 draws. Zero runtime flags are useful
+diagnostics, but they do not replace an independent check of the full
+author-object equations and inequalities. The next section examines a
+different, locally reconstructed model on which detailed regime failures
+were recorded.
+
+\pagebreak[4]
+\section{Exact lower-bound tests fail on the local reconstructed paths}
+% BGS-VISUAL-P086 (D093)
+\BGSVisualPlacement{P086}
+
+For a notional rate $i^*_t$ and lower bound $\bar i$, assign equality to the
+slack regime as in the earlier spell rule. A binding date requires
+\begin{equation}
+i_t=\bar i,
+\qquad i^*_t<\bar i,
+\label{eq:reader-p5-binding-test}
+\end{equation}
+while a slack date requires
+\begin{equation}
+i_t=i^*_t,
+\qquad i^*_t\geq\bar i.
+\label{eq:reader-p5-slack-test}
+\end{equation}
+These are the same path inequalities derived in the lower-bound chapters.  A finite path that
+violates its assigned inequality is not an exact solution of the claimed
+piecewise system merely because the software returns numbers.
+Assigning equality to slack is the stated mathematical convention here.
+Historical selector diagnostics must retain their implemented treatment of
+equality and numerical tolerance; relabeling an equality does not repair a
+strictly wrong-sign margin. A complete solution also satisfies the equilibrium
+equations and terminal conditions, not only these rate inequalities.
+
+These tests use extracted paths from the historical limited-B16 candidate
+and the author's cumulative shock-removal masks. They do not use the 2,000
+stored author draws used in the counterfactual replay (\BGSRecord{D140}),
+nor the later active-liquidity ridge chains.
+On the B16 paths the masked simulations return pydsge OBC flag 1: no exact
+$(l,k)$ pair was accepted in the tested search, and the fallback selection
+returned a finite path. Flag 2 denotes exhaustion of the fallback search
+bound; it is not, by definition, a nonlinear numerical catastrophe.
+
+Translate that sentence before using the diagnostic names.  At each difficult
+date the solver proposes a future episode: start the policy-rate floor after
+$l$ periods and keep it active for $k$ periods.  It solves the model under that
+proposed episode and checks whether the notional rate actually wants to be
+below the floor on exactly those dates.  ``Exact acceptance'' means that one
+proposal passes every inequality.  Flag 1 means that the available proposals
+failed this self-consistency test, after which the program returned a finite
+fallback rather than stopping without a path.
+
+Could the failure be merely a search horizon that ended too soon?  A wider
+search reached $(l,k)=(6,64)$, yet 16 official masked rows remained flagged.
+The failure therefore survives a substantially longer candidate spell grid.
+
+Could the diagnostic have inspected the wrong local economic situation or
+missed a return from the compiled selector?  An \emph{event vector} is simply
+the complete state and shock snapshot presented to the regime chooser at one
+date.  Among 145 recorded flagged snapshots, 74 are dominated
+by the family-4 exit-to-slack condition, historically labelled
+``binding-dominant''. An independent scan of those 74 exported state and
+shock vectors finds zero exact accepted candidates in the tested finite
+one-spell domain.  Feeding the same vectors
+back through pydsge reproduces all 74 runtime $(l,k,\text{flag})$ tuples and
+family-4 exit margins. The event-level conclusion is therefore not explained by a
+shifted date or an omitted loop result.
+
+Could the fallback path nevertheless be numerically harmless?  Nearby forced
+paths remain finite.  A \emph{forced path} holds a nearby candidate regime
+episode fixed even though it did not win the solver's consistency test, then
+asks how much the economic trajectory changes.  Their maximum all-state difference is about
+$645.7162$, and the largest plotted-variable difference is about $102.26$ for
+investment.  Even the wider search leaves a maximum plotted difference around
+$99.4681$. A later comparison changes to the selected active-liquidity
+candidate and its extracted initial state and residual shocks
+(\BGSRecord{D286}). That
+timing-aware Dynare/OccBin comparator agrees with pydsge through
+the last standard non-periodic prefix, period 101, but the full 185-period
+periodic cycle differs materially.  Its largest headline error relative to the
+pydsge path scale is about $2.11$, against the five-percent diagnostic rule
+used in the evidence record.  These values are diagnostics in the variables'
+stored scales, not percentage welfare losses, but they rule out describing the
+tested paths as differing only by display rounding.
+
+For the selected B16 regeneration paths, the headline-style extrema occur on
+or within one quarter of their lower-bound failure dates. No quantitative
+bound establishes that fallback error is harmless for those quantities.
+This diagnoses the local reconstruction; it does not transfer its flags,
+failure dates, or numerical differences to the saved author paths used in
+the counterfactual replay (\BGSRecord{D140}).
+The combined verdict is therefore:
+\begin{equation}
+\begin{gathered}
+\text{the public author-output magnitudes are reproduced;}\\
+\text{the tested B16 regeneration fails exact regime acceptance.}
+\end{gathered}
+\label{eq:reader-p5-obc-verdict}
+\end{equation}
+
+An independently checked, source-complete regeneration of the exact author
+headline remains unestablished. That conclusion concerns missing
+author-object verification; the demonstrated regime failure concerns B16.
+Neither the failure of B16 nor the absence of recorded regime flags in the
+author-output replay supplies the missing proof that the regenerated paths
+are the same paths used for the published result.
+
+\section{What Reproducing A Table Or Figure Establishes}
+% BGS-VISUAL-P087 (D094)
+\BGSVisualPlacement{P087}
+
+The captured $445{,}401{,}808$-byte HDF sampler reproduces all 35 compared rows
+of the main Tables 1--2 at three decimals.  The same summary route reproduces
+all 19 rows of Appendix Table D.1.  This rules out an inaccessible summary
+route or ordinary transcription error as the explanation of those printed
+tables. The helper computes a shortest empirical 90 percent interval,
+although the printed headings suggest fifth and ninety-fifth percentiles.
+An equal-tail interval leaves five percent of the draws below its lower
+endpoint and five percent above its upper endpoint. A shortest interval
+instead chooses the narrowest contiguous interval containing the stated
+empirical mass, allowing unequal tail shares. For illustration, nine draws
+near zero and one very large positive draw have a narrow 90 percent interval
+around the cluster, although the outlying draw can pull the mean beyond it.
+This explains how the two conventions can differ; it does not substitute a
+toy distribution for the captured posterior.
+For a skewed or multimodal distribution, a mean can lie outside this interval,
+as the portfolio-adjustment-cost mean does here. The exact route reproduces
+the row; correcting the interval label and assessing the sampled distribution
+are separate tasks.
+
+The main figures can also be recreated from available data and saved results.
+Figure 1 uses the local copy of the estimation data and the authors' plotting
+conventions.  Figures 2--3
+recreate the six-panel counterfactual and its headline numbers. Independent
+regeneration of that author path under checked regime inequalities remains
+unestablished; the local candidate failures are separate calculations.
+Figure 4 uses 2,000 prior and 2,000 posterior draws; Figure 5 uses 2,000
+posterior draws, following the authors' procedure. These reproductions recover
+the figures from the available model files and stored draws. Pixel identity
+and independent Dynare regeneration of the impulse responses remain unchecked.
+
+The apparently mixed result is coherent because each row answers a different
+question about the same declared body of evidence:
+\begin{center}
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.31\textwidth}p{0.34\textwidth}}
+\toprule
+Object & Strongest supported result & Remaining scientific question \\
+\midrule
+Tables 1--2 and D.1 & exact captured-sampler summary at printed precision &
+does the sampler adequately represent the posterior? \\
+Figures 1--5 & author-route object and plotting reproduction & are the
+coordinates generated by an independently checked estimation and
+model-solution procedure? \\
+Headline counterfactual & exact public-output arithmetic replay & is the
+official regime path an exact lower-bound equilibrium? \\
+Restricted likelihood & close cross-software parity & is this candidate the
+source-selected full BGS model? \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{18\baselineskip}
+\section{Best-available reconstruction of Appendices I--L}
+% BGS-VISUAL-P088 (D095)
+\BGSVisualPlacement{P088}
+
+The absence of same-variant author outputs does not end the scientific task.
+It changes exact replication into ranked reconstruction.
+
+\begin{description}
+\item[Appendix I: endogenous QE.] A finite source-root-projected candidate and
+linear no-QE and decomposition proxies exist.  The recoverable likelihood
+favors a capital-purchase shock scale above the printed Table I.3 interval.
+This is a discrepancy between the reconstructed result and the published interval.  A same-variant posterior/output object or an
+official shock-unit transformation would decide whether it is a normalization
+issue or evidence against the candidate.
+
+\item[Appendix J: pre-crisis sample.] Two endpoints are supported by different
+parts of the source: 2008Q2 follows table captions and 2008Q3 follows the
+prose. After the recorded within-interval refinements, the local posterior
+kernel is numerically higher for the shorter sample. This is not evidence
+that the shorter sample fits better: the likelihoods condition on different
+observations. The 2008Q3 candidate passes the recorded local curvature and
+proposal-improvement screen; at 2008Q2 the proposal cloud still finds a
+material local improvement. Neither result establishes a converged posterior.
+A same-endpoint posterior/output object and an authoritative sample date
+would select the intended reconstruction.
+
+\item[Appendix K: extended sample.] A finite extended-sample candidate runs,
+and the inspected local profiles show a ridge in persistence and liquidity
+directions. This is evidence of weak local discrimination, not a demonstration
+of the entire posterior distribution or global non-identification. Linear official-mask proxies
+exist; nonlinear figures generated from the corresponding appendix specification do not.  A ridge-aware posterior-
+functional protocol tied to Tables K.6--K.7 and Figures K.13--K.15, or the authors' model files and posterior results for that variant, would reopen the claim.
+
+\item[Appendix L: borrowing households.] A finite ranked approximation exists,
+but the private-loan scale, patient/borrower aggregation in observables, debt
+stabilizer, and BAA/private-loan measurement and covariance route are not
+closed by public sources. Source evidence for those four economic relations plus a
+same-variant output route would make a nonlinear comparison meaningful.
+\end{description}
+
+Each reconstruction identifies a specific unresolved question: the shock
+normalization, the sample endpoint, posterior uncertainty, or the missing
+borrower equations. The evidence needed to distinguish the alternatives is
+therefore explicit.
+
+Recall what has and has not survived these comparisons. The purchase
+mechanism follows under the stated bank, production, and lower-bound
+assumptions. A restricted candidate gives close likelihood agreement across
+pydsge and Dynare at the tested points, and the released author outputs
+reproduce the headline magnitudes. The local active-liquidity candidate,
+however, retains a ridge that prevents the tested calculations from sharply
+separating banker continuation from shock scales. The tested local
+reconstructed paths also fail the available exact spell checks, without a
+quantitative bound showing that the fallback error is harmless at the
+selected dates. Those paths are distinct from the released author-output
+paths just replayed.
+
+These findings can coexist because they concern different models and
+calculations. To understand why, begin with the capital stock that the
+purchase is meant to finance, then follow the bank's valuation of that stock
+and the prices and observations through which the effects are measured.
+
+\fi
+\ifnum\bgsreaderouteconclusion=1
+\input{release_2026_10_21/source/errors_and_gaps_linear_synthesis}
+
+\part{What The Evidence Establishes}
+\label{part:reader-conclusion}
+
+\chapter{Back To The Purchase: What The Evidence Establishes}
+% BGS-VISUAL-P237 (D261)
+\BGSVisualPlacement{P237}
+\chaptermark{Economic Conclusions}
+\label{ch:reader-committee-conclusion}
+
+The analysis supports three positive conclusions: the constrained-bank QE
+mechanism explains how the three headline signs can arise together; the
+declared restricted candidate has matched cross-software likelihood evidence;
+and the captured public outputs reproduce the reported numerical summaries.
+Independent exact validation of the author's structural counterfactual remains
+unestablished, as do adequate posterior exploration and a uniquely specified
+full-BGS replication. Returning to the original twenty-unit purchase makes
+clear both what the mechanism explains and what evidence would strengthen
+its quantitative interpretation.
+
+\section*{What we learned about QE}
+% BGS-VISUAL-RECALL-D230
+\typeout{BGS-VISUAL-RECALL-RENDER:D230}
+\BGSVisualRecall{P029}{The mechanism survives, but its quantitative reading remains bounded:}{the strongest full-BGS interpretation is not fully established.}
+
+The paper's economic idea survives scrutiny.  When bank net worth is scarce,
+long assets consume valuable balance-sheet capacity and must pay an additional
+return.  Central-bank purchases can remove some of that burden, provided
+households do not costlessly absorb the entire position.  A lower required
+capital return raises the value of installed capital and can raise investment.
+The resulting productive capacity can lower marginal cost and inflation.  If
+the nominal policy rate is constrained, lower expected inflation raises the
+real saving return and can lower current consumption.
+
+That is why the three headline signs can belong to one equilibrium rather than
+three unrelated output columns.  The explanation is conditional on binding
+bank capacity, incomplete non-bank arbitrage, the capital installation clock,
+sticky prices, and a self-consistent lower-bound spell.  These conditions explain why the purchase can have real effects and when the mechanism would disappear.
+
+Return to the twenty-unit purchase. At fixed prices it changes ownership,
+leaving the physical stock of machines unchanged on impact. Under the stated
+settlement convention the bank retires deposit funding and releases scarce
+capacity. The price and investment response is an equilibrium consequence of
+that release, while new productive capital arrives later. This timing helps
+interpret the opening figure: investment's maximum in 2014Q3 and the
+inflation and consumption minima in 2014Q1 are separate extrema of entire
+paths, not three simultaneous outcomes of a single quarter's transaction.
+
+The chain also tells us exactly where the stronger claim would break.  If the
+bank constraint is slack, moving the holder has no local capacity shadow value.
+If households arbitrage the position costlessly, they replace the bank as the
+marginal holder.  If the capital clock or lower-bound spell is different, the
+timing of the return and the real-rate response changes.  Those are economic
+alternatives that the equations and evidence can discriminate; they are not
+qualifying small print.
+
+\section*{What is wrong relative to the strongest published reading}
+% BGS-VISUAL-P238 (D262)
+\BGSVisualPlacement{P238}
+% BGS-VISUAL-RECALL-D232
+\typeout{BGS-VISUAL-RECALL-RENDER:D232}
+\BGSVisualRecall{P053}{The diagnosis is specific rather than stylistic:}{The problems are mathematical, model-definition, and exactness problems tied to named equations and evidence.}
+
+The publicly documented equations do not specify one complete executable model
+without consequential choices.  The banker discount-factor sign and timing
+change the valuation of future net worth.  Bank-held versus total entrant
+assets create different bank-capitalization mechanisms.  The investment-shock
+normalization changes how much capital the disturbance creates.  The long-bond
+linear row must agree with its level payoff in fiscal, bank, and measurement
+equations that use it.  Zero-steady-state liquidity must remain a level deviation until an
+explicit GDP-scale conversion is applied.  Appendix C also omits closure rows
+needed to define quantities already used in the estimated system.
+
+These are mathematical and model-definition gaps.  They alter bank valuation,
+capacity, capital, returns, observables, or the regime path. A program's
+choice of one specification cannot by itself establish the intended model.  The finite candidate family in Part
+IV is the correct response: preserve source-supported interpretations and test
+the consequences.
+
+The computational targets must also remain distinct. The public \BGSRecord{D140}
+author-output route reproduces the headline values and reports no flags for
+its baseline and final all-LSAP-removal paths. On extracted local B16 paths,
+the 74 family-4 exit-to-slack events have no accepted exact candidate in the
+tested finite domain; forced alternatives differ materially, and selected
+B16 extrema occur near failed dates. These failures do not establish failure
+of the author paths. Independent exact regeneration of the authors' paths is still
+unestablished. The derivations explain the conditional economic mechanism. The numerical
+comparisons provide separate evidence that the specified restricted model is
+implemented consistently in both programs at the tested points. The public outputs can also be
+reproduced from stored results. Neither finding establishes that an independent
+solution of the full model would reproduce the authors' counterfactual paths
+while satisfying every lower-bound condition.
+
+\section*{The affirmative result}
+% BGS-VISUAL-P228 (D248)
+\BGSVisualPlacement{P228}
+% BGS-VISUAL-RECALL-D231
+\typeout{BGS-VISUAL-RECALL-RENDER:D231}
+The reconstruction specifies a restricted model whose equations and numerical results can be examined; it does not identify a unique full BGS model.
+% BGS-VISUAL-RECALL-D256
+\typeout{BGS-VISUAL-RECALL-RENDER:D256}
+That boundary controls the evidence: each technical result retains its own
+generating model. Author-output replay, B16 and \BGSRecord{D246} diagnostics, and the
+later active-liquidity comparisons cannot exchange their results.
+
+The failed exact-regime reading narrows the claim; it does not remove the
+positive results that passed their own tests.  Those restricted claims are the
+affirmative result.  The report
+establishes a useful reconstruction at that boundary:
+\begin{enumerate}
+\item under the stated assumptions, optimizing choices connect balance-sheet
+capacity to productive capital, prices, consumption, and regime selection,
+providing a coherent explanation of the three-sign mechanism;
+\item an active-liquidity paper-consistent candidate has been expressed in two programs whose likelihoods agree at the tested parameter points;
+\item central tables and public author-output headline quantities are
+reproducible from the captured public files; and
+\item the inspected source questions are stated as candidate branches,
+unit and timing discrepancies, or falsifiable reconstruction targets; the
+listed family is not exhaustive.
+\end{enumerate}
+
+The posterior ridge and exact-regime failure limit how far those findings can
+be used. They do not erase them: the supported result is a restricted,
+paper-consistent reconstruction with positive reproduction of released numerical results and an unresolved exact structural counterfactual.
+
+\Needspace{25\baselineskip}
+\section*{The supported conclusion}
+% BGS-VISUAL-P240 (D264)
+\BGSVisualPlacement{P240}
+
+The mechanism, the replayed quantities, and the restricted cross-software
+comparison each have positive support. They answer different questions.
+The mechanism explains why QE can raise investment while reducing inflation
+and current consumption. Replay establishes that the public outputs contain
+the reported magnitudes. The software comparison establishes agreement for
+the declared candidate at the tested parameter points. None supplies the
+missing exact regeneration of the authors' paths or adequate posterior exploration.
+The strongest quantitative interpretation therefore outruns the inspected
+mathematical and computational evidence, even though the mechanism remains
+scientifically viable.
+
+\emph{BGS offers a coherent QE mechanism and replayable public numerical
+results; an independently regenerated, exactly validated structural effect
+remains to be established.}
+
+\section*{What evidence would move the decision}
+% BGS-VISUAL-RECALL-D249
+\typeout{BGS-VISUAL-RECALL-RENDER:D249}
+Four kinds of evidence could resolve the remaining quantitative questions:
+\begin{enumerate}
+\item Resolving the source ambiguities in the active-liquidity equations and
+implementing the resulting complete system in both pydsge and Dynare could
+identify a defensible full-BGS reconstruction.
+\item A ridge-aware posterior-functional analysis with separated starts and
+stable mechanism-relevant functionals could support stronger identification
+and posterior claims.
+\item An accepted official-mask path or source-backed corrected path,
+verified against the equations and all regime inequalities, could support
+exact structural effects. An error bound comparing the exact and approximate paths under the same model, shocks, and policy experiment could support controlled approximate effects, with the error stated.
+\item Posterior draws and numerical results for the corresponding variant, or sufficient source equations
+and measurement definitions, could turn the Appendix I--L reconstructions into
+exact replications.
+\end{enumerate}
+
+Until such evidence appears, the mechanism and restricted reproduction remain
+useful scientific results. The headline magnitudes should be reported as
+replayed author outputs, with independent exact validation of the structural
+QE effects still unestablished.
+
+The twenty-unit purchase thus returns us to a concrete question. Which dated
+change in ownership, bank resources, investment, and policy-rate constraints
+produces the measured response? The derivations explain that causal sequence;
+the remaining computations must establish it for the same model and historical
+paths that generated the published numbers.
+\fi

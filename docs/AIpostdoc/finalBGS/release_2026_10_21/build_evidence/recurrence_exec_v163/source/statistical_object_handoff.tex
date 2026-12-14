@@ -1,0 +1,309 @@
+Consider a deliberately small statistical example.  Let $z_t$ be an
+unobserved quarterly output gap, measured as a log difference from the
+chosen normal productive level and multiplied by 100. A value of 1 therefore
+means output is approximately one percent above that reference; changes in
+$z_t$ are measured in percentage points. Suppose last quarter's best estimate was
+$z_{t-1|t-1}=1.0$ percent, the model predicts that eighty percent persists, and
+a new survey is noisy.  Before seeing the survey, the model's prediction for
+the current quarter is therefore $z_{t|t-1}=0.8$ percent.  The notation before the vertical
+bar is the date of the economic quantity; the notation after it is the latest
+data used in the estimate; the estimate is the conditional mean. A hidden state is an economically meaningful
+quantity that the data do not record directly.
+
+Assume that the gap follows
+\[
+z_t=0.8z_{t-1}+\epsilon_t,
+\qquad E(\epsilon_t)=0,\qquad \operatorname{Var}(\epsilon_t)=V_\epsilon.
+\]
+The new economic disturbance $\epsilon_t$ is independent of the past.
+Consequently the prediction carries forward both an estimated level and
+uncertainty about that level:
+\[
+z_{t|t-1}=0.8z_{t-1|t-1},
+\qquad P_{t|t-1}=0.8^2P_{t-1|t-1}+V_\epsilon.
+\]
+Here $P_{t-1|t-1}$ is last quarter's state-estimation variance, conditional on
+the observations then available. To see the variance step, subtract the
+predicted mean from the state equation:
+\[
+z_t-z_{t|t-1}
+=0.8\bigl(z_{t-1}-z_{t-1|t-1}\bigr)+\epsilon_t.
+\]
+The two terms on the right have zero covariance under the stated independence
+assumption. Multiplication by 0.8 scales the old error and therefore multiplies
+its variance by $0.8^2$; the new disturbance adds $V_\epsilon$. Write the survey reading as $y_t$ and its additional
+measurement noise as $\eta_t$. The measurement equation is
+
+\begin{equation}
+y_t=z_t+\eta_t.
+\label{eq:reader-intro-scalar-measurement}
+\end{equation}
+
+Suppose this prediction gives $P_{t|t-1}=0.08$ and the variance of
+measurement noise is $R=0.08$, both in squared percentage-point units. These
+are illustrative values. Here $R$ denotes a measurement-error variance, not the
+gross asset return denoted by $R$ earlier in the chapter. Take the initial-state uncertainty and the economic and
+measurement disturbances to be Gaussian, with the disturbances independent
+across dates and of one another and the initial state. Measurement noise has
+mean zero, so the predicted survey reading is the predicted gap, 0.8.
+The predicted-state error and the new measurement noise are then independent
+conditional on past observations.
+The prediction-error variance is then their sum,
+$S_t=P_{t|t-1}+R=0.16$. Why does their relative uncertainty determine the
+update? Write $a=z_{t|t-1}$ and $P=P_{t|t-1}>0$ temporarily, with $R>0$.
+The state prediction assigns more weight to gaps near $a$; the measurement
+density assigns more weight to gaps near the observed $y_t$. Bayes' rule
+multiplies those two densities. Omitting factors that do not depend on $z_t$,
+the updated state density is proportional to
+\[
+\exp\!\left[-\frac{(z_t-a)^2}{2P}\right]
+\exp\!\left[-\frac{(y_t-z_t)^2}{2R}\right].
+\]
+Taking the negative logarithm turns the product into a sum. Apart from terms
+independent of $z_t$, that negative log density is
+\[
+\frac12\left[\frac{(z_t-a)^2}{P}+\frac{(y_t-z_t)^2}{R}\right].
+\]
+This quadratic describes a Gaussian posterior. Its center $m$ is the point
+where the derivative vanishes:
+\[
+\frac{m-a}{P}-\frac{y_t-m}{R}=0,
+\qquad (P+R)m=Ra+Py_t,
+\qquad m=a+\frac{P}{P+R}(y_t-a).
+\]
+Thus the fraction of the observation surprise used in the update is the
+dimensionless gain $K_t$. In this statistical calculation $K_t$ is an update
+weight, not the capital stock of the earlier economic examples:
+
+\begin{equation}
+K_t=\frac{P_{t|t-1}}{P_{t|t-1}+R}
+=\frac{0.08}{0.08+0.08}=0.5.
+\label{eq:reader-intro-filter-gain}
+\end{equation}
+
+Suppose the survey reads $1.4$ percent.  A filter does
+not replace the model prediction with $1.4$ mechanically, because the survey
+is noisy.  The update is
+
+\begin{equation}
+\underbrace{z_{t|t}}_{\text{updated gap}}
+=\underbrace{0.8}_{\text{prediction}}
++\underbrace{0.5}_{\text{gain}}
+\left(\underbrace{1.4}_{\text{measurement}}
+-\underbrace{0.8}_{\text{predicted measurement}}\right)
+=1.1.
+\label{eq:reader-intro-filter-update}
+\end{equation}
+
+The economic model carries last quarter's state estimate forward, and the data correct
+that prediction in proportion to their reliability. With $P$ fixed, nearly
+noiseless measurement ($R\to0$) makes the gain approach one, so the update
+approaches the survey reading. Very noisy measurement makes the gain
+approach zero, leaving the prediction almost unchanged.
+
+The same quadratic also tells us how uncertain the updated estimate is.
+A Gaussian density with variance $V$ has a negative log term
+$(z-m)^2/(2V)$, whose second derivative is $1/V$. The second derivative
+of our quadratic is $1/P+1/R$, so this is the posterior precision, or
+inverse variance. Thus
+\[
+P_{t|t}=\left(\frac1P+\frac1R\right)^{-1}
+=\frac{PR}{P+R}
+=\frac{0.08\times0.08}{0.16}=0.04.
+\]
+The updated gap is 1.1, with standard deviation $\sqrt{0.04}=0.2$
+percentage points. Next quarter's prediction will use this updated variance in
+the persistence law. The measurement has changed both what we expect and
+how precisely we know it.
+
+There is a second use for the observation: assessing how well the model
+predicted it. For that purpose, use the distribution available \emph{before}
+the survey arrived. The hidden gap could have taken many values, so the
+prediction averages the survey density over those possible gaps. Let
+$\theta$ collect the model parameters, including persistence and noise
+variances, and write $y_{1:t-1}$ for all earlier observations. Conditional on
+the current gap, this survey depends only on its own measurement noise. The
+law of total probability therefore gives
+\[
+p(y_t\mid y_{1:t-1},\theta)
+=\int p(y_t\mid z_t,\theta)\,
+       p(z_t\mid y_{1:t-1},\theta)\,\mathrm dz_t.
+\]
+This integration removes the unobserved state from the density of the
+observation. In the scalar Gaussian example, $y_t$ is the sum of a Gaussian
+state prediction and independent Gaussian measurement noise. Its mean is
+therefore $\widehat y_{t|t-1}=z_{t|t-1}$ and its variance is
+$S_t=P_{t|t-1}+R$.
+
+The same quadratic that gave the updated state also evaluates this integral.
+Let $V=PR/(P+R)$ and recall $m=a+P(y_t-a)/(P+R)$. Completing the square gives
+\[
+\frac{(z_t-a)^2}{P}+\frac{(y_t-z_t)^2}{R}
+=\frac{(z_t-m)^2}{V}+\frac{(y_t-a)^2}{P+R}.
+\]
+The last term is independent of $z_t$, so it stays outside the integration.
+The first term is a centered Gaussian kernel whose integral is
+$\sqrt{2\pi V}$. Restoring the two original density normalizers therefore gives
+\[
+\begin{aligned}
+p(y_t\mid y_{1:t-1},\theta)
+&=\frac{\exp[-(y_t-a)^2/(2(P+R))]}{2\pi\sqrt{PR}}
+  \int_{-\infty}^{\infty}\exp[-(z_t-m)^2/(2V)]\,\mathrm dz_t\\
+&=\frac{\exp[-(y_t-a)^2/(2(P+R))]}{\sqrt{2\pi(P+R)}}.
+\end{aligned}
+\]
+This explains why the variance in the predictive density is $P+R$,
+although the variance of the updated state is the smaller $V$. With the
+stated values, the observation's predictive standard deviation is
+$\sqrt{0.16}=0.4$. Observing 1.4 when the predicted measurement is 0.8
+gives a standardized error $(1.4-0.8)/0.4=1.5$. The resulting density is
+
+\begin{equation}
+p(y_t\mid y_{1:t-1},\theta)
+=\frac{1}{\sqrt{2\pi S_t}}
+\exp\left[-\frac{(y_t-\widehat y_{t|t-1})^2}{2S_t}\right].
+\label{eq:reader-intro-prediction-density}
+\end{equation}
+
+$\widehat y_{t|t-1}$ uses data only through $t-1$; it is the symbolic
+version of 0.8 in the example. The density is about 0.324 per percentage
+point at the observed 1.4. It is a density, not a probability of exactly
+that continuous observation. Replacing the prediction 0.8 by the updated
+estimate 1.1 would use the survey to help predict itself and would no longer
+compute this conditional likelihood contribution. The variance in this
+density is the predictive $S_t=0.16$, not the updated state variance 0.04.
+
+The full economic model requires more hidden quantities and more observed
+series. Let $x_t$ contain $n_x$ state coordinates and $y_t$ contain $n_y$
+observations. Once a candidate model and its parameters $\theta$ are fixed,
+the transition law maps the previous state and new structural innovations
+to the current state; the measurement law maps that state to recorded data:
+
+\begin{align}
+x_t&=T(x_{t-1},\epsilon_t;\theta),\\
+y_t&=H(x_t;\theta)+\eta_t.
+\label{eq:reader-intro-state-measurement}
+\end{align}
+
+Here $T$ returns $n_x$ state coordinates, $H$ returns $n_y$ predicted
+observations, and $\eta_t$ has $n_y$ components of measurement noise or
+declared observation error. Each observation keeps its own units. The laws
+also need the distributions of the structural innovations $\epsilon_t$,
+measurement noise and initial state. This display adds no BGS equation;
+it shows what a filter must receive from the economic derivation.
+The functions may be piecewise linear when the policy bound switches
+regimes. Prediction and updating still apply, but Gaussian shocks alone
+do not make the filtered state Gaussian after a nonlinear or regime-dependent
+transition. The scalar Gaussian density above is exact under its stated
+assumptions; a richer model needs its own distributional calculation or
+an explicitly identified approximation.
+
+The joint density of a sequence follows from these conditional densities.
+For two dates, the probability chain rule gives
+\[
+p(y_1,y_2\mid\theta)
+=p(y_1\mid\theta)\,p(y_2\mid y_1,\theta).
+\]
+The second factor conditions on the first observation; the observations need
+not be independent. The filter uses $y_1$ to update the state before forming
+the prediction for $y_2$. Repeating this argument through the final sample
+date $T$ gives the likelihood
+
+\begin{equation}
+L(\theta;y_{1:T})
+=\prod_{t=1}^{T}p(y_t\mid y_{1:t-1},\theta)
+=p(y_{1:T}\mid\theta,\text{declared candidate}).
+\label{eq:reader-intro-likelihood}
+\end{equation}
+
+At $t=1$ there are no earlier sample observations: the first prediction
+depends on the specified initial-state distribution and the first transition.
+Taking logarithms turns the
+product into the sum of the dated log densities. Thus the likelihood records
+how surprising the complete sequence of
+measurement surprises is under the model. Its value depends on both the
+economic equations and the measurement equations; it is not a direct
+observation of a structural parameter.
+
+For the same observed series, sample dates and measurement units, a larger
+likelihood assigns greater density to the observed path under that candidate
+and parameter value.  It does not mean that every structural
+assumption is true. Different economic mechanisms can produce similar
+movements in the observed series.
+
+The prior enters only after the likelihood has been defined.  Suppose a
+persistence parameter $\rho$ has likelihood values that are nearly flat between
+$0.8$ and $0.95$.  A prior centered near $0.85$ will pull posterior mass toward
+that region; a diffuse prior will leave more of the flat likelihood visible.
+Neither choice changes the observations.  The choices differ in how they
+combine information external to this sample with those observations.
+
+This is a second use of Bayes' rule. Earlier, the parameters were fixed and
+we updated uncertainty about the hidden gap $z_t$. Now the observations are
+fixed and we update uncertainty about the parameters $\theta$. The likelihood
+has already averaged over possible hidden-state histories. Bayesian analysis
+combines it with a prior density $p(\theta)$ over the specified parameter space. Provided the denominator is finite and
+positive, normalization gives
+
+\begin{equation}
+p(\theta\mid y_{1:T})
+=\frac{L(\theta;y_{1:T})p(\theta)}
+{\int L(\vartheta;y_{1:T})p(\vartheta)\,d\vartheta}.
+\label{eq:reader-intro-posterior}
+\end{equation}
+
+The symbol $\vartheta$ in the denominator is only a dummy integration variable
+that ranges over the same parameter space as $\theta$; it prevents the
+parameter value in the numerator from being confused with the values being
+integrated out. The earlier integral averaged over hidden states to predict
+a measurement; this integral averages over parameter values to normalize
+what we have learned about the economy. Keeping those two unknowns separate
+prevents a state estimate from being mistaken for an estimate of persistence
+or a shock variance.
+
+The posterior records uncertainty about parameters conditional on the
+candidate, observations and prior. It is the mathematical distribution that
+the numerical implementation aims to approximate. Multiplying a prior
+kernel by a positive constant independent of $\theta$ multiplies both the
+numerator and denominator by that constant, which cancels. Two programs that
+include different such constants can therefore report different log
+posterior-kernel values while targeting the same normalized posterior and
+agreeing on the raw likelihood. This accounting difference does not imply
+different economic equations. Changing the prior's support or shape is a
+different operation and can change the posterior itself.
+
+The denominator is usually too difficult to integrate directly in a large
+model.  Markov-chain Monte Carlo constructs a dependent sequence of parameter
+draws intended to explore the posterior.  A trace that revisits one local
+region can reproduce a table calculated from that region.  Reliable posterior
+summaries require more: chains started in dispersed plausible regions should
+mix, settle into the same distribution, and provide enough effective draws for
+the reported quantities.
+
+\par\addvspace{\baselineskip}\noindent\begin{minipage}{\textwidth}
+The data may identify a combination of parameters more precisely than either
+parameter alone. Suppose, for example, they identify approximately the product $ab=1$.  The
+pairs $(a,b)=(1,1)$, $(2,0.5)$, and $(0.5,2)$ then generate nearly the same
+observable consequence.  A likelihood plot has a long high region shaped like
+the curve $b=1/a$, rather than a compact peak.  A chain can move slowly along
+that ridge or remain near one end, and individual summaries for $a$ and $b$
+can depend strongly on starting values when the run has not explored the
+ridge. The posterior itself depends on the prior geometry, but not on where
+a numerical chain starts. The identified product can remain stable while
+the individual parameters are poorly determined.
+
+MCMC does not create identification; it explores the posterior geometry that
+the model, data, and prior already produced.  A chain that stays near one point
+on the ridge may reproduce a stored table, but it has not shown that the rest
+of the ridge is irrelevant.  This is why table replay, likelihood agreement,
+posterior exploration, and structural identification remain four different
+questions in the computational evidence.
+
+Posterior inference and counterfactual comparisons depend on a specified
+structural model and measurement equations. Agreement between two programs
+is one useful check that they evaluate the same likelihood; it cannot decide
+which economic specification is justified. A sampler likewise cannot resolve
+a sign or state definition chosen before the likelihood was built. Chapter 3
+therefore asks which complete model these statistical calculations evaluate,
+using the dates, units and approximation conventions established here.
+\end{minipage}\par

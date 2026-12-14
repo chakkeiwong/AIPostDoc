@@ -1,0 +1,182 @@
+--- v52/paper_appendix_mathematical_issues_reader_chapter.tex
++++ v53/paper_appendix_mathematical_issues_reader_chapter.tex
+@@ -96,6 +96,7 @@
+ $K^s$ actually used in production.  A mistake at the first arrow can therefore
+ look like a policy result several arrows later.
+ 
++\Needspace{24\baselineskip}
+ \subsection{Installed capital and current services are different objects}
+ \label{sec:repair-capital-clock}
+ 
+@@ -339,6 +340,7 @@
+ stochastic source-derived correction has not been executed; a printed error
+ alone does not prove that a saved quantitative result used the wrong sign.
+ 
++\Needspace{24\baselineskip}
+ \subsection{The entrant asset base determines the transfer to new banks}
+ \label{sec:repair-entrant}
+ % BGS-VISUAL-P064 (D071)
+@@ -912,6 +914,7 @@
+ separate definitions.  Exact same-object replication of their variant
+ posteriors and output routes is not established.
+ 
++\Needspace{30\baselineskip}
+ \section{How The Mathematical Problems Re-enter QE}
+ % BGS-VISUAL-P071 (D078)
+ \BGSVisualPlacement{P071}
+--- v52/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v53/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -9043,12 +9043,15 @@
+ the observations already seen. Multiplying those conditional densities gives
+ the likelihood; taking logs turns the product into a sum. With
+ $y=(y_1,\ldots,y_T)$ and structural parameters $\vartheta$,
++the notation below suppresses the fixed equation system, observation units,
++initialization and supplied regime-path convention made explicit in Chapter 17:
+ \[
+ L(y\mid\vartheta)=\prod_{t=1}^T p(y_t\mid y_{1:t-1},\vartheta),\qquad
+ \ell(y\mid\vartheta)=\sum_{t=1}^T\log p(y_t\mid y_{1:t-1},\vartheta).
+ \]
+ The prior $p(\vartheta)$ weights parameter values before the sample is used;
+-write $\pi(\vartheta)=\log p(\vartheta)$. Bayes' rule multiplies the
++write $\pi(\vartheta)=\log p(\vartheta)$. Here $\pi(\vartheta)$ means log
++prior density, not the inflation variable. Bayes' rule multiplies the
+ likelihood by the prior. In structural coordinates its log kernel is therefore
+ \[
+ \mathcal K(\vartheta)=\ell(y\mid\vartheta)+\pi(\vartheta).
+@@ -9080,6 +9083,7 @@
+ completed; equality of the likelihood and posterior functions over a parameter
+ region has not been established.
+ 
++\Needspace{26\baselineskip}
+ \section{Why Setting One Liquidity Coefficient To Zero Does Not Remove Liquidity}
+ % BGS-VISUAL-P073 (D080)
+ \BGSVisualPlacement{P073}
+@@ -9201,6 +9205,21 @@
+ still be wrong everywhere around it. For example, if leverage is
+ $\phi(\vartheta)=\eta(\vartheta)/[\lambda-\nu_k(\vartheta)]$, both
+ $\eta$ and $\nu_k$ must be recomputed before $\phi$ is used.
++This is the compact bank-capacity ratio: $\eta$ values internal net worth,
++$\lambda$ is the diversion weight, and $\nu_k$ is the marginal value of the
++capital claim. The positive difference $\lambda-\nu_k$ measures the remaining
++incentive constraint per unit of assets. The parameter vector $\vartheta$
++determines these values; a derived constant is constant across dates at a given
++steady state, not necessarily across parameter proposals.
++
++For a purely illustrative calculation, hold $\lambda=.5$ and $\eta=.4$.
++If an admissible parameter change moves the derived $\nu_k$ from $.3$ to
++$.34$, the ratio moves from $.4/(.5-.3)=2$ to $.4/(.5-.34)=2.5$.
++A program that leaves $\nu_k$ at $.3$ still reports 2. Both programs can
++agree exactly at the starting point while assigning different capacity to
++nearby parameter values. This example explains the check; it is not a measured
++error in the historical BGS bridge. If $\lambda$ itself is varied, its current
++value must of course enter the denominator as well.
+ 
+ The concrete remedy is to evaluate derived steady-state formulas after the
+ parameter transform and before forming each model or observation matrix.
+@@ -9214,28 +9233,47 @@
+ 
+ \subsection{Distinguish incorrect curvature from weak identification}
+ 
+-Let $f$ be the log posterior in the declared coordinates. At an interior
+-stationary point that is a strict local maximum with nonsingular curvature,
+-the precision $P=-\nabla^2 f$ is positive definite and its inverse supplies a
+-local Gaussian covariance approximation. A wrong objective sign, a nonstationary
+-candidate, inaccurate differences, an active parameter boundary or a flat
+-direction can each invalidate that construction. The problematic local
+-directions included government-spending persistence and liquidity; this
+-observation alone does not select one cause.
+-
+-The role of curvature is easier to see in one dimension. Suppose the log
+-posterior is exactly Gaussian,
++The covariance question asks how much the posterior falls when a parameter
++moves away from its mode. Start with one parameter, denoted $\theta$ only in
++this illustration, and an exactly Gaussian log posterior:
+ \[
+ f(\theta)=c-\frac{a}{2}(\theta-m)^2,\qquad a>0.
+ \]
+-Its negative second derivative is the precision $a$, so its variance is
+-$1/a$. At $a=100$ the standard deviation is $0.1$; at $a=1$ it is $1$.
++Here $m$ is the mean and mode, $c$ is constant in $\theta$, and $a$ sets the
++curvature. Direct differentiation gives $f'(\theta)=-a(\theta-m)$ and
++$f''(\theta)=-a$. The slope is zero at $m$ and the negative second derivative
++is the precision $a$, so the variance is $1/a$. At $a=100$ the standard
++deviation is $0.1$; at $a=1$ it is $1$.
+ Sharper curvature means a narrower distribution in the same parameter units.
+ At zero curvature there is no finite inverse-curvature variance, and
+ negative precision cannot describe a Gaussian mode. This exact example
+ explains the calculation; the BGS use below is a local Gaussian approximation
+ to a computed posterior, whose validity still depends on the mode, objective,
+ coordinates and numerical derivatives.
++
++The vector version follows by replacing the squared displacement with a
++quadratic form. Let $f$ now be the log posterior in the declared parameter
++coordinates, $\vartheta_0$ an interior stationary point, and
++$d=\vartheta-\vartheta_0$ the displacement vector. The gradient collects the
++first derivatives and the Hessian $H=\nabla^2 f(\vartheta_0)$ the second
++derivatives. Since $\nabla f(\vartheta_0)=0$, the second-order expansion is
++\[
++f(\vartheta_0+d)\simeq f(\vartheta_0)+\tfrac12 d'Hd
++                    =f(\vartheta_0)-\tfrac12 d'Pd,\qquad P=-H.
++\]
++At a strict local maximum with nonsingular curvature, $P$ is positive
++definite. This has the form of a Gaussian log density with covariance
++$P^{-1}$. For a unit eigenvector $v$ satisfying $Pv=\lambda_v v$, a movement
++$d=sv$ lowers the quadratic log density by $\lambda_vs^2/2$. A small positive
++$\lambda_v$ therefore describes a wide parameter combination, while a
++negative one describes an upward direction rather than a nondegenerate mode.
++This $\lambda_v$ is a curvature eigenvalue, not a bank diversion coefficient.
++
++A wrong objective sign, a nonstationary candidate, inaccurate differences,
++an active parameter boundary or a flat direction can each invalidate the
++inverse-curvature construction. The problematic local directions included
++government-spending persistence and liquidity; this observation alone does
++not select one cause.
+ 
+ First check the objective sign and gradient, then recompute derivatives with
+ consistent parameter updates and more than one differencing scale. Check
+@@ -9257,8 +9295,17 @@
+ $T'=\rho(1-\rho)$, $T''=\rho(1-\rho)(1-2\rho)$ and
+ $g''=-2\rho(1-\rho)$. Even at a stationary point of $f_\vartheta$,
+ this last term is generally nonzero.
+-
+-In several dimensions, the gradient is
++These derivatives follow from the same probability-width correction used
++above: $g=\log\rho+\log(1-\rho)$, so
++$g'=\rho'/\rho-\rho'/(1-\rho)=1-2\rho$ and
++$g''=-2\rho'=-2\rho(1-\rho)$. At $z=0$ this curvature is $-1/2$.
++It does not disappear merely because the structural-coordinate objective has
++zero slope. Reusing only its Hessian and a scale factor would omit this term.
++
++In several dimensions, let $p$ denote the number of parameters; $J$ and
++each Hessian are $p\times p$ matrices, and each gradient is a $p$-component
++column. The derivatives of $f_\vartheta$ are evaluated at $T(z)$; the map and
++log-Jacobian derivatives are evaluated at $z$. The gradient is
+ $\nabla_z f_z=J'\nabla_\vartheta f_\vartheta+\nabla_z g$.
+ Differentiating both the gradient and the varying Jacobian gives the full
+ chain rule, with $g(z)=\log|\det J(z)|$:
+@@ -9274,13 +9321,24 @@
+ $f_z$. A proposal covariance instead obeys the local approximation
+ $\Sigma_\vartheta\simeq J\Sigma_zJ'$. Confusing that approximation with an
+ exact density-Hessian transformation can manufacture a covariance discrepancy.
++For a local width illustration at $z=0$, the logistic derivative is $J=1/4$.
++A small proposal with standard deviation $0.1$ in $z$ therefore has approximate
++standard deviation $0.025$ in $\rho$, since its mapped variance is
++$(1/4)^2(0.1)^2=0.000625$. This describes the linearized movement of proposed
++draws near that point. It is not the inverse Hessian of the transformed
++posterior, nor an exact description of a broad nonlinear transformation.
+ 
+ If a positive-definite proposal is needed for exploration, a documented ridge
+ or eigenvalue floor can supply one. That adjustment changes the proposal, not
+ the underlying posterior, provided the acceptance calculation still uses the
+ original target correctly. Flooring the innovation covariance \emph{inside the
+ likelihood} is different: where active, it changes the evaluated likelihood
+-and must be reported as such. Neither operation establishes identification.
++and must be reported as such. Chapter 17's variance-floor example showed why:
++changing a forecast variance changes both the squared prediction-error weight
++and the density's normalization. Changing the width used to propose a new
++parameter instead changes where the algorithm tries to move; a correct
++acceptance calculation still evaluates the declared target there.
++Neither operation establishes identification.
+ Existing finite proposal and short-chain results remain diagnostics; a stable
+ variant posterior and its uncertainty require further evidence.
+ 

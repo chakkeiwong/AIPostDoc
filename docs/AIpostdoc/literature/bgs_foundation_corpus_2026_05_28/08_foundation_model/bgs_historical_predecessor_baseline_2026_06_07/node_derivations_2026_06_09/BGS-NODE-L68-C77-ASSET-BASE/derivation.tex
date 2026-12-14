@@ -1,0 +1,64 @@
+\section*{Node: \texttt{BGS-NODE-L68-C77-ASSET-BASE}}
+
+\subsection*{Question}
+
+The node asks whether new bankers' starting net worth should be based on prior bank-held assets
+\((K_{b,t-1},B_{b,t-1})\), as in the BGS source equations, or on total assets \((K_{t-1},B_{t-1})\),
+as in the local YAML line-68 witness.
+
+\subsection*{Source-Favored Bank-Held Branch}
+
+BGS C.25 states the economic object as new bankers' starting capital from prior banking-sector
+asset holdings. The corresponding linearized C.77 structure is:
+\begin{equation}
+N_n n_{n,t}
+= \frac{\omega}{\gamma}
+\left[
+K_b(q_{t-1}+k_{b,t-1})
+ + Q_bB_b(q^b_{t-1}+b_{b,t-1})
+\right].
+\label{eq:l68-bank-held}
+\end{equation}
+This branch preserves the holder distinction established by the bank balance sheet and the asset
+market-clearing equations.
+
+\subsection*{YAML Total-Asset Comparator}
+
+The local YAML witness uses total asset quantities:
+\begin{equation}
+N_n n_{n,t}
+= \frac{\omega}{\gamma}
+\left[
+K_b(q_{t-1}+k_{t-1})
+ + Q_bB_b(q^b_{t-1}+b_{t-1})
+\right].
+\label{eq:l68-total-yaml}
+\end{equation}
+The BGS/YAML market-clearing structure distinguishes total assets from bank-held assets:
+\begin{align}
+k_t &= \frac{K_h}{K}k_{h,t}+\frac{K_b}{K}k_{b,t}+\varepsilon^k_{qe,t},
+\label{eq:l68-k-clearing}\\
+b_t &= \frac{B_h}{B}b_{h,t}+\frac{B_b}{B}b_{b,t}+\varepsilon^b_{qe,t}.
+\label{eq:l68-b-clearing}
+\end{align}
+Therefore the source-static difference between the comparator and source branch is
+\begin{equation}
+\Delta_{68}
+= \frac{\omega}{\gamma}
+\left[
+K_b(k_{t-1}-k_{b,t-1})
+ + Q_bB_b(b_{t-1}-b_{b,t-1})
+\right].
+\label{eq:l68-branch-delta}
+\end{equation}
+Using \eqref{eq:l68-k-clearing} and \eqref{eq:l68-b-clearing}, \(\Delta_{68}\) is generally nonzero
+when household holdings or central-bank holdings move separately from bank holdings.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+LINE68_SOURCE_STATIC_FAVORS_BANK_HELD_KB_BB
+YAML_TOTAL_K_B_BRANCH_RETAINED_AS_CODE_WITNESS_COMPARATOR
+LINE68_BRANCH_IS_LOCALIZED_AND_BRANCH_PRESERVABLE
+NO_YAML_EDIT_OR_RUNTIME_AUTHORIZED
+\end{verbatim}

@@ -1,0 +1,61 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+176
+Failure mode
+Mathematical meaning
+Reconstruction implication
+No spell found
+no (l, k) satisfies the binding/slack
+inequalities over the searched grid
+do not call the candidate solved;
+inspect policy rule, steady state,
+and shock size
+Multiple spells
+several (l, k) pairs satisfy the
+inequalities
+record the selection convention
+before interpreting dynamics
+Redundant representation
+dependent rows obstruct a naive
+inverse but independent restrictions
+determine the controls
+reduce the rows and retain the
+recovery map
+Inconsistent conditional
+system
+augmented rank exceeds coefficient
+rank
+reject this conditional solve;
+inspect the equations and
+terminal restriction
+Indeterminate conditional
+system
+consistent equations have insufficient
+control rank
+report the missing restrictions; do
+not select arbitrary controls
+Wrong constrained object
+the vector m or (p, m) does not
+extract the notional rate used in the
+economic ZLB condition
+fix the economic mapping before
+blaming the numerical method
+These cases are not interchangeable implementation details. A bounded search failure, multiplicity,
+a singular equation block, and an incorrect notional-rate selector each support a different conclusion.
+Only after identifying which case occurred can the reconstruction decide whether to widen the
+search, declare a selection rule, reduce redundant rows, diagnose nonexistence or indeterminacy, or
+correct the economic mapping.
+11.8
+Why This Matters For BGS
+Boehl–Strobel and BGS-style estimation need this saving because a medium-scale model may
+encounter the lower bound at many data dates. A filter or posterior sampler evaluates the transition
+function repeatedly. Rebuilding a complete anticipated path at every evaluation can dominate
+the computation; stored closed-form spell maps replace that repeated path solve with affine-map
+evaluation. The policy rate remains occasionally binding, and every proposed spell still must satisfy
+its regime inequalities.
+Part III has therefore supplied one solution concept in two computational forms. OccBin makes
+the scientific logic visible: guess a path, solve it, and let the notional-rate inequalities accept or
+reject the guess. Efficient OBC turns candidate start dates and durations into reusable transition
+maps, but uses the same inequalities. Neither method says which BGS equations or data mapping
+are correct. Part IV must now attach the actual and notional rates to the household, bank, QE,
+observable, and filtering objects of the paper. The question carried forward is exact: which rate
+enters private pricing, which rate selects the spell, and which rate is observed?

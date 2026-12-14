@@ -1,0 +1,124 @@
+\section*{Node: \texttt{NODE-C75-SDF-TIMING-SIGN}}
+
+\subsection*{Question}
+
+The node asks how to translate the banker stochastic discount factor in BGS
+C.75. The printed paper displays a positive lagged deposit-return term, while
+the official YAML line 64 and the usual deposit-Euler log-linearization imply
+a negative lagged deposit-return term.
+
+\subsection*{Source Objects}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.65\textwidth}|}
+\hline
+\textbf{source object} & \textbf{role} \\
+\hline
+BGS C.34 & defines the banker discount factor as a household multiplier ratio times a continuing-bank value bracket \\
+\hline
+BGS C.72--C.74 & downstream shadow values that use future banker SDF movements \\
+\hline
+BGS C.75 & printed linearized SDF row with positive deposit-return term \\
+\hline
+official YAML line 64 & code witness with negative lagged deposit-return term \\
+\hline
+\end{longtable}
+
+\subsection*{Common Product Rule}
+
+Write the BGS banker SDF as
+\begin{equation}
+\Omega_t=M_tH_t,\qquad
+M_t=\frac{\Lambda_t}{\Lambda_{t-1}},\qquad
+H_t=(1-\theta)+\theta(1+\mu_t)\nu_{n,t}.
+\label{eq:r7-c75-product}
+\end{equation}
+The first-order product rule is
+\begin{equation}
+\Omega\widehat\Omega_t
+=\Omega \widehat M_t
++\theta\left((1+\mu)\nu_n\widehat\nu_{n,t}
++\nu_n\mu\widehat\mu_t\right).
+\label{eq:r7-c75-product-rule}
+\end{equation}
+The continuation-value term is not the contested part. The contested part is
+the translation of \(\widehat M_t\).
+
+\subsection*{Branch A: Official-Code / Euler Negative Term}
+
+The one-period deposit Euler identity in the timing used by the bank net-worth
+law is
+\begin{equation}
+\frac{\Lambda_t}{\Lambda_{t-1}}R^d_{t-1}=1.
+\label{eq:r7-c75-deposit-euler}
+\end{equation}
+Log-linearization gives
+\begin{equation}
+\widehat M_t=-r^d_{t-1}.
+\label{eq:r7-c75-euler-linear}
+\end{equation}
+Substitution into \eqref{eq:r7-c75-product-rule} gives
+\begin{equation}
+\Omega\widehat\Omega_t
+=-\Omega r^d_{t-1}
++\theta\left((1+\mu)\nu_n\widehat\nu_{n,t}
++\nu_n\mu\widehat\mu_t\right).
+\label{eq:r7-c75-branch-a}
+\end{equation}
+This is the branch implemented in official YAML line 64. It is the
+planning-leading branch because it matches the deposit-Euler algebra and the
+official code witness.
+
+\subsection*{Branch B: Printed Positive Term}
+
+The printed C.75 row can be read as
+\begin{equation}
+\Omega\widehat\Omega_t
+=+\Omega r^d_{t-1}
++\theta\left((1+\mu)\nu_n\widehat\nu_{n,t}
++\nu_n\mu\widehat\mu_t\right).
+\label{eq:r7-c75-branch-b}
+\end{equation}
+This branch conflicts with \eqref{eq:r7-c75-euler-linear} if \(r^d_{t-1}\)
+is the usual log movement of the predetermined gross deposit return. It is
+retained because it is the visible printed paper witness, not because it is
+algebraically preferred.
+
+\subsection*{Branch C: Unresolved Timing/Layout Hazard}
+
+The conservative representation is
+\begin{equation}
+\Omega\widehat\Omega_t
+=s_{75}\Omega r^d_{t-1}
++\theta\left((1+\mu)\nu_n\widehat\nu_{n,t}
++\nu_n\mu\widehat\mu_t\right),
+\qquad s_{75}\in\{-1,+1\}.
+\label{eq:r7-c75-branch-c}
+\end{equation}
+This keeps the source uncertainty alive when the object under review is the
+paper's own displayed C.75 row.
+
+\subsection*{Propagation}
+
+The shadow values satisfy the schematic dependence
+\begin{align}
+\nu_k\widehat\nu_{k,t}
+&=\beta\Omega E_t\{(R^k-R^d)\widehat\Omega_{t+1}
++R^k r^k_{t+1}-R^d r^d_t\},\\
+\nu_b\widehat\nu_{b,t}
+&=\beta\Omega E_t\{(R^b-R^d)\widehat\Omega_{t+1}
++R^b r^b_{t+1}-R^d r^d_t\},\\
+\widehat\nu_{n,t}&=E_t\widehat\Omega_{t+1}+r^d_t .
+\label{eq:r7-c75-propagation}
+\end{align}
+Therefore a C.75 sign/timing choice changes C.72, C.73, and C.74 before it
+reaches bank demand or net-worth dynamics.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+C75_BRANCH_A_OFFICIAL_CODE_EULER_NEGATIVE_LEADS_PLANNING
+C75_BRANCH_B_PRINTED_POSITIVE_RETAINED
+C75_BRANCH_C_TIMING_LAYOUT_HAZARD_RETAINED
+NO_SINGLETON_C75_RESOLUTION
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+\end{verbatim}

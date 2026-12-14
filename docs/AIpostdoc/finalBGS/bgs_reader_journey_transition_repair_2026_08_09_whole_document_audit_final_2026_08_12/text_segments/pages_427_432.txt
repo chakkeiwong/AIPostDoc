@@ -1,0 +1,253 @@
+Chapter 25
+
+Current Numerical Evidence: What
+Each Check Establishes
+
+What does the posterior diagnostic add beyond the already-tested numerical mechanics?
+
+                                          same-surface
+                    mechanics                                    replay         exact regime test
+                                           comparison
+
+
+
+Visual. The numerical checks are target-specific and do not form one promotion score.
+
+The mathematical reconstruction has produced a finite candidate family. The numerical task is now to
+ask one question at a time: does the declared implementation match across software, is its posterior
+interpretable, do public author objects reproduce the published outputs, and do the official lower-bound
+paths pass the stronger structural test?
+
+
+One Evidence Ladder, Five Different Claims
+
+Which target remains open after posterior, replay, and exactness checks are separated?
+
+                                          same-surface
+                    mechanics                                    replay         exact regime test
+                                           comparison
+
+
+
+Visual. Each calculation establishes one target-specific fact.
+
+    The numerical record is easiest to read when each check keeps its own verb.
+
+
+
+
+                                                         412
+Technical Verification Record                                                                        413
+
+
+   Check                     Supported statement                Statement not supplied by that
+                                                                check
+   Mechanics                 A declared file parses, eval-      The posterior converged or the eco-
+                             uates, or produces finite          nomic interpretation is correct.
+                             bounded outputs.
+   Same-surface bridge       pydsge and Dynare evaluate         The declared surface is the unique
+                             closely matched likelihood ob-     or final BGS model.
+                             jects at declared points.
+   Posterior diagnostics     The declared surface can be in-    Publication-grade convergence or
+                             terpreted within the reported      clean identification.
+                             chain and geometry limits.
+   Author-output replay      Captured public objects repro-     Independent regeneration from
+                             duce printed tables, figures, or   model, data, posterior, shocks, and
+                             headline quantities.               policy masks.
+   Exact-OBC check           A regime path satisfies the        A finite fallback path is harmless
+                             binding and slack inequalities,    without a quantitative error bound.
+                             or it does not.
+
+    This ladder is not caution for its own sake. The checks point in different directions in the current
+evidence, and that difference determines the committee conclusion reached after the diagnosis.
+
+
+The Declared Restricted Surface And Cross-Software Result
+The positive result belongs to the declared restricted surface at tested points.
+    The current report uses the active-lambda source-led candidate model. It keeps the source-led
+interpretation of central-bank liquidity, restores a positive direct liquidity coefficient, and sets out
+the remaining liquidity contract explicitly. The older D246 source-led and limited-B16 surfaces are
+predecessor evidence; results on those surfaces do not transfer automatically to the current one.
+    The current multipoint bridge evaluates the active-lambda surface in pydsge and Dynare at four
+declared points: the mode, two posterior-diagnostic points, and a pooled coordinate median. All
+four pass the inherited likelihood-residual tolerance; the worst absolute residual is about 0.326 log
+units. This is bounded but real implementation evidence. It makes a one-software accident a less
+plausible explanation of the restricted result.
+    In plain terms, four probes at meaningfully different locations give closely matching likelihood
+readings in the two programs. That weakens the explanation “the restricted result is a numerical
+quirk of one codebase.” It does not weaken the explanation “the restricted surface is only one
+admissible reconstruction,” because both programs were deliberately given that same surface.
+    It does not settle the five-object liquidity specification or establish the surface as final full BGS.
+
+
+Posterior Evidence: A Live Ridge, Not A Clean Peak
+The captured author sampler is strong enough to reproduce the printed baseline tables and to
+support bounded diagnostic summaries. Its stored structure is 4500 × 199 × 54, whereas the appendix
+describes 5,000 samples and 200 chains. The author-style integrated-autocorrelation diagnostic is
+small under its stated convention, but conservative split-chain diagnostics are adverse; the largest
+Technical Verification Record                                                                        414
+
+reported split statistic is about 13.22. The sampler therefore supports table reproduction and
+diagnostic interpretation, not publication-grade evidence of convergence.
+    The active-lambda synthetic and posterior work identifies the economically important weak
+direction. Along the monitored ridge, banker continuation θ rises while the investment- and monetary-
+policy-shock scales fall. Short inherited chains move along this direction without collapsing. More
+decisively, chains deliberately started at negative, central, and positive ridge locations remain
+separated: their final ridge medians are approximately −0.099, −0.004, and 0.099, about 8.28 pooled
+standard deviations apart, while their best posterior values remain comparable. The corresponding
+rough ridge split diagnostic is about 3.82.
+    That is a substantive posterior verdict. The restricted surface is runnable and locally interpretable,
+but the current data and protocol do not uniquely separate bank amplification from the two shock
+variances. A generic instruction to run a longer chain would not answer that identification question.
+    Why does this matter for the economic interpretation? Along the ridge, stronger persistence
+of banker continuation can be offset by smaller investment- and policy-shock variances without a
+decisive loss of fit. Those alternatives attribute the observed history differently: one gives more work
+to financial amplification, the other to exogenous disturbances. A counterfactual decomposition can
+move even when the likelihood scarcely does. The ridge limits how confidently the model can assign
+the headline path to the bank and policy mechanism.
+
+
+Synthetic Checks: Two Invalid Experimental Definitions And The
+Correct Result
+
+Which alternatives branch from declared generator, and where do their consequences
+separate?
+
+                                               declared generator
+
+
+
+
+                                                                                    truth actu-
+                 name lookup                       shock scale
+                                                                                    ally tested
+
+
+
+Visual. Only the repaired generator and declared truth define the accepted bounded check.
+
+    The synthetic-data history contained two failures that must not survive as coequal current
+conclusions. First, the generator looked up shock names such as e_i in a parameter list whose
+standard-deviation entries are named sig_i; the failed lookup invoked a fallback value. Second,
+data generated with shocks of scale 0.15σj were initially evaluated against a truth vector declaring
+full σj . Both were wrong relative to the intended known-truth experiment.
+    These failures are stated directly because their meaning is direct. The generator and evaluator
+did not use the same shock-scale object, so the early comparison was wrong relative to its claimed
+known truth. Once the data-generating definition is repaired, the remaining ridge becomes more
+informative: it survives after the implementation mismatch is removed and therefore points to
+identification rather than a mere coding discrepancy.
+    After repairing the shock map, measurement-covariance definition, and declared shock scale,
+pydsge and Dynare evaluate the same active-lambda generated-data likelihood objects to numerical
+tolerance. Across the zero-shock and two nonzero paths, the worst residual is about 3.83 × 10−11 .
+Technical Verification Record                                                                            415
+
+This is strong same-object implementation parity. It is not clean known-truth recovery: the same
+θ–shock-variance ridge persists across bounded profiles, longer samples, and limited holdout tests.
+The valid current conclusion is therefore “likelihood parity with a ridge/identification unresolved
+issue,” not either “the synthetic test failed catastrophically” or “synthetic validation passed.”
+
+
+Author Output Reproduces The Headline Path
+Author-output replay is positive evidence at its own object level.
+   The public author-output construction reproduces the three memorable counterfactual magni-
+tudes:
+
+          Object                             Public description      Replayed author-output value
+          Annual inflation      about −0.9 percentage point                                    −0.8965
+          Investment                     nearly +8 percent                                     +7.9447
+          Consumption                   about −1.2 percent                                     −1.1552
+
+    This positive result matters. The headline values are not arithmetically detached from the
+released public objects. It tells the reader that the three-sign puzzle is genuinely present in the
+released author route. The next exact-OBC check asks whether that same route is also an equilibrium
+of the claimed lower-bound regime; it does not dilute the positive reproduction. But stored-output
+reproduction is not independent structural regeneration, so the lower-bound regime still has to be
+checked separately.
+
+
+Why Exact Structural OBC Validation Does Not Follow
+
+What is held fixed when stored-path replay is compared with exact inequality test?
+
+                          stored-path replay compare the same object exact inequality test
+                     approximate solver agreement                      different verdicts
+
+
+
+Visual. Exact structural validation requires the same path to satisfy the regime conditions.
+
+    The official cumulative policy masks use finite fallback paths for which no accepted exact
+spell is found. Event-level exports and an independent scan agree on the active binding margins;
+timing replay reproduces the runtime selector inputs. A timing-aware Dynare/OccBin comparator
+matches pydsge through the last standard non-periodic prefix, period 101, but the full 185-period
+periodic-cycle path differs materially. Its largest headline error relative to the pydsge path scale is
+about 2.11, against a five-percent diagnostic rule.
+    The failed sign test changes the interpretation of the magnitudes. They remain reproducible
+outputs of the author approximation, but we cannot treat them as the response of a path whose
+lower-bound dates have been shown to be self-consistent. This matters especially because the
+headline extrema occur near failed dates; the unresolved regime is not safely remote from the
+reported result.
+    The fresh headline-style quantities do not provide an approximation-error rescue. Their selected
+extrema occur on or within one quarter of lower-bound failure dates, and no same-object quantitative
+error bound shows that the fallback is harmless there. Exact structural effect-size validation is
+Technical Verification Record                                                                     416
+
+therefore outside what the current evidence establishes, not an invitation to rerun the same local
+search indefinitely.
+    Four genuinely new objects would reopen that claim: an accepted exact replay of the official
+masks, a timing-aware independent comparator that passes the full path, a quantitative same-object
+approximation-error bound at the headline dates, or a source-backed corrected mask followed by
+the same tests.
+
+
+Numerical Findings And Their Scope
+The numerical evidence supports a restricted reconstruction with unusually clear boundaries. Cross-
+software likelihood parity is positive on the declared surface. Captured author output reproduces
+the headline quantities. Posterior and synthetic work expose a real identification ridge. Exact
+structural OBC effect sizes are not established. These findings are compatible because they refer to
+different targets.
+    The detailed numerical chapter later in this supplement preserves the complete calculations:
+parser and mechanics results, the two invalid synthetic experiments and their repairs, posterior-chain
+continuations, lower-bound diagnostics, changes in the model specification, and the evidence needed
+for a stronger conclusion. The present chapter supplies the scientific result a reader should carry
+into the published-object comparison.
+Chapter 26
+
+Published-Object Dossier: Exact
+Matches, Replays, And
+Reconstructions
+
+What kind of reproduction does this published-object comparison actually support?
+
+                                        same-surface
+                    mechanics                                    replay           exact regime test
+                                         comparison
+
+
+Visual. Exact table matches, author-path replays, visual reproductions, and best-available reconstruc-
+tions are distinct.
+
+The previous chapter classified models and numerical evidence. This chapter classifies the published
+objects themselves. A table can match exactly through the author sampler while a figure remains
+an author-path replay, and both can be positive results without becoming independent structural
+replication.
+
+
+The Dossier In One View
+
+Which published objects are exact table matches, author-path replays, visual recreations,
+best-available reconstructions, or still without same-object evidence?
+
+                                        same-surface
+                    mechanics                                    replay           exact regime test
+                                         comparison
+
+
+
+Visual. The dossier contains several kinds of reproduction.
+
+
+
+
+                                                       417
+

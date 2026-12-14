@@ -1,0 +1,5 @@
+# D299 Node 001: Active-Lambda Profile Geometry Classifier
+
+Verdict: `D299_ACTIVE_LAMBDA_PROFILE_GEOMETRY_CLASSIFIED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d299_active_lambda_profile_geometry_classifier_2026_07_02/run/d299_active_lambda_profile_geometry_classifier_result.json`.

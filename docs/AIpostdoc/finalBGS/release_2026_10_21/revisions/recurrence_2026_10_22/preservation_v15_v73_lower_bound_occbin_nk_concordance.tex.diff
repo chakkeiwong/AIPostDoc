@@ -1,0 +1,177 @@
+--- v15/source/lower_bound_occbin_nk_concordance.tex
++++ v73/source/lower_bound_occbin_nk_concordance.tex
+@@ -1,3 +1,4 @@
++\Needspace{19\baselineskip}
+ \section*{Scalar Asset-Price Example: Why Duration Matters}
+ \addcontentsline{toc}{section}{Scalar Asset-Price Example: Why Duration Matters}
+ % BGS-VISUAL-P141 (D151)
+@@ -120,6 +121,7 @@
+ implied notional rate crosses the lower-bound threshold in exactly the assumed
+ periods.
+ 
++\Needspace{19\baselineskip}
+ \section*{New Keynesian ZLB Example}
+ \addcontentsline{toc}{section}{New Keynesian ZLB Example}
+ % BGS-VISUAL-P142 (D152)
+@@ -147,13 +149,23 @@
+ term means a model with optimizing households and firms in which some firms
+ cannot reset their price every period. The household side begins with a
+ time-varying patience state $\beta_t$, which shifts willingness to postpone
+-consumption. A sufficiently patient household wants to save more, which can
+-push the notional policy rate toward the lower bound:
++consumption. Its long-run reference value is $\beta$; $\rho$ measures
++persistence of log patience, $\epsilon_t$ is a standard-normal innovation,
++and $\sigma$ scales that innovation. These are the NK shock-process meanings
++of $\rho$ and $\sigma$, rather than the lag and rate coefficients of the
++preceding scalar model. A sufficiently patient household wants to save more,
++which can push the notional policy rate toward the lower bound:
+ \begin{equation}
+ \log\beta_t=(1-\rho)\log\beta+\rho\log\beta_{t-1}+\sigma\epsilon_t.
+ \label{eq:occbin-discount-shock}
+ \end{equation}
+-The budget constraint is
++The household consumes $C_t$ goods and supplies $L_t$ hours at real wage
++$w_t$. The price level $P_t$ converts nominal payments into goods. In this
++budget convention, $B_t$ is the nominal amount placed in a one-period bond
++position at date $t$, with payoff $R_tB_t$ at $t+1$; $R_t$ is its gross nominal
++return. Firm distributions $F_t$ and the signed fiscal transfer $T_t$ are
++already in goods. A tax payment is negative under the displayed plus-$T_t$
++convention. The budget constraint is
+ \begin{equation}
+ C_t+\frac{B_t}{P_t}
+ =w_tL_t+\frac{R_{t-1}B_{t-1}}{P_t}+T_t+F_t.
+@@ -163,21 +175,30 @@
+ financed by labor income, the payoff on inherited bonds, transfers, and firm
+ profits. Differentiating with respect to the new bond position compares one
+ unit of foregone consumption today with its gross nominal payoff $R_t$ next
+-period. Dividing that payoff by next period's inflation $\Pi_{t+1}$ converts
+-it into goods. The resulting first-order condition is the Euler equation
++period. For one unit of goods saved, the gross real payoff is
++$R_t/\Pi_{t+1}$, where $\Pi_{t+1}=P_{t+1}/P_t$ is gross inflation. The resulting first-order condition is the Euler equation
+ displayed below. Its physical meaning is simple: the household is indifferent
+ at the margin between consuming a unit now and saving it for a state-weighted
+ real payoff tomorrow.
+ 
+-Second, firms translate demand into inflation. Competitive final-good
+-producers imply demand $Y_{i,t+\tau}=(P^*_{it}/P_{t+\tau})^{-\epsilon}Y_{t+\tau}$
+-for a firm whose date-$t$ reset price still applies, with $\epsilon>1$.
+-A fraction $1-\theta$ resets each period; the remaining fraction $\theta$
+-retains its price. Thus $\theta^\tau$ is the probability that today's price
++Second, firms translate demand into inflation. Index $i$ now labels a
++variety-producing firm, and $Y_{i,t}$ is its output; this $i$ is not an
++interest rate. $Y_t$ is aggregate final output and $P^*_{it}$ the nominal price
++chosen by a firm that resets at date $t$. The demand elasticity
++$\epsilon>1$ measures substitution across varieties; it is distinct from the
++shock innovation $\epsilon_t$. At a future date $t+\tau$, competitive
++final-good producers demand
++$Y_{i,t+\tau}=(P^*_{it}/P_{t+\tau})^{-\epsilon}Y_{t+\tau}$
++from a firm whose date-$t$ reset price still applies. A fraction $1-\theta$ resets each period; the
++remaining fraction $\theta$ retains its price. Here $\theta$ is price
++survival, not the banker-survival probability in the BGS equations. Thus $\theta^\tau$ is the probability that today's price
+ survives for $\tau$ periods.
+ 
+ Real profits must be discounted in real household units. With log consumption
+-utility, write $\lambda_t=1/C_t$ and define
++utility, marginal utility is $\lambda_t=1/C_t$. Write $mc_{t+\tau}$ for
++real marginal cost per unit of output. The discount product $B_{t,\tau}$ below
++accumulates patience over $\tau$ dates; it is unrelated to the nominal bond
++position $B_t$ in the budget. Define
+ \[
+ B_{t,\tau}=\prod_{j=0}^{\tau-1}\beta_{t+j},\qquad B_{t,0}=1,
+ \qquad D_{t,t+\tau}=B_{t,\tau}\frac{\lambda_{t+\tau}}{\lambda_t}.
+@@ -212,7 +233,11 @@
+ 
+ The policy equations distinguish the rate selected by the feedback rule from
+ the rate households can actually earn. $Z_t$ responds to inflation and output;
+-$R_t$ imposes the lower bound:
++$R_t$ imposes the lower bound. Gross inflation is
++$\Pi_t=P_t/P_{t-1}$. The constants $\Pi$, $Y$, and $R=\Pi/\beta$ are the
++reference inflation target, steady output, and steady gross nominal return.
++The exponents $\phi_\pi$ and $\phi_y$ measure the responses to proportional
++changes in inflation and output:
+ \begin{align}
+ Z_t&=R\left(\frac{\Pi_t}{\Pi}\right)^{\phi_\pi}
+ \left(\frac{Y_t}{Y}\right)^{\phi_y},\\
+@@ -261,8 +286,12 @@
+ expected date of exit from the bound then become especially important for
+ current demand.  This is the formal version of the two-period real-rate
+ calculation in the opening.
+-The first-order condition can be computed recursively. Define
+-$\mathcal P_{t,\tau}=P_{t+\tau}/P_t$ and the two discounted sums
++
++The firm's reset-price first-order condition can be computed recursively,
++without carrying the entire infinite sum at each date. The first auxiliary
++sum collects marginal-cost-weighted demand; the second collects demand itself,
++with the different inflation power generated by the price derivative. Define
++cumulative inflation $\mathcal P_{t,\tau}=P_{t+\tau}/P_t$ and the two sums
+ \[
+ x_{1t}=E_t\sum_{\tau\geq0}\theta^\tau B_{t,\tau}
+        \frac{mc_{t+\tau}Y_{t+\tau}}{C_{t+\tau}}
+@@ -271,9 +300,31 @@
+        \frac{Y_{t+\tau}}{C_{t+\tau}}
+        \mathcal P_{t,\tau}^{\epsilon-1}.
+ \]
+-The derivative above gives $\epsilon x_{1t}=(\epsilon-1)x_{2t}$.
+-Separating the current term of each sum from its continuation gives the
+-source's Appendix B conditions (A.5)--(A.7):
++To recover the price condition, substitute
++$P^*_{it}/P_{t+\tau}=\Pi_t^*/\mathcal P_{t,\tau}$ in the derivative above.
++The positive factor $(\Pi_t^*)^{-\epsilon}/(P_t\lambda_t)$ is common to
++all terms and can be cancelled. The two remaining sums give
++\[
++0=(1-\epsilon)\frac{x_{2t}}{\Pi_t^*}
++  +\frac{\epsilon}{\Pi_t^*}x_{1t},
++\qquad \epsilon x_{1t}=(\epsilon-1)x_{2t}.
++\]
++The current term has $\tau=0$, so both the discount product and cumulative
++inflation equal one. It contributes $mc_tY_t/C_t$ to $x_{1t}$ and $Y_t/C_t$
++to $x_{2t}/\Pi_t^*$. Every later term can be dated from $t+1$ by setting
++$\tau=1+k$. The factors then separate as
++\[
++B_{t,1+k}=\beta_tB_{t+1,k},\qquad
++\mathcal P_{t,1+k}=\Pi_{t+1}\mathcal P_{t+1,k},\qquad
++\theta^{1+k}=\theta\,\theta^k.
++\]
++For the first sum, the remaining tail is therefore
++$\theta\beta_tE_t[\Pi_{t+1}^{\epsilon}x_{1,t+1}]$: the inner conditional
++sum at $t+1$ is exactly $x_{1,t+1}$, and iterated expectations bring it back
++to date $t$. The same operation on the second sum leaves the power
++$\epsilon-1$ and the future ratio $x_{2,t+1}/\Pi_{t+1}^*$. Multiplying that
++second recursion by today's $\Pi_t^*$ gives the source's Appendix B
++conditions (A.5)--(A.7):
+ \begin{align}
+ x_{1t}&=mc_tY_t/C_t+\theta\beta_t E_t[\Pi_{t+1}^{\epsilon}x_{1,t+1}],\\
+ x_{2t}&=\Pi_t^*\left\{Y_t/C_t+
+@@ -300,6 +351,7 @@
+ rule, and the actual-rate bound. The auxiliary equations make that same pricing
+ logic computable.
+ 
++\Needspace{19\baselineskip}
+ \section*{Mapping The NK Example To The Two-Regime Matrices}
+ \addcontentsline{toc}{section}{Mapping The NK Example To The Two-Regime Matrices}
+ % BGS-VISUAL-P143 (D153)
+@@ -318,15 +370,17 @@
+ that a proposed path can be solved and checked. The matrix itself is not a new
+ economic mechanism.
+ 
+-Linearize the NK example around the nonstochastic steady state. Let
++Linearize the NK example around the nonstochastic steady state. For each
++positive level variable $A_t$, a bar denotes its steady level and a hat its
++log deviation: $\hat A_t=\log(A_t/\bar A)$. For example,
++$\hat C_t=\log(C_t/\bar C)$ is approximately the proportional consumption
++change near the steady state. Collect these already-defined deviations in
+ \[
+ X_t=(\hat C_t,\hat Y_t,\hat\Pi_t,\hat R_t,\hat Z_t,\hat x_{1t},
+-\hat x_{2t},\hat v_t,\hat\beta_t,\ldots)'
+-\]
+-collect the component log deviations. For each positive level variable $A_t$,
+-its component is $\hat A_t=\log(A_t/\bar A)$; for example
+-$\hat C_t=\log(C_t/\bar C)$. The vector $X_t$ already contains these
+-deviations and is not logged again. In particular
++\hat x_{2t},\hat v_t,\hat\beta_t,\ldots)' .
++\]
++The prime stacks the entries as a column. The vector $X_t$ already contains
++log deviations and is not logged again. In particular
+ $\bar R=\bar\Pi/\bar\beta>1$ for the source's
+ calibration $\bar\Pi=1.005$, $\bar\beta=.994$. In the reference regime,
+ the policy equations include

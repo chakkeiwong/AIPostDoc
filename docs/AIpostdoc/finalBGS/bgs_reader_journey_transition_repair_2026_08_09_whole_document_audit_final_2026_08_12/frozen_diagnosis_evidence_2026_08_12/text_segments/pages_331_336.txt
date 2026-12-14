@@ -1,0 +1,249 @@
+            Part V
+
+Mathematical, Theoretical, And
+       pydsge Issues
+
+
+
+
+              316
+                                                                                                            317
+
+      Locate The Breaks On The Same Causal Chain
+
+    The BGS rows have now been attached to the mechanism. This Part locates the first place where
+the public paper, appendix, or executable witness changes the object being followed. The paper
+chapter asks which economic relation is under-specified; the pydsge chapter asks what a chosen
+candidate actually computes. Keeping those questions adjacent prevents a software symptom from
+being mistaken for a mathematical verdict.
+    Chapter 18 examines the BGS paper and appendices. Begin there for a timing error, an
+equation whose receiver or normalization is unclear, a missing model definition, or an ambiguity that
+creates more than one economically consequential candidate. Each issue points back to the chapter
+that develops the relevant mechanism and forward to the calculation that tests its consequences.
+    Chapter 19 examines pydsge and the executable reconstruction. Begin there for
+historical-runtime compatibility, the YAML model definition, likelihood and prior accounting,
+parameter transforms, posterior geometry, derived-parameter recomputation, or a counterfactual
+path that fails its lower-bound inequalities.
+    The distinction matters. A program can run while encoding the wrong economic object, and a
+mathematically incomplete paper can still leave behind a useful executable witness. Conversely,
+a failed import or covariance calculation is not by itself evidence that an equilibrium equation is
+wrong. The first chapter asks, “What is the model?” The second asks, “What did the software
+actually calculate, and why did it succeed or fail?” The two answers meet in the QE causal chain,
+but neither is allowed to stand in for the other.
+    That separation is also why this Part follows the reconstruction. The paper chapter identifies
+the candidate surfaces worth evaluating; the pydsge chapter asks what one implementation does
+with a chosen surface. The next Part can then compare implementations and public outputs without
+quietly changing the model while debugging its code.
+
+                           Chapter 18                                 Chapter 19
+                      paper and appendices                          pydsge execution
+                       timing, signs, units,                      runtime, transforms,
+                        missing equations                         posterior, path tests
+                                    defines or                     evaluates or
+                                   leaves open                   fails to evaluate
+
+                                        declared candidate economy
+                                          named by both chapters
+      Visual. Paper-level mathematics determines which candidate economies are admissible; software
+      evidence tells us what happened to a declared candidate. Neither arrow runs directly from “the code
+      ran” to “the paper is correct,” or from “the import failed” to “the model is wrong.”
+Chapter 18
+
+Mathematical And Theoretical Issues
+In The BGS Paper And Appendices
+
+What changes first, and how does that change reach inflation and consumption?
+
+                                        bank spread             investment    inflation and
+               QE holder swap
+                                           and q                 and costs    consumption
+
+
+Visual. each issue changes a named part of the scientific explanation.
+
+The BGS mechanism is now on the page in the order a reader needs it: capital becomes productive
+with a delay, banks finance assets with scarce net worth, the lower bound separates a desired rate
+from a traded rate, and QE changes who holds which assets. Before turning to pydsge, we collect the
+problems in the paper and Appendix C themselves. This chapter is deliberately about economics and
+mathematics. Chapter 19 separately discusses implementation, runtime, and numerical failures; the
+two kinds of finding must not be quietly exchanged.
+    The chapter now changes mode from construction to diagnosis. For each issue, the reader should
+carry one already-defined object forward, locate the first equation or source boundary where its
+meaning branches, and then ask whether a later computation can discriminate the branches. This
+order keeps a paper ambiguity from becoming a software accusation and keeps a runtime symptom
+from becoming a claim about the economics.
+    The findings below are not a dense catalogue. Each one answers five questions in a fixed order:
+what is written or missing, why it matters, where the first mathematical difference appears, where
+the detailed derivation lives, and what the available evidence does and does not establish. The
+reader can therefore return to the mechanism rather than taking a verdict on trust.
+    The order is cumulative. The capital clock fixes the date of the first payoff; bank valuation and
+the long-bond row then determine which assets use scarce capacity; liquidity, wages, and observations
+determine what the candidate means for policy and data; and the closure section asks whether those
+relations form a complete estimated system. A later numerical result can test one of these objects
+only after the earlier one has been fixed.
+
+
+18.1       The Capital Clock Comes First
+The QE story begins with a financial return, but it reaches inflation only when that return changes
+the stock of productive capital. The relevant sequence is
+               capital return at t −→ Qt −→ It −→ Ktp −→ Kt+1
+                                                          s
+                                                              −→ M Ct+1 −→ πt+1 .
+
+                                                       318
+CHAPTER 18. MATHEMATICAL AND THEORETICAL ISSUES                                                                 319
+
+The superscripts distinguish installed capital K p from the service flow K s actually used in production.
+A mistake at the first arrow can therefore look like a policy result several arrows later.
+
+18.1.1     Installed capital and current services are different objects
+What the paper must specify
+Investment chosen during period t is installed at the end of that period. Current production therefore
+                                                   p
+uses inherited services, schematically Kts = Ut Kt−1  , while the capital stock after installation is Ktp .
+The payoff on a claim bought at the end of t − 1 consequently has the level form
+
+                                    Rtk Qt−1 = M Ct M P Kt + (1 − δ)Qt .
+
+The marginal product is formed with today’s service flow, not with the machine that is still being
+installed.
+
+                     start of t            during t              end of t         start of t + 1
+                               p
+                  inherited Kt−1         services Kts           install It        new services
+
+
+                                         wrong: It works before installation
+      Visual. Current production can use inherited capital services. Today’s investment joins productive
+      services only after installation. The red backward arrow is the timing error: it asks a machine to work
+      before it exists.
+
+Why the distinction changes the QE conclusion
+If Ktp is used in current production, a new machine works before its own installation is complete.
+That changes the rental payoff, the household’s capital Euler equation, the bank’s capital shadow
+value, and the date at which a lower required return can reduce marginal cost. This is an error
+relative to the declared level payoff, not a harmless choice of notation.
+
+Where to check it
+The physical clock and utilization choice are derived earlier in “Investment is not productive capital
+yet.” The benchmark service-flow derivation is retained in the verification-record chapter “Smets–
+Wouters Medium-Scale Backbone.” The source-led branch in the preceding candidate-family chapter
+records the level payoff and its linear approximation. The computational evidence can replay a
+chosen timing, but it cannot decide which timing the paper intended. What is established is the
+timing consequence; what remains open is which public implementation, if any, follows every step.
+
+18.1.2     The investment disturbance has two normalizations
+
+How large is the capital contribution under the two definitions, and where does the
+difference travel?
+
+                 same writ-               0.004975                                      different fu-
+                                                              0.0025 to capital
+                 ten shock               to capital                                    ture services
+
+
+Visual. Normalization changes the physical shock receiver.
+CHAPTER 18. MATHEMATICAL AND THEORETICAL ISSUES                                                        320
+
+What differs
+The BGS capital law attaches (1 + β)γ 2 S ′′ to the investment-specific disturbance in one reading. A
+retained Smets–Wouters comparator omits the factor (1 + β). The difference is
+                                                          1−δ
+                                                                
+                                     ktA − ktB =       1−     βγ 2 S ′′ vi,t .
+                                                           γ
+Both conventions can be coherent if the shock is defined differently. They cannot be mixed: a
+primitive efficiency shock and a shock already divided into the investment equation are different
+objects.
+
+Why the normalization is consequential
+With the teaching values β = .99, γ = 1, δ = .025, S ′′ = 1, and vi,t = .10, the two capital
+contributions are 0.004975 and 0.0025. The difference moves future services, the rental return,
+Tobin’s q, and the bank’s valuation of a capital claim. It can change both the size and timing of the
+QE response without changing a single bank equation.
+
+Where to check it
+The earlier section “Why a lower required capital return raises investment” derives the adjustment-
+cost FOC. The verification-record Smets–Wouters chapter derives the comparator normalization.
+“Branch Three” in the preceding candidate-family chapter places the two candidate rows side by side.
+The evidence establishes that mixing the definitions is wrong relative to either coherent target; it
+does not establish which convention the author intended without an authoritative shock definition.
+
+
+18.2      Bank Valuation Is The Second Hinge
+Once the capital clock is fixed, the bank decides which claims it can carry. The bank’s continuation
+value is not a decorative multiplier. It determines how a payoff arriving as internal net worth
+compares with the same payoff paid out to the household.
+
+18.2.1     The intermediary discount factor has a sign and timing conflict
+
+How can one sign reverse the valuation of a deposit-return movement?
+
+                        level discount product compare the same object derived negative sign
+                         printed positive sign                         opposite bank values
+
+Visual. The printed and denominator-derived signs imply opposite bank-valuation responses and cannot
+be repaired locally.
+
+
+The level relation
+The level object is a product of household valuation and banker continuation:
+                                                 Λt
+                     Ωt = Mt Ht ,       Mt =         ,        Ht = (1 − θ) + θ(1 + µt )νn,t .
+                                                Λt−1
+The product-rule expansion is not itself the problem. The conflict appears when the multiplier ratio
+is translated into the dated deposit return. The usual denominator logic gives M
+                                                                               ct = −r d , whereas
+                                                                                      t−1
+the printed linear C.75 row carries a positive lagged return term.
+CHAPTER 18. MATHEMATICAL AND THEORETICAL ISSUES                                                   321
+
+Why a sign is a mechanism, not typography
+A positive deposit-return movement therefore pushes the bank discount factor in opposite directions
+under the two readings. That factor prices capital claims, government bonds, and internal funds.
+The date matters as well: a lagged deposit return is known when old-bank net worth is realized,
+while a current return is determined jointly with current choices. One cannot flip C.75 and leave
+the net-worth and shadow-value equations untouched.
+
+Where to check it
+The earlier chapter “Why Changing the Asset Holder Can Change Its Price” derives survival,
+continuation value, and the augmented discount factor from the bank’s value recursion. “Branch
+One” in the preceding candidate-family chapter derives both signs and propagates them to the first
+shadow-value receivers. The available evidence supports the conventional negative log-discounting
+derivation as a local reading and preserves the printed positive row as source evidence. It does not
+prove an author typo.
+
+18.2.2     The entrant asset base changes persistence
+
+Why does a fixed-price QE holder swap lower entrant funds under one reading but not
+the other?
+
+                           bank-held assets   compare the same objecttwenty-unit holder swap
+                             total assets                            different entrant funds
+
+
+
+Visual. Only the bank-held base responds to the ownership transfer at fixed total assets.
+
+
+
+What differs
+The printed C.77 row capitalizes entrants from assets previously held by banks. A code comparator
+uses total economy-wide capital and bonds. These are not two notations for one base: the difference
+is exactly the value held by households and the central bank.
+
+The twenty-unit holder swap
+Suppose total valued assets are 170, while bank-held assets fall from 100 to 80 after a fixed-price QE
+purchase. With entrant capitalization rate ω/γ = .1, entrant net worth is 17 under the total-asset
+reading but falls from 10 to 8 under the bank-held reading. The second reading lets a holder swap
+reduce future bank capacity; the first makes it insensitive to that swap. Hence the subscript changes
+persistence in the QE mechanism.
+
+Where to check it
+“Branch Two” in the preceding candidate-family chapter gives the two equations and the numerical
+holder-swap example. The source-led aggregation derivation maps the entrant row to aggregate
+net worth. The printed appendix supports the bank-held base; a total-asset implementation is a
+comparator unless an official definition shows otherwise. The evidence does not select the comparator
+merely because it is convenient to run. Fixing that asset base determines how a holder swap changes
+future bank capacity. It still leaves the payoff on one of the assets using that capacity unsettled:
+

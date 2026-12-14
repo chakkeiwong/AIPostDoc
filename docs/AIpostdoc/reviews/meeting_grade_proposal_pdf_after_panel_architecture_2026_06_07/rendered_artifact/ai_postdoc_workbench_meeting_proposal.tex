@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{172033}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\definecolor{line}{HTML}{CBD5E1}
+\definecolor{softblue}{HTML}{EFF6FF}
+\definecolor{softteal}{HTML}{F0FDFA}
+\definecolor{softamber}{HTML}{FFFBEB}
+\definecolor{softred}{HTML}{FEF2F2}
+\definecolor{softgray}{HTML}{F8FAFC}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.56em}
+\setlength{\LTpre}{0.35em}
+\setlength{\LTpost}{0.35em}
+\setlist[itemize]{leftmargin=1.35em, itemsep=0.14em, topsep=0.16em}
+\setlist[enumerate]{leftmargin=1.45em, itemsep=0.16em, topsep=0.16em}
+\titleformat{\section}{\Large\bfseries\color{ink}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{}{0em}{}
+\newcommand{\code}[1]{\texttt{\footnotesize\detokenize{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+{\Huge\bfseries AI-PostDoc Workbench}\\[0.25em]
+{\Large A proposal for objective-memory checkpoints in AI research work}\\[0.15em]
+{\large Meeting-grade proposal after the panel-dossier architecture pass}\\[0.45em]
+{\color{blue}\rule{\linewidth}{1.2pt}}
+
+\begin{tcolorbox}[colback=softblue,colframe=blue,boxrule=0.8pt,arc=2pt]
+\textbf{Decision requested for the PI/postdoc meeting.} Approve the next evidence-bearing step for
+the Workbench: one supervised real research-artifact trial, plus a decision on whether that result
+should unlock a full Russian-doll panel dossier outline.
+
+\textbf{Current honest status.} The existing Workbench proposal is understandable and shows real
+progress, but it is not funding-panel ready. This proposal is the main meeting artifact. The
+separate architecture packet is a sidecar that explains how a full panel dossier would expand.
+
+\textbf{Why act now.} The Workbench now has more than prose: a one-fixture control run, a
+three-fixture monitored suite, a builder note, and a restart-record validator with negative
+controls. The remaining question is whether those controls improve a real research artifact enough
+to justify full panel-dossier scaling.
+
+\textbf{Meeting output.} The meeting should decide the central claim, choose the next real artifact,
+set the evidence bar for a working group, and either authorize a full dossier outline or require one
+more proof slice first.
+\end{tcolorbox}
+
+\section{1. The Problem}
+
+AI research agents often fail in a way that looks productive. They write more text, satisfy more
+checklists, open more review loops, and generate more artifacts while the real human decision gets
+harder to see. From inside the repository, the work looks responsible. From the reader's chair, the
+decision is still missing.
+
+The failure is not only drift. It is the checkbox opera: a weak artifact gains better manners,
+review labels, and support evidence, while the supervisor still cannot tell what changed that would
+justify the next action. A later session then resumes from the polished packet rather than the
+missing answer.
+
+\begin{tcolorbox}[colback=softamber,colframe=amber,boxrule=0.6pt,arc=2pt]
+\textbf{The loss.} If you supervise AI research work, this is the hour you keep losing: the agent
+hands you a respectable packet, you ask the simple decision question, and the answer is still
+somewhere behind the packet. The next session starts from the packet, not from the missing decision.
+\end{tcolorbox}
+
+The Workbench proposal is about removing that loss. It is not a request to trust the agent more. It
+is a request to test whether a small checkpoint can make the wrong next action unavailable while the
+artifact is still small enough to repair.
+
+\section{2. The Product Thesis}
+
+The AI-PostDoc Workbench is a local checkpoint for research-agent work. Its job is to preserve
+objective memory: what decision is being made, what evidence is missing, what claim is forbidden,
+and where the next session must restart.
+
+\begin{quote}
+\textbf{Product thesis.} The Workbench is valuable if it changes which actions are reachable. When
+a proposal, evidence memo, derivation note, or implementation note lacks the proof the reader needs,
+the next reachable action should be same-artifact repair, not another appendix, review packet,
+implementation spec, approval estimate, or readiness claim.
+\end{quote}
+
+The first useful version is not a platform. It is a small checkpoint command or library function.
+A builder gives it an artifact and a decision contract. It returns:
+
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.22\linewidth}Y}
+Human record & \code{record.md}: weak artifact, block reason, repaired artifact, pass reason,
+restart point, and forbidden next actions. \\
+Machine restart & \code{restart.json}: status, next action, artifact path, forbidden next actions,
+and evidence boundary for the next session. \\
+Validator result & a local check that the generated package contains required fields and does not
+route the next session to forbidden stronger frontiers. \\
+\end{tabularx}
+
+\section{3. Evidence So Far}
+
+The evidence is real but bounded. It does not prove product capability, implementation readiness,
+funding readiness, research quality, or unsupervised autonomy. It does show a working control
+pattern worth testing on one more real artifact.
+
+\begin{longtable}{p{0.24\linewidth}p{0.34\linewidth}p{0.32\linewidth}}
+\textbf{Evidence step} & \textbf{What happened} & \textbf{What it supports} \\
+\hline
+One-fixture control run & A weak proposal opening was blocked, repaired in the same artifact, and
+restarted from the saved frontier. & Workbench can expose missing first proof in one bounded
+proposal slice. \\
+\hline
+Three-fixture monitored suite & It blocked missing proof, record-only/no-execution drift, and
+bounded-pass overclaim/wrong frontier. & Workbench can catch several fake-progress modes in a
+synthetic local suite. \\
+\hline
+Builder note & A one-hour implementation note mapped current functions, payloads, tests, failure
+modes, and one safe code frontier. & The first build surface is concrete enough for a bounded code
+delta. \\
+\hline
+Restart-record validator & A public validator accepts current generated package shapes and rejects
+missing fields, forbidden restarts, and product/readiness overclaims. & Restart evidence can now be
+checked before a later agent relies on it. \\
+\hline
+Real proposal/evidence update & The live proposal was updated with current evidence and stale
+language was caught before close. & The checkpoint discipline has touched one real communication
+artifact, but not yet a derivation, evidence memo, or implementation artifact. \\
+\end{longtable}
+
+\begin{tcolorbox}[colback=softteal,colframe=teal,boxrule=0.6pt,arc=2pt]
+\textbf{Current positive claim.} The Workbench machinery can supervise small bounded control runs,
+preserve restart frontiers, and validate restart/record package discipline. That is enough to
+justify one more real-artifact trial. It is not enough to claim panel readiness or product
+capability.
+\end{tcolorbox}
+
+\section{4. The Proposal Path For A Serious Panel}
+
+The PI correction is right: if this becomes a serious panel or funding proposal, it should not be a
+short pitch deck. It should become a navigable Russian-doll dossier. The proposal should remain the
+outer shell, but each deeper layer should make the case more persuasive and more inspectable.
+
+\begin{longtable}{p{0.15\linewidth}p{0.28\linewidth}p{0.45\linewidth}}
+\textbf{Layer} & \textbf{Purpose} & \textbf{What the full dossier would add} \\
+\hline
+Layer 1 & Let the panel understand the ask. & Executive proposal, buyer pain, why now, product
+thesis, evidence boundary, and non-claims. This document is the current Layer 1 meeting proposal. \\
+\hline
+Layer 2 & Make the reader want serious review. & Stronger use cases, alternatives, cost of
+inaction, adoption story, professional value, and why this is not just a prompt checklist. \\
+\hline
+Layer 3 & Let builders see how to build and test it. & Component map, state model, API/CLI path,
+MCP/tool boundaries, validator integration, evaluation ladder, and failure recovery. \\
+\hline
+Layer 4 & Let due-diligence readers inspect support. & Evidence-to-claim map, run manifests,
+negative controls, risk register, budget, milestones, reproducibility, and stop rules. \\
+\hline
+Layer 5 & Let a working group audit details. & Appendices for generated records, restart objects,
+validator tests, prompts, review inputs/outputs, and raw logs, kept only when they answer a due
+diligence question. \\
+\end{longtable}
+
+\textbf{What changes now.} The meeting should not discuss only an architecture packet. It should
+discuss this proposal: whether the Workbench thesis, evidence, next trial, and panel path are
+strong enough to justify the next writing or execution frontier.
+
+\section{5. The Next Build}
+
+The next build should be one supervised real research-artifact trial, not another synthetic fixture
+suite and not a platform. The candidate artifacts are:
+
+\begin{itemize}
+\item a derivation note that currently risks being accepted as ``careful'' without being teachable;
+\item an evidence memo that may have records but not a clear decision;
+\item an implementation note that may name a build path without enough testable behavior;
+\item a source-grounded research section that needs proof of reader comprehension.
+\end{itemize}
+
+The trial should run the visible loop:
+
+\begin{enumerate}
+\item choose one real artifact and write the decision contract;
+\item run the checkpoint and preserve the blocking \code{record.md} plus \code{restart.json};
+\item repair the same artifact and rerun the checkpoint;
+\item run the validator and verify forbidden next actions stay blocked;
+\item give the repaired artifact, record, restart object, and validator result to fresh readers.
+\end{enumerate}
+
+The trial passes only if a skeptical reader can say what failed, what changed in the same artifact,
+why the repaired version may advance, and where the next session must restart. A failed trial is
+useful if it tells us the Workbench still needs human rescue before scaling.
+
+\section{6. Meeting Decisions}
+
+This proposal asks the PI and junior postdoc to decide six things:
+
+\begin{enumerate}
+\item \textbf{Central claim.} Should the panel claim be broad objective-memory protection, or the
+narrower claim that Workbench blocks fake progress in proposal/evidence artifacts?
+\item \textbf{Next artifact.} Which real artifact should be the next proof slice: derivation note,
+evidence memo, implementation note, source-grounded section, or proposal section?
+\item \textbf{Evidence bar.} What would make a working group take the result seriously: more real
+artifacts, a minimal CLI, more validators, external readers, or user trials?
+\item \textbf{Dossier scale.} After the next proof slice, should we authorize a full dossier outline
+plus two sample sections, or run another real-artifact trial first?
+\item \textbf{Appendix policy.} Which artifacts genuinely help due diligence, and which should be
+cut as governance residue?
+\item \textbf{Target frame.} Are we writing toward a grant, internal lab investment, product
+prototype, thesis/monograph argument, or a hybrid? The dossier shape depends on this answer.
+\end{enumerate}
+
+\section{7. Risks And Rejection Conditions}
+
+\textbf{Risk: architecture becomes homework.} The architecture packet is useful, but it cannot be
+the meeting's main object. Recovery: discuss this proposal first; use the packet only to inspect
+the future dossier path.
+
+\textbf{Risk: one nice example.} A single real communication repair can be too curated. Recovery:
+the next trial should use a different artifact class, preferably a derivation note, evidence memo,
+or implementation note.
+
+\textbf{Risk: overclaiming.} A pass on one more artifact could be mistaken for product capability.
+Recovery: every record must state forbidden stronger claims and the evidence boundary.
+
+\textbf{Risk: appendix mass.} A Russian-doll dossier could become a warehouse of local residue.
+Recovery: every appendix must answer a due-diligence question or support build/test/reproduction.
+
+Reject the next step if:
+
+\begin{itemize}
+\item the proposal becomes a homework map rather than a decision artifact;
+\item the next trial cannot name one real artifact and one reader decision;
+\item the artifact implies product capability, readiness, acceptance, or funding readiness;
+\item the next session can resume from a stronger claim instead of the saved restart point;
+\item evidence tables grow without making the claim more persuasive or inspectable.
+\end{itemize}
+
+\section{8. Ask}
+
+Approve the next Workbench step:
+
+\begin{quote}
+Run one supervised real research-artifact trial under checkpoint control, then reconvene on the
+repaired artifact and decide whether to authorize the full Russian-doll panel dossier outline.
+\end{quote}
+
+This is a small bet with a fast falsification path. It either improves one actual research artifact
+and preserves the right restart object, or it tells us not to scale the idea. The proposal is not
+asking for product acceptance or funding readiness. It is asking for the next evidence-bearing
+trial and the PI decision needed before proposal scaling.
+
+\begin{tcolorbox}[colback=softblue,colframe=blue,boxrule=0.8pt,arc=2pt]
+\textbf{What approval buys next:} one real research artifact under checkpoint control, one readable
+\code{record.md}, one saved \code{restart.json}, a validator result that keeps forbidden actions
+blocked, fresh reader review of the repaired artifact, and a decision on whether to build the full
+panel dossier.
+\end{tcolorbox}
+
+\textbf{What it does not buy.} A pass would not certify product acceptance, proposal acceptance,
+funding readiness, panel readiness, product capability, implementation readiness, production
+readiness, thesis progress, BGS correctness, Snapshot authorization, monograph completion, or
+unsupervised AI-Postdoc autonomy.
+
+\end{document}

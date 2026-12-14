@@ -1,0 +1,29 @@
+--- docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d245_paper_shadow_omission_code_paper_reconciliation_preflight_2026_06_30/local_inputs/d245_b16_base_copy.mod
++++ docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d245_paper_shadow_omission_code_paper_reconciliation_preflight_2026_06_30/local_inputs/d245_paper_shadow_omission.mod
+@@ -143,7 +143,7 @@
+ LAMB_K = (NU_K*KB_Y+NU_B*QB*BB_Y+NU_N*N_Y)/(KB_Y+(RB-R)/(RK-R)*QB*BB_Y);
+ lamb_b = (RB-R)/(RK-R)*LAMB_K;
+ MU = NU_K/(LAMB_K-NU_K);
+-NU_CBL = betabar*theta*rho_cbl*(MU*lamb_cbl+OM*R)/(1-betabar*theta*rho_cbl*(1+MU));
++NU_CBL = 0; // D245 paper-shadow-omission preflight: CBL shadow non-propagating
+ x_bar = -(PI/((beta)*(gamma)^(-sig_c))-1)*100 + elb_level;
+ Y = (L_K*K_Y)^(-1)*L;
+ C = C_Y*Y;
+@@ -205,7 +205,7 @@
+   #DYN_LAMB_K = (DYN_NU_K*DYN_KB_Y+DYN_NU_B*DYN_QB*DYN_BB_Y+DYN_NU_N*DYN_N_Y)/(DYN_KB_Y+(DYN_RB-DYN_R)/(DYN_RK-DYN_R)*DYN_QB*DYN_BB_Y);
+   #DYN_lamb_b = (DYN_RB-DYN_R)/(DYN_RK-DYN_R)*DYN_LAMB_K;
+   #DYN_MU = DYN_NU_K/(DYN_LAMB_K-DYN_NU_K);
+-  #DYN_NU_CBL = DYN_betabar*theta*rho_cbl*(DYN_MU*lamb_cbl+DYN_OM*DYN_R)/(1-DYN_betabar*theta*rho_cbl*(1+DYN_MU));
++  #DYN_NU_CBL = 0; // D245 paper-shadow-omission preflight: CBL shadow non-propagating
+   #DYN_x_bar = -(DYN_PI/((DYN_beta)*(DYN_gamma)^(-sig_c))-1)*100 + elb_level;
+   #DYN_Y = (DYN_L_K*DYN_K_Y)^(-1)*L;
+   #DYN_C = DYN_C_Y*DYN_Y;
+@@ -301,7 +301,7 @@
+   [name='NRP-011 bank incentive liquidity row CBL_EXECUTABLE_CONVENTION_FLAG YAML-L56']
+   (DYN_LAMB_K-DYN_NU_K)*DYN_KB_Y*(q+kb) - DYN_KB_Y*nu_k*DYN_NU_K + DYN_KB_Y*DYN_LAMB_K*lamb_k
+     = DYN_QB*DYN_BB_Y*((DYN_NU_B-DYN_lamb_b)*(qb+bb) + nu_b*DYN_NU_B) + DYN_NU_N*DYN_N_Y*(nu_n+n)
+-      + (lamb_cbl+DYN_NU_CBL)*cbl;
++      + lamb_cbl*cbl;
+ 
+   [name='NRP-012 shadow value capital L64-dependent YAML-L58']
+   nu_k*DYN_NU_K = DYN_betabar*DYN_OM*((DYN_RK-DYN_R)*omeg(+1) + rk(+1)*DYN_RK - rd*DYN_R);

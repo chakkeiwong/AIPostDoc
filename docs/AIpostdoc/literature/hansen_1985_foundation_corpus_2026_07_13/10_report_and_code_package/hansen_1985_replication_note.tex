@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\definecolor{ink}{HTML}{1E2A32}
+\definecolor{rust}{HTML}{A54A2A}
+\definecolor{paper}{HTML}{F5F0E6}
+\definecolor{sage}{HTML}{DCE8DF}
+\definecolor{slate}{HTML}{52616B}
+\color{ink}
+
+\newcommand{\paperk}{k^{\mathrm{paper}}}
+\newcommand{\codek}{k^{\mathrm{code}}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bestrecon}{\textsf{Best Available Reconstruction}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.25em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=0.25em,topsep=0.25em}
+\captionsetup{font=small,labelfont=bf}
+
+\title{\vspace{-2em}\textbf{Which Capital Stock?}\\[0.35em]
+\large A source-led reconstruction of Hansen's indivisible-labor experiment}
+\author{DynareMCP Audit-Replicate fresh-paper pilot}
+\date{13 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\colorbox{paper}{\parbox{0.91\textwidth}{
+\textbf{Bottom line.} Hansen's production function uses beginning-of-period
+capital, $k_t$.  The pinned public Dynare replication stores the newly chosen
+end-of-period stock as current \texttt{k}; production uses \texttt{k(-1)}.
+When the same simulated paths are measured with production-period capital, the
+mean output--capital correlations are $0.0607$ and $0.0573$, close to Hansen's
+$0.06$ and $0.05$.  Measuring current output against newly chosen capital gives
+$0.3583$ and $0.3587$.  An independent source-derived first-order solution and
+a generated-copy Dynare 5 execution agree to floating-point precision.  This
+is strong same-source-object support for a timing explanation, but it is
+\emph{not an exact replication} of Hansen's 1985 finite-neighborhood solution
+method or original simulation protocol.
+}}
+\end{center}
+
+\section{The question}
+
+Gary Hansen's 1985 paper asks how much aggregate employment can fluctuate when
+individual labor is indivisible: a person either works a fixed shift or does
+not work.  Its artificial-economy Table~1 reports a strikingly small
+contemporaneous correlation between output and capital, $0.06$ in the divisible
+economy and $0.05$ in the indivisible economy.  A compact public Dynare model
+implements the core equilibrium and calibration, yet its reporting code
+selects a capital series whose contemporaneous output correlation is strongly
+positive.
+
+That discrepancy admits several explanations.  The code might use a different
+capital date, the modern first-order solution might differ from Hansen's
+Kydland--Prescott approximation, the technology law or simulation protocol
+might differ, or the published table might contain an error.  Source timing
+provides a discriminating first test because it changes one measurement while
+holding the equilibrium paths, shocks, sample length, and filter fixed.
+
+\section{The economic mechanism}
+
+\subsection{A common production and saving problem}
+
+Hansen's equation order begins with production, resource allocation, capital
+accumulation, and technology:
+\begin{align}
+ y_t &= \lambda_t k_t^{\theta} h_t^{1-\theta}, \label{eq:production}\\
+ c_t+i_t &= y_t, \label{eq:resource}\\
+ k_{t+1} &= (1-\delta)k_t+i_t. \label{eq:capital}
+\end{align}
+The state entering production at date $t$ is therefore $k_t$; $k_{t+1}$ is
+chosen after current production.  Both labor economies share the Euler
+condition
+\begin{equation}
+ \frac{1}{c_t}=\beta E_t\!\left[
+ \frac{r_{t+1}+1-\delta}{c_{t+1}}\right],
+ \qquad r_t=\theta\frac{y_t}{k_t}.
+ \label{eq:euler}
+\end{equation}
+These equations follow Hansen (1985, equations 1--8 and pp.~313--315); local
+algebra in the corpus derivation note makes the compressed first-order
+conditions explicit.  Hansen's quarterly calibration sets
+$\beta=0.99$, $\delta=0.025$, $\theta=0.36$, $A=2$, technology persistence
+$\gamma=0.95$, innovation standard deviation $0.00712$, and rounded fixed
+work hours $h_0=0.53$ (Section~4, pp.~319--320).  The paper states a positive
+level technology AR(1), whereas the executable witness uses a centered
+Gaussian log AR(1); common persistence and innovation scale do not make those
+stochastic laws identical.
+
+\subsection{Divisible hours versus work lotteries}
+
+In the conventional economy, period utility is
+\begin{equation}
+ u(c_t,1-h_t)=\log c_t+A\log(1-h_t),
+\end{equation}
+and the intratemporal condition is
+\begin{equation}
+ (1-\theta)\frac{y_t}{h_t}=\frac{A c_t}{1-h_t}.
+ \label{eq:divlabor}
+\end{equation}
+Hours move on the intensive margin.
+
+In the indivisible economy, a household works fixed hours $h_0$ with
+probability $\alpha_t$ and otherwise does not work.  Complete insurance
+equalizes consumption across employment outcomes.  With a continuum of
+households, aggregate hours satisfy $h_t=\alpha_t h_0$.  Substituting this into
+expected utility gives Hansen's central aggregation result:
+\begin{align}
+ \alpha_t\!\left(\log c_t+A\log(1-h_0)\right)
+ +(1-\alpha_t)\log c_t
+ &=\log c_t-Bh_t+\text{constant},\\
+ B&=-\frac{A\log(1-h_0)}{h_0}>0. \label{eq:B}
+\end{align}
+Hence the aggregate labor condition becomes
+\begin{equation}
+ (1-\theta)\frac{y_t}{h_t}=Bc_t. \label{eq:indlabor}
+\end{equation}
+Aggregate utility is linear in hours even though individual preferences have
+ordinary curvature.  Employment can respond strongly because lotteries
+convexify the fixed work choice and insurance removes consumption risk; the
+mechanism is not an assertion that each person's intensive-margin labor supply
+is infinitely elastic.  Hansen's Appendix makes clear that observability,
+enforceability, and actuarially fair insurance support this reduction.
+
+\section{Paper-to-code timing}
+
+The pinned third-party model writes the goods and capital equations as
+\begin{align}
+ c_t &= y_t+(1-\delta)\codek_{t-1}-\codek_t,\\
+ \codek_t&=(1-\delta)\codek_{t-1}+i_t,
+\end{align}
+while its production function uses \texttt{k(-1)}.  Comparing these expressions
+with equations~\eqref{eq:production}--\eqref{eq:capital} yields the exact index
+map
+\begin{equation}
+ \underbrace{\codek_{t-1}}_{\texttt{k(-1)}}
+ =\underbrace{\paperk_t}_{\text{used in }y_t},
+ \qquad
+ \underbrace{\codek_t}_{\texttt{current k}}
+ =\underbrace{\paperk_{t+1}}_{\text{chosen after }y_t}.
+ \label{eq:timemap}
+\end{equation}
+
+The public helper selects current \texttt{k}.  It therefore computes a
+correlation of $y_t$ with $\paperk_{t+1}$, not the correlation of $y_t$ with the
+capital stock $\paperk_t$ used to produce it.  This is not a minor naming
+choice: investment responds contemporaneously to technology, so newly chosen
+capital contains information about the same shock moving current output.
+
+\section{Reconstruction design}
+
+The evidence ladder deliberately separates sources, an independent solution,
+and execution of the pinned source object.
+
+\begin{enumerate}
+  \item \textbf{Source layer.}  Hansen's Sections 2--6, Appendix, Table~1, and
+  reproduction-critical footnotes determine equations, timing, calibration,
+  approximation claims, and measurement protocol.  The third-party model is a
+  code witness, not author code or a mathematical oracle.
+  \item \textbf{Independent first-order layer.}  A Python implementation
+  derives the policy from the source equations without importing Dynare output.
+  Analytic, linear-equilibrium, finite-difference, HP-filter, initialization,
+  count, pairing, and deterministic-rerun checks must pass before inference.
+  \item \textbf{Same-source-object layer.}  Generated copies of the pinned
+  \texttt{.mod} file preserve its equations and calibration, change only the
+  declared labor-branch macro, and replace its stochastic reporting tail with
+  fixed-shock exports.  Dynare 5 solves both branches and runs the exact shock
+  arrays used by the independent implementation.
+  \item \textbf{Common measurement layer.}  Every 115-quarter series is logged,
+  HP filtered at 1600, and measured with identical code outside the source
+  model.  Paper-timed and code-timed capital use the same path with the exact
+  one-period index shift in equation~\eqref{eq:timemap}.
+\end{enumerate}
+
+The primary experiment uses five fixed seed batches, 100 paired replications
+per batch, printed $h_0=0.53$, steady-state initialization, and no discarded
+burn-in.  Hansen's printed correlation and across-replication dispersion define
+an approximate compatibility band $I_e$ for each economy $e$, including table
+rounding.  For batch $b$, the preregistered comparison is
+\begin{equation}
+ D_{e,b}=\dist(\bar\rho^{\,\mathrm{paper}}_{e,b},I_e)
+          -\dist(\bar\rho^{\,\mathrm{code}}_{e,b},I_e).
+ \label{eq:D}
+\end{equation}
+Negative $D$ favors paper timing.  Uncertainty uses 9,999 fixed-seed paired
+bootstrap draws; pooled resampling is stratified within batches and gives each
+batch weight $1/5$.  The compatibility band is not a confidence interval for a
+structural parameter, and non-capital moment closeness cannot promote a result.
+
+\section{Results}
+
+\begin{table}[H]
+\centering
+\caption{Capital timing under identical Dynare 5 paths and measurement}
+\label{tab:timing}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}l c >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+\toprule
+Economy & Hansen & \shortstack{Paper-timed\\mean [95\% CI]} & \shortstack{Code-timed\\mean [95\% CI]} & \shortstack{$D$\\ $[95\%\ \mathrm{CI}]$}\\
+\midrule
+Divisible
+ & 0.06
+ & \shortstack{0.0607\\ $[0.0551, 0.0664]$}
+ & \shortstack{0.3583\\ $[0.3549, 0.3616]$}
+ & \shortstack{$-0.2794$\\ $[-0.2827, -0.2761]$}\\
+Indivisible
+ & 0.05
+ & \shortstack{0.0573\\ $[0.0517, 0.0627]$}
+ & \shortstack{0.3587\\ $[0.3555, 0.3619]$}
+ & \shortstack{$-0.2898$\\ $[-0.2930, -0.2866]$}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All five $D$ values are negative in both labor branches, and both pooled upper
+confidence limits for $D$ are below zero.  Both paper-timed confidence
+intervals intersect their preregistered Hansen compatibility bands.  The
+independent classifier returns \texttt{STRONG\_SUPPORT}; the same-source-object
+classifier returns \texttt{SAME\_OBJECT\_SUPPORT}.
+
+The two capital measures are adjacent 115-quarter windows of the same
+underlying 116-point capital path, not different model paths.  Their filtered
+volatility is nearly, but not exactly, unchanged because the retained endpoint
+and HP trend differ: pooled paper/code standard deviations are
+$0.35284/0.35330$ divisible and $0.46511/0.46574$ indivisible; the largest
+paired per-replication differences are $0.0236$ and $0.0304$.  The paper-timed
+values compare with Hansen's $0.36$ and $0.47$.  Other pooled moments are also
+close: output standard deviations are $1.3341$ and $1.7393$ versus $1.35$ and
+$1.76$, while hours standard deviations are $0.6864$ and $1.3247$ versus
+$0.70$ and $1.35$.  These comparisons help rule out a gross implementation
+mismatch but remain explanatory, not promotion criteria.
+
+\section{Numerical validity before interpretation}
+
+The scientific ranking is read only after the following veto diagnostics pass:
+
+\begin{table}[ht]
+\centering
+\caption{Selected validity checks for the canonical same-object run}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xr}
+\toprule
+Check & Evidence & Status\\
+\midrule
+Source and comparator provenance
+ & pinned paper/model/helper; reviewed Phase 3 and exact Phase 4 implementation hashes
+ & pass\\
+Dynare determinacy
+ & two unstable roots for two forward variables in both branches; rank check succeeds
+ & pass\\
+Steady-state parity
+ & maximum absolute difference $3.55\times10^{-15}$
+ & pass\\
+Fixed-path parity with independent solution
+ & maximum absolute difference $2.29\times10^{-14}$
+ & pass\\
+Capital index identity
+ & maximum shift discrepancy exactly zero
+ & pass\\
+HP measurement
+ & maximum normal-equation residual $1.01\times10^{-12}$; Octave/Python cycle gap $1.17\times10^{-13}$
+ & pass\\
+Counts and uncertainty
+ & 1,000 primary rows; ten negative batch contrasts; paired stratified bootstrap
+ & pass\\
+Repeatability
+ & two fresh executions match on 9/9 core payloads; 13/13 final manifest artifacts verify
+ & pass\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The pinned helper itself fails on this Debian Dynare 5 installation before
+reading the generated binary because its version comparison treats the local
+version string as incompatible.  Direct \texttt{simult\_} paths, independent HP
+filtering, and all timing evidence remain valid.  The plan classified helper
+readback as explanatory, so this localized runtime incompatibility neither
+rejects nor promotes the scientific result.
+
+\section{Scientific interpretation}
+
+The strongest current explanation is the exact source/code index map in
+equation~\eqref{eq:timemap}.  Production-period capital reproduces Hansen's
+near-zero correlations in every fixed batch and both implementations; current
+end-of-period capital produces a correlation near $0.36$.  This is a bold and
+falsifiable reconstruction: a source-faithful implementation of Hansen's
+original approximation that fails to show the same timing improvement would
+overturn it.
+
+Remaining explanations are ranked as follows.
+
+\begin{enumerate}
+  \item \textbf{Capital timing mismatch: strongly supported.}  It has direct
+  equation support, exact path-index support, and repeated numerical evidence.
+  \item \textbf{Solution-method difference: unresolved exactness boundary.}
+  Hansen describes a finite-neighborhood quadratic approximation following
+  Kydland and Prescott; modern first-order perturbation linearizes equilibrium
+  conditions locally.  Agreement between Python and Dynare 5 does not recover
+  the 1985 algorithm.
+  \item \textbf{Original seed, initialization, or filtering details: residual
+  uncertainty.}  The paper does not print its random stream or initialization.
+  A 200-quarter burn-in sensitivity changes pooled means only modestly and does
+  not reverse timing, but it cannot identify the original protocol.
+  \item \textbf{Technology-law difference: exactness boundary.}  Hansen prints
+  a positive level AR(1); the code uses a centered Gaussian log AR(1).  They are
+  locally related at first order, not identical stochastic laws.
+  \item \textbf{Paper error: possible but not established.}  The reported
+  correlations are internally coherent with the paper's production timing.
+  Current evidence does not justify calling Hansen's table erroneous.
+\end{enumerate}
+
+Two smaller discrepancies do not drive the result.  Printed $h_0=0.53$ leaves
+a steady-hours gap of about $0.00122$; the exact equal-hours root is
+$0.53432417$, and using it changes no first-order moment materially.  The code's
+comments reverse the economic names of wage and rental equations, but the
+equations themselves are correct.
+
+\section{Reproducing the package}
+
+The accompanying package manifest identifies every source, implementation,
+canonical run, report artifact, and review record by repository-relative path
+and SHA-256.  From the repository root, the smallest readback is:
+\begin{verbatim}
+PYTHONDONTWRITEBYTECODE=1 python3 \
+  docs/AIpostdoc/literature/\
+hansen_1985_foundation_corpus_2026_07_13/\
+10_report_and_code_package/verify_hansen_pilot_package.py --check
+\end{verbatim}
+
+The verifier checks the nine-row source corpus, all Phase 3 and Phase 4
+run-manifest artifacts, implementation hashes, numerical verdicts, ten batch
+signs, package paths and hashes, and reader-facing PDF-text anchors.  Exact
+CPU-only test and rerun commands, environment details, fixed seeds, and output
+locations appear in the package README and canonical run manifests.  GPU
+devices must be intentionally hidden with \texttt{CUDA\_VISIBLE\_DEVICES=-1}
+for the scientific scripts.
+
+\section{Verdict and limits}
+
+\begin{center}
+\colorbox{sage}{\parbox{0.91\textwidth}{
+\textbf{Verdict: \bestrecon{} with \texttt{SAME\_OBJECT\_SUPPORT}.}
+The reviewed evidence strongly supports a one-period capital-index explanation
+for the public code/paper correlation discrepancy.  The package reconstructs
+Hansen's Table~1 mechanism and moments under a modern first-order method using
+both an independent derivation and the pinned source object.  It is not an
+exact replication: Hansen's original finite-neighborhood algorithm, random
+stream, initialization, and author runtime remain unrecovered.  It does not
+establish a paper or code error as final truth, universal paper-replication
+capability, product readiness, or publication acceptance.
+}}
+\end{center}
+
+\section*{Source and evidence guide}
+
+The primary mathematical and tabular source is G.~D. Hansen, ``Indivisible
+Labor and the Business Cycle,'' \emph{Journal of Monetary Economics} 16(3),
+1985, pp.~309--327.  The lottery foundation is bounded by R.~Rogerson,
+``Indivisible Labor, Lotteries and Equilibrium,'' 1988.  The approximation
+boundary is checked against F.~Kydland and E.~Prescott, ``Time to Build and
+Aggregate Fluctuations,'' 1982; the measurement objective is checked against
+the Hodrick--Prescott working-paper study copy.  The public code witness is
+Johannes Pfeifer's pinned \texttt{DSGE\_mod} Hansen file and helper.  Exact
+identifiers, retrieval URLs, hashes, reading notes, equation inventories,
+derivations, code alignment, raw results, and review records are enumerated in
+\texttt{package\_manifest.json} and the durable corpus manifest.
+
+\end{document}

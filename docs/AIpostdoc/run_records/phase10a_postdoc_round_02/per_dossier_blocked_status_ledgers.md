@@ -1,0 +1,20 @@
+# Per-Dossier Blocked-Status Ledgers
+
+Date: 2026-05-16T22:11:09+05:00
+Status: response to Claude Phase 10a Round 1 veto.
+
+| Dossier | Status | Integration | Admitted local subclaims/evidence | Remaining blocker |
+| --- | --- | --- | --- | --- |
+| `model_atlas` | `blocked_pending_derivation` | `blocked_docket_only` | partial branch-conditioned atlas; branch inventory; variable coverage snapshot | full block-by-block original model exposition; complete equation inventory linked to source witnesses; primitive derivations for household, real-side, and banking blocks; state-space closure and calibration/status map |
+| `notation_timing_measurement` | `blocked_pending_evidence` | `blocked_docket_only` | typed hypothesis tree for beta/gamma, effective capital, habit-growth, C.75, C.77, C.80, data semantics | page-level witnesses for every consequential symbol; complete global state/jump/control/observable typing; units and scaling dictionary for Appendix A observables; source-backed timing map for all leads/lags |
+| `household_c52_c57` | `blocked_pending_derivation_with_admitted_local_subclaims` | `blocked_docket_only` | C.56 YAML mapping under portfolio-adjustment-cost mapping; C.57 non-equivalence of h*gamma and h/gamma | primitive utility and budget constraint; Euler equation derivation for consumption and deposits; complete portfolio adjustment-cost FOCs; habit-growth timing and page-crop witness packet |
+| `real_side_c58_c68` | `blocked_pending_derivation` | `blocked_docket_only` | diagnostic branches show feasible source-parity frontiers up to a 75-equation source-backed branch | investment adjustment-cost primitive; capital accumulation and utilization derivation; Calvo price/wage Phillips curve derivations; resource-constraint normalization proof |
+| `banking_c71_c75_c76_c77` | `blocked_pending_derivation_with_admitted_local_subclaims` | `blocked_docket_only` | C.75 negative SDF sign world; C.76 leading-factor extraction artifact; C.77 bank-held vs aggregate non-equivalence | C.71 page-image review and incentive-constraint derivation; full term-by-term C.76 old-banker net-worth derivation; lagged asset/return timing audit; C.77 source/runtime explanation |
+| `policy_qe_obc_c80` | `blocked_pending_runtime_evidence_with_admitted_math_subclaims` | `blocked_docket_only` | max rule equivalence with complementarity inequalities plus product-zero; product-zero alone is insufficient | typed OBC metadata carried by DynareMCP; runtime validation in pydsge or approved equivalent; full policy/QE closure beyond C.80; likelihood/state-space implications of binding regimes |
+| `measurement_data_likelihood` | `blocked_pending_evidence_with_admitted_final_csv_subclaim` | `blocked_docket_only` | final CSV hash, row count, column list, date endpoints, and no blank cells | raw-source transform parity; source/vintage/date provenance; missing-data policy; measurement covariance and observable ordering tied to solved model states |
+| `dynare_candidate_portfolio` | `admitted_for_diagnostic_portfolio_only` | `full_chapter_input` | 17 branch reports and 14 diagnostic .mod files documented as branch microscopes | steady-state and determinacy promotion tests; OBC inequality semantics in runtime diagnostics; closed branch with model/data/state-space gates |
+| `tfp_likelihood_readiness` | `blocked_pending_model_and_data_gates` | `blocked_docket_only` | readiness contract structure; no production readiness | closed model transition system; state and shock ordering; observation matrix and measurement covariance; reference likelihood/filter target |
+| `tool_design_lessons` | `admitted_for_tool_design` | `full_chapter_input` | post-doc behavior, model-tree search, witness discipline, and thesis-governance lessons | implementation plans for all proposed MCP capabilities; benchmarks showing future agents satisfy the behavior automatically |
+
+Each blocked status is a post-research classification: the current pass built evidence objects,
+branch trees, local propositions, or derivation ledgers before preserving the block as review debt.

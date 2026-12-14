@@ -1,0 +1,358 @@
+--- v81/source/parts_ii_iii_causal_reader_route.tex
++++ v84/source/parts_ii_iii_causal_reader_route.tex
+@@ -292,9 +292,31 @@
+ 
+ Here $V_{t+1}(n)$ is the maximized future value conditional on aggregate
+ states and prices. The bank's only individual predetermined state is its own
+-net worth. Homogeneous funding, diversion, and payoff equations imply
+-$V_{t+1}(cn)=cV_{t+1}(n)$ for $c>0$, when the finite optimum exists. Hence
+-$V_{t+1}(n)=nV_{n,t+1}$ and $V_{n,t+1}$ is independent of the bank's scale.
++net worth. Work on the branch with positive net worth and a finite optimum.
++To understand the scaling argument, imagine two otherwise identical banks,
++one with net worth $n$ and the other with $cn$, where $c>0$. Every feasible
++sequence of assets and deposits for the first bank can be multiplied by $c$:
++the funding identity, future net worth, diversion payoff, and eventual payout
++all grow in the same proportion. The larger bank can therefore earn at least
++$c$ times the smaller bank's optimum. Conversely, dividing any feasible
++policy of the larger bank by $c$ gives a feasible policy for the smaller one.
++The two comparisons give
++\[
++V_{t+1}(cn)\geq cV_{t+1}(n),\qquad
++V_{t+1}(n)\geq\frac{V_{t+1}(cn)}{c},\qquad
++V_{t+1}(cn)=cV_{t+1}(n).
++\]
++Prices and aggregate states are held fixed in this comparison; scaling one
++small bank does not scale the economy. Choose one unit of net worth as the
++reference. Since net worth is the only individual state, the equality implies
++\[
++V_{t+1}(n)=nV_{t+1}(1),\qquad
++V_{n,t+1}\equiv\frac{\partial V_{t+1}(n)}{\partial n}
++=V_{t+1}(1),\qquad V_{t+1}(n)=nV_{n,t+1}.
++\]
++The subscript $n$ thus denotes the marginal value of internal funds after
++future portfolios have been chosen optimally. It is independent of the
++individual bank's scale, although it can change with the aggregate state.
+ This property of the optimized value, not homogeneity in several unoptimized
+ positions, permits the recursion below. Differentiate its continuation payout
+ with respect to $n_{t+1}$ and define
+@@ -321,7 +343,17 @@
+ \end{equation}
+ The two factors perform different jobs.  $\Lambda$ asks how valuable future
+ resources are to the household; $\Omega$ asks how valuable one of those
+-resources is when it arrives as bank net worth.
++resources is when it arrives as bank net worth. The previous scaling result
++also shows why this marginal weight can value the entire payout. Substituting
++$V_{t+1}=n_{t+1}V_{n,t+1}$ into the exit-or-continuation payment gives
++\[
++(1-\sigma)n_{t+1}+\sigma V_{t+1}
++=\bigl[(1-\sigma)+\sigma V_{n,t+1}\bigr]n_{t+1}
++=\Omega_{t+1}n_{t+1}.
++\]
++The augmented discount factor therefore values the recursive payout:
++multiplying by $\Lambda_{t,t+1}$ and taking the
++conditional expectation now values the whole future net worth.
+ 
+ The collected balance sheet tells us what happens when one position is made
+ one unit larger.  This is the bridge from accounting to optimization.  Hold
+@@ -409,8 +441,14 @@
+ longer follow.  The linear expression is therefore a substantive consequence
+ of the bank's cost and return assumptions.
+ 
+-The banker maximizes this value subject to the promise made to depositors:
+-$V_t-\theta\mathcal A^k_t-\Delta\theta\mathcal A^b_t\geq0$.  Attach a
++In the linear expression, $V_t$ is the value of a proposed current portfolio
++with future choices already optimized. The banker must still choose today's
++$\mathcal A^k_t$ and $\mathcal A^b_t$; current net worth is given, and deposits
++are determined by the funding identity. These holdings are nonnegative. We
++consider the deposit-borrowing branch $d_t>0$, so a lower bound of zero on
++deposits does not add a binding condition. The banker maximizes this value
++subject to the promise made to depositors:
++$V_t-\theta\mathcal A^k_t-\Delta\theta\mathcal A^b_t\geq0$. Attach a
+ nonnegative multiplier $\lambda_t$ to that surplus:
+ \begin{equation}
+ \mathcal L_t
+@@ -433,9 +471,19 @@
+ room and its shadow price is zero, or the promise binds and its shadow price
+ may be positive.
+ 
+-Assume positive holdings of both assets, so the following portfolio
+-conditions are interior. A nonnegative holding at zero instead requires the
+-corresponding one-sided inequality. Now differentiate one market value at a time.  Since
++For a nonnegative position, only an increase is feasible at zero. Thus,
++for either asset $a\in\{k,b\}$, the additional optimality conditions are
++\[
++\mathcal A^a_t\geq0,\qquad
++\frac{\partial\mathcal L_t}{\partial\mathcal A^a_t}\leq0,\qquad
++\mathcal A^a_t\frac{\partial\mathcal L_t}{\partial\mathcal A^a_t}=0.
++\]
++If the position is positive, both a small purchase and a small sale are
++possible, so the derivative must be zero. If the position is zero, the
++marginal gain after allowing for the incentive constraint cannot be positive.
++This repeats Chapter 1's saving-corner logic with asset holdings as the choice.
++Assume positive holdings of both assets for the following equalities. Now
++differentiate one market value at a time. Since
+ $\partial V_t/\partial\mathcal A^k_t=\nu^k_t$, the private-claim derivative is
+ \begin{align}
+ \frac{\partial\mathcal L_t}{\partial\mathcal A^k_t}
+@@ -467,8 +515,22 @@
+ $\lambda_t=1$.  The required discounted excess values are $0.20/2=0.10$ for
+ private claims and $0.5(0.20)/2=0.05$ for bonds.  The bond wedge is half as
+ large because one dollar of bonds consumes half as much diversion-sensitive
+-capacity.  These numbers are not a calibration; they are a check that the
+-derivative and the economic interpretation tell the same story.
++capacity. These are discounted marginal values, not ten-percent and
++five-percent expected net returns. The distinction follows from the covariance
++identity. If the required moments exist, for either asset $a\in\{k,b\}$,
++\[
++\nu^a_t
++=E_t[\widetilde\Lambda_{t,t+1}]\,
++ E_t[R^a_{t+1}-R_{t+1}]
+++\operatorname{Cov}_t\!\left(\widetilde\Lambda_{t,t+1},
++ R^a_{t+1}-R_{t+1}\right).
++\]
++Here $\operatorname{Cov}_t$ is covariance conditional on today's information.
++A payoff that arrives when bank funds are especially valuable receives more
++weight. One cannot recover an ordinary expected return from $\nu^a_t$ without
++also knowing that weighting. The numbers are teaching arithmetic, not a
++calibration; they check that the derivative and the economic interpretation
++tell the same story.
+ 
+ The two Kuhn--Tucker cases now read cleanly.  If the constraint is slack,
+ complementary slackness gives $\lambda_t=0$, and both discounted excess-return
+@@ -488,7 +550,7 @@
+ \gentleaside{The spread follows from two effects of an additional asset: it
+ earns an excess payoff and makes the depositor promise harder to keep.}
+ 
+-\par\noindent\begin{minipage}{\textwidth}
++\par\medskip\noindent\begin{minipage}{\textwidth}
+ \section{Turn the constraint into carrying capacity}
+ % BGS-VISUAL-P023 (D028)
+ \BGSVisualPlacement{P023}
+@@ -499,8 +561,16 @@
+ \[
+ V_t=\nu^k_t(Q_ts_t+\Delta q_tb_t)+\eta_tn_t.
+ \]
+-When the promise-keeping condition binds, set this equal to the diversion
+-value $\theta(Q_ts_t+\Delta q_tb_t)$ and collect adjusted assets:
++\Needspace{8\baselineskip}
++The incentive surplus is the value of staying less the diversion payoff.
++Substitute the preceding expression before dividing anything:
++\begin{align*}
++V_t-\theta(Q_ts_t+\Delta q_tb_t)
++&=\eta_tn_t-(\theta-\nu^k_t)(Q_ts_t+\Delta q_tb_t)\geq0,\\
++(\theta-\nu^k_t)(Q_ts_t+\Delta q_tb_t)&\leq\eta_tn_t.
++\end{align*}
++If $\theta-\nu^k_t>0$, division preserves the inequality. A binding promise
++sets the surplus to zero and therefore gives
+ \begin{equation}
+ Q_ts_t+\Delta q_tb_t
+ =\frac{\eta_t}{\theta-\nu^k_t}n_t
+@@ -519,8 +589,15 @@
+ It does not then establish finite total holdings by itself.
+ 
+ We can now finish the recursion that introduced $\Omega$. In the binding,
+-interior case, substitute adjusted assets $\phi_t n_t$ into bank value and
+-differentiate the optimized value with respect to net worth:
++interior case, substitute adjusted assets $\phi_t n_t$ into bank value:
++\[
++V_t(n_t)=\bigl(\eta_t+\nu^k_t\phi_t\bigr)n_t.
++\]
++This is now the value after today's holdings have also been optimized.
++Holding aggregate prices and the coefficients fixed, one more unit of net
++worth permits $\phi_t$ more units of adjusted assets. Its marginal value is
++therefore larger than the fixed-portfolio contribution $\eta_t$ by
++$\nu^k_t\phi_t$. Differentiating gives
+ \begin{align}
+ V_{n,t}
+ &=\eta_t+\nu^k_t\phi_t
+@@ -587,7 +664,16 @@
+ B_t=B^p_t+B^h_t+B^g_t.
+ \label{eq:reader-p23-asset-clearing}
+ \end{equation}
+-The aggregate private-bank capacity condition is
++To pass from one bank to the banking system, let $j$ index banks and define
++\[
++S^p_t=\sum_j s_{j,t},\qquad B^p_t=\sum_j b_{j,t},\qquad
++N_t=\sum_j n_{j,t}.
++\]
++Thus $N_t$ is total bank net worth, whereas $n_{j,t}$ belongs to one bank.
++GK2013 section 2.2.3 uses common prices and common adjusted leverage $\phi_t$:
++the coefficients determining $\phi_t$ depend on the aggregate state, not on
++an individual bank's scale. Sum each bank's capacity inequality. Common
++prices and $\phi_t$ can be taken outside the sums, giving
+ \begin{equation}
+ Q_tS^p_t+\Delta q_tB^p_t\leq\phi_tN_t.
+ \label{eq:reader-p23-aggregate-capacity}
+@@ -649,7 +735,15 @@
+ \end{center}
+ 
+ The diagram holds prices fixed for one instant, making the released balance-sheet
+-capacity visible.  The next step allows equilibrium prices to respond.
++capacity visible. The next step allows equilibrium prices to respond. This
++is a different comparison from the small market in Chapters 1 and 3. There,
++with supply 120 and bank capacity 80, a purchase of 20 reduced household
++holdings from 40 to 20 while banks still held 80: the spread and household
++portfolio had already adjusted. Here the selling banks initially reduce their
++assets and deposits at unchanged prices. Both comparisons obey market clearing;
++one describes the immediate accounting change and the other a completed
++portfolio adjustment. The fact that a purchase releases capacity does not by
++itself tell us which private holder sells in the final equilibrium.
+ 
+ Fixing prices for the arithmetic isolates the capacity released by the purchase.
+ Once equilibrium prices can respond, the economically active case is a binding
+@@ -678,15 +772,47 @@
+ 
+ To see the second condition, suppose households pay a quadratic cost for
+ moving direct holdings away from normal levels $\bar S^h$ and $\bar B^h$.
+-In the source cost region $S_t^h\geq\bar S^h$, $B_t^h\geq\bar B^h$, the
+-real costs are $Q_t\kappa(S_t^h-\bar S^h)^2/2$ and
+-$q_t\kappa(B_t^h-\bar B^h)^2/2$. Differentiating the household budget gives
++These normal holdings are the amounts that can be managed without the
++additional cost. In the source cost region $S_t^h\geq\bar S^h$,
++$B_t^h\geq\bar B^h$, the real costs are
++$Q_t\kappa(S_t^h-\bar S^h)^2/2$ and
++$q_t\kappa(B_t^h-\bar B^h)^2/2$, with $\kappa>0$. This is the holding-cost
++assumption in GK2013 section 2.4. We use the interior of that region for the
++following equalities.
++
++Return to the household saving perturbation at the beginning of the chapter.
++An extra physical capital claim now costs its purchase price plus the marginal
++holding cost. Holding $Q_t$ fixed while differentiating,
++\[
++\frac{\partial}{\partial S_t^h}
++\left[Q_tS_t^h+\frac{Q_t\kappa}{2}(S_t^h-\bar S^h)^2\right]
++=Q_t\bigl[1+\kappa(S_t^h-\bar S^h)\bigr].
++\]
++The same extra claim pays $Q_tR^k_{t+1}$ goods next period. Compare the utility
++lost today with the discounted utility gained tomorrow:
++\[
++u_C(C_t)Q_t\bigl[1+\kappa(S_t^h-\bar S^h)\bigr]
++=\beta E_t\!\left[u_C(C_{t+1})Q_tR^k_{t+1}\right].
++\]
++Current $Q_t$ is known at date $t$. Divide by the positive quantity
++$u_C(C_t)Q_t$ and use the household discount factor already defined. The
++capital-claim condition and the safe-deposit condition become
+ \[
+ 1+\kappa(S_t^h-\bar S^h)=E_t[\Lambda_{t,t+1}R^k_{t+1}],
+ \qquad 1=E_t[\Lambda_{t,t+1}R_{t+1}].
+ \]
+-Subtract the deposit FOC and repeat the calculation for bonds. The interior
+-conditions are therefore
++Subtracting the deposit condition removes the one unit of purchase cost that
++both assets share:
++\[
++\kappa(S_t^h-\bar S^h)
++=E_t[\Lambda_{t,t+1}R^k_{t+1}]
++ -E_t[\Lambda_{t,t+1}R_{t+1}]
++=E_t[\Lambda_{t,t+1}(R^k_{t+1}-R_{t+1})].
++\]
++For bonds the same calculation uses purchase price $q_t$, payoff
++$q_tR^b_{t+1}$ and marginal cost $q_t\kappa(B_t^h-\bar B^h)$; dividing by
++$q_t$ gives the corresponding bond equation. Dividing both equations by the
++positive curvature $\kappa$ gives
+ \begin{align}
+ S^h_t-\bar S^h
+ &=\frac{E_t\{\Lambda_{t,t+1}(R^k_{t+1}-R_{t+1})\}}{\kappa},\\
+@@ -694,11 +820,18 @@
+ &=\frac{E_t\{\Lambda_{t,t+1}(R^b_{t+1}-R_{t+1})\}}{\kappa}.
+ \label{eq:reader-p23-household-holdings}
+ \end{align}
+-The parameter $\kappa>0$ is transaction-cost curvature. As
+-$\kappa\rightarrow0$, even a tiny spread induces a large household portfolio
+-response, so equilibrium spreads are pushed toward zero.  As
+-$\kappa\rightarrow\infty$, household positions remain near their normal
+-levels and constrained banks remain the important marginal holder.
++The parameter $\kappa>0$ measures how rapidly marginal holding cost rises.
++At fixed discounted excess payoff, halving $\kappa$ doubles the extra
++holdings in these equations. This makes the limit concrete: as
++$\kappa\rightarrow0$, even a tiny wedge induces a large household portfolio
++response. With finite asset supplies, market clearing then requires the
++corresponding household-valued wedges to approach zero. At exactly zero
++holding cost, the frictionless FOC supplies that zero-wedge condition; the
++formula is not evaluated by dividing by zero. Conversely, for a bounded
++excess payoff, $\kappa\rightarrow\infty$ keeps household positions near
++their normal levels and leaves banks as the important marginal holder.
++Households use $\Lambda$, while banks use $\Lambda\Omega$: the two demand
++conditions value the same dated payoff with different marginal uses of funds.
+ 
+ The source model therefore requires two conditions for QE to change required
+ returns:
+@@ -719,6 +852,7 @@
+ required-return wedge into a price and then into the constant yield that prices
+ that stream.
+ 
++\par\medskip\noindent\begin{minipage}{\textwidth}
+ \section{From an excess return to an observed yield}
+ % BGS-VISUAL-P024 (D029)
+ \BGSVisualPlacement{P024}
+@@ -726,10 +860,22 @@
+ The model determines an expected excess return, whereas public discussion
+ usually reports the yield on a long bond.  The two quantities are related, but
+ they are not interchangeable.
++\end{minipage}\par\medskip
+ 
+ Consider a consol paying one unit of currency per period, with nominal
+ price $p_t=P_tq_t>0$. Its realized nominal return obeys
+-$R^{bn}_{t+1}=(1+p_{t+1})/p_t$. Following GK2013 section 2.5, let
++$R^{bn}_{t+1}=(1+p_{t+1})/p_t$. This nominal return is the real holding
++return with the goods-price conversion undone:
++\[
++R^{bn}_{t+1}
++=\frac{P_{t+1}}{P_t}R^b_{t+1}
++=\frac{P_{t+1}}{P_t}
++  \frac{1/P_{t+1}+q_{t+1}}{q_t}
++=\frac{1+P_{t+1}q_{t+1}}{P_tq_t}
++=\frac{1+p_{t+1}}{p_t}.
++\]
++Thus the nominal price and real price refer to the same claim and coupon.
++Following GK2013 section 2.5, let
+ $R^{bn*}_{t+j}>0$ denote the comparison nominal return without the market
+ friction, with the other ingredients of the comparison held fixed. Write
+ $R^{bn}_{t+j}=\Psi_{t+j}R^{bn*}_{t+j}$, defining $\Psi$ as a multiplicative
+@@ -766,10 +912,31 @@
+ \end{equation}
+ GK2013 equations 26--27 place the expectation in the denominator of each
+ product. That literal source expression is generally different from the
+-expectation of the reciprocal above. They agree under certainty, and to first
+-order around a deterministic path; the displayed formula here is the local
++expectation of the reciprocal above. The terms agree under certainty and
++to first order around a deterministic path; the displayed formula here is the local
+ pathwise-return derivation, not an assertion that the two stochastic expressions
+-are interchangeable.
++are interchangeable. The difference already appears with one uncertain
++denominator. If a positive gross return is $1$ or $2$, each with probability
++one half, then
++\[
++E[1/R]=\tfrac12(1)+\tfrac12(1/2)=\tfrac34,
++\qquad \frac{1}{E[R]}=\frac{1}{3/2}=\tfrac23.
++\]
++This is an arithmetic illustration of the order of operations, not a bond
++calibration. Around a fixed positive return $\bar R$, write
++$R=\bar R+\varepsilon x$, where $\varepsilon$ is a small perturbation and
++$x$ is a bounded random deviation. The first-order expansions give
++\[
++E[1/R]=\frac{1}{\bar R}
++ -\varepsilon\frac{E[x]}{\bar R^2}+O(\varepsilon^2),\qquad
++\frac{1}{E[R]}=\frac{1}{\bar R}
++ -\varepsilon\frac{E[x]}{\bar R^2}+O(\varepsilon^2).
++\]
++The nonlinear expressions differ, but their constant and linear terms agree.
++The same reasoning applies to each finite product of returns around a
++deterministic path. Extending that local comparison through an infinite sum
++also requires convergence conditions; the first-order observation is not an
++exact stochastic pricing formula.
+ 
+ The yield to maturity is the single constant positive net rate $i^b_t$ that prices the same
+ coupon stream:
+@@ -789,6 +956,11 @@
+ from 5 percent to 4 percent per coupon period. This yield summarizes today's
+ price of the whole coupon stream. The realized one-period holding return
+ still depends on tomorrow's resale price and need not equal that yield.
++For a buyer who pays 20 today and can sell for 25 after receiving next
++period's coupon, the realized gross holding return is $(1+25)/20=1.30$,
++a net return of 30 percent. The initial yield was 5 percent and the new
++yield is 4 percent. The extra realized gain comes from the increase in the resale
++price; a yield computed from today's price does not promise that gain.
+ 
+ To isolate the financing channel, compare two deterministic return paths
+ with the same frictionless path. If capacity relief lowers the positive

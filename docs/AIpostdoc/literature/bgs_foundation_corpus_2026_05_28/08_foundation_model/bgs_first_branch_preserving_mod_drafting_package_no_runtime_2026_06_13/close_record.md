@@ -1,0 +1,116 @@
+# Close Record
+
+Date: 2026-06-13
+
+## Objective
+
+```text
+BGS_FIRST_BRANCH_PRESERVING_MOD_DRAFTING_PACKAGE_NO_RUNTIME
+```
+
+## Verdict
+
+```text
+BGS_FIRST_BRANCH_PRESERVING_MOD_DRAFTING_PACKAGE_NO_RUNTIME_COMPLETE
+FIRST_BRANCH_PRESERVING_MOD_DRAFT_CREATED
+LOCAL_PASS_WITH_LIMITS_FOR_SOURCE_ROW_BRANCH_FIDELITY_ONLY
+NO_RUNTIME_STARTED
+NO_YAML_EDITED
+NO_BGS_CORRECTNESS_CLAIM
+```
+
+## Artifacts Created
+
+```text
+docs/plans/bgs_first_branch_preserving_mod_drafting_package_no_runtime_plan_2026_06_13.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/bgs_first_branch_preserving_l64a_l68a_eq8a_first_draft_no_run.mod
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/branch_sidecar.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/guard_sidecar.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/row_coverage_sidecar.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/cbl_unit_ledger.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/correctness_ladder_validation_roadmap.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/local_review.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/senior_pi_readout.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_first_branch_preserving_mod_drafting_package_no_runtime_2026_06_13/stop_handoff.md
+```
+
+## What Was Proven
+
+```text
+C0_AUTH_SCOPE_CHECKABLE_AND_LOCALLY_PASSING
+C1_SOURCE_ROW_BRANCH_FIDELITY_LOCALLY_PASSING_WITH_LIMITS
+FIXABLE_OMISSION_REPAIRED_YAML_L52_L54_BANK_FOC_ROWS
+```
+
+The package preserves active planning branches:
+
+```text
+L64-A_CODE_EULER_NEGATIVE_RD_LAG
+L68-A_BANK_HELD_KB_BB
+EQ8-A_BGS_SOURCE_YAML_FACTOR
+```
+
+and retained branches/comparators:
+
+```text
+L64-B_PRINTED_C75_POSITIVE_RD_LAG
+L64-C_C75_IDENTITY_TIMING_HAZARD
+L68-B_YAML_TOTAL_K_B
+EQ8-B_SW_PFEIFER_NO_FACTOR
+```
+
+It also preserves:
+
+```text
+CBL_EXECUTABLE_CONVENTION_FLAG
+OBC_ZLB_NO_RUN_GUARD
+QE_OBSERVABLE_MEASUREMENT_FLAG
+YAML_AS_TARGET_WITNESS_NOT_ORACLE
+RUNTIME_NO_RUN_BOUNDARY
+```
+
+## What Was Not Proven
+
+```text
+NO_PARSER_VALIDATION
+NO_SOLVER_VALIDATION
+NO_STEADY_STATE_OR_RESIDUAL_VALIDATION
+NO_ECONOMIC_BRANCH_STRESS_VALIDATION
+NO_OBC_ZLB_METHOD_VALIDATION
+NO_QE_MEASUREMENT_VALIDATION
+NO_LIKELIHOOD_OR_POSTERIOR_VALIDATION
+NO_EMPIRICAL_REPLICATION
+NO_EXECUTABLE_READINESS_CLAIM
+NO_RUNTIME_READINESS_CLAIM
+NO_BRANCH_TRUTH_CERTIFIED
+NO_SINGLETON_BGS_MODEL
+NO_CORRECTED_BGS_MODEL
+NO_BGS_CORRECTNESS_CLAIM
+```
+
+## Answer To The PI's Correctness Question
+
+We do not know whether the first `.mod` draft is correct in the scientific or executable sense.
+This package only makes correctness testable by turning the current BGS reconstruction hypothesis
+into a branch-preserving, guard-preserving draft. The future evidence ladder must now try to falsify
+it.
+
+## Next Frontier
+
+```text
+BGS_STATIC_SYNTAX_REVIEW_NO_RUNTIME
+```
+
+Entry condition: the PI authorizes a static review of the `.mod` text and sidecars.
+
+Still forbidden unless separately authorized:
+
+```text
+NO_DYNARE_RUN
+NO_PYDSGE_RUN
+NO_PARSER_RUN
+NO_SOLVER_RUN
+NO_LIKELIHOOD_OR_POSTERIOR
+NO_MCMC_OR_HMC
+NO_EMPIRICAL_CODE
+```

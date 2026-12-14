@@ -1,0 +1,124 @@
+--- recurrence_exec_v6/chapter_7_source_led_archive.tex
++++ recurrence_exec_v15/chapter_7_source_led_archive.tex
+@@ -179,10 +179,11 @@
+  -T_t+\Pi_t .
+ \label{eq:bgs-c2-budget-source-order}
+ \end{align}
+-Here $\Pi_t$ denotes profits transferred to the household, not gross inflation.
+-Gross inflation is written separately as the price-level ratio in the rest of
+-the chapter. This distinction matters because the same Greek letter is often
+-used in macro papers for profits and inflation in different contexts.
++In this budget equation, $\Pi_t$ denotes profits transferred to the household.
++The price-setting and asset-return equations below reuse the source symbol
++$\Pi_t$ for gross inflation, $P_t/P_{t-1}$; we restate that meaning when it
++first enters. The profit transfer in this budget is a quantity of goods,
++whereas gross inflation is a price ratio.
+ 
+ Let $\Lambda_t$ be the multiplier on the real budget constraint. The deposit
+ choice compares the current cost of an end-of-period deposit with its next
+@@ -490,7 +491,10 @@
+ markup (and associated gross/net-output ratio), not the level fixed cost.
+ 
+ A retailer resetting at $t$ keeps its price with probability $\zeta_p$ per
+-period. Write $P^*_t$ in nominal date-$t$ currency and
++period. Here and in the following price, wage and return equations,
++$\Pi_t=P_t/P_{t-1}$ is gross inflation and $\Pi$ its steady value. This use
++of $\Pi_t$ is distinct from the household profit transfer in
++\eqref{eq:bgs-c2-budget-source-order}. Write $P^*_t$ in nominal date-$t$ currency and
+ $\mathcal I_{t,s}=\prod_{h=1}^s(\Pi_{t+h-1}^{\iota_p}\Pi^{1-\iota_p})$.
+ With $m_{t,t+s}$ the real marginal-utility ratio, the reset problem is
+ \begin{equation}
+@@ -1186,7 +1190,6 @@
+ bond-pricing object or a fiscal coefficient. All three questions touch the
+ same bank balance-sheet capacity relation.
+ 
+-\pagebreak[4]
+ \section{BGS Policy, Lower Bound, QE, And Measurement}
+ % BGS-VISUAL-P174 (D184)
+ \BGSVisualPlacement{P174}
+--- recurrence_exec_v6/part_iv_candidate_and_evidence_archive.tex
++++ recurrence_exec_v15/part_iv_candidate_and_evidence_archive.tex
+@@ -445,10 +445,12 @@
+ \end{equation}
+ This difference then enters aggregate net worth through the new-bank component
+ and therefore changes the future tightness of the incentive constraint. If
+-market clearing implies that total assets equal bank plus household plus
+-central-bank holdings, the total-asset reading loads household and
+-central-bank portfolio composition into entrant net worth; the bank-held
+-reading does not.
++market clearing decomposes total assets into bank, household, and central-bank
++holdings, the total-asset transfer responds to their aggregate value; it does
++not respond separately to which nonbank holds an asset. The bank-held source
++transfer responds to bank holdings alone. Thus a fixed-total purchase that
++shifts an asset from banks to the central bank leaves the total-asset transfer
++unchanged but changes the bank-held transfer.
+ 
+ Compare wealth movements in absolute units and use $B-A$ consistently:
+ \begin{align*}
+@@ -1462,8 +1464,8 @@
+ -\lambda_{cbl}L^q_t,
+ \]
+ the old-bank cash-flow equation, the liquidity state process, the observable
+-mapping, and the liquidity shadow value. These are not five names for the same
+-scalar. They are five places where units, timing, and economic interpretation
++mapping, and the liquidity shadow value. These are six distinct relations
++whose units, timing, and economic interpretation
+ must agree.
+ 
+ This qualification belongs in the story for a specific reason. If the
+--- recurrence_exec_v6/part_iv_candidate_and_evidence_route.tex
++++ recurrence_exec_v15/part_iv_candidate_and_evidence_route.tex
+@@ -588,22 +588,15 @@
+ 
+ \input{release_2026_10_21/source/sme_scene_experiments}
+ 
+-\begin{enumerate}
+-\item Do pydsge and Dynare score the same fully declared restricted system, data, parameter point, and supplied regime path?
+-\item Do the public author-output objects reproduce the three headline
+-counterfactual numbers?
+-\item Do dispersed chains explore the same declared posterior distribution and mechanism-relevant functions?
+-\item Do the official lower-bound masks satisfy the exact regime inequalities of the structural model?
+-\end{enumerate}
+-
+-The observed outcomes are, respectively, `within the declared tolerance at one
+-matched point,' `yes,' `a live ridge remains rather than established posterior
+-convergence,' and `not under the current exact checks.'  Read them by target:
+-likelihood parity tests translation of the declared candidate; replay tests the
+-public object's headline; posterior geometry tests identification within that
+-candidate; and the regime test tests whether the path is an equilibrium path.
+-The results remain separate because a positive replay cannot validate a
+-candidate it never independently tested.
++The historical results answer those questions differently. The restricted
++candidate's two likelihood evaluations agree within the declared tolerance at
++one matched point. The stored author output reproduces the headline path.
++Posterior exploration leaves a live ridge, without established convergence.
++The restricted-B16 paths generated under the official masks do not receive
++exact acceptance from the tested regime selector. These last diagnostics
++concern the local B16 system, not the stored author arrays used for replay.
++A positive replay therefore cannot validate a candidate it never independently
++tested.
+ 
+ \section{Experiment One: Same Candidate, Two Likelihoods}
+ % BGS-VISUAL-P057 (D064)
+@@ -775,7 +768,7 @@
+ \end{equation}
+ Replaying the same vectors through pydsge reproduces all 74 runtime $(l,k,\text{flag})$ tuples and family-4 margins.  For these events, the failure is therefore not explained by a shifted event vector or a missed return from the compiled selector loop.  The scan does not establish nonexistence outside the exported timing convention, horizons, or candidate grid.
+ 
+-Three stored diagnostic entries differ when $l=0$, but they belong to family 1, whose condition is inactive there under the selector.  They do not change any active margin, the family-4 sign, or the finding of zero accepted pairs within the scanned grid for the 74 exported events.  The scientific conclusion is narrow: the official masks reproduce the author-output approximation, but current evidence does not validate them as an exact structural lower-bound path under the tested pydsge timing and search contract.  It does not prove that every possible exact lower-bound path is absent.
++Three stored diagnostic entries differ when $l=0$, but they belong to family 1, whose condition is inactive there under the selector.  They do not change any active margin, the family-4 sign, or the finding of zero accepted pairs within the scanned grid for the 74 exported events. The scientific conclusion is narrow: the tested restricted-B16 paths under the official masks lack exact acceptance under this pydsge timing and search convention. That result does not classify the stored author counterfactual arrays, and it does not prove that every possible exact lower-bound path is absent.
+ 
+ \section{Why OccBin Does Not Erase The Difference}
+ 
+@@ -819,9 +812,9 @@
+ 
+ Third, the released author-output construction reproduces the rounded headline extrema across the stored draws: annual inflation reaches $-0.8965292$ percentage point at 2014Q1, investment reaches $+7.9447026$ percent at 2014Q3, and consumption reaches $-1.1551950$ percent at 2014Q1.  This is author-path arithmetic reproduction, not independent structural regeneration.
+ 
+-Fourth, the structural claim is weaker than the replay result.  The official policy masks lack exact acceptance under the tested pydsge selector, though this does not prove that every possible exact lower-bound path is absent.  Active liquidity is not reconciled between source C.38 and the YAML, and several source/code equations require explicit correction or mapping rather than arbitrary branch selection.  The public evidence therefore supports bounded author-output reproduction and a concrete reconstruction agenda, not a unique, coherent, and exactly validated full-BGS counterfactual.
+-
+-The surviving claims are specific: the mechanism remains scientifically worth reconstructing, the stored headline path is arithmetically reproducible, and the tested official masks are not exactly accepted.  The checked evidence does not support a unique full-BGS model or an exact structural counterfactual.
++Fourth, the structural claim is weaker than the replay result. The historical restricted-B16 paths under the official policy masks lack exact acceptance under the tested pydsge selector. This does not classify the stored author counterfactual arrays or prove that every possible exact lower-bound path is absent. Active liquidity is not reconciled between source C.38 and the YAML, and several source/code equations require explicit correction or mapping rather than arbitrary branch selection. The public evidence therefore supports bounded author-output reproduction and a concrete reconstruction agenda, not a unique, coherent, and exactly validated full-BGS counterfactual.
++
++The surviving claims are specific: the mechanism remains scientifically worth reconstructing, the stored headline path is arithmetically reproducible, and the historical restricted-B16 regime tests do not establish exact acceptance. The checked evidence does not support a unique full-BGS model or an exact structural counterfactual.
+ 
+ Part IV has consequently earned a diagnosis, not a winner. The candidate
+ branches are explicit enough for the next question: where does the public

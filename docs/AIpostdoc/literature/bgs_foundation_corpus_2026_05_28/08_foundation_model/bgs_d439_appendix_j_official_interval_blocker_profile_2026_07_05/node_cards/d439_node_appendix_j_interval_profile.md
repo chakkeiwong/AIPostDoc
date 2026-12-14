@@ -1,0 +1,17 @@
+# D439 Node: Appendix J Official Interval Profile
+
+Node type: `source_interval_blocker_profile`
+
+Verdict: `appendix_j_interval_profile_partial`
+
+Evidence:
+
+- interval map: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_official_interval_blocker_profile_2026_07_05/run/d439_official_interval_map.tsv`
+- profiles: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_official_interval_blocker_profile_2026_07_05/run/d439_appendix_j_interval_profiles.tsv`
+- repair replay: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_official_interval_blocker_profile_2026_07_05/run/d439_appendix_j_repair_replay.tsv`
+- post-repair diagonal: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_official_interval_blocker_profile_2026_07_05/run/d439_appendix_j_post_repair_diagonal.tsv`
+- post-repair proposal: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_official_interval_blocker_profile_2026_07_05/run/d439_appendix_j_post_repair_proposal.tsv`
+- route matrix: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_official_interval_blocker_profile_2026_07_05/run/d439_appendix_j_route_matrix.tsv`
+- result JSON: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_official_interval_blocker_profile_2026_07_05/run/d439_appendix_j_official_interval_blocker_profile_result.json`
+
+Boundary: no posterior/MCMC/table/figure replication claim.

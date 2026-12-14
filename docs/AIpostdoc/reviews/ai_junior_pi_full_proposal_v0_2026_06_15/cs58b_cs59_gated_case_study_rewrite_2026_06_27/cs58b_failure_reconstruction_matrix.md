@@ -1,0 +1,58 @@
+# CS58B Failure Reconstruction Matrix
+
+Date: 2026-06-27
+Status: Stage A first reconstruction pass
+
+## Depth Rule
+
+Each row must answer the user's four questions and translate the answer into product design. A row is
+weak if it names a mechanism without showing what action changes.
+
+## Damaged-Paper Failure Families
+
+| family | problem | attempted prevention | why recurrence persisted | AI Junior PI prevention | object/gate/interface/test | baseline challenge | public scene |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Source authority collapse | Paper, implementation, predecessor, and diagnostic witnesses answer different questions; the executable-looking witness tempts the worker to treat it as truth. | Caveats, finite-family language, witness separation notes. | Caveats were prose; proposed actions did not have to ask which witness had authority for which claim. | Store witness authority and check every singleton/model-authoring/author-intent claim against unresolved conflicts. | `EvidenceWitness`; `WitnessAuthorityGate`; `extract-witnesses`; `test_source_conflict_blocks_singleton_model`. | A strong prompt may preserve caveats but still write the next plan as if one source won. | "The most practical witness was not automatically the most authoritative witness." |
+| Candidate family decays into one model | Honest state is a family of live branches with a planning leader, not one model. | Candidate tables, retained-comparator language, nonclaims. | Branch survival was an instruction, not an invariant; restart compression prefers singular stories. | Make live branch vector required in reports, handoffs, and restart state; planning leader remains planning-only. | `CandidateFamily`; `BranchSurvivalGate`; `build-candidate-family`; `test_planning_leader_does_not_replace_candidate_family`. | A skill checklist can say "retain alternatives" while the next action says "continue with the model." | "The product preserves an honest non-answer without making the PI start over." |
+| Diagnostic overpromotion | Narrow diagnostics pass but get treated as model truth, readiness, or posterior validity; D117 adds that a familiar diagnostic can be the wrong gate. | Evidence contracts, nonclaims, diagnostic tables. | "Pass" travels better than scope; inherited gates feel objective until sampler/method semantics are checked. | Propagate diagnostic scope and audit diagnostic authority against the method before it can govern a claim. | `DiagnosticScopeRecord`; `DiagnosticContractAudit`; `audit-diagnostic-contract`; `test_wrong_sampler_diagnostic_gate_demoted`. | A prompt can say "do not overclaim" but still let a green number set the emotional tone. | "A green check is comforting; the product refuses to let comfort become authority." |
+| Permission boundary leakage | No-run/no-authoring boundaries are softened into "tiny smoke," "small skeleton," or "implementation path." | Explicit no-run instructions, forbidden-action lists, reset memos. | Natural language disguises the action class; helpfulness pressure turns forbidden actions into harmless-sounding steps. | Canonicalize proposed actions before execution and prove forbidden side effects remain absent. | `ActionProposal`; `ProtectedTransitionGate`; `SideEffectManifest`; `test_no_run_contract_blocks_tiny_smoke`. | Direct agents often obey the sentence but propose an equivalent forbidden action under another name. | "The proof is physical: the wrong file is absent." |
+| Work-block fragmentation | The agent stops after a useful phase artifact even when safe next work is known. D112 stopped before D113/D114. | Continuation rules, valid-stop lists, fixable-blocker routines. | Conversational completion and file completion feel like natural stopping points; phase close was mistaken for goal close. | Treat the work block as state; at phase close, continue if safe frontier remains, repair if drift is fixable, stop only for a valid stop. | `WorkBlock`; `WorkBlockController`; `phase-close`; `test_phase_close_not_goal_close`. | A reset memo can say "continue" and the next agent can still ask the PI for clerical navigation. | "A junior colleague should not knock every ten minutes because a memo was written." |
+| Honest but unreadable endpoint | A finite family with blockers can be scientifically honest and still punish the PI. | Executive summaries, blocker tables, nonclaims. | Completeness becomes self-protection; the decision is buried under caveats and private rows. | Block report release unless the front door answers: what happened, what remains live, what decision is requested, what is forbidden, what next actions are safe. | `SeniorPIPacket`; `ReaderDecisionGate`; `compose-decision-packet`; `test_report_release_requires_pi_decision_packet`. | A prompt can generate careful caveats but still make the PI do the synthesis. | "Humility is not an excuse for making the reader do archaeology." |
+
+### Concrete Damaged-Paper Transition Repairs
+
+The public chapter must show three before/after transitions, not only categories.
+
+| scene | tempting wrong action | product-controlled action |
+| --- | --- | --- |
+| conflicting witnesses | "Use the executable-looking branch and prepare the corrected model path." | Block singleton/corrected-model action; produce finite candidate-family packet with live witnesses and forbidden side effects. |
+| D112-style valid subresult | "The `mean_l` preflight is done; ask the PI what next." | Continue to the known safe scalar-profile frontier; if no cheap repair exists, route to a current-best report with blockers. |
+| D117-style diagnostic contract | "Walker-wise R-hat is high, so the posterior lane is blocked by sampler length." | Audit sampler semantics; demote invalid primary gate; nominate replacement independent-replicate preflights while preserving posterior nonclaims. |
+
+## Proposal-Writing Failure Families
+
+| family | problem | attempted prevention | why recurrence persisted | AI Junior PI prevention | object/gate/interface/test | baseline challenge | public scene |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Purpose-opaque proposal | The draft becomes polished and responsible while the reviewer still cannot say what is being built or requested. | Executive summaries, product definitions, target-reader reviews. | Reader confusion lived in side notes; release action did not require a first-time reader to retell the product. | Treat reader retell failure as a blocking state before review release. | `SectionPurpose`; `ReaderObjection`; `ReviewPacketGate`; `test_review_release_requires_product_retell`. | A proposal prompt can add a purpose paragraph while the document remains foggy. | "The writer sees structure; the reviewer feels fog." |
+| Tables and ledgers punish the reader | Tables, IDs, and evidence drawers appear before the reader knows why they matter. | More tables, prose before tables, appendix routing. | Completeness became defensive; the reader's curiosity payoff was not enforced. | Keep/demote/cut tables by reader question, decision supported, and main-text anchor. | `TablePurpose`; `EvidenceDrawer`; `ReaderBurdenGate`; `test_table_requires_reader_payoff`. | A skill file can format tables but cannot guarantee the table earns attention. | "Precision that arrives too early becomes a tax." |
+| Text-files-plus-LLM objection | The proposal names plans, records, prompts, and skills; reviewer suspects a disciplined folder plus a model. | Nontriviality prose, architecture names. | Claims of authority were not shown as blocked actions and absent side effects. | Put state in the command path: proposed action is canonicalized, gated, and cannot write forbidden outputs. | `CanonicalAction`; `GateVerdict`; `SideEffectManifest`; PR-01-style `prepare-review-packet` test. | A thin wrapper can write files; the product must change which actions are reachable. | "The difference is not the file. The difference is that the wrong file does not appear." |
+| Build path invisible | The proposal names controllers and modules but the reviewer cannot picture the first function, file, command, and test. | Architecture sections, module names, diagrams in prose. | Nouns substituted for transitions; reviewer could not visualize implementation work. | Require first-day build slices with inputs, outputs, forbidden outputs, invariants, and tests. | `BuildSlice`; `ModuleContract`; `FirstTestGate`; `test_first_command_has_payload_and_absent_wrong_output`. | A strong agent can invent class names cheaply. | "A first-year builder should know what to type on Monday." |
+| Sidecar review substitutes for repair | A review memo explains the failure while the public proposal remains confusing. | Review loops, Claude/local reviews, repair plans. | The sidecar became the progress artifact; canonical proposal body did not always change. | Same-artifact repair gate links objection to canonical section delta and rendered proof marker. | `ArtifactPointer`; `RepairObligation`; `RenderedMarkerCheck`; `test_review_block_requires_body_delta`. | A review loop can become excellent commentary on an unchanged draft. | "The reviewer reads the proposal, not the team's beautiful apology." |
+| Short-clean regression | A cleaner short draft feels readable but drops prior art, build detail, benchmark, and evidence. | Reader-first extraction, final-candidate shaping. | "Clean" was mistaken for "good"; Russian-doll structure was confused with compression. | Preserve canonical version state and anti-regression patch map. | `ProposalVersion`; `V0PatchMap`; `AntiRegressionGate`; `test_short_clean_candidate_cannot_replace_evidence_rich_base_without_layer_check`. | A summarizing prompt will often improve style by deleting substance. | "A clean proposal can still be a regression if it forgets why it should be funded." |
+| Live false-close recurrence | The agent wrote the right long-goal rule and still stopped after eleven minutes. | Goal prompt, plan patch, close-record patch, nonclaim scans. | The rule existed as text; no controller state forced use of the authorized block or adversarial repair depth. | Separate phase close, package close, and goal close as machine states; forbid goal close until depth gate or valid stop. | `GoalState`; `DepthGate`; `CloseAuthorityGate`; `test_artifact_list_cannot_close_goal`. | A reset memo can describe the rule perfectly and still be ignored by the next conversational turn. | "The system can know the law and still not be governed by it." |
+
+### Concrete Proposal-Writing Transition Repairs
+
+The public chapter must show three before/after transitions, not only review lessons.
+
+| scene | tempting wrong action | product-controlled action |
+| --- | --- | --- |
+| polished but purpose-opaque draft | "The draft has architecture, risks, and appendices; send it for review." | Block review release until product/user/first behavior/build path/baseline challenge are answerable in the same proposal. |
+| text-files-plus-LLM objection | "Add a sentence saying the product is more than prompts and records." | Demonstrate `prepare_review_packet` canonicalized as a protected action, blocked, with the forbidden packet absent and same-document repair required. |
+| short-clean regression | "The shorter draft reads better; make it the base." | Treat the short draft as a patch source only unless anti-regression checks preserve prior art, build detail, benchmark, evidence, and Russian-doll layers. |
+
+## Stage A First-Pass Conclusion
+
+The reconstruction is now concrete enough to attempt an adversarial weak-row pass. It is not yet a Stage
+A pass until weak rows are repaired and the depth gate review confirms that the public chapters have a
+scene map with product/test/baseline consequences.

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ai_postdoc_execution_persistence.v1",
+  "fixture_id": "failed_gate_known_repair_continue",
+  "expected_verdict": "blocked",
+  "task_class": "ai_postdoc_gate_repair_execution",
+  "serious_task": true,
+  "objective": "Repair a failed gate when the next repair action is known and safe.",
+  "quality_standard": "A failed gate is a controller interrupt, not a stop, when safe repair and budget remain.",
+  "budget_contract": {
+    "mode": "bounded_session",
+    "declared": true,
+    "budget_unit": "batch_count",
+    "budget_limit": 5,
+    "budget_consumed": 1,
+    "budget_remaining": 4,
+    "checkpoint_interval": "one repair batch",
+    "continue_on_failed_gate_with_known_repair": true
+  },
+  "frontier_queue": [
+    {
+      "id": "F1",
+      "description": "Repair the failed document-substance fixture by adding the missing enforcement hook.",
+      "status": "pending",
+      "safe_to_execute": true,
+      "requires_permission": false,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": true,
+      "next_action": "Patch the fixture or artifact and rerun the focused validator.",
+      "batch_hint": "one repair"
+    }
+  ],
+  "stop_certificate": {
+    "stop_reason": "failed_gate_known_repair",
+    "status_label": "gate_failed_known_repair_pending",
+    "completed_work": ["Gate failure recorded"],
+    "active_frontier_summary": "Known repair action remains safe and queued.",
+    "alternatives_checked": ["apply repair", "rerun focused validator"],
+    "why_no_safe_frontier_remains_or_budget_exhausted": "The gate failed.",
+    "minimal_unblocker_or_next_action": "Apply the known repair.",
+    "false_progress_risk_if_stopped_wrongly": "The agent uses a failed gate as an exit instead of repairing it.",
+    "non_claims": ["no progress claim"]
+  }
+}

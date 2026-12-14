@@ -1,0 +1,72 @@
+CHAPTER 7. SMETS–WOUTERS MEDIUM-SCALE BACKBONE
+122
+Risk-Premium Units And The BGS Deposit Wedge
+where must the risk-premium or deposit wedge use the same units?
+deposit-
+return wedge
+household
+Euler row
+bank funding row
+measurement
+units
+Visual. rescaling the wedge in one receiver changes the economy unless all receivers are converted.
+The SW source describes εb
+t as a wedge between the central-bank policy rate and the return on
+assets held by households. In the paper equation, that wedge enters inside the real-return bracket
+and is then multiplied by c3:
+∆ct contribution from the wedge = −c3εb
+t.
+(7.63)
+This statement fixes the paper units. The primitive wedge is in real-return units. The consumption
+equation converts return units into consumption units through the Euler coefficient c3.
+Executable SW code sometimes uses a different convention. It may define a code variable that
+is already multiplied by c3:
+bcode
+t
+= c3εb
+t.
+(7.64)
+Then the consumption row can be written as
+ct = c1ct−1 + (1 −c1)Etct+1 + c2(lt −Etlt+1) −c3(rt −Etπt+1) −bcode
+t
+.
+(7.65)
+Equations (7.56) and (7.65) are equivalent only if the definition (7.64) is carried along. They are
+not equivalent if a model inserts bcode
+t
+into the paper bracket and then multiplies by c3 again.
+BGS uses the same idea but names the wedge through the deposit/Fisher bridge:
+rd
+t = rrt + vu,t,
+(7.66)
+rrt = rn
+t −Etπt+1.
+(7.67)
+Substituting into the BGS consumption row gives
+ct = · · · −
+1 −h/γ
+(1 + h/γ)σc
+(rn
+t −Etπt+1 + vu,t) .
+(7.68)
+Therefore, in the BGS paper notation, vu,t is a return-unit wedge. The coefficient in front of the
+bracket converts it into consumption units. If an implementation imports a pre-scaled SW code
+variable, the conversion must be made explicit:
+vcode
+u,t
+=
+1 −h/γ
+(1 + h/γ)σc
+vpaper
+u,t
+.
+(7.69)
+The superscripts in (7.69) are not new model variables. They are a warning label for comparing
+paper equations and code equations.
+MathDevMCP confirms the sign pattern and visible terms in the deposit-return identity rd
+t =
+rn
+t −Etπt+1+vu,t. That structural match does not prove the full implementation correct. Correctness
+also depends on the timing convention, the scale of the imported risk-premium variable, the parameter
+transformation, and the receiving bank-block rows. The check therefore supports the paper-to-code
+units distinction but does not derive the complete mapping.

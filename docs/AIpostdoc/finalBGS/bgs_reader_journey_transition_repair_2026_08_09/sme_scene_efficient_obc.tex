@@ -1,0 +1,212 @@
+\begin{teachingscene}
+\textbf{A faster map must still lead to the same destination.} The preceding
+chapter solved a candidate spell by carrying its continuation backward and
+checking its implied path forward. That is transparent, but an estimated model
+may repeat the exercise at many dates and parameter values. The efficient OBC
+representation stores the conditional maps for possible spell lengths. Its
+purpose is computational economy, not a new definition of equilibrium.
+
+A candidate spell is defined before it becomes a matrix index. Let $l$ be
+the number of slack periods before the lower bound starts and $k$ its duration.
+The pair $(1,2)$ means slack today, binding on the next two dates, and slack
+thereafter. It proposes those four portions of the path; it does not establish
+that their signs satisfy the regime test.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=5mm,every node/.style={font=\small}]
+\node[readernode,minimum width=2.4cm] (state) {inherited state\\$s_{t-1}$};
+\node[readeraccent,right=of state,minimum width=2.4cm] (slack) {$l$ slack dates\\ordinary law};
+\node[readernode,right=of slack,minimum width=2.4cm] (bind) {$k$ binding dates\\floor law};
+\node[readeraccent,right=of bind,minimum width=2.4cm] (exit) {first slack date\\$c=\Omega s$};
+\draw[->] (state)--(slack); \draw[->] (slack)--(bind); \draw[->] (bind)--(exit);
+\node[below=3mm of slack,font=\scriptsize] {when the spell starts};
+\node[below=3mm of bind,font=\scriptsize] {how long it lasts};
+\end{tikzpicture}
+\visualcaption{The pair $(l,k)$ is a path description before it is a matrix
+index. The stored map carries today's state through $l$ ordinary transitions,
+then $k$ binding transitions, and must land on the ordinary solution.}
+\end{center}
+
+\scenequestion{How can repeated backward substitution be stored without hiding
+where the expected duration enters today's choice?}
+
+In the efficient OBC calculation, $\Omega$ is the ordinary-regime matrix
+that maps inherited states into controls; it is not the bank discount factor
+from the QE mechanism. The row matrix $\Psi$ tests the terminal solution; it
+is not the long-bond yield wedge. The repeated letters follow their respective
+source traditions, but the objects are unrelated.
+
+\section*{The geometric sum is repeated substitution written once}
+
+Begin with the scalar binding law
+\begin{equation}
+x_{t+1}=nx_t+d.
+\label{eq:sme-efficient-scalar-law}
+\end{equation}
+One more binding period gives
+\[
+x_{t+2}=n(nx_t+d)+d=n^2x_t+(1+n)d.
+\]
+Three periods give
+\[
+x_{t+3}=n^3x_t+(1+n+n^2)d.
+\]
+After $k$ periods,
+\begin{equation}
+x_{t+k}=n^kx_t+\left(\sum_{j=0}^{k-1}n^j\right)d.
+\label{eq:sme-efficient-scalar-sum}
+\end{equation}
+The first term propagates the inherited state. The second accumulates the same
+lower-bound forcing term on every binding date. Nothing economic has been
+discarded; the repeated substitutions have merely been collected.
+
+For $n=0.8$, $d=1$, and $x_t=0$, the one-, two-, and three-period values are
+\[
+x_{t+1}=1,\qquad x_{t+2}=1.8,\qquad x_{t+3}=2.44.
+\]
+The longer spell changes today's relevant continuation because the forcing
+term persists. If $|n|<1$, the accumulated term approaches $d/(1-n)$ as the
+spell becomes long. If $n$ is close to one, duration matters greatly. If $n$
+is zero, only the most recent forcing term matters. Those limiting cases tell
+us what the persistence parameter is doing before matrices obscure it.
+
+\section*{The matrix version has the same two pieces}
+
+Let $x_t$ collect inherited states and current controls. During a binding
+spell write
+\begin{equation}
+x_{t+1}=Nx_t+q_0\bar r,
+\label{eq:sme-efficient-matrix-law}
+\end{equation}
+where $\bar r$ is the bound and $q_0$ places it in the system. Iterating gives
+\begin{align}
+x_{t+2}&=N^2x_t+(I+N)q_0\bar r,\\
+E_tx_{t+k}&=N^kx_t+
+\left(\sum_{j=0}^{k-1}N^j\right)q_0\bar r.
+\label{eq:sme-efficient-matrix-sum}
+\end{align}
+When $I-N$ is invertible, multiply the finite sum by $I-N$:
+\begin{align}
+(I-N)\sum_{j=0}^{k-1}N^j
+&=I+N+\cdots+N^{k-1}\notag\\
+&\quad-(N+N^2+\cdots+N^k)\\
+&=I-N^k.
+\label{eq:sme-efficient-geometric-proof}
+\end{align}
+Therefore
+\begin{equation}
+\sum_{j=0}^{k-1}N^j=(I-N)^{-1}(I-N^k).
+\label{eq:sme-efficient-geometric-form}
+\end{equation}
+The finite-sum expression remains valid when the displayed inverse does not.
+That distinction matters: failure of a convenient formula is not failure of
+the economic path.
+
+\section*{The spell needs an exit condition}
+
+The binding law alone can be iterated forever. A candidate finite spell also
+states that the economy returns to the ordinary solution. Separate inherited
+states $s$ from current controls $c$, and let the ordinary solution after the
+spell be
+\begin{equation}
+c=\Omega s.
+\label{eq:sme-efficient-terminal-rule}
+\end{equation}
+Define $\Psi=(-\Omega\ \ I)$, so that
+\begin{equation}
+\Psi\begin{bmatrix}s\\c\end{bmatrix}=0
+\label{eq:sme-efficient-terminal-manifold}
+\end{equation}
+describes the ordinary post-spell solution. This is a boundary condition: at
+the first slack date, controls must lie on the ordinary solution manifold.
+
+Apply the terminal condition to the $k$-period binding path:
+\begin{equation}
+\Psi N^k
+\begin{bmatrix}s_{t-1}\\c_t\end{bmatrix}
+=-\Psi\left(\sum_{j=0}^{k-1}N^j\right)q_0\bar r.
+\label{eq:sme-efficient-duration-control}
+\end{equation}
+The inherited state $s_{t-1}$ is known. For a fixed duration $k$, the matrices
+and the right side are known. The unknown current control $c_t$ is obtained by
+one linear solve. A spell beginning after $l$ slack periods inserts the slack
+transition $\widehat N^l$ before the binding block:
+\begin{equation}
+\Psi N^k\widehat N^l
+\begin{bmatrix}s_{t-1}\\c_t\end{bmatrix}
+=-\Psi\left(\sum_{j=0}^{k-1}N^j\right)q_0\bar r.
+\label{eq:sme-efficient-start-duration-control}
+\end{equation}
+Read the product from right to left. Today's state first travels through $l$
+ordinary dates, then through $k$ binding dates, then must land on the ordinary
+manifold. The symbols $(l,k)$ have a visible physical meaning: when the floor
+starts and how long it lasts.
+
+\section*{One stored map, still followed by a sign test}
+
+For the scalar law $x_{t+1}=0.8x_t+1$, suppose the ordinary
+post-spell value is zero. The stored conditional values for $k=1,2,3$ are 1,
+1.8, and 2.44. These values can be computed once for a given transition law,
+but none determines whether its corresponding spell is legitimate. For each
+conditional path, reconstruct the notional constrained object and test whether
+it lies below the bound during the spell and at or above the bound outside it.
+
+For a candidate $(l,k)$, the test is
+\begin{align}
+i^s_{t+j}(l,k)&\geq\bar i,
+&&j<l\ \text{and}\ j\geq l+k,\\
+i^s_{t+j}(l,k)&<\bar i,
+&&l\leq j<l+k.
+\label{eq:sme-efficient-spell-test}
+\end{align}
+The affine map generates a conditional path quickly. If these inequalities
+hold, that path is internally consistent with its proposed regime labels under
+the declared model. A stored map and a regime-consistent spell are therefore
+different objects.
+
+\pagebreak[4]
+\section*{A singular block can be a coordinate problem}
+% BGS-VISUAL-P034 (D039)
+\BGSVisualPlacement{P034}
+
+Real DSGE systems contain identities and static equations. A proposed
+state--control partition can therefore produce a singular matrix even when the
+underlying economic restrictions are consistent. Consider the two written
+rows
+\begin{align}
+c_t-s_{t-1}&=0,\\
+2c_t-2s_{t-1}&=0.
+\label{eq:sme-efficient-redundant-rows}
+\end{align}
+The second row is twice the first. There is one economic condition,
+$c_t=s_{t-1}$, written twice. A naive two-row inversion fails because the rows
+have rank one. Removing the verified redundant copy, or applying an invertible
+rank-revealing transformation, recovers the same solution.
+
+Now contrast a genuinely inconsistent pair:
+\begin{equation}
+c_t-s_{t-1}=0,\qquad c_t-s_{t-1}=1.
+\label{eq:sme-efficient-inconsistent-rows}
+\end{equation}
+No coordinate rotation can make both statements true. The first case is a
+representation problem; the second is an economic inconsistency. This is why
+a singular preprocessing block cannot by itself be reported as proof that no
+lower-bound equilibrium exists. The retained rows, timing, rank, and recovery
+map must be inspected.
+
+Efficient OBC changes the cost of asking the spell question. It does
+not change that question, excuse a failed sign, or authorize dropping a genuine
+equilibrium row. The BGS implementation must still distinguish the notional
+rate, the actual rate, and the imposed purchase path, then require the notional
+rate to satisfy the inequalities for the proposed branch within the declared
+model.
+
+The chapter now has a transparent baseline and an efficient representation of
+the same path problem.  We have not yet attached the path selector to BGS's
+actual household, bank, liquidity, and observation rows.  That is the next
+dependency: the source-led chapters open the GK, SW, OccBin, and efficient-OBC
+equations in their published order and identify which rate, state, and payoff
+each BGS row must receive.  Only after that source mapping can a matrix result
+be interpreted as evidence about the paper rather than as a result for an
+unidentified piecewise system.
+\end{teachingscene}

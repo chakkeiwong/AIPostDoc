@@ -1,0 +1,256 @@
+--- v37/chapter_7_source_led_archive.tex
++++ v38/chapter_7_source_led_archive.tex
+@@ -1031,7 +1031,14 @@
+ \begin{equation}
+ R^L_t=\frac{1}{\Pi_{t+1}}.
+ \end{equation}
+-The banker continuation value is
++A banker remains in business next period with probability $\theta$ and exits
++with probability $1-\theta$. On exit, the banker's net worth returns to the
++household. Until then, retained earnings finance further intermediation. As in
++Chapter~13, the household values a future goods payoff using
++$\beta\Lambda_{t+1}/\Lambda_t$; the exit lottery determines when that
++payoff is distributed. Exiting at $t+1+i$ requires $i$ consecutive survivals
++followed by exit, with probability $(1-\theta)\theta^i$. Hence the banker
++maximizes expected discounted terminal wealth:
+ \begin{equation}
+ V_t
+ =\max E_t\sum_{i=0}^{\infty}
+@@ -1041,10 +1048,31 @@
+ \left[(1-\theta)N_{t+1}+\theta V_{t+1}\right].
+ \label{eq:bgs-banker-value}
+ \end{equation}
+-This is the same recursive banker logic as GK, now embedded in the SW
+-household discounting notation.
+-
+-Surviving bankers' net worth evolves as
++The equality between the sum and the recursion is worth recovering locally.
++The $i=0$ term pays next period's net worth with probability $1-\theta$.
++For every later exit date, put $j=i-1$ and factor the discount and survival
++weight at the first date:
++\[
++(1-\theta)\theta^i\beta^{i+1}
++ \frac{\Lambda_{t+1+i}}{\Lambda_t}
++=\beta\theta\frac{\Lambda_{t+1}}{\Lambda_t}
++ \left[(1-\theta)\theta^j\beta^{j+1}
++ \frac{\Lambda_{t+2+j}}{\Lambda_{t+1}}\right].
++\]
++The remaining bracket is precisely the weighting used by a surviving banker
++starting at $t+1$. Conditioning that remaining sum on information at $t+1$
++and then taking $E_t$ gives the continuation term $\theta V_{t+1}$.
++The first term and the continuation term are two mutually exclusive outcomes,
++not two distributions of the same wealth. This is the recursive GK logic,
++now discounted by the SW household's marginal utility.
++
++For an individual bank carried from $t-1$ into $t$, asset payoffs arrive
++before wealth is split between exiting and surviving bankers. The capital
++claim bought for $Q_{t-1}$ pays $R^k_tQ_{t-1}$, the bond bought for
++$Q^b_{t-1}$ pays $R^b_tQ^b_{t-1}$, and deposits raised at $t-1$ require
++$R^d_{t-1}D_{t-1}$. The risky returns are realized at $t$; the deposit
++return was contracted at $t-1$. After liquidity repayment, only the fraction
++$\theta$ remains with surviving bankers. Their aggregate net worth is
+ \begin{align}
+ N_{e,t}=\theta[
+ &R^k_tQ_{t-1}K_{b,t-1}
+@@ -1053,7 +1081,12 @@
+ -R^L_{t-1}L^q_{t-1}].
+ \label{eq:bgs-surviving-networth}
+ \end{align}
+-New bankers enter with
++New bankers receive a household transfer proportional to the preceding
++banking sector's asset holdings. The parameter $\omega$ is that transfer
++fraction. The asset base is bank-held capital claims and government bonds,
++valued at the preceding date; it is not all capital and bonds in the economy.
++This is where the ownership distinction from the purchase example enters the
++next period's bank wealth. New bankers enter with
+ \begin{equation}
+ N_{n,t}=\omega(Q_{t-1}K_{b,t-1}+Q^b_{t-1}B_{b,t-1}),
+ \label{eq:bgs-new-bankers}
+@@ -1063,6 +1096,11 @@
+ N_t=N_{e,t}+N_{n,t}.
+ \label{eq:bgs-total-networth}
+ \end{equation}
++The survival fraction belongs in the old-bank component. Entrant wealth is
++added separately. Later, when the Bellman equation tracks one continuing
++bank, its own next-period retained wealth is used before multiplying by the
++probability of continuation; applying $\theta$ inside that wealth and again
++outside continuation would count survival twice.
+ 
+ \section{BGS Incentive Constraint And Liquidity}
+ % BGS-VISUAL-P171 (D181)
+@@ -1080,7 +1118,12 @@
+ liquidity changes the largest asset portfolio compatible with the banker's
+ promise.
+ 
+-BGS modifies the GK incentive constraint to
++For households to supply deposits, remaining in business must be at least as
++valuable to the banker as diverting assets. The fractions $\lambda_{k,t}$
++and $\lambda_b$ measure the divertible portions of capital-claim and bond
++values. The coefficient $\lambda_{cbl}$ measures the direct reduction in
++that diversion payoff per unit of central-bank liquidity. BGS modifies the
++GK incentive constraint to
+ \begin{equation}
+ V_t\geq
+ \lambda_{k,t}Q_tK_{b,t}
+@@ -1096,19 +1139,33 @@
+ appendix uses the liquidity coefficient in both notations across the level and
+ linear displays.
+ 
+-BGS guesses a value function
++The value coefficients can be understood before solving for them. An extra
++goods unit invested in a capital claim has continuation value $\nu_{k,t}$
++when financed at the deposit margin; a bond has the corresponding coefficient
++$\nu_{b,t}$. One extra unit of internal net worth contributes $\nu_{n,t}$
++before the bank readjusts its constrained portfolio. Liquidity contributes
++$\nu_{L,t}$ through funding and future liquidity. These coefficients vary
++with aggregate conditions; the individual bank takes those conditions as
++given. BGS therefore guesses the linear value function
+ \begin{equation}
+ V_t=\nu_{k,t}Q_tK_{b,t}
+ +\nu_{b,t}Q^b_tB_{b,t}
+ +\nu_{n,t}N_t+\nu_{L,t}L^q_t.
+ \label{eq:bgs-value-guess}
+ \end{equation}
+-With a binding incentive constraint, attach multiplier $\mu_t$ to
++The source assumes the incentive constraint binds in the neighborhood of
++the steady state. The following equalities concern that region and interior
++holdings. At a slack constraint the multiplier is zero, and at a portfolio
++corner the relevant choice condition is an inequality. Within the stated
++region, attach a nonnegative multiplier $\mu_t$ to
+ \[
+ V_t-\lambda_{k,t}Q_tK_{b,t}-\lambda_bQ^b_tB_{b,t}
+ +\lambda_L L^q_t\geq0.
+ \]
+-The bank's Lagrangian for the portfolio choice is therefore
++The multiplier values an additional unit of slack in this incentive
++condition. Because $V_t$ appears both in the objective and in the condition,
++its derivative will carry $1+\mu_t$, not just one. The bank's Lagrangian
++for portfolio choice is therefore
+ \begin{align}
+ \mathcal L_t
+ ={}&V_t+\mu_t\left(
+@@ -1162,6 +1219,19 @@
+ Bank demand for capital claims rises with bank net worth and, depending on
+ the liquidity coefficient, with liquidity injections. It falls when capital
+ claims become more divertible relative to their franchise value.
++These are conditional statements about this relation with its other
++coefficients and holdings fixed; the equilibrium also changes those quantities.
++
++A small balance sheet makes the scale clear. Take illustrative values
++$\lambda_k=0.4$, $\nu_k=0.1$, $\nu_n=1$, no bonds or liquidity,
++and net worth 30. The binding relation gives a capital-claim value
++$30/(0.4-0.1)=100$. Deposits supply the remaining 70. The value guess then
++gives $V=0.1(100)+30=40$, exactly the diversion payoff $0.4(100)=40$.
++The capital FOC is consistent with $\mu=\nu_k/(\lambda_k-\nu_k)=1/3$.
++Thus the familiar hundred-unit bank portfolio requires thirty units of
++internal net worth under these particular illustrative value coefficients.
++The example checks the local constraint and FOC; it does not calibrate the
++full equilibrium or predict a response to a purchase.
+ 
+ The next source step is to remove the bond position from the value function.
+ The FOCs imply
+@@ -1180,7 +1250,20 @@
+ +\nu_{b,t}
+ =\mu_t(\nu_{b,t}-\lambda_b)+\nu_{b,t}=0.
+ \]
+-Thus the reduced banker value is
++The other two coefficients survive. Net worth has coefficient
++\[
++\frac{\nu_{k,t}\nu_{n,t}}{\lambda_{k,t}-\nu_{k,t}}+\nu_{n,t}
++ =(1+\mu_t)\nu_{n,t},
++\]
++and liquidity has coefficient
++\[
++\frac{\nu_{k,t}(\nu_{L,t}+\lambda_L)}{\lambda_{k,t}-\nu_{k,t}}
++ +\nu_{L,t}
++ =(1+\mu_t)\nu_{L,t}+\mu_t\lambda_L.
++\]
++The bond term disappears after portfolio optimization, not because bonds
++are valueless. Their returns still help determine the common multiplier and
++the value coefficients. Thus the reduced banker value is
+ \begin{equation}
+ V_t=(1+\mu_t)\nu_{n,t}N_t
+ +\left[(1+\mu_t)\nu_{L,t}+\mu_t\lambda_L\right]L^q_t .
+@@ -1191,7 +1274,20 @@
+ shadow value of liquidity, rather than by carrying both asset quantities in
+ the reduced value expression.
+ 
+-The value coefficients satisfy
++Now substitute the reduced value at $t+1$ into the banker recursion. Before
++introducing a new discount factor, collect what multiplies retained wealth:
++\[
++\begin{aligned}
++(1-\theta)N_{t+1}+\theta V_{t+1}
++={}&\big[(1-\theta)+\theta(1+\mu_{t+1})\nu_{n,t+1}\big]N_{t+1}\\
++ &+\theta\big[(1+\mu_{t+1})\nu_{L,t+1}
++                  +\mu_{t+1}\lambda_L\big]L^q_{t+1}.
++\end{aligned}
++\]
++If the banker exits, one unit of retained wealth becomes one unit paid to the
++household. If the banker survives, that unit finances the optimized banking
++operation, where its value is $(1+\mu_{t+1})\nu_{n,t+1}$. Multiplying
++this probability-weighted value by the household marginal-utility ratio defines
+ \begin{equation}
+ \Omega_{t+1}\equiv
+ \frac{\Lambda_{t+1}}{\Lambda_t}
+@@ -1200,8 +1296,28 @@
+ \end{equation}
+ To verify the value-function guess, substitute
+ \eqref{eq:bgs-reduced-bank-value} into the Bellman equation
+-\eqref{eq:bgs-banker-value}. Next-period net worth for a continuing banker can
+-be written with the current balance sheet as
++\eqref{eq:bgs-banker-value}. The factor $\beta$ remains outside
++$\Omega_{t+1}$ in the valuation equations. If the continuing-bank value of
++wealth were one, the bracket in $\Omega_{t+1}$ would equal one and the
++household discount factor would be recovered.
++
++Next eliminate deposits from the retained-wealth calculation. The current
++balance sheet gives
++\[
++D_t=Q_tK_{b,t}+Q^b_tB_{b,t}-N_t-L^q_t.
++\]
++For the individual continuing bank, before the sector's survival and entry
++aggregation, substitution gives
++\[
++\begin{aligned}
++N_{t+1}={}&R^k_{t+1}Q_tK_{b,t}+R^b_{t+1}Q^b_tB_{b,t}\\
++ &-R^d_t\big(Q_tK_{b,t}+Q^b_tB_{b,t}-N_t-L^q_t\big)
++ -R^L_tL^q_t.
++\end{aligned}
++\]
++Thus each risky holding earns its return relative to the deposit funding it
++requires. Internal net worth saves deposit repayment, while liquidity saves
++deposit repayment but incurs its own repayment. Collecting gives
+ \begin{align}
+ N_{t+1}={}&
+ (R^k_{t+1}-R^d_t)Q_tK_{b,t}
+@@ -1214,9 +1330,26 @@
+ \end{align}
+ The four terms are, respectively, the capital excess return, the bond excess
+ return, the saving from liquidity funding relative to deposits, and the safe
+-return on internal net worth. Matching the coefficients on
+-$Q_tK_{b,t}$, $Q^b_tB_{b,t}$, $N_t$, and $L^q_t$ in the guessed value function
+-gives
++return on internal net worth. For example, the capital-claim contribution
++to the Bellman equation is
++\[
++\beta E_t\big[\Omega_{t+1}(R^k_{t+1}-R^d_t)Q_tK_{b,t}\big]
++=\big[\beta E_t\Omega_{t+1}(R^k_{t+1}-R^d_t)\big]Q_tK_{b,t}.
++\]
++Today's chosen holding and its purchase price are known at $t$, so they can
++be factored out. The future return and future valuation weight remain inside
++the expectation. Comparing this coefficient with $\nu_{k,t}$ in the value
++guess gives the first relation below; bonds and internal net worth follow
++by the same matching operation.
++
++Liquidity also enters the separate future-liquidity term of the substituted
++Bellman equation. Its coefficient needs the response of the future bank state
++to today's liquidity, expressed in the same goods units. The local
++reconstruction below uses $\partial L^q_{t+1}/\partial L^q_t=\rho_{cbl}$
++for an additive stationary state. The source's description of a log process
++cannot be used at a zero steady stock; the following subsection explains the
++conversion and its limits. With that qualification, matching the coefficients
++on $Q_tK_{b,t}$, $Q^b_tB_{b,t}$, $N_t$, and $L^q_t$ gives
+ \begin{align}
+ \nu_{k,t}&=\beta E_t\Omega_{t+1}(R^k_{t+1}-R^d_t),\\
+ \nu_{b,t}&=\beta E_t\Omega_{t+1}(R^b_{t+1}-R^d_t),\\

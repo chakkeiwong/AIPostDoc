@@ -1,0 +1,3 @@
+# Senior PI Readout D206
+
+D206 nominates scale 0.15 as the current accepted-amplitude synthetic-validation lane. This is justified by D182's 3/3 finite no-flag scale-0.15 paths, rejection of all 15 scale-0.2-or-larger attempts, D198's scale-consistent truth dominance over the previous recovery points, and tight pydsge-Dynare selected-point likelihood parity. The committee synthetic blocker remains open: the lane still needs a reviewed accepted-amplitude validation protocol for the selected final candidate, with declared DGP, shock scale, measurement covariance, recovery criterion, cross-software replay, and nonclaims.

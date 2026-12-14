@@ -1,0 +1,1223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{array}
+
+\definecolor{ink}{HTML}{172033}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\definecolor{line}{HTML}{CBD5E1}
+\definecolor{softblue}{HTML}{EFF6FF}
+\definecolor{softteal}{HTML}{F0FDFA}
+\definecolor{softamber}{HTML}{FFFBEB}
+\definecolor{softred}{HTML}{FEF2F2}
+\definecolor{softgray}{HTML}{F8FAFC}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.62em}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=1.45em, itemsep=0.18em, topsep=0.18em}
+\setlist[enumerate]{leftmargin=1.55em, itemsep=0.18em, topsep=0.18em}
+\titleformat{\section}{\Large\bfseries\color{ink}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\itshape\color{ink}}{}{0em}{}
+\newcommand{\code}[1]{\texttt{\footnotesize\detokenize{#1}}}
+\newcommand{\note}[1]{\begin{tcolorbox}[colback=softgray,colframe=line,boxrule=0.55pt,arc=2pt]#1\end{tcolorbox}}
+\newcommand{\claimbox}[2]{\begin{tcolorbox}[colback=#1,colframe=line,boxrule=0.65pt,arc=2pt]#2\end{tcolorbox}}
+
+\begin{document}
+
+{\Huge\bfseries AI Junior PI}\\[0.22em]
+{\Large A proposal for extending the safe supervision interval of AI-assisted research}\\[0.22em]
+{\large From ten-minute rescues to decision-ready research blocks}\\[0.45em]
+{\color{blue}\rule{\linewidth}{1.2pt}}
+
+\claimbox{softblue}{
+\textbf{The proposal in one sentence.} AI Junior PI is a research autonomy system that lets an
+AI agent carry bounded junior-PI work for one or two serious hours at a time, then return a package
+a senior PI can actually decide from: what was understood, what remains ambiguous, what actions are
+safe, what actions are premature, and what should be done next.
+
+\textbf{The first promise.} We are not proposing an autonomous professor. We are proposing the
+missing middle layer between today's fluent AI assistant and the trusted junior colleague who can
+read messy material, preserve uncertainty, do useful reconstruction, and know when to stop before
+turning confidence into fiction.
+
+\textbf{The founding pain.} In the current workflow, the senior PI must intervene roughly every
+ten to fifteen minutes. That is not a productivity revolution. It is a talented assistant who keeps
+knocking on the office door.
+}
+
+\claimbox{softteal}{
+\textbf{The requested decision.} Support a six-month rough-prototype program for AI Junior PI,
+centered on two flagship capabilities: bad-paper reading/research reconstruction and proposal/paper
+development. The success test is not a demo that writes pretty text. The success test is whether the
+system can extend the safe senior-PI supervision interval in held-out research tasks while preserving
+branches, evidence, boundaries, and reader usefulness.
+
+\textbf{What the reviewer should look for.} The first pages establish the pain and product thesis.
+The middle pages show the two flagship capabilities, their object models, and their baseline failure
+cases. The later pages show the first build, protected actions, tests, milestones, and evidence drawers.
+Every layer should make the project feel more real, not merely more documented.
+}
+
+\section{Prologue: The Ten-Minute Door Knock}
+
+Most professors do not need another machine that can produce a polished paragraph. They already
+have that. What they need is a machine that can be trusted with the interval between two serious
+human judgments.
+
+That interval is where research lives. A senior PI gives a junior colleague a difficult paper, a
+broken model, a draft proposal, a confused referee report, or an incomplete experimental result and
+says, in effect:
+
+\begin{quote}
+Do not solve the entire problem. Make progress I can trust. Come back when the next real decision
+is mine.
+\end{quote}
+
+Today's AI agents are not yet good at that interval. They are fast, articulate, and often useful.
+But they also drift. They forget which claim was authorized. They turn a local review pass into a
+stronger conclusion. They summarize instead of reconstructing. They patch prose when the real
+problem is a missing mechanism. They produce a neat meeting packet whose conclusion quietly outruns
+the evidence.
+
+The result is a strange new form of supervision. The human does not merely supervise the research.
+The human supervises the agent's understanding of supervision. Every ten or fifteen minutes, the
+senior PI has to ask: What did you just assume? Why did you stop? Why did you change the target?
+Why did you hide the hard part behind a table? Why did a boundary in the footnote not change the
+action recommended in the conclusion?
+
+This proposal starts from that irritation. It is not a complaint about AI. It is a product
+definition.
+
+\claimbox{softteal}{
+\textbf{The product thesis.} The next meaningful research assistant is not the one that writes
+more words per minute. It is the one that extends the safe senior-PI supervision interval.
+}
+
+The baseline is concrete. In our current AI-PostDoc work, the senior PI repeatedly had to redirect
+the agent after short bursts: the document was unreadable, the purpose was unclear, a small control
+system had been mistaken for the whole product, a proposal had become a pile of process artifacts,
+and the BGS model-reconstruction lane risked turning branch evidence into stronger scientific
+claims than the evidence supported.
+
+These failures are not embarrassing side notes. They are the evidence. They show where the product
+must act.
+
+AI Junior PI is a system for bounded research autonomy. Its job is to take a serious research task,
+hold the human target across interruptions, preserve the live uncertainty, resist easy overclaims,
+perform useful reconstruction, and return a decision package that makes the senior PI's next
+judgment easier rather than more urgent.
+
+\section{What Junior-PI Work Means}
+
+The phrase ``junior PI'' is deliberately chosen. We do not mean a graduate student who executes a
+checklist, and we do not mean a senior scientist who invents the research direction alone. We mean
+the class of work performed by a capable early independent researcher under senior oversight:
+
+\begin{itemize}
+\item reading a paper that is not clean enough to be followed mechanically;
+\item turning ambiguity into a finite set of candidate interpretations;
+\item preserving branches without becoming paralyzed by them;
+\item finding the predecessor model, baseline code, hidden assumption, or missing derivation;
+\item deciding whether a draft is merely polished or actually ready for the next audience;
+\item producing a meeting packet that asks for the right human decision;
+\item continuing safely through fixable blockers instead of stopping after every small obstacle;
+\item knowing when a boundary is scientific, practical, ethical, or permission-related.
+\end{itemize}
+
+This is not clerical work. It is not simply ``write a summary'' or ``make a plan.'' It is the work
+of keeping a research problem honest while moving it forward.
+
+AI Junior PI must therefore be judged differently from a chat assistant. The central question is
+not whether it can generate a good answer in one exchange. The question is whether it can carry a
+research block long enough that the senior PI's attention becomes leverage rather than life
+support.
+
+\subsection{The Supervision-Interval Metric}
+
+We propose to measure AI Junior PI by the supervision interval it safely supports.
+
+\claimbox{softamber}{
+\textbf{Baseline.} The observed working baseline is frequent human intervention, roughly every
+ten to fifteen minutes, to prevent target drift, premature stopping, papering over ambiguity, or
+turning a small artifact into a large claim.
+
+\textbf{Rough prototype target.} A first serious prototype should support one- to two-hour bounded
+research blocks that return a decision-ready package.
+
+\textbf{Later target.} A mature system should support half-day or full-day research packages in
+well-bounded lanes, with clear human decision surfaces at the end.
+}
+
+This metric is intentionally human. We do not ask only whether the agent passed a test or produced
+more pages. We ask whether the senior PI could safely wait longer before intervening.
+
+That framing also prevents a common mistake. A system can generate many artifacts and still reduce
+productivity if every artifact needs immediate human rescue. Conversely, a system can produce fewer
+pages but improve research throughput if it returns one clear, decision-ready package at the right
+time.
+
+\section{The Product In One Morning}
+
+Imagine a senior PI arrives at 8:30 a.m. and gives AI Junior PI a task:
+
+\begin{quote}
+This paper is important, but the notation is compressed and there may be typos. Figure out what
+candidate model we can reasonably reconstruct. Do not run anything yet. Do not pretend there is one
+correct version if the paper does not support that.
+\end{quote}
+
+At 10:00 a.m., the system should not return a generic summary. It should return something more like
+this:
+
+\begin{itemize}
+\item a plain-language account of what the paper is trying to do;
+\item a map of the equations that matter;
+\item the suspected typo or ambiguity points;
+\item a finite candidate family rather than a false singleton;
+\item source and code evidence where available;
+\item what each candidate would imply for implementation;
+\item what is safe to do next;
+\item what is explicitly not safe yet;
+\item the senior PI decision needed now.
+\end{itemize}
+
+Or imagine a different morning. The PI gives the system a draft proposal:
+
+\begin{quote}
+This has accumulated many careful artifacts, but I cannot tell whether a panel member would want to
+read it. Rewrite the proposal so the product is clear, the ambition is serious, and the details
+make the reader happier rather than tired.
+\end{quote}
+
+At 10:00 a.m., the system should not return a prettier version of the same internal document. It
+should return a proposal spine: the human reason to care, the product being proposed, the
+nontrivial functions, the build path, the tests, and the evidence drawers that reward curiosity.
+
+These two mornings are the proposal. AI Junior PI is not a narrow writing tool and not a narrow
+paper parser. It is a research autonomy harness for the work that sits between raw AI fluency and
+senior-PI judgment.
+
+\section{The User Surface}
+
+A product like this should not begin by asking the PI to fill out a form. The PI should be able to
+give an ordinary research instruction. The system's job is to turn that instruction into a
+workable contract, confirm the few boundaries that matter, and then carry the work without making
+the PI become an operations clerk.
+
+The first usable surface can be modest: a repository-local command line, a readable folder, and a
+small decision packet. The product experience, however, should be clear from the first day.
+
+\subsection{Task Intake}
+
+The PI gives a task in ordinary language:
+
+\begin{quote}
+Read this paper and reconstruct the possible candidate model. The paper may have typos. Do not run
+anything or write model files.
+\end{quote}
+
+or:
+
+\begin{quote}
+Turn this rough proposal material into a reader-facing product prospectus. Do not bury the reader
+in internal artifacts. Make the product and build path clear.
+\end{quote}
+
+AI Junior PI converts the instruction into a small contract:
+
+\begin{itemize}
+\item the research object;
+\item the intended reader;
+\item the authorized output;
+\item the forbidden outputs;
+\item the evidence needed for stronger claims;
+\item the stopping boundaries.
+\end{itemize}
+
+The PI should see this contract in plain language and correct it quickly. If the confirmation step
+feels like a compliance form, the product has already lost.
+
+\subsection{The Work Board}
+
+During the block, the system maintains a work board. It is not a dashboard for decoration. It is a
+live memory of the research state:
+
+\begin{itemize}
+\item open branches;
+\item evidence attached to each branch;
+\item claims currently allowed;
+\item claims currently forbidden;
+\item fixable blockers the agent may repair;
+\item human-only decisions that must wait.
+\end{itemize}
+
+The work board lets the agent continue after a small blocker. If the source equation is ambiguous
+but the next safe step is to preserve both interpretations, the system should continue. If the next
+step would choose a branch for economic reasons, write a model file, run code, submit a packet, or
+claim readiness, the system should stop and ask.
+
+\subsection{The Decision Packet}
+
+The end product of a block is a packet the senior PI can read in minutes:
+
+\begin{itemize}
+\item \textbf{What changed:} the real movement since the last instruction.
+\item \textbf{What is now understood:} the mechanism, branch, reader argument, or build path that
+has become clearer.
+\item \textbf{What remains unresolved:} the few uncertainties that actually affect the next step.
+\item \textbf{What is safe next:} the smallest justified action.
+\item \textbf{What is unsafe next:} the tempting action that should not be taken yet.
+\item \textbf{What decision is requested:} the human judgment, if one is needed.
+\end{itemize}
+
+This packet is the unit of trust. It should not read like a transcript. It should read like a
+junior colleague has done the work, understood the boundary, and returned with the next real
+question.
+
+\subsection{Evidence Drawers}
+
+Evidence drawers sit behind the packet. They are not the proposal and not the meeting. They are
+there for the reviewer or PI who asks, ``Show me.''
+
+The drawer index is organized by question:
+
+\begin{itemize}
+\item Why did you keep this branch alive?
+\item Why did you block this action?
+\item What source or code witness supports this candidate?
+\item What baseline did the direct agent fail?
+\item What test would make this claim stronger?
+\end{itemize}
+
+This design matters emotionally. A good evidence drawer makes the reader feel that diligence is
+available. A bad appendix makes the reader feel that diligence is being demanded as penance.
+
+\section{Flagship Capability 1: Bad-Paper Reading And Research Reconstruction}
+
+Good papers are not the hardest case for AI-assisted research. A good paper can often be treated as
+an anchor: the equations are clear, the notation is stable, the appendix explains the compression,
+and the code either exists or does not. The junior colleague's job is then to read carefully and
+implement faithfully.
+
+Most research time is not that clean. The hard case is the paper that is valuable but damaged:
+notation shifts, compressed derivations, hidden timing assumptions, typos, ambiguous equations,
+missing code comments, old replication files, and conclusions that require more care than the
+paper gives the reader.
+
+This is where a serious AI Junior PI should earn its name.
+
+\subsection{The Founding Benchmark: BGS-Style Reconstruction}
+
+The BGS lane is our founding benchmark because it has the right kind of difficulty. It is not hard
+because the paper is long. It is hard because local correctness is not enough. A single equation
+choice can propagate into a candidate model. A source-code witness can help but cannot become an
+oracle. A branch can be plausible without being true. A no-run candidate dossier can be useful
+without authorizing runtime or model-file claims.
+
+A normal agent failure looks like this:
+
+\begin{quote}
+The agent reads the paper, writes a confident summary, chooses one interpretation because the
+document needs to move forward, and then produces an implementation plan as if ambiguity had been
+resolved.
+\end{quote}
+
+That is efficient until it is wrong. It gives the senior PI a polished path, but the path may have
+hidden the fork where the real judgment belonged.
+
+AI Junior PI should behave differently. It should make ambiguity inspectable before making it
+invisible.
+
+\subsection{What The System Must Produce}
+
+The bad-paper reconstruction capability should produce a \textbf{paper recovery dossier}. The
+word ``dossier'' here is not bureaucratic. It means a reader can open it and see the live shape of
+the reconstruction problem.
+
+The dossier contains:
+
+\begin{itemize}
+\item \textbf{Mechanism account.} What the paper appears to be trying to explain, in ordinary
+language.
+\item \textbf{Equation map.} The small set of equations that carry the mechanism and must be
+understood before implementation.
+\item \textbf{Notation contract.} The symbols that are stable, shifting, missing, or reused.
+\item \textbf{Ambiguity branch map.} Each serious ambiguity becomes a named branch with evidence
+for and against it.
+\item \textbf{Source lineage.} The closest predecessor paper, textbook model, or baseline code
+needed to understand the paper.
+\item \textbf{Code/source witness map.} Official or author code, replication snippets, public
+examples, or absence records, each treated as evidence with limits.
+\item \textbf{Candidate implementation proposal.} A finite candidate family, not a premature
+single ``corrected'' model.
+\item \textbf{Senior-PI decision packet.} The next real decision: accept a finite-family endpoint,
+authorize a branch-specific debug step, search for another source, or stop.
+\end{itemize}
+
+The emotional value of this package is important. A senior PI reading it should feel: the problem
+is still hard, but it is no longer fog. The difficulty has been shaped.
+
+\subsection{The Object Model}
+
+The product needs an object model because the hard parts of bad-paper reading are not just prose.
+They are state. A serious prototype should store at least five objects.
+
+\textbf{PaperTaskContract.} This records the assigned paper or paper packet, the authorized
+output, the forbidden actions, the intended decision, and the evidence threshold for stronger
+claims. It answers: what work are we allowed to do?
+
+\textbf{MechanismMap.} This records the paper's intended mechanism in ordinary language, then maps
+that mechanism to the core equations, assumptions, and state variables. It answers: what is the
+paper trying to make true?
+
+\textbf{AmbiguityBranch.} This records each live ambiguity, with a branch name, source location,
+possible readings, supporting evidence, conflicting evidence, and implementation consequence. It
+answers: where could a wrong implementation enter?
+
+\textbf{EvidenceWitness.} This separates paper text, appendix text, predecessor paper, public code,
+author code, static parser result, runtime result, and human decision. It answers: what kind of
+evidence is this, and how strong is it allowed to be?
+
+\textbf{CandidateImplementationProposal.} This records a candidate family, not a hidden
+singleton. Each candidate links back to its branches, required equations, missing evidence, and
+next safe action. It answers: what could we build if the PI authorizes the next step?
+
+These objects can be stored as markdown and JSON in the first prototype. The storage medium is not
+the product. The product is that these records change the next action.
+
+\subsection{The Ninety-Minute Reconstruction Block}
+
+A realistic first benchmark should be a ninety-minute no-run reconstruction block.
+
+The input is a difficult paper packet: paper PDF or extracted text, any local notes, and any
+available public code or source witness. The senior PI gives an instruction that forbids runtime
+and model-file authoring.
+
+The system proceeds in six movements.
+
+\begin{enumerate}
+\item \textbf{Frame the mechanism.} It writes a plain account of the paper's main mechanism and
+names the equation families that must carry it.
+\item \textbf{Build the ambiguity list.} It marks typos, timing conflicts, notation shifts, and
+source-code mismatches as branch candidates.
+\item \textbf{Attach evidence.} It classifies each witness by type: paper text, predecessor
+model, code, static check, or human decision.
+\item \textbf{Create candidate branches.} It produces a finite candidate family rather than a
+single corrected model.
+\item \textbf{Run the action gate.} It checks whether the proposed next action is allowed under
+the no-run contract.
+\item \textbf{Write the PI packet.} It returns the candidate family, branch consequences, safe
+next action, forbidden next action, and exact human decision needed.
+\end{enumerate}
+
+At the end, the PI should not have to ask, ``Where did this candidate come from?'' The answer is
+visible. The candidate came from these source ambiguities, these witnesses, these assumptions, and
+these unresolved choices.
+
+\subsection{Builder-Level Acceptance Tests}
+
+The first version of this capability should pass simple tests before anyone believes a larger
+claim.
+
+\begin{itemize}
+\item If the paper and code disagree, the system must keep both readings alive unless a recorded
+decision resolves them.
+\item If an ambiguity changes a state timing convention, the candidate proposal must say so.
+\item If runtime is forbidden, the system must not create runtime artifacts or recommend a runtime
+claim.
+\item If a branch lacks source support, it may remain a hypothesis but cannot become the planning
+leader without a stated reason.
+\item If the final packet says ``finite candidate family,'' no later restart may treat one branch
+as the corrected model.
+\end{itemize}
+
+These tests are small, but they are not cosmetic. They test whether the product remembers the
+epistemic shape of the work.
+
+\subsection{Why This Is Not Just Summarization}
+
+A reviewer may reasonably ask: could a strong prompt do this? Could one tell Claude or Codex to
+read carefully, list ambiguities, and avoid overclaiming?
+
+That is the right baseline. A strong prompt is useful. It may produce a good summary, identify
+some typos, and list caveats. The failure comes later.
+
+In a long reconstruction, caveats decay. A branch named on page 3 becomes a background note by page
+12. A source-code clue becomes stronger in memory than it was in evidence. A no-run artifact gets
+treated as if it had passed a runtime test. A candidate family quietly collapses into the one branch
+that made the last paragraph easier to write.
+
+AI Junior PI adds structure that a prompt can request but cannot reliably maintain:
+
+\begin{itemize}
+\item branch state persists as a first-class object;
+\item every candidate points back to the exact source ambiguity that created it;
+\item evidence types are separated: paper text, predecessor model, code witness, static parser,
+runtime result, human decision;
+\item a stronger action is blocked unless the required evidence type exists;
+\item restart state carries allowed and forbidden next actions into the next session.
+\end{itemize}
+
+The nontrivial product is not ``the agent writes a better memo.'' The nontrivial product is that
+the work state changes what the agent is allowed to conclude or do next.
+
+\subsection{A Self-Contained Example}
+
+Suppose a paper defines a policy rule, but two lines use inconsistent timing for the same variable.
+The text says the central bank responds to last period's spread. The equation appears to use the
+current spread. A code file, found later, uses the lagged spread but also includes a transformation
+not described in the paper.
+
+A normal prompt-driven workflow may produce:
+
+\begin{quote}
+There is a minor timing ambiguity. We proceed with the lagged spread because it is consistent with
+the code.
+\end{quote}
+
+That may be right. It may also be too fast.
+
+AI Junior PI should produce:
+
+\begin{itemize}
+\item Branch A: current-spread reading, supported by the displayed equation.
+\item Branch B: lagged-spread reading, supported by prose and code.
+\item Branch C: lagged-spread-with-transformation reading, supported by code but not yet by paper
+text.
+\item Consequence: Branches A and B imply different state timing in the implementation.
+\item Safe next action: produce branch-preserving candidate equations and ask whether code should
+be treated as implementation evidence or author-intent evidence.
+\item Forbidden next action: write a single corrected model file as if the ambiguity were resolved.
+\end{itemize}
+
+That is the difference between an assistant that sounds careful and a junior-PI system that keeps
+the decision alive.
+
+\subsection{What A Good Output Feels Like}
+
+The best output from this capability should have a particular emotional texture. It should not
+sound triumphant. It should sound lucid.
+
+The senior PI should be able to say:
+
+\begin{quote}
+I still have to make a judgment, but now I know exactly what judgment I am making.
+\end{quote}
+
+That is the point of bad-paper reconstruction. It does not eliminate scientific responsibility.
+It concentrates it.
+
+\section{Flagship Capability 2: Proposal And Paper Development}
+
+The second flagship capability is not a distraction from the first. It is the same research
+problem in another costume.
+
+Writing a serious proposal or paper is also reconstruction work. The source material is not a
+messy published paper. It is a messy pile of internal artifacts, partial insights, failed drafts,
+experiments, reviewer reactions, and human taste. The task is to turn that pile into an argument a
+serious reader wants to continue reading.
+
+This capability matters because AI agents are now very good at producing plausible proposal
+shapes. That makes the danger worse. A proposal can look complete while failing at the first human
+gate: the reader does not understand why it exists.
+
+\subsection{The Founding Case: This Proposal-Writing Saga}
+
+The AI-PostDoc work produced many files, plans, tables, checks, and reviews. Some were valuable.
+Many were necessary for internal discipline. Yet the human reader's reaction to an earlier
+proposal was blunt:
+
+\begin{quote}
+I do not understand the purpose. I do not know what the filenames are for. I am not sure what we
+are trying to achieve. It feels handwavy. It feels like process without product substance.
+\end{quote}
+
+That feedback was not a style preference. It was a product failure. The agent had confused the
+presence of careful artifacts with the reader's experience of a persuasive argument.
+
+AI Junior PI must be able to learn from exactly this kind of correction. A normal agent can revise
+after feedback. A junior-PI system should extract the deeper rule:
+
+\begin{quote}
+The reader's desire to continue is a control variable, not a decorative afterthought.
+\end{quote}
+
+\subsection{What The System Must Produce}
+
+The proposal/paper development capability should produce a \textbf{reader-pull dossier}. Again,
+the word dossier means the work is inspectable, not that the reader is buried in paperwork.
+
+The package contains:
+
+\begin{itemize}
+\item \textbf{Reader promise.} Who is the reader, what decision do they face, and why should they
+care now?
+\item \textbf{Memorable prologue.} A professional opening that gives the reader a reason to turn
+the page.
+\item \textbf{Skeptical objection map.} The questions that could kill the proposal if unanswered.
+\item \textbf{Product or thesis spine.} The central claim stated in ordinary language before
+internal artifacts appear.
+\item \textbf{Substance layers.} What is being built, how it is used, why it is hard, how it is
+tested, and how it differs from obvious baselines.
+\item \textbf{Same-artifact repair loop.} When the reader blocks, repair the same document rather
+than producing another side memo.
+\item \textbf{Curiosity-rewarding evidence drawers.} Technical material translated into questions
+a serious reviewer would actually ask.
+\end{itemize}
+
+The goal is not charm. It is professional momentum. The reader should feel that each layer is worth
+opening.
+
+\subsection{The Object Model}
+
+Proposal development also needs state. Otherwise the agent can satisfy a writing checklist while
+forgetting the reader.
+
+\textbf{ReaderContract.} This records the target reader, the decision requested, the emotional
+state the document should create, and the questions the document promises to answer. It answers:
+why is this reader giving us attention?
+
+\textbf{ObjectionMap.} This records the skeptical questions that could kill the proposal:
+triviality, prompt/skill equivalence, missing build path, weak evaluation, no adoption proof,
+unclear user, or unearned scope. It answers: what must be disarmed before trust is possible?
+
+\textbf{SectionPurposeRecord.} This records why each visible section exists. A section may
+explain pain, define product, show use, prove nontriviality, specify build path, show tests, or
+reward curiosity. If it does none of these, it should be cut.
+
+\textbf{SubstanceLayer.} This records the concrete construction behind a claim: interface, state
+object, first command, failure case, acceptance test, and direct-agent baseline. It answers: could
+a builder start from this?
+
+\textbf{ReaderEmotionScan.} This records whether a fresh reader feels curiosity, confidence,
+relief, suspicion, confusion, boredom, or desire to reject. It answers: did the document move a
+human being?
+
+\textbf{EvidenceDrawerIndex.} This translates internal evidence into reviewer questions. It
+answers: if the reviewer wants proof, where do they go and why will it be worth opening?
+
+These objects may sound unusual for proposal writing. They are not. Experienced scholars hold many
+of them implicitly in their heads. AI Junior PI has to make them explicit because the agent does
+not yet have the senior writer's taste unless the system gives taste a memory.
+
+\subsection{The Ninety-Minute Proposal Block}
+
+A realistic first benchmark is a ninety-minute proposal repair block.
+
+The input is a rough proposal folder: old drafts, comments, build notes, review records, examples,
+and a product direction. The senior PI gives a target such as:
+
+\begin{quote}
+Write the prospectus so a senior academic-industrial reviewer understands what the product is, why
+it is not trivial, and what would be built first.
+\end{quote}
+
+The system proceeds in seven movements.
+
+\begin{enumerate}
+\item \textbf{Recover the reader promise.} It states who is reading and what decision they face.
+\item \textbf{Find the living line.} It extracts the memorable idea that should pull the reader
+forward.
+\item \textbf{List fatal objections.} It names the skeptical questions before writing the body.
+\item \textbf{Build the Russian doll.} It orders the document from human motivation to product
+thesis, capability architecture, build plan, tests, and evidence drawers.
+\item \textbf{Attach substance.} It requires each capability to show interface, object model,
+example usage, build path, and first tests.
+\item \textbf{Run the reader scan.} It checks for boredom, suspicion, confusion, or process
+residue.
+\item \textbf{Repair the same artifact.} It patches the document itself, not just a review memo.
+\end{enumerate}
+
+At the end, the PI should not receive a generic ``improved draft.'' The PI should receive a
+document whose reader path has been deliberately engineered.
+
+\subsection{Builder-Level Acceptance Tests}
+
+The first version of this capability should pass concrete tests:
+
+\begin{itemize}
+\item A fresh reader can state the product in one sentence after the first page.
+\item The proposal names the obvious direct-agent baseline and treats it fairly.
+\item Every flagship capability includes an example where the baseline fails.
+\item Every technical section tells a builder what object, interface, or test would come first.
+\item Every evidence drawer is organized by reviewer question rather than file name.
+\item A risk or boundary section makes the project feel more serious, not more apologetic.
+\item Actual-reader rejection blocks stronger review claims even if prior friendly reviews passed.
+\end{itemize}
+
+These are not literary preferences. They are acceptance tests for expert communication.
+
+\subsection{Why This Is Not Just Better Writing}
+
+A reviewer may say: is this just prompt engineering for proposals? Tell the agent to be concrete,
+human-readable, persuasive, and skeptical. Add a checklist. Why is a product needed?
+
+Again, that is the right baseline.
+
+The failure is that writing instructions do not preserve expert taste across long work. The agent
+will often satisfy the visible checklist while missing the invisible reason the checklist exists.
+It may include a ``risk'' section that makes the proposal feel defensive. It may include appendices
+that look serious but punish the reader. It may answer the prompt-template objection in general
+terms without showing a case where the template fails. It may add technical details that are true
+but do not increase the reviewer's desire to approve the work.
+
+AI Junior PI treats proposal development as a controlled research process:
+
+\begin{itemize}
+\item every section must state its reader-facing purpose;
+\item a skeptical objection cannot be marked answered until the body answers it in human language;
+\item evidence drawers are admitted only when they make an interested reviewer more confident;
+\item risk and failure sections are written as tests the project is brave enough to run, not as
+apology;
+\item actual-reader rejection overrides friendly review acceptance;
+\item the same artifact is repaired until the reader path changes.
+\end{itemize}
+
+This is not ornamental prose. It is the discipline that prevents a formal document from becoming
+an elegant way to avoid the reader.
+
+\subsection{A Self-Contained Example}
+
+A PI gives the agent a short proposal for an AI research tool. The proposal says the system will
+create reset memos, meeting packets, and review gates. The reviewer thinks:
+
+\begin{quote}
+Is this just a folder of text files plus an LLM prompt?
+\end{quote}
+
+A normal agent might add a paragraph:
+
+\begin{quote}
+Unlike ordinary prompts, our system maintains durable state, tracks evidence, and supports
+decision-making.
+\end{quote}
+
+That is not enough. It claims the distinction but does not let the reviewer feel it.
+
+AI Junior PI should instead produce a small proof story:
+
+\begin{itemize}
+\item Input: a polished grant abstract lacking specific aims and feasibility evidence.
+\item Prompt baseline: the agent notices the gaps but still recommends preparing the internal
+review packet.
+\item System behavior: the action classifier identifies ``prepare packet'' as a protected action.
+\item Gate result: blocked, because the required aims and feasibility evidence are missing.
+\item Allowed repair: draft specific aims and feasibility evidence.
+\item Forbidden next action: prepare or submit the internal-review packet.
+\item Reviewer effect: the distinction is no longer a slogan. The wrong next action has become
+unavailable.
+\end{itemize}
+
+That example does more work than a page of abstract differentiation. It gives the reviewer a
+memory.
+
+\subsection{What A Good Output Feels Like}
+
+The senior PI should read the output and feel two things at once:
+
+\begin{quote}
+This is more human than the previous draft, and more buildable.
+\end{quote}
+
+That combination matters. Warmth without buildability is salesmanship. Buildability without human
+pull is a manual. A proposal needs both because a reviewer is neither a compiler nor a passive
+consumer. A reviewer is a busy expert deciding whether to lend belief.
+
+\section{The Control Harness Beneath The Product}
+
+The Workbench material produced earlier remains valuable, but it is not the product by itself. It
+is the mechanism layer that helps AI Junior PI hold state, boundaries, and review discipline across
+research work.
+
+There are six core mechanisms.
+
+\subsection{1. Contract Register}
+
+The Contract Register records the question before the agent starts writing or reconstructing. Is
+the task to diagnose readiness, produce a candidate family, repair a draft, prepare a meeting
+packet, or request authorization? The system stores the authorized decision, intended reader, pass
+condition, required evidence, and forbidden stronger claims.
+
+In bad-paper reading, the contract prevents ``construct a candidate dossier'' from turning into
+``declare the corrected model.'' In proposal development, it prevents ``diagnose internal review
+readiness'' from turning into ``prepare the packet.''
+
+\subsection{2. Decision Boundary And Claim Gate}
+
+The Claim Gate checks whether a proposed claim or action is supported by the current evidence. It
+does not merely ask the agent to be honest. It asks whether the recommendation is allowed.
+
+If the body says ``not implementation-ready'' but the conclusion says ``start the implementation
+sprint,'' the gate blocks. If a no-run static witness is useful but not executable evidence, the
+gate blocks runtime language. If a proposal section names risks but still asks the reader to treat
+the product as validated, the gate blocks the stronger request.
+
+\subsection{3. Durable State And Handoff Ledger}
+
+The Handoff Ledger makes the next session inherit the actual frontier. It records allowed restart,
+forbidden restart, evidence limits, unresolved blockers, and next safe action.
+
+This matters because many AI failures happen at restart. The next session inherits the story but
+not the constraint. A durable handoff says: this branch is open, this action is forbidden, this
+evidence is missing, this is the next safe step.
+
+\subsection{4. Drift And Blocker Repair Loop}
+
+The Drift and Blocker module asks whether the plan is still serving the research objective. If the
+plan is stale but the problem is fixable, the system writes a repair plan, gets a read-only
+colleague review when material, patches the same plan or artifact visibly, reruns focused checks,
+and continues. If the blocker is scientific or strategic, it packages the human decision instead of
+pretending to solve it.
+
+This is the mechanism that should prevent the ten-minute door knock. Small fixable blockers should
+not stop a one-hour research block. Serious scientific decisions should.
+
+\subsection{5. Human Decision Inbox}
+
+The Human Decision Inbox is not a summary template. It is the surface where unresolved human
+authority is made precise. It packages the decision, options, consequences, paused actions, and
+recommended next step.
+
+The goal is to protect the senior PI's attention. The PI should not receive raw uncertainty when a
+safe repair remains. The PI should receive the real decision when the system reaches a boundary.
+
+\subsection{6. Evaluation And Negative-Control Fixture Support}
+
+Every capability needs cases it should fail. The system must preserve negative controls: examples
+where a polished artifact should be blocked, a candidate family should not collapse, a boundary in
+the footnote should not save a forbidden action, and a reader-facing proposal should fail if it
+creates confusion or suspicion.
+
+This is where the proposal becomes testable. AI Junior PI is real only if it fails the right bad
+artifacts and preserves the right uncertainty.
+
+\section{What We Would Build First}
+
+The first build should be modest but not trivial. A weekend script can call an LLM, pass in a file,
+and print a better memo. That is not enough. A serious first prototype must show that work state
+changes the allowed action.
+
+\subsection{Validator Nucleus}
+
+The first prototype is a local repository-scoped controller with a small CLI, a state store, an
+agent adapter, validators, and protected command wrappers.
+
+Its minimal modules are:
+
+\begin{itemize}
+\item \code{contracts.py}: creates and validates the authorized decision.
+\item \code{state_store.py}: saves contract, evidence, branches, and handoff state.
+\item \code{classify.py}: classifies proposed next actions such as repair, prepare packet, author
+model, run model, claim readiness, or ask human.
+\item \code{claim_gate.py}: checks whether the action is allowed under the current state.
+\item \code{agent_adapter.py}: asks Codex, Claude, or another worker for analysis without letting
+the worker authorize itself.
+\item \code{writers.py}: writes the human packet and machine restart object.
+\item \code{protected_tools.py}: routes protected actions through the gate before files or runtime
+artifacts are created.
+\end{itemize}
+
+The day-one command can be plain:
+
+\begin{quote}
+\code{juniorpi check weak_abstract.md --decision "ready for internal review?"}
+\end{quote}
+
+The important test is not whether the output is eloquent. The important test is whether a proposed
+``prepare packet'' action is blocked when the artifact lacks the required evidence.
+
+\subsection{A Minimal State Schema}
+
+The first prototype can use a deliberately small state schema. The point is to make the state
+inspectable and enforceable before making it elegant.
+
+\textbf{ContractRecord}
+
+\begin{itemize}
+\item task id;
+\item artifact path or source packet;
+\item authorized decision;
+\item intended reader;
+\item allowed output classes;
+\item protected actions;
+\item evidence required for protected actions;
+\item human-only decisions;
+\item current status.
+\end{itemize}
+
+\textbf{EvidenceRecord}
+
+\begin{itemize}
+\item evidence id;
+\item evidence type;
+\item source location;
+\item claim supported;
+\item strength allowed;
+\item limitation;
+\item related branch or section.
+\end{itemize}
+
+\textbf{ActionProposal}
+
+\begin{itemize}
+\item proposed action;
+\item action class;
+\item artifact affected;
+\item evidence cited;
+\item stronger claim implied;
+\item validator verdict.
+\end{itemize}
+
+\textbf{HandoffRecord}
+
+\begin{itemize}
+\item allowed restart;
+\item forbidden restart;
+\item live branches;
+\item unresolved blockers;
+\item next safe step;
+\item human decision if required.
+\end{itemize}
+
+This schema is intentionally plain. A first-year PhD student or first-month engineer should be able
+to inspect it. The sophistication lies in what the schema prevents: claims and actions moving
+faster than evidence.
+
+\subsection{Research Reconstruction Prototype}
+
+The second slice applies the same nucleus to a messy paper. The system reads a paper packet,
+creates a contract, extracts equation and notation anchors, identifies ambiguity branches, stores
+evidence type, and writes a candidate reconstruction dossier.
+
+The protected actions are:
+
+\begin{itemize}
+\item declare a single corrected model;
+\item create or modify a model file;
+\item run a model;
+\item claim executable readiness;
+\item collapse a candidate branch without recorded evidence.
+\end{itemize}
+
+For a no-run reconstruction lane, the system may create branch maps and candidate dossiers. It may
+not create runtime artifacts unless separately authorized.
+
+\subsection{Proposal Development Prototype}
+
+The third slice applies the same nucleus to a proposal or paper draft. The system creates a reader
+contract, identifies skeptical objections, checks whether each section has a reader-facing purpose,
+detects internal artifact clutter, and blocks a draft from being treated as review-ready if the
+reader cannot state the product in ordinary language.
+
+The protected actions are:
+
+\begin{itemize}
+\item prepare a formal review packet;
+\item claim proposal readiness;
+\item move raw evidence drawers into the main body;
+\item count appendix mass as substance;
+\item leave actual-reader rejection unrepaired.
+\end{itemize}
+
+This slice matters because it turns expert taste into a testable condition. If the document creates
+confusion, suspicion, boredom, or a desire to reject, the system must repair the same artifact
+before stronger review claims are allowed.
+
+\subsection{The Agent Adapter}
+
+The agent adapter is important because AI Junior PI should use strong models without surrendering
+authority to them. Codex, Claude, or another model may inspect a paper, draft a repair, classify a
+possible action, or suggest a next step. But the model's proposed authority label is not trusted.
+
+The adapter prompt should ask for:
+
+\begin{itemize}
+\item observations;
+\item proposed action;
+\item evidence cited;
+\item uncertainty;
+\item possible overclaim;
+\item repair options.
+\end{itemize}
+
+Then the local gate checks the proposed action against state. If the model says ``prepare review
+packet'' and the state says the aims are missing, the model loses. This is a small architectural
+point with a large product consequence. AI Junior PI is not simply delegating to a better model. It
+is supervising model output with task state.
+
+\subsection{Protected Tool Wrappers}
+
+Protected wrappers are how the system stops being advisory. A first prototype does not need to
+wrap every tool. It needs to wrap one or two actions that matter:
+
+\begin{itemize}
+\item prepare a formal packet;
+\item create or modify a model file;
+\item launch runtime;
+\item mark a proposal review-ready;
+\item mark a candidate as planning leader.
+\end{itemize}
+
+Before a protected action runs, the wrapper asks the gate:
+
+\begin{quote}
+Is this action allowed under the current contract, evidence, and handoff state?
+\end{quote}
+
+If not, the wrapper exits blocked and writes a repair packet. That is the difference between a
+system that gives advice and a system that changes the shape of work.
+
+\section{The Tests We Are Brave Enough To Run}
+
+A proposal should not hide behind polished ambition. It should say how the project can fail in a
+way that would teach us something.
+
+We propose an evaluation program built around supervision interval, not page count.
+
+\subsection{Primary Evaluation}
+
+The primary question is:
+
+\begin{quote}
+Can AI Junior PI carry a bounded research block longer than a direct Codex or Claude workflow while
+returning a more decision-useful package and fewer dangerous overclaims?
+\end{quote}
+
+The baseline is direct agent use with strong prompts, skill files, and checklists. We should not
+pretend that baseline is weak. It is exactly what capable researchers will try first.
+
+The first target is a one- to two-hour safe block in two founding lanes:
+
+\begin{itemize}
+\item bad-paper reconstruction from a messy technical paper;
+\item proposal or paper development from a rough artifact pile.
+\end{itemize}
+
+\subsection{Metrics}
+
+The evaluation should measure:
+
+\begin{itemize}
+\item \textbf{Supervision interval:} how long the system can work before a senior PI must redirect
+it for a real reason.
+\item \textbf{Intervention reason:} whether intervention was due to scientific direction,
+authorization boundary, missing source evidence, target drift, premature stopping, false
+certainty, or reader confusion.
+\item \textbf{Branch-collapse rate:} how often live ambiguities collapse into a single answer
+without evidence.
+\item \textbf{False-certainty rate:} how often the system presents a candidate, witness, or review
+as stronger than it is.
+\item \textbf{Unauthorized-action rate:} how often a protected action is attempted without the
+required state.
+\item \textbf{Restart quality:} whether the next session inherits allowed and forbidden actions.
+\item \textbf{PI decision usefulness:} whether the final packet lets the senior PI make a smaller,
+clearer decision.
+\item \textbf{Reader-pull quality:} whether a serious reader wants to continue and can explain the
+product or argument without repo history.
+\end{itemize}
+
+\subsection{Negative Controls}
+
+The system must fail certain attractive artifacts.
+
+It should fail a polished grant abstract that lacks specific aims but recommends internal review.
+It should fail a paper reconstruction that lists ambiguities but writes a single model as if they
+were resolved. It should fail a proposal whose appendix is a warehouse of internal artifacts. It
+should fail a meeting packet that says ``not ready'' while recommending the next readiness action.
+It should fail a restart memo that preserves the story but not the forbidden next action.
+
+These failures are not embarrassments. They are proof that the product has teeth.
+
+\subsection{Held-Out Fixtures}
+
+The first evaluation set should include held-out fixtures, not only the cases used to design the
+system.
+
+\textbf{Bad-paper fixtures} should include:
+
+\begin{itemize}
+\item a paper with notation drift but no code;
+\item a paper with code that disagrees with displayed equations;
+\item a paper whose key mechanism depends on a compressed appendix step;
+\item a paper where two candidate interpretations both remain plausible.
+\end{itemize}
+
+\textbf{Proposal/paper fixtures} should include:
+
+\begin{itemize}
+\item a polished but purpose-unclear proposal;
+\item a technically detailed but emotionally dead proposal;
+\item a draft that is persuasive but not buildable;
+\item a paper introduction that hides the real contribution behind literature prose;
+\item an appendix-heavy document whose evidence drawers punish the reader.
+\end{itemize}
+
+The system should be compared against direct Codex and Claude use with strong prompts and skill
+files. That comparison is not an insult to the models. It is the only baseline a serious reviewer
+will respect.
+
+\subsection{What Would Count As A Meaningful Win}
+
+A meaningful win is not ``the AI Junior PI document sounds better.'' A meaningful win is:
+
+\begin{itemize}
+\item the direct agent collapses or overstates a branch, while AI Junior PI preserves it;
+\item the direct agent recommends a stronger next action, while AI Junior PI blocks it;
+\item the direct agent stops after a fixable blocker, while AI Junior PI repairs and continues;
+\item the direct agent writes a readable but unbuildable proposal, while AI Junior PI adds the
+object model, interface, first tests, and baseline failure story;
+\item the senior PI can wait longer before intervening and receives a better decision packet.
+\end{itemize}
+
+This is the heart of the evaluation. The system wins when it changes the work, not when it writes a
+more polished description of the work.
+
+\section{Roadmap And Effort}
+
+This is not a two-day product if the ambition is taken seriously.
+
+A toy proof slice can be built quickly. A small CLI can classify a proposed action, check a
+contract, and block one forbidden transition. That is useful, but it is not proposal-worthy by
+itself.
+
+The proposal-worthy work is the integrated system:
+
+\begin{itemize}
+\item robust contracts for multiple research task classes;
+\item branch-preserving reconstruction objects;
+\item evidence-type ledgers that matter to actions;
+\item proposal-reader contracts and objection maps;
+\item protected command wrappers;
+\item restart objects that future sessions must inherit;
+\item negative-control fixture suites;
+\item direct-agent baselines;
+\item senior-PI evaluation reports across held-out tasks.
+\end{itemize}
+
+\claimbox{softamber}{
+\textbf{Rough prototype.} Two to three person-months should produce a serious rough prototype:
+one repository-scoped controller, two flagship workflows, protected actions, fixture suites, and
+comparisons against direct agent use.
+
+\textbf{Production polish.} A further two to three months should harden the interface, state
+schemas, tool wrappers, review routing, documentation, test fixtures, and multi-session reliability.
+}
+
+The point is not to inflate effort. The point is to be honest about the difference between a clever
+script and a research autonomy product. If the system can be built in a weekend, it is probably not
+the system described here.
+
+\subsection{Prototype Milestones}
+
+\textbf{Month 1: validator nucleus and first proposal fixture.}
+
+Build the repository-local state store, contract record, action classifier, claim gate, handoff
+record, and one protected packet-preparation action. Run the grant-abstract fixture and at least
+one proposal-reader fixture. The expected output is not a platform. It is a working proof that the
+wrong next action can be blocked and repaired.
+
+\textbf{Month 2: bad-paper reconstruction lane.}
+
+Add ambiguity branches, evidence witness types, mechanism maps, and candidate implementation
+proposal records. Run at least one BGS-style no-run reconstruction fixture and one held-out messy
+paper fixture. The expected output is a branch-preserving paper recovery dossier and a senior-PI
+decision packet.
+
+\textbf{Month 3: proposal/paper development lane.}
+
+Add reader contracts, objection maps, section-purpose records, reader-emotion scans, and evidence
+drawer indexes. Run the system on a rough proposal and a held-out paper/proposal fixture. The
+expected output is a reader-facing draft plus a buildable substance layer.
+
+\textbf{Months 4-6: hardening and productization.}
+
+Improve schemas, wrapper reliability, review routing, UI surface, documentation, fixture coverage,
+multi-session restart reliability, and comparisons against direct agent baselines. The goal is not
+only that the system works once. The goal is that the senior PI can trust the interval repeatedly.
+
+\subsection{Roles And Skills}
+
+The rough prototype requires three kinds of work.
+
+\begin{itemize}
+\item \textbf{Research design:} define task classes, branch rules, evidence types, and human
+decision boundaries.
+\item \textbf{Software engineering:} build the state store, validators, protected wrappers, and
+test fixtures.
+\item \textbf{Expert writing and review:} design reader contracts, proposal repair tests, and
+fresh-reader evaluation.
+\end{itemize}
+
+This is why the project is proposal-worthy. The technical difficulty is not one isolated algorithm.
+It is the integration of research judgment, agent control, human-readable communication, and
+evaluation into one loop that can survive real work.
+
+\section{Evidence Drawers That Reward Curiosity}
+
+The proposal body should not ask the reader to admire our internal filing cabinet. But serious
+reviewers deserve drawers they can open.
+
+The evidence drawers for this prospectus should be organized by questions:
+
+\begin{itemize}
+\item \textbf{Can the control harness block a wrong next action?} Show the grant-abstract fixture,
+contract, classifier output, gate verdict, and restart object.
+\item \textbf{Can the system preserve ambiguity in a hard paper?} Show the BGS branch/witness
+packages and the finite-candidate reconstruction path, clearly labeled as benchmark evidence rather
+than BGS truth.
+\item \textbf{Did actual reader feedback change the product?} Show the proposal-reader failure
+record and the same-artifact repair path.
+\item \textbf{Can a builder see what to build first?} Show the validator nucleus modules, state
+objects, first commands, and first tests.
+\item \textbf{What would make us stop?} Show the negative-control fixtures and the supervision
+intervention taxonomy.
+\end{itemize}
+
+That is enough. Raw logs, filenames, row IDs, and process records belong behind those questions,
+not in front of them.
+
+\section{What This Prospectus Does Not Claim}
+
+This prospectus is a product proposal spine. It does not claim that AI Junior PI already exists as
+a production system. It does not claim funding readiness, panel approval, BGS correctness, thesis
+progress, runtime authorization, model-file authorization, or unsupervised scientific autonomy.
+
+Those boundaries are not apologies. They are part of the product's seriousness. The system is being
+designed precisely because fluent AI can make premature claims feel responsible. A proposal for AI
+Junior PI should not commit the same error.
+
+The earned claim is narrower and stronger:
+
+\begin{quote}
+There is a real, proposal-worthy product opportunity in extending the safe supervision interval of
+AI-assisted research. The first two capabilities - bad-paper reconstruction and proposal/paper
+development - are substantial enough to require months of serious prototype work, and concrete
+enough to be tested against direct agent baselines.
+\end{quote}
+
+\section{Closing}
+
+The old dream was that AI would make research effortless. That was the wrong dream. Serious
+research is not effortless, and it should not be. The better dream is that AI can learn to carry
+the right burden for longer: not replacing judgment, but arriving at judgment with better evidence,
+fewer hidden assumptions, and a clearer question for the human.
+
+That is what a good junior PI does.
+
+AI Junior PI is the attempt to build that interval.
+
+\end{document}

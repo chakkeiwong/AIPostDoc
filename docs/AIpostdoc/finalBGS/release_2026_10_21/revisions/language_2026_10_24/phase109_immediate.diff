@@ -1,0 +1,327 @@
+--- v163/concept_first_frontmatter.tex
++++ working/concept_first_frontmatter.tex
+@@ -1592,9 +1592,10 @@
+ its own regime definition.  The solution procedure must therefore guess a
+ path, solve the equations conditional on that path, and verify every binding
+ and slack inequality.  OccBin and efficient occasionally binding constraint
+-methods are names for ways of organizing this fixed-point problem.  A stored
+-sequence of policy masks supplies a path to replay; it does not by itself show
+-that the reconstructed model would select that path.
++methods are names for ways of organizing this fixed-point problem.  The authors' saved states and shocks, together with their instructions for
++removing selected shocks, allow their counterfactual calculation to be
++replayed. Reproducing that calculation does not by itself show that the
++reconstructed model would select the same lower-bound regime path.
+ 
+ \section*{The conditional mechanism linking QE to investment and consumption}
+ 
+@@ -1693,7 +1694,7 @@
+ What asset base does a new bank inherit? & bank-held versus total assets & future aggregate net worth\\
+ Can zero-normal liquidity be logged? & structural level versus scaled measurement & strength and identification of the liquidity channel\\
+ What does the long bond pay? & payoff and price convention & bond spread, fiscal accounting, and purchase composition\\
+-Is the lower-bound path supplied or solved? & replayed masks versus endogenous regime choice & $\pi\to(i-E\pi)\to C$\\
++Is the lower-bound path supplied or solved? & stored-path replay versus endogenous regime choice & $\pi\to(i-E\pi)\to C$\\
+ \bottomrule
+ \end{tabular}
+ \end{center}
+@@ -1723,8 +1724,8 @@
+ Agreement between programs checks that the specified model is calculated
+ consistently across implementations. Neither test determines whether the
+ source specifies a unique model, whether the posterior has been adequately
+-explored, or whether the supplied policy masks solve the structural regime
+-problem. Those questions require separate comparisons.
++explored, or whether the computed counterfactual paths satisfy their own
++lower-bound regime inequalities. Those questions require separate comparisons.
+ 
+ Every one of these experiments eventually compares a model quantity with a
+ reported number, stored output, or observed series.  That comparison is not
+--- v163/sme_scene_reconstruction.tex
++++ working/sme_scene_reconstruction.tex
+@@ -25,9 +25,9 @@
+ 
+ A stored path can be replayed even when the public sources leave a sign or
+ measurement rule ambiguous. Two programs can agree because both were given the
+-same restricted branch and supplied regime mask. Neither fact shows that the
+-branch is the unique BGS model or that the supplied mask satisfies the model's
+-own inequalities.
++same restricted model and proposed regime sequence. Neither fact shows that
++the specification is the unique BGS model or that the proposed sequence
++satisfies the model's own inequalities.
+ 
+ The bank example makes the distinction economic. A changed valuation rule
+ can change the return a bank requires on capital. That return changes the
+--- v163/sme_scene_experiments.tex
++++ working/sme_scene_experiments.tex
+@@ -12,7 +12,7 @@
+ the economic mechanism? Agreement between two calculations at one parameter
+ point cannot answer that question about an entire distribution.
+ 
+-Suppose both programs report log likelihoods differing by $0.05$ at one matched point.  Relative to a predeclared diagnostic tolerance, that can be useful evidence that the implementations evaluate nearly the same declared likelihood there.  It says nothing about whether the declared system is faithful to the paper, whether printed BGS appendix equation (C.75) is consistent with the level pricing relation, whether the BGS appendix equation (C.38) or YAML liquidity fixed point is intended, or whether the YAML's hybrid entrant equation is correct.  Suppose the author output also reproduces investment at $7.94$.  That proves the number is present in the released output, not that the model independently selected the supplied regime mask.
++Suppose both programs report log likelihoods differing by $0.05$ at one matched point.  Relative to a predeclared diagnostic tolerance, that can be useful evidence that the implementations evaluate nearly the same declared likelihood there.  It says nothing about whether the declared system is faithful to the paper, whether printed BGS appendix equation (C.75) is consistent with the level pricing relation, whether the BGS appendix equation (C.38) or YAML liquidity fixed point is intended, or whether the YAML's hybrid entrant equation is correct.  Suppose the author output also reproduces investment at $7.94$.  That proves the number is present in the released output, not that an independent solution of the model reproduces a path satisfying its own regime inequalities.
+ 
+ The comparisons hold different quantities fixed. Agreement between programs
+ is tested at the same equations, parameters and regime path. Reproducing a
+--- v163/forensic_introduction.tex
++++ working/forensic_introduction.tex
+@@ -230,7 +230,7 @@
+     {\textbf{Model closure}\\Appendix C stops before relations used by the
+     estimated and counterfactual system};
+   \node[readerwarning,text width=4.1cm] (obc) at (2.25,-.75)
+-    {\textbf{Regime solution}\\reconstructed paths under the author masks
++    {\textbf{Regime solution}\\local paths after selected shocks are removed
+     fail the tested lower-bound regime checks};
+ 
+   \node[font=\small\bfseries\color{readerblue}] (together) at (0,-2.15)
+--- v163/part_iv_candidate_and_evidence_route.tex
++++ working/part_iv_candidate_and_evidence_route.tex
+@@ -915,7 +915,7 @@
+ The recalculation from stored results (\BGSRecord{D140}) loads
+ \path{bgs_final0_meta.npz} and \path{bgs_final0_res.npz}, then follows the
+ captured author \path{counterfactuals.py} ordering. It uses the stored author
+-model, parameter draws, initial states, shocks and masks, not the \BGSRecord{D139A} B16
++model, parameter draws, initial states, shocks and shock-removal instructions, not the \BGSRecord{D139A} B16
+ implementation or the corrected manuscript equations. The identity record cited above
+ preserves the exact retained result and source-code paths.
+ 
+@@ -975,7 +975,7 @@
+ \BGSVisualPlacement{P059}
+ 
+ The preceding experiment starts with a path; the present test asks whether
+-the model permits that path. A regime mask assigns each date to the binding
++the model permits that path. A proposed regime sequence assigns each date to the binding
+ or slack equations. In the notation used for this test, $i_t$ is the actual
+ rate, $i_t^\star$ is the notional rate, and $\bar i$ is the lower bound.
+ They play the roles of $r^n_t$, $r^s_t$ and $\underline r$ in Chapter 16,
+@@ -1018,7 +1018,7 @@
+ Nearby forced paths remain finite, yet they are not numerically equivalent.
+ The largest all-state difference is $645.7162$ and the largest plotted-variable
+ difference is about $102.26$, for investment.  A wider search reaching
+-$(l,k)=(6,64)$ still leaves sixteen official masked rows flagged, and the
++$(l,k)=(6,64)$ still leaves sixteen rows using the authors' shock removals flagged, and the
+ largest plotted difference remains $99.4681$.  These are not rounding errors.
+ 
+ The event-level check asks why a proposed spell fails. Recall that $l$ is
+@@ -1053,7 +1053,7 @@
+ \end{equation}
+ Replaying the same vectors through pydsge reproduces all 74 runtime $(l,k,\text{flag})$ tuples and family-4 margins.  For these events, the failure is therefore not explained by a shifted event vector or a missed return from the compiled selector loop.  The scan does not establish nonexistence outside the exported timing convention, horizons, or candidate grid.
+ 
+-Three stored diagnostic entries differ when $l=0$, but they belong to family 1, whose condition is inactive there under the selector.  They do not change any active margin, the family-4 sign, or the finding of zero accepted pairs within the scanned grid for the 74 exported events. The scientific conclusion is narrow: the tested restricted-B16 paths under the official masks lack exact acceptance under this pydsge timing and search convention. That result does not classify the stored author counterfactual arrays, and it does not prove that every possible exact lower-bound path is absent.
++Three stored diagnostic entries differ when $l=0$, but they belong to family 1, whose condition is inactive there under the selector.  They do not change any active margin, the family-4 sign, or the finding of zero accepted pairs within the scanned grid for the 74 exported events. The scientific conclusion is narrow: the tested restricted-B16 paths after the authors' shock removals lack exact acceptance under this pydsge timing and search convention. That result does not classify the stored author counterfactual arrays, and it does not prove that every possible exact lower-bound path is absent.
+ 
+ \section{What The OccBin Comparison Establishes}
+ 
+@@ -1063,7 +1063,7 @@
+ under a large policy shock. This checks the connection between that diagnostic
+ model and the OccBin solver.
+ 
+-The adapter does not generate an accepted full-BGS comparator for the official masks.  The additional QE, capital-divertibility, bond-purchase, and liquidity shocks exercised there do not themselves bind the lower bound on those diagnostic paths.  The result shows that the diagnostic OccBin model can switch regimes under its stated equations; it does not establish an exact lower-bound solution for the BGS counterfactuals obtained by removing policy shocks.
++The adapter does not generate an accepted full-BGS comparison using the same shock removals.  The additional QE, capital-divertibility, bond-purchase, and liquidity shocks exercised there do not themselves bind the lower bound on those diagnostic paths.  The result shows that the diagnostic OccBin model can switch regimes under its stated equations; it does not establish an exact lower-bound solution for the BGS counterfactuals obtained by removing policy shocks.
+ 
+ Reproducing the stored author output and testing the OccBin implementation
+ answer useful but separate questions. Establishing that independently solved
+@@ -1151,7 +1151,7 @@
+ Third, the released author-output construction reproduces the rounded headline extrema across the stored draws: annual inflation reaches $-0.8965292$ percentage point at 2014Q1, investment reaches $+7.9447026$ percent at 2014Q3, and consumption reaches $-1.1551950$ percent at 2014Q1.  This is author-path arithmetic reproduction, not independent structural regeneration.
+ 
+ Fourth, reproducing the published numbers has not established that the
+-reconstructed equations generate an exact lower-bound equilibrium. The historical restricted-B16 paths under the official policy masks lack exact acceptance under the tested pydsge selector. This does not classify the stored author counterfactual arrays or prove that every possible exact lower-bound path is absent. Active liquidity is not reconciled between BGS appendix equation (C.38) and the YAML, and several source/code equations require explicit correction or mapping rather than arbitrary branch selection. The published numbers can therefore be reproduced from stored author output,
++reconstructed equations generate an exact lower-bound equilibrium. The historical restricted-B16 paths after the authors' shock removals lack exact acceptance under the tested pydsge selector. This does not classify the stored author counterfactual arrays or prove that every possible exact lower-bound path is absent. Active liquidity is not reconciled between BGS appendix equation (C.38) and the YAML, and several source/code equations require explicit correction or mapping rather than arbitrary branch selection. The published numbers can therefore be reproduced from stored author output,
+ and the remaining reconstruction problems can be stated precisely. A unique,
+ coherent full-BGS model generating an exact counterfactual has not been
+ established.
+--- v163/part_iv_candidate_and_evidence_archive.tex
++++ working/part_iv_candidate_and_evidence_archive.tex
+@@ -1159,7 +1159,7 @@
+ A pass on one check does not imply a pass on the next. The present chapter
+ reports close likelihood agreement at tested inputs of a restricted local
+ candidate and a successful replay of released counterfactual summaries.
+-On the tested B16 reconstruction, paths using the author's cumulative masks
++On the tested B16 reconstruction, paths using the authors' cumulative shock removals
+ fail exact regime acceptance. Independent exact verification of the full
+ author model and its counterfactual paths remains unestablished.
+ 
+@@ -1395,12 +1395,11 @@
+ counterfactual simulation path. They are distinct from the restricted local
+ likelihood kernel in \eqref{eq:crosscheck-posterior-kernel}.
+ 
+-This experiment takes the public stored draws, states, shocks, masks, and
++This experiment takes the public stored draws, states, shocks, shock-removal instructions, and
+ counterfactual construction as given, and asks whether applying that released
+ construction returns the paper's three memorable numbers. The result checks the reported arithmetic and its connection to the
+ released inputs. It does not ask whether an independent
+-reconstruction would estimate the same draws or whether the imposed masks are
+-an exact lower-bound equilibrium.
++reconstruction would estimate the same posterior or whether the resulting counterfactual paths satisfy the lower-bound equilibrium conditions.
+ 
+ Let $x^0_{d,t}$ and $x^4_{d,t}$ be the paired baseline and sequential
+ no-policy-shock paths for retained draw $d$. The subscript $t$ is the date
+@@ -1610,8 +1609,8 @@
+ \]
+ Replaying all 74 exported events with pydsge reproduces all 74 runtime
+ \((l,k,\hbox{flag})\) tuples, reconstructs all 74 event vectors exactly, and
+-matches all 74 family-4 exit margins. This does not make the official-mask
+-counterfactual path exact, but it rules out a shifted or ad hoc event vector as the explanation for the
++matches all 74 family-4 exit margins. This does not make the local counterfactual path under those shock removals
++exact, but it rules out a shifted or ad hoc event vector as the explanation for the
+ event-level discrepancy.
+ 
+ A further comparison checked every entry of the stored five-margin vectors against the independent scan. That stronger equality check failed. The failure is not the
+@@ -1627,7 +1626,7 @@
+ 
+ The public author-output path is reproducible from the stored output.
+ The event-level evidence instead shows failed exact regime acceptance for the
+-tested B16 reconstruction. Its masked paths are local fallback outputs, not
++tested B16 reconstruction. Its paths after shock removal are local fallback outputs, not
+ author-output arrays. Independent exact regeneration of the author headline
+ remains unestablished; the B16 failure is not a proof that the author path
+ fails the same test.
+@@ -1642,11 +1641,12 @@
+ inequality is implemented coherently and the solver can switch regimes in a
+ simple diagnostic path. A later set of Dynare mechanism shocks then exercises
+ the lambda-k, QE-bond, QE-capital, and CBL channels, but those paths do not
+-bind the lower bound. Therefore they cannot decide whether the official
+-cumulative policy masks are exact lower-bound counterfactuals.
++bind the lower bound. Therefore they cannot determine whether the counterfactual paths obtained
++with the authors' cumulative shock removals satisfy the lower-bound conditions.
+ 
+ The Dynare OccBin adapter shows that the lower-bound machinery works in a
+-diagnostic model copy. For the separate B16 masked-path test, all 145 flagged
++diagnostic model copy. For the separate B16
++test after shock removal, all 145 flagged
+ events have zero accepted candidate in the tested regime family, and all
+ sixteen rows in the independent quantity calculation are OBC-flagged. No
+ quantitative bound on approximation error was established for those local effects.
+@@ -1745,6 +1745,7 @@
+ consistent funding, payoff, persistence and measurement specification; a
+ positive-definite proposal covariance cannot supply it.
+ 
++\Needspace{22\baselineskip}
+ \section{Why The Author Method And OccBin Can Agree Yet Still Miss Exactness}
+ % BGS-VISUAL-P200 (D210)
+ \BGSVisualPlacement{P200}
+@@ -1782,8 +1783,7 @@
+ the method can still return a finite fallback path whose error remains to be
+ assessed.
+ 
+-That distinction is the core of the unresolved issue. An economically coherent model and a standard solution method still require a path that satisfies the equations and regime inequalities. On the tested B16 reconstruction the author's masks
+-do not deliver one. In the report notation, the selector margins
++That distinction is the core of the unresolved issue. An economically coherent model and a standard solution method still require a path that satisfies the equations and regime inequalities. The tested B16 reconstruction does not deliver such a path after the authors' shock removals. In the report notation, the selector margins
+ \[
+ m_j(l,k,q_t)=b_j(l,k)q_t+b_j^0(l,k)-\bar i
+ \]
+@@ -1856,8 +1856,9 @@
+ \paragraph{Author-specific part.}
+ The author path in this project reproduces the public output and the official
+ counterfactual arrays as stored numerical outputs. It establishes that the
+-released output calculation can be replayed. It does not establish that the
+-official masks are exact structural lower-bound paths.
++released output calculation can be replayed. It does not independently
++establish that the authors' counterfactual paths satisfy all structural
++equations and lower-bound regime conditions.
+ 
+ \paragraph{OccBin-specific part.}
+ OccBin provides a separate method for answering the same mathematical question: which regime sequence satisfies the inequalities? In the current evidence, the
+@@ -1891,8 +1892,8 @@
+ a change of regime does not by itself prove discontinuity. Large path
+ changes, cycles, or nonexistence require evidence from the particular system.
+ 
+-Third, replay and regime acceptance ask different questions. \BGSRecord{D140} recovers
+-the stored author headline, whereas the historical B16 masked paths fail
++Third, replay and regime acceptance ask different questions. The calculation in \BGSRecord{D140} recovers
++the stored author headline, whereas the historical B16 paths after shock removal fail
+ their tested regime inequalities. Those are different inputs and models.
+ Finally, an unresolved source convention must be declared in
+ the model before any solver can test it. No search method supplies missing
+@@ -1953,13 +1954,13 @@
+ counterfactual construction. Independent replication would additionally require estimating the model from the data and generating the posterior counterfactual paths.
+ 
+ \paragraph{Exact structural OBC counterfactual validation.}
+-This is the claim that a specified model and its cumulative policy masks
+-produce an accepted lower-bound regime path. \BGSRecord{D140} recovers the author-output
+-numbers. \BGSRecord{D153} instead tests the historical B16 reconstruction and
++This requires a path that satisfies the specified model and its lower-bound
++regime inequalities under the chosen shock removals. The calculation in \BGSRecord{D140} recovers the author-output
++numbers. The test in \BGSRecord{D153} instead uses the historical B16 reconstruction and
+ finds OBC flag \(1\), meaning that no exact \((l,k)\) pair was accepted and a
+-fallback approximation was used. \BGSRecord{D155} and \BGSRecord{D157} show that moving toward stronger
++fallback approximation was used. The comparisons in \BGSRecord{D155} and \BGSRecord{D157} show that moving toward stronger
+ or forced regime paths changes the counterfactual arrays materially rather
+-than only cosmetically. \BGSRecord{D160}--\BGSRecord{D165} add event-level evidence: the dominant
++than only cosmetically. The checks in \BGSRecord{D160}--\BGSRecord{D165} add event-level evidence: the dominant
+ flagged events fail the exit-to-slack condition, and an independent scan of the
+ 74 binding-dominant exported event vectors finds zero exact candidates. The
+ only full-vector diagnostic mismatches found in that scan are inactive
+@@ -2020,8 +2021,7 @@
+ computational consistency is improved by expanding from one matched point to
+ broader posterior-region and mechanics checks. Author-output reproduction is
+ improved by regenerating the stored paths from model and data. Exact OBC
+-validation is improved by finding accepted lower-bound regime paths or an
+-independent comparator for the official masks. The liquidity questions require a consistent derivation and numerical tests of the resulting candidate. A
++validation is improved by finding accepted lower-bound regime paths or an independent calculation using the same shock removals. The liquidity questions require a consistent derivation and numerical tests of the resulting candidate. A
+ claim rejecting the published quantitative conclusion requires the model
+ and experiment to match that conclusion. A local equation error retains
+ its narrower mathematical verdict throughout.
+@@ -2070,8 +2070,8 @@
+ Together, these results support reproduction of the authors' stored headline
+ counterfactual and close likelihood agreement between two implementations of
+ a restricted model. They do not identify a unique full BGS model, establish
+-a fully specified active-liquidity mechanism, verify the official
+-counterfactual masks against the exact structural OBC conditions, or provide
++a fully specified active-liquidity mechanism, verify the authors'
++counterfactual paths against the exact structural OBC conditions, or provide
+ an independent Dynare reproduction of the authors' counterfactual. Nor do the
+ identified equation errors alone reject the published quantitative findings.
+ The next scientific task is to assemble and test each fully specified
+@@ -2081,8 +2081,7 @@
+ while lowering marginal cost, inflation, and, at the lower bound,
+ consumption. The restricted model can be evaluated in two programs, and the
+ authors' released calculations reproduce the headline numbers. These results
+-leave two questions open: whether the official policy-mask counterfactual is
+-an exact lower-bound equilibrium, and whether the full active-liquidity
++leave two questions open: whether the authors' counterfactual after shock removal is an exact lower-bound equilibrium, and whether the full active-liquidity
+ model can be uniquely reconstructed.
+ 
+ \fi
+--- v163/visual_master_catalog.tex
++++ working/visual_master_catalog.tex
+@@ -1458,7 +1458,7 @@
+ % P200 / D210 / replay_exactness
+ \expandafter\def\csname bgsvisual@P200\endcsname{%
+   \BGSVisualQuestion{How can two approximation methods agree while both fail the structural regime test?}%
+-  \BGSVisualCompare{stored-path replay}{approximate solver agreement}{exact inequality test}{different verdicts}{Mutual agreement is not exactness when both condition on the same inconsistent mask or approximation.}%
++  \BGSVisualCompare{program agreement}{two calculations give similar paths}{regime consistency}{each path satisfies its inequalities}{Two programs can agree while using the same approximation. Their agreement does not establish that the resulting path satisfies its regime inequalities.}%
+ }
+ 
+ % P201 / D211 / replay_exactness
+@@ -1583,7 +1583,7 @@
+ % P220 / D237 / regime_margin
+ \expandafter\def\csname bgsvisual@P220\endcsname{%
+   \BGSVisualQuestion{What remains after the tested inputs and timing have been matched?}%
+-  \BGSVisualTimeline{local mask failure}{wider spell search}{matched inputs}{prefix agreement; full-path divergence}{The tests concern local reconstructed paths. The stored author-output path requires its own equilibrium test.}%
++  \BGSVisualTimeline{local regime failure}{wider spell search}{matched inputs}{prefix agreement; full-path divergence}{The tests concern local reconstructed paths. The stored author-output path requires its own equilibrium test.}%
+ }
+ 
+ % P221 / D239 / scientific_statement_cards
+--- v163/errors_and_gaps_linear_synthesis.tex
++++ working/errors_and_gaps_linear_synthesis.tex
+@@ -1014,6 +1014,7 @@
+ numerical results before conclusions from the earlier model can be carried
+ over.
+ 
++\Needspace{32\baselineskip}
+ \section{What the Findings Mean for the Purchase}
+ \enlargethispage{\baselineskip}
+ 
+--- v163/technical_evidence_archive.tex
++++ working/technical_evidence_archive.tex
+@@ -426,9 +426,9 @@
+ this software test does not load their stored shocks,
+ does not impose the official cumulative masks, does not extract the headline
+ QE/CBL quantities, and does not compute an error bound comparing exact and approximate paths for the same model and policy experiment. The remaining comparison therefore requires a
+-same-model Dynare/OccBin comparator for the official masks and headline
+-quantities, or a source-backed corrected regime sequence followed by that same
+-validation.
++same-model Dynare/OccBin comparison under the authors' shock removals, including
++the headline quantities, or a corrected regime sequence supported by the model's
++equations and subjected to the same validation.
+ 
+ The next historical calculation applied the same active-lambda equations to
+ the extracted residuals. It generated a Dynare/OccBin file

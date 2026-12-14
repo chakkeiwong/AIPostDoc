@@ -1,0 +1,1700 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{lesson}{Lesson}[chapter]
+
+\newcommand{\claimstatus}[1]{\textsc{#1}}
+\newcommand{\fileid}[1]{\texttt{\small #1}}
+
+\title{A Forensic Candidate-World Reconstruction of the BGS Quantitative Easing Model\\
+\large Thesis Snapshot 05: Artifact-Disposition Synthesis Draft}
+\author{DynareMCP AI-PostDoc Pilot}
+\date{May 21, 2026}
+
+\begin{document}
+\maketitle
+
+\frontmatter
+
+\chapter*{Status, Non-Claims, And Reader Contract}
+
+This document is a \texttt{partial\_thesis\_candidate}. It is not a
+\texttt{thesis\_grade\_candidate}. It is a thesis-authorship snapshot whose
+purpose is to improve the reader-facing monograph body relative to
+\texttt{partial\_thesis\_candidate\_v1}, \texttt{thesis\_snapshot\_03}, and \texttt{thesis\_snapshot\_04}. It
+does not claim any of the following:
+
+\begin{itemize}
+\item a corrected BGS paper;
+\item a unique corrected BGS model;
+\item a definitive paper typo or code bug;
+\item an implementation-ready Dynare \texttt{.mod};
+\item a solved steady state or determinacy result;
+\item validated occasionally binding constraint runtime behavior;
+\item real-data likelihood readiness;
+\item TensorFlow Probability or posterior/HMC readiness.
+\end{itemize}
+
+The intended reader is a macro-finance reader with no prior access to the pilot
+history. The reader should be able to understand the economic mechanism, why
+the reconstruction is forensic rather than ordinary replication, which local
+claims are admitted, which candidate worlds remain open, and why the negative
+or partial results are themselves scholarly results.
+
+Each substantive claim is labeled as one of:
+\texttt{proved\_local}, \texttt{admitted\_local}, \texttt{diagnostic},
+\texttt{cited\_witness}, \texttt{review\_debt}, \texttt{rejected\_world}, or
+\texttt{blocked\_from\_final}. These labels are not decorative. They prevent a
+local algebraic result, a diagnostic branch, or a source witness from being
+promoted into a global model claim.
+
+\chapter*{Executive Academic Summary}
+
+Boehl, Goy, and Strobel study a quantitative-easing mechanism in which
+financial intermediaries affect the transmission of asset purchases to spreads,
+policy rates, and real activity. The economic hypothesis is familiar in
+macro-finance: when banks or intermediaries face balance-sheet constraints,
+changes in central-bank holdings can change private intermediation margins.
+The difficulty is not the headline mechanism. The difficulty is that the paper
+appendix, public YAML model source, extracted equations, final estimation data,
+and diagnostic Dynare branches do not collapse into one certified
+implementation world.
+
+This monograph therefore treats the BGS case as a research-salvage problem.
+Rather than asking, ``Which single artifact is right?'', it asks:
+
+\[
+\text{Which bounded candidate worlds survive explicit witness, algebra, data,
+and implementation gates?}
+\]
+
+The answer is useful but partial. The banking block has a coherent local
+mechanism portfolio: C.71 and C.76 survive as local incentive/net-worth
+components, C.75 has a leading YAML-minus settlement/SDF world, and C.77 shows
+that aggregate and bank-held entry laws are not generically interchangeable.
+The household block admits local C.56 and C.57 results while blocking the full
+Euler/SDF/labor-scale aggregation. The real side admits coefficient-world
+evidence for C.58, C.67, and C.68 but rejects template recognition as primitive
+proof. The data/OBC block admits final-data and complementarity semantics while
+blocking likelihood readiness and runtime OBC claims. The Dynare portfolio is a
+diagnostic atlas, not an implementation-ready model.
+
+The central scholarly contribution is not a repaired model. It is a disciplined
+candidate-world method for recovering macro-finance knowledge from inconsistent
+witnesses. The negative results are part of the contribution: they show exactly
+where a plausible QE mechanism becomes underidentified, where an alias would
+require extra restrictions, and where computational evidence stops short of
+economic proof.
+
+\chapter*{Snapshot 05 Reader-Facing Delta}
+
+This snapshot is written to avoid the earlier failure mode in which research
+packets, ledgers, compiled PDFs, and integration tables substituted for
+authorship. The intended improvement is chapter-level synthesis:
+
+\begin{enumerate}
+\item The introduction now frames BGS reconstruction as a self-contained
+macro-finance monograph problem rather than as a pilot log.
+\item The model-frontier chapter teaches the candidate-world method through the
+QE/intermediary mechanism.
+\item The banking chapter presents C.71, C.75, C.76, and C.77 as a coherent
+mechanism, including the C.75 sign derivation and the C.77 residual negative
+result.
+\item The household chapter ties C.52, C.55/C.56, C.57, SDF, and labor-scale
+objects into one portfolio of local results and blockers.
+\item The real-side chapter explains C.58, C.67, and C.68 as coefficient worlds
+and separates coefficient evidence from primitive proof.
+\item The data/OBC/likelihood chapter separates mathematical max semantics,
+source placeholders, final CSV observation, and likelihood readiness.
+\item The Dynare chapter turns the branch/badge matrix into a bounded
+diagnostic atlas.
+\item The tool-design chapter ties each proposed MCP capability to an exact
+thesis blocker.
+\end{enumerate}
+
+Snapshot 05 adds a stricter synthesis layer. Twenty selected research artifacts
+are integrated into the thesis body and the surrounding corpus is
+dispositioned artifact by artifact outside the TeX source. A ledger row does
+not count as progress unless it changes the manuscript through a paragraph,
+proposition, equation, derivation, table, or claim-status movement. The new
+body material is concentrated in an artifact-disposition chapter and in
+expanded banking, household, real-side, data/OBC, Dynare, and tool-design
+sections.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Research-Salvage Problem And Witness Discipline}
+
+\section{Why this is a macro-finance monograph problem}
+
+An ordinary replication exercise starts from a well-specified model and asks
+whether code, data, and estimates reproduce published numbers. The BGS case is
+harder. The economic object is a DSGE model with financial intermediaries,
+habit and portfolio decisions, price and wage rigidities, occasionally binding
+policy constraints, and a data/measurement layer. If one of these layers is
+ambiguous, the remaining layers cannot simply be bolted together by force.
+
+For a macro-finance reader, the central question is:
+
+\[
+\text{Can the QE/intermediary mechanism be reconstructed as a coherent,
+bounded, testable model frontier?}
+\]
+
+The answer of this snapshot is yes, but only as a partial candidate-world
+frontier. Some local equations can be proved under explicit assumptions. Some
+source witnesses can be used as evidence. Some diagnostic branches can compare
+hypotheses. But the full corrected model remains blocked because timing,
+normalization, asset-domain, data, and runtime choices remain unresolved.
+
+\section{Witnesses are evidence, not sovereigns}
+
+The source corpus contains several witness classes:
+
+\begin{longtable}{p{0.23\textwidth}p{0.43\textwidth}p{0.22\textwidth}}
+\toprule
+Witness & Use & Failure mode \\
+\midrule
+Rendered appendix equations & Paper-side mathematical witness & OCR, crop, or notation ambiguity \\
+YAML source & Public source witness & Shortcut, placeholder, or source-generation artifact \\
+Diagnostic \texttt{.mod} branches & Executable hypothesis carriers & Syntax/count success without economics \\
+Final CSV & Final-data witness & Output observation without raw-pipeline proof \\
+Derivation packets & Local algebra/proof witnesses & Local proof overpromoted to global proof \\
+Claude/Codex reviews & Critic evidence & Wrong target class or proxy acceptance \\
+\bottomrule
+\end{longtable}
+
+The witness discipline used here is asymmetric. A witness can nominate a world,
+but it cannot certify the world by itself. Promotion requires a compatible
+algebraic route, source provenance, and a declared claim limit.
+
+\section{Candidate worlds instead of premature correction}
+
+\begin{definition}[Candidate world]
+A candidate world is a bounded model hypothesis with an explicit scope,
+witness map, assumptions, forbidden inferences, and next falsification test.
+\end{definition}
+
+The method is useful because the BGS corpus contains conflicts that cannot be
+settled honestly by choosing whichever source is convenient. A printed sign can
+conflict with a YAML sign; a bank-held asset can become an aggregate asset; a
+max constraint can be represented by a source-level equality; a parsed
+\texttt{.mod} can contain many correct-looking components while still lacking a
+steady state, determinacy, and likelihood contract.
+
+\begin{lesson}[Research salvage is not paper repair]
+The correct output of a salvage exercise may be a ranked frontier of surviving
+worlds, local propositions, and rejected aliases. That is a scholarly object
+when the frontier teaches which economic restrictions matter.
+\end{lesson}
+
+\section{Reader-facing delta}
+
+A reader of v1 or Snapshot 03 could see that the case had many local objects and
+blockers. This chapter makes the manuscript objective explicit: the result is
+not a list of packets but a disciplined reconstruction of a macro-finance
+frontier from conflicting witnesses. The synthesized artifacts are the Phase
+10a proposition packets, the Stopguard300 chapter packages, and the
+AI-PostDoc governance failures that forced an authorship standard.
+
+\chapter{The BGS QE Mechanism As A Candidate-World Frontier}
+
+\section{Economic mechanism}
+
+The economic core of BGS can be stated without any pilot history. Households
+save in deposits and other assets. Banks or financial intermediaries hold
+capital and bond claims, finance them with deposits and net worth, and face an
+incentive or balance-sheet constraint. Central-bank asset purchases change the
+composition of claims held outside the banking sector. If private
+intermediation is constrained, those purchases can affect bond spreads,
+liquidity premia, investment, and output.
+
+A fully specified DSGE version of this story requires at least six linked
+objects:
+
+\begin{enumerate}
+\item household Euler, habit, labor, and portfolio conditions;
+\item bank incentive, net-worth, entry, and balance-sheet equations;
+\item real-side capital accumulation, investment, and nominal rigidities;
+\item policy and occasionally binding lower-bound rules;
+\item data and measurement equations;
+\item a solved state-space system for likelihood or posterior work.
+\end{enumerate}
+
+The BGS corpus provides evidence for each object, but at different support
+levels. Snapshot 05 preserves this frontier representation and strengthens it with explicit artifact disposition,
+not as one selected corrected system.
+
+\section{How branch selection works in this manuscript}
+
+The candidate-world method ranks branches by economic coherence and gate
+survival. A primitive-derived result is stronger than a source string match.
+A source string match is stronger than a loose template resemblance. A
+diagnostic branch is useful if it preserves assumptions and exposes failure
+points; it is not useful if it allows the reader to confuse parsing with
+solution.
+
+\begin{longtable}{p{0.22\textwidth}p{0.31\textwidth}p{0.31\textwidth}}
+\toprule
+Support level & Meaning & Example in this snapshot \\
+\midrule
+\texttt{proved\_local} & Algebra follows under stated local assumptions & C.75 SDF sign, max/complementarity equivalence \\
+\texttt{admitted\_local} & Strong local evidence but not full primitive closure & C.71, C.76, C.56, real-side coefficients \\
+\texttt{diagnostic} & Useful artifact for branch ranking & iter07-b 75/75 branch carrier \\
+\texttt{cited\_witness} & Observed source fact & final CSV hash and dimensions \\
+\texttt{rejected\_world} & Algebra or semantics rules out a shortcut & product-zero-only OBC, generic C.77 aggregate alias \\
+\texttt{blocked\_from\_final} & Cannot support final promotion & likelihood readiness, implementation-ready \texttt{.mod} \\
+\bottomrule
+\end{longtable}
+
+\section{The frontier after Stopguard300}
+
+The current strongest frontier is:
+
+\begin{itemize}
+\item a banking local-mechanism portfolio centered on C.71/C.75/C.76/C.77;
+\item a household local-component portfolio centered on C.52/C.56/C.57 and
+SDF/labor-scale blockers;
+\item a real-side coefficient-world portfolio centered on C.58/C.67/C.68;
+\item a data/OBC diagnostic contract separating max semantics, placeholders,
+and likelihood gates;
+\item a Dynare diagnostic branch portfolio with no implementation-ready
+promotion;
+\item a tool-design agenda tied to the exact blockers above.
+\end{itemize}
+
+The rejected frontier is equally important. The manuscript rejects the
+singleton claim that the public YAML, the rendered appendix, or the best
+diagnostic branch alone is the corrected model. It also rejects the idea that
+data loading, source parity, or a compiled \texttt{.mod} can stand in for
+state-space readiness.
+
+\section{Reader-facing delta}
+
+Relative to v1, this chapter turns the frontier from a collection of local
+subblocks into a method for reading the model. Relative to Snapshot 03, it puts
+the QE/intermediary mechanism first and then teaches why candidate worlds are
+necessary. The synthesized artifacts include the Stopguard300 model atlas,
+proposition index, banking/household/real-side chapter packets, and diagnostic
+badge matrix.
+
+\chapter{From Research Artifacts To Thesis Claims}
+
+\section{Why Snapshot 05 starts with disposition}
+
+The prior snapshots taught an uncomfortable methodological fact: a research
+corpus can be large and still not improve a thesis. Snapshot 05 therefore
+starts from a manuscript rule rather than a file rule. A research artifact can
+enter the thesis only if it changes one of the following:
+\[
+\text{claim status},\quad
+\text{reader explanation},\quad
+\text{displayed equation},\quad
+\text{proof boundary},\quad
+\text{diagnostic table},\quad
+\text{next-test ladder}.
+\]
+Otherwise it remains evidence infrastructure. This is the difference between
+``we did 300 operations'' and ``the reader now understands the model frontier
+better.''
+
+\begin{definition}[Thesis-body integration]
+A research artifact is integrated into the thesis body when the manuscript
+uses it to state a claim, derive or bound an equation, reject a candidate
+world, rank surviving worlds, or define a tool requirement tied to a named
+blocker. A citation in an audit file is not integration.
+\end{definition}
+
+\section{Twenty integrations selected for Snapshot 05}
+
+\begin{longtable}{p{0.18\textwidth}p{0.22\textwidth}p{0.30\textwidth}p{0.18\textwidth}}
+\toprule
+Area & Artifact id & Thesis-body use & Claim movement \\
+\midrule
+Banking & BANK\_SG300\_026 & C.75 sign certificate enters SDF proposition &
+ranked ambiguity to local proof \\
+Banking & BANK\_SG300\_053 & Conditional SDF derivation supplies settlement
+logic & sign dispute to conditional theorem \\
+Banking & BANK\_SG300\_126 & C.71/C.76 proof refresh supports mechanism table &
+local packets to mechanism chain \\
+Banking & BANK\_SG300\_190 & C.77 residual expansion enters alias rejection &
+mismatch to negative result \\
+Banking & BANK\_SG300\_200 & C.77 chapter proposition becomes reader-facing
+world split & artifact proposition to chapter claim \\
+Household & HH\_SG300\_058 & C.57 normalization derivation enters proof &
+normalization dispute to local theorem \\
+Household & HH\_SG300\_217 & C.52 normalization certificate bounds Euler use &
+Euler hint to local component \\
+Household & HH\_SG300\_218 & C.52 rate-wedge certificate links SDF boundary &
+local rate term to dependency claim \\
+Household & HH\_SG300\_220 & Labor bridge blocker enters negative result &
+missing detail to theorem blocker \\
+Real side & REAL\_SG300\_063 & C.58 FOC skeleton becomes proof ladder &
+template to coefficient world \\
+Real side & REAL\_SG300\_236 & Price slope certificate enters Calvo boundary &
+source map to slope target \\
+Real side & REAL\_SG300\_237 & Wage slope certificate enters dependency table &
+source map to wage target \\
+Data/OBC & DATA\_SG300\_168 & Covariance source map separates covariance roles &
+data list to likelihood blocker \\
+Data/OBC & DATA\_SG300\_172 & Observation-matrix ladder enters readiness
+contract & name map to non-readiness \\
+Data/OBC & OBC\_SG300\_153 & Product-zero counterexample becomes proposition &
+shortcut to rejected world \\
+Dynare/mod & DYN\_SG300\_047 & Trace-to-badge matrix enters diagnostic atlas &
+branch file to badge logic \\
+Dynare/mod & DYN\_SG300\_161 & Component badge matrix bounds promotion &
+component presence to no-promotion \\
+Tool design & SYNTH\_SG300\_264 & Tool families tied to chapter blockers &
+tool list to acceptance principle \\
+Tool design & SYNTH\_SG300\_275 & Tool priority queue ranks blocker closure &
+backlog to execution ladder \\
+Tool design & SYNTH\_SG300\_295 & MCP acceptance tests enter design table &
+wish list to falsifiable tool test \\
+\bottomrule
+\end{longtable}
+
+\section{A disposition-to-claim theorem}
+
+\begin{proposition}[Disposition is weaker than integration]
+Let \(A_i\) be a research artifact and let \(T\) be the thesis body. A
+disposition decision \(d(A_i)=\texttt{integrate\_now}\) does not by itself
+change the thesis. It becomes thesis progress only if there exists a body
+location \(s\subset T\) such that the artifact changes a claim status,
+equation, proof boundary, table, or reader explanation at \(s\).
+\end{proposition}
+
+\begin{proof}
+The disposition decision is metadata about intended use. It can be true even
+when the manuscript is unchanged. Thesis progress is a property of the
+reader-facing object \(T\), so it requires an observable change inside \(T\).
+The implication therefore runs from body delta to progress, not from ledger
+row to progress.
+\end{proof}
+
+\section{Negative-result discipline}
+
+Many useful BGS results are negative. Snapshot 05 treats them as manuscript
+claims rather than excuses. The form is:
+\[
+\text{local evidence}+\text{missing primitive/runtime/data gate}
+\Rightarrow
+\text{bounded claim}+\text{named rejected shortcut}.
+\]
+For example, the product-zero OBC shortcut is rejected because it omits
+inequalities; the generic C.77 aggregate alias is rejected because household
+and QE residual terms remain; the data-loading shortcut is rejected because it
+does not provide an observation matrix, covariance roles, or a solved state.
+
+\section{Reader-facing delta}
+
+This chapter is new in Snapshot 05. It tells the reader how the manuscript
+digests a large research corpus and why twenty selected artifacts enter the
+body. It also states a reusable theorem preventing the old failure mode:
+artifact disposition is not thesis progress unless it produces a located
+thesis-body delta.
+
+\chapter{Notation, Timing, And Claim Status}
+
+\section{Why notation is part of the economics}
+
+In a frictionless textbook model, notation often feels like a local nuisance:
+one can rename variables and move on. In this reconstruction, notation is a
+substantive economic object. A sign, a lag, a growth divisor, or an asset-domain
+label can change whether the model is about household deposits, bank-held
+assets, aggregate assets, or central-bank interventions. This chapter states
+the notation rules that the rest of the manuscript uses.
+
+The key convention is that a lower-case variable denotes a first-order
+deviation from a steady object when the local packet explicitly uses that
+interpretation. If \(Z_t=\bar Z\exp(z_t)\), then first-order products obey
+\[
+\widehat{XY}_t=x_t+y_t,
+\]
+and first-order ratios obey
+\[
+\widehat{X/Y}_t=x_t-y_t.
+\]
+These identities are elementary, but they drive the C.75 sign result, the C.76
+growth-factor result, and the C.57 normalization result.
+
+\section{Trend normalization}
+
+Let \(A_t=\gamma A_{t-1}\) be the deterministic trend. A variable normalized by
+the current trend is not equivalent to one normalized by the previous trend.
+For consumption,
+\[
+c^n_t=\frac{C_t}{A_t},\qquad
+\frac{C_{t-1}}{A_t}=\frac{c^n_{t-1}}{\gamma}.
+\]
+For capital carried from \(t-1\) into \(t\), the same timing issue determines
+whether a coefficient contains \(\gamma\), \(1/\gamma\), or a composite share.
+This is why the manuscript does not treat \(h\gamma\), \(h/\gamma\), and
+\(\theta/\gamma\) as typographical details. They encode which dated real object
+is being measured in which trend units.
+
+\section{Asset domains}
+
+The banking block uses several asset domains that must not be silently merged:
+
+\begin{longtable}{p{0.18\textwidth}p{0.35\textwidth}p{0.32\textwidth}}
+\toprule
+Symbol family & Domain & Why it matters \\
+\midrule
+\(K_b,B_b\) & bank-held capital and bond claims & determines banker balance
+sheet and entry law \\
+\(K_h,B_h\) & household-held asset positions & separates private portfolios
+from intermediated assets \\
+\(K,B\) & aggregate asset quantities & includes household, bank, and
+central-bank/QE components \\
+\(\varepsilon^k_{QE},\varepsilon^b_{QE}\) & QE/central-bank residual holdings
+& prevents aggregate aliases from becoming free substitutions \\
+\bottomrule
+\end{longtable}
+
+C.77 fails as a generic aggregate alias precisely because these domains differ.
+The domain distinction is a macro-finance point, not an implementation detail:
+QE is about changing who holds which claims.
+
+\section{Claim status discipline}
+
+The manuscript uses claim statuses to keep local progress from becoming global
+overclaim:
+
+\begin{longtable}{p{0.24\textwidth}p{0.46\textwidth}p{0.18\textwidth}}
+\toprule
+Status & Meaning & Example \\
+\midrule
+\texttt{proved\_local} & algebra proved under explicit assumptions & C.75 sign
+identity \\
+\texttt{admitted\_local} & strong enough for a thesis chapter but not final
+closure & C.71 local mechanism \\
+\texttt{diagnostic} & evidence useful for ranking or testing branches & iter07-b
+branch \\
+\texttt{cited\_witness} & source fact observed but not independently derived &
+CSV hash \\
+\texttt{review\_debt} & plausible surviving world needing source or economic
+review & C.75 source-layer alternative \\
+\texttt{rejected\_world} & branch ruled out as a generic claim & C.77 generic
+aggregate alias \\
+\texttt{blocked\_from\_final} & cannot support final thesis/model promotion &
+likelihood readiness \\
+\bottomrule
+\end{longtable}
+
+\section{Reader-facing delta}
+
+V1 had local notation comments, and Snapshot 03 had claim labels. This chapter
+turns them into a reusable interpretive frame. A reader can now see why the
+same small algebraic identities reappear in household normalization, banker
+settlement, asset-domain decomposition, and state-space blocking.
+
+\chapter{Banking Block: A Local QE-Intermediary Mechanism}
+
+\section{Why banking is the central mechanism}
+
+The banking block is the economic heart of the BGS QE story. If banks finance
+risky or long-duration assets using deposits and net worth, a central-bank
+purchase changes the asset and liquidity environment in which banks choose
+positions. The model needs the banking block to say how net worth, deposit
+returns, asset returns, and new-banker entry respond to QE.
+
+The reconstruction can now state a coherent local banking mechanism:
+
+\[
+\text{incentive constraint}
+\quad+\quad
+\text{banker SDF/settlement}
+\quad+\quad
+\text{old-banker net worth}
+\quad+\quad
+\text{new-banker entry domain}.
+\]
+
+The four relevant BGS objects are C.71, C.75, C.76, and C.77. They do not form
+a certified global banking block, but they do form a thesis-useful local
+mechanism portfolio.
+
+\section{C.71: local incentive-constraint component}
+
+C.71 is read as a local expansion of a binding banker incentive constraint. A
+minimal version of the local object is
+\[
+\nu_{n,t}N_t+(\lambda_{cbl}+\nu_{L,t})L^q_t
+=
+(\lambda_{k,t}-\nu_{k,t})Q_tK_{b,t}
++(\lambda_{b,t}-\nu_{b,t})Q^b_tB_{b,t}.
+\]
+The left side prices banker net worth and central-bank liquidity. The right
+side prices capital and bond holdings net of their shadow incentives. A
+first-order expansion produces terms in net worth, asset quantities, asset
+prices, and shadow values. The point for a reader is not that every coefficient
+has been globally certified. The point is that the candidate QE mechanism has a
+local incentive-constraint skeleton: central-bank liquidity and bank-held
+assets enter the same balance-sheet restriction that disciplines spreads.
+
+\begin{proposition}[C.71 local mechanism]
+Under the declared local banking notation, C.71 is admissible as a local
+incentive-constraint expansion, but not as a full primitive proof of the
+banking block.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{admitted\_local}. The remaining
+blockers are page-level witness closure, scale conventions, and global timing.
+
+\section{C.75: the deposit-return sign is an SDF result, not a vote}
+
+C.75 concerns the banker stochastic discount factor and the contribution of the
+lagged household deposit return. Earlier drafts could say only that a sign
+conflict existed. The research corpus now supports a stronger local argument.
+
+Let
+\[
+X_t=\frac{\Lambda_t}{\Lambda_{t-1}},
+\]
+and suppose the paper-side local identity is
+\[
+X_tR^d_t=1.
+\]
+Taking first-order log deviations gives
+\[
+\hat X_t+r^d_t=0,
+\qquad
+\hat X_t=-r^d_t.
+\]
+Multiplying by the steady banker-SDF scale \(OM\) gives the local contribution
+\[
+OM\hat X_t=-OM\,r^d_t.
+\]
+Adding the banker-survival/value term gives the YAML-minus candidate:
+\[
+OM\,\omega_t
+=
+-OM\,r^d_{t-1}
++\theta NU_N\bigl((1+MU)\nu_{n,t}+MU\,\mu_t\bigr).
+\]
+The rival plus-sign world differs by \(2OM\,r^d_{t-1}\) under this shared
+settlement notation.
+
+\begin{proposition}[C.75 SDF sign]
+If the local settlement identity \(X_tR^d_t=1\) and the shared log-deviation
+notation are accepted, then the C.75 deposit-return contribution is negative.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{proved\_local} for the local sign
+identity and \claimstatus{admitted\_local} for the YAML-minus C.75 world. This
+does not prove a final paper typo because source-generation, settlement timing,
+and rate-domain alternatives remain review debt.
+
+\section{C.76: old-banker net worth and the gamma-theta conflict}
+
+C.76 describes old-banker net worth. The economic object is straightforward:
+surviving bankers carry forward returns on capital and bonds, repay deposits
+and liquidity, and enter the next period with net worth. A local law is
+\[
+N_{e,t}
+=
+\theta\left[
+R^k_tQ_{t-1}K_{b,t-1}
++R^b_tQ^b_{t-1}B_{b,t-1}
+-R^d_{t-1}D_{t-1}
+-R^L_{t-1}L^q_{t-1}
+\right].
+\]
+The bank balance sheet eliminates deposits:
+\[
+D_Yd_{t-1}
+=K_B(q_{t-1}+k_{b,t-1})
++Q_BB_B(q^b_{t-1}+b_{b,t-1})
+-N_Yn_{t-1}
+-L^q_{t-1}/Y.
+\]
+After substitution, asset-return terms become excess-over-deposit terms and
+lagged net worth appears with the expected sign. The rendered page witness also
+matters: the tested leading factor is visually \(\theta/\gamma\), matching the
+YAML normalization. A lossy text extraction reading \(\gamma\theta\) would leave
+a residual
+\[
+A\theta\frac{\gamma^2-1}{\gamma},
+\]
+which is not generically zero.
+
+\begin{proposition}[C.76 leading factor]
+For the tested leading-factor sub-block, the visual \(\theta/\gamma\) reading
+is consistent with the YAML normalization, while the \(\gamma\theta\) extraction
+is generically inconsistent.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{admitted\_local}. The full C.76
+law remains blocked by term-by-term primitive derivation and timing closure.
+
+\section{C.77: a negative result about aggregate aliases}
+
+C.77 is the new-banker entry law. This is where the banking chapter becomes a
+scholarly negative result rather than a list of unresolved mismatches. The
+paper-side reading ties entering-bank net worth to assets previously held by
+banks. The YAML reading uses aggregate capital and bond variables. Those are
+not generically the same object.
+
+Let \(k_b,b_b\) denote bank-held asset deviations and \(k,b\) aggregate asset
+deviations. Let market clearing decompose aggregates as
+\[
+k=\frac{K_H}{K}k_h+\frac{K_B}{K}k_b+\varepsilon^k_{QE},
+\qquad
+b=\frac{B_H}{B}b_h+\frac{B_B}{B}b_b+\varepsilon^b_{QE}.
+\]
+Substituting the aggregate variables into the YAML entry expression and
+subtracting the bank-held paper expression gives the residual
+\[
+\frac{\omega}{\gamma}\left[
+KB_Y\left(\frac{K_H}{K}(k_h-k_b)+\varepsilon^k_{QE}\right)
++QB\,BB_Y\left(\frac{B_H}{B}(b_h-b_b)+\varepsilon^b_{QE}\right)
+\right].
+\]
+This residual is not generically zero. It vanishes only if extra alias or
+closure restrictions are imposed. In a QE model the \(\varepsilon^{k}_{QE}\)
+and \(\varepsilon^{b}_{QE}\) terms are precisely the terms one cannot silently
+ignore.
+
+\begin{proposition}[C.77 aggregate alias rejection]
+The aggregate-entry YAML world and the bank-held paper-entry world are not
+generically equivalent under active household/bank/QE asset decomposition.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{rejected\_world} for the generic
+aggregate-alias shortcut; \claimstatus{admitted\_local} for the residual as a
+branch-pruning certificate. The surviving YAML aggregate world must be treated
+as a special-case alias, implementation shortcut, source-generation artifact,
+or possible bug until runtime provenance is inspected.
+
+\section{Banking mechanism status}
+
+\begin{longtable}{p{0.12\textwidth}p{0.35\textwidth}p{0.2\textwidth}p{0.2\textwidth}}
+\toprule
+Object & Reader-facing result & Status & Remaining blocker \\
+\midrule
+C.71 & Incentive-constraint skeleton links net worth, liquidity, and bank-held assets & \claimstatus{admitted\_local} & full primitive scaling/timing \\
+C.75 & Deposit-return contribution is negative under \(X_tR^d_t=1\) & \claimstatus{proved\_local} & settlement/source-generation proof \\
+C.76 & Old-banker law supports \(\theta/\gamma\) leading factor for tested block & \claimstatus{admitted\_local} & full term derivation \\
+C.77 & Aggregate alias is not generically free & \claimstatus{rejected\_world} / \claimstatus{admitted\_local} & runtime/source provenance \\
+\bottomrule
+\end{longtable}
+
+\section{Why this is a QE mechanism rather than a sign audit}
+
+The four banking objects form a mechanism only when read together. C.71 says
+that banker net worth, liquidity, and bank-held assets enter the constraint
+that limits intermediation. C.75 says that the deposit-return component of the
+banker valuation object has a disciplined settlement sign under the local SDF
+identity. C.76 says that surviving bankers carry forward excess returns after
+deposit repayment, with the growth normalization visible in the
+\(\theta/\gamma\) factor. C.77 says that new-banker entry cannot replace
+bank-held positions by aggregate positions without additional restrictions.
+
+Together these statements explain why QE is not a harmless accounting
+reshuffle in this candidate frontier. If central-bank holdings enter the asset
+decomposition, then changing the holder of capital or bond claims can change
+the residual in the entry law. If deposit returns enter the banker SDF with the
+wrong sign, then the valuation of banker continuation changes. If old-banker
+net worth is scaled incorrectly, the intertemporal transmission of returns is
+distorted. The thesis-useful result is therefore not one isolated algebraic
+fix. It is a map of the balance-sheet channel's fragile joints.
+
+\section{Banking worlds that survive and worlds that do not}
+
+\begin{longtable}{p{0.23\textwidth}p{0.38\textwidth}p{0.25\textwidth}}
+\toprule
+World & Interpretation & Disposition \\
+\midrule
+Primitive local banking world & C.71/C.75/C.76/C.77 are read through banker
+constraints, SDF settlement, and asset domains & strongest partial world \\
+Paper-literal C.75 plus world & rendered plus sign is taken literally &
+survives only as review debt \\
+YAML-minus C.75 world & deposit-return sign follows \(X_tR^d_t=1\) &
+leading local sign world \\
+Generic C.77 aggregate alias & aggregate \(k,b\) freely replace bank-held
+\(k_b,b_b\) & rejected as generic claim \\
+Runtime-source C.77 shortcut & YAML aggregate expression is generated by a
+known code/source convention & possible but unproved \\
+\bottomrule
+\end{longtable}
+
+\section{Snapshot 05 integration: banking artifacts as one mechanism}
+
+The artifact-disposition ledger selected five banking artifacts for direct
+integration: BANK\_SG300\_026, BANK\_SG300\_053, BANK\_SG300\_126,
+BANK\_SG300\_190, and BANK\_SG300\_200. Read together, they strengthen the
+banking chapter from a list of local claims into a four-link mechanism:
+\[
+\underbrace{\mathcal I_t(N_t,L^q_t,K_{b,t},B_{b,t})}_{\text{C.71 incentive}}
+\longrightarrow
+\underbrace{M^b_t(R^d_{t-1})}_{\text{C.75 settlement}}
+\longrightarrow
+\underbrace{N^e_t}_{\text{C.76 old-banker net worth}}
+\longrightarrow
+\underbrace{N^{new}_t(K_{b,t-1},B_{b,t-1})}_{\text{C.77 entry domain}}.
+\]
+The arrows are not structural transition equations. They are dependency
+arrows: a mistake in any link changes the interpretation of the QE
+intermediary channel. C.71 gives the balance-sheet constraint whose shadow
+values make intermediation costly. C.75 gives the sign of the deposit-return
+component under a settlement convention. C.76 carries old-banker returns into
+net worth under trend normalization. C.77 decides whether entry depends on
+bank-held assets or aggregates that include household and QE positions.
+
+\begin{proposition}[Banking chain partial-result theorem]
+The selected banking artifacts jointly support a partial banking mechanism
+claim: under the local witness maps, BGS has a coherent intermediary-channel
+frontier, but the frontier remains blocked from final correction because C.75
+source convention and C.77 runtime provenance are not settled.
+\end{proposition}
+
+\begin{proof}
+The C.75 sign certificate and conditional SDF derivation give a local
+settlement result for the deposit-return term. The C.71/C.76 refresh provides
+local incentive and net-worth components under declared timing/scaling
+boundaries. The C.77 residual expansion shows that replacing bank-held assets
+by aggregate assets leaves residual household/QE terms unless additional
+restrictions hold. These results are mutually compatible as a frontier, but
+none proves the missing source/runtime conventions. Hence the claim is a
+partial mechanism theorem, not a corrected-model theorem.
+\end{proof}
+
+\begin{longtable}{p{0.18\textwidth}p{0.30\textwidth}p{0.34\textwidth}}
+\toprule
+Artifact & Integrated lesson & Manuscript consequence \\
+\midrule
+BANK\_SG300\_026 & C.75 sign has local MathDev-style support &
+deposit-return sign becomes \claimstatus{proved\_local} conditional claim \\
+BANK\_SG300\_053 & SDF settlement supplies sign logic & plus/minus conflict
+becomes a convention-ranked world split \\
+BANK\_SG300\_126 & C.71/C.76 refresh gives local proof boundaries & incentive
+and net-worth blocks become a chain, not isolated packets \\
+BANK\_SG300\_190 & C.77 residual is nonzero generically & aggregate alias is a
+negative result \\
+BANK\_SG300\_200 & C.77 chapter proposition names the integration target &
+entry-domain uncertainty becomes reader-facing \\
+\bottomrule
+\end{longtable}
+
+\section{Reader-facing delta}
+
+A macro-finance reader now learns a coherent banking mechanism: the QE channel
+is not simply ``banks matter'', but a chain from an incentive constraint, to
+SDF settlement, to old-banker net worth, to new-banker entry domains. The
+chapter synthesizes the banking proposition packet, derivation report, and
+Stopguard300 banking package. The main claim moved from vague mismatch to a
+local mechanism portfolio; C.77 also moved to a clear negative result. The full
+banking block remains \claimstatus{blocked\_from\_final}.
+
+\chapter{Household Block: Euler, Portfolio, Habit, And Labor-Scale Boundaries}
+
+\section{Why the household block cannot be reduced to C.57}
+
+The household block determines consumption smoothing, habit formation, labor
+supply, deposit returns, and asset portfolios. It is tempting to treat the
+household problem as a single habit-normalization dispute, because C.57 has the
+visible \(h\gamma\) versus \(h/\gamma\) conflict. That temptation is wrong.
+The household block also contains Euler-equation terms, portfolio-adjustment
+conditions, SDF conventions, labor-scale normalizations, and aggregation across
+household types.
+
+Snapshot 05 preserves this component-portfolio reading and adds explicit artifact-to-gate integration:
+
+\[
+\text{C.52 Euler evidence}
+\quad+\quad
+\text{C.55/C.56 portfolio FOCs}
+\quad+\quad
+\text{C.57 normalization}
+\quad+\quad
+\text{SDF/labor-scale/aggregation blockers}.
+\]
+
+\section{C.52: bounded Euler evidence}
+
+C.52 is a saver Euler object. The current corpus supports local habit/rate term
+evidence, but it does not certify the full primitive household problem. The
+reason is that an Euler equation is not just a symbolic equality. It depends on
+the utility function, budget constraint, multiplier normalization, and timing
+of returns.
+
+\begin{proposition}[C.52 local Euler status]
+The C.52 evidence is admissible as a local Euler-shape component, but it cannot
+be promoted to a full household derivation until the household primitive
+problem, SDF normalization, multiplier convention, and aggregation are explicit.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{admitted\_local} for local shape;
+\claimstatus{blocked\_from\_final} for global household acceptance.
+
+\section{C.55/C.56: portfolio FOC structure}
+
+The C.56 bond portfolio condition now has a concrete YAML counterpart under the
+portfolio-adjustment-cost mapping. With
+\[
+\Phi_B(b_{h,t})=\frac{\kappa_B}{2}B_Hb_{h,t}^2,
+\]
+the marginal adjustment cost is
+\[
+\frac{\partial\Phi_B}{\partial b_{h,t}}=\kappa_BB_Hb_{h,t}.
+\]
+Equating that wedge to a normalized return differential gives
+\[
+\kappa_BB_Hb_{h,t}
+=
+\frac{R^B}{R}\left(r^b_{t+1}-r^d_t\right),
+\]
+which maps to the YAML line
+\[
+pac\cdot BH\cdot bh=\frac{RB}{R}\bigl(rb(+1)-rd\bigr).
+\]
+
+\begin{proposition}[C.56 mapped portfolio condition]
+Under the stated symbol mapping, the C.56 paper-side residual and the YAML
+portfolio equation have the same local linear form.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{proved\_local} for the residual
+mapping. The primitive adjustment-cost derivation and timing of all household
+asset conditions remain incomplete.
+
+\section{C.57: normalization is an economic object}
+
+If \(A_t=\gamma A_{t-1}\) and normalized consumption is \(c^n_t=C_t/A_t\),
+then lagged consumption in current-trend units is
+\[
+\frac{C_{t-1}}{A_t}
+=
+\frac{1}{\gamma}\frac{C_{t-1}}{A_{t-1}}
+=
+\frac{c^n_{t-1}}{\gamma}.
+\]
+An external-habit term \(hC_{t-1}\) therefore contributes
+\[
+\frac{h}{\gamma}c^n_{t-1}
+\]
+in current normalized units.
+
+The rival \(h\gamma\) and \(h/\gamma\) readings are not interchangeable under
+one shared normalized variable:
+\[
+h\gamma-\frac{h}{\gamma}
+=
+h\frac{\gamma^2-1}{\gamma}.
+\]
+This vanishes only under special cases such as \(h=0\) or \(\gamma^2=1\), not
+under a generic balanced-growth DSGE normalization.
+
+\begin{proposition}[C.57 non-equivalence]
+Under a shared normalized consumption convention, \(h\gamma\) and \(h/\gamma\)
+are not generically equivalent.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{proved\_local} for the
+non-equivalence and \claimstatus{admitted\_local} for the \(h/\gamma\)
+current-trend candidate. A final typo claim remains blocked by hidden
+normalization and source-layer alternatives.
+
+\section{The SDF and labor-scale bridge}
+
+The most important household result is negative: the local pieces do not add up
+to a full household block. The missing bridge is not cosmetic. To use the
+household equations in a solved model, the manuscript needs one primitive
+notation in which consumption, labor income, multipliers, deposits, bonds,
+capital claims, and household types are all scaled consistently.
+
+The named labor-scale blocker is the bridge
+\[
+c_2=\frac{WHL}{C},
+\]
+or its correct alternative under declared steady-state conventions. Without
+that bridge, labor income, consumption normalization, and household multipliers
+cannot be treated as one solved household object.
+
+\section{Household status table}
+
+\begin{longtable}{p{0.16\textwidth}p{0.35\textwidth}p{0.2\textwidth}p{0.18\textwidth}}
+\toprule
+Object & Reader-facing result & Status & Remaining blocker \\
+\midrule
+C.52 & Euler-shape evidence is locally useful & \claimstatus{admitted\_local} & primitive SDF/multiplier proof \\
+C.55/C.56 & Portfolio FOC mapping has local residual-zero form & \claimstatus{proved\_local} & complete adjustment-cost derivation \\
+C.57 & \(h/\gamma\) is the current-trend candidate; \(h\gamma\) is not equivalent & \claimstatus{proved\_local} & source/normalization closure \\
+Labor scale & Bridge is named and testable & \claimstatus{blocked\_from\_final} & \(WHL/C\) proof or rejection \\
+Aggregation & RANK/H2M mixture not derived & \claimstatus{blocked\_from\_final} & household-type aggregation \\
+\bottomrule
+\end{longtable}
+
+\section{Why the household negative result matters}
+
+It would be easy to write the household chapter as a disappointment: several
+local equations are available, but the full household derivation is blocked.
+That would understate the result. The household block is the place where
+financial returns become intertemporal choices. If the SDF, labor-scale, and
+aggregation conventions are unresolved, then asset-return equations can match
+locally while still failing to define one household optimization problem.
+
+The negative result therefore disciplines downstream work. A Dynare branch that
+contains C.52, C.56, and C.57 does not thereby contain a solved household
+block. A likelihood prototype that uses those equations without the labor-scale
+and aggregation bridge would inherit a hidden normalization choice. A paper
+error claim about C.57 would be premature unless the source-layer and
+hidden-normalization worlds are first eliminated.
+
+The household chapter thus contributes a reusable rule:
+\[
+\text{local Euler or FOC shape}
+\not\Rightarrow
+\text{accepted household problem}.
+\]
+That rule protects the rest of the monograph from overusing local evidence.
+
+\section{Snapshot 05 integration: household artifacts as gates}
+
+Snapshot 05 integrates HH\_SG300\_058, HH\_SG300\_217, HH\_SG300\_218, and
+HH\_SG300\_220. Together they sharpen the household chapter's negative result.
+C.57 is not merely a visible conflict about \(h\gamma\) versus \(h/\gamma\);
+it is one member of a gate system:
+\[
+\mathcal H_t
+=
+\{\text{habit normalization},\text{SDF normalization},
+\text{rate wedge},\text{labor scale},\text{aggregation}\}.
+\]
+The household block is accepted only if all members of \(\mathcal H_t\) can be
+expressed in one primitive problem. Local C.57 and C.52 certificates satisfy
+parts of the set; they do not close the set.
+
+\begin{proposition}[Labor-scale bridge as a global household gate]
+Even if C.57 normalization and selected C.52 rate-wedge terms are locally
+admitted, the full household block remains blocked unless the labor-scale
+bridge and multiplier normalization are proved in the same units as the Euler
+and portfolio conditions.
+\end{proposition}
+
+\begin{proof}
+C.57 governs current-trend consumption normalization. C.52 and the rate-wedge
+terms govern intertemporal marginal utility and returns. Labor income and
+multiplier normalization enter the household budget and labor first-order
+condition. If the labor-scale bridge is missing, then the Euler-side and
+labor-side marginal utility objects need not share one numeraire. A solved
+household problem requires one numeraire, so local C.52/C.57 support is
+insufficient for global acceptance.
+\end{proof}
+
+\begin{longtable}{p{0.18\textwidth}p{0.34\textwidth}p{0.30\textwidth}}
+\toprule
+Artifact & Integrated lesson & Thesis-body delta \\
+\midrule
+HH\_SG300\_058 & C.57 normalization has an explicit manual derivation &
+supports the non-equivalence proof \\
+HH\_SG300\_217 & C.52 normalization certificate bounds the Euler claim &
+prevents C.52 overpromotion \\
+HH\_SG300\_218 & rate-wedge/SDF link is a dependency, not a closure proof &
+connects household and banking SDF language \\
+HH\_SG300\_220 & labor bridge remains a blocker & turns missing bridge into a
+negative theorem \\
+\bottomrule
+\end{longtable}
+
+\section{Reader-facing delta}
+
+A reader now sees why the household chapter is neither empty nor complete.
+The chapter synthesizes the household proposition packet, household derivation
+report, and Stopguard300 household package. The claim moved from a C.57
+normalization dispute to a component portfolio: C.56 and C.57 have local
+results, C.52 has bounded Euler evidence, and the full SDF/labor-scale system
+remains blocked for precise reasons.
+
+\chapter{Real Side: Coefficient Worlds Versus Primitive Proof}
+
+\section{Why template recognition is insufficient}
+
+The real side contains effective capital, production, investment adjustment,
+price setting, wage setting, and capital accumulation. These equations often
+look familiar to DSGE readers. That familiarity is dangerous. Recognizing a
+Calvo or investment-adjustment template does not prove the BGS coefficient
+world, because slopes, indexation terms, normalization, and shock scaling must
+match the exact model notation.
+
+Snapshot 05 preserves the C.58, C.67, and C.68 coefficient-world reading and adds explicit proof-target integration. A
+coefficient world is stronger than a template label but weaker than a primitive
+derivation.
+
+\section{Effective capital and capital accumulation}
+
+Some real-side local objects are straightforward. If effective capital services
+are utilization times lagged physical capital,
+\[
+K^{eff}_t=U_tK_{t-1},
+\]
+then first-order log-linearization gives
+\[
+k^{eff}_t=u_t+k_{t-1}.
+\]
+Likewise, normalized capital accumulation implies a local investment share
+\[
+k_1=1-\frac{1-\delta}{\gamma}
+=
+\frac{\gamma-1+\delta}{\gamma}.
+\]
+These identities are useful anchors, but they do not settle the investment,
+price, or wage blocks.
+
+\section{C.58: investment coefficient world}
+
+C.58 has the lag, lead, and \(q\) structure expected from investment adjustment
+costs. The current thesis-useful claim is not ``C.58 is proved.'' It is:
+
+\[
+\text{C.58 has a candidate coefficient shape that can be checked against a
+future primitive investment FOC.}
+\]
+
+The missing primitive proof must specify the adjustment-cost function, trend
+normalization, investment shock normalization, and timing of \(q_t\). Without
+these choices, a matching shape can still be a wrong coefficient world.
+
+\section{C.67 and C.68: price and wage Phillips worlds}
+
+C.67 and C.68 are recognizable as price and wage Phillips-curve candidates.
+The source/YAML maps and local slope certificates are chapter-usable because
+they identify targets for a future proof. But price proof is not wage proof,
+and a wage Phillips curve inherits the household normalization problem through
+labor and consumption scaling.
+
+\begin{longtable}{p{0.14\textwidth}p{0.34\textwidth}p{0.2\textwidth}p{0.2\textwidth}}
+\toprule
+Object & Current thesis-useful result & Status & Blocker \\
+\midrule
+C.58 & Investment equation has candidate lag/lead/\(q\) coefficient world & \claimstatus{admitted\_local} & primitive investment FOC \\
+C.67 & Price Phillips coefficients have source/YAML targets & \claimstatus{admitted\_local} & Calvo/Kimball reset proof \\
+C.68 & Wage Phillips coefficients have source/YAML targets & \claimstatus{admitted\_local} & wage reset plus C.57 dependency \\
+\bottomrule
+\end{longtable}
+
+\section{Proof/blocker ladder}
+
+The real-side proof ladder is:
+
+\begin{enumerate}
+\item identify the source/YAML coefficient target;
+\item prove local residual equivalence under a declared symbol map;
+\item derive the equation from primitive optimization or reset conditions;
+\item connect the result to the diagnostic \texttt{.mod} branch;
+\item only then consider solution or likelihood use.
+\end{enumerate}
+
+The current corpus reaches steps 1 and 2 for selected objects. It does not
+reach steps 3--5.
+
+\section{Snapshot 05 integration: coefficient targets by object}
+
+Snapshot 05 integrates REAL\_SG300\_063, REAL\_SG300\_236, and
+REAL\_SG300\_237. These artifacts change the real-side chapter by turning
+``template-like'' equations into named coefficient targets. Let
+\(\mathcal C_{58}\), \(\mathcal C_{67}\), and \(\mathcal C_{68}\) denote the
+coefficient vectors implied by the current investment, price, and wage
+candidate worlds. The current support is:
+\[
+\mathcal C_{58}\in\text{source/YAML FOC skeleton},\qquad
+\mathcal C_{67}\in\text{price slope certificate},\qquad
+\mathcal C_{68}\in\text{wage slope certificate}.
+\]
+The missing step is a primitive map
+\[
+\Pi_j:\text{primitive problem}_j\longrightarrow \mathcal C_j,
+\qquad j\in\{58,67,68\}.
+\]
+Snapshot 05 therefore treats each real-side equation as a target for
+\(\Pi_j\), not as proof that \(\Pi_j\) has been constructed.
+
+\begin{proposition}[Coefficient target without primitive map]
+A source/YAML coefficient target for C.58, C.67, or C.68 is thesis-useful only
+as a proof target unless the corresponding primitive map \(\Pi_j\) is supplied.
+\end{proposition}
+
+\begin{proof}
+The coefficient target records what a future primitive proof must reproduce.
+It does not identify the underlying adjustment-cost, price-reset, or
+wage-reset problem by itself. Distinct primitive problems can share visible
+linear coefficients under different normalizations or shocks. Therefore the
+target is a valid frontier object but not a primitive proof.
+\end{proof}
+
+\section{What a future primitive proof must contain}
+
+For C.58, a primitive proof must start from an investment adjustment-cost
+problem, not from the final linear equation. It must state the law of motion,
+the adjustment-cost function, the investment shock convention, and the
+normalization of \(q_t\). It must then show how the lagged investment term,
+lead investment term, current investment term, and \(q_t\) coefficient arise.
+
+For C.67, a primitive proof must state the price-setting problem, indexation
+rule, demand elasticity, marginal-cost object, and discounting convention. The
+local slope certificate is useful because it names the coefficient target, but
+the proof must still connect that target to the reset-price problem.
+
+For C.68, the proof must do the analogous wage-reset work and also import the
+household normalization status. A wage equation that uses labor disutility,
+habit, or marginal utility objects cannot be certified independently of C.57
+and the labor-scale bridge. This dependence is why the real side and household
+chapters are not separable research islands.
+
+\begin{lesson}[Coefficient worlds are proof targets]
+A coefficient-world certificate is valuable when it tells the next researcher
+exactly what primitive proof must reproduce. It becomes dangerous only when it
+is treated as the proof itself.
+\end{lesson}
+
+\section{Reader-facing delta}
+
+This chapter synthesizes the real-side derivation report and Stopguard300
+real-side package into a teaching distinction: coefficient evidence is valuable
+because it gives proof targets, but it is not primitive proof. The claim moved
+from ``standard templates appear'' to ``C.58/C.67/C.68 are local coefficient
+worlds with explicit proof ladders and blockers.''
+
+\chapter{Policy, OBC, Data, And Likelihood Readiness}
+
+\section{Lower-bound policy is a typed object}
+
+The lower-bound policy equation is not an ordinary linear equality. If \(r_t\)
+is the constrained policy rate, \(rn_t\) the notional or shadow rate, and
+\(\bar x\) the lower bound, then
+\[
+r_t=\max(\bar x,rn_t)
+\]
+is equivalent to the complementarity system
+\[
+r_t\geq \bar x,\qquad
+r_t\geq rn_t,\qquad
+(r_t-\bar x)(r_t-rn_t)=0.
+\]
+The inequalities carry the lower-bound meaning. The product equation alone
+does not.
+
+\begin{proposition}[Product-zero is not OBC semantics]
+The equation \((r_t-\bar x)(r_t-rn_t)=0\) without inequalities is not
+equivalent to \(r_t=\max(\bar x,rn_t)\).
+\end{proposition}
+
+\begin{proof}
+If \(rn_t>\bar x\), product-zero permits \(r_t=\bar x\), but the max rule
+requires \(r_t=rn_t\). Therefore product-zero is only an arithmetic diagnostic
+unless the inequalities are also present.
+\end{proof}
+
+\section{YAML source placeholders and runtime claims}
+
+The YAML source contains an \(r=rn\) style constraint block. In context, the
+leading interpretation is that this is a source-level OBC placeholder: \(r\) is
+the constrained rate, \(rn\) is the shadow rate, and \(\bar x\) supplies the
+bound. This interpretation is compatible with OBC source conventions, but it
+does not validate runtime behavior. Runtime validation requires an inspector
+that can show how the backend enforces regimes and inequalities.
+
+\section{Final-data witness versus observation matrix}
+
+The final author estimation CSV is an observed final-data witness:
+
+\begin{verbatim}
+SHA256: bd2a9936859b6106d4aca0b678cd7b34b856be293163022b94513a5344b55346
+rows: 187
+columns: 17
+first date: 1-apr-73
+last date: 01-Oct-2019
+blank cells: zero
+\end{verbatim}
+
+These facts are useful because they give a stable artifact contract. They do
+not prove raw-source parity. They also do not create an observation matrix.
+An observation matrix requires an ordered state vector, ordered observables,
+measurement functions, covariance roles, missing-data policy, and a solved
+transition system.
+
+\section{Likelihood non-readiness}
+
+The current likelihood gate is blocked by:
+
+\begin{itemize}
+\item no closed solved state vector;
+\item no observable ordering tied to the solved transition;
+\item no accepted measurement-error covariance or zero-error policy;
+\item unresolved helper, lag, lead, and expectation dependencies;
+\item no raw-source transformation parity;
+\item no reference likelihood target.
+\end{itemize}
+
+The result is a strong negative statement:
+\[
+\text{data loading}\not\Rightarrow\text{likelihood readiness}.
+\]
+
+\section{Snapshot 05 integration: observation and covariance as separate gates}
+
+Snapshot 05 integrates DATA\_SG300\_168, DATA\_SG300\_172, and
+OBC\_SG300\_153. The new reader-facing point is that empirical readiness is not
+one gate but a product of typed gates:
+\[
+\mathcal L
+=
+\mathcal S_{\text{solved state}}
+\times
+\mathcal O_{\text{observation map}}
+\times
+\mathcal Q_{\text{covariance roles}}
+\times
+\mathcal R_{\text{regime/OBC runtime}}.
+\]
+If any factor is absent, the likelihood claim is blocked. The final CSV can
+support \(\mathcal O\) at the name-contract level, but it cannot supply
+\(\mathcal S\), \(\mathcal Q\), or \(\mathcal R\).
+
+\begin{proposition}[Likelihood readiness is a product gate]
+For the BGS reconstruction, final-data loading and YAML observable names do
+not imply likelihood readiness unless solved-state, observation-map,
+covariance-role, and OBC-regime gates are all present.
+\end{proposition}
+
+\begin{proof}
+A likelihood evaluator needs a transition law for states, a measurement law
+from states to observations, covariance roles for structural and measurement
+disturbances, and regime semantics if the policy rule is occasionally
+binding. A final CSV supplies observations only. YAML names can nominate
+measurement labels only. Therefore data loading and naming are necessary but
+not sufficient for likelihood readiness.
+\end{proof}
+
+\section{Data/OBC worlds}
+
+\begin{longtable}{p{0.23\textwidth}p{0.39\textwidth}p{0.24\textwidth}}
+\toprule
+World & Meaning & Disposition \\
+\midrule
+Final CSV witness world & the observed estimation CSV is a stable final data
+artifact & \claimstatus{cited\_witness} \\
+Raw-pipeline parity world & raw sources and scripts reproduce the final CSV &
+\claimstatus{blocked\_from\_final} \\
+Name-contract observation world & YAML observables map to CSV names &
+\claimstatus{diagnostic} \\
+Observation-matrix world & solved states map to ordered measurements &
+\claimstatus{blocked\_from\_final} \\
+Typed max OBC world & max rule represented by inequalities plus product-zero &
+\claimstatus{proved\_local} \\
+Product-zero-only world & arithmetic product encodes lower-bound semantics &
+\claimstatus{rejected\_world} \\
+Runtime OBC world & backend actually enforces the intended constrained policy &
+\claimstatus{blocked\_from\_final} \\
+\bottomrule
+\end{longtable}
+
+This table is the empirical counterpart to the banking domain table. It stops
+the manuscript from collapsing distinct scientific statements into one
+``data/OBC done'' label.
+
+\section{Reader-facing delta}
+
+This chapter synthesizes the OBC proposition packet, measurement/data packet,
+and Stopguard300 data/OBC package. It teaches a reader why lower-bound
+semantics, source placeholders, final-data observation, and likelihood
+readiness are distinct scientific claims. The main claim moved from ``OBC and
+data are blocked'' to a structured diagnostic contract with precise
+non-readiness reasons.
+
+\chapter{Dynare Diagnostic Atlas}
+
+\section{Why diagnostic branches still matter}
+
+The Dynare branch portfolio is not a failed implementation attempt to be
+discarded. It is a diagnostic atlas. Its job is to preserve candidate choices,
+make equation inventories inspectable, and expose which gates block promotion.
+
+The portfolio contains 17 branch reports and 14 generated diagnostic
+\texttt{.mod} files. The leading carrier is \texttt{bgs-branch-iter07-b}, which
+records a 75-equation/75-variable diagnostic inventory. This is useful because
+it brings major banking, household, real-side, policy, and data objects into a
+single branch for comparison.
+
+\section{Badge matrix}
+
+\begin{longtable}{p{0.22\textwidth}p{0.32\textwidth}p{0.31\textwidth}}
+\toprule
+Badge & Current status & Claim limit \\
+\midrule
+Parse & diagnostic pass for iter07-b & syntax only \\
+Count & 75/75 diagnostic inventory & no economic correctness claim \\
+Timing & heuristic inspection only & no solution or determinacy claim \\
+Residual & placeholder-smoke evidence & no steady-state proof \\
+Steady state & blocked & no source-calibrated vector \\
+Determinacy & not attempted/blocked & no dynamics claim \\
+OBC runtime & blocked & no backend regime proof \\
+Data contract & partial diagnostic & no production observation matrix \\
+Likelihood & blocked & no filter or likelihood target \\
+\bottomrule
+\end{longtable}
+
+\section{Snapshot 05 integration: branch badges as falsification devices}
+
+Snapshot 05 integrates DYN\_SG300\_047 and DYN\_SG300\_161. The badge matrix is
+not just a status table; it is a falsification device. If a branch has parse
+and count badges but lacks steady-state, determinacy, OBC-runtime, and data
+badges, then the correct inference is:
+\[
+\text{diagnostic carrier} \not\Rightarrow \text{implementation-ready model}.
+\]
+
+\begin{proposition}[Badge monotonicity failure]
+Diagnostic badges are not monotone in scientific readiness: adding parse,
+count, timing, or residual-smoke evidence does not monotonically promote a
+branch toward implementation readiness unless the missing higher-level badges
+are also satisfied.
+\end{proposition}
+
+\begin{proof}
+Parse and count badges certify syntax and inventory. Timing and residual-smoke
+badges certify limited structural checks under placeholders. Implementation
+readiness requires a source-calibrated steady state, determinacy, runtime OBC
+semantics, data mapping, and likelihood boundary. Since these higher-level
+requirements are logically independent of parse/count success, lower badges
+cannot be monotone promotion evidence.
+\end{proof}
+
+\section{Bounded value}
+
+The right promotion decision is:
+\[
+\texttt{diagnostic\_candidate\_mod\_present\_but\_implementation\_ready\_blocked}.
+\]
+This is not wordplay. It preserves the value of the diagnostic branch while
+preventing a common macro-computation error: treating source parity or equation
+count as implementation readiness.
+
+\section{Reader-facing delta}
+
+This chapter synthesizes the candidate \texttt{.mod} portfolio, Stopguard300
+model atlas, and badge promotion matrix. The reader learns what the branch
+portfolio is good for: ranking and documenting worlds. The reader also learns
+what it cannot do: certify a corrected model, OBC runtime, steady state,
+determinacy, or likelihood readiness.
+
+\chapter{State-Space, TFP, And Empirical Readiness Boundary}
+
+\section{Why empirical readiness is a separate gate}
+
+A macro-finance model can have useful equations and still be far from an
+empirical state-space system. A likelihood calculation requires a solved
+transition law and a measurement law. The BGS reconstruction has neither in a
+certified form. This chapter makes the boundary explicit so that the thesis
+does not imply empirical readiness from diagnostic model construction.
+
+The required state-space form is
+\[
+x_t=f_\theta(x_{t-1},\varepsilon_t),
+\qquad
+y_t=h_\theta(x_t,\eta_t),
+\]
+where \(x_t\) is an ordered state vector, \(y_t\) an ordered observable vector,
+\(\varepsilon_t\) structural shocks, and \(\eta_t\) measurement disturbances
+or a declared zero-measurement-error policy. Each object must be tied to the
+model branch and the data contract.
+
+\section{Minimum contract before TFP or likelihood work}
+
+\begin{longtable}{p{0.27\textwidth}p{0.43\textwidth}p{0.18\textwidth}}
+\toprule
+Contract item & Required evidence & Current status \\
+\midrule
+Closed transition system & solved branch with declared closures and regimes &
+\claimstatus{blocked\_from\_final} \\
+Ordered state vector & state names, indices, timing, and lag/lead semantics &
+\claimstatus{blocked\_from\_final} \\
+Ordered observable vector & CSV/YAML names mapped to measurement equations &
+\claimstatus{diagnostic} only \\
+Observation matrix/function & mapping from states and shocks to observables &
+\claimstatus{blocked\_from\_final} \\
+Covariance roles & structural and measurement covariance separated &
+\claimstatus{admitted boundary} \\
+Missing-data policy & row-drop, interpolation, and helper-variable choices &
+\claimstatus{blocked\_from\_final} \\
+Reference target & known likelihood/filter comparison target &
+\claimstatus{blocked\_from\_final} \\
+\bottomrule
+\end{longtable}
+
+\section{Why TFP readiness is not inherited}
+
+TensorFlow Probability or another probabilistic programming backend would not
+solve the missing science. It would need the same transition, observation,
+covariance, and regime metadata. Porting an under-specified branch to a
+probabilistic backend would at best create a computational shell and at worst
+produce numerical results that appear precise while answering the wrong model.
+
+The honest current labels are:
+
+\begin{longtable}{p{0.35\textwidth}p{0.45\textwidth}}
+\toprule
+Empirical object & Status \\
+\midrule
+Contract-only TFP planning & admissible \\
+Exploratory state-space skeleton & possible future diagnostic \\
+Fixed-parameter filter & blocked \\
+Final-CSV likelihood & blocked \\
+Posterior/HMC & out of scope \\
+Production TFP port & blocked \\
+\bottomrule
+\end{longtable}
+
+\section{Reader-facing delta}
+
+This chapter restores and strengthens a boundary that can disappear when the
+manuscript focuses on equation packets. A reader learns that empirical
+readiness is not a vibe attached to a mostly parsed model. It is a separate
+contract. The synthesized artifacts are the measurement/data proposition
+packet, the Stopguard300 data/OBC package, the diagnostic branch matrix, and the
+tool-gap acceptance tests for solved-state manifests and observation matrices.
+
+\chapter{Tool-Design Agenda From Thesis Blockers}
+
+\section{Why tool design belongs in the monograph}
+
+The AI-PostDoc case study is not merely about BGS. It also asks what tools a
+research agent needs in order to be a serious scientific assistant. The tool
+agenda is thesis-useful only when each tool is tied to a named scholarly
+blocker. A generic list of desired MCPs would repeat the earlier governance
+failure. Snapshot 05 therefore keeps each tool tied to a precise
+failure in the reconstruction.
+
+\begin{longtable}{p{0.24\textwidth}p{0.34\textwidth}p{0.28\textwidth}}
+\toprule
+Tool requirement & Thesis blocker & Acceptance test \\
+\midrule
+Source-value trace emitter & diagnostic \texttt{.mod} branches lack
+source-calibrated values & emit source/branch/delta rows for gate-critical
+parameters \\
+Solved-state manifest generator & data loading is not an observation matrix
+without ordered solved states & emit state names, indices, timing, lag/lead,
+and OBC metadata \\
+C.75 SDF indexer & sign depends on settlement, SDF, and rate-domain
+conventions & emit typed settlement/sign trace from C.23/C.74/C.75/C.76/YAML \\
+C.77 runtime trace & aggregate versus bank-held entry needs source/runtime
+provenance & emit generated runtime equation or no-substitution certificate \\
+Normalization context tracer & C.57 and wage/labor objects need trend
+normalization provenance & trace \(h\gamma\), \(h/\gamma\), and labor-scale
+contexts \\
+C.52 labor bridge checker & household proof is blocked by \(WHL/C\) scaling &
+prove or reject the bridge under declared steady-state conventions \\
+Real-side primitive proof tool & C.58/C.67/C.68 coefficient maps are not
+primitive proofs & emit coefficient maps or missing-primitive certificates \\
+OBC runtime inspector & OBC source placeholders do not prove backend regimes &
+classify max/complementarity/runtime semantics and reject product-zero-only
+claims \\
+Evidence-to-chapter integrator & packets can remain outside the manuscript &
+identify which chapter paragraph, equation, or proposition must change \\
+\bottomrule
+\end{longtable}
+
+\section{Design principle}
+
+\begin{lesson}[Tool requirements must close manuscript blockers]
+An AI-PostDoc tool requirement is accepted only if it names the thesis blocker
+it closes, the artifact it consumes, the output it emits, and the false
+promotion it prevents.
+\end{lesson}
+
+The BGS case shows why this principle matters. The agent produced many packets
+before the manuscript improved. A source-value tracer or SDF indexer would not
+be useful because it creates another artifact; it would be useful because it
+could move C.75 or the Dynare branch from review debt to a tighter claim status
+inside the chapter.
+
+\section{Snapshot 05 integration: tool queue as thesis repair queue}
+
+Snapshot 05 integrates SYNTH\_SG300\_264, SYNTH\_SG300\_275, and
+SYNTH\_SG300\_295 by turning tool families into a thesis repair queue. The
+priority rule is:
+\[
+\text{tool priority}
+=
+\text{expected thesis-blocker closure}
+\times
+\text{acceptance-test observability}
+\times
+\text{risk of false promotion reduction}.
+\]
+This ranking changes tool design from a wishlist into a manuscript-authoring
+instrument. A source-value tracer matters if it can move the Dynare branch
+from generic diagnostic evidence to source-calibrated parameter evidence. An
+OBC runtime inspector matters if it can separate placeholder source semantics
+from backend constrained-policy behavior. An evidence-to-chapter integrator
+matters if it prevents future 300-operation runs from remaining outside the
+thesis body.
+
+\begin{longtable}{p{0.24\textwidth}p{0.34\textwidth}p{0.28\textwidth}}
+\toprule
+Priority tool & Thesis repair target & Falsifiable acceptance test \\
+\midrule
+Evidence-to-chapter integrator & corpus remains outside manuscript & emits
+exact TeX body locations and delta types for each integrate-now artifact \\
+Source-value trace emitter & branch values lack provenance & emits
+source/branch/delta rows for gate-critical parameters \\
+OBC runtime inspector & placeholder source semantics masquerade as runtime
+semantics & classifies max/complementarity/backend regime behavior \\
+Observation-matrix generator & final CSV is mistaken for likelihood readiness &
+emits solved-state and observable-index mapping or a no-readiness certificate \\
+Typed DSGE proof linearizer & coefficient worlds masquerade as primitive
+proofs & emits primitive-to-coefficient trace or proof-blocker certificate \\
+\bottomrule
+\end{longtable}
+
+\section{Reader-facing delta}
+
+This chapter synthesizes the Stopguard300 tool-design package and MCP
+acceptance-test matrix. It improves on v1 and Snapshot 03 by tying each tool to
+one named thesis-blocking gap. The tool-design claim moved from generic
+automation advice to a set of executable scientific instruments.
+
+\chapter{Synthesis: What The Partial Thesis Now Says}
+
+\section{Admitted partial thesis}
+
+The admitted thesis is:
+
+\begin{quote}
+When a macro-finance DSGE reconstruction cannot honestly certify one corrected
+implementation, the scholarly object should be a documented candidate-world
+frontier: local propositions, ranked worlds, rejected aliases, diagnostic
+branches, data/OBC contracts, and tool requirements that together show what
+can be known and what remains blocked.
+\end{quote}
+
+The BGS case supports this thesis because it produces real local knowledge:
+banking sign and asset-domain results, household normalization and portfolio
+FOC results, real-side coefficient-world targets, OBC complementarity
+semantics, final-data contracts, and a diagnostic Dynare atlas. It also
+produces precise negative results: generic C.77 aggregate aliasing is false,
+product-zero-only OBC semantics are false, data loading is not likelihood
+readiness, and \texttt{.mod} existence is not implementation readiness.
+
+\section{What remains blocked}
+
+\begin{enumerate}
+\item A full primitive household derivation with SDF, labor-scale, multipliers,
+and RANK/H2M aggregation.
+\item A complete banking primitive derivation including full C.76 timing and
+C.77 runtime/source-generation provenance.
+\item Primitive investment, price-reset, and wage-reset proofs for the real
+side.
+\item Typed OBC runtime validation.
+\item Source-calibrated steady-state and determinacy diagnostics.
+\item Raw-source data parity, observation matrix construction, covariance
+policy, and reference likelihood target.
+\item Any TFP, posterior, or HMC readiness claim.
+\end{enumerate}
+
+\section{Why the blocked results are not failure}
+
+The blocked results are scholarly when they are written as restrictions on
+knowledge rather than as excuses. C.77 is the clearest example. Showing that an
+aggregate-entry law is not generically equivalent to a bank-held entry law is a
+negative theorem about the model frontier. It teaches the reader that an
+implementation shortcut would need an explicit closure restriction, especially
+in a QE model where central-bank holdings are central to the economics.
+
+The same is true for OBC and likelihood. Product-zero-only semantics and final
+CSV observation are not enough. That is not a mere missing run. It is a claim
+about what computational macro-finance evidence must contain before it can
+support a policy or likelihood conclusion.
+
+\section{Reader-facing delta}
+
+The final synthesis turns accumulated blockers into a coherent partial thesis.
+Compared with v1, the document now has a method and integrated Stopguard300
+substance. Compared with Snapshot 03, the document spends more effort teaching
+the mechanism, deriving the key local equations in prose, and presenting
+negative results as scholarly conclusions rather than packet summaries.
+
+\appendix
+
+\chapter{Research Corpus To Chapter Map}
+
+\begin{longtable}{p{0.25\textwidth}p{0.25\textwidth}p{0.22\textwidth}p{0.18\textwidth}}
+\toprule
+Corpus artifact & Finding synthesized & Chapter location & Claim movement \\
+\midrule
+Banking proposition packet and derivation report & C.75 SDF sign, C.76 factor,
+C.77 residual & Banking & vague mismatch to local propositions \\
+Stopguard300 banking package & coherent C.71/C.75/C.76/C.77 portfolio &
+Banking & blocked docket to mechanism portfolio \\
+Household proposition packet and derivation report & C.56 mapping, C.57
+non-equivalence & Household & generic habit issue to local proof claims \\
+Stopguard300 household package & C.52/SDF/labor-scale blockers & Household &
+undifferentiated gap to component portfolio \\
+Real-side derivation report and Stopguard300 package & C.58/C.67/C.68
+coefficient worlds & Real side & template recognition to proof ladder \\
+Policy/OBC proposition packet & max/complementarity proof and product-zero
+rejection & Data/OBC & syntax issue to typed semantics \\
+Measurement/data packet & final CSV contract and likelihood blockers &
+Data/OBC & data loaded to data contract only \\
+Candidate \texttt{.mod} portfolio and badge matrix & iter07-b diagnostic
+carrier and badge limits & Dynare atlas & branch existence to bounded
+diagnostic value \\
+Tool-design package and MCP acceptance tests & blocker-tied tool requirements &
+Tool design & generic wish list to executable blockers \\
+\bottomrule
+\end{longtable}
+
+\chapter{Claim Registry Delta}
+
+\begin{longtable}{p{0.2\textwidth}p{0.26\textwidth}p{0.22\textwidth}p{0.22\textwidth}}
+\toprule
+Claim & Prior status & Snapshot 05 status & Reason \\
+\midrule
+C.75 sign & ranked ambiguity & \claimstatus{proved\_local} sign identity,
+\claimstatus{admitted\_local} YAML-minus world & SDF identity
+\(X_tR^d_t=1\) gives negative deposit-return contribution \\
+C.77 aggregate alias & unresolved mismatch & \claimstatus{rejected\_world}
+for generic alias & residual contains household and QE terms \\
+C.56 YAML counterpart & previously uncertain in older notes &
+\claimstatus{proved\_local} mapping & portfolio-adjustment-cost residual maps
+to YAML line \\
+C.57 readings & suspicious normalization & \claimstatus{proved\_local}
+non-equivalence & \(h(\gamma^2-1)/\gamma\) residual \\
+C.58/C.67/C.68 & template-like & \claimstatus{admitted\_local}
+coefficient worlds & proof ladder separates coefficients from primitives \\
+OBC product-zero & diagnostic shortcut & \claimstatus{rejected\_world} as
+semantics & inequalities are required \\
+Final CSV & observed data & \claimstatus{cited\_witness} only & raw-source and
+likelihood gates remain blocked \\
+iter07-b & diagnostic branch & \claimstatus{diagnostic} carrier only & badge
+matrix blocks implementation-ready promotion \\
+\bottomrule
+\end{longtable}
+
+\chapter{Final Boundary}
+
+Snapshot 05 is a stronger artifact-disposition partial thesis candidate, not a final dissertation.
+It should be judged by whether a macro-finance reader can now learn the
+candidate-world reconstruction without reading the pilot logs. It should not be
+judged as a corrected BGS model, implementation-ready \texttt{.mod}, validated
+OBC system, or likelihood-ready state-space model.
+
+The next scholarly task is not another broad packet run. The next task is to
+choose one of the named blockers and produce a reader-facing page, proposition,
+derivation, table, or proof that can be inserted into this manuscript.
+
+\end{document}

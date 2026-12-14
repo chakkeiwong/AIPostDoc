@@ -1,0 +1,44 @@
+
+\textbf{Repeated transition calculations can be stored and reused.} The preceding
+chapter solved a candidate spell by carrying its continuation backward and
+checking its implied path forward. That is transparent, but an estimated model
+may repeat the exercise at many dates and parameter values. The efficient OBC
+representation stores the conditional maps for possible spell lengths. Its
+purpose is computational economy, not a new definition of equilibrium.
+
+The representation below searches one contiguous binding spell and a stable
+ordinary continuation under the same anticipated-path assumption. A general
+OccBin regime sequence can contain several separated spells and need not fit
+one pair. Equivalence here is restricted to paths satisfying this single-spell
+assumption, as in Boehl's construction.
+
+A candidate spell is defined before it becomes a matrix index. Let $l$ be
+the number of slack periods before the lower bound starts and $k$ its duration.
+The pair $(1,2)$ means slack today, binding on the next two dates, and slack
+thereafter. It proposes those four portions of the path; it does not establish
+that their signs satisfy the regime test.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=5mm,every node/.style={font=\small}]
+\node[readernode,minimum width=2.4cm] (state) {inherited state\\$s_{t-1}$};
+\node[readeraccent,right=of state,minimum width=2.4cm] (slack) {$l$ slack dates\\ordinary law};
+\node[readernode,right=of slack,minimum width=2.4cm] (bind) {$k$ binding dates\\floor law};
+\node[readeraccent,right=of bind,minimum width=2.4cm] (exit) {first slack date\\$c=\Omega s$};
+\draw[->] (state)--(slack); \draw[->] (slack)--(bind); \draw[->] (bind)--(exit);
+\node[below=3mm of slack,font=\scriptsize] {when the spell starts};
+\node[below=3mm of bind,font=\scriptsize] {how long it lasts};
+\end{tikzpicture}
+\visualcaption{The pair $(l,k)$ is a path description before it is a matrix
+index. The stored map carries today's state through $l$ ordinary transitions,
+then $k$ binding transitions, and must land on the ordinary solution.}
+\end{center}
+
+The next calculation stores repeated substitution while keeping its
+duration dependence explicit.
+
+In the efficient OBC calculation, $\Omega$ is the ordinary-regime matrix
+that maps inherited states into controls; it is not the bank discount factor
+from the QE mechanism. The block matrix $\Psi$ tests the terminal solution; it
+is not the long-bond yield wedge. The repeated letters follow their respective
+source traditions, but the quantities are unrelated.
+

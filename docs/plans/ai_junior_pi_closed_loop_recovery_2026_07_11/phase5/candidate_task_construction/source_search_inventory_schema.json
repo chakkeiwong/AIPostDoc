@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynaremcp.local/schemas/ai_junior_pi_phase5c_source_discovery_inventory.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "status", "query_response_bindings",
+    "source_capture_performed", "source_selection_performed",
+    "task_construction_authorized", "task_or_evaluator_material_created",
+    "evaluator_anchor_creation_authorized", "custody_operation_authorized",
+    "model_actions", "maximum_claim", "non_claims"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai_junior_pi_phase5c_source_discovery_inventory.v1"},
+    "status": {"enum": ["completed", "blocked"]},
+    "query_response_bindings": {
+      "type": "array", "maxItems": 16,
+      "items": {"$ref": "#/$defs/binding"}
+    },
+    "source_capture_performed": {"const": false},
+    "source_selection_performed": {"const": false},
+    "task_construction_authorized": {"const": false},
+    "task_or_evaluator_material_created": {"const": false},
+    "evaluator_anchor_creation_authorized": {"const": false},
+    "custody_operation_authorized": {"const": false},
+    "model_actions": {"const": 0},
+    "maximum_claim": {"const": "public_metadata_only_for_later_exclusion_review"},
+    "non_claims": {
+      "type": "array", "minItems": 7, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1},
+      "allOf": [
+        {"contains": {"const": "source_bytes_not_captured"}},
+        {"contains": {"const": "source_selection_not_performed"}},
+        {"contains": {"const": "task_not_created"}},
+        {"contains": {"const": "evaluator_custody_not_established"}},
+        {"contains": {"const": "model_action_not_performed"}},
+        {"contains": {"const": "F2_not_authorized"}},
+        {"contains": {"const": "F6_not_authorized"}}
+      ]
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "path": {"type": "string", "pattern": "^docs/plans/ai_junior_pi_closed_loop_recovery_2026_07_11/phase5/candidate_task_construction/source_discovery_run/responses/Q-(BR|PP|RP|MX)-[0-9]{2}\\.json$"},
+    "binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"type": "integer", "minimum": 1, "maximum": 2097152}
+      }
+    }
+  }
+}

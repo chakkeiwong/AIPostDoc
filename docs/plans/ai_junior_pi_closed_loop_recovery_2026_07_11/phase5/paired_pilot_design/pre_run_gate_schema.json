@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynaremcp.local/schemas/ai_junior_pi_phase5_pre_run_gate.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "gate_status", "benchmark_version_sha256", "semantic_evaluator", "semantic_evaluator_tests", "semantic_evaluator_review", "evaluator_anchor_registry", "benchmark_freeze_record", "isolation_review", "gate_review", "non_claims"],
+  "properties": {
+    "schema_version": {"const": "ai_junior_pi_phase5_pre_run_gate.v1"},
+    "gate_status": {"const": "reviewed_external_trust_anchor_required"},
+    "benchmark_version_sha256": {"$ref": "#/$defs/sha256"},
+    "semantic_evaluator": {"$ref": "#/$defs/binding"},
+    "semantic_evaluator_tests": {"$ref": "#/$defs/binding"},
+    "semantic_evaluator_review": {"$ref": "#/$defs/binding"},
+    "evaluator_anchor_registry": {"$ref": "#/$defs/binding"},
+    "benchmark_freeze_record": {"$ref": "#/$defs/binding"},
+    "isolation_review": {"$ref": "#/$defs/binding"},
+    "gate_review": {"$ref": "#/$defs/binding"},
+    "non_claims": {
+      "type": "array",
+      "minItems": 5,
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "contains": {"const": "semantic_evaluator_not_machine_truth"}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "path": {"type": "string", "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[\\\\\\r\\n\\u0000])[^/]+(?:/[^/]+)*$"},
+    "binding": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "size_bytes"], "properties": {"path": {"$ref": "#/$defs/path"}, "sha256": {"$ref": "#/$defs/sha256"}, "size_bytes": {"type": "integer", "minimum": 0}}}
+  }
+}

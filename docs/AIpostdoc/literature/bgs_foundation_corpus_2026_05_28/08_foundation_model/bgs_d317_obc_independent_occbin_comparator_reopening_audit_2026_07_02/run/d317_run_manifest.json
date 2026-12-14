@@ -1,0 +1,67 @@
+{
+  "commands": [
+    {
+      "args": "timeout 60 octave --no-gui --quiet --eval addpath('/usr/lib/dynare/matlab'); dynare_config; disp('DYNARE_CONFIG_OK');",
+      "command_id": "d317_dynare_config_probe",
+      "cwd": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run",
+      "exit_code": 0,
+      "seconds": 0.562,
+      "stderr": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_dynare_config_probe_stderr.log",
+      "stdout": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_dynare_config_probe_stdout.log",
+      "timed_out": false
+    },
+    {
+      "args": "timeout 60 dynare-preprocessor d317_active_lambda_occbin_smoke.mod onlyjson json=parse notime",
+      "command_id": "d317_parser",
+      "cwd": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run",
+      "exit_code": 0,
+      "seconds": 0.024,
+      "stderr": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_parser_stderr.log",
+      "stdout": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_parser_stdout.log",
+      "timed_out": false
+    },
+    {
+      "args": "timeout 60 dynare-preprocessor d317_active_lambda_occbin_smoke.mod notime",
+      "command_id": "d317_preprocessor",
+      "cwd": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run",
+      "exit_code": 0,
+      "seconds": 0.034,
+      "stderr": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_preprocessor_stderr.log",
+      "stdout": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_preprocessor_stdout.log",
+      "timed_out": false
+    },
+    {
+      "args": "timeout 180 octave --no-gui --quiet --eval addpath('/usr/lib/dynare/matlab'); dynare d317_active_lambda_occbin_smoke.mod noclearall nograph nointeractive;",
+      "command_id": "d317_dynare_occbin",
+      "cwd": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run",
+      "exit_code": 0,
+      "seconds": 0.435,
+      "stderr": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_dynare_occbin_stderr.log",
+      "stdout": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_dynare_occbin_stdout.log",
+      "timed_out": false
+    },
+    {
+      "args": "timeout 60 octave --no-gui --quiet --eval \ntry\n  load('d317_active_lambda_occbin_smoke/Output/d317_active_lambda_occbin_smoke_results.mat');\n  endo_names = cellstr(M_.endo_names);\n  param_names = cellstr(M_.param_names);\n  r_idx = find(strcmp(endo_names,'r'));\n  rn_idx = find(strcmp(endo_names,'rn'));\n  x_idx = find(strcmp(param_names,'x_bar'));\n  piecewise = oo_.occbin.simul.piecewise;\n  linear = oo_.occbin.simul.linear;\n  xbar = M_.params(x_idx);\n  r_path = piecewise(:, r_idx);\n  rn_path = piecewise(:, rn_idx);\n  binding_count = sum((rn_path < xbar) & (abs(r_path - xbar) < 1e-8));\n  max_clamp_error = 0;\n  if binding_count > 0\n    max_clamp_error = max(abs(r_path((rn_path < xbar)) - xbar));\n  endif\n  printf('piecewise_rows=%d\\n', rows(piecewise));\n  printf('piecewise_cols=%d\\n', columns(piecewise));\n  printf('max_abs_piecewise=%.12g\\n', max(abs(piecewise(:))));\n  printf('max_abs_linear=%.12g\\n', max(abs(linear(:))));\n  printf('x_bar=%.12g\\n', xbar);\n  printf('min_rn_minus_xbar=%.12g\\n', min(rn_path - xbar));\n  printf('binding_count=%d\\n', binding_count);\n  printf('max_clamp_error=%.12g\\n', max_clamp_error);\n  if isfield(oo_.occbin.simul,'regime_history')\n    disp('regime_history_present=1');\n    try\n      reg = oo_.occbin.simul.regime_history.regime;\n      printf('regime_history_numel=%d\\n', numel(reg));\n    catch inner_err\n      printf('regime_history_print_error=%s\\n', inner_err.message);\n    end_try_catch\n  else\n    disp('regime_history_present=0');\n  endif\ncatch err\n  disp(err.message);\n  exit(1);\nend_try_catch\n",
+      "command_id": "d317_extract_occbin_results",
+      "cwd": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run",
+      "exit_code": 0,
+      "seconds": 0.159,
+      "stderr": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_extract_occbin_results_stderr.log",
+      "stdout": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d317_obc_independent_occbin_comparator_reopening_audit_2026_07_02/run/logs/d317_extract_occbin_results_stdout.log",
+      "timed_out": false
+    }
+  ],
+  "git_commit": "ff8ba1832003343b07986e7093efcb3d5a9551d1",
+  "inputs": {
+    "author_counterfactual_script": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/03_code_and_replication_sources/projectlib_counterfactuals_raw.py",
+    "current_active_lambda_mod": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d285_active_lambda_multipoint_pydsge_dynare_bridge_2026_07_01/local_inputs/d279_paper_shadow_active_lambda_runtime.mod",
+    "d10_ladder": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_cand_l64a_l68a_eq8a_d10_occbin_shock_size_regime_sanity_ladder_2026_06_18/run/ladder_results.tsv",
+    "d10_result": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_cand_l64a_l68a_eq8a_d10_occbin_shock_size_regime_sanity_ladder_2026_06_18/d10_shock_size_regime_sanity_result.md",
+    "d285_result": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d285_active_lambda_multipoint_pydsge_dynare_bridge_2026_07_01/run/d285_active_lambda_multipoint_bridge_result.json",
+    "d8_result": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_cand_l64a_l68a_eq8a_d8_tiny_dynare_occbin_solver_smoke_2026_06_18/d8_solver_smoke_result.md",
+    "d9_result": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_cand_l64a_l68a_eq8a_d9_occbin_shock_sequence_injection_repair_2026_06_18/d9_shock_sequence_repair_result.md"
+  },
+  "plan": "docs/plans/bgs_d317_obc_independent_occbin_comparator_reopening_audit_plan_2026_07_02.md",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.17",
+  "python": "/home/chakwong/miniconda3/envs/bgs-pydsge-py38/bin/python"
+}

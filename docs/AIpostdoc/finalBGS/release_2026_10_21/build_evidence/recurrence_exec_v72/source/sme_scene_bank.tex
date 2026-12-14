@@ -1,0 +1,232 @@
+\begin{teachingscene}
+\textbf{The bank's promise is the reason a spread can exist.} The running central-bank
+purchase moves twenty units of a long asset off a private balance sheet.
+This local numerical example uses a separate ten-unit purchase to make the
+diversion threshold exactly binding.  The
+remaining question is why the private holder required a higher return before
+the purchase.
+
+Start with two banks that look identical from the outside. Each has 10 units
+of its own net worth and 30 units of deposits, so each carries 40 units of
+assets. In World A, depositors can verify every asset and can seize it if the
+bank fails. In World B, the banker can divert part of the portfolio before
+depositors recover it. The accounting identity is the same in both worlds:
+\begin{equation}
+  \underbrace{A_t}_{\text{assets carried}}
+  =\underbrace{N_t}_{\text{bank funds}}
+  +\underbrace{D_t}_{\text{deposits}}.
+\label{eq:sme-bank-scene-accounting}
+\end{equation}
+The identity says how the forty units are funded. It does not say whether
+depositors will supply the next forty. That is the job of the promise.
+
+This scene follows the GK convention: $\theta$ is the diversion fraction
+and $\sigma$ the survival probability. BGS later uses different symbols,
+including $\theta$ for banker survival; the two conventions must not be mixed.
+In World B suppose the banker can divert a fraction $\theta=0.8$ of assets.
+Now consider a proposed expansion from the initial 40 units of assets to
+60 units, financed by another 20 units of deposits with net worth still 10.
+The temptation value of that proposed 60-unit position is then 48. If the bank's
+continuation value is only 40, depositors will not finance that position. If
+the bank's continuation value is 55, they might. A purchase that removes ten
+units changes the temptation value from 48 to 40 without changing the
+production technology. This is a balance-sheet mechanism before it is a
+macroeconomic impulse response.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=8mm]
+\node[draw=readerblue,fill=readerblue!8,rounded corners,align=center,minimum width=3.1cm,minimum height=1.0cm] (a) {before purchase\\assets $A=60$};
+\node[draw=readergold,fill=readergold!15,rounded corners,align=center,minimum width=3.1cm,minimum height=1.0cm,right=of a] (b) {central bank buys\\10 units};
+\node[draw=readerblue,fill=readerblue!8,rounded corners,align=center,minimum width=3.1cm,minimum height=1.0cm,right=of b] (c) {after purchase\\assets $A=50$};
+\draw[->] (a)--(b); \draw[->] (b)--(c);
+\end{tikzpicture}
+\end{center}
+
+\scenequestion{What turns this arithmetic into an excess-return condition?}
+An optimization problem supplies the missing link.  The banker's continuation
+value determines the benefit of remaining honest, while the feasible set
+reflects the diversion constraint.  Their interaction produces the financing
+multiplier.
+
+\section*{First, let the balance sheet tell us what a return does}
+
+Let $s_t$ and $b_t$ be the quantities of private capital claims and long
+government bonds held at the end of date $t$. Their respective prices in
+consumption goods are $Q_t$ and $q_t$. Thus $A^k_t=Q_ts_t$ is the market value
+of private capital claims and $A^b_t=q_tb_t$ the market value of long government
+bonds. The lower-case $q_t$ here is a bond price; it is not the capital-price
+log deviation used in the BGS notation guide. The bank's funding
+identity is $A^k_t+A^b_t=N_t+D_t$. At $t+1$, the assets pay $R^k_{t+1}$ and
+$R^b_{t+1}$, while deposits cost the safe gross return $R_{t+1}$:
+\begin{equation}
+ N_{t+1}=R^k_{t+1}A^k_t+R^b_{t+1}A^b_t-R_{t+1}D_t.
+\label{eq:sme-bank-scene-next-net-worth}
+\end{equation}
+Substitute the funding identity, $D_t=A^k_t+A^b_t-N_t$:
+\begin{align}
+N_{t+1}
+&=R^k_{t+1}A^k_t+R^b_{t+1}A^b_t
+ -R_{t+1}(A^k_t+A^b_t-N_t)\\
+&=(R^k_{t+1}-R_{t+1})A^k_t
+ +(R^b_{t+1}-R_{t+1})A^b_t
+ +R_{t+1}N_t.
+\label{eq:sme-bank-scene-excess-decomposition}
+\end{align}
+
+If the bank buys one more unit of capital claims, it must borrow one more
+unit of deposits.  The extra contribution to tomorrow's net worth is therefore
+not the whole capital return but the capital return minus the deposit cost.
+The same reasoning applies to bonds.  One extra unit of bank net worth is
+different: it replaces one unit of deposits and earns the safe return without
+creating an extra liability.  This is accounting, not yet the reason a spread
+is positive.
+
+\section*{Second, decide where tomorrow's net worth is useful}
+% BGS-VISUAL-P248 (D277)
+\BGSVisualPlacement{P248}
+
+The banker may leave after one period. Let the exit probability be $1-\sigma$.
+If the banker exits, $N_{t+1}$ is paid out to the household. If the banker
+continues, the same $N_{t+1}$ remains inside the bank and can support future
+assets. Write the continuation value as
+\begin{equation}
+V_t=E_t\left[\Lambda_{t,t+1}
+\left\{(1-\sigma)N_{t+1}+\sigma V_{t+1}\right\}\right],
+\label{eq:sme-bank-scene-recursive-value}
+\end{equation}
+where $\Lambda_{t,t+1}$ is the household's intertemporal discount factor.
+Differentiate the braces with respect to one extra unit of next-period net
+worth:
+\begin{equation}
+\Omega_{t+1}
+\equiv(1-\sigma)+\sigma
+\frac{\partial V_{t+1}}{\partial N_{t+1}}.
+\label{eq:sme-bank-scene-omega}
+\end{equation}
+The first term says that an exiting banker can hand over the extra unit. The
+second says that a continuing banker can use it to relax a future constraint.
+When the future balance sheet is slack, that continuation value can be small.
+When it binds, the same unit can support several units of assets and is more
+valuable inside the bank. The augmented discount factor is therefore
+\begin{equation}
+\widetilde\Lambda_{t,t+1}
+  =\Lambda_{t,t+1}\Omega_{t+1}.
+\label{eq:sme-bank-scene-augmented-sdf}
+\end{equation}
+It is not a second preference. It is the household discount factor multiplied
+by the special use of a payoff that arrives as bank net worth.
+
+The coefficient $\nu^k_t$ values one extra unit of capital-claim market
+value, $\nu^b_t$ one extra unit of bond market value, and $\eta_t$ one extra
+unit of the bank's own funds. For the two asset derivatives, current net worth
+is fixed and deposits finance the additional position. The atomistic bank
+takes returns and the augmented discount factor as given. Using
+\eqref{eq:sme-bank-scene-excess-decomposition}, these marginal values are
+\begin{align}
+\nu^k_t&=E_t\left[\widetilde\Lambda_{t,t+1}
+ (R^k_{t+1}-R_{t+1})\right],\\
+\nu^b_t&=E_t\left[\widetilde\Lambda_{t,t+1}
+ (R^b_{t+1}-R_{t+1})\right],\\
+\eta_t&=E_t\left[\widetilde\Lambda_{t,t+1}R_{t+1}\right].
+\label{eq:sme-bank-scene-marginal-values}
+\end{align}
+Scaling assets, deposits, and net worth together scales tomorrow's net worth,
+the diversion payoff, and the continuation payoff by the same amount.  That
+establishes degree-one homogeneity, but not additivity by itself.  The main bank
+derivation substitutes the linear net-worth law into the recursion while the
+atomistic bank takes aggregate prices and its augmented discount factor as
+given.  Equation~\eqref{eq:reader-p23-linear-value-verification} thereby
+verifies the additive coefficients used by this scene:
+\begin{equation}
+V_t=\nu^k_tA^k_t+\nu^b_tA^b_t+\eta_tN_t.
+\label{eq:sme-bank-scene-linear-value}
+\end{equation}
+Every dollar now has a named destination: private claims, government bonds, or
+bank funds.  A fixed operating cost or convex portfolio cost would break this
+linearity, which is why the scaling argument matters.
+
+\section*{Third, make the promise a constraint rather than a warning}
+
+Depositors will lend only if keeping the bank is at least as attractive to the
+banker as diverting the assets. In the simple two-asset notation,
+\begin{equation}
+V_t-\theta A^k_t-\Delta\theta A^b_t\geq0,
+\qquad 0\leq\Delta<1.
+\label{eq:sme-bank-scene-promise}
+\end{equation}
+Private claims use the full diversion weight $\theta$; government bonds use
+the smaller weight $\Delta\theta$. Attach a nonnegative multiplier $\lambda_t$
+to the surplus in \eqref{eq:sme-bank-scene-promise}:
+\begin{equation}
+\mathcal L_t=V_t+\lambda_t
+\left(V_t-\theta A^k_t-\Delta\theta A^b_t\right).
+\label{eq:sme-bank-scene-lagrangian}
+\end{equation}
+The Kuhn--Tucker conditions are
+\begin{align}
+\lambda_t&\geq0,\\
+V_t-\theta A^k_t-\Delta\theta A^b_t&\geq0,\\
+\lambda_t\left(V_t-\theta A^k_t-\Delta\theta A^b_t\right)&=0.
+\label{eq:sme-bank-scene-kkt}
+\end{align}
+The last line is the switch. If the promise has slack, $\lambda_t=0$. If it
+binds, the multiplier can be positive and measures the value of relaxing the
+promise by one unit.
+
+For interior holdings of both assets, differentiate the Lagrangian with
+respect to one market value at a time, keeping $N_t$ and the value coefficients
+fixed. Deposits adjust through the funding identity, so their return cost is
+already included in $\nu^k_t$ and $\nu^b_t$. At a zero-holding corner, the associated
+stationarity condition is an inequality and the equality below need not hold:
+\begin{align}
+0=\frac{\partial\mathcal L_t}{\partial A^k_t}
+  &=(1+\lambda_t)\nu^k_t-\lambda_t\theta,\\
+0=\frac{\partial\mathcal L_t}{\partial A^b_t}
+  &=(1+\lambda_t)\nu^b_t-\lambda_t\Delta\theta.
+\label{eq:sme-bank-scene-portfolio-focs}
+\end{align}
+Solving each line gives
+\begin{align}
+\nu^k_t&=\frac{\lambda_t}{1+\lambda_t}\theta,\\
+\nu^b_t&=\frac{\lambda_t}{1+\lambda_t}\Delta\theta.
+\label{eq:sme-bank-scene-spread-result}
+\end{align}
+This is the spread result in its smallest honest form. With a slack constraint,
+$\lambda_t=0$ and the discounted excess values are zero. If the binding constraint has a strictly positive multiplier, assets that
+consume scarce pledgeable capacity must offer a positive excess value.
+Binding alone permits $\lambda_t=0$ at a weakly binding optimum. The bond wedge is smaller when
+$\Delta<1$ because the same market value is easier to pledge.
+
+For the teaching numbers $\theta=0.20$, $\Delta=0.50$, and $\lambda_t=1$,
+the two right-hand sides are $0.10$ and $0.05$. These are discounted excess
+values, not promised percentage rates. Their role is to make the derivatives
+checkable: doubling the diversion weight doubles the required wedge, while
+making the promise slack sets both wedges to zero.
+
+\section*{The ten-unit threshold example revisited}
+
+Suppose the bank has $N_t=10$ and continuation value $V_t=40$ for this
+local comparison. Holding the continuation value fixed isolates the change
+in the diversion threshold; a full equilibrium would also determine how
+$V_t$ changes with the portfolio and prices. This illustration uses
+$\theta=0.80$, not the
+$\theta=0.20$ wedge example above.  With only private assets, the promise is
+$V_t\geq\theta A^k_t$.  A 60-unit position creates diversion payoff
+$0.8(60)=48$, so $40\not\geq48$ and the position is not financeable under
+these toy numbers.  Removing ten units gives
+$40\geq0.8(50)=40$, exactly binding.  For a constrained-bank seller, the
+purchase can therefore lower $\lambda_t$ and the required return.  An
+unconstrained seller, such as a pension fund or a bank whose promise was
+already slack, need not change either quantity.
+
+The toy calculation does not calibrate BGS, prove the paper's headline effect,
+or identify which institution sold the asset.  It supports a narrower
+conclusion: if the marginal seller is a constrained bank, the purchase can
+change an excess-return wedge; if the seller is unconstrained, that mechanism
+is absent.  The full BGS equations add survival, long bonds, liquidity, and
+general equilibrium to this constrained-seller question.
+
+\sceneturn{The spread restriction follows from the funding identity,
+continuation value, and an interior portfolio choice. Applying it to BGS
+requires the same timing and a declared translation of the GK symbols.}
+\end{teachingscene}

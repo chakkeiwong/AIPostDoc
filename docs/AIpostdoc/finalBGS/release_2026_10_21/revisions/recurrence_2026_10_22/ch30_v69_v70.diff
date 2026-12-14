@@ -1,0 +1,503 @@
+--- v69/technical_evidence_archive.tex
++++ v70/technical_evidence_archive.tex
+@@ -4508,6 +4508,7 @@
+ timing remain open. The next section uses those exact distinctions to classify
+ which published objects still lack same-object evidence.
+ 
++\Needspace{17\baselineskip}
+ \section{Published Objects Without Same-Object Evidence}
+ % BGS-VISUAL-P234 (D255)
+ \BGSVisualPlacement{P234}
+@@ -4905,7 +4906,7 @@
+ \section{Paper And Appendix Issues}
+ % BGS-VISUAL-RECALL-D258
+ \typeout{BGS-VISUAL-RECALL-RENDER:D258}
+-\BGSVisualRecall{P044}{Return to the earlier visual.}{Each paper issue has a derivation location and a downstream consequence.}
++\BGSVisualRecall{P044}{Recall the purchase from a bank.}{The holder changes immediately; future bank capacity depends on the dated net-worth law.}
+ 
+ The published-object checks have now been classified. We can return each
+ positive or negative result to the source equation that controls its meaning,
+@@ -4921,19 +4922,20 @@
+ material reconstruction issue. A reader cannot take Appendix C alone, type it
+ into Dynare, and expect a unique BGS replication.
+ 
+-This is why the report treats the appendix as a source witness rather than as
+-a finished computational contract. The appendix tells us what must be
+-explained. The executable witness tells us additional implementation choices.
+-The derivation decides whether those choices are coherent.
++The printed equations identify the relations to reconstruct. The executable
++code supplies additional choices about timing, units and closure. Comparing
++both with the derivation reveals whether the code implements the printed
++relation or a different model. The corrections below name that distinction
++locally; the full derivations remain in Chapter~\ref{ch:reader-paper-mathematical-issues}.
+ 
+ \subsection*{C.52--C.68: nonfinancial rows}
+ 
+ The official appendix's C.52--C.68 block is mostly a compressed
+ Smets--Wouters-style nonfinancial block with BGS-specific measurement and
+-asset-return connections. The important finding is not that this entire block
+-is wrong. The important finding is that the block is dense and easy to
+-misread unless the SW timing, capital, investment, price, wage, and observable
+-objects are laid out first.
++asset-return connections. Its interpretation depends on the SW conventions for capital, investment,
++prices, wages and measured observables. Those conventions determine which
++quantity each dated term represents; the density of the table by itself
++does not establish that its equations are wrong.
+ 
+ The two most delicate rows in this family are the investment-shock capital law
+ and the capital-return row. The capital law must say exactly how an
+@@ -4953,6 +4955,13 @@
+ observed or GDP-scaled liquidity series must be handled through a measurement
+ conversion.
+ 
++Recall why zero changes the calculation. To first order, a log deviation
++is a level change divided by a positive steady value; that operation is undefined when the
++steady stock is zero. An absolute liquidity deviation can still be divided
++by positive steady GDP for measurement. Thus the remedy is to specify the
++stock's units in the bank equations and then write the conversion to the
++observed series, retaining both the balance-sheet and cashflow effects.
++
+ This is not a cosmetic notation issue. If a logged observable is substituted
+ directly into a zero-steady-state bank stock, the model changes. The active
+ liquidity coefficient, the liquidity shadow value, the liquidity observable,
+@@ -4960,12 +4969,30 @@
+ 
+ \subsection*{C.75: intermediary discount factor}
+ 
+-The first-order safe-return Euler relation fixes
+-$E_{t-1}\widehat M_t=-r^d_{t-1}$ under the declared real-return normalization.
+-The realized ratio is $\widehat M_t=-r^d_{t-1}+\xi^M_t$ with
+-$E_{t-1}\xi^M_t=0$. A pathwise equality requires perfect foresight or an
+-explicit suppression of valuation news; a realized real payoff uses realized
+-inflation. The sign comparison below is conditional on that convention.
++Recall the saving decision behind this row. The household gives up resources
++at $t-1$ to receive a safe real payoff at $t$. Write
++$M_t=\Lambda_t/\Lambda_{t-1}$ for the ratio of marginal resource values,
++$M$ for its steady value, and $\widehat M_t$ for its proportional deviation.
++The gross real return $R^d_{t-1}$ is known at $t-1$, and $r^d_{t-1}$ is its
++log deviation. The Euler condition and its steady counterpart are
++\[
++  1=\beta R^d_{t-1}E_{t-1}M_t,\qquad 1=\beta R^dM.
++\]
++Replacing each time-varying factor by its steady value times one plus its
++first-order deviation, then subtracting the steady equation, gives
++\[
++  0=r^d_{t-1}+E_{t-1}\widehat M_t.
++\]
++The first-order safe-return Euler relation therefore fixes
++$E_{t-1}\widehat M_t=-r^d_{t-1}$ under this real-return normalization.
++It fixes a conditional mean, not the news arriving at $t$. Define that
++valuation news as $\xi^M_t=\widehat M_t-E_{t-1}\widehat M_t$. The realized
++ratio is $\widehat M_t=-r^d_{t-1}+\xi^M_t$ with
++$E_{t-1}\xi^M_t=0$. A pathwise equality without the news term requires perfect
++foresight or an explicit suppression of valuation news. A nominal payoff
++must first be converted using realized inflation before it is interpreted
++as a realized real payoff. The sign comparison below uses the stated
++safe-real-return convention.
+ 
+ 
+ The official appendix prints a positive lagged deposit-return term. That term
+@@ -4976,6 +5003,14 @@
+ it cannot be replaced path by path by the reciprocal safe return without an
+ additional assumption.
+ 
++The missing multiplier comes from a different step. Bank valuation is
++$\Omega_t=M_tH_t$, where $H_t$ is the banker-continuation factor. The product
++rule gives $\mathrm d\Omega_t=H\,\mathrm dM_t+M\,\mathrm dH_t$. Thus the
++continuation change retains the steady $M$, even after proportional deviations
++are introduced. The replacement must retain both this multiplier and the
++valuation innovation, as in \eqref{eq:repair-c75-corrected}. This is why
++changing only the printed rate sign would leave an incomplete repair.
++
+ The practical consequence is large. C.75 feeds the bank's valuation of future
+ net worth and therefore the shadow values of capital claims, government bonds,
+ and internal funds. A candidate model must choose a coherent interpretation of
+@@ -4995,16 +5030,40 @@
+ bank-held assets with total assets is a different transition law. It is not a
+ minor simplification.
+ 
++The required change is to use lagged bank-held claims in the entrant-transfer
++law and to carry that law into aggregate bank net worth. The earlier bank-seller
++purchase explains the distinction: it reduces the banking sector's holdings
++without reducing the economy's total asset stock. A transfer rule based on
++the former responds through its stated lag; a rule based on the latter does
++not respond to that ownership transfer in the same way. Choosing between
++them changes the model and must remain explicit in the reconstruction.
++
+ \subsection*{C.79: long-bond return}
+ 
+-The level payoff in C.47,
+-$R^b_t=(\xi+\kappa_bQ^b_t)/Q^b_{t-1}$, gives
+-$R^b(r^b_t+q^b_{t-1})=\kappa_bq^b_t$ to first order. The positive current-price
+-coefficient is fixed by the continuation payoff. C.79's negative-left row and
+-tax-feedback coefficient $\kappa_\tau$ are wrong relative to this derivative.
+-The corrected return must also enter the bank bond-shadow equation, the
+-fiscal block, and the capital-minus-bond spread. This identifies a source
+-equation error; it does not show which formula generated a saved author result.
++A bond bought at $Q^b_{t-1}$ pays the constant coupon $\xi$ at $t$ and retains
++the fraction $\kappa_b$ of its current continuation value $Q^b_t$. Here $\xi$
++is a coupon, distinct from the valuation innovation $\xi^M_t$ above. The
++level payoff in C.47 is
++\[
++  R^b_t=(\xi+\kappa_bQ^b_t)/Q^b_{t-1}.
++\]
++Let unindexed prices and returns be steady values and lower-case $q^b_t$
++and $r^b_t$ be proportional deviations. Multiplying by the acquisition
++price, substituting $R^b_t=R^b(1+r^b_t)$ and
++$Q^b_t=Q^b(1+q^b_t)$, and subtracting the steady payoff leaves, to first order,
++\[
++  R^bQ^b(r^b_t+q^b_{t-1})=\kappa_bQ^bq^b_t.
++\]
++Dividing by the positive steady price gives
++$R^b(r^b_t+q^b_{t-1})=\kappa_bq^b_t$. The current price raises the continuation
++payoff; the lagged acquisition price lowers the holding-period return. C.79's
++negative-left row and tax-feedback coefficient $\kappa_\tau$ are wrong
++relative to this derivative. The corrected return must also enter the bank
++bond-shadow equation, the fiscal block, and the capital-minus-bond spread.
++The inspected YAML already uses the positive form and its bond-maturity
++parameter \code{mat}; that code row needs no sign correction. A reconstruction
++that copied the printed row does. This identifies a source equation error;
++it does not show which formula generated a saved author result.
+ 
+ \subsection*{Post-C.96: missing full-system commitments}
+ 
+@@ -5099,20 +5158,19 @@
+ current report does not contain an independent Dynare reproduction of the
+ author's full posterior and LSAP counterfactual.
+ 
++\Needspace{19\baselineskip}
+ \section{Replication Evidence And Its Limits}
+ % BGS-VISUAL-P235 (D257)
+ \BGSVisualPlacement{P235}
+ % BGS-VISUAL-RECALL-D260
+ \typeout{BGS-VISUAL-RECALL-RENDER:D260}
+-\BGSVisualRecall{P016}{Return to the earlier visual.}{Each positive result retains its target-specific limit.}
+-
+-With Dynare's role bounded as an independent bridge rather than an original
+-package, the source and runtime paths can now be joined. The four statements below are
+-the accumulated result of the same chain, not a new executive summary: a
+-restricted candidate exists, public objects replay, exact regime validation
+-fails, and stronger claims require additional evidence.
+-
+-The evidence supports a careful four-part statement.
++\BGSVisualRecall{P016}{Recall the distinction between a number and its explanation.}{Reproducing a plotted effect still leaves the generating equilibrium to check.}
++
++The source corrections determine which model a program ought to implement.
++The cross-software comparison asks whether two programs evaluate the same
++declared model. Published-figure replay then asks a third question: which
++reported numbers can be recovered? Keeping those questions distinct explains
++how the following findings can coexist.
+ 
+ First, a restricted pydsge--Dynare candidate surface is coherent enough to be
+ studied. The likelihood bridge is close, the mapping between data and
+@@ -5141,25 +5199,27 @@
+ and the report includes documented side-by-side comparison with the rendered
+ published figures. The remaining Figure 4--5 limitation is comparison
+ strength, not sampler access or draw count.
+-The appendix figures and tables remain open. The report therefore has partial
++Appendix Table D.1 also matches, while several mechanism figures have only
++bounded candidate reconstructions and the variant-specific appendix results
++still lack matching posterior and output evidence. The report therefore has partial
+ published-object replay and
+ comparison, not full graph/table replication of the official RES paper and
+ online appendix.
+ 
+ \section{Evidence Requirements For Stronger Comparisons}
+ 
+-The items in this section are not a reason to stop the scientific analysis.
+-They distinguish two target classes. For the
+-restricted active-lambda forensic report, they must be stated honestly as
+-limitations, route unresolved issues, or future upgrade paths. For a final full-BGS
+-replication claim, they would have to be closed by new evidence. The
+-lower-bound/OBC issue is not listed here as an ordinary debugging unresolved issue; it
+-is documented as a failure of the tested local regime paths and a missing
+-quantitative approximation-error bound. Independent exact author-object
+-regeneration remains unestablished.
+-
+-\begin{enumerate}
+-\item \textbf{Model choice.} The restricted candidate model for
++Each stronger conclusion requires evidence for a particular model and
++calculation. The restricted active-liquidity reconstruction already supports
++the code comparisons just described. A full BGS replication would additionally
++need the appropriate posterior, policy paths and appendix variants. The
++failed regime checks are a concrete obstacle: they leave the reported effect
++sizes without either exact regime validation or a quantitative approximation
++error bound. The requirements below explain what would resolve each gap.
++
++
++\subsection{Matching the economic model}
++
++The restricted candidate model for
+ this restricted package is declared: active-lambda source-led, with D246
+ source-led and limited B16 retained as predecessor evidence. That closes the
+ surface decision for the restricted report. It does not settle whether a final
+@@ -5167,103 +5227,158 @@
+ candidate, or a fully restored BGS candidate. Any promoted full-BGS surface
+ would need matched pydsge and Dynare implementations of that same surface.
+ 
+-\item \textbf{Posterior evidence.} The selected candidate needs posterior
++\subsection{Posterior evidence for the selected model}
++
++The selected candidate needs posterior
+ evidence at the claim level being made. Limited-B16 and restricted-D246
+ evidence help explain the debugging history, but they do not automatically
+ validate a full active-liquidity BGS model. For the restricted report, the
+ posterior statement is bounded posterior mechanics plus a ridge/nonidentification
+ limitation.
+ 
+-\item \textbf{QE and liquidity effect sizes.} Stored author-output replay
++\subsection{Validating the policy effect sizes}
++
++Stored author-output replay
+ reproduces the headline numbers. The local OccBin-family comparisons supply
+ diagnostic evidence, but no validated approximation-error bound for those
+ effect sizes. The reported numbers have not been independently regenerated
+ as exact structural lower-bound effects.
+ 
+-\item \textbf{Independent regeneration.} The current report can explain which
++\subsection{Reconstructing the calculation independently}
++
++The current report can explain which
+ objects are stored-output replay, which are package-local code bridges, and
+ which are approximation objects. A final independent replication would still
+ require a fresh student to start from the model, data, posterior objects,
+ shocks, and policy masks and regenerate the reported quantities under an
+ accepted regime or approximation contract.
+ 
+-\item \textbf{Synthetic or known-truth validation.} The current synthetic work
++\subsection{What generated data can establish}
++
++The current synthetic work
+ is strong cross-software likelihood-parity evidence and useful validation
+-preparation. It is not a full known-DGP recovery evidence for the final
+-selected model. The D295
++preparation. It does not establish recovery of the parameters of the final selected
++model from data generated by that model. The D295
+ transfer audit makes the selected-surface boundary explicit: D246's
+ accepted-equivalent synthetic evidence does not transfer to the live
+ active-lambda source-led surface. D296 then runs the active-lambda
+-same-surface generated-data test directly. On the zero-shock path and two
++same-surface generated-data test directly. This first comparison holds the model, data and parameter vector fixed and
++asks whether the two likelihood evaluations agree. On the zero-shock path and two
+ \(0.15\)-scale nonzero synthetic paths, the lower-level Dynare likelihood and
+ the pydsge likelihood agree to about \(3.83\times 10^{-11}\) in the worst
+ case. This is now active-lambda generated-data likelihood parity evidence.
++
++
++A different question is whether nearby parameter vectors fit the generated
++data better. A coordinate profile varies one parameter while holding the
++other coordinates fixed under the declared conventions. Its highest evaluated
++point is a local search result. Even in a correctly specified model, a finite
++sample need not maximize likelihood at its generating vector; a posterior
++kernel also includes the prior. The relevant issue is therefore the shape
++and persistence of the trade-off, not just a positive objective gain.
++
+ D297 then repeats a bounded recovery/profile localizer on the two nonzero
+ active-lambda paths. The scale-consistent generating vector is not locally
+ dominant under that profile: lowering \(\sigma_i\) by \(20\%\) improves the
+ first path by about \(7.20\) posterior units, and lowering \(\sigma_r\) by
+ \(20\%\) improves the second path by about \(7.84\) posterior units. Dynare
+ selected-point replay agrees with pydsge at those truth and winner points, so
+-this is not evidence of a pydsge-only artifact. D298 then expands the same
++this is not evidence of a pydsge-only artifact. 
++
++D298 then expands the same
+ question to eight additional active-lambda synthetic paths. All eight have
+ material profile winners above the \(0.5\)-log-unit localizer threshold; five
+ select a higher \(\theta\), two select a lower \(\sigma_i\), and one selects a
+ lower \(\sigma_r\). Three of the eight winners sit on a profile-grid boundary,
+-which means the exercise is an unresolved-issue classifier rather than a finished
+-recovery proof. The selected Dynare spot replays pass with worst residual
+-about \(2.18\times 10^{-11}\). The selected-surface validation unresolved issue is
+-therefore systematic active-lambda profile geometry, not merely a
+-two-sample accident or pydsge-only likelihood artifact. D299 then asks what
+-kind of geometry this is. It combines the three D298 winner families in a
+-bounded local grid: \(\theta\), \(\sigma_i\), and \(\sigma_r\). Seven of the
++which means the search has not located an interior maximum on those
++slices. The inherited \(0.5\)-log-unit cutoff flags a profile improvement
++for investigation; it is not a statistical significance test or a proof
++of failed parameter recovery. The selected Dynare spot replays pass with worst residual
++about \(2.18\times 10^{-11}\). The repeat across these paths motivates a joint examination of the
++parameter trade-off; agreement at the selected points makes a discrepancy
++specific to one implementation less plausible.
++
++\subsubsection*{A joint search and the effect of sample length}
++
++D299 asks what kind of local geometry produced the one-coordinate gains. It combines the three D298 winner families in a
++bounded local grid: banker survival \(\theta\), investment-shock standard
++deviation \(\sigma_i\), and monetary-policy-shock standard deviation
++\(\sigma_r\). The actual code nests three loops, changing all three
++coordinates while holding the others at their reference values. Its legacy
++field names say \emph{2d}, but this is a three-coordinate grid. Survival
++changes the propagation of bank net worth; shock scales change the size of
++the disturbances. Their joint movement can partly offset their separate
++effects on the observations. Seven of the
+ eight paths are classified as a combined \(\theta\)-shock-variance ridge, one
+ path is classified as lower-shock-variance boundary dominance, and no path is
+-classified as a pure interior-\(\theta\) problem. The largest two-dimensional
++classified as a pure interior-\(\theta\) problem. The largest joint-grid
+ gain is about \(23.67\) log units relative to the scale-consistent truth, and
+ the largest increment over the best one-dimensional profile is about \(14.78\)
+-log units. D300 then repeats the same classifier on four longer
++log units.
++
++D300 then repeats the same classifier on four longer
+ 372-observation generated samples. The ridge is still present in all four
+ longer paths, so it does not disappear when the sample is lengthened. But the
+-mean two-dimensional gain per observation falls to about \(0.0416\), roughly
++mean joint-grid gain per observation falls to about \(0.0416\), roughly
+ \(0.327\) of the D299 comparator, and the mean increment over the
+-one-dimensional profile falls to about \(0.0199\) per observation. D301 then
+-asks whether this ridge transfers out of sample inside the same generated
+-paths. It uses the first \(186\) observations to choose a bounded
++one-dimensional profile falls to about \(0.0199\) per observation. Dividing the gain by sample length distinguishes the accumulated
++objective change from its average per observation. These few paths describe
++the change; they do not establish a statistical ranking of identification
++strength.
++
++\subsubsection*{Testing later observations and the actual data}
++
++D301 asks whether a parameter vector selected using early observations also
++fits later observations from the same generated path. It uses the first \(186\) observations to choose a bounded
+ \(\theta,\sigma_i,\sigma_r\) ridge winner and evaluates that winner on the
+ second \(186\) observations. Three of four first-half winners improve holdout
+ likelihood by more than the \(0.5\)-log-unit diagnostic threshold, and the
+ mean holdout likelihood gain is about \(2.20\), or \(0.0118\) per observation.
+ The full-sample D300 winners improve second-half likelihood in all four
+ paths, but that comparison is not held out because selection used both halves.
+-That is the current selected-surface validation unresolved issue: persistent,
+-sample-length-sensitive, and bounded-holdout-supported
+-\(\theta\)-shock-variance ridge geometry. D302 then compares that synthetic
++The selected early-sample vectors thus have limited evidence of transfer to
++later observations, while the full-sample comparison cannot supply that
++independent check. The ridge persists in the inspected samples, with gains
++that depend on sample length.
++
++D302 then compares that synthetic
+ ridge against the actual-data active-lambda posterior surface around four
+ current anchors: the active-lambda mode, the two D282 best posterior points,
+ and the D282 pooled coordinate median. Two anchors show material aligned
+ posterior gains, while two do not. The mean best posterior gain is about
+ \(1.37\) log units and the mean best likelihood gain is about \(0.70\), but
+ actual-data alignment is only \(2/4\). This weakens the case that the synthetic
+-ridge by itself justifies a model-surface revision. It is still not posterior
+-recovery, a publication-grade known-DGP validation evidence, or final
+-full-BGS validation.
++ridge by itself justifies a model-surface revision. These comparisons do not establish posterior recovery from generated data
++or validation of the full BGS model.
++
++\subsubsection*{Following the trade-off through posterior chains}
+ 
+ The later ridge audit sharpens this conclusion. The issue is not merely that a
+-few synthetic exercises choose a different local point. The live posterior
+-surface has a specific weak direction. Along this direction, \(\theta\) rises
++few synthetic exercises choose a different local point. The evidence identifies a direction worth monitoring in the live posterior
++calculations. Along this direction, \(\theta\) rises
+ while the investment-shock and monetary-policy-shock scales fall. Economically,
+-this means that the banker continuation/amplification parameter and the
++this means that the banker-survival parameter and the
+ primitive shock variances can compensate for one another over the currently
+-inspected objects. D384 defines this monitored ridge direction from the
+-synthetic and holdout evidence as approximately
++inspected objects. D384 defines a reference vector
++\((\theta_0,\sigma_{i,0},\sigma_{r,0})\) and expresses each parameter change
++as a fraction of its reference value. For example, a fractional change
++\(d\theta/\theta_0=0.01\) means a one-percent change in survival, not a
++one-percentage-point increase in its probability. Normalizing the mean
++D299 combined-ridge fractional-change vector to unit Euclidean length gives
++the monitored direction, approximately
+ \[
+   (d\theta/\theta_0,d\sigma_i/\sigma_{i,0},d\sigma_r/\sigma_{r,0})
+   \propto (0.404,-0.532,-0.744).
+ \]
+-The coordinates are fractional changes from the relevant reference vector;
+-D384 normalizes the mean D299 combined-ridge fractional-change vector in
+-Euclidean norm. They are not raw parameter increments.
+-D385 then projects the existing short active-lambda posterior chains onto that
++The positive first component and negative shock-scale components make the
++trade-off visible. A scalar multiple of this direction raises survival while
++lowering both standard deviations, or reverses all three changes. The values
++are fractional coordinates, not raw parameter increments.
++
++To check whether a chain explores this trade-off, subtract the reference
++vector, divide each difference by its reference coordinate and take the
++projection onto the monitored direction. This gives one ridge coordinate
++per stored parameter vector. D385 then projects the existing short active-lambda posterior chains onto that
+ direction. Those chains do move along the ridge and the two seeds agree
+ reasonably near the inherited starting region: the ridge-coordinate standard
+ deviations are about \(0.055\) and \(0.062\), the seed medians differ by only
+@@ -5271,7 +5386,7 @@
+ the ridge coordinate is about \(1.01\). This says that the inherited short
+ posterior mechanics are not numerically collapsed at the starting point.
+ 
+-But D386 asks the more important committee question: what happens if the
++D386 then asks whether that apparent agreement depends on the initial region: what happens if the
+ chains are deliberately started at separated locations along the ridge? Three
+ bounded chains are initialized at negative, central, and positive ridge
+ positions. All three chains are finite and move, with acceptance fractions
+@@ -5288,12 +5403,14 @@
+ mass exploration answer different questions.
+ 
+ The report therefore treats the active-lambda posterior evidence as bounded
+-posterior-mechanics evidence with a live ridge/nonidentification unresolved issue. It
++posterior-mechanics evidence with unresolved exploration along the monitored ridge. It
+ supports the restricted code and diagnostic narrative. It does not support
+ publication-grade posterior convergence, a final full-BGS parameter surface,
+ or a clean known-truth recovery statement.
+ 
+-\item \textbf{Published-results and appendix objects.} Published-results graph
++\subsection{Completing the published comparisons}
++
++Published-results graph
+ and table replication is partial and now precisely classified. The author
+ path regenerates main-paper Figures 1--3, provides exact
+ sampler-backed comparisons for Tables 1--2 and Appendix Table D.1, and gives
+@@ -5304,18 +5421,17 @@
+ diagnostics use 12 selected high-probability reconstructions and expose search-failure or saved-object
+ uncertainty. D274 classifies Appendix I--L as source-route blocked for
+ same-object replication: those objects need variant-specific models, sample
+-windows, observables, posterior outputs, and plotting routes. D292 refreshes
+-the public route and finds it unchanged, so this is now a current public-route
+-unresolved issue rather than a stale source inspection. Appendix I, J, and K are
+-locally actionable model or sample-variant seeds, and D309 classifies them as
+-bounded local mode-ready candidates. Later bounded repair and source-anchor
+-work makes that statement more precise. Appendix I is finite even after
++windows, observables, posterior outputs, and plotting routes. The historical D292 refresh found the same public route unchanged; it
++did not discover the missing variant-specific material. Appendix I, J, and K are
++locally actionable model or sample-variant seeds, and D309 classified them as
++candidates for bounded local mode searches. Later bounded repair and source-anchor
++work shows why finite evaluations still fall short of an established mode. Appendix I is finite even after
+ projection to the published root anchors, but its source-projected local cloud
+ still improves materially and remains pre-sampler. Appendix K is finite and
+ substantially improved under the repaired source-root guard, but the
+ source-guarded cloud still has active central-bank-liquidity and persistence
+-slopes. None has the same-variant posterior/output route needed for published
+-table or figure replication. Appendix L now has a finite source-preferred
++slopes. Those finite candidates do not yet supply the same-variant posterior and
++output calculations needed for published table or figure replication. Appendix L now has a finite source-preferred
+ package-local borrowing-household approximation, but its state-control,
+ steady-state, observable, prior, and posterior/output contracts remain too
+ weak for an accepted sampler or same-object output route. Coordinate-level
+@@ -5325,13 +5441,15 @@
+ Figures 1--3 support object-level author-path visual replay, while Figures
+ 4--5 now have full published-draw-count author-style sampler evidence but
+ remain short of full published-figure identity.
+-\end{enumerate}
+-
+-These frontiers are the difference between a full-BGS report with
+-honest boundaries and a final full-BGS replication claim. The former is now a
+-valid report genre: it tells the committee what has been reconstructed, what
+-the report can defend, and which scientific claims remain out of scope. The
+-latter would require the upgrade paths above to close with new evidence.
++
++
++The reconstruction therefore explains both the positive results and the
++remaining failures. Stored author output recovers important reported numbers,
++and matched implementations agree on a restricted model. Stronger policy
++interpretations still depend on the equilibrium paths, posterior exploration
++and variant-specific evidence described here. The reference chapters that
++follow collect the notation and source correspondences needed to check those
++arguments; they do not supply missing empirical validation.
+ 
+ \iffalse
+ \section{What The Committee Can Rely On}

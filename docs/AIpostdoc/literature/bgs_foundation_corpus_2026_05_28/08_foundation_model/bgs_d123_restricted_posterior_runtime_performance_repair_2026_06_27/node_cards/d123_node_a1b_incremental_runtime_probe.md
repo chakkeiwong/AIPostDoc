@@ -1,0 +1,5 @@
+# D123 Node A1b: Incremental Runtime Probe
+
+Verdict: `D123_A1B_INCREMENTAL_TARGET_TIMING_COMPLETE`.
+
+Next frontier: `D123_A1C_SHORT_CHAIN_TIMING_IF_TARGET_COST_OK`.

@@ -1,0 +1,67 @@
+# Claude Review Prompt: BGS Static Diagnostics And Line-64 Timing
+
+You are reviewing a bounded BGS reconstruction artifact. Act as a skeptical macro-finance reviewer.
+
+Return a top-level first-line verdict exactly as one of:
+
+```text
+ACCEPT
+REJECT
+```
+
+Then provide concise reasons. Reject if the line-64 timing derivation overclaims, misdates the
+banker SDF/deposit return, treats OCR/printed hazards as solved, silently authorizes runtime/model
+work, or misstates the implications for candidate branches.
+
+## Review Target
+
+Root:
+
+```text
+/home/chakwong/python/DynareMCP
+```
+
+Read these live artifacts:
+
+```text
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/static_residual_diagnostics_2026_06_07/README.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/static_residual_diagnostics_2026_06_07/source_anchor_table.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/static_residual_diagnostics_2026_06_07/diag_001_eq8_capital_law.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/static_residual_diagnostics_2026_06_07/diag_002_line64_banker_sdf_timing.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/static_residual_diagnostics_2026_06_07/diag_003_line68_new_banker_holdings.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/static_residual_diagnostics_2026_06_07/static_residual_result_summary.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/break_l64_banker_sdf_timing_derivation/README.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/break_l64_banker_sdf_timing_derivation/source_timing_anchor_table.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/break_l64_banker_sdf_timing_derivation/c24_c34_c37_c75_timing_derivation.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/break_l64_banker_sdf_timing_derivation/yaml_line64_timing_alignment.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/break_l64_banker_sdf_timing_derivation/timing_derivation_verdict.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/candidate_world_registry.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/candidate_world_A_source_faithful_static_contract.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/candidate_world_B_code_faithful_static_contract.md
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_historical_predecessor_baseline_2026_06_07/bgs_controlled_candidate_worlds/candidate_world_verdict.md
+```
+
+Use these source witnesses as needed:
+
+```text
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/04_text_extracts/bgs_qe_primary_pdftotext.txt
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/03_code_and_replication_sources/bgs_rnk_exo.yaml
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/04_text_extracts/gertler_karadi_2011_jme_unconventional_monetary_policy_pdftotext.txt
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/04_text_extracts/gertler_karadi_2013_qe_1_2_3_pdftotext.txt
+```
+
+## Acceptance Criteria
+
+Accept only if all are true:
+
+1. The static diagnostics remain no-runtime and no-model-file.
+2. The line-64 package fairly derives the `rd(-1)` timing from BGS C.24/C.34/C.37/C.75 or clearly
+   limits the derivation where the source is hazardous.
+3. The package preserves the printed/extracted C.75 sign-layout hazard rather than pretending the
+   paper is clean.
+4. The candidate-world implication is narrow: line 64 is closed only as an active static timing
+   branch pending review; eq. (8) and line 68 remain active branch differences.
+5. The artifacts do not claim a corrected BGS model, executable `.mod`, pydsge/Dynare validation,
+   empirical replication, thesis progress, or a new PDF.
+
+Reject with concrete file/line or section references if any criterion fails.

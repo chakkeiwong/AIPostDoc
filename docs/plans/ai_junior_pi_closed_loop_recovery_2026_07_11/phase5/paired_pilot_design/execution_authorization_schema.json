@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynaremcp.local/schemas/ai_junior_pi_phase5_execution_authorization.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "authorization_status", "authorizer_role", "authorization_text", "benchmark_version_sha256", "pre_run_gate_review_target_sha256", "allows_task_construction", "allows_condition_execution", "allows_followups", "allows_content_repair", "allows_result_promotion", "maximum_core_condition_first_responses", "maximum_tool_condition_first_responses", "maximum_technical_retries", "maximum_blinded_review_first_responses", "maximum_total_model_actions", "issued_at", "stop_after", "non_claims"],
+  "properties": {
+    "schema_version": {"const": "ai_junior_pi_phase5_execution_authorization.v1"},
+    "authorization_status": {"const": "exact_F6_condition_execution_authorization"},
+    "authorizer_role": {"const": "human_PI_supervisor_attested_not_cryptographically_proven"},
+    "authorization_text": {"$ref": "#/$defs/binding"},
+    "benchmark_version_sha256": {"$ref": "#/$defs/sha256"},
+    "pre_run_gate_review_target_sha256": {"$ref": "#/$defs/sha256"},
+    "allows_task_construction": {"const": false},
+    "allows_condition_execution": {"const": true},
+    "allows_followups": {"const": false},
+    "allows_content_repair": {"const": false},
+    "allows_result_promotion": {"const": false},
+    "maximum_core_condition_first_responses": {"const": 60},
+    "maximum_tool_condition_first_responses": {"type": "integer", "minimum": 0, "maximum": 10},
+    "maximum_technical_retries": {"const": 6},
+    "maximum_blinded_review_first_responses": {"const": 20},
+    "maximum_total_model_actions": {"type": "integer", "minimum": 80, "maximum": 96},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "stop_after": {"const": "immutable_scoring_unblind_nonpromoted_paired_result_and_post_run_red_team"},
+    "non_claims": {"type": "array", "minItems": 5, "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "contains": {"const": "human_identity_not_cryptographically_authenticated"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "path": {"type": "string", "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[\\\\\\r\\n\\u0000])[^/]+(?:/[^/]+)*$"},
+    "binding": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "size_bytes"], "properties": {"path": {"$ref": "#/$defs/path"}, "sha256": {"$ref": "#/$defs/sha256"}, "size_bytes": {"type": "integer", "minimum": 1}}}
+  }
+}

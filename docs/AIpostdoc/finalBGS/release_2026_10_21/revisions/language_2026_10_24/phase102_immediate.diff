@@ -1,0 +1,101 @@
+--- phase101/parts_v_vi_scientific_reader_route.tex
++++ working/parts_v_vi_scientific_reader_route.tex
+@@ -547,9 +547,10 @@
+ 
+ \paragraph{Likelihood agreement.} If pydsge and Dynare receive the same candidate,
+ parameter vector, data, transformations, and regime path, do they
+-return the same likelihood? Comparing their posterior densities additionally
+-requires the same priors. This compares their evaluations of the specified model at the tested parameter values. It does not prove that the candidate is
+-the intended BGS model.
++return the same likelihood? Agreement compares their evaluations of the
++specified model at the tested parameter values; it does not establish that
++the candidate is the intended BGS model. Comparing posterior densities
++additionally requires the same priors.
+ 
+ \paragraph{Posterior exploration.} If a chain moves through parameter space,
+ does it explore the regions implied by the candidate and the data? A chain can
+@@ -571,7 +572,7 @@
+ properties of the calculation. A program can reproduce a stored table but
+ compute the wrong likelihood. Two programs can agree on a likelihood while
+ both use a misdated capital return. A posterior can mix over a ridge while
+-every stored path uses the same failed regime mask.
++the stored paths still fail their lower-bound regime conditions.
+ 
+ \section*{A ridge that a headline table cannot reveal}
+ 
+@@ -1039,7 +1040,7 @@
+ different, locally reconstructed model on which detailed regime failures
+ were recorded.
+ 
+-\pagebreak[4]
++\Needspace{20\baselineskip}
+ \section{Exact lower-bound tests fail on the local reconstructed paths}
+ % BGS-VISUAL-P086 (D093)
+ \BGSVisualPlacement{P086}
+--- phase101/bgs_mathematical_economic_teaching_reconstruction.tex
++++ working/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -10095,7 +10095,7 @@
+ completed; equality of the likelihood and posterior functions over a parameter
+ region has not been established.
+ 
+-\Needspace{26\baselineskip}
++\Needspace{18\baselineskip}
+ \section{Why Setting One Liquidity Coefficient To Zero Does Not Remove Liquidity}
+ % BGS-VISUAL-P073 (D080)
+ \BGSVisualPlacement{P073}
+--- phase101/errors_and_gaps_linear_synthesis.tex
++++ working/errors_and_gaps_linear_synthesis.tex
+@@ -559,9 +559,11 @@
+ The accurate description is therefore \emph{a model whose executable specification remains incomplete},
+ not ``no model.''  The reconstruction chapter explains why the additional model
+ families are logically required to define quantities already used in the printed equations.
+-Every candidate must share that closure before a likelihood or counterfactual
+-comparison can discriminate among the BGS appendix equation (C.75), BGS appendix equation (C.77), investment, bond, or
+-liquidity branches.  An official complete model file, or complete equations
++Every candidate needs these additional definitions before a likelihood or
++counterfactual comparison can assess its bank-discount equation (BGS appendix
++equation (C.75)), entrant-funding equation (BGS appendix equation (C.77)),
++investment, bond and liquidity relations. Documented algebraic errors require
++correction; unresolved source interpretations require explicit alternatives.  An official complete model file, or complete equations
+ for these connected equation families, would close this part of the reconstruction.
+ 
+ \subsection{What these connections do to the QE story}
+@@ -608,7 +610,7 @@
+ \subsubsection{The declared shock scale then differed by a factor of $1/0.15$}
+ 
+ After the name map was repaired, residual shocks were generated at
+- $0.15\sigma_j$ while the likelihood calculation initially assumed full
++$0.15\sigma_j$ while the likelihood calculation initially assumed full
+ $\sigma_j$. The comparison therefore used a shock distribution different
+ from the one that generated the data. Once the evaluating parameters used the
+ actual $0.15\sigma_j$ scale and the measurement covariance was matched, pydsge and
+@@ -866,7 +868,7 @@
+ is present in the publicly released numerical results.
+ 
+ The separate regime test uses extracted paths from the historical limited-B16
+-candidate. Applying the author's cumulative masks there returns pydsge OBC flag 1,
++candidate. Applying the author's cumulative shock-removal schedules there returns pydsge OBC flag 1,
+ meaning that no exact candidate spell was accepted and a finite fallback path
+ was returned.  A wider $(l,k)=(6,64)$ search still leaves flagged rows.  An
+ independent scan of 74 family-4 exit-to-slack events, historically called
+--- phase101/visual_master_catalog.tex
++++ working/visual_master_catalog.tex
+@@ -771,9 +771,7 @@
+ % P093 / D101 / amplitude_axis
+ \expandafter\def\csname bgsvisual@P093\endcsname{%
+   \BGSVisualQuestion{What part of the shock-amplitude range was actually tested?}%
+-  \BGSVisualCompare{checked local amplitude}{$0.15\sigma_j$}{full-amplitude target}{$1.0\sigma_j$}{The repaired comparison passed at the smaller amplitude. Earlier attempts at
+-larger amplitudes failed under their recorded conditions; these do not
+-establish full-amplitude parameter recovery for the corrected experiment.}%
++  \BGSVisualCompare{tested shock amplitude}{$0.15\sigma_j$}{full shock amplitude}{$1.0\sigma_j$}{The repaired likelihood comparison passed at the smaller amplitude. Earlier attempts at larger amplitudes failed under their recorded conditions. Neither result establishes parameter recovery at the full amplitude for the corrected experiment.}%
+ }
+ 
+ % P094 / D102 / failure_cards
+@@ -1753,5 +1751,5 @@
+ % P249 / D300 / result_consequences
+ \expandafter\def\csname bgsvisual@P249\endcsname{%
+   \BGSVisualQuestion{What would failure of each calculation tell us?}%
+-  \BGSVisualCards{replay: stored results}{likelihood parity: matched implementation}{posterior ridge: identification}{regime test: exactness}{Failure to reproduce a number, match a likelihood, explore a posterior, or satisfy an inequality has a different implication.}%
+-}
++  \BGSVisualCards{saved-result reproduction}{likelihood agreement}{posterior exploration}{equilibrium conditions}{These comparisons test different properties of the calculation. Posterior exploration measures whether the sampling has covered the distribution; identification asks how sharply the observations distinguish the economic parameters.}%
++}

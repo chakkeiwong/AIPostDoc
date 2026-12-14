@@ -1,0 +1,303 @@
+Technical Verification Record                                                                        406
+
+after the prior is subtracted from Dynare’s printed objective. The residual is
+
+                                            0.05348621221992289
+
+log units. The mapping table also records that the data window is declared and that the copied
+mode vector is identical to the B16 mode vector used for the bridge. Those are the facts a student
+should reproduce first. A posterior chain, a counterfactual replay, or a lower-bound diagnostic
+should not be run until this same-surface accounting is understood.
+    The posterior evidence for this surface has also become more useful. Two independent B16
+long-replicate seeds were run first, and each was later continued in an append-only protocol. The
+old backend files were preserved as read-only inputs, the continuation wrote distinct backend files,
+and the combined per-seed chains reached 16384 active steps. Acceptance was about 0.1845–0.1860;
+the weakest combined chain still had steps/(50τ ) ≈ 1.124; and the largest watched replicate median
+discrepancy was only about 0.0697 pooled posterior standard deviations. That is enough to support
+a limited posterior interpretation of the restricted B16 surface.
+    The limits are just as important as the pass. This limited B16 surface does not establish
+active liquidity, a full 54-parameter or full-section BGS model, exact structural counterfactual
+validation, publication-grade synthetic validation, or a paper-error claim. The append-only posterior
+evidence is accepted only as a bounded equivalent for limited-B16 posterior interpretation; it is
+not a fresh independent posterior campaign and it is not posterior validation for a final BGS
+model. In domain language, the limited-B16 substrate is a credible local pydsge–Dynare bridge for
+a declared predecessor candidate, with limited-surface posterior interpretation. It is not the current
+active-lambda restricted surface and it is not final BGS code.
+
+
+24.4      How The YAML Becomes A Dynare MOD File
+
+What translation steps convert the YAML model into an equivalent MOD file?
+
+                            YAML declarations                    equations and shocks
+
+
+
+
+                            Dynare MOD blocks                   semantic equality checks
+
+
+
+Visual. Conversion is object-by-object mathematical translation, not textual renaming.
+
+Implementer route. The declared code surface and its scientific limits have already been stated.
+Sections 10.4–10.8 preserve the translation, data mapping, fresh-student walkthrough, economic
+interpretation, mode/covariance cautions, and missing implementation scope needed to reproduce the
+bridge. A reader interested in the numerical evidence may continue directly to “Current Numerical
+Evidence: What Each Check Establishes.” An implementer should read these sections in order before
+running a parser, likelihood, or chain.
+    The YAML model contains equations, parameters, shock processes, observables, calibration
+formulas, and prior information in a pydsge-oriented format. A Dynare ‘.mod‘ file needs a different
+layout:
+    Translation should be imagined row by row. A household Euler equation must preserve which
+variables are dated t, expected at t + 1, or inherited from t − 1. A QE quantity must remain a
+structural asset-market residual until a separate observation row scales it by GDP. A transformed
+Technical Verification Record                                                                    407
+
+sampler coordinate must map to the same structural parameter before any coefficient depending on
+that parameter is recomputed. Similar variable names are not sufficient; the dependencies and units
+must survive the change of syntax.
+
+   1. declare endogenous variables, exogenous shocks, parameters, and observed variables;
+
+   2. assign calibrated and estimated parameter values;
+
+   3. write the model equations in Dynare syntax;
+
+   4. define observables and the data file;
+
+   5. define priors and estimation options;
+
+   6. optionally supply a mode file or covariance matrix.
+
+The mathematical content is the same only if the translation preserves the state timing, observable
+transformations, data window, parameter transforms, and derived steady-state quantities.
+    The passed same-surface bridge started from an earlier matched Dynare replay and then moved
+to the restricted candidate surface. The declared deltas were two capital-shock convention terms
+plus fixed calibrations for ρz , ρg , and ρgz . The pydsge-loaded data window had 186 observations
+after the start-date translation; the Dynare replay used the corresponding first observation and
+observation count. The raw mode vector was kept aligned across the two software stacks for the
+comparison point.
+
+
+24.5      Observable And Data Mapping
+
+How are model variables transformed and ordered into the eleven matched data series?
+
+                structural            timing, units,        ordered obser-   eleven matched
+               model variable         and transform         vation vector     data columns
+
+
+
+Visual. Transformation, units, timing, and column order must all match.
+
+    The observable mapping is a frequent source of false disagreement. A student should verify the
+following before running estimation.
+    This layer is the model’s laboratory interface. The transition system may produce a log deviation
+of output while the data contain quarterly growth; the model may produce an actual policy-rate
+deviation while the data contain an annualized level; a central-bank purchase may be a stock in asset
+units while the reported series is a share of annual GDP. A wrong interface can make two correct
+structural solvers appear to disagree or let two different models match differently transformed data.
+
+   1. The observable names must match. Dynare’s varobs declaration has to correspond to the
+      observable definitions in the YAML model. The restricted same-surface comparison used
+      eleven matched observables.
+
+   2. The data columns must match. Both programs must read the same economic series in the
+      same order. A copied working data file was used for the cross-software comparison so that the
+      source data were not edited.
+Technical Verification Record                                                                       408
+
+   3. The date window must match. One off-by-one quarter changes the likelihood. In the passed
+      comparison, the pydsge-loaded window contained 186 observations, and Dynare was given the
+      corresponding sample window.
+
+   4. The measurement covariance convention must match or be explicitly accounted for. Otherwise
+      the likelihood scale can differ even when the state equations are the same.
+
+   5. The estimated-parameter vector must be ordered consistently. The restricted comparison used
+      a 45-parameter raw mode point aligned across both software stacks.
+
+   Only after these checks does a likelihood comparison mean anything. Without them, a difference
+between pydsge and Dynare could simply be a different sample, a different observable, or a permuted
+parameter vector.
+
+
+24.6      A Fresh-Student Dynare Reproduction Walkthrough
+
+What should a student inspect in a first bounded reproduction?
+
+                                                observed failure
+
+
+
+
+               access or parsing                  numerical
+                                                                           economic model
+                                                  evaluation
+
+
+
+Visual. Each step answers a concrete implementation question.
+
+   The reproducible Dynare work should be repeated as a sequence of small checks. The student
+should not start with counterfactuals or a long MCMC chain.
+
+   1. Start from the code reproducibility index, but use it only as a map. The substantive test is
+      the same-surface likelihood comparison, not the index itself.
+
+   2. Open the mapping table for the same-surface comparison. Confirm the YAML working copy,
+      data working copy, mode file, data window, and Dynare base file.
+
+   3. Open the Dynare .mod file used for the comparison. Identify the variable declarations,
+      parameter block, model equations, observable declarations, data file reference, prior definitions,
+      and estimation command.
+
+   4. Run the parser or a bounded Dynare replay only under a fresh runtime plan. The goal of this
+      check is to reproduce the objective-accounting table, not to estimate the model from scratch.
+
+   5. Compare the objective components. In the passed same-surface comparison, the pydsge
+      likelihood was −952.7910998947327, the Dynare implied likelihood was −952.8445861069526,
+      and the likelihood residual was 0.05348621221992289.
+
+   6. Explain the remaining posterior-objective gap before changing equations. Most of the roughly
+      1.82 log-unit objective gap came from prior normalization and accounting, not from the
+      likelihood.
+Technical Verification Record                                                                       409
+
+    This is the minimum reproducible Dynare exercise. It asks whether the same candidate surface
+has a consistent likelihood representation in two software stacks. It does not ask whether the final
+BGS paper has been replicated.
+    There is one practical environment warning. One stale local rerun record for the same-surface
+script was launched from an environment that did not contain pydsge; that run stopped with
+ModuleNotFoundError: No module named ’pydsge’. This is not a new scientific result and it does
+not overturn the preserved objective-accounting table. It is a reproducibility warning: a future
+one-command harness should run in the pydsge-capable BGS environment, or should fail early with
+a clear environment check before any scientific claim is made.
+
+
+24.7      What A Student Can And Cannot Conclude From The
+          Limited-B16 Code
+The limited-B16 code surface supports one clear conclusion. There is a package-local limited-B16
+pydsge–Dynare bridge whose copied YAML, copied data, Dynare .mod file, mode object, mapping
+table, and objective-accounting table can be inspected without editing the original source model or
+data. At the declared raw-mode point, the two software stacks evaluate the same local likelihood to
+within about 0.0535 log units after prior accounting. This is real reproducibility evidence.
+    The positive inference is specific: the restricted likelihood is not a result that exists only inside
+pydsge. The limitation is specific as well: because this is limited-B16 rather than the full active-
+liquidity BGS object, agreement cannot select unresolved source branches or validate the official
+lower-bound counterfactual. Saying why the boundary matters is more informative than attaching
+a generic “not final” label.
+    It does not support six stronger conclusions. It does not select the final BGS candidate model.
+It does not make the limited-B16 posterior evidence a full posterior validation of the paper. It does
+not supply an exact lower-bound comparator for the official cumulative policy masks. It does not
+validate the headline QE/CBL effect sizes as structural effects. It does not turn the fresh quantity
+calculation into a structurally accepted regeneration of the paper’s counterfactuals. And it does not
+close the synthetic-data or known-truth validation problem. A fresh student should keep these six
+limits on the same page as the reproduction checklist; otherwise a successful rerun can easily be
+overread.
+
+
+24.8      What The MOD File Means Economically
+
+Which MOD blocks correspond to household, firm, bank, policy, measurement, and
+shock decisions?
+
+                                 model file                      parameters and data
+
+
+
+
+                               solver output                      scientific quantity
+
+
+
+Visual. Executable rows remain economic equations with specific jobs.
+
+   A Dynare ‘.mod‘ file is not just code. It is a compressed mathematical specification. For BGS,
+the important blocks correspond to the derivation chapters:
+Technical Verification Record                                                                     410
+
+   1. The macro-equation block corresponds to the SW household, investment, price, wage, and
+      policy rows. The student’s first question is whether timing in the code matches the SW/BGS
+      derivation.
+
+   2. The bank-equation block corresponds to the balance sheet, incentive constraint, shadow values,
+      and net-worth laws. The student’s first question is whether bank-held assets, liquidity, and
+      new-bank entry are treated consistently.
+
+   3. The policy and lower-bound hooks correspond to the notional rate, actual constrained rate,
+      and QE processes. The student’s first question is whether the lower-bound object is a policy
+      rule, a pointwise max row, or a solved regime path.
+
+   4. The observable block corresponds to data mappings for growth, rates, QE, liquidity, and
+      spreads. The student’s first question is whether a measurement equation is being confused
+      with a structural equation.
+
+   5. The prior and estimation block corresponds to the posterior kernel in Dynare notation. The
+      student’s first question is whether the same parameters, supports, transformations, and prior
+      accounting are being compared to pydsge.
+    Whenever the .mod file seems mysterious, go back to this list. A line in the file should be
+traceable either to a source equation, a post-C.96 helper definition, a measurement equation, a prior,
+or a deliberately documented candidate restriction.
+
+
+24.9       Mode Files, Covariance, And Short MCMC
+
+What roles do a mode point, local covariance, proposal distribution, and sampled
+posterior play?
+
+
+                                 posterior                              short MCMC
+                                  mode                                      path
+
+
+
+
+                                                            local covari-   wider ridge
+                                                            ance ellipse     geometry
+
+
+
+
+Visual. A finite short chain is a mechanics check, not posterior exploration.
+
+    Dynare estimation often depends on a mode file and a covariance matrix. In the BGS debugging
+chain, the phrase “mode file exists” was not enough. The mode had to have finite parameter values
+and a usable covariance.
+    A mode is a candidate location; a covariance is a local proposal shape; a short chain is a
+mechanics test that proposals can be generated, evaluated, and stored. None observes whether
+the sampler has travelled between distant high-probability regions or explored a long ridge. The
+distinction matters in BGS because the numerical evidence finds precisely such a ridge.
+    One early mechanics pass showed that a Dynare bridge could enter a bounded Metropolis-
+Hastings loop after a synthetic start/mode scaffold was built. It produced 120 finite draws and
+finite log-kernel values. That was a mechanics pass, not posterior convergence.
+Technical Verification Record                                                                   411
+
+    A later restricted Dynare candidate produced finite positive-definite mode evidence and a
+bounded 40-draw mechanics confirmation. The candidate estimated active ϕy and active leverage
+while fixing several unstable dimensions at source-supported values. That was a stronger runnable
+candidate, but it still was not a full posterior claim. The mode/covariance object tells us whether
+local numerical mechanics can proceed; it does not by itself tell us that the posterior distribution
+has been explored.
+
+
+24.10      What Has Not Been Implemented In Dynare
+The Dynare evidence documented in this implementation chapter does not include an independent
+Dynare counterfactual reproduction of the author-output headline LSAP path. It also does not
+establish the full 54-parameter BGS system, active liquidity estimation, or shock extraction. A
+student should therefore keep three Dynare claim levels separate:
+
+  1. parser and mechanics: the ‘.mod‘ file can run;
+
+  2. same-surface likelihood bridge: Dynare and pydsge agree on a declared surface at a declared
+     parameter point;
+
+  3. independent paper replication: Dynare independently estimates or simulates the paper’s
+     reported posterior and counterfactual objects.
+
+The project has evidence for the first two in restricted settings. It does not yet have the third.
+The numerical evidence that follows must consequently keep the three claim levels separate: a
+restricted likelihood comparison can support implementation identity, while posterior exploration,
+author-output replay, and exact lower-bound validation require their own calculations.
+

@@ -1,0 +1,5 @@
+# D298 Node 001: Active-Lambda Recovery Reference Distribution
+
+Verdict: `D298_ACTIVE_LAMBDA_REFERENCE_DISTRIBUTION_SYSTEMATIC_PROFILE_WINNERS`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d298_active_lambda_recovery_reference_distribution_2026_07_02/run/d298_active_lambda_recovery_reference_distribution_result.json`.

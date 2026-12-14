@@ -1,0 +1,221 @@
+--- v43/chapter_7_source_led_archive.tex
++++ v44/chapter_7_source_led_archive.tex
+@@ -4499,8 +4499,19 @@
+ These are historical code coordinates: $y_t,c_t,i_t,w_t$ in this display
+ are percentage log deviations, so their differences already have the data's
+ percentage units. Unit-sized log deviations require an additional factor 100.
+-They are measurement transformations rather than structural laws of motion. The corresponding
+-observable equations are
++To recover the growth rate from these coordinates, write the level of output
++as $Y_t=Y\gamma^t\exp(y_t/100)$, where $Y$ is steady detrended output.
++Taking the log difference cancels $Y$ and leaves
++\[
++ 100(\log Y_t-\log Y_{t-1})
++ =100\log\gamma+y_t-y_{t-1}.
++\]
++The same calculation applies to consumption, investment and real wages under
++their common growth normalization. A constant deviation from trend changes
++the level but contributes zero to growth; an increase in the deviation adds
++to that period's recorded growth. These are measurement transformations
++rather than additional structural laws of motion. The historical observable
++equations are
+ \begin{align}
+ GDP_t&=\overline g+\Delta y_t,&
+ Cons_t&=\overline g+\Delta c_t,\\
+@@ -4509,10 +4520,15 @@
+ \label{eq:bgs-fullsystem-growth-observables}
+ \end{align}
+ Here $\overline g$ is the code's $trend$, and $\overline{GZ}$ in the spread
+-observation is its $mean\_spread$. The mean trend \(\overline g\) is therefore part of the measurement system,
+-not part of the production function. Moving it into production would change
+-the structural technology process. Omitting it from the observable equation
+-would compare a demeaned model growth rate with a level growth-rate series.
++observation is its $mean\_spread$. The code sets
++$\gamma=1+\overline g/100$, so its observation intercept uses net percentage
++trend growth, $\overline g$, in place of exact percentage log trend growth,
++$100\log(1+\overline g/100)$. The two agree to first order in the trend rate;
++they are not an exact identity. The same parameter fixes deterministic growth
++in the structural equations through $\gamma$. Adding the observation
++intercept as another technology shock would count a different movement,
++while omitting it from the observation would compare a demeaned model growth
++rate with an undemeaned growth series.
+ 
+ \paragraph{The observed policy rate is the constrained rate.}
+ In the following literal YAML constraint, $r_t$ is the actual rate and
+@@ -4603,7 +4619,18 @@
+ The following are historical YAML helpers with
+ $d_b=\beta\gamma^{-\sigma_c}$, distinct from the macro composite
+ $b_i=d_b\gamma$. Their stationary $\Omega$ is the code's normalization;
+-these formulas do not replace the untransformed source SDF product rule:
++these formulas do not replace the untransformed source SDF product rule.
++The purpose here is to recover how the historical coefficients are tied
++together. $R$ is the steady deposit return; $\overline s_B$ is the bond
++return premium over deposits, and $\overline s_K$ is the capital return
++premium over bonds, both in gross-return units. In the YAML they are the
++reported percentage spread parameters divided by 100. The capital price is
++normalized to $Q=1$, and steady central-bank liquidity is zero.
++Define total bank-held asset value per unit of output as
++$A_Y=K_{B,Y}+Q^BB_{B,Y}$. Leverage means $LEV=A_Y/N_Y$, and the balance
++sheet means $A_Y=N_Y+D_Y$. Hence $N_Y=A_Y/LEV$ and
++$D_Y=A_Y-N_Y=A_Y(1-1/LEV)$. With positive net worth, these identities
++explain the asset and funding weights in the following historical helpers:
+ 
+ \begin{align}
+ R&=(\beta\gamma^{-\sigma_c})^{-1},\\
+@@ -4616,8 +4643,26 @@
+ \nu_K&=d_b\Omega(R^K-R).
+ \label{eq:bgs-fullsystem-steady-financial-links}
+ \end{align}
+-The incentive-constraint steady state then pins down the financial friction
+-objects. In a compact representation,
++The remaining coefficients follow from two bank conditions already derived.
++First, both risky-asset first-order conditions use the same multiplier:
++$\nu_K/\lambda_K=\nu_B/\lambda_B=\mu/(1+\mu)$.
++The shadow-value formulas above therefore give
++\[
++ \frac{\lambda_B}{\lambda_K}
++ =\frac{\nu_B}{\nu_K}=\frac{R^B-R}{R^K-R}.
++\]
++This division requires a nonzero capital spread and nonzero corresponding
++shadow value. Second, with liquidity zero, the binding incentive constraint
++equates divertible asset value to the bank's continuation value:
++\[
++ \lambda_K K_{B,Y}+\lambda_B Q^B B_{B,Y}
++ =\nu_K K_{B,Y}+\nu_B Q^B B_{B,Y}+\nu_N N_Y.
++\]
++Substitute the ratio for $\lambda_B$ on the left and factor out
++$\lambda_K$. Dividing by its asset-weighted coefficient gives the first
++formula below. Finally, rearranging
++$\nu_K(1+\mu)=\lambda_K\mu$ gives
++$\mu(\lambda_K-\nu_K)=\nu_K$. The resulting formulas are
+ \begin{align}
+ \lambda_K
+ &=\frac{
+@@ -4628,6 +4673,10 @@
+ \mu&=\frac{\nu_K}{\lambda_K-\nu_K}.
+ \label{eq:bgs-fullsystem-steady-friction-links}
+ \end{align}
++The divisions require nonzero denominators; the positive-multiplier branch
++with $\nu_K>0$ requires $\lambda_K>\nu_K$. At a zero-spread or slack-constraint
++boundary, these ratio formulas cannot be used to infer the same coefficients
++without revisiting the underlying conditions.
+ These formulas make the branch problem concrete. If a candidate changes
+ leverage, bank-held asset shares, spreads, or the long-bond return, it changes
+ the steady-state coefficients that appear in C.69--C.77. A model cannot hold
+@@ -4705,6 +4754,29 @@
+ replacement for the lower-bound mechanism. It is a policy-tool reaction rule
+ conditional on the lower-bound state.
+ 
++For a dated illustration of that lag, use decimal units and set
++$\rho=0.5$, $\rho_{k,1}=0.75$ and $\phi_k=0.5$ in the printed AR(1)
++capital-purchase rule. Set purchase innovations to zero and begin with
++$\widetilde K_{cb,t-1}=0$. Suppose the actual-minus-shadow rate gap is zero
++at $t-1$, rises to $0.01$ at the binding date $t$, and returns to zero at
++$t+1$. The feedback coefficient is
++$(1-0.75)0.5/[(1-0.5)(1-0.5)]=0.5$, so
++\[
++\begin{aligned}
++ \widetilde K_{cb,t}&=0.5(0.01)=0.005,\\
++ \widetilde K_{cb,t+1}&=0.75(0.005)+0.5[0-0.5(0.01)]
++                      =0.00125.
++\end{aligned}
++\]
++At $t+1$ the current shortfall has disappeared, but the lagged shortfall
++contributes $-0.0025$. The inherited purchase position contributes
++$0.00375$, leaving a positive position equal to $0.125$ percent of annualized
++GDP. Thus the feedback term and the purchase position need not have the same
++sign. If the gap stays zero at $t+2$, the feedback then vanishes and the
++remaining position decays at rate $0.75$. These are teaching coefficients
++and an imposed gap path; the calculation illustrates the rule conditional on
++that path, without solving for the gap's equilibrium response to purchases.
++
+ Two limiting cases clarify the interpretation:
+ \begin{align}
+ \phi_k=\phi_b=0
+@@ -4789,9 +4861,28 @@
+ \]
+ The innovation $z_t^{\rm obs}-z_t^-$ is the observed surprise. The gain uses
+ conditional variation of the random quantities, not variation of their
+-conditional means. With centered ensemble anomalies denoted by bars and the
+-observed data vector again denoted by $z_t$, replacing the scalar covariance
+-and variance with ensemble cross-products gives
++conditional means. In the ensemble calculation, put each possible state in
++one column. If there are $d$ state coordinates, $m$ observed series and
++$J>1$ ensemble members, $X_{t|t-1}$ is $d\times J$ and $Z_{t|t-1}$ is
++$m\times J$. Each column of $Z$ includes its own measurement-error draw.
++Let $\mathbf 1$ be the $J\times1$ vector of ones. Suppressing the common
++$t|t-1$ subscripts for this definition, the centered anomalies are
++\[
++ \bar X=X-\left(\frac{X\mathbf 1}{J}\right)\mathbf 1',
++ \qquad
++ \bar Z=Z-\left(\frac{Z\mathbf 1}{J}\right)\mathbf 1'.
++\]
++Here a bar denotes a matrix of deviations from column means, not the mean
++itself. The sample state--observation covariance
++$\bar X\bar Z'/(J-1)$ is $d\times m$, and the observation covariance
++$\bar Z\bar Z'/(J-1)$ is $m\times m$. The latter is invertible only if
++the observation anomalies have full row rank. Since centering makes their
++columns sum to zero, their rank is at most $J-1$: $J>m$ is necessary,
++but does not by itself ensure independent rows.
++
++With that rank condition and the observed $m\times1$ data vector again
++denoted by $z_t$, replacing the scalar covariance and variance with these
++cross-products gives
+ \begin{equation}
+ X_{t|t}
+ =X_{t|t-1}+
+@@ -4808,6 +4899,7 @@
+ 
+ In plain language, the new state estimate equals the prior prediction plus a correction from the data. The correction is large when a hidden state and the observed surprise move together across the ensemble, and small when they do not. Filtering changes inference about latent states; it does not add a household preference or bank constraint. Numerical stabilization may therefore repair the filter calculation while leaving an error in the economic transition untouched.
+ 
++\clearpage
+ \section{The Filter As The Empirical Receiver Of The Spell}
+ % BGS-VISUAL-P156 (D166)
+ \BGSVisualPlacement{P156}
+@@ -5077,7 +5169,12 @@
+ construction: the observed rate is pinned at the bound while the notional
+ rule continues to move and to discipline expected future regimes.
+ 
+-The complete BGS spell-consistency ladder is therefore:
++These dependencies give the following consistency checks. They are not a
++one-pass numerical solution order: output, prices, bank holdings and the
++notional rate are jointly determined under each candidate spell. In
++particular, an endogenous QE rule belongs inside that joint solution, because
++purchases can change the gap to which they respond. The list identifies
++which relations and inequalities must hold along the resulting path:
+ \begin{enumerate}
+ \item Compute the flex-output allocation and the output gap
+ \(y^{gap}_t=y_t-y^*_t\).
+@@ -5292,6 +5389,7 @@
+ \]
+ This chain is a compact local test for a candidate implementation. It must identify where the shortfall is computed, whether the federal funds rate observes $r^n_t$ or $r^s_t$, how QE shares become asset residuals, and how those residuals affect bank-held quantities. Passing this chain does not establish a complete BGS system; it shows whether this particular transmission route is mathematically interpretable.
+ 
++\clearpage
+ \section{Three Lower-Bound Candidate Diagnostics}
+ % BGS-VISUAL-P159 (D169)
+ \BGSVisualPlacement{P159}
+@@ -5432,12 +5530,15 @@
+ tells us how spreads move macro quantities. The BGS equations identify the
+ additional liquidity and QE observables that must be reconciled.
+ 
+-This chapter has assembled the candidate's causal skeleton. Households price
+-safe and direct asset holdings; firms create the capital payoff and nominal
+-propagation; banks turn payoffs and divertibility into capacity; the actual
+-and notional rates define the lower-bound spell; purchases and liquidity enter
+-through different structural doors; shocks move named receivers; and the flex,
+-helper, observable, and steady-state rows close the empirical object. The
+-remaining ambiguity is no longer ``what might BGS mean in general?'' It is
+-which alternative reading of a few equations changes one of these named
+-objects without breaking the rest of the skeleton.
++Household saving and direct holdings determine how safe and risky payoffs are
++valued. Investment, production and nominal adjustment determine those payoffs;
++bank wealth and divertibility determine how much asset value can be financed.
++The actual and notional rates jointly determine the lower-bound spell.
++Purchases change the distribution of asset holdings, while liquidity enters
++bank funding and the incentive constraint directly. Each disturbance acts
++through one of these economic relations. Flexible output, steady bank
++coefficients and observation equations are then needed to compare the implied
++economy with data. The remaining question is therefore specific: which
++reading of the disputed equations changes a payoff, an inherited asset base
++or a measured quantity, and can that reading satisfy the other conditions
++at the same time? The next chapter compares those alternatives.

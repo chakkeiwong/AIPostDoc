@@ -1,0 +1,6 @@
+step	command	exit	evidence
+parser_r1	timeout 60 dynare-preprocessor cand_l64a_l68a_eq8_occbin_d9.mod onlyjson json=parse notime	1	logs/d9_parser_stdout.log; compact range syntax rejected because periods and values counted differently
+parser_r2	timeout 60 dynare-preprocessor cand_l64a_l68a_eq8_occbin_d9.mod onlyjson json=parse notime	0	logs/d9_parser_r2_stdout.log; logs/d9_parser_r2_stderr.log
+dynare_occbin	timeout 180 octave --no-gui --quiet --eval "... dynare cand_l64a_l68a_eq8_occbin_d9.mod noclearall nograph nointeractive"	0	logs/d9_dynare_stdout.log; logs/d9_dynare_stderr.log; cand_l64a_l68a_eq8_occbin_d9/Output/cand_l64a_l68a_eq8_occbin_d9_results.mat
+result_extract	octave --no-gui --quiet --eval "load results and print shock/regime fields"	0	logs/d9_results_extract_stdout.log; logs/d9_results_extract_stderr.log
+

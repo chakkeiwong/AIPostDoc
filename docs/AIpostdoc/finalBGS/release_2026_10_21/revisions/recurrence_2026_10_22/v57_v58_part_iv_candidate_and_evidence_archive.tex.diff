@@ -1,0 +1,310 @@
+--- v57/part_iv_candidate_and_evidence_archive.tex
++++ v58/part_iv_candidate_and_evidence_archive.tex
+@@ -1079,14 +1079,21 @@
+ interpretation of BGS. Changing a consequential source reading changes
+ \(\mathcal M\); it is not merely changing a file.
+ 
+-Given data \(Y\) and parameters \(\theta\), the likelihood
+-\(\ell(Y\mid\theta,\mathcal M)\) measures how readily that model could have
+-generated the observed data. This is the first object that two independent
+-programs should agree on when they receive the same specification and data.
++Here \(Y\) denotes the observed data over the retained sample, and
++\(\theta\) is the full parameter vector, not just the banker-survival
++coefficient denoted by the same letter in the economic derivation. Write
++\(\ell(Y\mid\theta,\mathcal M)=\log p(Y\mid\theta,\mathcal M)\)
++for the log likelihood. Recall the filter in Chapter~\ref{ch:reader-computational-object}:
++each new observation contributes its predictive log density, conditional on
++the preceding observations. Adding those contributions scores the whole
++sample. Two programs supplied with the same model, data, initial-state
++distribution and density convention should agree on that sum.
+ 
+ Bayesian estimation then combines the likelihood with a prior
+-\(p(\theta\mid\mathcal M)\), the probability weight assigned to parameter
+-values before seeing these data. Their sum in logs is the posterior kernel.
++\(p(\theta\mid\mathcal M)\), the density assigned to parameter
++values before seeing these data. The log likelihood plus the log prior is
++the log posterior kernel, called the posterior kernel below. It omits the
++normalizing constant that is common to parameter values under this fixed model.
+ This distinction will matter shortly: two programs can agree closely on the
+ likelihood while differing by a prior normalizing constant.
+ 
+@@ -1238,7 +1245,7 @@
+ \end{center}
+ 
+ \paragraph{Likelihood versus posterior.}
+-The likelihood asks how probable the observed data are under the model and
++The log likelihood evaluates the observed data's density under the model and
+ parameters:
+ \[
+ \ell(\theta)=\log p(Y\mid\theta,\mathcal M).
+@@ -1288,6 +1295,7 @@
+ same-surface agreement and author-output replay as separate checks rather
+ than merging them into one replication claim.
+ 
++\Needspace{28\baselineskip}
+ \section{Same-Surface Likelihood Bridge}
+ % BGS-VISUAL-P197 (D207)
+ \BGSVisualPlacement{P197}
+@@ -1303,6 +1311,19 @@
+ consistent likelihood representation in the two programs; it does not select
+ the full BGS model or settle the source discrepancies.
+ 
++The loading recalls the capital calculation rather than introducing a new
++shock. Here $k_1=1-(1-\delta)/\gamma$ is the steady investment share in
++installed capital, $\gamma$ is gross trend growth, $\delta$ is depreciation,
++$S''$ is installation-cost curvature, and $\epsilon^i_t$ is the disturbance
++in the divided investment equation. The discounted coefficient is
++$b_i=\beta\gamma^{1-\sigma_c}$, with household discounting $\beta$ and
++consumption curvature $\sigma_c$. As Chapter~15 showed, the primitive
++efficiency disturbance and this normalized disturbance differ by
++$(1+b_i)\gamma^2S''$. Holding the written disturbance fixed while omitting
++$1+b_i$ changes its contribution to capital. Matching the historical loading
++across two programs checks that particular implementation; it does not
++resolve the normalization by numerical agreement.
++
+ The experimental question is: if two independent software languages receive
+ the same equations, data, observables, parameter vector, prior convention, and
+ solution rule, do they assign nearly the same likelihood to the historical
+@@ -1318,6 +1339,12 @@
+ \[
+ \mathcal K_D(\theta)=\ell_D(\theta)+\pi_D(\theta).
+ \]
++The subscripts $P$ and $D$ identify the programs. Here $\ell$ is a log
++likelihood and $\pi$ is a log-prior contribution, not inflation. Each is
++evaluated in the same parameter coordinates. A constant included in one
++program's prior density and omitted in the other shifts the kernel without
++changing the likelihood. A parameter-dependent difference, such as a
++missing transformation Jacobian, can change the posterior shape as well.
+ At a common raw-mode point, the accounting identity is
+ \begin{equation}
+ \mathcal K_P(\theta)-\mathcal K_D(\theta)
+@@ -1403,7 +1430,14 @@
+ an exact lower-bound equilibrium.
+ 
+ Let $x^0_{d,t}$ and $x^4_{d,t}$ be the paired baseline and sequential
+-no-policy-shock paths for retained draw $d$. First form the date-specific mean
++no-policy-shock paths for retained draw $d$. The subscript $t$ is the date
++and $x$ identifies inflation, investment or consumption. The superscripts
++identify the baseline and the final experiment after cumulative shock
++removal. A mask specifies which shock entries are set to zero and from
++which date; it is not itself the sequence of binding-rate indicators. The
++stored inflation difference is in quarterly percentage points, so $s_x=4$
++annualizes it. Investment and consumption differences are already in percent
++and retain $s_x=1$. First form the date-specific mean
+ across the $D=2{,}000$ stored draws:
+ \begin{equation}
+ \bar\Delta^x_t=\frac{s_x}{D}\sum_{d=1}^{D}
+@@ -1504,10 +1538,16 @@
+ that the choice between the official approximation and the closest forced
+ regime path materially changes the counterfactual object.
+ 
+-The search was then widened. The strongest tested horizon used
+-\[
+-(l,k)=(6,64).
+-\]
++The search was then widened. The strongest tested horizon used the arguments
++\[
++(l_{\max}^{\mathrm{arg}},k_{\max}^{\mathrm{arg}})=(6,64).
++\]
++These are search settings, not a selected spell with six slack and sixty-four
++binding periods. The recorded arrays have seven entries on the slack axis
++and sixty-four on the binding axis. The inspected binding-pair scan therefore
++tests $l=0,\ldots,6$ and $k=1,\ldots,63$; the historical selector separately
++checks whether a no-binding continuation suffices. Increasing these bounds
++tests more candidate spells, but does not make any one of them admissible.
+ Even at that horizon, sixteen official masked rows were still flagged, no
+ accepted BGS Dynare/OccBin counterfactual comparator was found, and the
+ maximum source-versus-stronger plotted-variable difference remained
+@@ -1531,8 +1571,19 @@
+ = b_j(l,k)q_t+b^0_j(l,k)-\bar i,
+ \qquad j=0,\ldots,4,
+ \]
+-where \(q_t\) is the state-and-shock vector used by the OBC selector. The
+-selector does not use all five margins in all cases. Its historical tests allow
++Here \(q_t\) is the vector of pre-transition states and current shocks
++used by the OBC selector; it is not Tobin's capital price. For a fixed spell,
++$b_j$ and $b_j^0$ are the coefficients that map this vector to the notional
++rate at a particular date. Subtracting the lower bound gives a signed
++distance in the same rate units. The five families correspond to offsets
++\[
++(s_0,s_1,s_2,s_3,s_4)=(0,\ l-1,\ l,\ l+k-1,\ l+k)
++\]
++from the event date: the first and last initial slack dates, the first and
++last binding dates, and the first date after the proposed spell. When a
++segment is absent or consists of one date, some tests are unnecessary; the
++guards below say exactly which entries the historical selector uses.
++Its historical tests allow
+ equality on both sides, unlike the strict binding convention in the exposition
+ above. The recorded flags and numerical results retain that historical rule.
+ Its accepted-candidate logic is:
+@@ -1545,6 +1596,21 @@
+ m_3(l,k,q_t)&\leq&0, & \hbox{only if }k>1.
+ \end{array}
+ \]
++For an illustrative spell with $l=1$ and $k=2$, date $t$ is slack,
++$t+1$ and $t+2$ bind, and $t+3$ is supposed to be slack again. Suppose the
++notional rate minus its bound is respectively $0.02$, $-0.01$, $-0.03$
++and $-0.04$ percentage points. The first three signs fit the proposed
++regimes, but the exit margin is $m_4=-0.04$: the policy rule still calls for
++a rate below the floor at $t+3$. The proposed spell ends too early. These
++are teaching values, not the measured margins of the B16 runs.
++
++The independent scan also identifies the pair with the smallest maximum
++positive violation among the applicable inequalities. In this diagnostic
++sense, \emph{best candidate} means least violation in the searched family.
++It does not mean smallest counterfactual error, and it is not the historical
++fallback selector's objective. A positive remaining violation still rejects
++that pair. The historical fallback instead follows its recorded sign-based
++rule, as discussed below.
+ The margin \(m_4\) is the exit-to-slack margin at offset $l+k$; it must
+ be nonnegative so that the proposed binding spell can end. The historical
+ records call these events ``binding-dominant,'' but family 4 tests the exit,
+@@ -1634,21 +1700,25 @@
+ 
+ \section{Why Active Liquidity Is Still A Model-Design Problem}
+ 
+-The remaining central-bank liquidity issue is not merely a nuisance parameter
+-problem. The derivation above shows why. Liquidity enters the bank balance
+-sheet,
++The remaining central-bank liquidity issue concerns the whole bank funding
++and valuation system. Recall that $K_{b,t}$ and $B_{b,t}$ are bank-held
++capital claims and bonds, priced at $Q_t$ and $Q^b_t$. They are funded by
++net worth $N_t$, household deposits $D_t$, and central-bank liquidity $L^q_t$:
+ \[
+ Q_tK_{b,t}+Q^b_tB_{b,t}=N_t+D_t+L^q_t,
+ \]
+-the incentive constraint,
++The bank's continuation value $V_t$ must also deter diversion. The
++coefficients $\lambda_{k,t}$ and $\lambda_b$ weight divertible assets,
++while $\lambda_{cbl}$ gives liquidity's direct relaxation of that requirement:
+ \[
+ V_t\geq
+ \lambda_{k,t}Q_tK_{b,t}
+ +\lambda_bQ^b_tB_{b,t}
+ -\lambda_{cbl}L^q_t,
+ \]
+-the old-bank cash-flow equation, the liquidity state process, the observable
+-mapping, and the liquidity shadow value. These are six distinct relations
++Liquidity also enters the old-bank cash-flow equation, its own state
++process, the observable mapping, and the liquidity shadow value. These are
++six distinct relations
+ whose units, timing, and economic interpretation
+ must agree.
+ 
+@@ -1675,7 +1745,7 @@
+ \widetilde L_t=\frac{L^q_t}{Y_t}
+              =\frac{L^{q,\mathrm{nom}}_t}{P_tY_t}.
+ \]
+-but this is not a license to substitute a logged observable directly into the
++This is not a license to substitute a logged observable directly into the
+ bank incentive constraint. Therefore a posterior difficulty near
+ $\lambda_{cbl}=0$ should not be automatically treated as a bad covariance
+ matrix or a prior that needs to be pushed away from zero. It may reflect a
+@@ -1700,12 +1770,24 @@
+ \]
+ Here $U D_+ U^\prime$ is the regularized symmetric covariance and $L$ is
+ a covariance factor. It is not generally the symmetric matrix square root,
+-which would be $U D_+^{1/2}U^\prime$. These operations do not answer the model-design question of whether the active liquidity
+-coefficient is identified as an ordinary interior parameter. The correct
+-scientific treatment is to study a restricted specification with the liquidity
+-coefficient near the defensible boundary, while keeping the active-liquidity
+-specification separate until its equations are rederived. The two readings
+-answer different questions and should not be mixed in one quantitative effect.
++which would be $U D_+^{1/2}U^\prime$. For a small illustrative example in
++dimensionless parameter coordinates, take $U=I$,
++$D=\operatorname{diag}(4,-0.01)$ and $\epsilon=0.04$. The negative second
++entry prevents $UDU'$ from being a covariance. Flooring it gives
++$D_+=\operatorname{diag}(4,0.04)$ and
++$L=\operatorname{diag}(2,0.2)$, so $LL'=\operatorname{diag}(4,0.04)$.
++The new proposal can be sampled, but its second-direction variance was
++chosen by the floor. No data-based posterior uncertainty was recovered by
++that operation. These values illustrate the algebra and are not BGS estimates.
++
++Neither this repair nor a difficulty near $\lambda_{cbl}=0$ establishes
++that the economically appropriate restriction is a near-zero coefficient.
++A fixed-coefficient comparison and an estimated active-liquidity comparison
++must retain their own complete equations. Setting the direct coefficient to
++zero leaves the liquidity stock and its continuation value in the other
++relations, as Chapters~18--20 demonstrated. The model choice requires a
++consistent funding, payoff, persistence and measurement specification; a
++positive-definite proposal covariance cannot supply it.
+ 
+ \section{Why The Author Method And OccBin Can Agree Yet Still Miss Exactness}
+ % BGS-VISUAL-P200 (D210)
+@@ -1869,11 +1951,11 @@
+ \BGSVisualPlacement{P202}
+ 
+ The evidence in this chapter supports several kinds of inference, but not all
+-at the same strength. A careful reader should keep five evidence types
++at the same strength. A careful reader should keep six evidence types
+ separate.
+ 
+ \paragraph{Source derivation and model lineage.}
+-The strongest mathematical claim in the monograph is the lineage claim:
++The source-led derivations establish the following model lineage:
+ \begin{align*}
+ \hbox{BGS}
+ ={}&
+@@ -1884,9 +1966,10 @@
+ \end{align*}
+ where the plus signs mean source-led composition, not literal addition of
+ equation systems. This claim is supported by the row-by-row derivations and
+-by the source-order maps. It would be weakened only if a predecessor block
+-were shown to have been replaced by a materially different BGS primitive
+-rather than inherited and modified.
++by the source-order maps. Its content lies in those individual mappings: an
++incorrectly attributed primitive, timing convention or transformation would
++require the affected mapping to be revised. The summary does not by itself
++prove every equation in the assembled model.
+ 
+ \paragraph{Same-surface computational consistency.}
+ The pydsge--Dynare bridge supports a narrower claim:
+@@ -1961,9 +2044,13 @@
+ consistent; then show that the resulting candidate has a stable likelihood
+ surface and interpretable posterior behavior.
+ 
+-\paragraph{A published-paper-error accusation.}
+-This is the highest bar and is not met here. A defensible accusation would
+-require a chain of the form
++\paragraph{A claim that the published quantitative conclusion is wrong.}
++An error in a printed equation can be established by its own stated
++definitions and a checked derivation. The bond-return sign and coefficient
++correction in Chapter~18 is such a finding; reproducing a stored headline
++does not undo it. A broader claim that the published quantitative conclusion
++is wrong concerns the complete estimated model and counterfactual. For that
++claim, the relevant evidence would have the form
+ \begin{align*}
+ &\hbox{source-faithful derived model}\\
+ &\quad+\hbox{independent implementation agreement}\\
+@@ -1971,13 +2058,12 @@
+ &\quad+\hbox{failed published claim}\\
+ &\quad+\hbox{alternative explanations ruled out}.
+ \end{align*}
+-The present evidence does not satisfy that chain. In fact, the author-output
+-counterfactual check points in the opposite direction for the headline LSAP
+-numbers: those numbers can be reproduced from the public author-output path.
+-Therefore the scientifically honest current position is not "the paper is
+-wrong." It is "the paper's headline output path is reproducible, while the
+-fully independent source-faithful reconstruction still has live model-design
+-and branch-boundary questions."
++The present evidence does not establish that broader claim. The released
++output reproduces the headline LSAP numbers; that is a positive arithmetic
++result. Whether a corrected and independently estimated model generates
++those quantities is still unresolved. Thus the checked equation errors,
++successful replay and incomplete structural regeneration can all be stated
++directly without treating any one of them as a verdict on the others.
+ 
+ These evidence types also define what stronger evidence would require. Derivation quality is
+ improved by filling missing algebra and source-compressed steps. Local
+@@ -1987,8 +2073,9 @@
+ validation is improved by finding accepted lower-bound regime paths or an
+ independent comparator for the official masks. The liquidity boundary is
+ improved by deriving and testing a coherent active-liquidity candidate. A
+-published-paper-error claim is considered only after those lower-level claims
+-are settled.
++claim rejecting the published quantitative conclusion requires the model
++and experiment to match that conclusion. A local equation error retains
++its narrower mathematical verdict throughout.
+ 
+ \section{What Can Be Concluded Now}
+ 

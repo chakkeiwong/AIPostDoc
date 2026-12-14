@@ -1,0 +1,5 @@
+# D257 Node 001: D246 Posterior Mechanics Preflight
+
+Verdict: `D257_D246_POSTERIOR_MECHANICS_SMOKE_PASS_LONG_PROTOCOL_NOMINATED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d257_d246_posterior_mechanics_preflight_2026_06_30/run/d257_d246_posterior_mechanics_preflight_result.json`.

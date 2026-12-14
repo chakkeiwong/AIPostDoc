@@ -1,0 +1,108 @@
+\section*{Node: \texttt{BGS-NODE-L64-C75-SIGN}}
+
+\subsection*{Question}
+
+The node asks whether the linearized banker stochastic discount factor should carry the lagged
+deposit-rate contribution with the YAML/Euler negative sign, with the literal printed-positive
+reading of BGS C.75, or with an unresolved timing/layout hazard.
+
+\subsection*{Source Anchors}
+
+\begin{longtable}{|p{0.24\textwidth}|p{0.66\textwidth}|}
+\hline
+\textbf{anchor} & \textbf{role in derivation} \\
+\hline
+BGS C.24 & old-bank net worth repays deposits using the predetermined deposit rate from the prior period \\
+\hline
+BGS C.34 & banker SDF equals a one-period household multiplier ratio times the banker continuation bracket \\
+\hline
+BGS C.37 & net-worth shadow value uses the next-period banker SDF and current deposit return in the adjacent forward FOC \\
+\hline
+BGS C.75 & printed/layout-hazard linearized SDF row; source text says to use the household deposit-Euler identity \\
+\hline
+YAML line 64 & local code witness: \texttt{omeg*OM = -rd(-1)*OM + theta*NU\_N*((1+MU)*nu\_n + MU*mu)} \\
+\hline
+\end{longtable}
+
+\subsection*{Branch A: YAML/Euler Negative Lagged Deposit Rate}
+
+BGS C.34 has the schematic form
+\begin{equation}
+\Omega_t =
+\frac{\Lambda_t}{\Lambda_{t-1}}
+\left[(1-\theta)+\theta(1+\mu_t)\nu_{n,t}\right].
+\label{eq:l64-c34-sdf}
+\end{equation}
+Let the steady-state continuation bracket be
+\begin{equation}
+B = (1-\theta)+\theta(1+\mu)\nu_n .
+\label{eq:l64-bracket-ss}
+\end{equation}
+The first-order expansion of \eqref{eq:l64-c34-sdf} has two pieces:
+\begin{equation}
+\Omega \widehat{\Omega}_t
+= \Omega\,\widehat{\left(\frac{\Lambda_t}{\Lambda_{t-1}}\right)}
+  + \theta\nu_n\left[(1+\mu)\widehat{\nu}_{n,t}+\mu\widehat{\mu}_t\right],
+\label{eq:l64-two-pieces}
+\end{equation}
+where the second term follows the local scaled-deviation convention used by the YAML witness.
+
+The deposit Euler identity that prices a non-contingent payoff from \(t-1\) to \(t\) is
+\begin{equation}
+\frac{\Lambda_t}{\Lambda_{t-1}} R^d_{t-1}=1.
+\label{eq:l64-deposit-euler}
+\end{equation}
+Log-linearizing \eqref{eq:l64-deposit-euler} gives
+\begin{equation}
+\widehat{\left(\frac{\Lambda_t}{\Lambda_{t-1}}\right)}=-r^d_{t-1}.
+\label{eq:l64-euler-linear}
+\end{equation}
+Substitution into \eqref{eq:l64-two-pieces} yields the YAML/Euler branch:
+\begin{equation}
+\Omega \widehat{\Omega}_t
+= -\Omega r^d_{t-1}
+  + \theta\nu_n\left[(1+\mu)\widehat{\nu}_{n,t}+\mu\widehat{\mu}_t\right].
+\label{eq:l64-yaml-euler-branch}
+\end{equation}
+This is the leading no-runtime hypothesis because it is consistent with C.24 deposit timing, C.34,
+C.37, and the YAML line-64 witness.
+
+\subsection*{Branch B: Literal Printed-Positive C.75 Reading}
+
+The rendered C.75 line can be read as placing a positive lagged deposit-rate term in the displayed
+linearized SDF row:
+\begin{equation}
+\Omega \widehat{\Omega}_t
+= +\Omega r^d_{t-1}
+  + \theta\nu_n\left[(1+\mu)\widehat{\nu}_{n,t}+\mu\widehat{\mu}_t\right].
+\label{eq:l64-printed-positive-branch}
+\end{equation}
+Taken literally, \eqref{eq:l64-printed-positive-branch} conflicts with the log-linearized
+one-period deposit Euler identity \eqref{eq:l64-euler-linear}. It is therefore preserved as a
+candidate world only because C.75 itself is the source location under dispute. It is not promoted
+as the current source-consistent branch.
+
+\subsection*{Branch C: C.75 Identity/Timing Hazard}
+
+The conservative branch does not choose between \eqref{eq:l64-yaml-euler-branch} and
+\eqref{eq:l64-printed-positive-branch}. It records that C.75 is a layout/sign hazard and keeps the
+line-64 node unresolved:
+\begin{equation}
+\Omega \widehat{\Omega}_t
+= s_{64}\Omega r^d_{t-1}
+  + \theta\nu_n\left[(1+\mu)\widehat{\nu}_{n,t}+\mu\widehat{\mu}_t\right],
+\qquad
+s_{64}\in\{-1,+1\}.
+\label{eq:l64-branch-placeholder}
+\end{equation}
+The current evidence favors \(s_{64}=-1\) as a derivation/YAML hypothesis, but does not certify it
+from BGS C.75 alone.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+L64_YAML_EULER_NEGATIVE_RD_LAG_PLAUSIBLE
+L64_PRINTED_POSITIVE_BRANCH_RETAINED_AS_SOURCE_HAZARD
+L64_IDENTITY_TIMING_HAZARD_REMAINS_UNRESOLVED
+NO_YAML_EDIT_OR_RUNTIME_AUTHORIZED
+\end{verbatim}

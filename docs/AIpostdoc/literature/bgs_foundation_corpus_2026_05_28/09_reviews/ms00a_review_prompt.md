@@ -1,0 +1,22 @@
+Review target: `ai_postdoc_step0_ms00a_corpus_gate_review`
+
+Your first line must be exactly ACCEPT or REJECT. No preamble.
+
+Inspect:
+
+- `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/README.md`
+- `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/corpus_manifest.jsonl`
+- `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/citation_graph.md`
+- `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/09_reviews/download_and_access_log.md`
+- `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/09_reviews/text_extract_quality_log.md`
+- `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/09_reviews/ms00a_durable_corpus_gate_review_state.md`
+
+Reject unless MS00A created a durable corpus/source repository with local PDFs/source records,
+hashes or stable access records, bounded candidate/citation/code sources, and explicit non-claims.
+
+Reject if any artifact claims citation closure, PI-style reading, literature review, foundation
+candidate comparison, primary benchmark model choice, derivation, executable alignment, source
+registry authority, foundation prose, Snapshot 08, thesis progress, or product capability.
+
+Do not reject merely because MS00B-MS00F are pending; they must be pending after MS00A. Reject only
+if MS00A itself is missing or tries to certify downstream work.

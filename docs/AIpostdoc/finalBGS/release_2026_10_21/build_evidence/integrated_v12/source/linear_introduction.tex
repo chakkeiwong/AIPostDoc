@@ -1,0 +1,138 @@
+\chapter*{Introduction: The Purchase That Seems Too Small To Matter}
+\addcontentsline{toc}{chapter}{Introduction: The Purchase That Seems Too Small To Matter}
+
+Imagine an economy in a serious recession.  Firms are reluctant to build,
+households are cautious, and the central bank has already lowered the overnight
+interest rate to its practical floor.  The familiar policy lever has reached
+the end of its travel.  Yet the central bank can still buy long government
+bonds or claims on productive capital.  Such purchases are called
+\emph{quantitative easing}, or QE.
+
+The name is grander than the first physical event.  At the instant of purchase,
+no new factory appears and no household eats an additional meal.  An existing
+long asset changes hands, while the seller receives a short, safe central-bank
+liability.  If every possible holder values and finances the asset in the same
+way, this rearrangement should accomplish very little.  The scientific puzzle
+is therefore not whether the central bank can buy an asset.  It is why changing
+the asset's holder can change its price and eventually the real economy.
+
+\section*{One purchase, drawn before it is modelled}
+
+There are one hundred units of a long asset.  Before QE, private banks hold
+eighty and households hold twenty.  The central bank buys twenty units from
+the banks.  Read the picture from left to right:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick,node distance=1.0cm]
+\node[draw,rounded corners,fill=readerblue!9,minimum width=3.2cm,minimum height=1.25cm] (before)
+  {\begin{tabular}{c}\textbf{Before QE}\\banks: 80\\households: 20\end{tabular}};
+\node[draw,rounded corners,fill=readergold!12,minimum width=3.0cm,minimum height=1.25cm,right=2.0cm of before] (purchase)
+  {\begin{tabular}{c}\textbf{Central bank buys 20}\\long asset in\\safe liability out\end{tabular}};
+\node[draw,rounded corners,fill=readerblue!9,minimum width=3.2cm,minimum height=1.25cm,right=2.0cm of purchase] (after)
+  {\begin{tabular}{c}\textbf{After QE}\\banks: 60\\households: 20\\central bank: 20\end{tabular}};
+\draw[->] (before) -- node[above]{exchange} (purchase);
+\draw[->] (purchase) -- node[above]{new holders} (after);
+\end{tikzpicture}
+\end{center}
+
+The total remains one hundred. This accounting identity leaves the central
+economic question:
+
+\begin{quote}
+What was scarce before the purchase, and which price must move when the central
+bank releases that scarcity?
+\end{quote}
+
+The candidate answer is private-bank balance-sheet capacity.  A bank can carry
+long assets only if its own net worth and its promise to depositors support the
+position.  When that capacity is scarce, the bank requires an excess return.
+By buying the asset, the central bank reduces the quantity that constrained
+banks must carry.  The excess return can fall.
+
+This explanation is plausible but incomplete. We must derive the
+bank's constraint, show why its multiplier affects required returns, place
+households and firms on the other sides of the trades, and verify that all
+markets and dates agree.  The report will do that before asking a computer to
+evaluate anything.
+
+\gentleaside{Changing the holder matters only if the bank and the central bank
+face different financing constraints or value the asset differently.}
+
+\section*{The BGS result turns the mechanism into a mystery}
+
+Gregor Boehl, Gavin Goy, and Felix Strobel study this mechanism in
+\emph{A Structural Investigation of Quantitative Easing}
+\cite{boehlgoystrobel2022}.  We refer to the authors and paper as BGS.  Their
+released author-output counterfactual contains a striking combination: QE
+raises investment by nearly eight percent relative to a no-purchase path, while
+annual inflation falls by about 0.9 percentage points and consumption falls by
+about 1.2 percent.
+
+The directions matter more than the decimals at this stage:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick,node distance=.55cm]
+\node[draw,rounded corners,fill=readergold!12,minimum width=2.0cm] (qe) {QE purchase};
+\node[draw,rounded corners,fill=readerblue!9,minimum width=2.0cm,right=of qe] (spread) {spread falls};
+\node[draw,rounded corners,fill=readerblue!9,minimum width=2.0cm,right=of spread] (inv) {investment rises};
+\node[draw,rounded corners,fill=readerblue!9,minimum width=2.0cm,right=of inv] (mc) {marginal cost falls};
+\node[draw,rounded corners,fill=readerblue!9,minimum width=2.0cm,below=of mc] (pi) {inflation falls};
+\node[draw,rounded corners,fill=readerblue!9,minimum width=2.0cm,left=of pi] (real) {real return rises};
+\node[draw,rounded corners,fill=readerblue!9,minimum width=2.0cm,left=of real] (c) {consumption falls};
+\draw[->] (qe) -- (spread);
+\draw[->] (spread) -- (inv);
+\draw[->] (inv) -- (mc);
+\draw[->] (mc) -- (pi);
+\draw[->] (pi) -- (real);
+\draw[->] (real) -- (c);
+\node[align=center,below=.32cm of pi,font=\small] {nominal rate fixed\\at the lower bound};
+\end{tikzpicture}
+\end{center}
+
+Each arrow requires a separate economic argument. A lower spread need not always raise
+investment.  More investment need not always lower inflation.  Falling
+inflation lowers consumption through a higher real return only if the nominal
+rate cannot adjust.  We therefore need a model that makes each choice,
+constraint, expectation, and date visible.
+
+\section*{What DSGE will mean by the time we use the name}
+
+A model is a controlled economy.  It identifies who acts, what each actor can
+choose, what the actor knows, which resources and physical laws constrain the
+choice, and how today's decision changes tomorrow's inherited state.  A
+\emph{dynamic stochastic general-equilibrium} model adds three features:
+
+\begin{itemize}
+\item \emph{dynamic}: today's saving, investment, and balance sheets alter
+tomorrow's possibilities;
+\item \emph{stochastic}: tomorrow is uncertain when today's choices are made;
+and
+\item \emph{general equilibrium}: one actor's expenditure is another's
+income, one actor's asset is another's liability, and every supplied asset
+must have a holder.
+\end{itemize}
+
+The acronym now names the structure just described. The model is
+needed because the QE purchase simultaneously changes portfolios, expected
+returns, investment, costs, prices, household intertemporal choices, and the
+future policy regime.  Verbal reasoning can propose that chain; a model lets us
+inspect whether all its links can be true at once.
+
+\section*{The journey ahead}
+
+The report follows the purchase rather than the order in which papers or code
+files were written.  We first build a household who can lend one unit.  We then
+build a bank whose own promise limits its size, a firm deciding whether another
+machine is worth installing, and a central bank operating at an interest-rate
+floor. Only after those economic choices and constraints are familiar do we reconstruct the BGS
+equations, identify the places where paper and code permit different economies,
+and ask what the numerical evidence can settle.
+
+The later chapters preserve the complete source-led equation sequences,
+implementation detail, numerical records, figures, and provenance.  They enter
+when the reader needs to check a coefficient or reproduce a calculation, after
+the economic question that makes each calculation necessary has been stated.
+
+The next chapter begins with a household and two dates. Its saving decision
+produces the discount factor that households and banks later use to value the
+long asset.

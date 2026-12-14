@@ -1,0 +1,304 @@
+Technical Verification Record                                                                             394
+
+The margin m4 is the binding-condition margin. The event-level payload exported the qt vectors
+for the 74 binding-dominant events, and an independent NumPy comparator then rescanned
+the candidate pairs without using the compiled pydsge selector loop. The result was the same
+decision-relevant conclusion for all 74 events:
+
+    m4 (l∗ , k ∗ , qt ) < 0   at the best candidate,    #{(l, k) : all selector inequalities pass} = 0.
+
+Thus the event-level exact-OBC unresolved issue is not just a failure of pydsge’s compiled loop to
+return a candidate. A direct scan of the exported state vectors and OBC matrices also finds no
+exact candidate.
+    A separate timing comparison checks that the exported event vector is the same object that pydsge
+uses in its lower-bound selector. In pydsge, the transition function passes the pre-transition state
+tail and the current shock into the compiled transition routine. The compiled routine concatenates
+them and sends that vector to the spell selector. The event payload uses the same convention:
+
+                    qtevent = [pre-transition state tail at t, current masked shock at t] .
+
+Replaying all 74 exported events with pydsge reproduces all 74 runtime (l, k, flag) tuples, reconstructs
+all 74 event vectors exactly, and matches all 74 family-4 binding margins. This does not make the
+official-mask counterfactual path exact, but it does close the narrower objection that the event-level
+comparator was using a shifted or ad hoc timing object.
+     One technical wrinkle is important because otherwise the diagnostic looks more mysterious than
+it is. A stricter comparison asked whether every stored five-margin diagnostic vector was identical
+across the export and the independent scan. That stronger equality check failed. The failure is
+not the binding inequality and not an accepted-candidate decision. The mismatches are confined
+to three family-1 diagnostic entries at best pairs with l = 0. But family 1 is checked only when
+l > 1. For l = 0, it is an inactive diagnostic entry. The pydsge preprocessing allocates the full
+diagnostic arrays with unfilled entries for conditions that are not reached by the relevant loop, so
+these inactive family-1 numbers can be unstable or even non-finite. They are not scientific margins.
+The decision-relevant facts remain: all binding margins match, all binding signs match, all active
+best-pair margins match, and the independent scan finds zero exact candidates.
+     The conclusion is narrow but important. The public author-output path is reproducible as
+a runtime and stored-output object. The official cumulative policy-mask effect sizes are not yet
+validated as exact structural OBC counterfactuals. The latest event-level evidence strengthens
+the lower-bound warning rather than removing it: the current official-mask paths are best de-
+scribed as author-output approximation objects, not as independently validated exact lower-bound
+counterfactual paths.
+     This does not establish that the paper is wrong. The direct scientific wording is: the public
+output reproduces the headline numbers, but the current evidence does not justify upgrading
+those numbers to independently validated exact structural OBC counterfactual effects. To make
+that upgrade, one would need either an accepted exact regime path for the official masks or a
+source-faithful independent OccBin/Dynare comparator that generates the same effect sizes under
+declared lower-bound inequalities.
+     The existing Dynare OccBin work does not yet provide that comparator. It answers a different
+and narrower question. In the diagnostic adapter, a large negative monetary-policy shock drives
+the notional rate below the lower bound, and Dynare clamps the constrained rate at the bound for
+the binding part of the spell. That is a useful interface check: it says the bind/relax inequality is
+implemented coherently and the solver can switch regimes in a simple diagnostic path. A later set
+of Dynare mechanism shocks then exercises the lambda-k, QE-bond, QE-capital, and CBL channels,
+Technical Verification Record                                                                        395
+
+but those paths do not bind the lower bound. Therefore they cannot decide whether the official
+cumulative policy masks are exact lower-bound counterfactuals.
+    For a committee reader, the distinction is simple. The Dynare OccBin adapter shows that the
+lower-bound machinery can be made to work in a diagnostic model copy. It does not show that the
+official BGS policy masks choose an accepted exact lower-bound regime path. The official-mask
+evidence still says that all 145 flagged official-mask events have zero accepted exact candidate, that
+all sixteen official-mask rows in the independent quantity calculation are OBC-flagged, and that
+no accepted approximation-error bound is available for the headline quantities. That evidence
+keeps exact structural OBC validation and structural effect-size validation outside what the present
+evidence establishes. This limitation matters because it prevents the reader from mistaking a
+reproducible finite calculation for an exact lower-bound equilibrium; it does not weaken the separate
+result that the released arrays reproduce the headline numbers.
+
+
+23.9      Why Active Liquidity Is Still A Model-Design Problem
+The remaining central-bank liquidity issue is not merely a nuisance parameter problem. The
+derivation above shows why. Liquidity enters the bank balance sheet,
+                                   Qt Kb,t + Qbt Bb,t = Nt + Dt + Lqt ,
+the incentive constraint,
+                                 Vt ≥ λk,t Qt Kb,t + λb Qbt Bb,t − λcbl Lqt ,
+the old-bank cash-flow equation, the liquidity state process, the observable mapping, and the
+liquidity shadow value. These are not five names for the same scalar. They are five places where
+units, timing, and economic interpretation must agree.
+    This qualification belongs in the story for a specific reason. If the liquidity stock, its zero steady
+state, the incentive-relaxation coefficient, its continuation value, and its observable scaling do not
+form one coherent object, an estimated “liquidity effect” cannot be assigned to a unique economic
+intervention. The boundary blocks an active-liquidity quantitative interpretation; it does not erase
+the separately reproduced asset-purchase output or the generic constrained-bank mechanism.
+    The special difficulty is the zero steady state of emergency liquidity. A positive-steady-state
+object Xt can be written as a log deviation xt = log Xt − log X. A zero-steady-state object cannot.
+Around Lq = 0, the bank equations use an absolute deviation:
+                                              Lqt − Lq = Lqt .                                     (23.4)
+The measurement equation may still report a GDP-scaled object,
+
+                                                et =    Lqt
+                                                L            ,
+                                                       Pt Yt
+but this is not a license to substitute a logged observable directly into the bank incentive constraint.
+Therefore a posterior difficulty near λcbl = 0 should not be automatically treated as a bad covariance
+matrix or a prior that needs to be pushed away from zero. It may reflect a deeper fact: the model
+must specify how a zero-steady-state policy tool, its shadow value, and its observed series are jointly
+identified.
+    This is why adding a small diagonal number to a covariance matrix, or using an SVD square
+root instead of a Cholesky factorization, can be a useful numerical stabilization but cannot by itself
+settle the economics. Such repairs answer a linear-algebra question:
+                                          Σ ≈ U max(D, ϵI)U ′ ,                                    (23.5)
+Technical Verification Record                                                                      396
+
+or
+                                                               1/2
+                                                  Σ1/2 = U D+ .
+They do not answer the model-design question of whether the active liquidity coefficient is identified
+as an ordinary interior parameter. The correct scientific treatment is to study a restricted specifica-
+tion with the liquidity coefficient near the defensible boundary, while keeping the active-liquidity
+specification separate until its equations are rederived. The two readings answer different questions
+and should not be mixed in one quantitative effect.
+
+
+23.10       Why The Author Method And OccBin Can Agree Yet Still
+            Miss Exactness
+
+How can two approximation methods agree while both fail the structural regime test?
+
+                        stored-path replay compare the same object exact inequality test
+                   approximate solver agreement                      different verdicts
+
+
+Visual. Mutual agreement is not exactness when both condition on the same inconsistent mask or
+approximation.
+
+    The lower-bound object has three levels that are easy to mix up. The first is the economic
+model. The second is the regime sequence. The third is the computed path under that regime
+sequence. Two methods can agree on the model and even on many path fragments while still failing
+the exact-regime test.
+    Let xt denote the state-control vector, let st ∈ {0, 1} denote the lower-bound regime indicator,
+and let F be the state-transition map under a guessed regime path s1:T . The exact solution problem
+is a fixed-point problem:
+                                        x1:T = F (x1:T , s1:T )
+together with the regime inequalities
+
+                                       it = ī,    i⋆t ≤ ī     if st = 1,
+
+and
+                                      it = i⋆t ,    i⋆t > ī    if st = 0.
+An OccBin solver, and the author-style lower-bound solver in this project, both work by guessing s1:T ,
+solving the conditional linear system, and then checking whether the guessed path is self-consistent.
+If the guessed path is self-consistent, the method has found an exact lower-bound path. If not, the
+method can still return a finite fallback path, but that path is only an approximation object.
+    That distinction is the core of the unresolved issue. The model may be perfectly reasonable,
+and the method may be perfectly standard, but exactness requires an accepted regime path. The
+current BGS evidence says the official masks do not deliver one. In the report notation, the selector
+margins
+                                  mj (l, k, qt ) = bj (l, k)qt + b0j (l, k) − ī
+must all pass for an accepted pair (l, k) in the relevant cases. The binding margin m4 is the decisive
+one for the flagged events. But the exact scan finds
+
+                             #{(l, k) : all selector inequalities pass} = 0,
+Technical Verification Record                                                                     397
+
+and for the binding-dominant events
+
+                                               m4 (l∗ , k ∗ , qt ) < 0.
+
+So the exact fixed point is absent for the official object.
+   Why, then, do the author method and OccBin look similar anyway? Because they share the
+same decomposition:
+
+    candidate regime path → conditional linear solution → inequality check → regime update.
+
+If the regime update is close to the previous guess, the methods can match on prefixes, boundary-
+local diagnostics, or selected summary numbers. That is why the report can say the Dynare/OccBin
+adapter is useful as a diagnostic smoke test. But similarity of outputs is not proof of exactness.
+Exactness requires the regime inequalities to hold everywhere on the claimed path.
+    This also explains the h185 failure. The 185-period periodic-cycle path is not wildly different
+from pydsge at every point, but its full-path diagnostic still has a maximum common-variable
+difference of about 166.41, a headline difference of about 22.44, and a path-scale ratio of about 2.11,
+against a 0.05 rule. So the fallback path is not close enough to be upgraded to an exact structural
+counterfactual.
+    The mathematical lesson is therefore subtle but simple:
+
+                    same model + same regime-search idea ̸⇒ exact counterfactual.
+
+Exactness needs three things at once:
+
+   1. the model equations;
+
+   2. an accepted regime path;
+
+   3. a path-level approximation bound or exact comparator.
+
+The author method and OccBin can share the first and partially the second, but in the current BGS
+evidence they fail the third. That is why they are best read as strong approximation machinery, not
+as exact solvers for the official masks.
+
+
+23.11       Author Method Versus OccBin
+
+What is shared, method-specific, and missing from both?
+
+                          stored-path replay compare the same object exact inequality test
+                     approximate solver agreement                      different verdicts
+
+
+
+Visual. Different search mechanics share the same need for a valid economic regime path.
+
+    The author and OccBin methods are close in spirit but not identical in what their calculations
+establish.
+
+Shared part. Both methods solve a piecewise-linear system conditional on a guessed regime path.
+Both use the lower-bound inequality to decide whether the candidate path is admissible. Both can
+reproduce finite counterfactual arrays and local diagnostics when the regime guess is near the truth.
+Technical Verification Record                                                                                 398
+
+Author-specific part. The author path in this project reproduces the public output and the
+official counterfactual arrays as stored numerical outputs. It establishes that the released output
+calculation can be replayed. It does not establish that the official masks are exact structural
+lower-bound paths.
+
+OccBin-specific part. OccBin gives a clean canonical baseline for lower-bound regime logic. It
+is the right comparison method because it asks the same mathematical question: which regime
+sequence satisfies the inequalities? In the current evidence, the Dynare/OccBin adapter passes the
+diagnostic smoke test and the prefix/boundary check, but the full path still fails the acceptance
+bound. So OccBin confirms the same blockage at the level of method.
+
+What is missing in both. The missing piece is an accepted exact regime path for the official
+masks, or a new comparator that proves the fallback path is within an accepted error bound.
+Without that, neither method can be promoted from approximation to exact structural effect-size
+validation.
+    The practical conclusion is that the author approximation is a serious candidate in the restricted
+sense that it reproduces the official output and the same-surface diagnostic bridge. It is not an
+exact lower-bound validation, because the official path still fails the regime-inequality test.
+
+
+23.12       Why These Methods Must Be Inexact When The Regime
+            Test Fails
+The inexact behavior is not a bug in the abstract. It is the normal outcome of regime-search methods
+when the exact acceptance conditions do not hold.
+    First, the solver only sees a finite candidate family. In practice it tests a bounded set of (l, k)
+regime pairs or a bounded neighborhood of regime paths. If the true exact regime path lies outside
+that family, the solver can return only the best fallback candidate.
+    Second, the object being solved is discontinuous in the regime indicator. A single date switching
+from slack to binding changes the law of motion. That means the solution surface is piecewise
+smooth, not globally smooth. Near the switching boundary, small changes in the guessed regime
+can create large changes in the path.
+    Third, the exact-object acceptance test is stricter than the output-replay test. A path can replay
+stored quantities, or even match a prefix of the path, and still fail exact regime acceptance. That is
+exactly what happens in the official BGS counterfactual calculation: the replay exists, the prefix
+and boundary diagnostics are useful, but the full path fails the acceptance and approximation tests.
+    Fourth, when the model itself has source-side ambiguities or omitted specifications, the solver
+can only optimize within the supplied object. If the lower-bound specification is incomplete, or if
+the relevant liquidity or borrower relationships are under-specified, no amount of perfect-foresight
+iteration can manufacture exactness. It can only find the best path inside the under-specified search
+space.
+    So the inexactness is structurally expected:
+underclosed object + piecewise regime search + finite candidate set ⇒ best approximation, not guaranteed exactness.
+
+That is why the report treats the author and OccBin results as evidence of reproducibility and
+method consistency, but not as exact structural OBC validation.
+Technical Verification Record                                                                          399
+
+23.13        Evidence Types And Stronger Inferences
+
+Which evidence supports source fidelity, same-surface consistency, author-object repro-
+duction, exact structural validation, or a paper-error conclusion?
+
+                                         same-surface
+                    mechanics                                     replay           exact regime test
+                                          comparison
+
+
+
+Visual. The evidence classes are different dimensions, not rungs on a single success ladder.
+
+   The evidence in this chapter supports several kinds of inference, but not all at the same strength.
+A careful reader should keep five evidence types separate.
+
+Source derivation and model lineage. The strongest mathematical claim in the monograph is
+the lineage claim:
+
+                         BGS = SW macro propagation
+                                   + GK constrained-bank/QE mechanism
+                                   + OBC lower-bound logic
+                                   + BGS liquidity, QE, and measurement deltas,
+
+where the plus signs mean source-led composition, not literal addition of equation systems. This
+claim is supported by the row-by-row derivations and by the source-order maps. It would be
+weakened only if a predecessor block were shown to have been replaced by a materially different
+BGS primitive rather than inherited and modified.
+
+Same-surface computational consistency. The pydsge–Dynare bridge supports a narrower
+claim:
+               Mpydsge         Dynare
+                 restricted ≈ Mrestricted at the matched raw-mode surface.
+
+In evidence terms, this means that the state-space likelihood components agree closely once the
+same parameter point and observation mapping are used. The upgrade from "local consistency" to
+"independent implementation reproduction" would require the same agreement over the relevant
+posterior region, not only at one matched raw-mode point, and it would require the remaining
+branch choices to be declared and held fixed.
+
+Author-output reproduction.               The public author-output path supports the statement
+
+                                         ∆xauthor output ≈ ∆xreported
+
+for the headline LSAP counterfactual magnitudes reported in the paper. This is not the same
+as independently deriving, estimating, and reproducing the entire paper from first principles. It
+says that the stored output path and the reported headline numbers are mutually consistent under
+the author’s counterfactual construction. To upgrade the claim, one would need to reproduce the
+posterior output path from the estimated model and data, not merely replay the stored output.
+

@@ -1,0 +1,309 @@
+CHAPTER 21. WHAT DO THE COMPUTED RESULTS ACTUALLY TEACH US?                                       370
+
+experiment. The accepted low-amplitude result remains useful because it validates the software
+bridge where both implementations are defined. It does not validate the headline counterfactual at
+amplitudes for which that bridge has not passed.
+
+21.11.2      Same-model comparison requires transformations, derived parameters,
+             and covariance to move together
+Two programs can share visible transition equations and still score different objects if their sample
+windows, observation covariance, parameter ordering, bounded transformations, priors, or derived
+steady-state coefficients differ. Suppose a derived coefficient is d = f (θ). Then
+                                     dℓ     ∂ℓ    ∂ℓ ′
+                                         =     +    f (θ).                                 (21.24)
+                                     dθ     ∂θ ∂d
+A bridge that freezes d computes only the first term. It is wrong relative to a claim that both
+programs evaluate the same parameter-dependent model, even if the likelihoods coincide at the
+calibration point.
+    Bounded sampler coordinates create a related requirement. If θ = a + (b − a)/(1 + e−z ), then
+                                   dθ
+                                      = (b − a)s(z)[1 − s(z)],                                 (21.25)
+                                   dz
+and a prior declared on the economic parameter transforms as
+                                                                         dθ
+                                     log pz (z) = log pθ (θ(z)) + log       .                  (21.26)
+                                                                         dz
+Adding or omitting that Jacobian under the wrong prior convention changes the posterior target.
+Proposal covariance and Hessian information must likewise be translated through the same coordinate
+map.
+    The matched comparison at the reported parameter mode finds a likelihood residual of about
+0.0535 log units, while most of the posterior-kernel difference comes from prior accounting. A
+four-point active-liquidity comparison has a worst absolute likelihood residual of about 0.326. These
+results make a one-codebase error less plausible for the declared candidate. They do not select that
+candidate as the unique full BGS model, because both programs were deliberately given the same
+branch choices.
+
+21.11.3      Some apparent failures were connectors or numerical partitions, not
+             economic results
+
+How are access, search restriction, rank, and economic inconsistency distinguished?
+
+                                                                                  regime in-
+                 timing or units        compatibility       search restriction   consistency
+
+
+Visual. Classify the object that failed before drawing an economic conclusion.
+
+    Three episodes initially sounded similar because each produced the sentence “the calculation
+failed.” They concerned different quantities and different stages of the calculation. One concerned
+whether an old file could be read, one concerned which candidate a search was allowed to examine,
+and one concerned whether a matrix representation exposed independent equations. Keeping them
+separate prevents a repair to a connector or coordinate system from being misreported as a repair
+to the economic model.
+CHAPTER 21. WHAT DO THE COMPUTED RESULTS ACTUALLY TEACH US?                                             371
+
+Historical compatibility failures changed access, not economics
+Historical serialized pydsge objects required compatibility adjustments in a modern Python environ-
+ment. Restoring the old serialization meaning changes the connector, not the equilibrium equations.
+Conversely, loading the file does not validate its signs, timing, or units. This finding is resolved as
+an access result and carries no verdict about the economic model.
+    The distinction matters in both directions. Before the compatibility repair, failure to load did
+not show that the authors’ calculation was impossible; the modern environment simply did not
+understand the historical object. After the repair, successful loading did not make the stored object
+an oracle. It made the states, parameters, masks, and draws inspectable. Economic validation
+begins only when those quantities are mapped to the equations and observations they are claimed
+to represent.
+
+A stale root-distance restriction changed the search question
+
+How can a search restriction exclude the candidate it is said to test?
+
+           root distance
+
+
+
+
+                                  stale admis-
+                                  sible region
+                                                                target candi-
+                                                                date outside
+
+                                                                                      parameter value
+
+
+
+Visual. The restriction changed the candidate set, not the model’s economic result.
+
+    One Appendix K search also appeared to exclude every finite candidate near the published
+policy-process roots. A Python default argument had retained an obsolete root-distance restriction
+after the visible configuration changed. Repairing the stale predicate revealed finite source-near
+candidates. The scientific conclusion therefore changed from “no finite candidate” to “finite but still
+weakly identified and not ready for a posterior claim.” This was a local search bug, not evidence
+that the source model had no solution.
+    The old predicate did not merely make the search slower. It silently removed candidates that
+the revised scientific question intended to admit. Thus the quantity actually computed was “finite
+candidates satisfying the obsolete distance rule,” while the prose discussed “finite source-near
+candidates under the current rule.” Those sets are different. Once the predicate was repaired, the
+empty-set conclusion disappeared, but the identification ridge did not. The repair therefore restores
+the intended search domain; it does not turn the surviving candidate into the published Appendix
+K posterior.
+
+QL preprocessing exposes rank; it does not judge the economy
+The lower-bound linear algebra supplies a third distinction. A singular block can arise from a
+redundant row or a poor state–control partition even when the economic solution set is well defined.
+CHAPTER 21. WHAT DO THE COMPUTED RESULTS ACTUALLY TEACH US?                                       372
+
+For example,
+
+                                                      ct − st−1 = 0,
+                                                    2ct − 2st−1 = 0
+
+describes the single restriction ct = st−1 . A rank-revealing orthogonal transformation exposes one
+independent row and one zero row. This is valid only if the retained block has full column rank, the
+discarded row is truly redundant under the same timing, and the recovery map is kept. Failure of
+those conditions is a numerical partition or model-object problem; matrix singularity alone is not
+evidence against the economics.
+    This gives a three-way reading rule. If the row transformation preserves the full equation set and
+the recovery map, QL preprocessing changes coordinates only. If a supposedly redundant row encodes
+an omitted timing or regime condition, discarding it changes the constrained object and is wrong. If
+the economic inequalities themselves admit no consistent regime path, no rank transformation can
+rescue the model. The first is numerical housekeeping, the second is an implementation error, and
+the third is an economic solution failure. The report’s lower-bound verdict rests on the inequality
+checks, not on the mere appearance of a singular intermediate matrix.
+
+21.11.4      Initial states and residual shocks are now a closed alternative explanation
+
+Which path differences can be attributed to initial state or shocks after exact mapping?
+
+                            matched initial state                 matched residual shocks
+
+
+
+
+                                both solvers                      remaining path difference
+
+
+
+Visual. Once both inputs match, they no longer explain the full-path difference.
+
+    The full-path pydsge–Dynare comparison begins from a nonzero filtered state and adds dated
+residual shocks. An early path difference could therefore have come from a permuted state vector, a
+missing lag, or a differently scaled shock. The later comparison mapped every initial-state entry into
+Dynare declaration order, inserted the complete vector before the OccBin solution, and matched
+the residual shocks to the Dynare surprise-shock order.
+    That evidence closes the state-order and shock-unit explanation for the tested path. It is not
+a defect finding against either package. Its value is that the remaining full-path lower-bound
+discrepancy can no longer be dismissed as an unmapped starting state.
+
+21.11.5      The posterior contains an economically important ridge
+The likelihood can fit similar observations by assigning different shares of the episode to persistent
+bank amplification and to investment or policy disturbances. Separated chains begun on negative,
+central, and positive parts of that trade-off end with approximate ridge medians −0.099, −0.004,
+and 0.099, about 8.28 pooled standard deviations apart, while retaining comparable high-posterior
+points. The largest reported split statistic is about 13.22.
+    This is not merely a request for a longer undirected chain. A chain may travel farther along the
+ridge without telling us which mechanism produced the historical episode. The missing evidence is a
+CHAPTER 21. WHAT DO THE COMPUTED RESULTS ACTUALLY TEACH US?                                                373
+
+ridge-aware analysis of mechanism-relevant posterior functions, stable across separated starts, or new
+observations that discriminate financial persistence from shock size. Until then, the captured sampler
+can reproduce its own summaries and reveal geometry, but does not establish publication-grade
+posterior exploration.
+
+21.11.6      The public output reproduces the headline result but not an exact
+             lower-bound equilibrium
+The released route reproduces annual inflation of −0.8965292 percentage point, investment of
++7.9447026 percent, and consumption of −1.1551950 percent. This is an affirmative result: the
+three-sign mystery is genuinely present in the public numerical object.
+    The separate regime test fails. The official masks return pydsge OBC flag 1, meaning that no
+exact candidate spell was accepted and a finite fallback path was returned. A wider (l, k) = (6, 64)
+search still leaves flagged rows. An independent scan of 74 binding-dominated exported events finds
+zero exact accepted candidates, and replaying those events reproduces the runtime selector decisions.
+A timing-aware Dynare/OccBin comparison agrees on the standard non-periodic prefix but differs
+materially on the full periodic path.
+    Returning a finite fallback is not itself a software error. Calling its effect sizes independently
+validated exact lower-bound responses would be wrong relative to the available evidence. The
+headline extrema are on or near failed regime dates, and no quantitative same-object error bound
+shows that the approximation is harmless there. Exact acceptance, a full-path same-object bound,
+or a source-backed corrected mask would change this result.
+
+21.11.7      Tables, figures, stored paths, and structural regeneration answer differ-
+             ent questions
+The captured sampler and the appendix description differ
+
+What differs between the actual sampled object and the method described in the
+appendix?
+                                               compare the same object
+                      appendix sampler description                        shared elements
+                           captured sampler                              different elements
+
+
+Visual. An exact table replay from the captured sampler does not validate a different described sampler.
+
+    The captured sampler has shape 4500 × 199 × 54, whereas the appendix describes 5,000 samples
+and 200 chains. Its author summary nevertheless reproduces all 35 compared rows of Tables 1–2
+and all 19 rows of Appendix Table D.1 at three decimal places. The portfolio-adjustment-cost
+mean remains outside its reported interval under that same route. Exact table arithmetic therefore
+establishes access to the printed summaries; it does not establish that the captured draws adequately
+represent a stationary posterior.
+    Both facts must remain visible. The shape difference means the released array is not literally
+the complete sampler described in the appendix: it has 500 fewer retained draws per chain and one
+fewer chain. The exact table matches mean that this array, after the documented summarization,
+is nevertheless the object from which the compared printed entries can be recovered. It would be
+wrong to erase the shape discrepancy because the tables match, and equally wrong to deny the
+successful table reproduction because the dimensions differ. The missing link is evidence explaining
+the trimming, chain removal, or export step and showing that it preserves the posterior summaries
+relevant to the scientific claims.
+CHAPTER 21. WHAT DO THE COMPUTED RESULTS ACTUALLY TEACH US?                                       374
+
+A faithful plot can still receive a narrower object
+The figure results are likewise positive but specific. Figure 1 has a local data-and-plotting recon-
+struction. Figures 2–3 reproduce the six-panel public counterfactual and inherit both its successful
+headline replay and its lower-bound limitation. Figures 4–5 reproduce the author-style draw routes,
+not pixel identity or an independent Dynare impulse-response experiment. A graph can faithfully
+draw the object it receives; it cannot determine whether that object came from the structural
+experiment named in the caption.
+    This is the scientific ordering of the evidence:
+
+   1. table reproduction shows that stored draws map to printed summaries;
+
+   2. figure reproduction shows that declared data or draws map to the published visual construction;
+
+   3. stored-path replay shows that the released object contains the headline magnitudes;
+
+   4. cross-software likelihood agreement shows that two programs score the same declared restricted
+      model at tested points; and
+
+   5. structural regeneration would require a closed model, posterior, initial state, shocks, and an
+      accepted lower-bound solution to reproduce the same economic path.
+
+The first four are substantial results. None silently supplies the fifth.
+
+21.11.8     Appendices I–L remain four different reconstruction problems
+The absence of variant-specific model, posterior, and output objects does not end the scientific task,
+but it changes exact replication into explicit reconstruction.
+
+Appendix I: endogenous QE
+A finite source-near candidate and linear no-QE and decomposition comparisons exist. The
+recoverable likelihood favors a capital-purchase shock scale above the printed Table I.3 interval.
+This is a source-surface tension, not proof of paper error. The same-variant posterior and output,
+or an official shock-unit transformation, would decide whether normalization explains it.
+
+Appendix J: the pre-crisis endpoint
+The prose and table captions imply different final dates. The 2008Q2 endpoint follows the captions
+and gives the stronger table-style local objective; 2008Q3 follows the prose and is the cleaner
+covariance candidate. Changing the endpoint changes the observations and policy states entering
+the likelihood. The report therefore retains both until a same-endpoint author object or correction
+selects one.
+
+Appendix K: an executable route with a live ridge
+After the stale search predicate was repaired, a finite extended-sample candidate exists. Its
+persistence and central-bank-liquidity directions remain weakly identified. Linear official-mask
+comparisons are available; same-object nonlinear figures and a stable posterior are not. A ridge-
+aware posterior-functional analysis tied to the appendix outputs, or the same-variant author objects,
+would reopen the stronger result.
+CHAPTER 21. WHAT DO THE COMPUTED RESULTS ACTUALLY TEACH US?                                       375
+
+Appendix L: missing economic relations
+The borrowing-household extension has a finite local approximation, but the public sources do
+not uniquely define the private-loan scale, patient/borrower aggregation in observations, the debt-
+stabilization rule, or the BAA/private-loan measurement and covariance map. These are transition
+and observation equations, not missing decoration. A finite approximation cannot be promoted to
+the published posterior or counterfactual until those relations are supplied.
+    Earlier candidate specifications remain useful for explaining how these questions were discovered.
+
+Current and superseded candidate specifications must not exchange results
+
+Which evidence belongs to which candidate version?
+
+                                                   declared can-
+                                                   didate model
+
+
+
+
+                                                                                     permitted
+                  calculation                        evidence
+                                                                                     conclusion
+
+
+
+Visual. file-format similarity does not move evidence between different economies.
+
+     The current restricted comparison is the active-liquidity, paper-consistent candidate used for the
+reported pydsge–Dynare likelihood checks. Earlier D246, limited-B16, and related specifications
+record scientifically useful attempts: they reveal which equations were available, which closures
+failed, and why later branches were constructed. They are not earlier draws from the same model.
+They differ in equations, parameters, observations, liquidity treatment, or lower-bound solution
+rules.
+     Consequently, a likelihood from a superseded branch cannot support the current candidate’s
+fit, and a counterfactual from the current candidate cannot repair a missing equation in the older
+branch. Every numerical result belongs to the specification that produced it. The detailed record
+preserves superseded branches so a reader can follow the reconstruction history, but the final QE
+interpretation uses only results whose model identity is stated locally. A future candidate can
+replace the current one only by repeating the same-model alignment and scientific tests; a newer
+filename alone does not inherit the evidence.
+
+
+21.12        The Complete Diagnosis, Returned to the Purchase
+The findings now form one causal explanation rather than a collection of warnings. The C.75 sign
+and timing determine how future bank funds are valued. The C.77 asset base determines how
+those funds are replenished. Liquidity units and continuation values determine current capacity
+and retained cash flow. The C.79 convention determines the payoff on another balance-sheet asset.
+The investment normalization and capital clock determine how a lower required return becomes
+productive capacity. Wage, policy-rate, flexible- output, and observation relations determine how
+that economy reaches inflation, consumption, and the data. The numerical findings then tell us
+which of these objects were matched, replayed, weakly identified, or not exactly solved.
+   Two conclusions follow without contradiction. First, the constrained-bank QE mechanism is
+coherent. It can explain why a purchase lowers a required spread, raises investment, lowers marginal
+

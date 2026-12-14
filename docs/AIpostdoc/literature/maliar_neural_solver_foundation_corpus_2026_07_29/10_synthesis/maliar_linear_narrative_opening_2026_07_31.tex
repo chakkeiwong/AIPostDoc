@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{natbib}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{1B2528}
+\definecolor{petrol}{HTML}{155D67}
+\definecolor{ochre}{HTML}{B75D32}
+\definecolor{paperblue}{HTML}{EAF2F1}
+\definecolor{warm}{HTML}{F7F0E4}
+\definecolor{muted}{HTML}{536368}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=petrol,
+  citecolor=petrol,
+  urlcolor=ochre,
+  pdftitle={From One Saving Decision to a Neural Solver},
+  pdfauthor={AI Junior PI literature-survey study}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.58em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\given}{\,\middle|\,}
+
+\title{\vspace{-2.5em}
+  {\color{petrol}\bfseries\LARGE From One Saving Decision to a Neural Solver}\par
+  \vspace{0.45em}
+  {\large Perturbation, residual learning, and the method of Maliar, Maliar, and Winant}}
+\author{A critical literature survey}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A household deciding how much to consume today poses nearly every numerical
+question that later reappears in a large dynamic economic model. The answer is
+a function rather than a number; tomorrow's choice enters today's optimality
+condition; uncertainty requires integration; and a borrowing limit changes an
+equality into a regime-dependent inequality. This opening follows that one
+decision from its economic statement to a local perturbation solution. It
+explains what first and second order contain, why a higher-order polynomial can
+misbehave when simulated recursively, and why pruning repairs the recursion but
+not the local nature of the approximation. The borrowing limit then brings the
+central difficulty into view: a Taylor expansion is most informative where the
+policy is smooth, while the economically important state may be a kink or an
+off-center transition. That tension motivates a precise role for neural
+methods---learning an equilibrium correction to trustworthy local information,
+and learning without that information where it is unavailable. It does not
+resolve the tension by itself; it tells us what the surrounding literature must
+answer.
+\end{abstract}
+
+\section{The decision that keeps returning}
+
+At the beginning of period $t$, a household knows two numbers. Its cash on hand
+is $w_t$, and $y_t$ records its current income state. It chooses consumption
+$c_t$. Whatever it does not consume becomes saving, earns the gross return
+$R$, and is joined by current income when next period's cash is formed. The
+consumption--saving example in \citet{maliar2021deep} writes the problem as
+\begin{align}
+  \max_{\{c_t\}_{t\geq 0}}\quad
+    &\E_0\sum_{t=0}^{\infty}\beta^t u(c_t),
+      \label{eq:opening-objective}\\
+  w_{t+1} &= R(w_t-c_t)+\exp(y_t),
+      \label{eq:opening-cash}\\
+  y_{t+1} &= \rho y_t+\sigma\varepsilon_{t+1},
+  \qquad \varepsilon_{t+1}\sim N(0,1),
+      \label{eq:opening-income}\\
+  0 &< c_t\leq w_t.
+      \label{eq:opening-feasible}
+\end{align}
+Here $0<\beta<1$ discounts future utility, $|\rho|<1$ makes the income state
+persistent but stationary, and $\sigma$ scales the income innovation. The
+upper bound in \eqref{eq:opening-feasible} rules out borrowing: the household
+cannot consume cash it does not have.
+
+The order of events matters. Income indexed by $y_t$ joins saving when
+$w_{t+1}$ is formed; only then does the new innovation move the income state to
+$y_{t+1}$. Figure~\ref{fig:opening-timing} keeps that timing visible.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=9mm and 8mm,
+  stage/.style={draw=petrol,rounded corners=2pt,fill=paperblue,
+    text width=27mm,minimum height=12mm,align=center,font=\small},
+  choice/.style={stage,draw=ochre,fill=warm},
+  arrow/.style={-{Latex[length=2.1mm]},thick,draw=muted}]
+\node[stage] (observe) {observe\\$(w_t,y_t)$};
+\node[choice,right=of observe] (choose) {choose\\$0<c_t\leq w_t$};
+\node[stage,right=of choose] (cash) {form cash\\$R(w_t-c_t)+e^{y_t}$};
+\node[stage,right=of cash] (shock) {draw income\\innovation};
+\node[stage,below=of cash] (next) {arrive at\\$(w_{t+1},y_{t+1})$};
+\draw[arrow] (observe)--(choose);
+\draw[arrow] (choose)--(cash);
+\draw[arrow] (cash)--(shock);
+\draw[arrow] (shock)|-(next);
+\draw[arrow] (next)-|(observe);
+\end{tikzpicture}
+\caption{The household repeats the same choice after the state changes. The
+solution must therefore prescribe consumption before tomorrow's innovation is
+known, for every state that may be reached.}
+\label{fig:opening-timing}
+\end{figure}
+
+If the household faced this decision once, ordinary calculus would deliver one
+number. Repetition changes the object. The solution is a stationary policy
+\begin{equation}
+  c_t=g(w_t,y_t),
+  \label{eq:opening-policy}
+\end{equation}
+a rule assigning consumption to every relevant pair of cash and income. A
+hundred state variables would make the rule harder to represent, but the basic
+difficulty is already present with two: today's answer determines tomorrow's
+state, where the same unknown rule must be evaluated again.
+
+\subsection{The borrowing limit creates two economic regimes}
+
+First suppose the household saves strictly, so $w_t-c_t>0$. Giving up one unit
+of consumption costs $u'(c_t)$ units of current marginal utility. The saved
+unit returns $R$ units of cash tomorrow. At an interior optimum the two sides
+balance:
+\begin{equation}
+  u'\!\left(g(w_t,y_t)\right)
+  =\beta R\,
+   \E_t\!\left[
+      u'\!\left(g(w_{t+1},y_{t+1})\right)
+    \right].
+  \label{eq:opening-euler}
+\end{equation}
+Equation~\eqref{eq:opening-euler} is already a functional fixed point. The
+unknown policy appears on the left at today's state and on the right at
+tomorrow's random state. Evaluating the right-hand side also requires an
+integral over the income innovation.
+
+The equality changes when the household would like to borrow. Define saving
+and the Euler gap by
+\begin{equation}
+  A_t=w_t-c_t,
+  \qquad
+  H_t=u'(c_t)-\beta R\E_t[u'(c_{t+1})].
+  \label{eq:opening-slack-gap}
+\end{equation}
+The complete first-order conditions are
+\begin{equation}
+  A_t\geq 0,
+  \qquad H_t\geq 0,
+  \qquad A_tH_t=0.
+  \label{eq:opening-complementarity}
+\end{equation}
+When the household saves, $A_t>0$ forces $H_t=0$ and recovers the Euler
+equality. When it consumes all cash, $A_t=0$ permits $H_t>0$: current marginal
+utility is high enough that the household would consume still more if borrowing
+were allowed. The policy therefore joins an interior saving region to a
+borrowing-constrained region. Its change of regime is an economic feature, not
+noise for a smoother approximating function to average away.
+
+Three tasks now stand between the model and a numerical answer. We need a way
+to represent $g$, a way to integrate the expectation in
+\eqref{eq:opening-euler}, and a way to preserve the regime logic in
+\eqref{eq:opening-complementarity}. Perturbation gives an unusually disciplined
+answer to the first task near a smooth reference economy. To see that answer
+cleanly, we temporarily move the borrowing limit out of the way.
+
+\section{A smooth laboratory for the same saving choice}
+
+The constant-return household in \eqref{eq:opening-cash} was chosen by Maliar,
+Maliar, and Winant to study stochastic learning with a borrowing limit. It is
+not an ideal first model for teaching perturbation: the economically important
+boundary is nonsmooth, and under their calibration the deterministic economy
+does not supply the interior steady state used by the standard construction.
+
+We therefore make one controlled change while keeping the same choice. Let
+saved capital produce output with diminishing returns. The household observes
+capital $k_t$ and productivity $z_t$, consumes $c_t$, and carries $k_{t+1}$
+into the next period:
+\begin{align}
+  k_{t+1}
+    &=e^{z_t}k_t^{\alpha}+(1-\delta)k_t-c_t,
+      \label{eq:opening-growth-resource}\\
+  z_{t+1}
+    &=\rho z_t+\sigma\varepsilon_{t+1},
+      \qquad \varepsilon_{t+1}\sim N(0,1).
+      \label{eq:opening-growth-shock}
+\end{align}
+We use log utility and parameters $0<\alpha,\beta<1$ and $0<\delta<1$. This is
+the familiar stochastic growth laboratory behind much of the perturbation
+literature. Diminishing returns pin down an interior deterministic steady state,
+which lets us isolate the local approximation before returning to the kink.
+
+Set the shock scale to zero and productivity to its steady value $z=0$. At a
+constant allocation, the Euler equation and resource constraint become
+\begin{align}
+  1&=\beta\left(\alpha\bar k^{\alpha-1}+1-\delta\right),
+      \label{eq:opening-steady-euler}\\
+  \bar c&=\bar k^{\alpha}-\delta\bar k.
+      \label{eq:opening-steady-resource}
+\end{align}
+The first equation chooses the capital stock whose net marginal return exactly
+offsets impatience. The second assigns steady output between replacement
+investment and consumption. Together they give a point $(\bar k,0,\bar c)$ at
+which the nonlinear economy is at rest.
+
+That point is useful because nearby policies can be learned from derivatives.
+Let $x=(k,z)$ collect the two states, $\bar x=(\bar k,0)$, and
+$\widehat x=x-\bar x$. Write the consumption policy as $c=g(x,\sigma)$, where
+$\sigma$ now serves two roles: it is the calibrated shock scale in the model,
+and it lets us move continuously from the deterministic economy at $\sigma=0$
+to the stochastic economy of interest. Substituting the policy and transition
+law into the Euler equation gives an identity
+\begin{equation}
+  \mathcal R(x,\sigma;g)=0.
+  \label{eq:opening-policy-residual}
+\end{equation}
+Rather than solving this identity on a grid, perturbation differentiates it at
+$(\bar x,0)$. The derivative equations determine the slope, curvature, and
+volatility corrections of $g$ around the steady state
+\citep{schmittgrohe2004second}.
+
+\section{What first and second order remember}
+
+At first order the consumption rule is
+\begin{equation}
+  g^{(1)}(x,\sigma)
+  =\bar c+g_x\widehat x+g_\sigma\sigma.
+  \label{eq:opening-first-order}
+\end{equation}
+The row vector $g_x$ contains the response of consumption to capital and to a
+realized productivity state. Under the regularity and uniqueness conditions of
+the standard Schmitt--Groh\'e--Uribe construction, differentiating with respect
+to shock scale gives a homogeneous system, so
+\begin{equation}
+  g_\sigma=0.
+  \label{eq:opening-certainty-equivalence}
+\end{equation}
+This is certainty equivalence in its precise perturbation sense. A realized
+productivity state still moves consumption through $g_x\widehat x$. What first
+order omits is the shift in the policy caused by the variance of future shocks.
+The linear rule reacts to uncertainty after shocks enter the state, but its
+constant is the deterministic one.
+
+Second order supplies the missing curvature and the leading volatility shift:
+\begin{equation}
+  g^{(2)}(x,\sigma)
+  =\bar c+g_x\widehat x
+   +\frac12\widehat x^{\mathsf T}G_{xx}\widehat x
+   +\frac12 g_{\sigma\sigma}\sigma^2.
+  \label{eq:opening-second-order}
+\end{equation}
+The matrix $G_{xx}$ records how the slope changes across states. The final term
+moves consumption even at $x=\bar x$ because agents anticipate risk. In the
+standard second-order construction, the stochastic and deterministic economies
+share the state slopes and curvatures; uncertainty enters through this
+constant correction. That is why second order is the first perturbation order
+that can represent precautionary displacement and second-order welfare effects.
+
+A small calculation makes the distinction concrete. Suppose the relevant
+state deviation is $d=0.2$, the local slope is $0.4$, and the curvature is
+$-0.3$. Starting from $\bar c=1$, first order gives $1+0.4(0.2)=1.08$.
+Ignoring the volatility term for the moment, second order subtracts
+$\tfrac12(0.3)(0.2)^2=0.006$, giving $1.074$. The difference is small because
+the state is close to the center. The same quadratic term grows with $d^2$;
+that growth is useful while it tracks genuine curvature and dangerous when the
+state has left the neighborhood described by the derivatives.
+
+\subsection{More derivatives do not automatically buy more territory}
+
+The distinction between local detail and state-space coverage is easiest to
+see without economic notation. Consider the positive function
+\begin{equation}
+  q(d)=\sqrt{1+d},\qquad d>-1.
+  \label{eq:opening-sqrt}
+\end{equation}
+Its second-order Taylor polynomial at $d=0$ is
+\begin{equation}
+  T_2(d)=1+\frac12d-\frac18d^2.
+  \label{eq:opening-sqrt-taylor}
+\end{equation}
+Near zero, $T_2$ captures the level, slope, and curvature of $q$. At $d=6$,
+however, $q(6)=\sqrt 7\approx2.65$ while $T_2(6)=-0.5$. The polynomial has not
+forgotten any of the derivatives it was asked to match. It has simply been
+asked to speak far beyond the point that supplied them.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1.05cm]
+  \draw[-{Latex[length=2mm]},thick] (-0.55,0)--(7.15,0)
+    node[below] {$d$: distance from the expansion point};
+  \draw[-{Latex[length=2mm]},thick] (0,-0.75)--(0,3.1)
+    node[above] {policy level};
+  \draw[very thick,petrol]
+    plot[smooth] coordinates {(-0.4,0.77) (0,1) (1,1.41) (2,1.73)
+      (3,2) (4,2.24) (5,2.45) (6,2.65)};
+  \draw[very thick,ochre,dashed]
+    plot[smooth] coordinates {(-0.4,0.78) (0,1) (1,1.38) (2,1.5)
+      (3,1.38) (4,1) (5,0.38) (6,-0.5)};
+  \fill[ink] (0,1) circle (1.7pt);
+  \draw[muted,dotted] (0,1)--(0,0);
+  \node[petrol,anchor=west] at (4.7,2.6) {$q(d)$};
+  \node[ochre,anchor=west] at (4.7,0.78) {$T_2(d)$};
+  \node[muted,align=left,anchor=west,font=\small] at (0.25,2.72)
+    {same level, slope, and curvature\\at the expansion point};
+\end{tikzpicture}
+\caption{A Taylor polynomial can be locally exact to its retained order and
+economically impossible farther away. Higher order adds local derivative
+conditions; it is not, by itself, a measure of domain coverage.}
+\label{fig:opening-local-geometry}
+\end{figure}
+
+For a smooth policy, additional perturbation orders continue the same logic.
+Once lower-order coefficients are known, the next coefficients solve linear
+systems whose forcing terms use lower-order derivatives of the equilibrium
+conditions. Third order allows risk to alter slopes and represents conditional
+skewness; still higher orders add further local interactions
+\citep{schmittgrohe2004second,levintal2017fifth}. Whether those terms improve an
+economic calculation depends on the state region, the variables in which the
+expansion is taken, and the behavior of the truncated policy when it is fed
+back into the model.
+
+\section{Why a correct quadratic can generate an incorrect simulation}
+
+Local approximation error is not the only problem. A truncated policy can also
+be evaluated recursively in a way that recreates terms the derivation
+discarded. Take the scalar second-order transition
+\begin{equation}
+  \widehat x_{t+1}
+   =a\widehat x_t+b\widehat x_t^2+\sigma\varepsilon_{t+1}.
+  \label{eq:opening-naive-quadratic}
+\end{equation}
+The coefficient $b$ belongs to the second-order approximation. If the whole
+right-hand side is squared when the rule is used next period, the recursion
+creates cubic and quartic products, including terms proportional to
+$ab\widehat x_t^3$ and $b^2\widehat x_t^4$. No second-order derivative system
+determined those products. Repeating the substitution can let them dominate a
+long path, even when $|a|<1$ makes the linearized system stable.
+
+Pruning keeps the perturbation orders separate. Write
+$\widehat x_t=x_t^{[1]}+x_t^{[2]}$, where the brackets label first- and
+second-order contributions. A pruned second-order recursion has the schematic
+form
+\begin{align}
+  x_{t+1}^{[1]}
+    &=a x_t^{[1]}+\sigma\varepsilon_{t+1},
+      \label{eq:opening-pruned-first}\\
+  x_{t+1}^{[2]}
+    &=a x_t^{[2]}+b\bigl(x_t^{[1]}\bigr)^2+c\sigma^2.
+      \label{eq:opening-pruned-second}
+\end{align}
+The quadratic forcing sees the first-order state, not the full second-order
+sum. Consequently, the recursion retains the orders that were actually solved.
+\citet{kim2008second} develop this construction for second-order accurate
+solutions, and \citet{andreasen2018pruned} generalize the pruned state space and
+study its stability and moments at higher orders.
+
+Pruning therefore answers a precise question: how should a finite perturbation
+series be propagated through time without manufacturing higher-order products?
+It does not change the local derivatives in
+\eqref{eq:opening-second-order}. If the quadratic policy bends the wrong way far
+from $\bar x$, pruning can carry that wrong bend along a stable path. Stability
+of the simulated approximation and accuracy of the economic equilibrium are
+different properties.
+
+\section{The borrowing limit returns}
+
+We can now return to the household in
+\eqref{eq:opening-objective}--\eqref{eq:opening-feasible}. In its saving region,
+the policy may be smooth enough for a local expansion. At the borrowing limit,
+consumption equals cash, $g(w,y)=w$, and the Euler equality gives way to the
+inequality in \eqref{eq:opening-complementarity}. A single smooth Taylor series
+cannot reproduce the change of derivative at the point where the regime
+switches.
+
+Figure~\ref{fig:opening-kink} shows the resulting geometry. The straight
+45-degree boundary is not a statistical outlier. It is the household's feasible
+set. A local approximation centered inside the saving region may fit the
+interior policy closely and still cross above that boundary when cash is low.
+Adding more derivatives at the same interior point cannot create the missing
+kink.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=1.22cm]
+  \draw[-{Latex[length=2mm]},thick] (0,0)--(6.25,0)
+    node[below] {cash on hand $w$};
+  \draw[-{Latex[length=2mm]},thick] (0,0)--(0,5.55)
+    node[above] {consumption $c$};
+  \draw[muted,dotted,thick] (0,0)--(5.45,5.45);
+  \node[muted,rotate=45,anchor=south,font=\small] at (4.05,4.05)
+    {feasibility boundary $c=w$};
+  \draw[very thick,petrol]
+    plot[smooth] coordinates {(0.3,0.3) (0.7,0.7) (1.1,1.1)
+      (1.45,1.42) (2.0,1.72) (3.0,2.15) (4.0,2.48) (5.2,2.8)};
+  \draw[very thick,ochre,dashed]
+    plot[smooth] coordinates {(0.25,1.05) (0.8,1.22) (1.4,1.43)
+      (2.0,1.7) (3.0,2.15) (4.0,2.63) (5.2,3.24)};
+  \fill[ink] (3,2.15) circle (1.9pt);
+  \node[ink,anchor=south west,font=\small] at (3.05,2.15)
+    {expansion point};
+  \node[petrol,anchor=west] at (4.65,2.64) {policy};
+  \node[ochre,anchor=west] at (4.3,3.25) {local Taylor rule};
+  \draw[<->,thick,muted] (0.35,0.16)--(1.05,0.16);
+  \node[muted,anchor=north,font=\small] at (0.7,0.08)
+    {binding region};
+\end{tikzpicture}
+\caption{The local rule is informative near its interior center but violates
+the borrowing limit at low cash. The regime boundary changes the mathematical
+problem; it is not repaired by a quieter simulation of the same polynomial.}
+\label{fig:opening-kink}
+\end{figure}
+
+The perturbation literature responds to this broader local problem in several
+different ways. A change of variables can make positivity or curvature easier
+to represent \citep{fernandezvillaverde2006change}. A risky steady state can
+move the center toward decisions shaped by uncertainty
+\citep{coeurdacier2011risky}. A deterministic transition path can replace one
+fixed center by a moving sequence of centers \citep{ajevskis2017semiglobal}.
+OccBin solves separate linear models in the slack and binding regimes and
+searches for a regime sequence consistent with the inequalities
+\citep{guerrieri2015occbin}. Taylor projection recomputes a local residual
+solution at a chosen smooth state rather than only at a steady state
+\citep{levintal2018taylor}. These methods enlarge useful coverage by changing
+coordinates, centers, paths, or regimes. None reduces to the instruction
+``raise the Taylor order.''
+
+\section{What, then, should a neural network learn?}
+
+The geometry above gives a neural method a more specific job than ``replace
+perturbation.'' Let $P(s)$ denote a local perturbation policy at state
+$s=(w,y)$ or at the analogous state of a larger model. Where its center,
+smoothness assumptions, determinacy conditions, and fresh equilibrium errors
+support its use, write the policy as
+\begin{equation}
+  g_\theta(s)=P(s)+\Delta_\theta(s).
+  \label{eq:opening-neural-correction}
+\end{equation}
+The perturbation term supplies a level, slope, curvature, and risk correction
+that already obey differentiated equilibrium conditions at its center. The
+network learns the remaining correction $\Delta_\theta$ by substituting
+$g_\theta$ into the original Euler and regime conditions. Near the center this
+may be an easier learning problem than recovering the whole policy from an
+arbitrary initial function.
+
+The borrowing region also shows why $P$ cannot be imposed everywhere. If it
+violates feasibility, crosses a regime boundary incorrectly, or has large
+fresh residuals, a network trained to imitate it inherits the error. The useful
+design question is therefore not whether perturbation or neural networks are
+``global.'' It is where local derivative information remains trustworthy, how
+to detect that region without asking the network to certify its own teacher,
+and how to learn when no local description is admissible.
+
+Maliar, Maliar, and Winant enter at exactly this point. They show how lifetime
+reward, Euler and Kuhn--Tucker conditions, and Bellman relations can become
+stochastic objectives for a neural policy \citep{maliar2021deep}. Their
+All-in-One construction also gives a special two-draw identity for the square
+of a conditional mean, addressing the integration nested inside an Euler loss.
+But the household has taught us what must be asked of that construction. Which
+states train the policy? How is the borrowing regime represented? When does a
+small stochastic objective imply a small economic residual? And can several
+local perturbation descriptions improve training without spreading their
+mistakes?
+
+Those questions provide the order for the rest of the survey. We first need to
+reconstruct the Maliar objectives on the household just studied. We can then
+compare projection, simulation, perturbation, and neural methods according to
+the part of this one decision each method actually changes: the approximated
+function, the states on which it is learned, the expectation calculation, the
+regime condition, or the independent accuracy test.
+
+\bibliographystyle{plainnat}
+\bibliography{maliar_method_literature_survey_references_2026_07_30}
+
+\end{document}

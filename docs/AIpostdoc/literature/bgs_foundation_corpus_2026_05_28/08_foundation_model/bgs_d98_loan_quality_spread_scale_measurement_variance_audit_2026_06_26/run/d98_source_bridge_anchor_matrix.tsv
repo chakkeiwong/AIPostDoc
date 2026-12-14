@@ -1,0 +1,46 @@
+source	line	role	matched_terms	text
+source_yaml	9	spread_definition	excessreturnkb,lamb_k	variables: [excessreturnkb, wh, dy, dc, di, dw, rd, mu, kh, bh, kb, bb, nu_n, rr, w, mc, cap, mpk, r, rn, keff, q, c, c_h2m, c_r, i, y, l, l_h2m, l_r, Pi, k, z, u, g, eps_p, eps_w, eps_r, eps_i, rk, eps_qe_b, eps_qe_b_GDP, eps_qe_k, eps_qe_k_GDP, rb, n, nn, nu_k, nu_b, b, omeg, qb,  excess_return_k, excess_return_b, lev, cbl, qe_all, wf, lf, lf_h2m, lf_r, keff_f, mpkf, capf, i_f, qf, rkf, yf, kf, cf, cf_h2m, cf_r, rrf, y_gap, lamb_k]
+source_yaml	52	other	lamb_k	~ mu = LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k)
+source_yaml	54	other	lamb_k	~ nu_b = nu_k - lamb_k
+source_yaml	56	other	lamb_k	~ (LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb + bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n +n) + (lamb_cbl+NU_CBL)*cbl
+source_yaml	113	spread_definition	excessreturnkb	~ excessreturnkb = rk(+1)-rb(+1)
+source_yaml	130	loan_quality_shock_process	lamb_k,rho_lk,e_lk,10*e_lk	~ lamb_k       = rho_lk*lamb_k(-1) + 10*e_lk
+source_yaml	157	gzspread_measurement	GZSpread,excessreturnkb,mean_spread	GZSpread  : mean_spread + excessreturnkb
+source_yaml	171	calibration_or_prior	mean_spread	RK      : RB + mean_spread/100 # real rate on capital assets/loans (motivated by AAA10T-spread and 10Y-2YTreasury spread)
+source_yaml	236	calibration_or_prior	mean_spread	mean_spread : 0.5739 # GZspread average: 1998Q1-2007Q4
+source_yaml	273	calibration_or_prior	rho_lk	rho_lk  : 0.9  #for low values: supply shock; for high values demand shock (for high values: y,i,pi fall, c briefly increases before falling)
+source_yaml	291	calibration_or_prior	sig_lk	sig_lk  : 0.5
+source_yaml	304	calibration_or_prior	sig_lk,e_lk	e_lk   : sig_lk
+source_yaml	342	calibration_or_prior	rho_lk	rho_lk  : [beta,0.5,0.20]
+source_yaml	361	calibration_or_prior	sig_lk	sig_lk   : [inv_gamma,0.1,.25]
+source_yaml	373	calibration_or_prior	mean_spread	mean_spread      : [normal,0.5,0.1]
+d90_dynare_bridge	73	other	GZSpread	GDP Cons Inv Lab Infl Wage FFR CB_Bonds_10Y CBL CB_Loans GZSpread
+d90_dynare_bridge	74	other	excessreturnkb	excessreturnkb wh dy dc di dw rd mu kh bh kb bb nu_n rr w mc cap mpk r rn
+d90_dynare_bridge	78	other	lamb_k	capf i_f qf rkf yf kf cf cf_h2m cf_r rrf y_gap lamb_k;
+d90_dynare_bridge	81	other	e_lk	e_z e_u e_g e_i e_r e_p e_w e_lk e_qe_b e_qe_k e_cbl;
+d90_dynare_bridge	89	calibration_or_prior	mean_spread	LEV mean_spread mean_term_spread trend mean_l mean_Pi lamda pac L tpr_beta
+d90_dynare_bridge	92	calibration_or_prior	rho_lk	rho_w rho_lk rho_cbl rootb1 rootb2 rootk1 rootk2 mu_w mu_p rho_gz sig_z
+d90_dynare_bridge	93	calibration_or_prior	sig_lk	sig_u sig_g sig_i sig_r sig_p sig_w sig_lk sig_qe_b sig_cbl sig_qe_k;
+d90_dynare_bridge	109	calibration_or_prior	mean_spread	mean_spread = 0.5739; // D59 Node 006 isolated source-fixed value
+d90_dynare_bridge	143	calibration_or_prior	rho_lk	rho_lk = 0.9;
+d90_dynare_bridge	159	calibration_or_prior	sig_lk	sig_lk = 0.5;
+d90_dynare_bridge	178	calibration_or_prior	mean_spread	RK = RB + mean_spread/100;
+d90_dynare_bridge	240	calibration_or_prior	mean_spread	#DYN_RK = DYN_RB + mean_spread/100;
+d90_dynare_bridge	361	other	lamb_k	mu = DYN_LAMB_K/(DYN_LAMB_K-DYN_NU_K)*(nu_k-lamb_k);
+d90_dynare_bridge	364	other	lamb_k	nu_b = nu_k - lamb_k;
+d90_dynare_bridge	367	other	lamb_k	(DYN_LAMB_K-DYN_NU_K)*DYN_KB_Y*(q+kb) - DYN_KB_Y*nu_k*DYN_NU_K + DYN_KB_Y*DYN_LAMB_K*lamb_k
+d90_dynare_bridge	464	spread_definition	excessreturnkb	excessreturnkb = rk(+1)-rb(+1);
+d90_dynare_bridge	503	loan_quality_shock_process	lamb_k,rho_lk,e_lk,10*e_lk	lamb_k = rho_lk*lamb_k(-1) + 10*e_lk;
+d90_dynare_bridge	567	other	GZSpread	[name='D56A measurement GZSpread']
+d90_dynare_bridge	568	gzspread_measurement	GZSpread,excessreturnkb,mean_spread	GZSpread = mean_spread + excessreturnkb;
+d90_dynare_bridge	585	gzspread_measurement	GZSpread,excessreturnkb,mean_spread	//   GZSpread = mean_spread + excessreturnkb
+d90_dynare_bridge	590	other	excessreturnkb	excessreturnkb = 0;
+d90_dynare_bridge	664	other	lamb_k	lamb_k = 0;
+d90_dynare_bridge	672	other	e_lk	e_lk = 0;
+d90_dynare_bridge	696	other	e_lk	var e_lk;
+d90_dynare_bridge	697	calibration_or_prior	sig_lk	stderr sig_lk;
+d90_dynare_bridge	726	variance_or_shock_stderr	GZSpread	var GZSpread;
+d90_dynare_bridge	745	variance_or_shock_stderr	e_lk	stderr e_lk,0.1,0.0001,100,INV_GAMMA_PDF,0.1,.25;
+d90_dynare_bridge	773	calibration_or_prior	rho_lk	rho_lk,0.5,0.01,0.999,BETA_PDF,0.5,0.20;
+d90_dynare_bridge	790	calibration_or_prior	mean_spread	// D59 Node 006 isolated source-fixed row: removed from estimated_params: mean_spread,0.5,-2,2,NORMAL_PDF,0.5,0.1;
+d90_dynare_bridge	796	other	GZSpread	varobs GDP Cons Inv Lab Infl Wage FFR CB_Bonds_10Y CBL CB_Loans GZSpread;

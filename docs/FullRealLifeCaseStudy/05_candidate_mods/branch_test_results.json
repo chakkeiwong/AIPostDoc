@@ -1,0 +1,149 @@
+{
+  "schema_version": "bgs_branch_test_results.v1",
+  "created_at": "2026-05-15T09:48:45+08:00",
+  "iteration": 1,
+  "policy": "Diagnostic branches are test instruments, not corrected models.",
+  "scope": {
+    "writes_only_under": "/tmp/dynaremcp_bgs_real_test",
+    "external_downloads": false,
+    "external_code_execution": false,
+    "dynare_run": false,
+    "pydsge_run": false,
+    "tfp_run": false,
+    "repo_modified": false
+  },
+  "summary": {
+    "branches_considered": 3,
+    "diagnostic_mods_generated": 0,
+    "branches_survived": 1,
+    "branches_blocked": 1,
+    "branches_pruned": 1,
+    "iteration_decision": "loop_back_to_phase4"
+  },
+  "new_evidence": [
+    {
+      "problem_id": "bgs-problem-0003",
+      "evidence": "YAML line 35 `~ pac*BH*bh = (RB/R)*(rb(+1)-rd)` is a candidate counterpart to paper C.56.",
+      "interpretation": "Downgrade the blocker from no YAML counterpart to candidate counterpart found, mapping needs validation.",
+      "claim_limit": "This does not resolve C.56 or certify the YAML implementation."
+    }
+  ],
+  "branches": [
+    {
+      "branch_id": "bgs-branch-iter01-a",
+      "status": "branch_survived",
+      "diagnostic_mod": {
+        "created": false,
+        "blocked_reason": "OBC/ZLB semantics and C.76 primitive derivation remain unresolved."
+      },
+      "diagnostics": [
+        {
+          "id": "B1-T1",
+          "type": "static_witness_coverage",
+          "result": "pass",
+          "evidence": "YAML witnesses exist for C.56 analogue, C.76, C.80 rn, and constraint block."
+        },
+        {
+          "id": "B1-T2",
+          "type": "closure",
+          "result": "blocked",
+          "evidence": "OBC semantics and C.76 primitive derivation unresolved."
+        },
+        {
+          "id": "B1-T3",
+          "type": "diagnostic_mod_readiness",
+          "result": "blocked",
+          "evidence": "Would require hidden OBC and banking closures."
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 3,
+        "witness_consistency": 4,
+        "closure_without_invention": 1,
+        "diagnostic_success": 1,
+        "minimal_assumptions": 2,
+        "economic_plausibility": 3,
+        "tfp_portability": 1
+      },
+      "next_actions": [
+        "Derive C.80 complementarity/OBC representation.",
+        "Derive C.76 banker net-worth law.",
+        "Map C.56 to YAML line 35."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter01-b",
+      "status": "branch_blocked",
+      "diagnostic_mod": {
+        "created": false,
+        "blocked_reason": "Literal paper world requires primitive derivations and reviewed transcription before closure."
+      },
+      "diagnostics": [
+        {
+          "id": "B2-T1",
+          "type": "static_witness_coverage",
+          "result": "pass",
+          "evidence": "Paper witnesses exist for C.56, C.76, and C.80."
+        },
+        {
+          "id": "B2-T2",
+          "type": "closure",
+          "result": "blocked",
+          "evidence": "Requires primitive derivations and reviewed transcription before closure."
+        },
+        {
+          "id": "B2-T3",
+          "type": "diagnostic_mod_readiness",
+          "result": "blocked",
+          "evidence": "Would require hidden complementarity and banking closures."
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 2,
+        "witness_consistency": 3,
+        "closure_without_invention": 0,
+        "diagnostic_success": 0,
+        "minimal_assumptions": 1,
+        "economic_plausibility": 3,
+        "tfp_portability": 0
+      },
+      "next_actions": [
+        "Review and derive C.80 max/ZLB complementarity.",
+        "Review and derive C.76.",
+        "Derive C.56 household government-bond FOC."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter01-c",
+      "status": "branch_pruned",
+      "diagnostic_mod": {
+        "created": false,
+        "blocked_reason": "Reduced subset no longer tests the BGS/QE banking mechanism."
+      },
+      "diagnostics": [
+        {
+          "id": "B3-T1",
+          "type": "research_salvage_relevance",
+          "result": "fail",
+          "evidence": "Excluding OBC, banking net worth, and bond condition removes the QE/banking mechanism under evaluation."
+        },
+        {
+          "id": "B3-T2",
+          "type": "diagnostic_mod_readiness",
+          "result": "blocked",
+          "evidence": "Would be a toy benchmark requiring extra closures, not a useful BGS/QE banking diagnostic."
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 3,
+        "witness_consistency": 3,
+        "closure_without_invention": 0,
+        "diagnostic_success": 0,
+        "minimal_assumptions": 2,
+        "economic_plausibility": 0,
+        "tfp_portability": 0
+      },
+      "prune_reason": "Too reduced to test the BGS/QE banking mechanism."
+    }
+  ]
+}

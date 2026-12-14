@@ -1,0 +1,264 @@
+--- v59/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v60/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -9553,6 +9553,7 @@
+ source YAML or the public data. That is why the code evidence can be audited
+ later.
+ 
++\Needspace{28\baselineskip}
+ \section{The Limited-B16 Implementation Substrate}
+ % BGS-VISUAL-P205 (D215)
+ \BGSVisualPlacement{P205}
+@@ -9568,6 +9569,17 @@
+ then carries the same comparison discipline to the current active-lambda
+ source-led restricted surface.
+ 
++Recall the identity of this particular comparison: it uses 45 estimated
++parameters, eleven observed series and 186 loaded data rows. The direct
++liquidity coefficient is fixed at $\lambda_{cbl}=0.149$; the liquidity
++state, its observation and the historical YAML shadow-value formula remain.
++Thus fixed liquidity intensity does not mean an absent liquidity block.
++The \emph{raw parameter point} is expressed in economic parameter coordinates,
++before any unrestricted sampler transformation. Its inherited filename says
++mode; that name alone does not prove that the point maximizes the current
++candidate's posterior. Here its role is to supply the same named parameter
++values to both programs.
++
+ The running experiment is deliberately small. Freeze one candidate, one data
+ matrix, one ordering of parameters, and one point in parameter space. Ask each
+ program for the log likelihood and prior contribution. If the likelihoods
+@@ -9614,7 +9626,23 @@
+ level of the log likelihood is not an appropriate relative-error denominator:
+ it depends on density units and normalizing constants.
+ 
+-For a reproducibility-minded reader, the exact equality being checked is not
++The accounting uses the log-density convention from Chapter~20. Write
++$\ell_D$ for the Dynare log likelihood, $\pi_D$ for its log prior and
++$\mathcal K_D=\ell_D+\pi_D$ for the log posterior kernel. The symbol $\pi_D$
++here is a prior contribution, not inflation. The saved console labels its
++number as the initial log posterior or likelihood; the preserved prior table
++identifies the nonzero prior contribution in this comparison. Therefore
++\[
++\ell_D=\mathcal K_D-\pi_D
++      =-993.8438-(-40.9992138930474)
++      =-952.8445861069526.
++\]
++An optimizer that instead reports the negative log kernel must first have its
++sign reversed. Subtracting a log prior from a negative optimization objective
++would not recover the log likelihood. This sign check precedes any judgment
++about the size of a discrepancy.
++
++For a reproducibility-minded reader, the numerical comparison is not
+ mysterious. At the declared point, pydsge reports likelihood
+ \[
+ -952.7910998947327,
+@@ -9632,6 +9660,17 @@
+ bridge. Those are the facts a student should reproduce first. A posterior
+ chain, a counterfactual replay, or a lower-bound diagnostic should not be run
+ until this same-surface accounting is understood.
++
++The execution record limits what that arithmetic certifies. The saved
++\code{d139a_m} run printed the finite initial log kernel, then exited with
++process return code $-11$ and did not produce its expected results MAT file.
++The prior contribution was recovered from the retained prior-definition file.
++The evidence therefore includes an extracted objective and its decomposition,
++not a normally completed estimation run. D275 later recovered the same
++restricted comparison in the intended environment. The separate
++\code{d139a_b} test at the backend-best point still lacked a usable finite
++Dynare objective. Neither fact should disappear when the successful
++matched-point arithmetic is reported.
+ 
+ The historical D136 screen continued two 64-walker, 45-parameter chains
+ from 12,288 to 16,384 iterations using seeds 13221 and 13222. Both began near
+@@ -9639,6 +9678,15 @@
+ independent replications. Acceptance was about $0.1845$--$0.1860$, the minimum
+ $N/(50\tau)$ ratios were $1.1242$ and $1.2742$, and the largest median spread
+ among 27 watched parameters was $0.0697$ pooled standard deviations.
++
++Here $N$ is the number of stored iterations per walker, rather than the
++number of walkers times the number of iterations. In the final continuation
++it is 16,384. If a diagnostic reports $N/(50\tau)=1$, it is saying that this
++time length is fifty estimated autocorrelation times under that diagnostic's
++convention. It is not saying that the run contains fifty independent
++replications. The factor 50 is an inherited screen, not a convergence theorem.
++The acceptance fraction records how often proposals were accepted; it does
++not measure how much of a long posterior ridge was visited.
+ 
+ Here $\tau$ is the run's rough estimator: sum same-walker autocorrelations
+ until the first nonpositive or nonfinite lag, with a floor of one. All stored
+@@ -9650,6 +9698,7 @@
+ pass from certifying convergence or reliable posterior moments. It also says
+ nothing about the distinct active-liquidity candidate or full BGS posterior.
+ 
++\Needspace{28\baselineskip}
+ \section{How The YAML Becomes A Dynare MOD File}
+ \label{sec:release-dynare-translation}
+ % BGS-VISUAL-P206 (D216)
+@@ -9665,7 +9714,7 @@
+ 
+ The YAML model contains equations, parameters, shock processes, observables,
+ calibration formulas, and prior information in a pydsge-oriented format. A
+-Dynare `.mod` file needs a different layout:
++Dynare `.mod` file needs a different layout.
+ 
+ Translation should be imagined row by row. A household Euler equation must
+ preserve which variables are dated $t$, expected at $t+1$, or inherited from
+@@ -9702,6 +9751,33 @@
+ GDP-scaled quantity. That question requires the unit conversion as well as
+ the process law.
+ 
++The process equation still leaves the size of its random innovation to be
++specified. The YAML's shock entry maps \code{e_cbl} to \code{sig_cbl};
++the copied MOD file's shock block, lines704--705, contains
++\begin{verbatim}
++var e_cbl;
++stderr sig_cbl;
++\end{verbatim}
++Here \code{sig_cbl} is a standard deviation. If
++$e^{cbl}_t=\sigma_{cbl}u_t$ with $\operatorname{Var}(u_t)=1$, then
++$\operatorname{Var}(e^{cbl}_t)=\sigma_{cbl}^2$. A scale inserted both in
++this declaration and again before the innovation in the equation would be
++applied twice. For an explicitly illustrative scale $\sigma_{cbl}=0.2$,
++the intended innovation variance is $0.04$. Multiplying the already scaled
++innovation by another $0.2$ would give variance $0.0016$. These are teaching
++values, not the historical B16 calibration. The repeated scale lesson from
++Chapter~20 now tells us which two lines of a translation must be read together.
++
++Observation noise is a different random quantity. The copied MOD file also
++assigns \code{CBL} a measurement-error standard deviation at lines724--725,
++separately from the structural innovation \code{e_cbl}. Its observation row
++specifies the measured mean; the measurement-error declaration supplies
++uncertainty around that mean. In the earlier filter notation, structural
++innovations enter $GQG'$ in state prediction, whereas measurement errors enter
++$R$ in $S=HPH'+R$. Thus identical written observation means do not suffice
++for identical prediction densities. The noise variances and their coordinates
++must agree as well.
++
+ The complete file must also supply the declarations and statistical choices:
+ \begin{enumerate}
+ \item declare endogenous variables, exogenous shocks, parameters, and observed
+@@ -9724,6 +9800,7 @@
+ corresponding first observation and observation count. The raw mode vector was
+ kept aligned across the two software stacks for the comparison point.
+ 
++\Needspace{27\baselineskip}
+ \section{Observable And Data Mapping}
+ % BGS-VISUAL-P207 (D217)
+ \BGSVisualPlacement{P207}
+@@ -9742,12 +9819,17 @@
+ \item The observable names must match. Dynare's \code{varobs} declaration has
+ to correspond to the observable definitions in the YAML model. The restricted
+ same-surface comparison used eleven matched observables.
+-\item The data columns must match. Both programs must read the same economic
+-series in the same order. A copied working data file was used for the
++\item The data columns must match by economic series and date. Both programs
++must associate each observation with the corresponding measurement equation;
++an explicit name mapping can reconcile different storage orders. A copied
++working data file was used for the
+ cross-software comparison so that the source data were not edited.
+ \item The date window must match. One off-by-one quarter changes the
+ likelihood. In the passed comparison, the pydsge-loaded window contained 186
+-observations, and Dynare was given the corresponding sample window.
++observations, and Dynare was given the corresponding sample window through
++\code{first_obs=2, nobs=186}. These are the historical copied file's settings,
++not universal sample options. The initial state distribution must be matched
++separately; selecting the same first observation does not select that distribution.
+ \item The measurement covariance convention must match or be explicitly
+ accounted for. Otherwise the likelihood scale can differ even when the state
+ equations are the same.
+@@ -9760,6 +9842,32 @@
+ them, a difference between pydsge and Dynare could simply be a different
+ sample, a different observable, or a permuted parameter vector.
+ 
++A small example makes the ordering issue visible. Suppose one program stores
++the parameter vector as $\vartheta_A=(\rho_{cbl},\sigma_{cbl})'$ and the
++other as $\vartheta_B=(\sigma_{cbl},\rho_{cbl})'$. The numbers must follow
++the names. For illustrative values $\rho_{cbl}=0.8$ and
++$\sigma_{cbl}=0.2$, the second vector is $(0.2,0.8)'$, not $(0.8,0.2)'$.
++Copying positions without names would change both persistence and shock size.
++With the permutation matrix
++\[
++P=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
++\vartheta_B=P\vartheta_A,
++\]
++a parameter covariance must move with both of its indices:
++\[
++\Sigma_B=P\Sigma_A P',\qquad
++\Sigma_A=\begin{pmatrix}0.01&0.002\\0.002&0.04\end{pmatrix}
++\quad\Longrightarrow\quad
++\Sigma_B=\begin{pmatrix}0.04&0.002\\0.002&0.01\end{pmatrix}.
++\]
++Both matrices describe the same illustrative uncertainty in different orders.
++Here $P$ only reorders coordinates; it is not the filter state covariance
++also denoted by $P$ in Chapter~20. Observable reordering needs the same care:
++reorder the data vector, predicted observation and both indices of the
++measurement covariance together. Merely relabelling a column leaves a
++different statistical calculation.
++
++\Needspace{27\baselineskip}
+ \section{A Fresh-Student Dynare Reproduction Walkthrough}
+ % BGS-VISUAL-P208 (D218)
+ \BGSVisualPlacement{P208}
+@@ -9795,8 +9903,12 @@
+ the same-surface script was launched from an environment that did not contain
+ \code{pydsge}; that run stopped with \code{ModuleNotFoundError: No module
+ named 'pydsge'}. This is not a new scientific result and it does not overturn
+-the preserved objective-accounting table. It is a reproducibility warning: a
+-future one-command harness should run in the pydsge-capable BGS environment,
++the preserved objective-accounting table. D275 preserved that wrong-environment
++record and repeated the comparison in the historical \code{bgs-pydsge-py38}
++environment, recovering the restricted matched-point accounting. The finite
++initial objective and the abnormal Dynare exit remain separate facts. It is a
++reproducibility warning: a future one-command harness should run in the
++pydsge-capable BGS environment,
+ or should fail early with a clear environment check before any scientific
+ claim is made.
+ 
+@@ -9828,6 +9940,7 @@
+ same page as the reproduction checklist; otherwise a successful rerun can
+ easily be overread.
+ 
++\Needspace{27\baselineskip}
+ \section{What The MOD File Means Economically}
+ % BGS-VISUAL-P209 (D219)
+ \BGSVisualPlacement{P209}
+@@ -9859,6 +9972,7 @@
+ helper definition, a measurement equation, a prior, or a deliberately
+ documented candidate restriction.
+ 
++\Needspace{30\baselineskip}
+ \section{Mode Files, Covariance, And Short MCMC}
+ % BGS-VISUAL-P210 (D220)
+ \BGSVisualPlacement{P210}
+@@ -9866,6 +9980,24 @@
+ Dynare estimation often depends on a mode file and a covariance matrix. In the
+ BGS debugging chain, the phrase ``mode file exists'' was not enough. The mode
+ had to have finite parameter values and a usable covariance.
++
++The file's parameter names, order and coordinate system determine what its
++numbers mean. A covariance accompanying those numbers must use that same
++order and system, as the two-parameter example just showed. This is
++\emph{parameter} covariance: it controls uncertainty or proposal movement
++across parameter values. It differs from the shock covariance $Q$ and
++measurement covariance $R$ used by the filter to describe randomness at a
++fixed parameter value. A correct shock matrix cannot repair a wrongly ordered
++parameter proposal.
++
++Recall the curvature argument in Chapter~19. Near an interior stationary
++point, if the negative log posterior has positive-definite Hessian $H$, its
++local Gaussian covariance is $H^{-1}$. A matrix chosen to generate proposals
++can have another scale and shape. Either way, positive definiteness permits
++the required factorization; it does not establish that the starting point is
++a mode or that distant parts of the posterior have been explored. A saved
++point therefore needs its objective, gradient and parameter interpretation
++checked separately from whether its proposal can be sampled.
+ 
+ A local mode is a stationary local density maximizer in declared coordinates;
+ a candidate location may not be a mode. A covariance can be a local proposal shape; a
+@@ -9888,6 +10020,7 @@
+ whether local numerical mechanics can proceed; it does not by itself tell us
+ that the posterior distribution has been explored.
+ 
++\Needspace{13\baselineskip}
+ \section{What Has Not Been Implemented In Dynare}
+ \label{sec:release-dynare-limits}
+ 

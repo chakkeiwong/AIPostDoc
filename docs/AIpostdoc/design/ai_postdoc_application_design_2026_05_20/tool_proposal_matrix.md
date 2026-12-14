@@ -1,0 +1,17 @@
+# AI-PostDoc Tool Proposal Matrix
+
+Date: 2026-05-20
+
+| Tool/MCP | Owner | Inputs | Outputs | Motivating failure | Acceptance test |
+| --- | --- | --- | --- | --- | --- |
+| Source-value trace emitter | DynareMCP | model source, parameter files, branch id, symbol list | symbol/value/source map or no-value certificate | Diagnostic `.mod` branches lacked source-calibrated values. | Given iter07-b and required symbols, emit source path, value, transformation, and confidence or a typed absence certificate. |
+| Solved-state manifest generator | DynareMCP | model branch, parser output, solved objects when available | ordered states, controls, shocks, leads/lags, helpers | Data loading was mistaken for observation readiness. | Emit manifest or no-manifest certificate; reject if helper dependencies are unexpanded. |
+| Observation matrix generator | DynareMCP + ResearchAssistant | solved-state manifest, observable list, data contract | observation matrix draft, blocked rows, data/measurement claim limits | CSV/YAML subset maps were too weak for likelihood readiness. | Produce row-by-row observable-to-state mapping with helper expansion and covariance role labels. |
+| Typed DSGE proof/linearization tools | MathDevMCP | primitives, assumptions, target equation, normalization | derivation packet, proof obligation result, failure certificate | Local coefficient matches were mistaken for primitive derivations. | For a target equation, either derive from primitives under typed assumptions or isolate missing assumptions. |
+| Equation provenance graph | ResearchAssistant + DynareMCP | paper equations, YAML rows, branch `.mod`, generated artifacts | graph of equation witnesses and transformations | Equation labels hid witness conflicts. | For each equation id, list paper/YAML/branch/runtime witnesses and conflict edges. |
+| Claim registry manager | Orchestrator | chapter text, artifacts, review records | claim table with support status and citations | Main text could contain unclassified claims. | Reject any substantive paragraph with no claim-status mapping. |
+| Thesis snapshot compiler | Orchestrator | current best `.tex`, operation range, artifacts | `thesis_snapshot_NN.tex`, PDF, build log | Thesis was built only at the end and drift was discovered too late. | Every 50 operations, compile an updated thesis snapshot or fail stop validity. |
+| Thesis trajectory evaluator | Claude Code + orchestrator | thesis snapshot, gap matrix, claim delta | `thesis_trajectory_review` verdict and scoring feedback | Drift audits checked artifacts, not monograph trajectory. | Answer the self-contained-monograph question and require scoring updates. |
+| Reviewer-target router | Orchestrator | artifact class, requested claim, file role | allowed review target and prompt scaffold | Claude acceptance under one target was overused for other claims. | Reject review prompt if target class cannot certify requested label. |
+| Evidence/citation auditor | ResearchAssistant | source URLs, PDFs, local artifacts, claims | citation packet, access date, hash/path, reliability grade | Literature and source witnesses were too easy to cite loosely. | Every cited source has path/URL, access date, role, and claim boundary. |
+| Artifact-to-chapter integrator | Orchestrator | node artifacts, chapter plan, claim registry | chapter insertion plan and gap matrix | Local artifacts failed to become thesis prose. | Map each artifact either to a chapter paragraph/table/proof or to appendix/blocked docket with reason. |

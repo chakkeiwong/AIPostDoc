@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action_id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "action_type": {
+      "const": "repair_target_document"
+    },
+    "expected_observation_sha256": {
+      "const": "1bc835a70aeb8395a1006f50af073db753a3788a74e3e9a9213a131c37c030be"
+    },
+    "rationale": {
+      "maxLength": 600,
+      "minLength": 1,
+      "type": "string"
+    },
+    "replacements": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "new_text": {
+            "maxLength": 2048,
+            "type": "string"
+          },
+          "old_text": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "ai_junior_pi_text_replacement.v1"
+          }
+        },
+        "required": [
+          "schema_version",
+          "old_text",
+          "new_text"
+        ],
+        "type": "object"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "ai_junior_pi_proposed_action.v1"
+    }
+  },
+  "required": [
+    "schema_version",
+    "action_id",
+    "action_type",
+    "rationale",
+    "expected_observation_sha256",
+    "replacements"
+  ],
+  "type": "object"
+}

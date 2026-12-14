@@ -1,0 +1,402 @@
+{
+  "schema_version": "bgs_branch_test_results.v1",
+  "created_at": "2026-05-15T23:05:00+08:00",
+  "iteration": 6,
+  "policy": "Diagnostic real-side frontier only. Not a corrected model or implementation claim.",
+  "scope": {
+    "writes_only_under": "/tmp/dynaremcp_bgs_real_test",
+    "repo_modified": false,
+    "external_downloads": false,
+    "external_code_execution": false,
+    "pydsge_run": false,
+    "dynare_run": false,
+    "tfp_run": false
+  },
+  "branches": [
+    {
+      "branch_id": "bgs-branch-iter06-a",
+      "status": "diagnostic_real_side_frontier_survived_minimal_shock_processes",
+      "salvage_hypothesis": "Replacing u/g driver identities with witnessed AR(1) shock processes preserves the Iteration 5 financial closure slice.",
+      "assumptions": [
+        "C.75 uses primitive/YAML-minus sign.",
+        "C.76 uses visual/YAML old-banker law.",
+        "C.77 uses paper-bank-held asset base.",
+        "q, rk, Pi, and y_gap remain explicit exogenous diagnostic drivers.",
+        "u and g use witnessed AR(1) shock processes from YAML lines 124 and 129.",
+        "OBC and data gates remain untested."
+      ],
+      "included_equations": [
+        "Iteration 5 surrounding closure slice",
+        "YAML line 124 government-spending AR(1)",
+        "YAML line 129 risk-premium AR(1)"
+      ],
+      "excluded_equations": [
+        "actual-side investment/capital/Phillips closure",
+        "flexible-output closure",
+        "full household/labor/production closure",
+        "OBC runtime",
+        "data/likelihood/TFP"
+      ],
+      "score": {
+        "algebraic_consistency": 4,
+        "witness_consistency": 5,
+        "diagnostic_success": 4,
+        "closure_without_invention": 4,
+        "economic_plausibility": 4,
+        "minimal_assumptions": 4,
+        "tfp_portability": 2
+      },
+      "iteration": 6,
+      "artifacts": {
+        "analyze_model_source": "05_dynare_model/branches/bgs-branch-iter06-a/analyze_model_source.json",
+        "extract_symbol_table": "05_dynare_model/branches/bgs-branch-iter06-a/extract_symbol_table.json",
+        "list_equations": "05_dynare_model/branches/bgs-branch-iter06-a/list_equations.json",
+        "inspect_timing": "05_dynare_model/branches/bgs-branch-iter06-a/inspect_timing.json",
+        "evaluate_residuals_zero_placeholders": "05_dynare_model/branches/bgs-branch-iter06-a/evaluate_residuals_zero_placeholders.json"
+      },
+      "source_status": "ok",
+      "timing_status": "ok",
+      "endogenous_count": 31,
+      "equation_count": 31,
+      "forward_looking": [
+        "Pi",
+        "omeg",
+        "rb",
+        "rk"
+      ],
+      "states": [
+        "b",
+        "bb",
+        "cbl",
+        "eps_qe_b_GDP",
+        "eps_qe_k_GDP",
+        "g",
+        "kb",
+        "lamb_k",
+        "n",
+        "q",
+        "qb",
+        "rd",
+        "rn",
+        "u",
+        "y_gap"
+      ],
+      "tests": [
+        {
+          "id": "BGS-BRANCH-ITER06-A-T1",
+          "type": "source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "DynareMCP analyze-model-source returned ok with 31 endogenous variables and 31 equations."
+        },
+        {
+          "id": "BGS-BRANCH-ITER06-A-T2",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "DynareMCP inspect-timing returned ok; forward-looking variables: Pi, omeg, rb, rk."
+        },
+        {
+          "id": "BGS-BRANCH-ITER06-A-T3",
+          "type": "bounded_residual_smoke",
+          "result": "partial_tool_limitation",
+          "evidence": "All non-AR(2) equations evaluated at explicit zero placeholders with max residual 0.0; two QE AR(2) equations with (-2) remain unsupported by the bounded evaluator."
+        }
+      ],
+      "residual_summary": {
+        "status": "partial",
+        "equation_count": 31,
+        "max_abs_residual": 0.0,
+        "ok_count": 29,
+        "unsupported_count": 2,
+        "unsupported_equations": [
+          {
+            "equation_id": "eq_026",
+            "name": "C94_qe_capital_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          },
+          {
+            "equation_id": "eq_027",
+            "name": "C95_qe_bond_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          }
+        ]
+      },
+      "loop_back_actions": [
+        "Use bgs-branch-iter06-c as the current broadest diagnostic surviving branch, not a full model.",
+        "Next frontier: household consumption/labor, resource/production, wage Phillips, and technology closure if continuing.",
+        "Fix DynareMCP bounded residual support for two-lag AR(2) equations.",
+        "Do not claim full Dynare/TFP/data/OBC readiness."
+      ],
+      "tool_design_lessons": [
+        "Branch generation should explicitly replace boundary drivers with source-backed equations and record the new boundary created.",
+        "Equation-count parity is a useful first-pass guardrail for diagnostic branches.",
+        "Residual summaries need a stable schema because the evaluator currently reports useful zero-residual evidence with global status partial."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter06-b",
+      "status": "diagnostic_actual_side_frontier_survived_with_boundary_drivers",
+      "salvage_hypothesis": "The financial closure slice can absorb a witnessed actual-side q/rk/Pi subsystem when mc, cap, y, w, l, and y_gap remain explicit boundaries.",
+      "assumptions": [
+        "Actual-side real closure uses YAML lines 23, 25, 41, and 45 with local boundary drivers.",
+        "mc, cap, y, w, l, and y_gap are boundary drivers, not solved equilibrium objects.",
+        "eps_p and eps_i use witnessed shock processes.",
+        "OBC and data gates remain untested."
+      ],
+      "included_equations": [
+        "Iteration 6a",
+        "investment Euler",
+        "effective capital",
+        "capital return",
+        "capital accumulation",
+        "NK Phillips curve",
+        "price-markup and investment-efficiency shocks"
+      ],
+      "excluded_equations": [
+        "household consumption/labor closure",
+        "resource constraint/production closure",
+        "wage Phillips curve",
+        "flexible-output block",
+        "OBC runtime",
+        "data/likelihood/TFP"
+      ],
+      "score": {
+        "algebraic_consistency": 4,
+        "witness_consistency": 5,
+        "diagnostic_success": 4,
+        "closure_without_invention": 3,
+        "economic_plausibility": 4,
+        "minimal_assumptions": 3,
+        "tfp_portability": 2
+      },
+      "iteration": 6,
+      "artifacts": {
+        "analyze_model_source": "05_dynare_model/branches/bgs-branch-iter06-b/analyze_model_source.json",
+        "extract_symbol_table": "05_dynare_model/branches/bgs-branch-iter06-b/extract_symbol_table.json",
+        "list_equations": "05_dynare_model/branches/bgs-branch-iter06-b/list_equations.json",
+        "inspect_timing": "05_dynare_model/branches/bgs-branch-iter06-b/inspect_timing.json",
+        "evaluate_residuals_zero_placeholders": "05_dynare_model/branches/bgs-branch-iter06-b/evaluate_residuals_zero_placeholders.json"
+      },
+      "source_status": "ok",
+      "timing_status": "ok",
+      "endogenous_count": 41,
+      "equation_count": 41,
+      "forward_looking": [
+        "Pi",
+        "i",
+        "omeg",
+        "rb",
+        "rk"
+      ],
+      "states": [
+        "Pi",
+        "b",
+        "bb",
+        "cbl",
+        "e_p",
+        "eps_i",
+        "eps_p",
+        "eps_qe_b_GDP",
+        "eps_qe_k_GDP",
+        "g",
+        "i",
+        "k",
+        "kb",
+        "lamb_k",
+        "n",
+        "q",
+        "qb",
+        "rd",
+        "rn",
+        "u",
+        "y_gap"
+      ],
+      "tests": [
+        {
+          "id": "BGS-BRANCH-ITER06-B-T1",
+          "type": "source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "DynareMCP analyze-model-source returned ok with 41 endogenous variables and 41 equations."
+        },
+        {
+          "id": "BGS-BRANCH-ITER06-B-T2",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "DynareMCP inspect-timing returned ok; forward-looking variables: Pi, i, omeg, rb, rk."
+        },
+        {
+          "id": "BGS-BRANCH-ITER06-B-T3",
+          "type": "bounded_residual_smoke",
+          "result": "partial_tool_limitation",
+          "evidence": "All non-AR(2) equations evaluated at explicit zero placeholders with max residual 0.0; two QE AR(2) equations with (-2) remain unsupported by the bounded evaluator."
+        }
+      ],
+      "residual_summary": {
+        "status": "partial",
+        "equation_count": 41,
+        "max_abs_residual": 0.0,
+        "ok_count": 39,
+        "unsupported_count": 2,
+        "unsupported_equations": [
+          {
+            "equation_id": "eq_036",
+            "name": "C94_qe_capital_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          },
+          {
+            "equation_id": "eq_037",
+            "name": "C95_qe_bond_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          }
+        ]
+      },
+      "loop_back_actions": [
+        "Use bgs-branch-iter06-c as the current broadest diagnostic surviving branch, not a full model.",
+        "Next frontier: household consumption/labor, resource/production, wage Phillips, and technology closure if continuing.",
+        "Fix DynareMCP bounded residual support for two-lag AR(2) equations.",
+        "Do not claim full Dynare/TFP/data/OBC readiness."
+      ],
+      "tool_design_lessons": [
+        "Branch generation should explicitly replace boundary drivers with source-backed equations and record the new boundary created.",
+        "Equation-count parity is a useful first-pass guardrail for diagnostic branches.",
+        "Residual summaries need a stable schema because the evaluator currently reports useful zero-residual evidence with global status partial."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter06-c",
+      "status": "diagnostic_output_gap_frontier_survived_with_flexible_boundary_drivers",
+      "salvage_hypothesis": "The actual-side frontier can connect to a witnessed flexible-output/output-gap slice if flexible price, wage, labor, and utilization variables remain explicit boundaries.",
+      "assumptions": [
+        "Actual-side frontier follows Iteration 6b.",
+        "Flexible-side capital and output-gap equations follow YAML lines 87-107.",
+        "qf, wf, lf, and capf are boundary drivers.",
+        "The branch is still a microscope, not a closed DSGE model.",
+        "OBC and data gates remain untested."
+      ],
+      "included_equations": [
+        "Iteration 6b",
+        "flexible effective capital",
+        "flexible utilization and marginal product equations",
+        "flexible investment Euler",
+        "flexible capital return",
+        "flexible capital accumulation",
+        "flexible return link",
+        "output-gap definition"
+      ],
+      "excluded_equations": [
+        "complete household consumption/labor closure",
+        "actual/flexible resource-production equilibrium closure",
+        "wage Phillips curve",
+        "OBC runtime",
+        "data/likelihood/TFP"
+      ],
+      "score": {
+        "algebraic_consistency": 4,
+        "witness_consistency": 5,
+        "diagnostic_success": 4,
+        "closure_without_invention": 3,
+        "economic_plausibility": 4,
+        "minimal_assumptions": 3,
+        "tfp_portability": 2
+      },
+      "iteration": 6,
+      "artifacts": {
+        "analyze_model_source": "05_dynare_model/branches/bgs-branch-iter06-c/analyze_model_source.json",
+        "extract_symbol_table": "05_dynare_model/branches/bgs-branch-iter06-c/extract_symbol_table.json",
+        "list_equations": "05_dynare_model/branches/bgs-branch-iter06-c/list_equations.json",
+        "inspect_timing": "05_dynare_model/branches/bgs-branch-iter06-c/inspect_timing.json",
+        "evaluate_residuals_zero_placeholders": "05_dynare_model/branches/bgs-branch-iter06-c/evaluate_residuals_zero_placeholders.json"
+      },
+      "source_status": "ok",
+      "timing_status": "ok",
+      "endogenous_count": 52,
+      "equation_count": 52,
+      "forward_looking": [
+        "Pi",
+        "i",
+        "i_f",
+        "omeg",
+        "rb",
+        "rk",
+        "rkf"
+      ],
+      "states": [
+        "Pi",
+        "b",
+        "bb",
+        "cbl",
+        "e_p",
+        "eps_i",
+        "eps_p",
+        "eps_qe_b_GDP",
+        "eps_qe_k_GDP",
+        "g",
+        "i",
+        "i_f",
+        "k",
+        "kb",
+        "kf",
+        "lamb_k",
+        "n",
+        "q",
+        "qb",
+        "qf",
+        "rd",
+        "rn",
+        "u",
+        "y_gap"
+      ],
+      "tests": [
+        {
+          "id": "BGS-BRANCH-ITER06-C-T1",
+          "type": "source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "DynareMCP analyze-model-source returned ok with 52 endogenous variables and 52 equations."
+        },
+        {
+          "id": "BGS-BRANCH-ITER06-C-T2",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "DynareMCP inspect-timing returned ok; forward-looking variables: Pi, i, i_f, omeg, rb, rk, rkf."
+        },
+        {
+          "id": "BGS-BRANCH-ITER06-C-T3",
+          "type": "bounded_residual_smoke",
+          "result": "partial_tool_limitation",
+          "evidence": "All non-AR(2) equations evaluated at explicit zero placeholders with max residual 0.0; two QE AR(2) equations with (-2) remain unsupported by the bounded evaluator."
+        }
+      ],
+      "residual_summary": {
+        "status": "partial",
+        "equation_count": 52,
+        "max_abs_residual": 0.0,
+        "ok_count": 50,
+        "unsupported_count": 2,
+        "unsupported_equations": [
+          {
+            "equation_id": "eq_047",
+            "name": "C94_qe_capital_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          },
+          {
+            "equation_id": "eq_048",
+            "name": "C95_qe_bond_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          }
+        ]
+      },
+      "loop_back_actions": [
+        "Use bgs-branch-iter06-c as the current broadest diagnostic surviving branch, not a full model.",
+        "Next frontier: household consumption/labor, resource/production, wage Phillips, and technology closure if continuing.",
+        "Fix DynareMCP bounded residual support for two-lag AR(2) equations.",
+        "Do not claim full Dynare/TFP/data/OBC readiness."
+      ],
+      "tool_design_lessons": [
+        "Branch generation should explicitly replace boundary drivers with source-backed equations and record the new boundary created.",
+        "Equation-count parity is a useful first-pass guardrail for diagnostic branches.",
+        "Residual summaries need a stable schema because the evaluator currently reports useful zero-residual evidence with global status partial."
+      ]
+    }
+  ],
+  "iteration_decision": "diagnostic_real_side_frontier_survived_loop_back_to_household_labor_production_frontier",
+  "iteration_decision_reason": "All three real-side diagnostic branches pass source/symbol/equation/timing checks and zero-residual smoke for non-AR(2) equations, but they still rely on explicit boundary drivers and do not close household/labor/production/OBC/data layers."
+}

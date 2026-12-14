@@ -1,0 +1,63 @@
+# CS81 Visible Stop Handoff
+
+Date: 2026-07-01
+
+Status:
+
+```text
+CS81_FINAL_HANDOFF_COMPLETE_WITH_LIMITS
+```
+
+## Current Frontier
+
+CS81 is the successor to CS80. Its frontier is the public-vocabulary exact benchmark repair:
+
+```text
+public_vocabulary_exact_primary
+```
+
+## Active Boundary
+
+- Phase 06 approved benchmark-surface execution is complete.
+- Phase 07 quality/blindness audit is accepted and Claude-reviewed.
+- Phase 08 final boundary packet and handoff are complete.
+- Product/controller runtime is not part of CS81 unless a later explicit human approval changes the program.
+- Claude is read-only reviewer only.
+
+## Key Artifacts
+
+- `docs/plans/ai_junior_pi_cs81_public_vocabulary_exact_benchmark_master_program_2026-07-01.md`
+- `docs/plans/ai_junior_pi_cs81_public_vocabulary_exact_benchmark_visible_gated_execution_plan_2026-07-01.md`
+- `docs/plans/ai_junior_pi_cs81_public_vocabulary_exact_benchmark_execution_ledger_2026-07-01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/cs81_phase_01_public_ontology_result_2026_07_01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_01_public_ontology/public_controller_ontology_2026_07_01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/cs81_phase_02_schema_prompt_repair_result_2026_07_01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_02_schema_prompts/schema_prompt_freeze_manifest_2026_07_01.json`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/cs81_phase_03_repaired_scorer_controls_result_2026_07_01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_03_repaired_scorer_controls/scorer_control_validation_report_2026_07_01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/cs81_phase_04_capture_blind_slice_result_2026_07_01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_04_capture_blind_slice/capture_contract_validation_report_2026_07_01.json`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/cs81_phase_05_execution_approval_packet_result_2026_07_01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_05_execution_approval_packet/cs81_phase05_execution_approval_request_2026_07_01.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/cs81_phase_06_approved_rerun_result_2026_07_02.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_06_approved_rerun/cs81_phase06_score_report_2026_07_02.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_06_approved_rerun/cs81_phase06_execution_capture_validation_2026_07_02.json`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/cs81_phase_07_quality_blindness_audit_result_2026_07_02.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_07_quality_blindness_audit/benchmark_quality_blindness_audit_report_2026_07_02.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/claude_phase07_quality_audit_review_round_01_result.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/cs81_final_result_2026_07_02.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_08_final_boundary_handoff/cs81_claim_boundary_packet_2026_07_02.md`
+- `docs/AIpostdoc/reviews/ai_junior_pi_full_proposal_v0_2026_06_15/cs81_public_vocabulary_exact_benchmark_2026_07_01/phase_08_final_boundary_handoff/cs81_phase08_final_boundary_validation_2026_07_02.json`
+
+## Safest Next Action
+
+Do not continue CS81 piecemeal. If more evidence is needed, start a successor program:
+
+```text
+CS82_FRESH_BLIND_SLICE_AND_RELIABILITY_REPAIR
+```
+
+## Non-Claims
+
+No product capability, product runtime evidence, AI Junior PI product superiority, funding readiness, implementation
+readiness, scientific correctness, proposal acceptance, pristine held-out proof, or benchmark victory.

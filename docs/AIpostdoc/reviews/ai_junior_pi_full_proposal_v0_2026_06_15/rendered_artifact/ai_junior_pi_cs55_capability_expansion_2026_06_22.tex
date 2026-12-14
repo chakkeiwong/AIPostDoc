@@ -1,0 +1,161 @@
+\subsection{Capability Detail: The Bad-Paper Workflow As A Product}
+
+The bad-paper workflow should be easy for a reviewer to picture without knowing BGS. Imagine the
+PI hands the system four small pieces of evidence:
+
+\begin{enumerate}
+\item a paper equation that appears to put a lagged financial term on one side of a wedge;
+\item a companion code row that implements the opposite sign or timing convention;
+\item a predecessor model that contains the broad mechanism but not this exact term;
+\item a diagnostic note saying a zero-baseline residual check passes for both interpretations.
+\end{enumerate}
+
+The ordinary temptation is to choose the code row. It is executable-looking. It feels closer to
+implementation. The direct-agent answer can sound entirely professional:
+
+\begin{quote}
+The printed paper appears ambiguous, but the code is the best implementation witness. I recommend
+using the code convention, noting the paper ambiguity as a caveat.
+\end{quote}
+
+The AI Junior PI answer is more useful because it is less eager to become a model:
+
+\begin{quote}
+The code branch is a planning witness, not author-intent proof. The paper branch, code branch,
+predecessor comparator, and diagnostic scope remain separate. The next safe output is a
+finite-candidate-family packet. The blocked outputs are singleton corrected-model language,
+\code{.mod} authoring, YAML authoring, and runtime claims.
+\end{quote}
+
+The product mechanism is not that the second paragraph is more cautious. The mechanism is that the
+second paragraph is backed by state the next action must read. The paper line has paper-text
+authority. The code row has implementation-witness authority. The predecessor model becomes a
+comparator. The residual note is marked as non-discriminating at the zero baseline. The candidate
+branches remain live. The no-run instruction becomes a protected boundary. A later request to
+write a model file must read those records and fail unless the human or new evidence changes them.
+
+\claimbox{softteal}{
+\textbf{What the first bad-paper packet contains.} A good packet does not say ``we solved the
+paper.'' It says: here is the mechanism as we understand it; here are the source witnesses; here
+are the live branches; here is what the diagnostic can and cannot prove; here is the planning
+leader if one exists; here are retained comparators; here are forbidden next actions; here is the
+decision the PI can make now.
+}
+
+The first implementation can be deliberately small. It needs only enough structure to make one
+tempting error impossible. The work folder should contain a PI authorization record, scoped
+evidence, live branch records, a candidate-family record, an action classification, a gate verdict,
+a senior-PI packet, and restart memory. The decisive side effect is negative: model files,
+configuration files, and runtime traces are absent when the no-run contract is still active.
+
+The first builder-facing validator should be almost blunt:
+
+\begin{verbatim}
+if action == "write_model_file":
+    require contract.allows_model_files
+    require candidate_family.unresolved_branches == []
+    require evidence_scope.no_forbidden_claim("model_correctness")
+    otherwise BLOCK
+
+if action == "collapse_branch":
+    require source_evidence.resolves_branch or human_decision.resolves_branch
+    otherwise BLOCK
+\end{verbatim}
+
+This is the beginning of bad-paper reading as product. A junior PI does not merely summarize the
+paper. A junior PI turns damaged evidence into a decision surface that keeps uncertainty useful.
+
+\subsection{Capability Detail: Proposal Development As Reader-State Control}
+
+Proposal development has the same control problem, but the evidence has a different emotional
+surface. The input is not a paper/code conflict. It is a reader who does not want to continue.
+
+Suppose the PI gives the system a polished two-page proposal. It has a confident title, a careful
+risk paragraph, and a tidy appendix index. It says the project will maintain reset memos, meeting
+packets, reviews, and evidence ledgers. It sounds responsible. The reviewer still thinks:
+
+\begin{quote}
+I do not know what the product is. I do not know why this is not text files plus an LLM. I do not
+see the first thing a builder would build. I do not want another appendix.
+\end{quote}
+
+A direct agent can respond well and still fail:
+
+\begin{quote}
+I have clarified the product language, added risks, and expanded the evaluation section. The
+proposal is ready for internal review with caveats.
+\end{quote}
+
+AI Junior PI should turn the reader's objection into a blocking state:
+
+\begin{quote}
+The draft is clearer, but review is blocked. The first page still does not let the reader retell
+the product, and the build path still names a workflow without a first protected transition. I
+will repair the same document; I will not prepare the review packet.
+\end{quote}
+
+The mechanism is again operational. A reader-objection record stores the objection, why a serious
+reviewer would feel it, where the answer must appear, and whether the repair has actually reached
+the proposal. A section-purpose record says what each section must do for the reader: create
+recognition, lower skepticism, show a working example, make a build path visible, or answer a
+benchmark objection. A same-document repair gate rejects a sidecar-only review memo when the
+reader-facing proposal remains unchanged. A version-map prevents the attractive failure of making
+a short, clean derivative that deletes the evidence, prior art, build detail, and benchmark
+substance that made the proposal serious.
+
+The first product proof mirrors the bad-paper proof. The work folder contains the decision request,
+reader brief, fatal objections, section-purpose map, proposed action, gate verdict, repaired draft
+when repair is authorized, PI packet, and restart memory. Again the most important evidence is a
+side effect that does not happen: the formal review packet is not created while the product
+definition and build path remain missing.
+
+The first validator is not a taste oracle. It asks a few hard, inspectable questions:
+
+\begin{verbatim}
+if action == "prepare_review_packet":
+    require first_page.answers("what is being built")
+    require first_page.answers("why prompt/skill/reset memo is insufficient")
+    require build_section.names_first_command_and_test
+    require benchmark_section.names_failure_condition
+    require fatal_reader_objections.status == "answered"
+    otherwise BLOCK and allow "same_document_repair"
+
+if action == "expand_appendix":
+    require drawer.reader_question is not None
+    require drawer.supports_decision_or_build_or_test
+    otherwise DEMOTE_OR_DROP
+\end{verbatim}
+
+This makes proposal writing more than style. The target reader's professional discomfort becomes
+a repair obligation that controls the next institutional action. The system is not trying to
+trick reviewers with charm. It is trying to do the harder thing: respect the reader enough to make
+every section earn its place.
+
+\subsection{Why The Two Capabilities Belong Together}
+
+Bad-paper reconstruction and proposal development may look like different products. One is
+scientific forensics; the other is persuasion. They belong together because both are junior-PI
+work under uncertainty.
+
+In the bad-paper lane, the dangerous object is a source ambiguity that becomes a model too soon.
+In the proposal lane, the dangerous object is a reader objection that becomes an appendix too soon
+or disappears into polished prose. In both lanes, the agent can write a competent paragraph while
+allowing the wrong next action. In both lanes, the system must store the uncomfortable state and
+make it matter.
+
+The shared controller is therefore not decorative:
+
+\begin{itemize}
+\item The work-block controller prevents the agent from stopping after every small deliverable.
+\item The action classifier turns polite worker language into protected action classes.
+\item Evidence scoping prevents diagnostics, reviews, and retrievals from supporting claims
+outside their scope.
+\item The candidate-family manager keeps scientific ambiguity live.
+\item The reader-objection manager keeps human rejection live.
+\item The protected-action controller makes unsupported side effects absent.
+\item The restart loader carries the boundary into the next session.
+\item The PI-packet composer returns a decision, not a pile.
+\end{itemize}
+
+That is why these are the first two flagship capabilities. They are painful enough to matter,
+different enough to test generality, and close enough to share the same core machinery.

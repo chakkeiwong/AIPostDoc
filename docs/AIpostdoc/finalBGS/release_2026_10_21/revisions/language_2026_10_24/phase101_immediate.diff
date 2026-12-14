@@ -1,0 +1,474 @@
+--- v160/parts_v_vi_scientific_reader_route.tex
++++ working/parts_v_vi_scientific_reader_route.tex
+@@ -23,9 +23,10 @@
+ \chaptermark{Likelihood, Data, and Simulation}
+ 
+ \wherebox{A likelihood comparison requires the same equations, timing, data,
+-priors, and lower-bound solution rule in both programs. Fixing those choices
+-lets us distinguish an implementation difference from a difference in the
+-model or statistical assumptions.}
++parameter values and lower-bound solution rule in both programs. A comparison
++of posterior densities must also match the priors and parameter coordinates.
++Fixing these choices separates an implementation discrepancy from a difference
++in the economic or statistical assumptions.}
+ 
+ \input{release_2026_10_21/source/sme_scene_computation}
+ 
+@@ -544,9 +545,10 @@
+ numbers appear? This checks whether the saved results reproduce the reported
+ summary. Regenerating the paths from the model equations is a separate test.
+ 
+-\paragraph{Likelihood parity.} If pydsge and Dynare receive the same candidate,
+-parameter vector, data, priors, transformations, and regime path, do they
+-return the same likelihood? This compares their evaluations of the specified model at the tested parameter values. It does not prove that the candidate is
++\paragraph{Likelihood agreement.} If pydsge and Dynare receive the same candidate,
++parameter vector, data, transformations, and regime path, do they
++return the same likelihood? Comparing their posterior densities additionally
++requires the same priors. This compares their evaluations of the specified model at the tested parameter values. It does not prove that the candidate is
+ the intended BGS model.
+ 
+ \paragraph{Posterior exploration.} If a chain moves through parameter space,
+@@ -589,8 +591,8 @@
+ establish that the released calculations contain investment near eight percent,
+ inflation near minus 0.9 percentage points, and consumption near minus 1.2
+ percent. It cannot establish that those magnitudes are uniquely determined by
+-one fully identified posterior when branches, regime paths, and ridge
+-directions remain open.
++a model whose specification, lower-bound paths and parameter identification
++remain unresolved.
+ 
+ \section*{What each result would change}
+ % BGS-VISUAL-P249 (D300)
+@@ -607,8 +609,8 @@
+ 
+ These tests answer separate questions. Successful execution does not establish
+ that the equations describe the intended model, and reproducing saved numbers
+-does not show that the associated path is an equilibrium. The next chapter
+-applies each test to the BGS calculations and states which conclusions survive.
++does not show that the associated path is an equilibrium. The remaining comparisons apply these distinctions to the BGS calculations,
++starting with agreement between pydsge and Dynare.
+ 
+ 
+ \Needspace{27\baselineskip}
+@@ -621,8 +623,9 @@
+ \begin{enumerate}
+ \item the structural equations and all definitions of derived quantities;
+ \item the state ordering, predetermined variables, and timing;
+-\item the branch choices for bank discounting, entrant assets, investment
+-shock scaling, bonds, liquidity, and capital services;
++\item the equations used for bank discounting, entrant assets, investment
++shock scaling, bonds, liquidity, and capital services, including any
++corrections or unresolved source interpretations;
+ \item the lower-bound solution and regime selector;
+ \item the observable names, transformations, data values, and date window;
+ \item the parameter point, transformations, support, and separation of
+@@ -685,8 +688,8 @@
+ likelihood residual is about $0.0535$ log units at this point.  The later
+ active-liquidity comparison using the published liquidity relation evaluates four specified parameter
+ points, including posterior-diagnostic locations and a pooled coordinate
+-median.  All four pass the inherited residual tolerance; the worst absolute
+-likelihood residual is about $0.326$ log units, below the predeclared
++median. The worst absolute likelihood residual across these four points is
++about $0.326$ log units. All four are therefore below the predeclared
+ one-log-unit diagnostic tolerance.
+ 
+ The closely aligned likelihoods make an error specific to one program
+@@ -708,13 +711,13 @@
+ First, the generator searched for shock names such as \code{e_i} in a
+ parameter list whose standard-deviation entries were named \code{sig_i}.  The
+ failed lookup invoked a fallback scale.  Second, shocks were generated at
+-$0.15\sigma_j$ while the evaluator's ``truth'' vector declared full
+-$\sigma_j$.  In both cases the quantity actually computed differed from the
+-claimed known-truth quantity.  Those comparisons were wrong relative to their
+-stated target.
++$0.15\sigma_j$ while the likelihood calculation assumed full
++$\sigma_j$. In both cases the data were generated from a different shock
++distribution than the comparison assumed. The intended test of agreement
++under one generating model was therefore invalid.
+ The scale mismatch is squared in the covariance: for a unit-variance
+ innovation $u_j$, generating $0.15\sigma_j u_j$ gives variance
+-$0.0225\sigma_j^2$, while the declared truth uses $\sigma_j^2$.
++$0.0225\sigma_j^2$, while the likelihood calculation assumes $\sigma_j^2$.
+ Recall that $Q$ enters the prediction variance through $GQG'$.
+ Even with the same transition coefficients, those two shock declarations
+ therefore assign different uncertainty to the observations.
+@@ -831,10 +834,10 @@
+ \BGSVisualPlacement{P084}
+ \label{ch:reader-computed-results}
+ 
+-\wherebox{The preceding chapter established a restricted computational model
+-and separated implementation agreement from structural validity. This chapter
+-now follows the evidence through its consequences: identification, public-output
+-replay, exact lower-bound testing, and reproduction of the published tables and figures.}
++\wherebox{The two programs give closely aligned likelihoods for the restricted model.
++The remaining questions concern what the data identify, which published results
++can be recovered from the authors' saved calculations, and whether the
++computed paths satisfy the lower-bound equilibrium conditions.}
+ 
+ \input{release_2026_10_21/source/sme_scene_results}
+ 
+@@ -901,12 +904,12 @@
+ \fill[readergold] (3.6,2.3) circle (2.3pt) node[above right] {start B};
+ \fill[readergold] (5.8,1.23) circle (2.3pt) node[above right] {start C};
+ \draw[BrickRed,dashed] (1.5,3.5) ellipse (0.48 and 0.75);
+-\node[align=center,text width=3.1cm] at (5.3,3.6) {similar fit along the ridge\\different causal attribution};
++\node[align=center,text width=3.1cm] at (5.3,3.6) {similar fit along the ridge\\different economic explanations};
+ \end{tikzpicture}
+-\visualcaption{The data can locate a long high-posterior ridge without locating
+-one point on it. A local covariance ellipse around one start may be unstable or
+-misleading, while several economically different allocations of explanatory
+-work retain similar fit.}
++\visualcaption{The schematic illustrates parameter combinations that fit similarly while
++assigning different roles to bank continuation and shock size. A covariance
++ellipse around one starting point can miss uncertainty along the ridge.
++The calculations below assess how much of that region was explored.}
+ \end{center}
+ 
+ The captured author sampler is stored as $4500\times199\times54$: 4,500
+@@ -921,7 +924,7 @@
+ reproducing its own tables and for diagnosing geometry.  It does not show that
+ the draws adequately explore the posterior for reliable inference.
+ 
+-The next calculation changes the statistical target. Short sampling runs
++A separate calculation studies the local reconstruction. Short sampling runs
+ started at three positions along the proposed parameter ridge
+ (\BGSRecord{D386}) use
+ the 46-parameter active-liquidity candidate, not the 54-dimensional captured
+@@ -964,9 +967,11 @@
+ separated starts did not mix under the tested protocol. Comparable best
+ posterior values support a local ridge interpretation, but short chains alone
+ cannot establish non-identification or exclude other posterior regions.
+-Separate profile calculations and the first-half-selected, second-half-scored
+-synthetic comparison in the technical record supply local likelihood evidence;
+-they are distinct from the chain diagnostics.
++Separate profile calculations supply local likelihood evidence. In a further
++generated-data comparison, parameter choices were selected using the first
++half of the sample and evaluated on its second half. Those calculations,
++documented in the technical record, address likelihood fit separately from
++the chains' ability to explore the posterior.
+ 
+ This matters for the QE interpretation because different combinations of bank
+ continuation and shock scales can assign different explanatory roles to the
+@@ -1021,12 +1026,13 @@
+ the paper.
+ 
+ The replay of the authors' saved counterfactual calculations
+-(\BGSRecord{D140}) begins from their draws, hidden states, shocks, masks, and
+-counterfactual construction. It therefore checks that the reported results
++(\BGSRecord{D140}) begins from their draws, hidden states, shocks and
++instructions for removing shocks in each counterfactual. It therefore checks that the reported results
+ can be recovered from those saved inputs. It does not independently estimate the posterior or
+ show that the resulting counterfactual paths solve the exact structural
+ lower-bound problem. The baseline and final all-LSAP-removal paths reported zero runtime
+-flags. Two other paths, no monetary-policy shock after 2007Q4 and no CBL,
++flags. Two other paths, no monetary-policy shock after 2007Q4 and no
++central-bank liquidity,
+ each reported flags for 8 of 2,000 draws. Zero runtime flags are useful
+ diagnostics, but they do not replace an independent check of the full
+ equations and inequalities of the authors' model. The next section examines a
+@@ -1168,23 +1174,23 @@
+ the figures from the available model files and stored draws. Pixel identity
+ and independent Dynare regeneration of the impulse responses remain unchecked.
+ 
+-The apparently mixed result is coherent because each row answers a different
+-question about the same declared body of evidence:
++The results differ because reproducing a numerical summary and independently
++solving the economic model answer different questions:
+ \begin{center}
+ \small
+ \begin{tabular}{p{0.22\textwidth}p{0.31\textwidth}p{0.34\textwidth}}
+ \toprule
+ Calculation & Strongest supported result & Remaining scientific question \\
+ \midrule
+-Tables 1--2 and D.1 & exact captured-sampler summary at printed precision &
++Tables 1--2 and D.1 & summary of saved draws at the printed precision &
+ does the sampler adequately represent the posterior? \\
+ Figures 1--5 & reproduction using the authors' output and plotting method & are the
+ coordinates generated by an independently checked estimation and
+ model-solution procedure? \\
+-Headline counterfactual & exact public-output arithmetic replay & is the
++Headline counterfactual & exact reproduction from saved results & is the
+ official regime path an exact lower-bound equilibrium? \\
+-Restricted likelihood & close cross-software parity & is this candidate the
+-source-selected full BGS model? \\
++Restricted likelihood & close agreement between programs & is this candidate the
++full BGS model intended by the published equations? \\
+ \bottomrule
+ \end{tabular}
+ \end{center}
+@@ -1214,9 +1220,9 @@
+ prose. After the recorded within-interval refinements, the local posterior
+ kernel is numerically higher for the shorter sample. This is not evidence
+ that the shorter sample fits better: the likelihoods condition on different
+-observations. The 2008Q3 candidate passes the recorded local curvature and
+-proposal-improvement screen; at 2008Q2 nearby trial parameter vectors still give a
+-materially higher posterior log kernel. Neither result establishes a converged posterior.
++observations. The 2008Q3 candidate passes the recorded checks of local curvature and
++whether nearby parameter proposals raise the posterior log kernel; at 2008Q2
++nearby trial parameter vectors still give a materially higher value. Neither result establishes a converged posterior.
+ A posterior sample and computed results for the stated endpoint, together
+ with clarification of the sample date, would distinguish the alternatives.
+ 
+--- v160/errors_and_gaps_linear_synthesis.tex
++++ working/errors_and_gaps_linear_synthesis.tex
+@@ -15,7 +15,7 @@
+ in view tells us whether to change an equation, resolve a model choice,
+ complete a specification, or obtain a more discriminating computation.
+ 
+-\section{First Break: The Capital Clock}
++\section{Capital Installation, Production, and Shock Normalization}
+ \label{ch:reader-error-synthesis}
+ 
+ The installation channel links the purchase to later production through
+@@ -32,14 +32,15 @@
+ Here $Q_t$ is the value of installed capital, $I_t$ is the current investment
+ flow, $K^p_t$ is capital installed by the end of the period, $K^s_{t+1}$ is
+ the service flow available to next period's production, and $MC_{t+1}$ is
+-marginal cost.  Two findings affect this sequence before it ever reaches a
+-bank or a likelihood.
++marginal cost.  Two discrepancies affect when capital produces and how strongly an
++investment disturbance changes its stock. Both also affect bank returns and
++the predicted observations.
+ 
+ \Needspace{18\baselineskip}
+ \subsection{The investment disturbance must retain one normalization}
+ % BGS-VISUAL-RECALL-D097
+ \typeout{BGS-VISUAL-RECALL-RENDER:D097}
+-\BGSVisualRecall{P052}{The normalization choice is economically visible:}{The two readings create different future capital services.}
++\BGSVisualRecall{P052}{Recall the investment-shock normalization:}{At a fixed written disturbance, the two equations imply different future capital services.}
+ 
+ \subsubsection{Where the two readings first separate}
+ 
+@@ -110,7 +111,7 @@
+ Suppose a machine is installed at the end of quarter $t$, but the production
+ equation lets it supply services during quarter $t$. For this example write $K_t^{start}=K^p_{t-1}$ for the stock inherited
+ at the start of the quarter. With $K_t^{start}=100$,
+-$I_t=5$, and $\delta=0.05$, the correct clock is
++$I_t=5$, and $\delta=0.05$, the correctly dated accumulation equation is
+ \begin{equation}
+ K_{t+1}^{start}=K^p_t=0.95(100)+5=100.
+ \label{eq:sme-errors-correct-capital-clock}
+@@ -125,9 +126,9 @@
+ response. A compatibility patch or a wider parameter search cannot repair it.
+ The required repair is a consistent timing derivation carried through
+ production, accumulation, resale value, and the bank payoff. The detailed
+-capital-clock derivations are in the mechanism and BGS-candidate chapters.
+-
+-\subsubsection{The payoff fixes the clock}
++capital-timing derivations are in the mechanism and BGS-candidate chapters.
++
++\subsubsection{The payoff fixes the production and ownership dates}
+ 
+ The word \emph{capital} hides two dated quantities.  Installed physical capital
+ $K^p_t$ is the stock after date-$t$ investment has been installed.  Current
+@@ -174,7 +175,7 @@
+ a lower spread to lower marginal cost.
+ 
+ \Needspace{27\baselineskip}
+-\section{Second Break: Bank Valuation, Entrant Funds, and the Long Bond}
++\section{Bank Valuation, Entrant Funds, and the Long Bond}
+ % BGS-VISUAL-P090 (D098)
+ \BGSVisualPlacement{P090}
+ 
+@@ -283,7 +284,7 @@
+ from $100$ to $80$.  With entrant capitalization rate $\omega/\gamma=.1$,
+ new-bank net worth remains $17$ under the total-asset reading but falls from
+ $10$ to $8$ under the bank-held reading.  The first economy makes entrant
+-capitalization insensitive to a fixed-price holder swap.  The second lets the
++capitalization insensitive to the central bank's purchase from an existing bank at a fixed price.  The second lets the
+ purchase reduce the asset base from which future bank net worth is rebuilt.
+ The historical hybrid starts at $10$ and remains at $10$ in this comparison:
+ its bank-held steady weights are unchanged, while its total quantity
+@@ -353,7 +354,7 @@
+ alone resolve which specification the paper intended.
+ 
+ \Needspace{20\baselineskip}
+-\section{Third Break: Liquidity, Interest Rates, Wages, and Observations}
++\section{Liquidity, Interest Rates, Wages, and Observations}
+ % BGS-VISUAL-P091 (D099)
+ \BGSVisualPlacement{P091}
+ 
+@@ -572,7 +573,7 @@
+ maps.  A numerical result that makes any of these translations incorrectly may
+ look smooth and plausible while answering a different economic question.
+ 
+-\section{Fourth Break: From an Economic Model to Numerical Evidence}
++\section{From an Economic Model to Numerical Evidence}
+ % BGS-VISUAL-P092 (D100)
+ \BGSVisualPlacement{P092}
+ 
+@@ -598,18 +599,19 @@
+ use the standard deviations attributed to it.  This was a local reconstruction
+ bug, not evidence of an upstream pydsge defect.
+ 
+-A known-truth experiment is meaningful only when the declared truth generated
+-the data.  After the fallback, the actual data-generating parameters differed from the vector described as the truth.  The early recovery comparison was therefore wrong
+-relative to its stated target.  It remains useful only as the diagnosis that
+-led to the corrected name map.
++A parameter-recovery experiment must use the actual generating parameters
++as its comparison values. The fallback changed those parameters without
++changing the recorded values against which recovery was assessed. The early
++comparison was therefore invalid. It remains useful as the diagnostic that
++exposed the incorrect shock-name mapping.
+ 
+ \subsubsection{The declared shock scale then differed by a factor of $1/0.15$}
+ 
+ After the name map was repaired, residual shocks were generated at
+-$0.15\sigma_j$ while the evaluator initially declared full $\sigma_j$ as the
+-truth.  Again, the evaluator was asked to recover a process that had not
+-generated the data.  Once the truth vector was changed to the actual
+-$0.15\sigma_j$ scale and the measurement covariance was matched, pydsge and
++ $0.15\sigma_j$ while the likelihood calculation initially assumed full
++$\sigma_j$. The comparison therefore used a shock distribution different
++from the one that generated the data. Once the evaluating parameters used the
++actual $0.15\sigma_j$ scale and the measurement covariance was matched, pydsge and
+ Dynare agreed on the same generated likelihood to a worst residual of about
+ \begin{equation}
+ 3.83\times10^{-11}.
+@@ -684,7 +686,7 @@
+ likelihood residual of about $0.326$.  These results make a one-codebase error
+ less plausible for the declared candidate.  They do not select that candidate
+ as the unique full BGS model, because both programs were deliberately given the
+-same branch choices.
++same model specification.
+ 
+ \subsection{File Compatibility, Search Restrictions, and Matrix Representation}
+ % BGS-VISUAL-P094 (D102)
+@@ -696,7 +698,7 @@
+ One concerned whether an old file could be read, one concerned which candidate
+ a search was allowed to examine, and one concerned whether a matrix
+ representation exposed independent equations.  Keeping them separate prevents
+-a repair to a connector or coordinate system from being misreported as a
++a repair to file loading or the matrix representation from being misreported as a
+ repair to the economic model.
+ 
+ \subsubsection{Historical compatibility failures changed access, not economics}
+@@ -728,13 +730,16 @@
+ begins only when those quantities are mapped to the equations and observations
+ they are claimed to represent.
+ 
+-\subsubsection{A stale root-distance restriction changed the search question}
++\subsubsection{An outdated restriction excluded the intended parameter values}
+ % BGS-VISUAL-P095 (D103)
+ \BGSVisualPlacement{P095}
+ 
+ One Appendix K search also appeared to exclude every finite candidate near the
+ published policy-process roots.  A Python default argument had retained an
+-obsolete root-distance restriction after the visible configuration changed.
++obsolete restriction on distance from the published policy-process roots
++after the visible configuration changed. Here the roots describe the
++persistence of those processes; the restriction limited which nearby
++parameter values the search could examine.
+ Correcting that outdated restriction revealed parameter vectors near the
+ published roots at which the model could be evaluated.  The
+ scientific conclusion therefore changed from ``no finite candidate'' to
+@@ -758,7 +763,7 @@
+ did not.  The repair therefore restores the intended search domain; it does
+ not turn the surviving candidate into the published Appendix K posterior.
+ 
+-\subsubsection{QL preprocessing exposes rank; it does not judge the economy}
++\subsubsection{QL factorization separates independent and redundant equations}
+ 
+ The lower-bound linear algebra supplies a third distinction.  A singular
+ block can arise from a redundant row or a poor state--control partition even
+@@ -951,7 +956,8 @@
+ numerically higher recorded local posterior kernel, but changing the endpoint
+ changes the observations entering the likelihood, so this is not a common-data
+ fit ranking. After the recorded parameter refinements, the 2008Q3 candidate
+-passes the local curvature and proposal-improvement screen, whereas the
++passes the recorded checks of local curvature and whether nearby parameter
++proposals raise the posterior log kernel, whereas the
+ 2008Q2 comparison still finds nearby parameter vectors with materially
+ higher posterior log kernels. These diagnostics
+ explain why the two candidates remain of interest for different reasons.
+@@ -964,7 +970,7 @@
+ After the outdated search restriction was corrected, a finite extended-sample
+ candidate exists. Its inspected local profiles retain a ridge in persistence
+ and central-bank-liquidity directions. They show weak local discrimination,
+-not global non-identification or a characterized full posterior. Linear comparisons imposing the authors' regime sequences are available;
++not global non-identification or a characterized full posterior. Linear comparisons using the authors' shock-removal schedules are available;
+ nonlinear figures using the corresponding appendix model and an adequately explored posterior are not.  A posterior analysis that explores the ridge and evaluates the appendix's
+ economic summaries would allow the missing nonlinear comparisons. The
+ authors' model files and posterior results for that variant would provide
+@@ -991,27 +997,27 @@
+ published liquidity relation for the pydsge--Dynare likelihood checks.  Earlier
+ \BGSRecord{D246}, limited-B16, and related specifications record scientifically useful
+ attempts: they reveal which equations were available, which closures failed,
+-and why later branches were constructed.  They are not earlier draws from the
++and why later model specifications were constructed.  They are not earlier draws from the
+ same model.  They differ in equations, parameters, observations, liquidity
+ treatment, or lower-bound solution rules.
+ 
+-Consequently, a likelihood from a superseded branch cannot support the current
++Consequently, a likelihood from an earlier specification cannot support the current
+ candidate's fit, and a counterfactual from the current candidate cannot repair
+-a missing equation in the older branch.  Every numerical result belongs to the
+-specification that produced it.  The detailed record preserves superseded
+-branches so a reader can follow the reconstruction history, but the final QE
++a missing equation in the older specification.  Every numerical result belongs to the
++specification that produced it.  The detailed record preserves earlier
++specifications so a reader can follow the reconstruction history, but the final QE
+ interpretation uses only results whose model identity is stated locally.  A revised specification needs its own comparisons of equations, inputs and
+ numerical results before conclusions from the earlier model can be carried
+ over.
+ 
+-\section{The Complete Diagnosis, Returned to the Purchase}
++\section{What the Findings Mean for the Purchase}
+ 
+ The findings follow the purchase through the economy. The bank discount factor's conditional
+ return sign and timing determine how future bank funds are valued.
+ The new-bank funding base (BGS appendix equation (C.77)) determines how those funds are replenished.  Liquidity
+ units and continuation values determine current capacity and retained cash
+ flow.  The long-bond return convention (BGS appendix equation (C.79)) determines the payoff on another balance-sheet
+-asset.  The investment normalization and capital clock determine how a lower
++asset.  The investment normalization and capital-installation timing determine how a lower
+ required return becomes productive capacity.  Wage, policy-rate, flexible-
+ output, and observation relations determine how that economy reaches inflation,
+ consumption, and the data.  The numerical findings then tell us where implementations agree, which stored results can be reproduced, which
+--- v160/visual_master_catalog.tex
++++ working/visual_master_catalog.tex
+@@ -687,7 +687,7 @@
+ % P079 / D086 / measurement_transform
+ \expandafter\def\csname bgsvisual@P079\endcsname{%
+   \BGSVisualQuestion{Which operation converts each key model variable into its observed series?}%
+-  \BGSVisualFlow{model output}{timing and steady state}{growth, rates, and spreads}{recorded BGS series}{Data transformations carry timing, units, and steady-state terms.}%
++  \BGSVisualCards{output: difference and trend}{rates: annualize}{stocks: divide by GDP}{spreads: subtract returns}{Each observation requires the transformation appropriate to its quantity. The following equations specify the dates, units and steady-state terms.}%
+ }
+ 
+ % P080 / D087 / same_object_stack
+@@ -717,13 +717,13 @@
+ % P084 / D091 / author_replay
+ \expandafter\def\csname bgsvisual@P084\endcsname{%
+   \BGSVisualQuestion{How are the reported policy paths recovered from the released calculations?}%
+-  \BGSVisualFlow{stored draws}{states and shocks}{replay formula}{headline path}{Reproducing saved author results and testing a local model answer different questions.}%
++  \BGSVisualCards{saved parameter draws}{states and shocks}{shock-removal instructions}{counterfactual calculation}{The released calculation uses these inputs together to reproduce the reported paths. Solving and testing an independently specified model is a separate comparison.}%
+ }
+ 
+ % P085 / D092 / three_sign_propagation
+ \expandafter\def\csname bgsvisual@P085\endcsname{%
+   \BGSVisualQuestion{Which stored author calculations yield the headline numbers?}%
+-  \BGSVisualTree{QE lowers spread}{investment rises}{inflation falls}{consumption can fall}{The stored author calculations reproduce the reported combination of signs.}%
++  \BGSVisualCards{saved policy paths}{investment rises}{inflation falls}{consumption falls}{These are the signs recovered from the authors' stored calculations. Their economic interpretation depends on the bank, production and lower-bound mechanisms derived earlier.}%
+ }
+ 
+ % P086 / D093 / replay_exactness
+@@ -741,7 +741,7 @@
+ % P088 / D095 / appendix_cards
+ \expandafter\def\csname bgsvisual@P088\endcsname{%
+   \BGSVisualQuestion{How do the appendix variants change the equations, sample, or posterior calculation?}%
+-  \BGSVisualCards{Appendix I: QE rule}{Appendix J: sample}{Appendix K: posterior}{Appendix L: economy}{Each appendix changes a different part of the estimation problem.}%
++  \BGSVisualCards{Appendix I: QE rule}{Appendix J: sample endpoint}{Appendix K: longer sample}{Appendix L: borrowers}{The purchase rule, sample dates and household structure change different parts of the model or estimation problem. Each requires corresponding equations and numerical results.}%
+ }
+ 
+ % P089 / D096 / evidence_map
+@@ -778,8 +778,8 @@
+ 
+ % P094 / D102 / failure_cards
+ \expandafter\def\csname bgsvisual@P094\endcsname{%
+-  \BGSVisualQuestion{How are access, search restriction, rank, and economic inconsistency distinguished?}%
+-  \BGSVisualCards{timing or units}{compatibility}{search restriction}{regime inconsistency}{Identify whether the failure concerns data loading, model specification, numerical search, or an inconsistent regime.}%
++  \BGSVisualQuestion{Does the failure concern file loading, parameter search, matrix rank, or equilibrium?}%
++  \BGSVisualCards{file loading}{parameter search}{matrix rank}{regime consistency}{Reading a saved file, admitting a parameter value, separating independent equations and checking equilibrium conditions require different tests.}%
+ }
+ 
+ % P095 / D103 / search_region

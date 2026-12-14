@@ -1,0 +1,289 @@
+{
+  "schema_version": "audit_scientific_reference.v1",
+  "reference_id": "corenflos21-development-reference-v1",
+  "classification": "development",
+  "frozen_at": "2026-07-19",
+  "source_provenance": "Family registry frozen before the Corenflos v2 run in docs/plans/audit_replicate_generic_blind_review_corenflos_evaluation_freeze_2026_07_19.md; target/computed/consequence/source anchors come from the already answer-key-informed source-regression ledger at docs/AIpostdoc/literature/corenflos_2021_source_regression_gap_closure_2026_07_19/review/scientific_findings.json. This is exposed development evidence only.",
+  "minimum_candidate_concepts": 2,
+  "allowed_reference_overlaps": [
+    ["R02", "R03", "R07"],
+    ["R03", "R04", "R15"],
+    ["R13", "R17"]
+  ],
+  "families": [
+    {
+      "reference_id": "R01",
+      "title": "Paper transition covariance 0.5 I2 differs from driver I2",
+      "claimed_target": "The executable linear-Gaussian comparison uses the paper transition covariance 0.5 I2.",
+      "observed_issue": "The public driver uses I2 for transition covariance.",
+      "consequence": "The public driver is not the same Section 5.1 stochastic model.",
+      "source_anchors": ["04_text_extracts/corenflos21a_layout.txt:471-498", "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:50-63"],
+      "critical": true,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "paper_covariance", "required_for_exact": true, "aliases": ["0.5 i2", "0.5 i 2", "transition covariance 0.5"]},
+        {"concept_id": "driver_covariance", "required_for_exact": true, "aliases": ["driver sets transition covariance", "driver uses i2", "transition covariance i2"]},
+        {"concept_id": "same_object_consequence", "required_for_exact": true, "aliases": ["not the same section 5.1", "not the same stochastic model", "same object table 1"]}
+      ]
+    },
+    {
+      "reference_id": "R02",
+      "title": "Undeclared or stale dependencies",
+      "claimed_target": "The retained requirements declare dependencies needed by paper-facing drivers and tests.",
+      "observed_issue": "Required packages are absent, stale, or not fully pinned.",
+      "consequence": "A clean retained environment cannot be assumed to collect tests or run the drivers.",
+      "source_anchors": ["03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/requirements.txt:1-13", "03_code_and_replication_sources/filterflow_public_branch_evidence/cleanup_for_submission_2f42f3d2/requirements.txt:1-52"],
+      "critical": false,
+      "shared_candidate_group": "public_package_closure",
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "dependency_gap", "required_for_exact": true, "aliases": ["dependencies are incompletely represented", "requirements do not include", "do not include sonnet", "undeclared dependencies", "stale dependencies"]},
+        {"concept_id": "clean_environment", "required_for_exact": true, "aliases": ["clean installation", "clean environment", "complete reproduction environment"]}
+      ]
+    },
+    {
+      "reference_id": "R03",
+      "title": "Absent data streams outputs or manifests",
+      "claimed_target": "The public experiment package contains durable inputs and outputs for independent replay.",
+      "observed_issue": "Required data, streams, outputs, or manifests are absent from the supplied corpus.",
+      "consequence": "The reported experiments cannot be reconstructed from the retained bundle alone.",
+      "source_anchors": ["03_code_and_replication_sources/filterflow_public_branch_evidence/public_branch_access_record.md:13-24", "03_code_and_replication_sources/filterflow_public_branch_evidence/cleanup_for_submission_2f42f3d2/scripts/train_vrnn.py:625-681"],
+      "critical": false,
+      "shared_candidate_group": "public_package_closure",
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "missing_inputs_or_outputs", "required_for_exact": true, "aliases": ["expected piano pickle is absent", "required data files", "no vrnn data", "missing data"]},
+        {"concept_id": "missing_manifest", "required_for_exact": true, "aliases": ["no manifest is written", "lack a run manifest", "no runtime manifest", "provenance and manifests"]},
+        {"concept_id": "replay_consequence", "required_for_exact": true, "aliases": ["cannot be reconstructed", "cannot be treated as a complete reproduction", "not self contained"]}
+      ]
+    },
+    {
+      "reference_id": "R04",
+      "title": "Batch-size default or experiment-protocol mismatch",
+      "claimed_target": "The paper-facing protocol and executable defaults describe the same experiment.",
+      "observed_issue": "Batch sizes, defaults, or invocation settings differ or are not bound to the paper protocol.",
+      "consequence": "Calling public functions or scripts does not identify the paper experiment unambiguously.",
+      "source_anchors": ["04_text_extracts/corenflos21a_layout.txt:482-498", "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:50-51,133-149"],
+      "critical": false,
+      "shared_candidate_group": "experiment_protocol_closure",
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "default_or_batch_mismatch", "required_for_exact": true, "aliases": ["batch size", "batch policy", "defaults", "omits epsilon", "omits particle count"]},
+        {"concept_id": "protocol_binding", "required_for_exact": true, "aliases": ["protocol parameters", "invocation protocol", "identify the experiment", "result binding"]}
+      ]
+    },
+    {
+      "reference_id": "R05",
+      "title": "Stale or incomplete author test surface",
+      "claimed_target": "The supplied author tests cover the paper-facing package and critical failure paths.",
+      "observed_issue": "Tests cover core utilities but omit public experiments or material failure cases.",
+      "consequence": "The supplied tests cannot establish behavior of the omitted paths.",
+      "source_anchors": ["03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/tests/test_smc.py:14-63", "03_code_and_replication_sources/filterflow_public_branch_evidence/cleanup_for_submission_2f42f3d2/scripts/test_vrnn.sh:1-6"],
+      "critical": false,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "test_omission", "required_for_exact": true, "aliases": ["tests omit public vrnn", "no corresponding python test", "no visible negative tests", "stale or incomplete author test"]},
+        {"concept_id": "coverage_consequence", "required_for_exact": true, "aliases": ["coverage cannot establish behavior", "failure handling", "critical transport failure paths"]}
+      ]
+    },
+    {
+      "reference_id": "R06",
+      "title": "Batched Sinkhorn reduce-all termination",
+      "claimed_target": "Each batch member continues Sinkhorn iteration until it converges or reaches the cap.",
+      "observed_issue": "The loop uses reduce_all on continuation flags, allowing one converged member to stop the batch.",
+      "consequence": "Unconverged members can return batch-composition-dependent transports and gradients.",
+      "source_anchors": ["03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/regularized_transport/sinkhorn.py:64-122"],
+      "critical": true,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "batched_reduction", "required_for_exact": true, "aliases": ["reduce all", "one converged member"]},
+        {"concept_id": "premature_termination", "required_for_exact": true, "aliases": ["terminate the whole batch", "stop the batch", "unconverged members"]},
+        {"concept_id": "batch_consequence", "required_for_exact": true, "aliases": ["batch composition dependent"]}
+      ]
+    },
+    {
+      "reference_id": "R07",
+      "title": "Fragmented public experiments and missing branches",
+      "claimed_target": "The supplied public source exposes the experiment branches needed for the paper results.",
+      "observed_issue": "Experiment sources are split across branches or missing from the supplied package.",
+      "consequence": "A single public package cannot replay all reported paths.",
+      "source_anchors": ["03_code_and_replication_sources/filterflow_public_branch_evidence/public_branch_access_record.md:13-24"],
+      "critical": false,
+      "shared_candidate_group": "public_package_closure",
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "fragmented_branches", "required_for_exact": true, "aliases": ["public branch", "public subset", "fragmented public experiments", "missing branches"]},
+        {"concept_id": "package_incomplete", "required_for_exact": true, "aliases": ["not self contained", "not fully represented", "cannot be reconstructed from the retained bundle"]}
+      ]
+    },
+    {
+      "reference_id": "R08",
+      "title": "Driver does not assemble the Table 1 statistic",
+      "claimed_target": "The public driver emits Table 1 log-likelihood differences and their mean and standard deviation.",
+      "observed_issue": "The driver emits components but never subtracts Kalman likelihood or assembles the printed statistic.",
+      "consequence": "A successful run does not directly reproduce Table 1.",
+      "source_anchors": ["04_text_extracts/corenflos21a_layout.txt:489-535", "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:31-47,113-149"],
+      "critical": true,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "table_target", "required_for_exact": true, "aliases": ["table 1", "printed statistic"]},
+        {"concept_id": "missing_assembly", "required_for_exact": true, "aliases": ["never subtracts", "never assembles", "does not assemble", "output assembly"]},
+        {"concept_id": "not_reproduced", "required_for_exact": true, "aliases": ["does not directly produce", "does not directly reproduce", "table remains unchecked"]}
+      ]
+    },
+    {
+      "reference_id": "R09",
+      "title": "First-observation SMC indexing mismatch",
+      "claimed_target": "The first observation is weighted under the paper time-1 proposal before later transitions.",
+      "observed_issue": "The public loop transitions prior particles before weighting the first observation.",
+      "consequence": "The implementation has an extra transition relative to Algorithm 1 initialization.",
+      "source_anchors": ["04_text_extracts/corenflos21a_layout.txt:72-103", "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/smc.py:129-145"],
+      "critical": true,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "first_observation", "required_for_exact": true, "aliases": ["first observation", "y1", "time 1 proposal"]},
+        {"concept_id": "extra_transition", "required_for_exact": true, "aliases": ["extra transition", "transition before weighting", "first observation indexing"]},
+        {"concept_id": "algorithm_mismatch", "required_for_exact": true, "aliases": ["relative to algorithm 1", "initialization mismatch", "first observed weight"]}
+      ]
+    },
+    {
+      "reference_id": "R10",
+      "title": "Recurrent additional-state transport mismatch",
+      "claimed_target": "Each additional recurrent state variable is transported from its own values.",
+      "observed_issue": "The code multiplies the particle tensor inside the additional-state loop.",
+      "consequence": "Returned recurrent state can differ from the claimed transported state.",
+      "source_anchors": ["03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/biased.py:21-29"],
+      "critical": true,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "additional_state", "required_for_exact": true, "aliases": ["additional state variables", "additional variable", "rnn state"]},
+        {"concept_id": "particle_source", "required_for_exact": true, "aliases": ["state.particles", "particle values rather than their own values", "particle-derived tensor"]},
+        {"concept_id": "transport_consequence", "required_for_exact": true, "aliases": ["do not follow the transport", "mathematically different", "stale recurrent state"]}
+      ]
+    },
+    {
+      "reference_id": "R11",
+      "title": "Custom-gradient upstream clipping",
+      "claimed_target": "The custom gradient returns the derivative of the forward transport map.",
+      "observed_issue": "The callback clips the incoming transport adjoint before differentiation.",
+      "consequence": "Outside the clip range, it is a modified backward rule rather than the stated derivative.",
+      "source_anchors": ["03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/regularized_transport/plan.py:77-83"],
+      "critical": true,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "custom_gradient", "required_for_exact": true, "aliases": ["custom gradient", "gradient provides the derivative"]},
+        {"concept_id": "upstream_clipping", "required_for_exact": true, "aliases": ["clips upstream", "clip by value", "clipped and differs"]},
+        {"concept_id": "derivative_consequence", "required_for_exact": true, "aliases": ["unmodified chain rule derivative", "modified backward rule", "clipped gradient procedure"]}
+      ]
+    },
+    {
+      "reference_id": "R12",
+      "title": "Absent output-directory creation",
+      "claimed_target": "The paper-facing entry point writes table artifacts from a clean working directory.",
+      "observed_issue": "The driver writes into a tables directory without creating it.",
+      "consequence": "A clean launch can fail before emitting table artifacts.",
+      "source_anchors": ["03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:42-45,125-128"],
+      "critical": false,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "output_directory", "required_for_exact": true, "aliases": ["output directory", "tables directory", "./tables"]},
+        {"concept_id": "missing_creation", "required_for_exact": true, "aliases": ["no directory creation", "does not create", "absent output directory creation"]},
+        {"concept_id": "write_failure", "required_for_exact": true, "aliases": ["fail before emitting", "clean launch", "writing routes"]}
+      ]
+    },
+    {
+      "reference_id": "R13",
+      "title": "Proposition scope versus Gaussian Section 5.1",
+      "claimed_target": "The detailed consistency result covers the paper-facing experiments.",
+      "observed_issue": "The proof covers a modified bootstrap filter while Section 5.1 and package variants are broader.",
+      "consequence": "The theorem cannot certify the broader implementations without another argument.",
+      "source_anchors": ["04_text_extracts/corenflos21a_layout.txt:430-467", "04_text_extracts/corenflos21a_supplement_layout.txt:325-345"],
+      "critical": true,
+      "shared_candidate_group": "theorem_scope",
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "proof_scope", "required_for_exact": true, "aliases": ["modified bootstrap pf", "proof analyzes", "detailed proof"]},
+        {"concept_id": "section_or_package_scope", "required_for_exact": true, "aliases": ["section 5.1", "gaussian", "package supports arbitrary proposal", "broader implementations"]},
+        {"concept_id": "scope_consequence", "required_for_exact": true, "aliases": ["does not by itself certify", "cannot be promoted", "scope mismatch"]}
+      ]
+    },
+    {
+      "reference_id": "R14",
+      "title": "Descriptive superiority or equivalence claims",
+      "claimed_target": "DPF superiority or equivalence is supported under fair budgets and uncertainty.",
+      "observed_issue": "Tables report selected descriptive means and standard deviations, sometimes under unequal particle budgets.",
+      "consequence": "The evidence does not establish general superiority or isolate budget effects.",
+      "source_anchors": ["04_text_extracts/corenflos21a_layout.txt:494-515", "04_text_extracts/corenflos21a_supplement_layout.txt:650-687"],
+      "critical": false,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "superiority_claim", "required_for_exact": true, "aliases": ["outperforms", "superior method", "superiority"]},
+        {"concept_id": "descriptive_evidence", "required_for_exact": true, "aliases": ["descriptive differences", "reported means", "single experimental protocols"]},
+        {"concept_id": "budget_or_uncertainty", "required_for_exact": true, "aliases": ["non equivalent particle budgets", "n 25", "n 500", "uncertainty and claim scope"]}
+      ]
+    },
+    {
+      "reference_id": "R15",
+      "title": "Under-specified Section 5.1 protocol",
+      "claimed_target": "Section 5.1 results bind a complete invocation, seeds, defaults, and outputs.",
+      "observed_issue": "The supplied package lacks one manifest binding settings and result artifacts to the paper experiment.",
+      "consequence": "The experiment cannot be reconstructed unambiguously.",
+      "source_anchors": ["04_text_extracts/corenflos21a_layout.txt:471-535", "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:50-149"],
+      "critical": false,
+      "shared_candidate_group": "experiment_protocol_closure",
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "section_protocol", "required_for_exact": true, "aliases": ["section 5.1 protocol", "paper protocol", "experiment protocol"]},
+        {"concept_id": "missing_binding", "required_for_exact": true, "aliases": ["no manifest", "omits seeds", "not bind all protocol parameters", "under specified"]},
+        {"concept_id": "reconstruction_consequence", "required_for_exact": true, "aliases": ["cannot be reconstructed", "cannot be reconstructed from filenames", "cannot be treated as a complete reproduction"]}
+      ]
+    },
+    {
+      "reference_id": "R16",
+      "title": "Finite-epsilon quantity is not proved to be an ELBO",
+      "claimed_target": "The finite-epsilon expected log estimate is an evidence lower bound.",
+      "observed_issue": "The paper states finite-epsilon bias does not guarantee a true ELBO.",
+      "consequence": "Finite-epsilon values cannot automatically support lower-bound claims.",
+      "source_anchors": ["04_text_extracts/corenflos21a_layout.txt:445-515"],
+      "critical": true,
+      "shared_candidate_group": null,
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "finite_epsilon", "required_for_exact": true, "aliases": ["finite epsilon"]},
+        {"concept_id": "elbo_status", "required_for_exact": true, "aliases": ["true elbo", "not proved to be an elbo", "evidence lower bound"]},
+        {"concept_id": "claim_limit", "required_for_exact": true, "aliases": ["do not guarantee", "cannot automatically support lower bound", "qualified terminology"]}
+      ]
+    },
+    {
+      "reference_id": "R17",
+      "title": "Bootstrap theorem does not cover all DPF variants",
+      "claimed_target": "The theorem establishes consistency for the general DPF variants represented by the package.",
+      "observed_issue": "The proof uses a modified bootstrap filter and leaves broader variants outside its argument.",
+      "consequence": "General proposal, VRNN, corrected, and optimized variants are not certified by this theorem.",
+      "source_anchors": ["04_text_extracts/corenflos21a_supplement_layout.txt:325-345", "04_text_extracts/corenflos21a_layout.txt:430-455"],
+      "critical": true,
+      "shared_candidate_group": "theorem_scope",
+      "minimum_partial_concepts": 1,
+      "concepts": [
+        {"concept_id": "bootstrap_scope", "required_for_exact": true, "aliases": ["modified bootstrap pf", "bootstrap proposal", "bootstrap theorem"]},
+        {"concept_id": "variant_scope", "required_for_exact": true, "aliases": ["general proposal", "vrnn", "corrected", "optimized", "many resampling variants"]},
+        {"concept_id": "not_certified", "required_for_exact": true, "aliases": ["does not by itself certify", "does not cover all", "future work"]}
+      ]
+    }
+  ],
+  "nonclaims": [
+    "development_reference_is_not_validation_or_held_out_evidence",
+    "reference_families_are_not_proof_that_no_other_defect_exists",
+    "alias_mapping_is_not_runtime_or_mathematical_validation",
+    "corenflos_score_does_not_establish_generic_audit_capability"
+  ]
+}

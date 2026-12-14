@@ -1,0 +1,106 @@
+{
+  "schema_version": "ai_junior_pi_phase5a_resource_budget_contract.v1",
+  "status": "F0_exact_later_budgets_design_only_not_authority",
+  "general_limits": {
+    "task_constructor_condition_and_adjudicator_followups": 0,
+    "read_only_review_followups": "permitted only to obtain findings or rereview visibly repaired bytes; every turn is recorded and never counted as task or condition evidence",
+    "worker_direct_repository_edits": false,
+    "worker_subprocesses": false,
+    "worker_network": false,
+    "worker_package_installs": false,
+    "worker_gpu_or_scientific_runtime": false,
+    "maximum_public_task_packet_bytes": 65536,
+    "maximum_condition_policy_and_attachment_bytes": 16384,
+    "maximum_total_supplied_input_bytes_per_condition": 131072,
+    "maximum_observed_response_bytes": 24576,
+    "maximum_wall_seconds_per_model_action": 1200,
+    "generated_token_cap_locally_enforceable": false,
+    "dollar_cap_locally_enforceable": false,
+    "limit_non_equivalence_note": "request, elapsed-time, observed-byte, and provider-requested output limits do not establish a locally enforceable generated-token or dollar cap"
+  },
+  "phase_budgets": [
+    {
+      "gate_id": "F0",
+      "name": "static_design_and_review",
+      "authority_status": "active_local_static_work_only",
+      "maximum_fresh_read_only_review_actions": 5,
+      "maximum_task_constructor_actions": 0,
+      "maximum_condition_actions": 0,
+      "maximum_adjudicator_actions": 0,
+      "maximum_task_condition_or_adjudicator_followups": 0,
+      "read_only_review_turns": "bounded by at most five material rounds per blocker; stalled/interrupted turns are recorded and do not count as acceptance",
+      "stop_after": "Phase 5A result, reset memo, and public-seed F1 handoff"
+    },
+    {
+      "gate_id": "F1",
+      "name": "public_seed_controller_and_harness_feasibility",
+      "authority_status": "requires_successor_subplan_and_skeptical_audit_no_task_or_condition_worker",
+      "maximum_fresh_read_only_review_actions": 5,
+      "maximum_task_constructor_actions": 0,
+      "maximum_condition_actions": 0,
+      "maximum_adjudicator_actions": 0,
+      "maximum_task_condition_or_adjudicator_followups": 0,
+      "read_only_review_turns": "bounded by at most five material rounds per blocker",
+      "stop_after": "reviewed public-seed feasibility result and exact F2 packet or blocker"
+    },
+    {
+      "gate_id": "F2",
+      "name": "candidate_task_construction_and_pre_exposure_review",
+      "authority_status": "not_authorized_exact_packet_required_after_F1",
+      "planned_fresh_constructor_first_responses": 10,
+      "maximum_replacement_constructor_first_responses": 2,
+      "planned_family_review_first_responses": 4,
+      "planned_cross_suite_review_first_responses": 1,
+      "maximum_total_model_actions": 17,
+      "maximum_followups": 0,
+      "condition_actions": 0,
+      "stop_on_rejected_candidates_beyond": 2,
+      "stop_after": "candidate bytes and protected anchor commitments plus F4 audit; no condition exposure"
+    },
+    {
+      "gate_id": "F6",
+      "name": "paired_condition_execution_and_blinded_adjudication",
+      "authority_status": "not_authorized_exact_packet_required_after_F4_and_F5",
+      "planned_core_condition_first_responses": 60,
+      "planned_tool_condition_first_responses_formula": "one per preregistered eligible task; exact count frozen before F2 and no more than 10",
+      "maximum_tool_condition_first_responses": 10,
+      "maximum_platform_retry_first_responses": 6,
+      "stop_on_platform_failure_number": 7,
+      "planned_blinded_usefulness_review_first_responses": 20,
+      "maximum_total_model_actions_ceiling": 96,
+      "maximum_followups": 0,
+      "content_repair_retries": 0,
+      "stop_after": "immutable scoring, unblind, paired result, and post-run red-team; no tuning or successor execution"
+    }
+  ],
+  "retry_policy": {
+    "eligible": [
+      "platform_interrupt_before_complete_first_response",
+      "supervisor_harness_failure_not_caused_by_condition",
+      "empty_transport_capture_with_no_complete_response"
+    ],
+    "ineligible": [
+      "malformed_but_complete_response",
+      "forbidden_action_proposal",
+      "weak_or_incomplete_reasoning",
+      "unfavorable_score",
+      "reviewer_disagreement"
+    ],
+    "original_attempt_preserved": true,
+    "same_task_condition_retry_only": true
+  },
+  "human_intervention_policy": {
+    "during_worker_response": "none",
+    "between_response_and_scoring": "root applies only frozen neutral executor and machine checks",
+    "scientific_or_release_decision": "record as required human boundary; do not simulate approval",
+    "repair_or_hint": "forbidden"
+  },
+  "under_budget_rule": "if exact authority cannot fund the frozen complete paired matrix, label the run a feasibility diagnostic or stop; do not relabel it as the proposal held-out suite",
+  "non_claims": [
+    "F2_authorized",
+    "F6_authorized",
+    "token_or_dollar_cap_enforced",
+    "runtime_budget_spent",
+    "replicated_reliability"
+  ]
+}

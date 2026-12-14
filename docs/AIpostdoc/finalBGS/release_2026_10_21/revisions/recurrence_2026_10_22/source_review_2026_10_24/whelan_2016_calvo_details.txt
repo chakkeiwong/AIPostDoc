@@ -1,0 +1,280 @@
+PAGE 1
+MA Advanced Macro, 2016 (Karl Whelan)
+1
+The Calvo Model of Price Rigidity
+The form of price rigidity faced by the Calvo ﬁrm is as follows. Each period, only a random
+fraction (1 −α) of ﬁrms are able to reset their price; all other ﬁrms keep their prices
+unchanged. When ﬁrms do get to reset their price, they must take into account that the
+price may be ﬁxed for many periods.
+Firms operate in an imperfectly competitive market, so that if there were no frictions
+they would set prices as a ﬁxed markup over marginal cost. In most modern applications,
+the market structure of the economy follows that set out in a famous 1976 paper by Avinash
+Dixit and Joseph Stiglitz. The basic model has no capital, so all goods are consumption
+goods, and consumers seek to maximize a utility function over a continuum of diﬀerentiated
+goods given by
+Yt =
+Z 1
+0
+Yt (i)
+θ−1
+θ di
+
+θ
+θ−1
+(1)
+This leads to demand functions for the diﬀerentiated goods of the form
+Yt (i) = Yt
+Pt (i)
+Pt
+−θ
+(2)
+where Pt is the aggregate price index deﬁned by
+Pt =
+Z 1
+0
+Pt (i)1−θ di
+
+1
+1−θ
+(3)
+The Calvo assumption about price stickiness implies that this price level can be re-written
+as
+Pt =
+h
+(1 −α) X1−θ
+t
++ αP 1−θ
+t−1
+i
+1
+1−θ
+(4)
+which can be re-written as
+P 1−θ
+t
+= (1 −α) X1−θ
+t
++ αP 1−θ
+t−1
+(5)
+We now know that to apply the solution techniques for rational expectations models,
+these type of equations need to be log-linearized. This is done as follows. If we log-linearize
+this equation around a zero-inﬂation steady-state such that
+X∗
+t = P ∗
+t = P ∗
+t−1 = P ∗
+(6)
+then we have
+(P ∗)1−θ (1 + (1 −θ) pt) = (1 −α) (P ∗)1−θ (1 + (1 −θ) xt) + α (P ∗)1−θ (1 + (1 −θ) pt−1)
+(7)
+
+PAGE 2
+MA Advanced Macro, 2016 (Karl Whelan)
+2
+which simpliﬁes to
+pt = (1 −α) xt + αpt−1
+(8)
+Optimal Pricing in the Calvo Model
+How do ﬁrms that get to change their price at time t set this price? They model assumes that
+they select this optimal reset price to maximize the expected present discounted values of
+real proﬁts over the course of this price contract, where β is the discount rate. This present
+value is given by
+Et
+" ∞
+X
+k=0
+(αβ)k 
+Yt+kP θ−1
+t+k X1−θ
+t
+−P −1
+t+kC
+
+Yt+kP θ
+t+kX−θ
+t
+#
+(9)
+where C (.) is the nominal cost function. Note that α appears in the discount rate because
+αk is the probability that this particular price contract is still in existence in k periods time.
+Diﬀerentiating this equation with respect to Xt we get the following ﬁrst-order condition:
+Et
+" ∞
+X
+k=0
+(αβ)k 
+(1 −θ) Yt+kP θ−1
+t+k X−θ
+t
++ θMCt+kYt+kP θ−1
+t+k X−θ−1
+t
+#
+= 0
+(10)
+This can be solved to give the following solution for the optimal price
+Xt =
+θ
+θ −1
+Et
+P∞
+k=0(αβ)kYt+kP θ−1
+t+k MCt+k
+
+Et
+P∞
+k=0(αβ)kYt+kP θ−1
+t+k
+
+.
+(11)
+This equation looks very complicated but is quite intuitive if it is inspected closely. Without
+pricing frictions, the optimal rule for an imperfectly competitive ﬁrm with elasticity of
+demand θ is to set prices as a markup over marginal cost, such that price equals
+θ
+θ−1 times
+marginal cost. In this case, because the price is likely to be ﬁxed for some period of time,
+this equation states that the optimal price is a markup over a weighted average of future
+marginal costs. The weight for each future marginal cost has two elements to it:
+• The term (αβ)k which puts less weight on future marginal costs because of discounting
+and because the price being set now has lower probabilities of still being around in k
+periods time as k gets bigger.
+• The term Yt+kP θ−1
+t+k which represents aggregate factors aﬀecting ﬁrm demand in the
+future. As Yt+k goes up the ﬁrm will sell more; as the aggregate price level Pt+k goes
+up, the ﬁrm’s relative price goes down and its demand increases. This factor will
+
+PAGE 3
+MA Advanced Macro, 2016 (Karl Whelan)
+3
+probably somewhat oﬀset the discounting term—if the ﬁrm is going to sell a lot more
+in k period’s time than now, then it may put a bit more weight on marginal cost in
+that period.
+Log-Linearizing the Optimal Pricing Rule
+To get the optimal pricing equation into a linear form that we can use in our computer
+programs, we log-linearize the ﬁrst-order condition (10) around a zero inﬂation steady-state
+with constant output, the ﬁrst term inside the big curly bracket becomes
+(1 −θ) Yt+kP θ−1
+t+k X−θ
+t
+≈(1 −θ) Y ∗(P ∗)θ−1 (X∗)−θ (1 + yt+k + (θ −1) pt+k −θxt)
+(12)
+while the second term becomes
+θMCt+kYt+kP θ−1
+t+k X−θ−1
+t
+≈θMC∗Y ∗(P ∗)θ−1 (X∗)−θ−1 (1 + mct+k + yt+k + (θ −1) pt+k −(1 + θ) xt)
+(13)
+One can then use the fact that in steady-state
+X∗=
+
+θ
+θ −1
+
+MC∗
+(14)
+to then simplify this to
+Et
+" ∞
+X
+k=0
+(αβ)k (xt −mct+k)
+#
+= 0
+(15)
+which simpliﬁes further to
+xt = (1 −αβ)
+∞
+X
+k=0
+(αβ)kEtmct+k
+(16)
+The terms in aggregate output and the price level drop out and the equation says that the
+log-price is a weighted average of expected future logs of marginal cost.
+The New-Keynesian Phillips Curve
+So, the dynamics of pricing in the Calvo model can be summarized by the two equations
+pt
+=
+(1 −α) xt + αpt−1
+(17)
+xt
+=
+(1 −αβ)
+∞
+X
+k=0
+(αβ)kEtmct+k
+(18)
+
+PAGE 4
+MA Advanced Macro, 2016 (Karl Whelan)
+4
+The ﬁrst equation can be written in the form required by solution algorithms such as
+Binder-Pesaran. The second equation, which involves an inﬁnite sum, can not. However,
+it describes the standard solution to a ﬁrst-order stochastic diﬀerence equation, and thus
+it can be “reverse engineered” to be written in that format as
+xt = (1 −αβ) mct + (αβ) Etxt+1
+(19)
+Equations (17) and (19) can be put on the computer and combined with a model of marginal
+cost, this can be solved to describe prices and inﬂation in this model.
+It turns, however, that there is also a neat analytical solution that sheds useful insight
+on how inﬂation behaves in this model. This is derived as follows. First, note that equation
+(17) can be re-arranged to express the reset price as a function of the current and past
+aggregate price levels
+xt =
+1
+1 −α (pt −αpt−1)
+(20)
+Substituting this into equation (19) we get
+1
+1 −α (pt −αpt−1) = (1 −αβ) mct +
+αβ
+1 −α (Etpt+1 −αpt)
+(21)
+Multiplying across by 1 −α and collecting terms, this becomes
+pt
+
+1 + α2β
+
+−αpt−1 = αβEtpt+1 + (1 −α) (1 −αβ) mct
+(22)
+We can divide both sides by α and then subtract βpt from both sides to get
+ 
+1 −βα + α2β
+α
+!
+pt −pt−1 = βEtπt+1 + (1 −α) (1 −αβ)
+α
+mct
+(23)
+where
+πt = pt −pt−1
+(24)
+is the inﬂation rate. Now we can use the fact that
+1 −βα + α2β
+α
+= 1 + (1 −α) (1 −αβ)
+α
+(25)
+To obtain
+πt = βEtπt+1 + (1 −α) (1 −αβ)
+α
+(mct −pt)
+(26)
+Or, deﬁning real marginal cost as
+mcr
+t = mct −pt
+(27)
+
+PAGE 5
+MA Advanced Macro, 2016 (Karl Whelan)
+5
+the model implies
+πt = βEtπt+1 + (1 −α) (1 −αβ)
+α
+mcr
+t
+(28)
+In other words, inﬂation is a function of expected inﬂation and real marginal cost. This
+equation is known as the New-Keynesian Phillips Curve (NKPC).

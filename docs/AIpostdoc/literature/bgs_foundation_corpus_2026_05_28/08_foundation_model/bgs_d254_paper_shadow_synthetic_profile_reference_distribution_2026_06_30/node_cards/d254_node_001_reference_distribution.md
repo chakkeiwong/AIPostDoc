@@ -1,0 +1,5 @@
+# D254 Node 001: Synthetic Profile Reference Distribution
+
+Verdict: `D254_REFERENCE_DISTRIBUTION_SUPPORTS_ACCEPTED_EQUIVALENT_GATE`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d254_paper_shadow_synthetic_profile_reference_distribution_2026_06_30/run/d254_reference_distribution_result.json`.

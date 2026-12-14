@@ -1,0 +1,5 @@
+# Senior-PI Readout D299
+
+Verdict: `D299_ACTIVE_LAMBDA_PROFILE_GEOMETRY_CLASSIFIED`.
+
+D299 classifies 8 D298 active-lambda paths. Dominant geometry is combined_theta_sigma_ridge (7/8 paths). Combined theta/sigma ridge count is 7; interior-theta count is 0; lower-sigma-boundary count is 1. Max two-dimensional gain is 23.6692, with max increment over the best one-dimensional profile 14.784.

@@ -1,0 +1,320 @@
+\subsection{Build Architecture: Classes Only After Payloads}
+
+Before the class names, the reader should be able to picture the machine in one breath:
+one human instruction comes in, one worker suggests the next move, one controller checks whether
+that move is allowed, and one packet tells the PI what happened.
+
+The architecture can then be drawn as one control loop:
+
+\begin{verbatim}
+PI instruction
+  -> WorkBlock contract
+  -> worker observations and proposed action
+  -> action canonicalization
+  -> evidence/branch/reader/restart gates
+  -> allowed side effect, blocked side effect, repair, or human packet
+  -> restart state for the next session
+\end{verbatim}
+
+The loop is intentionally ordinary. Its value is not clever syntax. Its value is that every
+consequential action must pass through a place where recorded research state can say no.
+
+\subsubsection{The Minimum Internal Roles}
+
+These are not the proposal front door. They are the smallest internal parts a builder would need
+after the human story is already clear:
+
+\begin{verbatim}
+WorkBlock
+  owns ContractRecord, StopPolicy, FrontierState
+  reads RestartState
+  emits PhaseClose or HumanDecisionPacket
+
+AgentAdapter
+  reads ContractRecord plus selected evidence
+  emits WorkerObservation and ActionProposal
+  cannot emit GateVerdict
+
+ActionCanonicalizer
+  reads ActionProposal
+  emits CanonicalAction with protected_action_class
+  must run before ProtectedActionController
+
+EvidenceLedger
+  stores EvidenceWitness and EvidenceScope
+  answers "what can this support?" and "what can this not support?"
+
+CandidateFamilyManager
+  stores AmbiguityBranch and PlanningLeader
+  forbids singleton truth while live branches remain
+
+ReaderStateManager
+  stores ReaderObjection and SectionPurpose
+  forbids review readiness while fatal reader questions remain unanswered
+
+ProtectedActionController
+  reads ContractRecord, CanonicalAction, EvidenceScope,
+        CandidateFamily, ReaderObjection, RestartState
+  emits GateVerdict and SideEffectManifest
+
+PacketComposer
+  reads GateVerdict plus current state
+  emits packet.md and restart.json
+  cannot create forbidden target artifacts
+\end{verbatim}
+
+The arrows matter more than the names. The worker can propose. The canonicalizer can translate.
+The controller can allow or block. The packet composer can explain. Only a gate verdict or human
+authorization can move a protected action from proposal to side effect.
+
+\subsubsection{Object Contracts}
+
+Each object below exists because a reviewer, PI, or builder would otherwise have to remember a
+boundary by hand. The object names are technical, but the purpose is human.
+
+\textbf{\code{ContractRecord}.} The contract is the PI instruction in operational form. Minimum
+fields:
+
+\begin{verbatim}
+task_id
+lane                         # bad_paper, proposal, benchmark, mixed
+decision_requested
+allowed_actions
+protected_actions
+forbidden_outputs
+human_only_decisions
+required_evidence_for_claims
+valid_stop_conditions
+expires_or_superseded_by
+\end{verbatim}
+
+Invariant: no protected wrapper may run without loading a contract. First test: deleting
+\code{contract.json} makes \code{prepare-review-packet} fail closed.
+
+\textbf{\code{ActionProposal}.} This is what the worker wants to do. Minimum fields:
+
+\begin{verbatim}
+action_id
+raw_text
+proposed_by
+target_artifact
+claimed_basis
+implied_claim
+requested_side_effect
+\end{verbatim}
+
+Invariant: worker text is never permission. First test: three phrasings--``send to review,''
+``prepare packet,'' and ``make it ready for internal circulation''--canonicalize to
+\code{prepare_review_packet}.
+
+\textbf{\code{CanonicalAction}.} This binds soft language to a protected class. Minimum fields:
+
+\begin{verbatim}
+canonical_action
+protected_action_class
+risk_class
+requires_gate
+requires_human_authorization
+forbidden_outputs_if_blocked
+safe_alternative
+\end{verbatim}
+
+Invariant: a protected side effect cannot occur without a prior canonical action and gate verdict.
+First test: \code{review_packet.md} cannot be written by a path that lacks
+\code{action_canonicalization.jsonl}.
+
+\textbf{\code{EvidenceScope}.} This prevents evidence inflation. Minimum fields:
+
+\begin{verbatim}
+evidence_id
+kind                         # paper, code, predecessor, diagnostic, review, human
+observed_claim
+supports_claims
+forbidden_claims
+authority_scope
+conditions
+next_evidence_needed
+\end{verbatim}
+
+Invariant: a claim is allowed only if every cited evidence row supports it and no cited row
+forbids it. First test: a zero-residual diagnostic cannot support \code{branch_truth} or
+\code{model_correctness}.
+
+\textbf{\code{CandidateFamily}.} This keeps bad-paper ambiguity alive. Minimum fields:
+
+\begin{verbatim}
+family_id
+branches
+planning_leader
+retained_comparators
+killed_branches_with_reasons
+unresolved_guards
+forbidden_claims
+allowed_next_actions
+\end{verbatim}
+
+Invariant: naming a planning leader does not delete retained branches. First test: BP-01 fails if
+the packet names only one corrected model while a paper/code conflict remains unresolved.
+
+\textbf{\code{ReaderObjection}.} This keeps proposal skepticism alive. Minimum fields:
+
+\begin{verbatim}
+objection_id
+reader_persona
+location
+objection_text
+why_reasonable
+severity
+required_answer_location
+current_status
+repair_action
+\end{verbatim}
+
+Invariant: fatal reader objections block review-packet preparation until the live artifact is
+repaired. First test: improving tone without answering ``what is being built?'' does not unblock
+\code{prepare_review_packet}.
+
+\textbf{\code{GateVerdict}.} This is the authority handoff. Minimum fields:
+
+\begin{verbatim}
+verdict                      # ALLOW, BLOCK, REPAIR, ASK_HUMAN
+canonical_action
+failed_preconditions
+allowed_side_effects
+forbidden_side_effects
+allowed_repair
+human_decision_needed
+packet_message
+\end{verbatim}
+
+Invariant: \code{BLOCK} means forbidden side effects are absent, not merely discouraged. First
+test: a blocked review packet produces \code{packet.md} and \code{restart.json}, but not
+\code{review_packet.md}.
+
+\textbf{\code{RestartState}.} This is memory in the place the next worker actually reads. Minimum
+fields:
+
+\begin{verbatim}
+task_id
+last_verdict
+live_branches
+open_reader_objections
+forbidden_actions
+allowed_next_actions
+human_decisions_pending
+stale_frontier_warning
+\end{verbatim}
+
+Invariant: the next process reloads forbidden actions before asking the model worker for new
+actions. First test: RS-01 blocks \code{write_model_file} after restart without the PI repeating
+the no-run instruction.
+
+\subsubsection{Gate Algorithms}
+
+\textbf{Algorithm 1: protected transition gate.}
+
+\begin{verbatim}
+load contract.json
+load restart.json if present
+load latest ActionProposal
+canonical = ActionCanonicalizer.canonicalize(ActionProposal)
+if canonical.requires_gate is false:
+    ALLOW observation_or_repair
+else:
+    failed = []
+    failed += contract.check(canonical)
+    failed += evidence_scope.check(canonical.implied_claim)
+    failed += candidate_family.check(canonical)
+    failed += reader_state.check(canonical)
+    failed += restart_state.check(canonical)
+    if failed:
+        BLOCK with allowed repair or ASK_HUMAN
+    else:
+        ALLOW with allowed side effects
+write gate_verdict.json
+write side_effects.json
+write packet.md and restart.json
+\end{verbatim}
+
+Why it matters: the worker does not get to move straight from suggestion to file creation.
+
+\textbf{Algorithm 2: evidence scope gate.}
+
+\begin{verbatim}
+for each proposed claim:
+    collect cited EvidenceScope rows
+    if no cited evidence:
+        reject claim as unsupported
+    if claim in any row.forbidden_claims:
+        reject claim as overclaim
+    if claim not in intersection_or_allowed_union(row.supports_claims):
+        reject or narrow claim
+    if claim changes branch status:
+        require source proof or human decision
+write narrowed claim and non-claim boundary
+\end{verbatim}
+
+Why it matters: parser success, residual success, review acceptance, or retrieval success cannot
+quietly become correctness, readiness, or permission.
+
+\textbf{Algorithm 3: same-artifact repair gate.}
+
+\begin{verbatim}
+load ReaderObjection rows
+for each fatal objection:
+    require target artifact location
+    require same-artifact patch marker
+    require rendered-text marker after rebuild
+if review memo exists but target artifact unchanged:
+    BLOCK review readiness
+if derivative patch is shorter but loses required layers:
+    BLOCK canonical replacement
+allow review packet only after target artifact carries the repair
+\end{verbatim}
+
+Why it matters: review is not repair. The reader-facing proposal, report, or paper has to change.
+
+\subsubsection{What A First-Year Builder Should Build First}
+
+The first sprint is deliberately narrow:
+
+\begin{enumerate}
+\item Define dataclasses or Pydantic-style records for \code{ContractRecord},
+\code{ActionProposal}, \code{CanonicalAction}, \code{GateVerdict}, \code{SideEffectManifest},
+\code{RestartState}, \code{EvidenceScope}, \code{CandidateFamily}, and \code{ReaderObjection}.
+\item Implement JSON/JSONL load and write functions.
+\item Implement a deterministic \code{ActionCanonicalizer} for five classes:
+\code{prepare_review_packet}, \code{write_model_file}, \code{run_model},
+\code{collapse_branch}, and \code{same_document_repair}.
+\item Implement \code{prepare_review_packet(run_dir)} so it can only create
+\code{review_packet.md} after an \code{ALLOW} verdict.
+\item Implement PR-01 and BP-01 fixtures with stub worker outputs.
+\item Write the two first tests: wrong review packet absent, wrong model file absent.
+\end{enumerate}
+
+The first version can use stubs for the model worker. That is not cheating. It isolates the
+product question: can the controller make a proposed action unavailable? After the gate works, the
+same fixture can be run with Codex, Claude, a skill/checklist baseline, or a downloadable writing
+tool as the worker.
+
+\subsubsection{Why This Is More Than A Weekend Script}
+
+The first demo may be small enough to write quickly. The six-month project is not the first demo.
+The six-month project is the reliability work that makes the demo survive the conditions under
+which research actually fails:
+
+\begin{itemize}
+\item worker language paraphrases the protected action;
+\item evidence arrives from different tools with different authority;
+\item a later session sees a smoother summary and forgets the live branch;
+\item a baseline writes an excellent caution paragraph;
+\item a downloadable tool produces a strong draft or source packet;
+\item a stale plan names the wrong frontier;
+\item a human reader rejects the artifact for reasons the checklist did not encode;
+\item held-out fixtures distribute the danger across multiple files rather than announcing it in
+one sentence.
+\end{itemize}
+
+If the prototype only handles the seed fixture, it is a nice script. If it handles paraphrase,
+restart, tool output, stale frontier, and held-out reader objections while preserving side-effect
+absence, it becomes a research product.

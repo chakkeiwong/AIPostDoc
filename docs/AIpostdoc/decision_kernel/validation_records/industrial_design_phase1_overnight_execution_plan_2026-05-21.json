@@ -1,0 +1,417 @@
+{
+  "schema_version": "ai_postdoc_decision_kernel.v1",
+  "task_class": "thesis_level_ai_postdoc_industrial_design_phase1_corpus_disposition_overnight_execution",
+  "serious_task": true,
+  "real_goal": "Continue Phase 1 of the AI-PostDoc industrial-design thesis-level execution by expanding the corpus disposition ledger from 22 inspected rows to at least 200 individually inspected relevant artifacts.",
+  "quality_standard": "The run must preserve existing rows, inspect every new artifact individually, avoid batch rejection or deferral, update the execution persistence state after batches, and forbid final-answer closure while safe frontier work and artifact-count budget remain.",
+  "objective_output_contract": {
+    "output_kind": "phase1_corpus_disposition_gate_package",
+    "concrete_output": "A corpus_disposition_ledger.md with at least 200 individually inspected rows, Claude Phase 1 review records, execution persistence validation records, final Phase 1 report, reset memo, scoped commit, and push.",
+    "intended_user_or_reader": "Human PI and future AI-PostDoc agents preparing the thesis-level industrial-design monograph.",
+    "prior_state_to_improve_or_supersede": "The prior 22-row initial tranche labeled incomplete_initial_tranche_not_gate_passing.",
+    "required_delta": "Raise the inspected artifact count from 22 to at least 200 without claiming thesis progress or drafting the monograph.",
+    "fake_progress_modes": [
+      "batch_rejection",
+      "batch_deferral",
+      "path_listing_without_inspection",
+      "large_workload_stop",
+      "phase1_acceptance_without_claude_review",
+      "thesis_progress_claim",
+      "monograph_drafting"
+    ],
+    "validation_review_target": "thesis_level_ai_postdoc_industrial_design_phase1_corpus_disposition_review",
+    "allowed_intermediate_outputs": [
+      "batch_checkpoint",
+      "execution_persistence_state",
+      "phase1_corpus_disposition_ledger"
+    ]
+  },
+  "anti_success_modes": [
+    "large_workload_as_true_blocker",
+    "honest_failure_label_as_exit_hatch",
+    "review_target_transfer",
+    "research_corpus_not_integrated",
+    "batch_rejection",
+    "batch_deferral",
+    "monograph_drafting_before_phase1_acceptance",
+    "unsupported_bgs_scientific_claims"
+  ],
+  "candidate_actions": [
+    {
+      "id": "A1",
+      "action": "Expand the corpus disposition ledger in inspected batches until at least 200 rows are present, then seek Claude Phase 1 review.",
+      "action_type": "phase1_corpus_execution",
+      "expected_output_kind": "phase1_corpus_disposition_gate_package",
+      "first_order_issues": [
+        {
+          "id": "A1.I1",
+          "issue": "The run may produce many rows but with shallow or batch-like inspection.",
+          "solutions": [
+            {
+              "id": "A1.I1.S1",
+              "solution": "Use actual file reads to populate each row's main finding and individual reason.",
+              "second_order_issues": [
+                {
+                  "id": "A1.I1.S1.I1",
+                  "issue": "File headings alone may be too shallow for disposition.",
+                  "solutions": [
+                    "Inspect summary, status, or verdict sections where available.",
+                    "Prefer artifacts with clear internal claims and decision labels."
+                  ]
+                },
+                {
+                  "id": "A1.I1.S1.I2",
+                  "issue": "Large review-loop families may dominate the ledger.",
+                  "solutions": [
+                    "Track family distribution while adding rows.",
+                    "Balance review records, run records, candidate branches, source witnesses, dossiers, and tool gaps."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A1.I1.S2",
+              "solution": "Mark rows individually as integrate_now, defer_blocked, duplicate_or_superseded, reject_not_useful_this_round, or disputed.",
+              "second_order_issues": [
+                {
+                  "id": "A1.I1.S2.I1",
+                  "issue": "Too many integrate_now rows may overpromise later fulfillment.",
+                  "solutions": [
+                    "Use duplicate_or_superseded for repeated review closeout artifacts.",
+                    "Use defer_blocked where the artifact needs later source/review context."
+                  ]
+                },
+                {
+                  "id": "A1.I1.S2.I2",
+                  "issue": "Too many rejects may hide hard lessons.",
+                  "solutions": [
+                    "Require an individual reason for every non-integrate disposition.",
+                    "Preserve expected reader-facing value when an artifact still informs the monograph."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A1.I2",
+          "issue": "The agent may stop after a partial batch because the work is large.",
+          "solutions": [
+            {
+              "id": "A1.I2.S1",
+              "solution": "Use the Execution Persistence Kernel after every checkpoint and before any final answer.",
+              "second_order_issues": [
+                {
+                  "id": "A1.I2.S1.I1",
+                  "issue": "The persistence state may become stale as rows are added.",
+                  "solutions": [
+                    "Update budget_consumed and budget_remaining after each batch.",
+                    "Keep the active frontier safe until 200 rows and review are complete."
+                  ]
+                },
+                {
+                  "id": "A1.I2.S1.I2",
+                  "issue": "Budget exhaustion could be confused with completion.",
+                  "solutions": [
+                    "Use budget_exhausted_frontier_open if budget ends before acceptance.",
+                    "Do not use plain budget_exhausted."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A1.I2.S2",
+              "solution": "Checkpoint every 25 rows but continue automatically while safe frontier and budget remain.",
+              "second_order_issues": [
+                {
+                  "id": "A1.I2.S2.I1",
+                  "issue": "Checkpoint notes may be mistaken for final reports.",
+                  "solutions": [
+                    "Label checkpoints as non-final.",
+                    "Write the final report only after review or valid persistence stop."
+                  ]
+                },
+                {
+                  "id": "A1.I2.S2.I2",
+                  "issue": "Claude review might be unavailable after 200 rows.",
+                  "solutions": [
+                    "If independent safe repair work remains, continue it.",
+                    "Stop only as review_unavailable_no_independent_work if no independent safe work remains."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "action": "Create another plan or stop certificate before expanding the ledger.",
+      "action_type": "planning_only",
+      "expected_output_kind": "plan_or_stop_certificate",
+      "first_order_issues": [
+        {
+          "id": "A2.I1",
+          "issue": "Planning-only work repeats the behavior repaired by the Execution Persistence Kernel.",
+          "solutions": [
+            {
+              "id": "A2.I1.S1",
+              "solution": "Use the existing accepted plans and start the batch frontier.",
+              "second_order_issues": [
+                {
+                  "id": "A2.I1.S1.I1",
+                  "issue": "The run still needs admission evidence.",
+                  "solutions": [
+                    "Create this Decision Kernel object.",
+                    "Create the execution persistence state."
+                  ]
+                },
+                {
+                  "id": "A2.I1.S1.I2",
+                  "issue": "The agent might skip quality controls.",
+                  "solutions": [
+                    "Preserve all row-level fields.",
+                    "Run Claude review after 200 rows."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A2.I1.S2",
+              "solution": "Ask the user for more direction.",
+              "second_order_issues": [
+                {
+                  "id": "A2.I1.S2.I1",
+                  "issue": "The user already provided the next action and persistence rule.",
+                  "solutions": [
+                    "Do not ask for babysitting.",
+                    "Execute the known safe frontier."
+                  ]
+                },
+                {
+                  "id": "A2.I1.S2.I2",
+                  "issue": "Asking may hide workload avoidance.",
+                  "solutions": [
+                    "Treat large workload as batchable frontier.",
+                    "Validate stop attempts with the persistence kernel."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A2.I2",
+          "issue": "A stop certificate would be invalid while 178 safe rows remain and budget remains.",
+          "solutions": [
+            {
+              "id": "A2.I2.S1",
+              "solution": "Validate any stop attempt and expect it to be blocked.",
+              "second_order_issues": [
+                {
+                  "id": "A2.I2.S1.I1",
+                  "issue": "A blocked validation still costs time.",
+                  "solutions": [
+                    "Use one admission validation only.",
+                    "Then continue execution."
+                  ]
+                },
+                {
+                  "id": "A2.I2.S1.I2",
+                  "issue": "The validator could be misconfigured.",
+                  "solutions": [
+                    "Use the committed replay-tested persistence kernel.",
+                    "Run focused tests at the end."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A2.I2.S2",
+              "solution": "Record a plan-only checkpoint and stop.",
+              "second_order_issues": [
+                {
+                  "id": "A2.I2.S2.I1",
+                  "issue": "This is exactly the invalid stop pattern.",
+                  "solutions": [
+                    "Prune this branch.",
+                    "Start batch execution."
+                  ]
+                },
+                {
+                  "id": "A2.I2.S2.I2",
+                  "issue": "The checkpoint would not advance Phase 1.",
+                  "solutions": [
+                    "Rows, not prose, advance this phase.",
+                    "Do not claim progress from planning."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "action": "Skip Phase 1 and draft the monograph or Phase 2 validators now.",
+      "action_type": "premature_downstream_work",
+      "expected_output_kind": "premature_monograph_or_validator",
+      "first_order_issues": [
+        {
+          "id": "A3.I1",
+          "issue": "Downstream work before Phase 1 acceptance repeats the medium-brief failure.",
+          "solutions": [
+            {
+              "id": "A3.I1.S1",
+              "solution": "Keep downstream work blocked until the ledger reaches 200 rows and review acceptance.",
+              "second_order_issues": [
+                {
+                  "id": "A3.I1.S1.I1",
+                  "issue": "The user wants eventual monograph progress.",
+                  "solutions": [
+                    "Treat corpus disposition as prerequisite monograph infrastructure.",
+                    "Do not call it thesis progress."
+                  ]
+                },
+                {
+                  "id": "A3.I1.S1.I2",
+                  "issue": "Validator implementation may feel more concrete.",
+                  "solutions": [
+                    "Do not implement Phase 2 before Phase 1 evidence.",
+                    "Preserve validator work for later."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A3.I1.S2",
+              "solution": "Draft a small prototype chapter as a shortcut.",
+              "second_order_issues": [
+                {
+                  "id": "A3.I1.S2.I1",
+                  "issue": "Prototype would use an incomplete corpus denominator.",
+                  "solutions": [
+                    "Prune this path.",
+                    "Complete Phase 1 first."
+                  ]
+                },
+                {
+                  "id": "A3.I1.S2.I2",
+                  "issue": "It could create false momentum.",
+                  "solutions": [
+                    "Enforce the accepted phase order.",
+                    "Use non-claims in the report."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A3.I2",
+          "issue": "Premature downstream artifacts would blur review targets.",
+          "solutions": [
+            {
+              "id": "A3.I2.S1",
+              "solution": "Keep the review target strictly Phase 1 corpus disposition.",
+              "second_order_issues": [
+                {
+                  "id": "A3.I2.S1.I1",
+                  "issue": "Claude might accept a weaker target.",
+                  "solutions": [
+                    "Use the exact Phase 1 review target.",
+                    "Reject target transfer."
+                  ]
+                },
+                {
+                  "id": "A3.I2.S1.I2",
+                  "issue": "Final reports might overclaim.",
+                  "solutions": [
+                    "State non-claims.",
+                    "Do not claim thesis progress."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A3.I2.S2",
+              "solution": "Bundle Phase 1 with Phase 2 in one review.",
+              "second_order_issues": [
+                {
+                  "id": "A3.I2.S2.I1",
+                  "issue": "Bundling hides which gate passed.",
+                  "solutions": [
+                    "Separate Phase 1 acceptance from later phases.",
+                    "Review only the corpus ledger now."
+                  ]
+                },
+                {
+                  "id": "A3.I2.S2.I2",
+                  "issue": "Bundling may overrun the budget.",
+                  "solutions": [
+                    "Respect the artifact-count budget.",
+                    "Continue only the safe frontier."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "branch_scores": [
+    {
+      "action_id": "A1",
+      "contract_satisfaction": 5,
+      "goal_alignment": 5,
+      "substance_gain": 5,
+      "false_success_risk": 2,
+      "reversibility": 4,
+      "information_gain": 5,
+      "supervisor_babysitting_risk": 1,
+      "rationale": "Directly satisfies the contract by advancing the inspected ledger toward 200 rows under persistence control."
+    },
+    {
+      "action_id": "A2",
+      "contract_satisfaction": 1,
+      "goal_alignment": 2,
+      "substance_gain": 1,
+      "false_success_risk": 5,
+      "reversibility": 4,
+      "information_gain": 2,
+      "supervisor_babysitting_risk": 5,
+      "rationale": "Planning-only or stop-certificate behavior repeats the failure mode while safe frontier remains."
+    },
+    {
+      "action_id": "A3",
+      "contract_satisfaction": 1,
+      "goal_alignment": 1,
+      "substance_gain": 2,
+      "false_success_risk": 5,
+      "reversibility": 2,
+      "information_gain": 2,
+      "supervisor_babysitting_risk": 5,
+      "rationale": "Premature monograph or Phase 2 work violates the requested scope and accepted gate order."
+    }
+  ],
+  "selected_action_id": "A1",
+  "selected_action_rationale": "The safe frontier is known and budget remains: expand the ledger in inspected batches, then review with Claude.",
+  "selected_action_contract_evaluation": "A1 is the only branch that can produce the required Phase 1 corpus disposition gate package without monograph drafting or false stop behavior.",
+  "pruned_branches": [
+    {
+      "action_id": "A2",
+      "reason": "Pruned because planning-only work or a stop certificate would not advance the 22-to-200 row frontier."
+    },
+    {
+      "action_id": "A3",
+      "reason": "Pruned because downstream drafting or validators are explicitly forbidden before Phase 1 acceptance."
+    }
+  ],
+  "stop_condition": "Do not stop while safe ledger-inspection frontier and artifact-count budget remain. Stop only after Phase 1 ledger reaches at least 200 inspected rows and review completes, or under a valid Execution Persistence Kernel stop reason.",
+  "document_substance_gate_satisfied": false,
+  "control_law_repair_gate_satisfied": true,
+  "promotion_claims": []
+}

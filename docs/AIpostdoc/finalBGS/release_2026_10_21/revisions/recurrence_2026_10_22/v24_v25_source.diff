@@ -1,0 +1,441 @@
+--- /home/chakwong/python/DynareMCP/docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v24/source/bgs_mathematical_economic_teaching_reconstruction.tex
++++ /home/chakwong/python/DynareMCP/docs/AIpostdoc/finalBGS/release_2026_10_21/source/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -7070,22 +7070,44 @@
+ make it possible to determine which dates can consistently belong to the bound
+ spell.
+ 
+-Let $X_t$ collect endogenous variables. In the reference regime, where the
+-constraint is slack, the linearized equilibrium conditions are
++Let $X_t\in\mathbb R^n$ collect endogenous variables in deviations from the
++reference steady state, and let $\epsilon_t\in\mathbb R^m$ contain the
++mean-zero innovations observed at date $t$. There are $n$ equilibrium
++equations. Thus $A,B,C$ are $n\times n$ coefficient matrices and $E$ is
++an $n\times m$ shock-loading matrix. The matrix $E$ and the conditional
++expectation operator $E_t$ have different jobs: $E\epsilon_t$ inserts
++today's shocks into the equations, whereas $E_tX_{t+1}$ is today's forecast
++of tomorrow's variables. In the reference regime, where the constraint is
++slack, the linearized equilibrium conditions are
+ \begin{equation}
+ AE_tX_{t+1}+BX_t+CX_{t-1}+E\epsilon_t=0.
+ \label{eq:occbin-m1}
+ \end{equation}
+-In the alternative regime, where the constraint binds, they are
++The alternative matrices have the same dimensions, and $D^n$ is an
++$n\times1$ constant vector. In the alternative regime, where the
++constraint binds, the equations are
+ \begin{equation}
+ A^nE_tX_{t+1}+B^nX_t+C^nX_{t-1}+D^n+E^n\epsilon_t=0.
+ \label{eq:occbin-m2}
+ \end{equation}
+ The constant vector $D^n$ appears because both regimes are linearized around
+-the same steady state, normally the reference-regime steady state. The
+-constraint functions $g$ and $h$ determine which regime applies. The two
+-regimes must be mutually exclusive and exhaustive: the model must know whether
+-the reference or alternative system is active.
++the same steady state, normally the reference-regime steady state. Recall
++Chapter 8's policy rule: the actual net rate is zero at the lower bound,
++although its ordinary steady-state value is $\bar i$. In deviation
++coordinates $\widetilde i_t=i^n_t-\bar i$, the binding row is therefore
++$\widetilde i_t+\bar i=0$. Its constant is $+\bar i$, one entry of
++$D^n$ when the row is written with coefficient $+1$ on the current rate.
++The nonzero intercept records the distance between the reference steady
++state and the floor.
++
++The equations alone do not say which regime is permissible. In Guerrieri
++and Iacoviello's Section 2.1, the scalar test
++$g(E_tX_{t+1},X_t,X_{t-1})\leq0$ identifies the reference regime, while
++$h(E_tX_{t+1},X_t,X_{t-1})>0$ identifies the alternative. These conditions
++are assumed mutually exclusive and exhaustive. Their signs are a source
++convention. Below we use $\chi_t$ for the notional rate's distance
++\emph{above} the floor, so positive $\chi_t$ means slack; it must not be
++identified silently with the source's $g$.
+ 
+ \ifdefined\bgsrenderpartiiisourcecompact
+ \else
+@@ -7173,7 +7195,13 @@
+ compact record of that changing continuation problem.
+ 
+ Given an initial state $X_0$ and a first-period innovation $\epsilon_1$, the
+-OccBin solution can be written as time-varying decision rules:
++OccBin solution can be written as time-varying decision rules. Here
++$P_t\in\mathbb R^{n\times n}$ propagates the inherited vector,
++$R_t\in\mathbb R^n$ is the intercept induced by the proposed regime path,
++and $Q_1\in\mathbb R^{n\times m}$ transmits the observed first-period
++innovation. We retain the source's $R_t$ for this vector intercept; the
++scalar gross interest rate used in the later sign example is a separate
++quantity. Conditional on the proposed sequence,
+ \begin{align}
+ X_t&=P_tX_{t-1}+R_t+Q_1\epsilon_1,\qquad t=1,\\
+ X_t&=P_tX_{t-1}+R_t,\qquad t\geq 2.
+@@ -7192,6 +7220,10 @@
+ X_t=PX_{t-1}+Q\epsilon_t.
+ \label{eq:occbin-reference-dr}
+ \end{equation}
++The stable reference coefficients have dimensions
++$P\in\mathbb R^{n\times n}$ and $Q\in\mathbb R^{n\times m}$.
++Along the conditional path there are no further innovations, so this
++terminal rule supplies $P_t=P$ and $R_t=0$ for $t\geq T$.
+ In the previous period, if the alternative regime is guessed to apply,
+ \eqref{eq:occbin-m2} and $X_T=PX_{T-1}$ imply
+ \begin{equation}
+@@ -7277,7 +7309,8 @@
+ D^n,&\sigma_t=2.
+ \end{cases}
+ \end{align}
+-Suppose that for date $t+1$ the rule is already known:
++For dates $t\geq2$ the conditional path has no new innovation. Suppose
++that for date $t+1$ the rule is already known:
+ \begin{equation}
+ X_{t+1}=P_{t+1}X_t+R_{t+1}.
+ \label{eq:occbin-known-next}
+@@ -7304,16 +7337,41 @@
+ therefore a finite-horizon backward induction conditional on a guessed regime
+ path, followed by a forward verification of that same path.
+ 
++Date one needs one additional term because $\epsilon_1$ is observed there.
++Use $E_{\sigma_1}=E$ in the reference regime and $E_{\sigma_1}=E^n$ in the
++alternative. Substituting $X_2=P_2X_1+R_2$ into the first-period equations
++gives
++\begin{align*}
++J_1&=A_{\sigma_1}P_2+B_{\sigma_1},\\
++J_1X_1&=-C_{\sigma_1}X_0-A_{\sigma_1}R_2-D_{\sigma_1}
++         -E_{\sigma_1}\epsilon_1.
++\end{align*}
++If $J_1$ is nonsingular, the first three terms on the right generate
++$P_1X_0+R_1$ by the same backward rule. The remaining term identifies
++\[
++Q_1=-J_1^{-1}E_{\sigma_1}.
++\]
++This is step 5 of the source algorithm, now obtained by the same
++substitution as the earlier dates. When every date is slack, $P_2=P$ and
++$Q_1=Q$: the piecewise calculation reduces to the ordinary linear shock
++response. For a binding episode, $Q_1$ also depends on the proposed future
++regimes through $P_2$. Changing the shock may change which sequence passes
++the inequalities, so this coefficient describes the fixed candidate
++sequence, not a globally constant response to shocks.
++
+ The verification step evaluates the slackness indicator. In a ZLB model with
+ notional gross policy rate $Z_t$ and actual gross rate $R_t=\max\{Z_t,1\}$,
+ the reference regime is valid at $t$ if $Z_t\geq 1$. The binding regime is
+ valid if $Z_t<1$. Equality is assigned to the reference regime by convention;
+ the constrained and reference rate coincide at that knife-edge. More
+-abstractly, with a constraint index
+-\[
+-\chi_t=g(E_tX_{t+1},X_t,X_{t-1}),
+-\]
+-the guessed path is accepted only if
++abstractly, write the locally normalized slackness indicator as
++\[
++\chi_t=\mathcal S(E_tX_{t+1},X_t,X_{t-1}),
++\]
++where $\mathcal S$ is positive on the slack side. In this gross-rate
++example it is simply $Z_t-1$. The source tests could equivalently use
++$g=h=1-Z_t$ here; general source functions need not be identical. With
++the positive-slack convention, the guessed path is accepted only if
+ \begin{equation}
+ \sigma_t=1\Rightarrow \chi_t\geq 0,
+ \qquad
+@@ -7676,7 +7734,12 @@
+ description than this one pair.
+ 
+ \paragraph{The scalar feedback inside the vector notation.}
+-Begin with one forward-looking equation:
++Return to Chapter 8's scalar feedback. The variable $q_t$ summarizes the
++demand or price response, $a$ weights tomorrow's expected value, and the
++coefficient called $b$ here plays the role of the earlier inherited-state
++coefficient $\rho$. Write $\sigma>0$ for sensitivity to the actual rate
++$r^n_t$, $u_t$ for external forcing, and $\phi q_t$ for the notional rate.
++With lower bound $\bar r$, the same type of forward-looking equation is
+ \[
+ q_t=aE_tq_{t+1}+bq_{t-1}-\sigma r^n_t+u_t,
+ \qquad r^n_t=\max\{\bar r,\phi q_t\}.
+@@ -7689,8 +7752,18 @@
+ 
+ The full system combines four elements: an ordinary linear model, a scalar
+ expression for the notional constrained quantity, a maximum that substitutes
+-the bound when necessary, and an impact vector identifying which equation uses
+-the selected value. For one or more constraints,
++the bound when necessary, and a loading vector identifying how each equation
++uses the selected value. Let $z_t\in\mathbb R^{n_z}$ contain the model
++variables and $\epsilon_t\in\mathbb R^{n_e}$ the mean-zero innovations
++observed at date $t$. The coefficient matrices $A,B,C$ are
++$n_z\times n_z$, while $D$ is $n_z\times n_e$. There are $n_b$
++constraints. For constraint $j$, the rows $a_j,b_j,c_j$ each have $n_z$
++entries and $d_j$ has $n_e$ entries. They form a scalar notional quantity
++from future, current and lagged variables and today's innovation.
++Its lower bound is $\bar r_j$; the column $h_j\in\mathbb R^{n_z}$
++loads the selected value into the equilibrium equations. These loadings
++can include signs and magnitudes, rather than only selecting one row.
++With this notation, Boehl's equation (1) is
+ \begin{equation}
+ E_t\left[
+ Az_{t+1}+Bz_t+Cz_{t-1}+D\epsilon_t
+@@ -7699,18 +7772,11 @@
+ \right]=0.
+ \label{eq:boehl-generic}
+ \end{equation}
+-The variables $z_t$ are the model variables and $\epsilon_t$ are
+-mean-zero innovations observed at date $t$. Their dimension is $n_e$. Each
+-constraint has a scalar expression, a lower bound $\bar r_j$, and an impact
+-vector $h_j$ identifying the equations in which the selected value enters.
+-
+-If $z_t\in\mathbb R^{n_z}$ and there are $n_b$ constraints, then $h_j$ is an
+-$n_z\times1$ selector and $a_j,b_j,c_j$ are row vectors selecting the scalar
+-constrained expression. Thus $h_j\max\{\cdots\}$ is a vector correction to
+-the equilibrium equations, not a second state variable. This dimension check
+-also explains the Kronecker products in the slack
+-representation: they expand a scalar constraint expression into the
+-coordinates of the full equation vector.
++The maximum returns one number for each constraint. Multiplication by
++$h_j$ turns it into an $n_z\times1$ contribution to the equations, so
++every term in the bracket has the same dimension. In the scalar example,
++moving all terms to the left gives a rate loading $+\sigma$; the sign of
++a loading depends on how its equation is arranged.
+ 
+ For the BGS interest-rate constraint, the scalar expression inside the maximum
+ is the notional policy rate and $\bar r_j$ is its lower bound. The maximum
+@@ -7721,11 +7787,21 @@
+ scalar, compares it with the threshold, and inserts the selected rate into the
+ larger linear system.
+ 
+-Boehl folds shocks into an augmented variable vector,
+-$y_t=(z_t',\epsilon_{t+1}')'\in\mathbb R^{n_z+n_e}$. The current
+-innovation is therefore in $y_{t-1}$, while
+-$E_t\epsilon_{t+1}=0$ supplies $n_e$ additional rows. To make the change
+-of dimensions explicit, define
++Boehl next includes the innovations in the variable vector so that one
++system can carry both the inherited economic variables and today's shock.
++The timing is deliberate:
++\[
++y_{t-1}=\begin{bmatrix}z_{t-1}\\\epsilon_t\end{bmatrix},
++\qquad
++y_t=\begin{bmatrix}z_t\\\epsilon_{t+1}\end{bmatrix}
++\in\mathbb R^{n_z+n_e}.
++\]
++The lower part of $y_{t-1}$ is observed at date $t$ even though its label
++is $t-1$; it is a bookkeeping convention, not a claim that today's
++innovation was known yesterday. The lower part of $y_t$ is still unknown,
++with $E_t\epsilon_{t+1}=0$. These zero-mean conditions supply the
++$n_e$ additional equations. To make the change of dimensions explicit,
++define the augmented blocks (superscript $a$)
+ \begin{align*}
+ A^a&=\begin{bmatrix}A&0\\0&0\end{bmatrix},&
+ B^a&=\begin{bmatrix}B&0\\0&I_{n_e}\end{bmatrix},&
+@@ -7733,8 +7809,18 @@
+ h_j^a&=\begin{bmatrix}h_j\\0\end{bmatrix},&
+ a_j^a&=(a_j,0),& b_j^a&=(b_j,0),\quad c_j^a=(c_j,d_j).
+ \end{align*}
+-The top block reproduces the original equations and the bottom block imposes
+-the conditional mean of next period's innovation. In the next displays
++For example, ordinary block multiplication gives
++\[
++A^ay_{t+1}+B^ay_t+C^ay_{t-1}
++=\begin{bmatrix}
++Az_{t+1}+Bz_t+Cz_{t-1}+D\epsilon_t\\
++\epsilon_{t+1}
++\end{bmatrix}.
++\]
++Also $c_j^ay_{t-1}=c_jz_{t-1}+d_j\epsilon_t$, while the zero lower
++part of $h_j^a$ keeps the constraint out of the innovation equations.
++Taking $E_t$ therefore reproduces the original top rows and imposes
++$E_t\epsilon_{t+1}=0$ in the bottom rows. In the next displays
+ $A,B,C,h_j,a_j,b_j,c_j$ denote these augmented blocks. The system becomes
+ \begin{equation}
+ E_t\left[
+@@ -7744,8 +7830,13 @@
+ \right]=0.
+ \label{eq:boehl-augmented}
+ \end{equation}
+-For a path known to remain slack, replace every max term by its slack
+-expression:
++For a path known to remain slack, replace every max term by its notional
++expression. The future contribution is then
++$h_j(a_jy_{t+1})=(h_ja_j)y_{t+1}$. A column times a row forms a square
++outer-product matrix: its entry $(i,k)$ is $h_{j,i}a_{j,k}$, the loading
++of future variable $k$ in equation $i$ through this constraint. Boehl
++denotes the same product by $h_j\otimes a_j$. Collecting it with $A$,
++and doing the same for current and lagged terms, yields
+ \begin{equation}
+ E_t[\widehat A y_{t+1}+\widehat B y_t+\widehat C y_{t-1}]=0,
+ \label{eq:boehl-unconstrained}
+@@ -7837,8 +7928,14 @@
+ valid timing partition; static identities must first be eliminated or kept
+ in a compatible system of implicit equations.
+ 
+-A two-variable illustration shows the operation. Suppose an inherited state
+-$s_{t-1}$ and current control $c_t$ obey
++A two-variable illustration shows the operation. Let $\rho$ measure state
++persistence, $a$ the effect of today's control on the next state, $b\ne0$
++the coefficient on tomorrow's expected control, and $d$ the loading of the
++constrained rate. The notional rate is $\phi c_t$ and its floor is
++$\bar r$. These are illustrative coefficients for this timing example;
++in particular, $b$ now weights a future control rather than the lagged
++$q$ in the earlier scalar equation. Suppose the inherited state $s_{t-1}$
++and current control $c_t$ obey
+ \[
+ s_t=\rho s_{t-1}+a c_t,\qquad
+ c_t=bE_tc_{t+1}-d\max\{\phi c_t,\bar r\},\quad b\ne0.
+@@ -7851,8 +7948,15 @@
+  +\underbrace{\begin{bmatrix}0\\d\end{bmatrix}}_{h}
+    \max\{\underbrace{(0\ \phi)}_{m}x_t,\bar r\}.
+ \]
++Here $P$ is the coefficient matrix on next-period variables. Its role is
++different from Chapter 10's $P$, which was an already-solved decision rule.
+ This example has no future term inside the maximum, so its row $p$ is zero.
+-The general form allows both current and conditional future terms there:
++The general form allows both current and conditional future terms there.
++Let $n_s$ and $n_c$ denote the numbers of states and controls, and set
++$n_x=n_s+n_c$. Then $x_t$ has $n_x$ entries, $P,M$ are $n_x\times n_x$,
++$h_j$ is $n_x\times1$, and $p_j,m_j$ are $1\times n_x$ rows.
++Thus $p_jE_tx_{t+1}+m_jx_t$ is the scalar notional quantity whose bound
++must be tested:
+ \begin{equation}
+ P E_tx_{t+1}
+ =Mx_t+\sum_{j=1}^{n_b}h_j
+@@ -7891,7 +7995,17 @@
+ inverse of an equation block after this timing choice, not an inverse of the
+ whole economy without regard to which variables are predetermined.
+ 
+-For one constraint and invertible matrices, the system can be written as
++For the rest of the spell calculation there is one constraint. Following
++the source's single-constraint notation, label its rows and loading
++$p_0,m_0,h_0$ and write its bound as $\bar r$; the subscript $0$ is
++a constraint label, not a date or an additional constraint. Its two
++conditional equations are
++\[
++\widehat P E_tx_{t+1}=\widehat Mx_t\quad\hbox{when slack},\qquad
++P E_tx_{t+1}=Mx_t+h_0\bar r\quad\hbox{when binding}.
++\]
++If $\widehat P$ and $P$ are invertible, premultiplying these equations
++by their respective inverses gives
+ \begin{equation}
+ E_tx_{t+1}=
+ \begin{cases}
+@@ -7948,12 +8062,18 @@
+ \qquad\hbox{under an all-slack continuation}.
+ \label{eq:boehl-omega}
+ \end{equation}
++There are $n_c$ control equations and $n_s$ inherited states, so
++$\Omega\in\mathbb R^{n_c\times n_s}$. It converts each inherited state
++vector into the controls consistent with an ordinary stable continuation.
+ The symbol $\Omega$ has changed jobs at this point in the report. In the bank
+ chapters, $\Omega_t$ was the marginal value of future intermediary net worth.
+ Here it is a matrix mapping inherited states into ordinary-regime controls;
+ there is no economic connection between the two objects. Likewise, the $\Psi$
+-introduced next is a terminal-condition row matrix, not the long-bond
+-excess-return wedge denoted $\Psi_t$ in the yield chapter. Define
++introduced next is a terminal-condition block matrix, not the long-bond
++excess-return wedge denoted $\Psi_t$ in the yield chapter. Its $n_c$ rows
++each impose one control restriction; its $n_s+n_c$ columns correspond to
++the states followed by the controls. With $I$ the $n_c\times n_c$
++identity, define
+ \begin{equation}
+ \Psi=(-\Omega\quad I),
+ \end{equation}
+@@ -7969,8 +8089,15 @@
+ \end{equation}
+ The terminal rule requires the constraint to remain slack after $t+k$;
+ a slack date before a later binding episode does not suffice. If the
+-constraint binds for exactly $k$ periods, from $t$ through $t+k-1$, iterating
+-the constrained law forward gives
++constraint binds for exactly $k$ periods, from $t$ through $t+k-1$, the
++accumulated constant is
++$\left(\sum_{i=0}^{k-1}N^i\right)q_0\bar r$.
++Recall why a finite sum can be written with an inverse: multiplying it by
++$I-N$ cancels every intermediate power and leaves $I-N^k$. When $I-N$
++is nonsingular, this yields $(I-N)^{-1}(I-N^k)$; otherwise retain the
++finite sum in each of the following formulas. The identity here has
++dimension $n_x$, because $N$ propagates the full state--control vector.
++Using the inverse notation under that condition, forward iteration gives
+ \begin{equation}
+ E_t
+ \begin{bmatrix}
+@@ -7993,9 +8120,9 @@
+ \label{eq:boehl-fk}
+ \end{equation}
+ For fixed $k$, partition $\Psi N^k=[W_s\ W_c]$ and denote the
+-right side by $b_k$. If there are $n_s$ states and $n_u$ controls, then
+-$\Psi$ has $n_u$ rows, $W_s\in\mathbb R^{n_u\times n_s}$, and
+-$W_c\in\mathbb R^{n_u\times n_u}$. Unique conditional controls require
++right side by $b_k$. With $n_s$ states and $n_c$ controls,
++$\Psi$ has $n_c$ rows, $W_s\in\mathbb R^{n_c\times n_s}$, and
++$W_c\in\mathbb R^{n_c\times n_c}$. Unique conditional controls require
+ $W_c$ to be nonsingular, in which case
+ \[
+ c_t=W_c^{-1}(b_k-W_ss_{t-1}).
+@@ -8281,6 +8408,10 @@
+ $P_{21},M_{21}\in\mathbb R^{n_c\times n_s}$, and
+ $P_{22}\in\mathbb R^{n_c\times n_c}$; the identity block is the
+ $n_c\times n_c$ identity. The hatted blocks have the same dimensions.
++The columns $h_{0,s}\in\mathbb R^{n_s}$ and
++$h_{0,c}\in\mathbb R^{n_c}$ below are the upper and lower portions of
++the binding loading $h_0$ after the same row transformation. They carry
++the constant effect of the bound into the state and control equations.
+ The identity requires a normalization after the rotation. If the independent
+ control rows have a nonsingular control coefficient $C$, premultiply those
+ rows by $C^{-1}$, including their left-hand coefficients and constant terms.
+@@ -8345,7 +8476,13 @@
+ c_t&=f(l,k,s_{t-1}),\\
+ s_t&=g(l,k,s_{t-1}).
+ \end{align}
+-For fixed $(l,k)$, both functions are affine in the inherited state:
++For fixed $(l,k)$, both functions are affine in the inherited state.
++The matrices $\widetilde f(l,k)\in\mathbb R^{n_c\times n_s}$ and
++$\widetilde g(l,k)\in\mathbb R^{n_s\times n_s}$ are their slopes.
++The columns $\bar f(l,k)\in\mathbb R^{n_c}$ and
++$\bar g(l,k)\in\mathbb R^{n_s}$ are loadings on the scalar bound,
++so the actual intercepts are these columns multiplied by $\bar r$.
++Thus
+ \begin{align}
+ f(l,k,s_{t-1})&=\widetilde f(l,k)s_{t-1}+\bar f(l,k)\bar r,\\
+ g(l,k,s_{t-1})&=\widetilde g(l,k)s_{t-1}+\bar g(l,k)\bar r.
+@@ -8363,6 +8500,22 @@
+ recursively, provided every displayed state block is nonsingular. If $l>0$, today is still
+ slack, and next period's control map is $f(l-1,k,\cdot)$. If $l=0$, today
+ binds, and the next control map is $f(0,k-1,\cdot)$.
++For example, the proposed spell $(1,2)$ counts down through
++\[
++\underbrace{(1,2)}_{\text{slack today}}
++\ \longrightarrow\
++\underbrace{(0,2)}_{\text{first binding date}}
++\ \longrightarrow\
++\underbrace{(0,1)}_{\text{last binding date}}
++\ \longrightarrow\
++\underbrace{(0,0)}_{\text{ordinary continuation}}.
++\]
++The state changes at every arrow: $g(1,2,s_{t-1})$ produces $s_t$,
++which becomes the inherited argument of $f(0,2,s_t)$ and $g(0,2,s_t)$.
++We compute the coefficients backward from $(0,0)$ but evaluate the economic
++path forward from the given initial state. Counting down the spell never
++means holding that state fixed.
++
+ For the binding case, abbreviate the next map's coefficients by
+ $F=\widetilde f(0,k-1)$ and $b=\bar f(0,k-1)$, so that
+ $E_tc_{t+1}=Fs_t+b\bar r$ on the assumed path. The upper block row becomes
+@@ -8377,6 +8530,26 @@
+ c_t=(P_{21}+P_{22}F)s_t-M_{21}s_{t-1}
+        +(P_{22}b-h_{0,c})\bar r.
+ \]
++The two equations also explain why storing slopes and bound loadings is
++enough. Write $K=P_{11}+P_{12}F$, an $n_s\times n_s$ matrix, and assume
++it is nonsingular. Comparing the upper equation with the affine form gives
++\[
++\widetilde g(0,k)=K^{-1}M_{11},\qquad
++\bar g(0,k)=K^{-1}(h_{0,s}-P_{12}b).
++\]
++Substitute $s_t=\widetilde g(0,k)s_{t-1}+\bar g(0,k)\bar r$ in the
++lower equation and collect the coefficient on the inherited state and the
++coefficient on the bound separately:
++\begin{align*}
++\widetilde f(0,k)
++ &=(P_{21}+P_{22}F)\widetilde g(0,k)-M_{21},\\
++\bar f(0,k)
++ &=(P_{21}+P_{22}F)\bar g(0,k)+P_{22}b-h_{0,c}.
++\end{align*}
++The $F$ and $b$ used in this substitution are a next-control slope matrix
++and a bound-loading column, respectively; $b$ here is not the scalar
++coefficient of the earlier two-variable example. The subtraction of
++$h_{0,c}$ follows from solving the lower row for today's control.
+ For a slack current date, the same substitution uses hatted coefficients,
+ no current binding constant, and the next map $(l-1,k)$. Restoring the
+ arguments gives the two cases

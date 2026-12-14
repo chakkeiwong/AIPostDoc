@@ -1,0 +1,309 @@
+CHAPTER 9. REPRESENT THE SAME SPELL EFFICIENTLY                                                       148
+
+After k periods, the inherited state has been propagated by nk and the same constant has accumulated
+through a geometric sum:
+                                                               k−1
+                                                             !
+                                      xt+k = nk xt +                                               (9.20)
+                                                               X
+                                                                        ni d.
+                                                               i=0
+
+Matrices do the same job. Order now matters, but the logic does not.
+  During a binding spell, iterate the affine law
+
+                                           xt+1 = N xt + q0 r̄.
+
+Two steps give
+                                      xt+2 = N 2 xt + (I + N )q0 r̄.
+After k steps,
+                                                     k−1
+                              Et xt+k = N xt +                                                     (9.21)
+                                                     X
+                                              k
+                                                            N i q0 r̄
+                                                      i=0
+                                       = N k xt + (I − N )−1 (I − N k )q0 r̄,                      (9.22)
+
+when the displayed inverse exists. The second equality follows from
+                                              k−1           k−1           k
+                                   (I − N )         Ni =                                           (9.23)
+                                              X             X             X
+                                                                  Ni −          Ni
+                                              i=0           i=0           i=1
+                                                       = I − N k.                                  (9.24)
+
+If I − N is invertible, left multiplication by (I − N )−1 gives the displayed closed form. The finite
+sum remains valid even when that convenient inverse does not. The source identity confirms the
+computational saving already established: a proposed duration becomes a matrix power and one
+affine term rather than a newly discovered story about the economy. The first line is the important
+one: N k xt carries the inherited state through the spell, while the finite sum carries the binding-policy
+forcing from each date. The second line only evaluates that sum when the inverse exists; it adds no
+new economic assumption.
+    The path still needs an ending. Let the ordinary post-spell solution be c = Ωs. It says that once
+the lower bound is over, current controls must again equal the ordinary linear function of inherited
+states. Move both sides to one expression and define
+
+                                                  Ψ = (−Ω I).
+
+Then                                          " #
+                                                  s
+                                         Ψ          = −Ωs + c = 0                                  (9.25)
+                                                  c
+is the ordinary solution manifold. It is a boundary condition for the proposed spell, not an additional
+equilibrium equation during every binding date.
+    Apply this terminal condition to (9.22). For a spell that begins immediately, the terminal state
+must satisfy two statements, first the binding transition and then the ordinary post-spell restriction:
+
+                                xt+k = N k xt + (I − N )−1 (I − N k )q0 r̄,
+                                   0 = Ψxt+k .
+CHAPTER 9. REPRESENT THE SAME SPELL EFFICIENTLY                                                     149
+
+Substituting the first into the second gives the linear system for the current controls:
+                                       "         #
+                                           st−1
+                              ΨN   k
+                                                = −Ψ(I − N )−1 (I − N k )q0 r̄.                   (9.26)
+                                            ct
+The inherited state st−1 is known. The current controls ct are the unknown block. For a fixed
+duration k, all matrices and the right side are known, so the displayed equation is a linear system for
+ct . If k = 0, the binding transition disappears and this reduces to the ordinary solution ct = Ωst−1 .
+     If the spell starts after l slack periods, insert the slack transition N
+                                                                            b l before the binding block.
+The product has a physical reading: the initial vector first travels through l slack dates, then
+through k binding dates, and finally is tested against the ordinary terminal manifold. Writing that
+three-stage journey as one equation gives
+                                           "         #
+                                               st−1
+                             ΨN Nk bl
+                                                    = −Ψ(I − N )−1 (I − N k )q0 r̄.               (9.27)
+                                                ct
+Read the product from right to left. The initial vector first travels through l slack transitions, then
+through k binding transitions, and finally must land on the ordinary terminal manifold. This order
+is the matrix version of the (1, 2) timeline above.
+    For a fixed (l, k), the right side is known and the equation is linear in current controls. That is
+the useful result. In real DSGE systems, identities and static rows can make a naive full inverse
+unavailable. The source construction uses QL-based block preprocessing to obtain state and control
+maps in that case. The economic interpretation does not change: the preprocessor exposes solvable
+blocks; it does not invent a third policy regime.
+
+
+9.3     A faster representation must still satisfy the path inequalities
+Let Fj (l, k, st−1 ) denote the path generated by the stored affine map for a candidate pair. If χ(·)
+extracts the notional rate minus the bound, the pair is admissible only when
+                    χ(Fj (l, k, st−1 )) ≥ 0,                          j < l and j ≥ l + k,        (9.28)
+                    χ(Fj (l, k, st−1 )) < 0,                          l ≤ j < l + k.              (9.29)
+These are the same before/during/after inequalities as the OccBin forward check. Equality is
+assigned to the slack regime, so every binding interval uses χ < 0 and every ordinary interval uses
+χ ≥ 0. A fast path that fails them is a fast calculation of the wrong conditional regime sequence.
+    For the proposed pair (1, 2), suppose the affine map generates the notional distances
+                                   χ(F0 ) = 0.20,            χ(F1 ) = −0.40,
+                                   χ(F2 ) = −0.10, χ(F3 ) = 0.05.
+The positive, negative, negative, positive signs match slack, binding, binding, and slack. This
+candidate passes the sign screen. If the last number were −0.05, the path would still want to bind
+after the declared end; the stored map would be computationally well formed, but (1, 2) would be
+false. The next candidate would need a longer duration, not a more confident description of the
+same failed path.
+    The search can find no pair, one pair, or several pairs. No pair can mean the searched spell
+grid is too small, the stated equations have no admissible path, the steady state or policy rule is
+wrong, or the constrained object has been misidentified. Several pairs require an explicit selection
+convention. A matrix singularity is a representation problem until shown otherwise. None of these
+outcomes is repaired by calling the max operator again.
+CHAPTER 9. REPRESENT THE SAME SPELL EFFICIENTLY                                                              150
+
+9.4      Applying the three rate concepts to BGS
+The rate distinction is now operational: each rate has one job and cannot be substituted by name.
+   Three distinct rate objects now enter the BGS reconstruction:
+
+      Object                     Job                                Failure if confused
+      Notional policy rate rts   feedback-rule value and regime     the binding mask can no longer be
+                                 selector                           tested against the counterfactual rate
+      Actual policy rate rtn     feasible instrument in household   private choices may use a rate the
+                                 and bank pricing                   central bank cannot implement
+      Observed rate              data series in the measurement     an economic state or policy variable
+                                 equation                           can be scored against the wrong
+                                                                    recorded object
+
+    The three rate objects belong to one causal chain. Households price safe resources; constrained
+banks price scarce balance-sheet capacity; QE reallocates long assets; required returns alter capital
+value and investment; productive capacity alters marginal cost and inflation; the lower bound
+makes expected inflation feed back into the real return and consumption; and a self-consistent spell
+determines which rate path is feasible.
+    None of this tells us which printed BGS row, code convention, or observable implements each
+object. That is now the right unresolved question rather than a missing prerequisite. Part IV takes
+that question in three linked moves: Chapter 12 names the hidden states, rates, and policy objects;
+Chapters 13–14 follow them through the printed BGS equations and their source-led derivations;
+and Chapters 15–17 keep the consequential alternatives alive long enough for the experiments to
+distinguish what the public evidence supports. The appendix is therefore not reconstructed in one
+jump: each source row is attached to the causal object it changes before the candidate reaches
+computation.
+
+Lesson 9.1 (The lower-bound standard). A declared max equation is not an occasionally binding
+solution. The solution must distinguish notional and actual rates, generate expectations under a
+candidate start date and duration, and verify that the implied notional path is below the bound exactly
+during the declared spell. Efficient representation changes the cost of this test, not its meaning.
+
+   The source-order Gertler–Karadi, Smets–Wouters, OccBin, and efficient-OBC sequences provide
+the equation-by-equation comparison with this causal account. Their timing, choices, and lower-
+bound logic are the foundation for diagnosing the BGS equations.
+
+       From the regime mechanism to the exact source systems
+
+    The scalar contradiction and the vector spell maps have established the equilibrium test. The
+next two chapters put that result into the exact source representations needed for BGS. The first
+records OccBin’s regime matrices and backward conditional rules. The second follows Boehl from
+the generic max-constraint system through state–control maps, QL preprocessing, affine recursions,
+and the source-specific branch issue. The question is no longer why duration matters, but how the
+published methods encode and evaluate it.
+Chapter 10
+
+OccBin Regime Systems And
+Backward Rules
+
+10.1     Exact OccBin Regime Systems
+Guerrieri and Iacoviello [9] provide the canonical piecewise-linear baseline for DSGE models with
+occasionally binding constraints. Boehl’s efficient OBC representation is easier to understand after
+this baseline because it preserves the same economic object: a model whose equilibrium conditions
+switch across regimes depending on whether a constraint binds. The difference is how the expected
+regime path is computed.
+    The matrices answer a concrete economic question. BGS has a notional policy rule that can
+ask for a negative short rate, but households and banks must use the actual rate available at the
+lower bound. The equilibrium system therefore has two versions: one for dates at which the rule is
+feasible and one for dates at which the lower-bound replacement is active. The letters (A, B, C, E)
+collect coefficients on expected future variables, current variables, lagged variables, and shocks. The
+superscript (n) marks the alternative equations for the active bound; it does not introduce new
+preferences. These two systems make it possible to determine which dates can consistently belong
+to the bound spell.
+    Let Xt collect endogenous variables. In the reference regime, where the constraint is slack, the
+linearized equilibrium conditions are
+
+                                AEt Xt+1 + BXt + CXt−1 + Eϵt = 0.                               (10.1)
+
+In the alternative regime, where the constraint binds, they are
+
+                          An Et Xt+1 + B n Xt + C n Xt−1 + Dn + E n ϵt = 0.                     (10.2)
+
+The constant vector Dn appears because both regimes are linearized around the same steady state,
+normally the reference-regime steady state. The constraint functions g and h determine which
+regime applies. The two regimes must be mutually exclusive and exhaustive: the model must know
+whether the reference or alternative system is active.
+
+
+10.2     Piecewise Decision Rules
+
+how do the normal and binding decision rules share states but differ in intercepts and
+slopes?
+
+                                                 151
+CHAPTER 10. OCCBIN REGIME SYSTEMS AND BACKWARD RULES                                               152
+
+                             shared state      compare the same object binding decision rule
+                          normal decision rule                           regime boundary
+
+
+Visual. the solution is piecewise linear and must use the rule consistent with its inequality.
+
+   Why do the decision-rule coefficients carry a date subscript? Under one globally linear law, the
+same state today would always be propagated by the same matrix. A lower-bound spell changes
+that law according to how many binding dates remain. The same inherited state can therefore
+imply a different current choice when agents expect one constrained quarter rather than four. The
+matrices Pt and constants Rt below are simply the compact record of that changing continuation
+problem.
+   Given an initial state X0 and a first-period innovation ϵ1 , the OccBin solution can be written as
+time-varying decision rules:
+                                     Xt = Pt Xt−1 + Rt + Q1 ϵ1 ,           t = 1,                (10.3)
+                                     Xt = Pt Xt−1 + Rt ,          t ≥ 2.                         (10.4)
+The time variation in Pt and Rt is the mathematical sign that the solution is not globally linear
+even though each regime is linearized. Once the expected sequence of regimes is fixed, the model is
+solved by backward recursion from the date when the economy is expected to return to the reference
+regime.
+    If T is the guessed return date to the reference regime, then from T onward the ordinary linear
+decision rule is
+                                         Xt = P Xt−1 + Qϵt .                                 (10.5)
+In the previous period, if the alternative regime is guessed to apply, (10.2) and XT = P XT −1 imply
+                                 An P XT −1 + B n XT −1 + C n XT −2 + Dn = 0.                    (10.6)
+Solving gives
+                                  XT −1 = −(An P + B n )−1 (C n XT −2 + Dn ),                    (10.7)
+so
+                                          PT −1 = −(An P + B n )−1 C n ,                         (10.8)
+                                          RT −1 = −(An P + B n )−1 Dn .                          (10.9)
+The algorithm repeats this step backward until date zero, using the regime currently guessed for
+each period.
+
+
+10.3       Guess-And-Verify Logic
+how is a candidate regime sequence accepted or rejected?
+
+                                   guess regime path                solve equations
+
+
+
+
+                                    accept or revise               check inequalities
+
+
+Visual. solving a guessed path is provisional until every date verifies.
+
+     The OccBin algorithm is a disciplined guess-and-verify procedure:
+CHAPTER 10. OCCBIN REGIME SYSTEMS AND BACKWARD RULES                                                    153
+
+   1. Guess the dates on which each regime applies.
+
+   2. Use the reference-regime decision rule as the terminal condition after the constraint is expected
+      to stop binding.
+
+   3. Solve backward through the guessed regime sequence.
+
+   4. Simulate the resulting path for Xt .
+
+   5. Check whether the constraint is slack exactly in the periods guessed slack and binding exactly
+      in the periods guessed binding.
+
+   6. If the check fails, update the regime sequence and solve again.
+
+The method is not merely the static replacement of a policy rule by a max operator. The future
+expected path matters. In a forward-looking model, being at the lower bound today changes
+expectations of future inflation, output, and policy; those expectations feed back into today’s
+equilibrium.
+
+
+10.4       A Path Recursion Written Out
+
+how do expectations and future regimes propagate backward into the current decision?
+
+                                                                substitute
+                 terminal condition      last-period rule       backward            today’s choice
+
+
+
+
+Visual. anticipated future regimes enter today’s rule through recursive substitution.
+
+    Stand at date t after the rule for t + 1 has been calculated by working backward from a future
+unconstrained date. Substituting that known future rule into today’s equilibrium equations leaves a
+linear equation in today’s unknown vector. Inverting its coefficient matrix gives today’s rule. The
+recursion is therefore dynamic programming over a proposed regime path, not a second economic
+model.
+    Let
+                                              σt ∈ {1, 2}
+denote the guessed regime at date t, where 1 is the reference regime and 2 is the alternative regime.
+For a fixed regime sequence (σ1 , . . . , σT −1 ) and terminal reference solution XT = P XT −1 , define
+
+                                        σt = 1,                                         σt = 1,
+                             (                                               (
+                                 A,                                           B,
+                     Aσt =                                           Bσt =                           (10.10)
+                                 An ,   σt = 2,                               Bn,       σt = 2,
+                                     σt = 1,                                  0,   σt = 1,
+                             (                                               (
+                                 C,
+                     Cσt =                                          Dσt =                            (10.11)
+                                 C , σt = 2,
+                                  n                                           D , σt = 2.
+                                                                                 n
+
+
+Suppose that for date t + 1 the rule is already known:
+
+                                             Xt+1 = Pt+1 Xt + Rt+1 .                                 (10.12)
+

@@ -1,0 +1,185 @@
+\part{The problem that created the literature}
+
+\section{A dynamic model asks for a rule, not a number}
+
+The practical question is simple to state. If income and wealth change from
+one period to the next, what must a computer recover before it can tell a
+household how much to consume? The answer is not one optimum but a rule for
+every state the household may reach. That distinction supplies the thread for
+the entire survey: each numerical method will be judged by how it constructs,
+evaluates, and checks that rule.
+
+Consider a household that enters a period with wealth $w$ and income state
+$y$. It chooses consumption $c$ and carries the remainder into the next period:
+\begin{align}
+  w' &= R(w-c)+\exp(y),                                      \label{eq:survey-transition}\\
+  y' &= \rho y+\sigma\varepsilon', \qquad \varepsilon'\sim N(0,1), \label{eq:survey-shock}\\
+  0 &\leq c \leq w.                                         \label{eq:survey-feasible}
+\end{align}
+The household is not looking for one optimal number. At every possible pair
+$(w,y)$ it needs a decision. The numerical solution is therefore a function
+$c=g(w,y)$, together with whatever value, multiplier, price, distribution, or
+expectation functions are needed to close the equilibrium.
+
+This distinction is the source of the computational problem. A static optimum
+can be summarized by finitely many unknowns. A dynamic model asks a computer to
+recover one or more unknown functions. In a heterogeneous-agent model the
+state may additionally contain a distribution; in a multi-country model it may
+contain every country's capital and productivity; with borrowing, portfolio,
+or policy constraints, the functions can kink when a regime changes.
+
+The household's interior Euler condition illustrates the second difficulty:
+\begin{equation}
+  u'\!\left(g(w,y)\right)
+  = \beta R\,\E\!\left[
+      u'\!\left(g(w',y')\right)\mid w,y
+    \right].                                                \label{eq:survey-euler}
+\end{equation}
+The unknown policy appears on both sides, including at tomorrow's random
+state. Even if a flexible approximating function is available, every evaluation
+of the right-hand side requires integration over future shocks. Solving the
+model means finding a fixed point between the current rule, the states it
+generates, and the future choices implied by that rule.
+
+\begin{takeaway}
+The object of computation is an equilibrium function fixed point. A function
+approximator is only one component. The solver must also choose states,
+integrate future shocks, enforce restrictions, update the approximator, and
+verify the result independently.
+\end{takeaway}
+
+\section{Five difficulties that should not be collapsed into ``dimensionality''}
+
+The literature reviewed here is often introduced as a response to the curse of
+dimensionality. That phrase is accurate but too coarse. Five different problems
+are involved, and methods trade them off differently.
+
+It helps to keep the household fixed while separating them. The unknown rule
+needs a representation; the equations need places at which to hold; the future
+shock must be integrated out; the borrowing boundary must select the correct
+regime; and the completed rule must be tested by evidence stronger than the
+objective used to fit it. A method that solves one of these problems can leave
+the other four untouched.
+
+\subsection{Representing the unknown functions}
+
+A polynomial projection chooses basis functions in advance. A sparse grid
+removes many tensor-product terms. A neural network learns a nonlinear basis.
+A learned-moment method first compresses a distribution and then approximates
+the policy. These are not interchangeable descriptions of the same object. A
+fixed basis exposes approximation order and domain; a generic neural network
+may represent richer functions but makes capacity and conditioning empirical
+questions; a compressed representation may scale well by deliberately changing
+what information enters the policy.
+
+\subsection{Choosing where the equations should hold}
+
+One can impose equations on a declared grid, on quadrature or collocation
+nodes, on states simulated by the current policy, or on a mixture of simulated
+and exploratory points. A grid offers an explicit domain but becomes expensive
+in high dimension. Simulation spends effort where the current economy visits,
+but the current policy determines that distribution. A bad preliminary policy
+can therefore avoid precisely the state or regime in which it is wrong.
+
+\subsection{Computing conditional expectations}
+
+The expectation in \eqref{eq:survey-euler} can be computed with deterministic
+quadrature, Monte Carlo, quasi-Monte Carlo, a learned conditional expectation,
+or a special identity. The number of integration nodes and the variance or bias
+of the estimator can dominate the error even when the policy approximator is
+excellent. Judd, Maliar, and Maliar's simulation study is important partly
+because it separates this integration question from the regression question
+\citep{judd2011stable}.
+
+\subsection{Respecting feasibility and changing regimes}
+
+At $c=w$, the household cannot increase consumption by reducing saving further.
+The interior equality \eqref{eq:survey-euler} becomes an inequality plus a
+complementarity condition. Similar changes arise at collateral limits, zero
+lower bounds, irreversible investment constraints, and portfolio corners. A
+small average residual can coexist with an economically wrong regime switch.
+Penalties, transformations, complementarity functions, exact output layers,
+and separate regime solvers encode different mathematical targets.
+
+\subsection{Knowing whether the answer is accurate}
+
+An optimizer reports success relative to the objective it received. That is not
+the same as solution accuracy. A fitted residual can be small at training
+states and large elsewhere; a noisy estimator can understate the underlying
+conditional residual; a Bellman error and an Euler error measure different
+objects; simulated moments can look plausible under several inaccurate
+policies. Evaluation must therefore use fresh states, more accurate integration,
+constraint-specific diagnostics, and, where possible, an analytical or highly
+accurate numerical reference.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 7mm,
+  box/.style={draw=navy,rounded corners,fill=mist,align=center,
+    text width=29mm,minimum height=11mm,font=\small},
+  arrow/.style={-{Latex[length=2mm]},thick,draw=rust}]
+\node[box] (econ) {economic\\conditions};
+\node[box,right=of econ] (repr) {function\\representation};
+\node[box,right=of repr] (states) {state domain\\and sampling};
+\node[box,below=of states] (integ) {shock\\integration};
+\node[box,left=of integ] (update) {iteration or\\optimization};
+\node[box,left=of update] (verify) {independent\\verification};
+\draw[arrow] (econ)--(repr);
+\draw[arrow] (repr)--(states);
+\draw[arrow] (states)--(integ);
+\draw[arrow] (integ)--(update);
+\draw[arrow] (update)--(verify);
+\draw[arrow] (verify)--(econ);
+\end{tikzpicture}
+\caption{A solution method is a loop of design choices. Replacing the function
+representation does not answer the state, integration, constraint, update, or
+verification questions.}
+\label{fig:solver-loop}
+\end{figure}
+
+\section{What evidence would make two methods comparable?}
+
+The literature does not offer a single standardized tournament. Different
+papers solve different models, approximate different objects, use different
+hardware and error criteria, and allocate different amounts of tuning. This
+survey therefore uses twelve questions whenever it compares methods:
+
+\begin{enumerate}
+  \item What economy and equilibrium concept are solved?
+  \item Is the learned object a value, policy, conditional expectation,
+        equilibrium residual, or complete equilibrium map?
+  \item What function class represents it?
+  \item How is the state domain constructed?
+  \item How are future shocks integrated?
+  \item How are identities, inequalities, and complementarity enforced?
+  \item What fixed-point iteration, nonlinear solver, or optimizer is used?
+  \item What accuracy measure is independent of the fitted objective?
+  \item What comparator solves the same mathematical problem?
+  \item Are tolerance, state coverage, integration accuracy, tuning, and
+        computational budget comparable?
+  \item What does theory establish?
+  \item What do the numerical experiments actually demonstrate?
+\end{enumerate}
+
+This protocol changes the tone of the survey. A 300-state sparse-grid result and
+a 120-state neural result are both important, but they are not a race unless
+the models, solution targets, accuracy measures, and resources are controlled.
+The useful question is instead which obstacle each method removes, which new
+assumption it introduces, and what evidence remains missing.
+
+The twelve questions are not a scorecard that every paper must fill in the
+same way. They are a reading discipline. In the next Part, parameterized
+expectations will be useful because it changes the approximated object;
+projection because it declares the residual and domain; simulation because it
+changes where computation is spent; and sparse methods because they exploit
+structure in that domain. Their numerical results become comparable only when
+the remaining choices are held fixed.
+
+\begin{boundary}
+The survey uses published numerical results descriptively. It does not infer
+that one stochastic solver is superior from one model, one tuning, a reported
+mean residual, or unmatched hardware. ``Scales to'' means that the source
+reports a solution under its own diagnostic, not that accuracy or cost is
+uniformly comparable across papers.
+\end{boundary}

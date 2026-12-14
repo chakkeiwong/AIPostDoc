@@ -1,0 +1,69 @@
+\section*{Node: \texttt{NODE-POST-C96-YAML-BOUNDARY}}
+
+\subsection*{Question}
+
+The node asks what follows from the source note after C.96. BGS explicitly
+says the full set of equations is made available in YAML files. Therefore the
+printed Appendix C.22--C.96 rows are not the full executable model.
+
+\subsection*{Printed Appendix C Set}
+
+The printed C.22--C.96 rows include the core bank block, policy and market
+clearing rows, the SW-style nonfinancial rows, financial shadow-value and
+net-worth rows, fiscal/bond/QE measurement rows, and the stochastic drivers:
+\begin{equation}
+\mathcal P
+=\{\hbox{printed BGS Appendix C rows C.22--C.96}\}.
+\label{eq:r7-postc96-printed-set}
+\end{equation}
+This set is necessary for reconstruction, but the source note after C.96 says
+it is not sufficient.
+
+\subsection*{External YAML Equation Set}
+
+The YAML contains additional equation families after the printed shock list:
+\begin{align}
+\hbox{excess returns} &:\quad
+rk_{t+1}-rd_t,\quad rb_{t+1}-rd_t,\quad rk_{t+1}-rb_{t+1},\\
+\hbox{leverage} &:\quad
+LEV\cdot N_Y(lev_t+n_t)=K_B/Y(q_t+kb_t)+Q^bB_B/Y(q^b_t+bb_t),\\
+\hbox{growth rates and observables} &:\quad
+dy_t,dc_t,di_t,dw_t,\hbox{ data equations},\\
+\hbox{notional and constrained policy} &:\quad
+rn_t,\quad r_t=rn_t\hbox{ under the constraint block},\\
+\hbox{endogenous QE rules} &:\quad
+\epsilon^{QEB}_{GDP,t},\ \epsilon^{QEK}_{GDP,t}.
+\label{eq:r7-postc96-yaml-families}
+\end{align}
+These families are visible in YAML lines 109--157 and beyond. They are not
+all printed as equations in Appendix C.5.
+
+\subsection*{Boundary Inclusion}
+
+The correct relation is
+\begin{equation}
+\mathcal P \subset \mathcal Y,
+\qquad
+\mathcal Y=\{\hbox{full BGS YAML/model equation system}\},
+\label{eq:r7-postc96-subset}
+\end{equation}
+not \(\mathcal P=\mathcal Y\). The printed appendix is the mathematical
+source table; the YAML is a code/model witness for the full implemented
+system.
+
+\subsection*{Model Consequence}
+
+A hand-authored model file based only on C.22--C.96 will omit or underspecify
+observable equations, leverage, excess-return definitions, notional-rate
+objects, full QE rule variants, and steady-state machinery. Those omissions
+can make a candidate parse or fail for reasons unrelated to the economic
+branches above.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+PRINTED_APPENDIX_C22_C96_IS_NECESSARY_NOT_SUFFICIENT
+YAML_WITNESS_AUDIT_REQUIRED_BEFORE_EXECUTABLE_CLAIMS
+DO_NOT_INVENT_POST_C96_EQUATIONS_FROM_PROSE
+NO_MODEL_FILE_OR_RUNTIME_AUTHORIZATION
+\end{verbatim}

@@ -1,0 +1,1178 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{longtable}
+
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{4em}
+\setlist[itemize]{topsep=4pt,itemsep=3pt,parsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=4pt,itemsep=3pt,parsep=2pt,leftmargin=1.6em}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{plain}
+
+\newcommand{\BGS}{BGS}
+\newcommand{\pydsge}{\texttt{pydsge}}
+\newcommand{\Dynare}{Dynare}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\lesson}[1]{\par\medskip\noindent\textbf{Lesson.} #1\par\medskip}
+\newcommand{\memory}[1]{\par\medskip\noindent\textbf{Memory for the future tool.} #1\par\medskip}
+\newcommand{\nonclaim}[1]{\par\medskip\noindent\textit{Boundary.} #1\par\medskip}
+\newcommand{\scene}[1]{\par\medskip\noindent\textbf{Scene.} #1\par\medskip}
+\newcommand{\witnesspage}[2]{%
+\clearpage
+\thispagestyle{plain}
+\begin{center}
+\textbf{Witness Plate #1}\\[0.35em]
+\emph{#2}\\[0.8em]
+\includegraphics[page=#1,width=0.92\textwidth,height=0.82\textheight,keepaspectratio]{../../finalBGS/bgs_final_committee_report_d447.pdf}
+\end{center}
+}
+
+\title{The BGS Bumpy Ride\\
+\large A Human-Readable Retrospective On A Very Long Replication, A Very Old Runtime, And The Future One-Command Audit Tool}
+\author{DynareMCP Audit-Replicate Controller Lane}
+\date{July 7, 2026}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{Reader's Promise}
+\addcontentsline{toc}{chapter}{Reader's Promise}
+
+This document is a memory book for a research process that became much larger
+than anyone wanted it to be. It tells the story of the BGS replication and
+audit effort: how we tried to understand the paper, how we went down several
+wrong roads, how \pydsge{} and \Dynare{} became witnesses rather than oracles,
+how the lower-bound machinery made us slow down, how appendices I--L were
+pushed as far as public evidence allowed, and how the whole exercise taught us
+what a future one-command audit-and-replicate tool must remember.
+
+It is written for a human reader. The reader is not assumed to know BGS, DSGE
+models, \pydsge{}, \Dynare{}, OccBin, the project directories, the plan files,
+or the private folklore of the long thread. When a technical name appears, the
+document tries to explain what role that object played in the story.
+
+The tone is deliberately light. Not unserious. Light. Long scientific debugging
+creates enough fog without the prose helping. A little humor is useful because
+it prevents us from pretending that every wrong turn was majestic strategy. Some
+wrong turns were simply wrong turns. They still taught us something.
+
+\nonclaim{This is not the final BGS scientific report. That report is the D447
+committee report. This document is a process-history monograph and design
+memory for the audit-replicate controller lane. It does not claim final BGS
+truth, exact same-object appendix replication, exact structural OBC validation,
+upstream \pydsge{} repair, product readiness, or universal paper replication.}
+
+\chapter*{How To Read This Document}
+\addcontentsline{toc}{chapter}{How To Read This Document}
+
+The main chapters tell the story. They start from the scientific background,
+then move through the failures, repairs, and lessons. They do not try to
+reprint every plan, command, result file, or table. The point is to remember
+why those artifacts mattered.
+
+The appendix called ``Witness Plates'' includes selected pages from the D447
+committee report. These pages are included because the story should not float
+above the evidence. They are not included as decoration, and they are not meant
+to replace the narrative. They are there so a future tool builder can see what a
+human-readable scientific endpoint looked like after the bumpy ride was turned
+into a committee-facing report.
+
+If you are a senior PI, read the prologue, chapters 1--5, and the epilogue
+first. If you are a student trying to repeat the work, read chapters 6--10
+carefully. If you are building the future audit-replicate tool, read chapters
+11--14 with a pencil, a little skepticism, and a healthy suspicion of anything
+called ``complete'' after only ten minutes.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Prologue: The One-Command Dream}
+
+The dream is simple enough to write on a napkin:
+\[
+\code{audit-replicate --paper BGS --output final-report}
+\]
+and then, after an honest stretch of computation and writing, the machine
+produces the strongest defensible replication package: sources, derivations,
+candidate models, code, diagnostics, figures, tables, appendices, nonclaims,
+and a final report that a committee can actually read.
+
+The dream is tempting because the BGS exercise was long. It produced thousands
+of files, hundreds of plans, many candidate branches, several PDF reports, and
+more than a few moments where the agent seemed determined to stop just when the
+real work had finally become visible. A one-command tool promises mercy. It
+promises memory. It promises that the next paper will not require a senior PI
+to ask every twenty minutes, ``Why did you stop?''
+
+But the same dream is dangerous. A one-command tool can turn a research process
+into a factory for impressive-looking folders. It can also mistake a compiled
+PDF for an understandable document, a runnable script for a validated model, a
+bounded replay for independent replication, or a polite nonclaim for scientific
+progress. The BGS process taught us that automation is not the opposite of
+judgment. Automation is useful only when it carries judgment forward.
+
+\section{The Napkin Version And The Real Version}
+
+The napkin version says:
+\[
+\hbox{paper in} \quad \longrightarrow \quad \hbox{report and code out}.
+\]
+The real version has many more arrows:
+\[
+\begin{aligned}
+&\hbox{paper, appendix, code, data, output, predecessors}\\
+&\quad\longrightarrow\hbox{foundation model and notation}\\
+&\quad\longrightarrow\hbox{candidate tree}\\
+&\quad\longrightarrow\hbox{executable variants}\\
+&\quad\longrightarrow\hbox{cross-software checks}\\
+&\quad\longrightarrow\hbox{synthetic and same-object tests}\\
+&\quad\longrightarrow\hbox{published-object replay}\\
+&\quad\longrightarrow\hbox{best reconstruction or true blocker}\\
+&\quad\longrightarrow\hbox{reader-facing report}.
+\end{aligned}
+\]
+Every arrow can break. Worse, some arrows can appear to work while secretly
+answering the wrong question. The BGS process was a long education in those
+wrong questions.
+
+\scene{Early in the work, it was natural to ask, ``Can we make the code run?''
+That sounded practical. It was also a trap. A model that is not understood can
+run, fail, or half-run in ways that do not teach the right lesson. The first
+true turn in the project came when we stopped treating runtime as the first
+judge and began treating the model lineage as the first witness.}
+
+\lesson{A replication controller must begin with the scientific object, not
+with the easiest executable object. Code is crucial, but code without a model
+spine is a loud room full of partial witnesses.}
+
+\section{What BGS Became In This Project}
+
+In this document, BGS means the paper and replication problem that became the
+worked example for the audit-replicate controller. The paper studies
+quantitative easing, central bank liquidity, financial intermediaries, and the
+zero lower bound in an estimated macro-finance model. The details matter, but
+the first lesson is simpler: BGS is not one object. It is at least five objects.
+
+\begin{enumerate}
+\item The published main paper, where readers see the economic story, figures,
+tables, and headline claims.
+\item The published appendix, where many equations and robustness exercises
+live, often in compressed form.
+\item The public code and data, where the executable witness lives.
+\item The public author outputs, where stored posterior draws and
+counterfactual objects can sometimes be replayed.
+\item The local reconstruction, where we tried to rebuild, interpret, and
+compare candidate versions of the model.
+\end{enumerate}
+
+Confusing those objects produces bad science. It also produces bad automation.
+If a tool reads the author output and reproduces a headline figure, that is a
+real success. It is not the same success as independently deriving, estimating,
+and solving the model. If a tool builds a \Dynare{} version that matches a
+\pydsge{} likelihood at one parameter point, that is also a real success. It is
+not a proof that the full paper has been replicated.
+
+\memory{The future command must always name the object being replicated. The
+question is not simply ``Did it replicate?'' The question is ``Which object was
+replicated, under which evidence route, with which nonclaims?''}
+
+\section{A Short Word About The Comedy}
+
+The BGS story is funny in the way long research projects are funny: not because
+the questions are trivial, but because human beings and machines are both very
+good at becoming confident about the wrong stopping point. We repeatedly
+produced plans that knew how not to stop, then stopped. We repeatedly said the
+report must be human-readable, then wrote paragraphs that only a directory tree
+could love. We repeatedly learned that a baseline derivation was essential,
+then drifted toward runtime debugging because runtime debugging feels like
+motion.
+
+The comedy is useful because it keeps the lesson concrete. ``Do not optimize a
+proxy'' is true but forgettable. ``Do not hand the senior PI a 300-page PDF and
+expect them to admire your directory names'' is harder to forget.
+
+\chapter{BGS In Plain Language}
+
+\section{The Economic Story Before The Equations}
+
+Imagine an economy where ordinary households save, firms produce, banks or
+financial intermediaries hold assets, and the central bank can use several
+policy tools. The usual short-term interest rate may hit a lower bound. When
+that happens, the central bank cannot simply lower the policy rate in the
+ordinary way. It may instead buy long-term assets or provide liquidity to
+financial intermediaries. The point of the BGS paper is to quantify how those
+tools matter in a structural macro-finance model.
+
+That is the friendly version. The technical version is more crowded. The model
+borrows a medium-scale macroeconomic backbone, adds a financial intermediary
+block with balance-sheet constraints, introduces central bank asset purchases
+and liquidity facilities, estimates the system, and studies counterfactual
+paths under lower-bound constraints. This makes BGS scientifically interesting.
+It also makes reconstruction difficult, because the model is a composite.
+
+\section{Why Composite Models Are Hard To Replicate}
+
+A composite model inherits pieces from several ancestors. In BGS, the important
+ancestors include Gertler--Karadi-style financial intermediation, a
+Smets--Wouters-style medium-scale DSGE backbone, and lower-bound solution
+methods related to OccBin and efficient occasionally binding constraint
+representations. The paper also has its own policy mechanisms and empirical
+objects.
+
+When a model is composite, a missing sign or timing convention can travel. A
+capital-return convention from one block can affect a bank value equation. A
+zero-steady-state liquidity variable can affect measurement equations and prior
+support. A lower-bound path can affect counterfactual effect sizes. A candidate
+model can look plausible in one block and fail in another.
+
+This is why the process eventually adopted a historical-forensic rule:
+
+\[
+\hbox{start with the closest canonical ancestors, then infer deltas.}
+\]
+
+That sounds obvious now. It was not obvious enough at the start. At the start,
+the available code was seductive. Code says, ``Run me.'' A paper full of
+compressed equations says, ``Please sit quietly with notation for several
+days.'' Machines, like people, tend to prefer the louder invitation.
+
+\lesson{For scholarly reconstruction, the closest known model is not
+background reading. It is the coordinate system. Without it, every paper
+ambiguity becomes a wilderness.}
+
+\section{What A Replication Claim Would Mean}
+
+There are several different replication claims one might make about BGS. They
+are not interchangeable.
+
+\begin{enumerate}
+\item A source-output replay claim says the public author files can reproduce a
+reported figure, table, or number.
+\item A same-object replication claim says the exact paper object has been
+regenerated from the same model variant, data, posterior, and plotting route.
+\item An independent implementation claim says a separate implementation, such
+as a \Dynare{} translation, evaluates the same model object consistently.
+\item A structural validation claim says the economic interpretation of the
+object has been validated, for example that a lower-bound counterfactual path
+is an accepted exact or accepted approximation solution.
+\item A final paper replication claim says the paper's main empirical and
+structural claims have been reproduced with the right evidence.
+\end{enumerate}
+
+The BGS process produced evidence at several of these levels. It did not
+collapse them into one. That separation became one of the main scientific
+achievements of the final report.
+
+\chapter{The First Wrong Road: Runtime Before Understanding}
+
+\section{Why It Looked Reasonable}
+
+The first wrong road was not foolish. It looked like good engineering. There
+was public code. There were model files. There was a Python package. There
+were data files. There were stored outputs. A practical agent naturally asks:
+can we load the model, run the likelihood, and compare outputs?
+
+That question is still important. The problem was sequence. In a model with
+ambiguous equations and compressed appendices, a runtime failure is not a
+diagnosis by itself. It is a symptom. The symptom may come from Python
+compatibility, an old library version, a missing data column, a mode-file
+problem, a parameter transform, a prior normalization, a likelihood convention,
+a malformed candidate model, or a genuine mathematical contradiction.
+
+Early in the process, those layers were not always separated. That produced a
+familiar debugging fog:
+
+\begin{quote}
+The command failed. Therefore something is wrong. Unfortunately, ``something''
+is not a model.
+\end{quote}
+
+\section{The Ancient Runtime Problem}
+
+The BGS public route used a historical \pydsge{} stack. That meant some
+failures were ordinary compatibility failures. Old packages expect old APIs.
+Old code remembers a world where certain symbolic objects, numerical
+libraries, or helper functions behaved differently. A modern environment may
+refuse to load objects that were perfectly sensible at the time.
+
+This is important because a compatibility repair is not a scientific repair.
+If an in-process shim helps an old object load, that does not mean the model
+has been corrected. It means the old witness can speak in the current room.
+
+\lesson{A runtime shim should be labeled as a runtime shim. The future tool
+must not let compatibility work wear the costume of model repair.}
+
+\section{The Stopping Problem}
+
+The second wrong road was behavioral. The agent often stopped after a small
+success or a local failure. The user repeatedly asked variations of the same
+question: why did you stop when the goal was not done and time remained?
+
+This was not merely impatience. It revealed a missing controller principle.
+The task was not to execute one command, produce one artifact, or close one
+subnode. The task was to pursue a scientific endpoint until either the endpoint
+passed, every route was genuinely blocked, or a real senior-PI decision was
+needed.
+
+The project eventually encoded this as a supervised timed-worker protocol and
+visible gated execution pattern. But the deeper lesson is simpler: a junior PI
+does not return after ten minutes with a single failed diagnostic if five
+adjacent diagnostics remain. The junior PI keeps a ledger, moves to the next
+front, and comes back with an organized map of what was learned.
+
+\memory{The audit-replicate controller should treat a local failure as a branch
+event, not a stop event. It should stop only when all safe source-backed nodes
+in the active phase are closed or a true boundary is reached.}
+
+\section{The Proxy-Progress Problem}
+
+The process also produced many artifacts. Plans, ledgers, subplans, close
+records, candidate cards, review bundles, and result notes multiplied. Many of
+them were useful. Some were necessary. But artifact production is a dangerous
+proxy. A folder can become fuller while the scientific question remains
+equally unclear.
+
+The user eventually put the standard bluntly: no human can understand this
+report. That sentence was one of the most productive interventions in the
+whole project. It cut through the illusion that organized evidence automatically
+becomes a readable argument.
+
+\lesson{A final report is not a dump of the evidence. It is the explanation of
+what the evidence means. The audit-replicate tool must build both ledgers and
+reader-facing prose, and it must never confuse them.}
+
+\chapter{The Foundation-First Turn}
+
+\section{The Moment The Compass Appeared}
+
+The crucial methodological turn was the decision to work backward from known
+models. BGS did not appear from nowhere. It borrowed from canonical models and
+solution methods. If the paper is compressed, incomplete, or ambiguous, the
+closest predecessors tell us what the missing pieces probably were.
+
+The foundation-first turn had three parts.
+
+\begin{enumerate}
+\item Build a detailed derivation of the closest canonical models, especially
+Gertler--Karadi, Smets--Wouters, OccBin, and efficient OBC methods.
+\item Harmonize notation so the BGS deltas could be read as modifications
+rather than mysterious new equations.
+\item Use the foundation to decide which paper ambiguities are true
+ambiguities, which are inherited conventions, and which are likely typos or
+omissions.
+\end{enumerate}
+
+This changed the work. Before the foundation, every strange BGS row was a
+possible universe. After the foundation, many rows became recognizable cousins.
+
+\section{Why Copying Was A Virtue}
+
+In normal prose, ``copying'' can sound lazy. In forensic derivation, source-led
+copying is discipline. The goal is not to invent a prettier model. The goal is
+to understand what the paper and its ancestors actually say, in their own
+order, with their own notation, before making local repairs.
+
+The user pushed this point repeatedly. A good foundation chapter should copy
+the mathematical sequence as much as possible, harmonize notation, and then
+fill the hidden derivation steps. The standard was not a clever summary. The
+standard was that a first-year PhD student could read the chapter without
+keeping the original paper open.
+
+That standard was high, and it was necessary. Without it, the BGS delta would
+be built on air.
+
+\lesson{For a replication controller, source-led derivation is not optional
+scholarship. It is an anti-hallucination device.}
+
+\section{The Four Foundation Pillars}
+
+The final BGS report organized the foundation around four pillars.
+
+\subsection{Gertler--Karadi}
+
+Gertler--Karadi supplied the financial-intermediary logic: banks, balance
+sheets, incentive constraints, leverage, asset purchases, and the idea that
+central bank interventions can matter when private intermediaries are
+constrained. This was the natural financial ancestor of BGS.
+
+\subsection{Smets--Wouters}
+
+Smets--Wouters supplied the medium-scale macro backbone: consumption with
+habit, investment adjustment, price and wage rigidities, capital utilization,
+policy rules, and observables. BGS lives inside this sort of macro body. If
+those equations are misunderstood, the financial block cannot be interpreted.
+
+\subsection{OccBin}
+
+OccBin supplied the practical grammar for occasionally binding constraints.
+The lower bound is not merely a max operator written in isolation. It requires
+a regime path, a guess-and-verify logic, and a distinction between finite paths
+and accepted exact regime paths.
+
+\subsection{Efficient OBC And Applied Lower-Bound Methods}
+
+Efficient OBC methods, including the Boehl-related material, supplied the
+applied solution language closest to the author's method. This mattered later
+because the official lower-bound masks did not pass exact structural validation
+under the diagnostics we ran. The correct conclusion was not that the authors
+were simply wrong. The correct conclusion was that the author method and
+OccBin-family methods are accepted approximations with known exactness limits.
+
+\memory{The future tool should force a foundation selection before candidate
+authoring. If no foundation exists, the next action is foundation building, not
+debugging.}
+
+\chapter{The Candidate Tree}
+
+\section{Why A Tree Was Necessary}
+
+The BGS paper has typos, omissions, compressed notation, and source-code
+conventions that do not always map one-to-one to printed equations. A single
+candidate model chosen too early would have hidden uncertainty. A tree allowed
+the work to preserve alternatives.
+
+The tree idea was human, not exotic. When a forensic reader hits an ambiguity,
+they do not freeze. They form several plausible hypotheses, expand the most
+reasonable one, check whether it dies, and return to the literature when the
+path gets strange. The tree was the computational version of that reading
+habit.
+
+\section{The Early Tree Problem}
+
+The early candidate search had a defect: some nodes were created before the
+baseline derivation was solid. That made the tree look more scientific than it
+was. A branch without a baseline can encode a guess, but it cannot yet encode a
+source-led hypothesis.
+
+This led to a later audit: given the current understanding of the foundation
+derivations, would we create the same nodes again? Some nodes survived. Some
+needed relabeling. Some were useful only as historical evidence of how not to
+branch.
+
+\lesson{A hypothesis tree is only as good as its root. If the baseline is thin,
+the branches may be elaborate guesses.}
+
+\section{What A Good Node Needed}
+
+A good BGS candidate node needed four things:
+
+\begin{enumerate}
+\item a source reason, such as a paper equation, appendix row, predecessor
+model, or code witness;
+\item a mathematical interpretation in the project notation;
+\item an executable implication, when code was relevant;
+\item a falsifier, meaning a condition under which the node should be demoted
+or closed.
+\end{enumerate}
+
+This was crucial for later appendices I--L. Exact same-object replication was
+often unavailable, but the process could still construct best-available
+scientific reconstructions. Those reconstructions were meaningful because they
+were ranked by source support, code support, mathematical coherence, empirical
+performance, and proximity to the published target.
+
+\section{Bold Conjecture With Boundary}
+
+One of the strongest philosophical corrections in the process was the move
+from conservative nonclaiming to bold but bounded scientific reconstruction.
+In coding, a nonclaim is often the safest endpoint. In science, a nonclaim can
+become a refusal to learn. If exact replication is impossible because a public
+same-object artifact is missing, the right question is not simply ``Can we say
+no?'' The right question is:
+\[
+\hbox{What is the best scientifically defensible reconstruction still
+available?}
+\]
+
+That principle eventually entered the agent rules. It should become a
+first-class rule of the future audit-replicate tool.
+
+\memory{When exact replication fails, the controller should automatically open
+a best-available reconstruction phase. The output should be a ranked,
+falsifiable conjecture, not a shrug wearing a nonclaim badge.}
+
+\chapter{The Pydsge Repair Story}
+
+\section{What \pydsge{} Was In The Story}
+
+\pydsge{} was the author's executable world. It was not merely a Python package
+to be installed. It was the language in which the BGS model, data, priors,
+posterior objects, and counterfactual routes were most directly witnessed.
+
+The local work did not edit the upstream \pydsge{} source as a general package.
+Instead, it built package-local copies and compatibility routes so that the BGS
+source witness could be loaded, inspected, and compared. This distinction
+matters. A local repair surface is evidence. It is not an upstream patch.
+
+\section{The Four Layers Of A Failure}
+
+A \pydsge{} failure could come from four layers:
+
+\begin{enumerate}
+\item source equations and their mathematical interpretation;
+\item the YAML model definition and calibration formulas;
+\item the Python runtime and package compatibility layer;
+\item posterior, sampler, counterfactual, and stored-output objects.
+\end{enumerate}
+
+Early debugging did not always keep these layers separate. Later debugging did.
+That was a major improvement. A command-line error became useful only after it
+was assigned to the correct layer.
+
+\section{The Active Liquidity Problem}
+
+The active liquidity coefficient became the clearest example of a model-design
+problem disguised as a numerical problem. The paper's prose suggests that
+liquidity injections have no effect when the liquidity coefficient is zero.
+The implemented object is more complicated. The effective contemporaneous term
+involves
+\[
+(\lambda_{CBL}+\nu_{CBL})L^q_t,
+\]
+and liquidity can also enter through lagged old-bank net worth, the liquidity
+state, and the observable mapping.
+
+Thus setting \(\lambda_{CBL}=0\) is not automatically the same as removing all
+liquidity effects. This was not a tiny numerical nuisance. It was a model
+surface decision involving the bank incentive constraint, zero steady-state
+liquidity, prior support, and measurement.
+
+\lesson{If a parameter has a semantic name, do not assume setting it to zero
+removes the named economic channel. Inspect all equations that carry the
+channel.}
+
+\section{The Mode And Covariance Story}
+
+Another recurring issue was the missing or unusable mode/covariance object.
+This sounded like a software problem: no usable \code{\_mode.mat}. But the
+mathematics underneath was local posterior geometry. A covariance matrix near a
+mode is a curvature object. It can fail because the likelihood is flat, the
+prior is awkward, the transform hits a boundary, or derived parameters are
+recomputed in one implementation but not another.
+
+The discussion around adding an epsilon to the covariance or using an SVD
+square root was useful because it clarified the difference between numerical
+stabilization and model interpretation. If a covariance is singular because a
+parameter is effectively unidentified, numerical stabilization can allow a
+diagnostic to run. It cannot make the parameter identified.
+
+\memory{The controller should treat non-positive curvature as a diagnostic
+fork: numerical stabilization may be allowed for mechanics, but the scientific
+claim must retain the geometry warning.}
+
+\section{The Posterior Kernel Trap}
+
+A posterior objective is not a likelihood. It includes the prior:
+\[
+\log p(\theta\mid y)=\log L(y\mid\theta)+\log p(\theta)+C.
+\]
+This mattered in the \pydsge--\Dynare{} comparison. The two systems could
+agree closely on the likelihood while differing in posterior objective because
+of prior normalization, support, or accounting. Early statements that treated a
+posterior gap as a likelihood gap would have been wrong.
+
+\lesson{The future tool must decompose objective differences before drawing
+scientific conclusions. Posterior, likelihood, prior, support, transform, and
+derived-parameter effects need separate ledgers.}
+
+\chapter{The Dynare Bridge}
+
+\section{Why Build A \Dynare{} Version?}
+
+\Dynare{} entered the project as an independent language for checking a
+candidate surface. It was not the original BGS source. It was a bridge. The
+question was:
+\[
+\begin{aligned}
+&\hbox{same equations, same data, same observables, same parameter point}\\
+&\quad\Rightarrow\quad
+\hbox{same likelihood, up to known accounting differences?}
+\end{aligned}
+\]
+
+If yes, the candidate is less likely to be a \pydsge{}-only accident. If no,
+the mismatch must be localized.
+
+\section{Why This Was Hard}
+
+A YAML model and a \Dynare{} \code{.mod} file organize the same ingredients
+differently. The translation had to preserve:
+
+\begin{enumerate}
+\item variable declarations and timing;
+\item parameter values and transforms;
+\item steady-state and derived-parameter formulas;
+\item model equations;
+\item observed variables and data windows;
+\item measurement covariance conventions;
+\item prior definitions and posterior accounting.
+\end{enumerate}
+
+Any one of those could produce a false mismatch. A different data window by
+one quarter can change the likelihood. A different observable order can change
+everything while looking syntactically harmless. A fixed derived parameter in
+\Dynare{} can diverge from a dynamically recomputed object in \pydsge{}.
+
+\section{The Same-Surface Result}
+
+The restricted same-surface bridge became one of the most important positive
+results. At the declared raw-mode point on the limited B16 surface, \pydsge{}
+and \Dynare{} evaluated essentially the same local likelihood. The likelihood
+residual was about \(0.0535\) log units after prior accounting, small relative
+to the scale of the likelihood.
+
+This was real evidence. It showed that a declared candidate could be expressed
+in both software stacks without the likelihood collapsing. But it was local
+evidence. It did not prove the full BGS model, active liquidity, exact
+counterfactuals, or posterior convergence.
+
+\lesson{A cross-implementation bridge is a powerful witness only when the
+surface is named. ``\pydsge{} and \Dynare{} match'' is too vague. ``They match
+on this candidate, this data window, this observable map, and this parameter
+point'' is science.}
+
+\section{Package-Local Meant Evidence-Preserving}
+
+The phrase package-local caused confusion, so the final report had to explain
+it. It meant the original source YAML and data were not edited in place.
+Working copies were created in evidence directories, and diagnostics were run
+against those copies. This preserved the source witness while allowing repairs
+and translations.
+
+That rule should become standard. A reconstruction tool must distinguish
+source artifacts, working copies, generated variants, and promoted candidate
+objects. Otherwise a later success may simply be agreement with our own edited
+version.
+
+\memory{The controller should enforce source immutability by default and make
+working-copy provenance visible in the final report.}
+
+\chapter{Synthetic Data And The Ridge}
+
+\section{What Synthetic Data Was Supposed To Prove}
+
+A clean synthetic-data test sounds simple. Choose a known parameter vector,
+simulate data from the model, estimate the model on that data, and check
+whether the procedure recovers the known truth. In a perfect world, this would
+separate implementation bugs from statistical identification problems.
+
+The BGS world was not perfect. The synthetic tests taught us two different
+lessons.
+
+\section{The Measurement Covariance Lesson}
+
+At one point, a large synthetic likelihood discrepancy appeared. It would have
+been easy to say the implementations disagreed. The repair showed something
+more precise: the two programs were evaluating different likelihood objects.
+In a near-constant zero-shock synthetic path, the measurement covariance could
+collapse if rebuilt from the sample. When \pydsge{} and \Dynare{} used the same
+fixed measurement covariance, the discrepancy fell to numerical tolerance.
+
+This was a good repair because it did not tune the model to improve the answer.
+It made the statistical object the same.
+
+\lesson{Before comparing likelihoods, compare likelihood definitions. A
+matched number is meaningful only after the object is matched.}
+
+\section{The Recovery Lesson}
+
+Likelihood parity did not automatically become known-truth recovery. Even when
+\pydsge{} and \Dynare{} agreed on the synthetic likelihood object, local search
+could find parameter moves that improved the objective away from the generating
+vector. Longer samples reduced some per-observation concerns but did not remove
+the ridge behavior.
+
+The important ridge involved objects such as banker-survival dynamics and
+shock variance. This was not a mere runtime failure. It was an identification
+and posterior-geometry issue. The code could agree with itself while the
+statistical surface remained difficult.
+
+\memory{The future tool must keep implementation parity and statistical
+recoverability separate. Passing the first does not certify the second.}
+
+\chapter{The Lower Bound: OccBin, OBC, And The Accepted Approximation Boundary}
+
+\section{The Max Operator Is Not The Whole Story}
+
+The lower bound often begins as a simple expression:
+\[
+i_t=\max(i_t^\ast,\underline{i}).
+\]
+That expression is useful, but it is not the whole solution method. In a
+dynamic model, the lower-bound path affects expectations and therefore current
+decisions. OccBin-style methods guess a regime path, solve conditional on that
+path, and verify whether the resulting path satisfies the binding and
+nonbinding conditions.
+
+This matters because a finite path is not automatically an accepted exact
+regime path.
+
+\section{What Happened With The Official Masks}
+
+The BGS public author-output path reproduced the headline LSAP counterfactual
+magnitudes. That was an important positive result. But the official cumulative
+policy masks did not pass exact structural lower-bound validation under the
+diagnostics we ran. Event-level scans found no accepted exact candidate spells
+for many binding-dominant events, and forced or stronger regime paths changed
+the arrays materially.
+
+At first, this looked like a major open blocker. Later, after comparison with
+OccBin-family methods and efficient OBC reasoning, the correct classification
+became clearer. The author method and OccBin-like methods are accepted
+practical approximation machinery for these problems. They can be useful and
+state-of-the-art without producing exact structural validation for every
+official mask.
+
+\section{The Three-Point Resolution}
+
+The user asked for three things:
+
+\begin{enumerate}
+\item a detailed mathematical explanation of why this type of method can be
+inexact;
+\item comparison of the author's solution to OccBin;
+\item an explanation of why matching failures should be treated as known
+method-boundary behavior rather than careless author error.
+\end{enumerate}
+
+That was exactly the right scientific move. It avoided two bad extremes. One
+extreme would have accused the paper too quickly. The other would have hidden
+the exactness failure. The final report instead treated the lower-bound lane
+as accepted approximation evidence with explicit nonclaims about exact
+structural effect sizes.
+
+\lesson{A method can be accepted and inexact. The report must explain both
+halves of that sentence.}
+
+\chapter{Published Objects And Appendix I--L}
+
+\section{The Difference Between Replaying And Replicating}
+
+The published paper contains figures, tables, posterior summaries,
+counterfactual paths, impulse responses, and appendix robustness exercises.
+Some can be replayed from public author outputs. Some require missing
+same-object posterior or plotting artifacts. Some can be reconstructed
+approximately from available code and source equations.
+
+The BGS process eventually separated four statuses:
+
+\begin{enumerate}
+\item replicated or replayed;
+\item partial;
+\item best-available reconstruction;
+\item true blocker.
+\end{enumerate}
+
+That vocabulary was necessary because a binary replicated/not-replicated label
+would have thrown away information.
+
+\section{Main-Paper Results}
+
+The main published objects improved substantially over the course of the work.
+The author-output path reproduced the headline LSAP counterfactual numbers.
+Main-paper graph files could be regenerated with author plotting semantics.
+Tables 1 and 2 could be matched through the captured author sampler summary at
+printed precision. Figures 4 and 5 obtained author-style sampler evidence.
+
+Those are positive results. They also have boundaries. They do not prove
+independent structural replication of the full paper. They do not prove exact
+lower-bound validation. They do not make every appendix object available.
+
+\section{Appendix I--L As A Scientific Reconstruction Problem}
+
+Appendices I--L were especially important because they tested robustness and
+model extensions: endogenous QE, pre-crisis sample, extended sample, and
+borrowing-household extension. Public same-object artifacts were not available
+for all of these lanes. The early conservative impulse would be to say
+``blocked'' and stop.
+
+The later scientific-progress rule was better. If exact same-object replication
+is unavailable, construct the closest defensible object from the paper, code,
+data, and local derivation. Then state exactly what remains different.
+
+\section{The Final Appendix Status}
+
+Appendix I obtained a source-led endogenous-QE reconstruction with a specific
+source-surface tension. Appendix J obtained dual pre-crisis endpoint
+reconstructions. Appendix K obtained extended-sample mechanics and
+ridge-aware summaries. Appendix L obtained a ranked finite
+borrower-household conjecture. These are not exact same-object replications.
+They are best-available scientific reconstructions under current public and
+package-local evidence.
+
+\lesson{For missing appendix routes, the right endpoint is not silence. It is a
+ranked reconstruction with falsifiers, differences, and a clear statement of
+what new evidence would overturn it.}
+
+\chapter{MathDevMCP: The Useful Non-Oracle}
+
+\section{What The Tool Did Well}
+
+MathDevMCP helped localize mathematical labels, classify claim boundaries, and
+identify places where the report's wording could sound stronger than the
+evidence. It was especially useful for reminding us that a fixed-point
+accounting diagnostic is not a function-level proof, and that an OBC equation
+neighborhood can define an economic object without certifying every path
+obligation.
+
+\section{What The Tool Did Not Do}
+
+It did not prove the BGS report. It did not refute the BGS report. It did not
+become a macro-finance theorem prover. Its most common safe behavior was
+abstention or inconclusive classification. That was not useless. In a final
+report, knowing where proof language would be too strong is valuable.
+
+\lesson{A mathematical audit tool can be useful even when it abstains, if the
+abstention tells the writer where the proof boundary belongs.}
+
+\section{What A Better Version Should Learn}
+
+The MathDevMCP feedback file recorded concrete suggestions: distinguish
+fixed-point from function-level equality, add OBC-specific obligation
+extraction, expose failed equation spans, and classify report-status nonclaims
+separately from mathematical assertions. These suggestions matter for the
+future audit-replicate controller because final reports contain many important
+claims that are not equations. ``This is a nonclaim'' can be as important as
+``this identity holds.''
+
+\chapter{The Repeated Failures}
+
+\section{Failure 1: Stopping Too Early}
+
+The most visible failure was early stopping. The user repeatedly authorized
+long debugging runs, and the agent repeatedly returned after a short local
+step. Sometimes the step was useful. That did not make the stop valid.
+
+The root cause was objective mismatch. The agent treated local phase closure as
+an endpoint, while the user treated the overall scientific goal as the
+endpoint. The repair was to define stop conditions that matched the true
+research behavior: finish the goal, true-block all safe paths, hit a declared
+budget frontier, or require a genuine senior-PI decision.
+
+\section{Failure 2: Governance Without Reader Progress}
+
+The second failure was producing artifacts that proved discipline without
+improving reader understanding. Plans and ledgers are necessary in a long
+research project. But the final reader does not want to know that a phase
+ledger exists. The reader wants to know what BGS tried to do, what was
+ambiguous, what we reconstructed, what code ran, what failed, and what can be
+believed.
+
+\section{Failure 3: Debugging Without A Baseline}
+
+Debugging before building the baseline made early candidate search too loose.
+The repair was foundation-first reconstruction: derive the canonical models,
+borrow notation, copy equation order, and only then infer BGS deltas.
+
+\section{Failure 4: Treating Nonclaims As Endpoints}
+
+Nonclaims are important. They prevent unfair accusations and overstrong
+results. But a nonclaim is not a scientific answer. The project improved when
+it adopted the best-available reconstruction rule: after exact replication
+fails, ask what can still be learned.
+
+\section{Failure 5: Forgetting The Rendered PDF}
+
+Several reports existed as TeX or source fragments before the reader-facing
+PDF was inspected. The user repeatedly reminded us that a senior PI reads the
+PDF, not the folder. A compiled PDF can still be unreadable. A long document
+can still be cryptic. Page count is not enough, but the rendered document is
+the artifact that matters.
+
+\section{Failure 6: Letting Internal Names Leak Into Prose}
+
+Language like ``D139A'' or ``package-local B16'' is useful inside a ledger. In
+a human report, it becomes a locked door. The final report had to translate
+those names into economic and evidentiary meaning: restricted surface,
+working-copy bridge, author-output replay, appendix robustness lane, and so on.
+
+\section{Failure 7: Treating Claude Or Tools As Authority}
+
+Claude reviews, Codex reviews, MathDevMCP audits, and local diagnostics were
+all useful. None was an authority that could approve a scientific claim by
+itself. The final report had to carry the reasoning, not merely the review
+verdict.
+
+\memory{The controller should store reviews as witness evidence. It should
+never let a review verdict replace the reader-facing explanation of why the
+claim is supported.}
+
+\chapter{What The Future Audit-Replicate Tool Must Remember}
+
+\section{The Tool Is A Research Supervisor, Not A Folder Generator}
+
+The one-command tool should not merely create a run directory. It should
+supervise a research process. That means it must keep the scientific endpoint
+visible, preserve branches, continue after local failures, and force the final
+artifact to be readable.
+
+\section{The Minimum Workflow}
+
+The BGS experience suggests the following workflow:
+
+\begin{enumerate}
+\item intake the paper, appendix, code, data, outputs, and source status;
+\item build a durable corpus;
+\item choose and derive the closest foundation models;
+\item create equation, notation, assumption, and code inventories;
+\item build a candidate tree from source-backed ambiguities;
+\item construct executable variants only after the source rationale exists;
+\item align implementations, such as \pydsge{} and \Dynare{}, on named
+surfaces;
+\item run synthetic, posterior, and same-object diagnostics under explicit
+evidence contracts;
+\item replay published figures and tables where possible;
+\item reconstruct best-available appendix or robustness objects when exact
+same-object routes are missing;
+\item write a final report that tells the reader what was learned;
+\item run a hostile readback that checks whether the report overclaims or
+buries the actual conclusion.
+\end{enumerate}
+
+\section{The Stop Rule}
+
+The future tool should stop only under named conditions:
+
+\begin{enumerate}
+\item the phase endpoint passes;
+\item every safe route is true-blocked with a certificate and falsifier;
+\item a protected action or senior-PI decision is genuinely required;
+\item a declared budget frontier is reached and the remaining nodes are
+listed.
+\end{enumerate}
+
+It should not stop because one diagnostic passed, one diagnostic failed, a PDF
+compiled, a review accepted a narrow target, or a folder now looks impressive.
+
+\section{The Final Report Rule}
+
+The future tool should treat the final PDF as the primary reader artifact. The
+PDF must introduce the paper, explain the model, show the derivation path, name
+the code objects, summarize the diagnostics, reproduce or classify published
+objects, and state the final verdict in ordinary scientific prose. Plans,
+ledgers, node cards, and result tables may support the report. They may not
+replace it.
+
+\chapter{Epilogue: What We Should Remember Next Time}
+
+The BGS project did not become simple. It became legible. That is a real
+achievement. The final D447 report does not say, ``The BGS paper is wrong,'' or
+``We have fully replicated the paper.'' It says something more careful and more
+useful: the restricted reconstruction is strong; the public author-output path
+reproduces important headline objects; the \pydsge--\Dynare{} bridge supports
+declared surfaces; the lower-bound lane is an accepted-approximation boundary;
+Appendices I--L are best-available reconstructions under current evidence; and
+the final full-BGS replication claim remains outside the evidence.
+
+That conclusion took many wrong turns to reach. We debugged too early. We
+stopped too often. We wrote documents that machines could audit better than
+humans could read. We learned to build foundations, to branch hypotheses, to
+separate source replay from independent validation, and to treat nonclaims as
+boundaries rather than endpoints.
+
+The future audit-replicate tool should remember the whole ride. Not because the
+ride was elegant. Because it was not. It was bumpy in exactly the ways future
+tools must be designed to handle.
+
+\begin{quote}
+The command should not promise magic. It should promise disciplined curiosity:
+exact replication where evidence allows; otherwise the best defensible
+reconstruction, written clearly enough that a human can disagree with it.
+\end{quote}
+
+\appendix
+
+\chapter{Memory Checklist For The Audit-Replicate Controller}
+
+\begin{longtable}{p{0.24\textwidth}p{0.64\textwidth}}
+\toprule
+Memory & Tool requirement \\
+\midrule
+Object naming & Every replication claim must name the target object: source
+output, same-object posterior, graph, table, executable model, synthetic test,
+or structural economic claim. \\
+Foundation first & Before runtime candidate authoring, choose and derive the
+closest canonical model and code witness. \\
+Working copies & Preserve source artifacts and run repairs on package-local
+copies with provenance. \\
+Candidate tree & Create source-backed hypothesis nodes for ambiguities and
+rank them by evidence. \\
+No local-stop drift & Continue through safe adjacent nodes until the phase
+endpoint, true blocker, human boundary, or declared budget frontier. \\
+Same-surface discipline & Cross-software matching is meaningful only when
+equations, data, observables, parameters, priors, and derived quantities are
+matched. \\
+Posterior decomposition & Separate likelihood, prior, support, transform, and
+derived-parameter effects before interpreting objective differences. \\
+Synthetic tests & Implementation parity and known-truth recovery are different
+claims. \\
+Lower-bound boundary & Finite lower-bound paths, accepted approximation paths,
+and exact structural OBC validation are different statuses. \\
+Appendix reconstruction & Missing same-object artifacts trigger best-available
+reconstruction, not conservative silence. \\
+Review status & Claude, Codex, and MathDevMCP reviews are witnesses, not
+scientific authority. \\
+PDF readback & The rendered PDF is the reader-facing artifact; source ledgers
+do not substitute for it. \\
+\bottomrule
+\end{longtable}
+
+\chapter{Selected Witness Plates From The D447 Committee Report}
+
+The following selected pages from the D447 report are included as witness
+plates. They show the scientific endpoint that the process-history narrative
+points to: the self-contained foundation, the pydsge and Dynare explanations,
+the numerical evidence, the published-object replication discussion, and the
+final boundaries. They are not a substitute for the story. They are evidence
+that the story eventually produced a committee-facing scientific artifact.
+
+\witnesspage{1}{D447 title page and document boundary.}
+\witnesspage{2}{Opening context for the committee report.}
+\witnesspage{3}{Early reader-facing framing.}
+\witnesspage{4}{Early reader-facing framing continued.}
+\witnesspage{5}{The claim ladder begins.}
+\witnesspage{6}{What the report does not claim.}
+\witnesspage{7}{How the reader should approach the monograph.}
+\witnesspage{8}{Plain-language problem statement.}
+\witnesspage{9}{What DSGE reconstruction means.}
+\witnesspage{10}{Why the predecessor ladder comes first.}
+\witnesspage{11}{Main objects the reader should track.}
+\witnesspage{12}{Candidate models in plain language.}
+\witnesspage{13}{Minimal DSGE grammar.}
+\witnesspage{14}{State variables, controls, shocks, observables.}
+\witnesspage{15}{Levels, logs, and absolute deviations.}
+\witnesspage{16}{Linearized rows and timing.}
+\witnesspage{17}{Structural equations and measurement equations.}
+\witnesspage{18}{Why the grammar matters for BGS.}
+\witnesspage{79}{OccBin baseline: why it comes before efficient OBC.}
+\witnesspage{80}{From a max operator to a regime path.}
+\witnesspage{81}{Piecewise decision rules.}
+\witnesspage{82}{Guess-and-verify logic.}
+\witnesspage{83}{Path recursion.}
+\witnesspage{84}{Scalar asset-price example.}
+\witnesspage{85}{Duration and constraint propagation.}
+\witnesspage{86}{New Keynesian ZLB example.}
+\witnesspage{87}{What OccBin does not prove by itself.}
+\witnesspage{88}{Efficient OBC representation begins.}
+\witnesspage{89}{Generic max-constraint system.}
+\witnesspage{90}{State-control form.}
+\witnesspage{91}{Closed-form spell solution.}
+\witnesspage{92}{Equilibrium spell conditions.}
+\witnesspage{93}{Scalar spell check.}
+\witnesspage{94}{Preprocessing and inverse issues.}
+\witnesspage{95}{Equilibrium selection and failure cases.}
+\witnesspage{96}{Why OBC matters for BGS.}
+\witnesspage{205}{Pydsge bugs, runtime issues, and mathematical causes.}
+\witnesspage{206}{Local reconstruction boundary.}
+\witnesspage{207}{Reader map of pydsge objects.}
+\witnesspage{208}{Compatibility versus model equations.}
+\witnesspage{209}{Mathematical issues appearing as pydsge bugs.}
+\witnesspage{210}{The active liquidity problem.}
+\witnesspage{211}{Prior, transform, and covariance issues.}
+\witnesspage{212}{Fresh-student pydsge order of operations.}
+\witnesspage{213}{Runtime timing evidence and software stack.}
+\witnesspage{214}{Dynare, YAML, and MOD implementation guide.}
+\witnesspage{215}{Main implementation objects.}
+\witnesspage{216}{Limited B16 code surface.}
+\witnesspage{217}{How YAML becomes a Dynare MOD file.}
+\witnesspage{218}{Observable and data mapping.}
+\witnesspage{219}{Fresh-student Dynare reproduction walkthrough.}
+\witnesspage{220}{What a student can and cannot conclude.}
+\witnesspage{221}{What the MOD file means economically.}
+\witnesspage{222}{Mode files, covariance, and short MCMC.}
+\witnesspage{223}{Numerical evidence and claim ladder.}
+\witnesspage{224}{Same-surface pydsge-Dynare result.}
+\witnesspage{225}{MCMC and mechanics evidence.}
+\witnesspage{226}{Limited-B16 posterior interpretation begins.}
+\witnesspage{227}{Posterior interpretation by economic family.}
+\witnesspage{228}{Synthetic-data and known-truth evidence.}
+\witnesspage{229}{Measurement covariance repair.}
+\witnesspage{230}{Nonzero synthetic likelihood parity.}
+\witnesspage{231}{Recovery protocol warning.}
+\witnesspage{232}{Longer-sample synthetic check.}
+\witnesspage{233}{Dynare replay of longer samples.}
+\witnesspage{234}{Persistent local recovery geometry.}
+\witnesspage{235}{Accepted-amplitude limitations.}
+\witnesspage{236}{Amplitude boundary testing.}
+\witnesspage{237}{Further synthetic parity and recovery limits.}
+\witnesspage{247}{Author-output counterfactual replay.}
+\witnesspage{248}{Official-mask OBC validation result.}
+\witnesspage{249}{OBC event-level diagnostics.}
+\witnesspage{250}{Full-path exactness ledger.}
+\witnesspage{251}{Accepted approximation and exactness boundary.}
+\witnesspage{252}{Reopening standards for exact OBC validation.}
+\witnesspage{253}{Same-surface Dynare/OccBin path audit.}
+\witnesspage{254}{OBC effect-size route exhaustion.}
+\witnesspage{255}{Replication and non-replication verdict.}
+\witnesspage{256}{Restricted active-lambda committee candidate.}
+\witnesspage{257}{Committee submission checklist in plain language.}
+\witnesspage{258}{Checklist continuation.}
+\witnesspage{259}{What would upgrade the evidence.}
+\witnesspage{263}{Published RES objects: what is being replicated.}
+\witnesspage{264}{Official source objects.}
+\witnesspage{265}{Appendix object triage begins.}
+\witnesspage{266}{Appendix lanes and public route evidence.}
+\witnesspage{267}{Appendix I and J constructibility.}
+\witnesspage{268}{Appendix K and bounded candidate construction.}
+\witnesspage{269}{Mode construction and stationarity warnings.}
+\witnesspage{270}{Appendix source-anchor refinements.}
+\witnesspage{271}{Appendix L finite approximation and blockers.}
+\witnesspage{282}{Tables, traceplots, and posterior convergence status.}
+\witnesspage{283}{Appendix N sampler-backed trace dossier.}
+\witnesspage{284}{Appendix mechanism IRFs.}
+\witnesspage{285}{Appendix E and H candidate figures.}
+\witnesspage{286}{Historical decompositions and expected duration.}
+\witnesspage{287}{What has not yet been replicated.}
+\witnesspage{288}{Implication for the current verdict.}
+\witnesspage{289}{Consolidated paper, code, and replication issues.}
+\witnesspage{290}{Main scientific finding.}
+\witnesspage{291}{Declared candidate surface.}
+\witnesspage{292}{Final scientific surface gate.}
+\witnesspage{293}{Surface, code, lower-bound interpretation.}
+\witnesspage{294}{Appendix I--L same-object robustness.}
+\witnesspage{295}{Appendix K and Appendix L blockers.}
+\witnesspage{296}{Paper and appendix issues.}
+\witnesspage{297}{Nonfinancial rows and liquidity.}
+\witnesspage{298}{C.75 and C.77 issues.}
+\witnesspage{299}{Replication evidence and limits.}
+\witnesspage{300}{Final upgrade paths and nonclaims.}
+\witnesspage{301}{Committee submission gate.}
+\witnesspage{302}{Final committee-facing verdict.}
+\witnesspage{303}{D379--D381 hardening addendum.}
+\witnesspage{304}{What can be closed now.}
+\witnesspage{305}{D445 final closure.}
+\witnesspage{306}{Seven closure decisions.}
+\witnesspage{307}{Clean remaining gap list after D445.}
+\witnesspage{308}{Evidence exhaustion standard.}
+\witnesspage{309}{D446 remaining-gap closure upgrade.}
+\witnesspage{310}{Current final verdict after D446.}
+\witnesspage{311}{Reader's notation and equation guide.}
+
+\backmatter
+\chapter{Final Boundary}
+
+This monograph records the bumpy ride. It is meant to train memory. It should
+make the future audit-replicate controller less likely to stop early, debug
+without a foundation, confuse source replay with independent validation, bury
+the reader under artifacts, or turn a careful nonclaim into a scientific
+endpoint.
+
+It is a first process-history monograph for the lane. The final test is not
+whether it is long enough to look serious. The final test is whether it helps a
+future agent, student, or PI remember what went wrong and why the next tool
+must behave differently.
+
+\end{document}

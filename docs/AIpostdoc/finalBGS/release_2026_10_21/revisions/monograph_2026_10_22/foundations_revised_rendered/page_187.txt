@@ -1,0 +1,174 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+172
+A numerical rank-revealing example.
+Here is the smallest concrete version of the problem. It
+is a local illustration of the rank logic, not a matrix copied from Boehl’s applied system. Let st−1
+be an inherited state and let c1t, c2t be current controls. Suppose the written system is
+
+
+1
+0
+2
+0
+0
+1
+
+
+|
+{z
+}
+M
+"
+c1t
+c2t
+#
+=
+
+
+1
+2
+0
+
+
+|{z}
+N
+st−1.
+(11.22)
+The first two rows are the same accounting relation written at two scales; the third says that the
+second control is zero. The 3 × 2 control block is not square, but it has full column rank two. A row
+rotation of the first two equations,
+Q =
+
+
+1/
+√
+5
+2/
+√
+5
+0
+−2/
+√
+5
+1/
+√
+5
+0
+0
+0
+1
+
+,
+QM =
+
+
+√
+5
+0
+0
+0
+0
+1
+
+,
+QN =
+
+
+√
+5
+0
+0
+
+,
+(11.23)
+exposes one independent state equation, one redundant zero row, and the second-control equation.
+The rank decision is therefore 2: retain rows one and three and record row two as their linear
+combination. If the source ordering placed c2t before c1t, the corresponding column permutation
+would simply exchange the two columns before this row rotation; it would not change the solution
+set.
+The transformed independent equations solve in one line,
+√
+5c1t =
+√
+5st−1,
+c2t = 0,
+=⇒
+"
+c1t
+c2t
+#
+=
+"
+st−1
+0
+#
+.
+(11.24)
+The zero row adds no restriction because the second equation in the original system is exactly twice
+the first. Since Q is invertible and the omitted equation is already implied by the retained one,
+premultiplication and row selection preserve the original solution set. The large QL preprocessing
+does the same work: it identifies equations with independent state or control information, solves
+those blocks, and maps the solution back to the economic variables. This example has redundant
+rows and full control rank. In contrast, a scalar row 0c = 1 has no solution and 0c = 0 leaves the
+control undetermined. In general, a right side outside the column space implies inconsistency; equal
+augmented and coefficient ranks below the number of unknown controls imply indeterminacy unless
+additional valid restrictions are available. Those failures cannot be repaired by a rotation alone.
+Boehl’s practically relevant case applies QL decompositions to M and c
+M, premultiplies the
+two systems, and partitions the transformed matrices by states and controls. Let ns = dim(st)
+and nc = dim(ct). Thus P11, M11 ∈Rns×ns, P12 ∈Rns×nc, P21, M21 ∈Rnc×ns, and P22 ∈Rnc×nc;
+the identity block is the nc × nc identity. The hatted blocks have the same dimensions. These
+dimensions distinguish a redundant equation from a missing control before the recursion begins.
+" bP11
+bP12
+bP21
+bP22
+#
+Et
+"
+st
+ct+1
+#
+=
+" c
+M11
+0
+c
+M21
+I
+# "
+st−1
+ct
+#
+when slack,
+(11.25)
+and
+"
+P11
+P12
+P21
+P22
+#
+Et
+"
+st
+ct+1
+#
+=
+"
+M11
+0
+M21
+I
+# "
+st−1
+ct
+#
++
+"
+h0,s
+h0,c
+#
+¯r
+when binding.
+(11.26)

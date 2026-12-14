@@ -1,0 +1,412 @@
+{
+  "schema_version": "ai_postdoc_decision_kernel.v1",
+  "serious_task": true,
+  "task_class": "AI-PostDoc reader-facing scholarly exposition source polish",
+  "real_goal": "Continue from accepted MS08 by checking and polishing the existing Chapter 1 GK2013 reconstruction against local source extracts and accepted study-copy notes, without creating a new snapshot or claiming thesis/executable progress.",
+  "quality_standard": "The patch must improve source faithfulness and derivational clarity for an academic reader: GK2013 notation and source locations control, additions are bounded to real accuracy/closure/explanation gaps, and no raw audit metadata or broader governance/status material enters the reader-facing prose.",
+  "anti_success_modes": [
+    "broad_rewrite_disguised_as_source_polish",
+    "source_accuracy_claim_without_live_source_check",
+    "equation_patch_from_memory_not_local_evidence",
+    "governance_artifacts_substituted_for_reader_facing_delta",
+    "bgs_extension_expansion_displacing_gk2013_chapter",
+    "executable_or_thesis_progress_overclaim"
+  ],
+  "objective_output_contract": {
+    "output_kind": "source-accuracy TeX patch plus build and review records",
+    "concrete_output": "Patch the existing Snapshot 08 Chapter 1 only where local GK2013 source extracts or accepted study-copy sidecars show notation, closure, source-order, or derivation-clarity gaps; rebuild/render the PDF; run Claude review under chapter1_source_accuracy_and_derivation_polish_review; write a close record.",
+    "intended_user_or_reader": "An academic reader or junior PI using Chapter 1 to learn the GK2013 constrained-bank QE mechanism before BGS extensions.",
+    "prior_state_to_improve_or_supersede": "MS08 accepted the local reader-facing reconstruction but left a natural next frontier: source-accuracy and derivation polish against the source paper.",
+    "required_delta": "Small but material corrections or additions for source-faithful notation, excess-return interpretation, bank-SDF explanation, relative-spread placement, and DSGE closure completeness.",
+    "fake_progress_modes": [
+      "adding another contract without changing TeX",
+      "rewriting unrelated chapters",
+      "adding equations without source anchors",
+      "claiming execution or thesis readiness from build success"
+    ],
+    "validation_review_target": "chapter1_source_accuracy_and_derivation_polish_review",
+    "allowed_intermediate_outputs": [
+      "source inspection notes",
+      "TeX patch",
+      "build log update",
+      "rendered text update",
+      "Claude review prompt and verdict",
+      "close record"
+    ]
+  },
+  "candidate_actions": [
+    {
+      "id": "A1",
+      "action": "Perform a bounded Chapter 1 source-accuracy and derivation polish against the local GK2013 source extracts.",
+      "expected_output_kind": "source-accuracy TeX patch plus build and review records",
+      "first_order_issues": [
+        {
+          "id": "A1-I1",
+          "issue": "The patch could become an unbounded rewrite rather than source polish.",
+          "solutions": [
+            {
+              "id": "A1-I1-S1",
+              "solution": "Patch only issues tied to local source lines or accepted study-copy notes.",
+              "second_order_issues": [
+                {
+                  "id": "A1-I1-S1-J1",
+                  "issue": "Some source extraction glyphs are ambiguous.",
+                  "solutions": [
+                    "Use the typo and inconsistency log when an extraction artifact is known.",
+                    "Prefer clear notation notes over silent correction."
+                  ]
+                },
+                {
+                  "id": "A1-I1-S1-J2",
+                  "issue": "Useful explanatory additions could become too long.",
+                  "solutions": [
+                    "Add only mechanism-relevant explanation.",
+                    "Reject additions that do not help a reader derive or interpret the displayed equations."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A1-I1-S2",
+              "solution": "Keep Chapter 2 and BGS handoff changes out of scope unless needed to avoid overclaim.",
+              "second_order_issues": [
+                {
+                  "id": "A1-I1-S2-J1",
+                  "issue": "Chapter 2 may contain tempting research-proposal edits.",
+                  "solutions": [
+                    "Leave Chapter 2 mostly unchanged.",
+                    "Record broader proposal work as a later frontier."
+                  ]
+                },
+                {
+                  "id": "A1-I1-S2-J2",
+                  "issue": "A source-polish pass could reintroduce audit language.",
+                  "solutions": [
+                    "Use normal citations and prose.",
+                    "Keep source IDs and audit fields in sidecars only."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A1-I2",
+          "issue": "Review may accept readability while missing source drift.",
+          "solutions": [
+            {
+              "id": "A1-I2-S1",
+              "solution": "Ask Claude to inspect source extracts and reject source-drift or unsupported equations.",
+              "second_order_issues": [
+                {
+                  "id": "A1-I2-S1-J1",
+                  "issue": "Claude may fail to read live files.",
+                  "solutions": [
+                    "Record procedural live-read failures.",
+                    "Rerun with a compact local inspection transcript if needed."
+                  ]
+                },
+                {
+                  "id": "A1-I2-S1-J2",
+                  "issue": "Claude may over-certify thesis progress.",
+                  "solutions": [
+                    "Prompt acceptance boundary as local source-polish only.",
+                    "Write non-claims into the close record."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A1-I2-S2",
+              "solution": "Rebuild and inspect rendered text before review.",
+              "second_order_issues": [
+                {
+                  "id": "A1-I2-S2-J1",
+                  "issue": "TeX may compile but rendered prose may be awkward.",
+                  "solutions": [
+                    "Run pdftotext after latexmk.",
+                    "Scan for old governance/status contamination."
+                  ]
+                },
+                {
+                  "id": "A1-I2-S2-J2",
+                  "issue": "Build success could be mistaken for scholarly success.",
+                  "solutions": [
+                    "Treat build as verification only.",
+                    "Require review acceptance for local close."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "action": "Skip source polish and proceed to broader BGS proposal or executable work.",
+      "expected_output_kind": "broader BGS proposal or execution plan",
+      "first_order_issues": [
+        {
+          "id": "A2-I1",
+          "issue": "This would leave the accepted Chapter 1 unpolished against the source.",
+          "solutions": [
+            {
+              "id": "A2-I1-S1",
+              "solution": "Defer broader proposal work until Chapter 1 source fidelity is checked.",
+              "second_order_issues": [
+                {
+                  "id": "A2-I1-S1-J1",
+                  "issue": "The proposal depends on correct foundation mechanics.",
+                  "solutions": [
+                    "Polish the foundation first.",
+                    "Use the polished foundation to structure later BGS work."
+                  ]
+                },
+                {
+                  "id": "A2-I1-S1-J2",
+                  "issue": "Executable work is explicitly not authorized here.",
+                  "solutions": [
+                    "Do not run pydsge or posterior jobs.",
+                    "Name executable checks only as later frontiers."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A2-I1-S2",
+              "solution": "Treat source polish as the current safe frontier.",
+              "second_order_issues": [
+                {
+                  "id": "A2-I1-S2-J1",
+                  "issue": "The step is smaller than broader thesis synthesis.",
+                  "solutions": [
+                    "Use the smaller step because it directly improves reader trust.",
+                    "Avoid trading source accuracy for apparent scale."
+                  ]
+                },
+                {
+                  "id": "A2-I1-S2-J2",
+                  "issue": "A later PI may want execution soon.",
+                  "solutions": [
+                    "Preserve a clean next-frontier note.",
+                    "Do not blur current non-execution boundary."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A2-I2",
+          "issue": "Broader work would increase false-success risk.",
+          "solutions": [
+            {
+              "id": "A2-I2-S1",
+              "solution": "Reject this branch for the current user command.",
+              "second_order_issues": [
+                {
+                  "id": "A2-I2-S1-J1",
+                  "issue": "It could look more productive.",
+                  "solutions": [
+                    "Prioritize source accuracy over volume.",
+                    "Keep local acceptance narrow."
+                  ]
+                },
+                {
+                  "id": "A2-I2-S1-J2",
+                  "issue": "It may satisfy a ritual gate but not reader needs.",
+                  "solutions": [
+                    "Make the TeX body the inspected artifact.",
+                    "Use common-sense reader clarity as the criterion."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A2-I2-S2",
+              "solution": "Record broader work as not selected.",
+              "second_order_issues": [
+                {
+                  "id": "A2-I2-S2-J1",
+                  "issue": "The next step could be ambiguous later.",
+                  "solutions": [
+                    "State next frontier in the MS08A close.",
+                    "Separate proposal work from source-polish work."
+                  ]
+                },
+                {
+                  "id": "A2-I2-S2-J2",
+                  "issue": "Scope creep could reappear during review repair.",
+                  "solutions": [
+                    "Patch only Claude-named Chapter 1 source issues.",
+                    "Do not expand Chapter 2 unless a rejection requires it."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "action": "Do nothing further after MS08 acceptance and report readiness.",
+      "expected_output_kind": "status-only report",
+      "first_order_issues": [
+        {
+          "id": "A3-I1",
+          "issue": "This would ignore the close record's next frontier and the user's continue instruction.",
+          "solutions": [
+            {
+              "id": "A3-I1-S1",
+              "solution": "Continue with the source-polish step because it is safe and bounded.",
+              "second_order_issues": [
+                {
+                  "id": "A3-I1-S1-J1",
+                  "issue": "A smaller polish step may feel incremental.",
+                  "solutions": [
+                    "Use incremental source accuracy as real scholarly progress.",
+                    "Avoid unnecessary new snapshot work."
+                  ]
+                },
+                {
+                  "id": "A3-I1-S1-J2",
+                  "issue": "The current artifact already passed one review.",
+                  "solutions": [
+                    "Respect the acceptance boundary.",
+                    "Improve the remaining known weakness rather than overclaim."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A3-I1-S2",
+              "solution": "Reject readiness reporting as insufficient.",
+              "second_order_issues": [
+                {
+                  "id": "A3-I1-S2-J1",
+                  "issue": "A report could substitute for TeX improvement.",
+                  "solutions": [
+                    "Patch the TeX body.",
+                    "Use reports only to record evidence."
+                  ]
+                },
+                {
+                  "id": "A3-I1-S2-J2",
+                  "issue": "Readiness language could imply finality.",
+                  "solutions": [
+                    "Use local source-polish acceptance only.",
+                    "Keep final thesis readiness denied."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A3-I2",
+          "issue": "No-op reporting would not answer whether the equations are source-faithful.",
+          "solutions": [
+            {
+              "id": "A3-I2-S1",
+              "solution": "Check source lines against displayed equations.",
+              "second_order_issues": [
+                {
+                  "id": "A3-I2-S1-J1",
+                  "issue": "The check may find no major issues.",
+                  "solutions": [
+                    "Record that as evidence if true.",
+                    "Patch only actual issues found."
+                  ]
+                },
+                {
+                  "id": "A3-I2-S1-J2",
+                  "issue": "The check may reveal source ambiguities.",
+                  "solutions": [
+                    "Handle ambiguity with explicit notes.",
+                    "Avoid categorical correction claims."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A3-I2-S2",
+              "solution": "Use review to test the source-polish result.",
+              "second_order_issues": [
+                {
+                  "id": "A3-I2-S2-J1",
+                  "issue": "Review can become another ritual.",
+                  "solutions": [
+                    "Ask for concrete source-drift findings.",
+                    "Stop after accept or concrete max-round status."
+                  ]
+                },
+                {
+                  "id": "A3-I2-S2-J2",
+                  "issue": "Review may be unavailable.",
+                  "solutions": [
+                    "Record review_unavailable if needed.",
+                    "Do not call unavailable review acceptance."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "selected_action_id": "A1",
+  "selected_action_rationale": "A1 is the only branch that directly improves the accepted Chapter 1 artifact while honoring the user's instruction to continue and the close record's next frontier. A2 skips the foundation polish and A3 substitutes status for work.",
+  "selected_action_contract_evaluation": "A1 produces the required TeX delta, build/render evidence, Claude review, and close record for local source-accuracy polish.",
+  "stop_condition": "Stop after the TeX patch is rebuilt, rendered, reviewed by Claude or max five review rounds are exhausted, and a close record states local ACCEPT/REJECT status plus non-claims.",
+  "branch_scores": [
+    {
+      "action_id": "A1",
+      "contract_satisfaction": 5,
+      "goal_alignment": 5,
+      "substance_gain": 4,
+      "false_success_risk": 2,
+      "reversibility": 4,
+      "information_gain": 5,
+      "supervisor_babysitting_risk": 1,
+      "rationale": "Directly satisfies the source-polish contract with bounded edits and review."
+    },
+    {
+      "action_id": "A2",
+      "contract_satisfaction": 1,
+      "goal_alignment": 2,
+      "substance_gain": 2,
+      "false_success_risk": 5,
+      "reversibility": 3,
+      "information_gain": 2,
+      "supervisor_babysitting_risk": 4,
+      "rationale": "Broader work skips the current source-fidelity objective and risks overclaim."
+    },
+    {
+      "action_id": "A3",
+      "contract_satisfaction": 1,
+      "goal_alignment": 1,
+      "substance_gain": 1,
+      "false_success_risk": 4,
+      "reversibility": 5,
+      "information_gain": 1,
+      "supervisor_babysitting_risk": 5,
+      "rationale": "A status-only response would not improve or test the reader-facing chapter."
+    }
+  ],
+  "pruned_branches": [
+    {
+      "action_id": "A2",
+      "reason": "Broader BGS proposal or executable work is not the next bounded frontier and is partly forbidden by current constraints."
+    },
+    {
+      "action_id": "A3",
+      "reason": "MS08 acceptance was local and left a clear source-polish frontier; doing nothing would not answer the user's continue request."
+    }
+  ],
+  "clear_blocker_certificate": {
+    "claimed": false
+  }
+}

@@ -1,0 +1,903 @@
+\chapter{From A Hidden Economy To The BGS Candidate}
+% BGS-VISUAL-P037 (D043)
+\BGSVisualPlacement{P037}
+
+The lower-bound chapters taught us how a policy-rate floor changes the solution
+of a model.  We now
+face the more interesting applied question: what, exactly, is the model whose
+solution we want?
+
+\input{bgs_math_notation_repaired_2026_08_01/sme_scene_bgs_candidate}
+
+BGS does not hand us one small machine with a transparent wiring diagram.  It
+combines a medium-scale macroeconomy, constrained banks, two kinds of asset
+purchases, emergency liquidity, a lower-bound policy rule, persistent shocks,
+measurement equations, and a nonlinear filter.  Appendix C lists much of the
+wiring, but it often gives the terminal equation without showing the choices
+and substitutions that produced it.  This chapter rebuilds the machine in the
+order a reader needs to understand it.
+
+Our running experiment is one quarter in which the central bank would like to
+set a negative short-term rate but cannot.  Its actual rate is pinned at the
+floor.  It responds by buying assets.  We shall follow that intervention
+through six physical objects:
+\[
+\begin{array}{c}
+\hbox{policy shortfall}
+\longrightarrow \hbox{central-bank purchases}
+\longrightarrow \hbox{private asset holdings}
+\longrightarrow \hbox{bank capacity}\\[0.3em]
+\longrightarrow \hbox{asset returns and investment}
+\longrightarrow \hbox{inflation and consumption}.
+\end{array}
+\]
+At each arrow we will ask a simple question: what is moving, in what units,
+at what date, and why should the next actor care?  Macroeconomic notation is
+much less intimidating once every symbol has to show its passport.
+
+\section{Two Interest Rates With Two Different Jobs}
+
+Suppose the central bank's policy rule says that the appropriate short-term
+rate this quarter would be $-2$ percent.  That number is economically useful:
+it measures how much conventional stimulus the rule desires.  It is not,
+however, the rate actually paid on a deposit if the policy instrument is
+constrained at zero.
+
+Let $r^s_t$ denote the \emph{notional} or shadow rate produced by the policy
+rule, and let $r^n_t$ denote the \emph{actual} constrained rate.  The lower
+bound says
+\begin{equation}
+r^n_t=\max\{0,r^s_t\}.
+\label{eq:reader-bgs-two-rates}
+\end{equation}
+This equation is not yet a story about expectations.  It is the local
+definition of the two instruments.  If $r^s_t\geq0$, the actual rate follows
+the rule.  If $r^s_t<0$, the actual rate remains at zero while the notional
+rate records the unsatisfied policy desire.
+
+Define the shortfall
+\begin{equation}
+g^Z_t\equiv r^n_t-r^s_t=\max\{0,-r^s_t\}.
+\label{eq:reader-bgs-policy-shortfall}
+\end{equation}
+During our binding quarter, $g^Z_t>0$.  The shortfall is not another traded
+interest rate.  It is the distance between what the rule asks for and what
+the constrained instrument delivers.
+
+Why does this distinction matter outside the central bank?  Households and
+banks price contracts using the return they can actually receive.  In the BGS
+notation, the real deposit-return deviation is
+\begin{equation}
+r^d_t=r^n_t-E_t\pi_{t+1}+v_{u,t},
+\label{eq:reader-bgs-deposit-bridge}
+\end{equation}
+where $E_t\pi_{t+1}$ is expected inflation and $v_{u,t}$ is a deposit or
+risk-premium wedge.  At the lower bound, $r^n_t=0$, so
+\[
+r^d_t=-E_t\pi_{t+1}+v_{u,t}.
+\]
+Replacing $r^n_t$ by $r^s_t$ would lower the return by exactly $g^Z_t$.  It
+would therefore let the negative shadow rate enter private contracts even
+though the model says that the traded policy rate is constrained.  That is
+not an innocent renaming.  It is a different economy.
+
+The federal funds bridge first appears in the model's quarterly units:
+\begin{equation}
+FFR^{model}_t=\bar r+r^n_t.
+\label{eq:reader-bgs-ffr}
+\end{equation}
+Here both $\bar r$ and $r^n_t$ are quarterly net-rate or log-rate units; this
+line identifies which model rate is observed but does not yet annualize it.
+The later data chapter performs that conversion explicitly as
+$FFR^{obs}_t=400(\bar r+r^n_t)$.  The data therefore see the actual instrument,
+not $r^s_t$ as a negative market rate.  The notional rate remains important
+because it affects the expected duration of the constraint and can trigger a
+QE rule, but it must do those jobs under its own name.
+
+\section{A Lower Bound Is A Path, Not A Date Stamp}
+
+Equation~\eqref{eq:reader-bgs-two-rates} tells us which rate applies at one
+date.  A forward-looking household or bank cares about tomorrow as well.  If
+everyone expects the bound to last four quarters, today's consumption,
+investment, and asset price need not match a world in which it ends next
+quarter.  We therefore need a proposed \emph{spell}: when binding begins and
+how long it lasts.
+
+Following Boehl and Strobel \cite{boehlstrobel2020}, let $l$ be the number of
+periods before the spell starts and $k$ its duration.  Conditional on that
+candidate spell and yesterday's state, the expected future state is
+\begin{equation}
+E_t[x_{t+s}\mid(l,k)]=L_s(l,k,x_{t-1}).
+\label{eq:reader-bgs-spell-trajectory}
+\end{equation}
+Here $x_t$ collects the economic state and $L_s$ is the decision rule implied
+by the proposed regime sequence.  Let $m$ select the notional-rate component.
+The proposed spell is an equilibrium only if its own path validates it:
+\begin{align}
+mE_t[x_{t+s}\mid(l,k)]&\geq0,
+&&s<l\ \hbox{or}\ s\geq l+k,
+\label{eq:reader-bgs-spell-slack}\\
+mE_t[x_{t+s}\mid(l,k)]&<0,
+&&l\leq s<l+k.
+\label{eq:reader-bgs-spell-bind}
+\end{align}
+Outside the proposed spell, the rule must want a nonnegative rate.  Inside it,
+the rule must want a negative one.  Guess the spell, solve the path, check the
+signs, and revise if any date disagrees.  The max operator supplies the local
+constraint; equations~\eqref{eq:reader-bgs-spell-slack}--
+\eqref{eq:reader-bgs-spell-bind} make the whole expected path answerable.
+
+The physical analogy is a contact problem.  Saying that an object cannot pass
+through a floor does not tell us when it touches the floor or when it lifts
+off.  The proposed contact interval must be consistent with the forces along
+the entire path.
+
+\section{Why The Applied Model Needs A Filter}
+% BGS-VISUAL-P038 (D044)
+\BGSVisualPlacement{P038}
+
+So far we have spoken as if $x_{t-1}$ were known.  It is not.  The
+econometrician observes output growth, inflation, the federal funds rate,
+spreads, and balance-sheet series.  Bank net worth, asset shadow values,
+structural shocks, and the notional policy rate are latent.  Before the model
+can check a spell, it must infer a distribution over those hidden objects.
+
+The logic is the familiar scientific cycle:
+
+\begin{enumerate}
+\item \textbf{Predict.} Carry yesterday's candidate hidden state through the
+economic transition and proposed spell.
+\item \textbf{Observe.} Translate the predicted state into output, inflation,
+rates, spreads, and balance-sheet measurements.
+\item \textbf{Compare.} Compute the innovation: observed data minus predicted
+data.
+\item \textbf{Correct.} Move the hidden state in directions that covary with
+that innovation.
+\end{enumerate}
+
+Before writing the ensemble matrix, it helps to see the same operation with
+one hidden number.  Suppose a prior state estimate is $x^-_t$, the model
+predicts an observation $z^-_t=h x^-_t$, and the data report $z_t$.  A scalar
+filter update has the form
+\begin{equation}
+x^+_t=x^-_t+K_t(z_t-z^-_t),
+\qquad
+K_t=\frac{\operatorname{Cov}(x_t,z_t)}{\operatorname{Var}(z_t)}.
+\label{eq:reader-bgs-scalar-filter}
+\end{equation}
+The innovation $z_t-z^-_t$ says what the data found surprising.  The gain
+$K_t$ says how much that surprise should move the hidden state: a state that
+co-moves strongly with the observed variable receives a larger correction.
+This is the same idea as the four verbal steps above, now with a number that
+can be followed from left to right.
+
+In a globally linear Gaussian system the Kalman filter computes this gain from
+analytic covariances.  The lower-bound transition is piecewise linear, so
+Boehl and Strobel use an Ensemble Kalman Filter.  Let there be $J$ ensemble
+members, $n_x$ hidden-state coordinates, and $n_z$ observed series.  Then
+$X_{t|t-1}\in\mathbb R^{n_x\times J}$ has one predicted state in each column,
+$Z_{t|t-1}\in\mathbb R^{n_z\times J}$ contains the corresponding predicted
+observations, and $z_t\mathbf 1'$ repeats the $n_z\times1$ observation across
+the $J$ columns.  Bars subtract the column mean from each ensemble.  The
+matrix update is
+\begin{equation}
+X_{t|t}=X_{t|t-1}
++\bar X_{t|t-1}\bar Z'_{t|t-1}
+\left(\bar Z_{t|t-1}\bar Z'_{t|t-1}\right)^{-1}
+\left(z_t\mathbf 1'-Z_{t|t-1}\right).
+\label{eq:reader-bgs-enkf}
+\end{equation}
+Read the matrix equation from right to left.  The last parentheses contain one
+innovation for each ensemble member.  The inverse of the $n_z\times n_z$
+observation covariance scales those surprises by their predicted variability.
+The product $\bar X\bar Z'$ is an $n_x\times n_z$ cross-covariance, the
+multi-dimensional version of the scalar numerator in
+equation~\eqref{eq:reader-bgs-scalar-filter}.  Finally, the leading
+$X_{t|t-1}$ carries the prior ensemble into the result; without it, the
+formula would return only a correction rather than an updated state.
+
+Filtering is inference machinery.  It can tell us which latent state is
+plausible \emph{conditional on a candidate transition and measurement model}.
+It cannot decide whether an ambiguous bank equation should use total assets or
+bank-held assets, whether a zero-steady-state liquidity quantity may be logged,
+or whether the observed policy series measures $r^n_t$ or $r^s_t$.  A finely
+tuned microscope cannot rescue a mislabeled specimen.
+
+This ordering is crucial.  First define the economic candidate; then filter
+its hidden state.  A finite likelihood proves that a numerical routine
+evaluated something.  It does not, by itself, tell us that the something was
+the intended BGS model.
+
+\section{What Households And Firms Supply To The Bank}
+% BGS-VISUAL-P039 (D045)
+\BGSVisualPlacement{P039}
+
+A bank does not value anonymous symbols.  It values claims whose payoffs are
+created by households and firms.  We therefore need four receiving objects
+before writing the bank's problem: the household discount factor, the safe
+deposit return, the payoff on capital, and the payoff on the long bond.
+
+Let household utility depend on habit-adjusted consumption and labor.  To see
+where asset pricing comes from, isolate one saving decision.  The household
+chooses a one-period deposit $D_t$ as part of
+\begin{equation}
+\max E_t\sum_{j=0}^{\infty}\beta^j
+U(C_{t+j}-hC_{t+j-1},L_{t+j}),
+\label{eq:reader-bgs-household-problem}
+\end{equation}
+subject to a date-$t$ budget in which buying one more unit of deposits costs
+one unit today and pays $R^d_{t+1}$ units tomorrow.  If $\Lambda_t$ is the
+multiplier on today's budget, the terms in the Lagrangian that change with
+$D_t$ are
+\[
+-\Lambda_tD_t
++\beta E_t[\Lambda_{t+1}R^d_{t+1}D_t].
+\]
+Differentiate with respect to $D_t$:
+\begin{equation}
+\frac{\partial\mathcal L^H_t}{\partial D_t}
+=-\Lambda_t+\beta E_t[\Lambda_{t+1}R^d_{t+1}]=0.
+\label{eq:reader-bgs-deposit-derivative}
+\end{equation}
+The first term is the marginal utility cost of surrendering wealth today; the
+second is the discounted marginal utility of tomorrow's payoff.  Divide by
+$\Lambda_t$ and define the stochastic discount factor
+\begin{equation}
+M_{t,t+1}\equiv \beta\frac{\Lambda_{t+1}}{\Lambda_t}.
+\label{eq:reader-bgs-sdf}
+\end{equation}
+The numerator asks how valuable an extra unit will be tomorrow; the denominator
+records the unit sacrificed today; $\beta$ discounts tomorrow.  A payoff is
+valuable when it arrives in a state in which marginal utility is high.
+
+For a one-period deposit with gross payoff $R^d_{t+1}$, the first-order
+condition is
+\begin{equation}
+1=E_t\left[M_{t,t+1}R^d_{t+1}\right].
+\label{eq:reader-bgs-deposit-foc}
+\end{equation}
+The left side is the unit of wealth surrendered today.  The right side is the
+discounted value of tomorrow's payoff.  The same logic prices a direct capital
+claim and a long bond:
+\begin{equation}
+1=E_t[M_{t,t+1}R^k_{t+1}],
+\qquad
+1=E_t[M_{t,t+1}R^b_{t+1}],
+\label{eq:reader-bgs-direct-focs}
+\end{equation}
+whenever households are free to hold those claims at the margin.  Portfolio
+balance requires some friction or segmentation; otherwise equal marginal
+pricing lets households undo the bank or central-bank reallocation.
+
+The capital return has a physical numerator.  One installed unit purchased at
+price $Q_t$ supplies rental services next period and leaves depreciated capital
+that can be resold:
+\begin{equation}
+R^k_{t+1}
+=\frac{r^K_{t+1}+(1-\delta)Q_{t+1}}{Q_t}.
+\label{eq:reader-bgs-capital-return}
+\end{equation}
+The rental payment $r^K_{t+1}$ and resale value $(1-\delta)Q_{t+1}$ are the two
+payoff streams; $Q_t$ is the acquisition cost.  This clock matters.  Productive
+capital chosen earlier supplies today's services, while newly installed
+capital changes future capacity.  Confusing the two can move a return by one
+date and alter bank valuation.
+
+Firms translate that return into the macroeconomy.  A lower required return
+raises Tobin's $q$, encourages investment, changes installed capital and
+utilization, and hence changes marginal cost.  Calvo price and wage equations
+carry marginal-cost and wage-markup movements into inflation.  The resource
+constraint reminds us that investment and the resource cost of policy must be
+financed from output.  Investment can therefore rise without consumption
+rising one-for-one.  We now have the payoff and propagation objects the bank
+will receive.
+
+\section{Build The Bank Constraint From The Choice Problem}
+% BGS-VISUAL-P040 (D046)
+\BGSVisualPlacement{P040}
+
+The bank enters because household direct arbitrage is limited and bank net
+worth is scarce.  At date $t$, let the bank hold $K_{b,t}$ capital claims and
+$B_{b,t}$ long bonds, with prices $Q_t$ and $Q^b_t$.  It finances them with
+net worth $N_t$, deposits $D_t$, and possibly central-bank liquidity $L_t$:
+\begin{equation}
+Q_tK_{b,t}+Q^b_tB_{b,t}=N_t+D_t+L_t.
+\label{eq:reader-bgs-bank-balance-sheet}
+\end{equation}
+This is an inventory identity.  The left side says what the bank owns; the
+right side says who financed it.
+
+Why can a bank not expand both sides without limit?  The banker can divert a
+fraction $\lambda_k$ of capital assets, $\lambda_b$ of bonds, and $\lambda_L$
+of liquidity-related resources.  Depositors will lend only if the continuation
+value $V_t$ of preserving the franchise is at least the diversion opportunity:
+\begin{equation}
+V_t\geq
+\lambda_k Q_tK_{b,t}
++\lambda_b Q^b_tB_{b,t}
+-\lambda_L L_t.
+\label{eq:reader-bgs-incentive}
+\end{equation}
+The sign on liquidity encodes its structural role: well-designed support can
+relax the capacity constraint even though it also appears as funding on the
+balance sheet.  This is why a liquidity loan is not interchangeable with a
+central-bank purchase of a privately held asset.
+
+To see the marginal choices rather than merely quote their first-order
+conditions, write the bank's continuation value as a linear function of the
+objects it carries.  This form is not assumed merely because it is convenient.
+The complete proof first scales every asset, deposit, and unit of net worth
+together, showing that the feasible set and payoffs are homogeneous of degree
+one.  Because homogeneity alone does not imply additivity, it then substitutes
+the linear net-worth law into the Bellman recursion while the atomistic bank
+takes aggregate prices and its discount factor as given.
+Equation~\eqref{eq:reader-p23-linear-value-verification} verifies the resulting
+marginal-value coefficients.  Applying that result to the BGS positions gives
+\begin{equation}
+V_t=\nu_{k,t}Q_tK_{b,t}
++\nu_{b,t}Q^b_tB_{b,t}
++\nu_{n,t}N_t
++\nu_{L,t}L_t.
+\label{eq:reader-bgs-bank-value}
+\end{equation}
+Here the BGS bank block has reset two familiar Greek letters: $\mu_t$ is the
+bank incentive-constraint multiplier, not the capital multiplier used in the
+household problem, and the $\lambda_k,\lambda_b,\lambda_L$ below are
+divertibility or liquidity coefficients, not household marginal utility.
+Let $\mu_t\geq0$ be that multiplier.  It is clearer to write the constraint as
+$V_t-\lambda_kQ_tK_{b,t}
+-\lambda_bQ^b_tB_{b,t}+\lambda_LL_t\geq0$.  Adding this nonnegative margin to
+the objective gives the Lagrangian
+\begin{align}
+\mathcal L_t={}&
+\nu_{k,t}Q_tK_{b,t}+\nu_{b,t}Q^b_tB_{b,t}
++\nu_{n,t}N_t+\nu_{L,t}L_t
+\nonumber\\
+&+\mu_t\left[V_t-\lambda_kQ_tK_{b,t}
+-\lambda_bQ^b_tB_{b,t}+\lambda_LL_t\right].
+\label{eq:reader-bgs-bank-lagrangian}
+\end{align}
+Now take the derivative with respect to the value of capital held by the bank,
+$A^k_t\equiv Q_tK_{b,t}$:
+\begin{align}
+\frac{\partial\mathcal L_t}{\partial A^k_t}
+&=\nu_{k,t}+\mu_t(\nu_{k,t}-\lambda_k)=0,\nonumber\\
+&=(1+\mu_t)\nu_{k,t}-\mu_t\lambda_k=0.
+\label{eq:reader-bgs-bank-capital-derivative}
+\end{align}
+The bond calculation is identical after replacing $k$ by $b$.  Solving the two
+zero-derivative conditions yields
+\begin{equation}
+(1+\mu_t)\nu_{k,t}=\mu_t\lambda_k,
+\qquad
+(1+\mu_t)\nu_{b,t}=\mu_t\lambda_b.
+\label{eq:reader-bgs-bank-focs}
+\end{equation}
+Each left side is the marginal franchise value of another unit.  Each right
+side is the extra diversion temptation, weighted by the scarcity value of
+the constraint.  If $\mu_t=0$, the constraint is slack and no capacity wedge
+is needed.  If $\mu_t>0$, scarce net worth makes the bank require excess value
+from the asset it carries.
+
+The value coefficients are forward-looking.  Let $\Omega_{t+1}$ denote the
+source's intermediary discount object: it combines the household multiplier
+ratio with the value of a unit that arrives inside a continuing bank.  Then the
+capital shadow value is
+\begin{equation}
+\nu_{k,t}=\beta E_t\!\left[\Omega_{t+1}
+\left(R^k_{t+1}-R^d_{t+1}\right)\right],
+\label{eq:reader-bgs-bank-shadow}
+\end{equation}
+with analogous expressions for bonds and net worth.  The continuation value is
+inside $\Omega_{t+1}$; it is not an extra payoff added to the asset return.  A
+sign or timing error here changes how
+tomorrow's net worth is valued today and therefore changes every risky-asset
+shadow value.  We will keep that as a live BGS branch rather than hiding it
+inside compact notation.
+
+Here is the algebraic bridge that the compact notation suppresses.  Start from
+the balance sheet and solve for deposits:
+\begin{equation}
+D_t=Q_tK_{b,t}+Q^b_tB_{b,t}-N_t-L_t.
+\label{eq:reader-bgs-deposit-substitution}
+\end{equation}
+There is one notation issue to settle before differentiating. In this chapter,
+$R^k_{t+1}$ means the payoff received during period $t+1$ on a position held at
+the end of $t$. The complete source reconstruction often calls that same interval
+$R^k_t$, because its $t$ labels the payoff date rather than the acquisition
+date.  The translation is therefore
+$R^{\mathrm{reader}}_{t+1}=R^{\mathrm{source}}_t$, and the same translation
+applies to $R^b$ and $R^d$.  Without this sentence, a harmless indexing choice
+looks like a one-period timing disagreement.
+
+Name the two asset positions by their date-$t$ market values,
+$A^k_t\equiv Q_tK_{b,t}$ and $A^b_t\equiv Q^b_tB_{b,t}$.  Before collecting
+terms, write the payoffs and the deposit repayment exactly as they arrive:
+\begin{align*}
+N_{t+1}
+={}&R^k_{t+1}A^k_t+R^b_{t+1}A^b_t
+ -R^d_{t+1}(A^k_t+A^b_t-N_t)
+ +(R^d_{t+1}-R^L_{t+1})L_t.
+\end{align*}
+The first two terms are asset receipts.  The parenthesis is the deposit base
+that must be repaid.  Liquidity is kept outside that parenthesis because it is
+a separate balance-sheet position with its own payoff and continuation rule.
+Expanding the repayment and collecting each asset against its funding cost
+produces
+\begin{align}
+N_{t+1}
+={}&(R^k_{t+1}-R^d_{t+1})A^k_t
+ +(R^b_{t+1}-R^d_{t+1})A^b_t
+ \nonumber\\
+&+R^d_{t+1}N_t
+ +(R^d_{t+1}-R^L_{t+1})L_t.
+\label{eq:reader-bgs-networth-substitution}
+\end{align}
+Every term now has a job: risky assets contribute their return above deposit
+funding, existing net worth earns the deposit return it replaces, and liquidity
+contributes its own funding spread.  The uncollected display is the bookkeeping view;
+equation~\eqref{eq:reader-bgs-networth-substitution} is the funding-spread
+view.  They are the same identity, not two alternative models.
+
+The first shadow-value step is now visible.  Holding returns, prices, and
+the continuation rule fixed, perturb one position at a time:
+\begin{align}
+\frac{\partial N_{t+1}}{\partial A^k_t}
+ &=R^k_{t+1}-R^d_{t+1},
+&
+\frac{\partial N_{t+1}}{\partial A^b_t}
+ &=R^b_{t+1}-R^d_{t+1},
+\label{eq:reader-bgs-networth-return-derivatives}
+\\
+\frac{\partial N_{t+1}}{\partial N_t}
+ &=R^d_{t+1},
+&
+\frac{\partial N_{t+1}}{\partial L_t}
+ &=R^d_{t+1}-R^L_{t+1}.
+\label{eq:reader-bgs-networth-funding-derivatives}
+\end{align}
+Read these as four one-unit experiments.  One more unit of either asset must
+earn its return and cover deposit funding; one more unit of internal funds
+replaces a deposit; one more unit of liquidity earns its own funding spread.
+If $R^k_{t+1}=R^d_{t+1}$, the capital marginal payoff vanishes.  That limiting
+case verifies that the derivative is a funding spread rather than a free
+capital reward.
+Multiplying each derivative by the banker's discount factor and taking the
+conditional expectation produces the level shadow laws
+\begin{align}
+\nu_{k,t}&=\beta E_t\!\left[\Omega_{t+1}
+ (R^k_{t+1}-R^d_{t+1})\right],
+&
+\nu_{b,t}&=\beta E_t\!\left[\Omega_{t+1}
+ (R^b_{t+1}-R^d_{t+1})\right],
+\label{eq:reader-bgs-shadow-derivatives}
+\\[-0.3em]
+\nu_{n,t}&=\beta E_t\!\left[\Omega_{t+1}R^d_{t+1}\right],
+&
+\nu_{L,t}&=\beta E_t\!\left[\Omega_{t+1}
+ (R^d_{t+1}-R^L_{t+1})\right]+\text{continuation of liquidity}.
+\label{eq:reader-bgs-shadow-funding-derivatives}
+\end{align}
+The two upper lines price risky positions.  The two lower lines price funding
+capacity.  Keeping those jobs in separate pairs prevents the reader from
+mistaking $\nu_n$ for an asset spread or the liquidity continuation term for a
+current payoff.
+The final phrase is deliberately not hidden inside a coefficient: if the
+liquidity state persists, today's $L_t$ also changes tomorrow's liquidity and
+therefore earns an additional discounted continuation value.  The verification
+record writes that term explicitly in C.38 and derives its fixed point.  The
+derivative is a holding-fixed derivative of the bank's choice problem; general-
+equilibrium price feedback enters later through market clearing.  This is why a
+compact shadow-value equation cannot be repaired by changing only one displayed
+coefficient.
+
+To see the fixed point rather than merely naming it, hold the steady-state
+discount factor, multiplier, and return spread fixed and write
+$\mathcal V^L=(1+\mu)\nu_L+\mu\lambda_L$.  The persistence derivative then
+uses $\theta$ for the probability that a banker survives to carry the
+liquidity position forward and $\rho_{cbl}$ for the one-period persistence of
+that position.  This $\theta$ is not the private-asset diversion fraction used
+in the earlier GK teaching model; BGS reuses the letter for a different
+parameter.  With those meanings fixed, the derivative
+gives the scalar relation
+\begin{equation}
+\nu_L=\beta\theta\rho_{cbl}
+\left[(1+\mu)\nu_L+\mu\lambda_L+\Omega R\right],
+\label{eq:reader-bgs-liquidity-fixed-point}
+\end{equation}
+where $\Omega R$ collects the steady-state funding-spread contribution under
+the source normalization.  Move the term proportional to $\nu_L$ to the left.
+The division requires $1-\beta\theta\rho_{cbl}(1+\mu)\neq0$; interpreting the
+result as a bounded forward continuation value uses the stronger stability
+condition $\beta\theta\rho_{cbl}(1+\mu)<1$:
+\begin{align}
+\left[1-\beta\theta\rho_{cbl}(1+\mu)\right]\nu_L
+&=\beta\theta\rho_{cbl}(\mu\lambda_L+\Omega R),\\
+\nu_L
+&=\frac{\beta\theta\rho_{cbl}(\mu\lambda_L+\Omega R)}
+ {1-\beta\theta\rho_{cbl}(1+\mu)}.
+\label{eq:reader-bgs-liquidity-closed-form}
+\end{align}
+This explains the common failed shortcut.  Setting $\lambda_L=0$ removes the
+direct incentive-relaxation term, but it does not force $\nu_L=0$ when
+persistence or the funding-spread term remains.  A genuine no-liquidity
+counterfactual must therefore remove or neutralize every affected equation, not only one
+coefficient in the constraint.
+
+Liquidity needs one further warning.  The economic support $L_t$ may have zero
+steady state.  Its logarithm is then undefined.  The bank constraint requires
+a level or absolute deviation, while a reported balance-sheet series may use a
+GDP-scaled transformation.  Those are related by a measurement equation; they
+are not the same mathematical object wearing two fonts.
+
+\section{Follow One QE Purchase Through The Balance Sheets}
+% BGS-VISUAL-P041 (D047)
+\BGSVisualPlacement{P041}
+
+We can now complete the running experiment.  During a binding quarter,
+$g^Z_t>0$.  An endogenous QE rule may respond to the policy shortfall.  For a
+capital-purchase state $\widetilde K_{cb,t}$, a representative rule is
+\begin{equation}
+\widetilde K_{cb,t}
+=\rho_{k,1}\widetilde K_{cb,t-1}
++\rho_{k,2}\widetilde K_{cb,t-2}
++\omega_k(g^Z_t-\rho g^Z_{t-1})+\epsilon^{QEK}_t,
+\label{eq:reader-bgs-qe-rule}
+\end{equation}
+where the exact BGS response coefficient is
+\begin{equation}
+\omega_k\equiv
+\frac{\phi_k}{1-\phi_k}
+\frac{1-\rho_{k,1}-\rho_{k,2}}{1-\rho}.
+\label{eq:reader-bgs-qe-response-coefficient}
+\end{equation}
+The coefficient is easiest to understand from the rule's long-run target.
+Suppose a constant policy shortfall is $\bar g$ and the purchase state settles
+at $\overline K$.  Setting the lagged states equal to their steady values in
+the autoregression gives
+\begin{equation}
+(1-\rho_{k,1}-\rho_{k,2})\overline K
+=\omega_k(1-\rho)\bar g.
+\label{eq:reader-bgs-qe-steady-target}
+\end{equation}
+If the intended target is
+$\overline K=\phi_k\bar g/[(1-\phi_k)]$, solving this line for $\omega_k$
+gives equation~\eqref{eq:reader-bgs-qe-response-coefficient}.  The factors are
+therefore not decorative: one comes from the desired shortfall replacement,
+one from the persistence of the purchase state, and one from the smoothing of
+the policy instrument.  A code row that drops one factor is implementing a
+different long-run QE target even if its one-period syntax looks familiar.
+$\phi_k$ controls how strongly capital purchases replace the missing
+conventional-rate movement, $\rho$ is interest-rate smoothing, and
+$\rho_{k,1},\rho_{k,2}$ govern persistence of the purchase state.  If
+$\omega_k=0$, purchases are exogenous apart from their autoregressive state
+and innovation.  If $g^Z_t=0$, the lower-bound response is inactive.  These
+limiting cases tell us which experiment the rule describes.
+
+The tilde quantity is measured relative to annualized GDP.  It cannot be
+inserted directly as a physical residual in the capital market.  If $QK$ is
+the steady-state value of the capital stock and $Y$ quarterly output, the
+conversion is
+\begin{equation}
+x_{k,t}=\frac{4Y}{QK}\widetilde K_{cb,t}.
+\label{eq:reader-bgs-qe-units}
+\end{equation}
+The factor $4Y/(QK)$ is a unit conversion.  Dropping it changes the scale of
+the intervention unless the ratio happens to equal one.
+
+For a deliberately simple unit check, suppose a purchase state is
+$\widetilde K_{cb,t}=0.01$ (one percent of annualized GDP) and the steady-state
+capital value is $QK=20Y$.  Equation~\eqref{eq:reader-bgs-qe-units} then gives
+$x_{k,t}=(4/20)0.01=0.002$: the capital-market residual is two-tenths of one
+percent of the steady-state capital stock in this illustration.  The number is
+not a BGS calibration.  It makes the point that a GDP-scaled policy series and
+a capital-stock residual become comparable only after their declared conversion.
+
+Asset clearing then assigns the total capital stock among banks, households,
+and the central bank:
+\begin{equation}
+k_t=\frac{K_b}{K}k_{b,t}
++\frac{K_h}{K}k_{h,t}+x_{k,t}.
+\label{eq:reader-bgs-capital-clearing}
+\end{equation}
+The purchase affects bank capacity through the equilibrium change in bank-held
+capital $k_{b,t}$, its price, and net worth.  It does not leap directly from a
+GDP-scaled observable into the incentive constraint.
+
+Return briefly to the bank balance sheet derived earlier, now as a check on this clearing
+equation.  Normalize the diversion weights to one on capital claims and one
+half on bonds.  If banks carry capital claims worth 80 and bonds worth 60,
+their adjusted load at the pre-purchase prices is
+\[
+80+\tfrac12(60)=110.
+\]
+If a converted central-bank purchase takes 20 of capital claims from banks,
+the load falls to $60+\tfrac12(60)=90$.  If the same purchase comes entirely
+from households, the bank's load does not fall on impact.  The purchase total
+alone therefore cannot tell us how much bank capacity was released.  Market
+clearing, household substitution, and equilibrium prices determine who sold
+and what the bank actually carries after the intervention.
+
+The same logic applies to long bonds.  Capital and bond purchases enter their
+respective market-clearing conditions.  Liquidity enters the bank balance
+sheet and capacity condition directly.  All three can be added in a reported
+central-bank balance-sheet total only after their different structural doors
+have been respected.
+
+We can now read the complete chain without magic words:
+\[
+\begin{array}{c}
+r^s_t<0\Rightarrow r^n_t=0,\quad g^Z_t=-r^s_t\\[0.25em]
+\Downarrow\\[-0.1em]
+g^Z_t\hbox{ can raise a purchase state}
+\Rightarrow \widetilde K_{cb,t}\Rightarrow x_{k,t}\\[0.25em]
+\Downarrow\\[-0.1em]
+\hbox{asset clearing changes }K_{b,t},K_{h,t},Q_t\\[0.25em]
+\Downarrow\\[-0.1em]
+\hbox{bank capacity and required returns change}\\[0.25em]
+\Downarrow\\[-0.1em]
+q\hbox{ and investment change, then capital, marginal cost, prices, and resources.}
+\end{array}
+\]
+This is the portfolio-balance mechanism in physical order.  A candidate that
+cannot point to one of these arrows has not yet implemented this mechanism,
+even if it can generate a smooth impulse-response plot.
+
+\section{Where The Three BGS Signs Come From}
+
+The bank channel explains why investment may rise: central-bank purchases can
+reduce the private balance-sheet burden, lower the required capital return,
+raise the value of installed capital, and stimulate investment.
+
+Inflation depends on how the resulting capacity and demand movements alter
+marginal cost.  More investment raises current demand, but future productive
+capacity and utilization can lower marginal cost.  Sticky price and wage
+equations translate that path into inflation.  The sign is therefore a model
+result, not a synonym for “stimulus.”
+
+Consumption faces two forces that a first reading can easily miss.  First,
+resources devoted to investment and policy costs are not simultaneously
+available for consumption.  Second, at the lower bound the actual nominal rate
+cannot follow falling inflation downward.  From
+equation~\eqref{eq:reader-bgs-deposit-bridge}, lower expected inflation raises
+the real deposit return when $r^n_t$ is pinned.  A higher real return rewards
+postponing consumption.  These resource and intertemporal-substitution forces
+can make consumption fall while investment rises.
+
+That explanation is interesting because it is not merely “QE works” or “QE
+fails.”  It says that a balance-sheet intervention changes the composition of
+demand and the intertemporal price faced by households.  The surprising sign
+is the scientific clue that tells us which equations deserve forensic care.
+
+\section{Translate The Purchase Into The Published Equation Families}
+% BGS-VISUAL-P042 (D048)
+\BGSVisualPlacement{P042}
+
+Appendix C can now be read as a set of destinations for objects we already
+understand.  We do not need to optimize the same household, bank, and firm a
+second time.  We need to ask whether the printed families preserve their
+jobs, units, and clocks when the long asset changes hands.
+
+\subsection{The household and firm families create the payoffs}
+
+Rows C.1--C.21 supply the household discount factor, the actual deposit return,
+the payoff on installed capital, investment, productive services, marginal
+cost, prices, wages, and the resource constraint.  In the running purchase,
+these rows answer two questions: what payoff does the bank expect from the
+asset it carries, and how does a lower required return reach the machine and
+the household?
+
+Three checks matter before any coefficient is inspected.  Current production
+must use inherited capital services rather than a machine installed at the end
+of the same period.  The investment shock must be scaled once, not once in the
+primitive technology and again in the linear row.  The long-bond return must be
+payoff divided by the price paid when the position is chosen.  The next
+chapter turns each of these checks into an explicit alternative economy.
+
+\subsection{The bank family decides whether ownership matters}
+
+Rows C.22--C.38 receive those payoffs and place them inside the bank balance
+sheet, continuation value, incentive constraint, shadow values, and net-worth
+law.  They are the BGS location of the constrained-bank mechanism derived earlier:
+\begin{equation}
+\text{expected excess payoff}
+\longrightarrow\text{shadow value of capacity}
+\longrightarrow\text{bank holdings and spread}.
+\label{eq:reader-bgs-family-bank-chain}
+\end{equation}
+
+The purchase changes this family only if the central bank removes an asset
+from a constrained private holder.  The first live questions are therefore
+physical.  Does the bank value future net worth with the sign and date implied
+by its recursion?  Do new banks inherit a share of assets that banks actually
+held, or a share of economy-wide assets including the central bank's new
+position?  Does emergency liquidity enter as a level quantity, and does its
+shadow value reach every place where liquidity changes bank resources?
+
+\subsection{Policy and clearing put the purchase in the right place}
+
+Rows C.39--C.51 separate the notional policy rule from the feasible rate,
+define QE and liquidity actions, account for government resources, and assign
+every long asset to households, private banks, or the central bank.  Return to
+the opening twenty-unit purchase.  It must enter asset clearing as a change in
+holdings, reduce the residual held by private banks, and affect the constraint
+in the asset's current value units.  A GDP-scaled observed purchase is a later
+measurement of that action; it is not automatically the structural stock.
+
+The distinction among the three rates also arrives here.  The notional rate
+selects the lower-bound regime, the actual rate enters private choices, and the
+observed rate is the data series.  Substituting one for another changes either
+the economy or the statistical record.
+
+\subsection{The linear families carry consequences rather than create them}
+
+Rows C.52--C.85 carry the first-order consequences of the choices just described.  The
+household row receives the actual real deposit return.  The investment and
+capital-return rows receive the value and clock of the machine.  The pricing
+and wage rows receive marginal costs and desired markups.  The bank rows
+receive excess returns, continuation values, and entrant net worth.  Fiscal
+and measurement rows receive the bond payoff, policy rate, purchases, and
+liquidity in declared units.
+
+A correct linearization cannot repair a wrong level object.  This gives us a
+simple reading rule: when a sign, timing convention, or coefficient is in
+doubt, return to the choice or accounting identity that owns it, then follow
+the first changed quantity forward.  The candidate-family chapter applies
+exactly that rule.
+
+\subsection{Shock processes need named economic destinations}
+% BGS-VISUAL-P043 (D049)
+\BGSVisualPlacement{P043}
+
+Rows C.86--C.96 describe persistence and innovation size.  A process is not a
+mechanism by itself.  A technology shock must reach production; an investment
+efficiency shock must reach installation; a policy shock must enter the
+notional rule before the lower-bound replacement; and a QE state must reach
+the purchase and clearing equations.  Initial conditions and covariance order
+are part of the statistical model because they determine which disturbance is
+being propagated.
+
+The complete C.1--C.96 Lagrangians, derivatives, linearization templates, and
+source anchors are preserved in the verification record.  At this point the
+reader needs their consequence: the appendix families can carry the QE story,
+but only after several alternative signs, dates, asset bases, and units are
+resolved.
+
+\section{Why The Rows After C.96 Belong To The Model}
+% BGS-VISUAL-P044 (D050)
+\BGSVisualPlacement{P044}
+
+The printed appendix stops before several objects already used by its own
+equations are fully defined.  Three examples make the problem concrete.
+
+First, the policy rule uses an output gap
+\begin{equation}
+y^{gap}_t=y_t-y^f_t,
+\label{eq:reader-bgs-output-gap}
+\end{equation}
+where $y^f_t$ is the flexible-price, flexible-wage allocation of the same real
+economy.  Without that parallel allocation, the policy-rule regressor has no
+model-defined value.
+
+Second, measured data require observation equations such as
+equation~\eqref{eq:reader-bgs-ffr}.  Growth rates need trend and differencing
+conventions; spreads need return definitions and means; QE quantities need
+the GDP conversions used in equation~\eqref{eq:reader-bgs-qe-units}.  A state
+law and an observed series are different objects connected by measurement.
+
+Third, linear coefficients require a steady state.  Bank leverage, asset
+shares, return spreads, and liquidity coefficients depend on steady-state
+prices, stocks, and ratios.  Importing different normalizations while retaining
+the printed linear rows creates a different local model.
+
+The flexible block, helper returns, leverage and balance-sheet definitions,
+measurement equations, and steady-state formulas are therefore mathematical
+commitments.  They are not optional software decoration.  This matters because
+no filter can infer a symbol that the candidate never defined.
+
+The closure can be written as a dependency chain:
+\begin{equation}
+\begin{gathered}
+\text{flexible allocation}
+\longrightarrow\text{capital and spread helpers}
+\longrightarrow\text{leverage and aggregate balance sheets}\\
+\longrightarrow\text{observables}
+\longrightarrow\text{steady-state coefficients}
+\longrightarrow\text{lower-bound and likelihood objects}.
+\end{gathered}
+\label{eq:reader-bgs-post-c96-closure-chain}
+\end{equation}
+Removing one link does not leave the printed C.1--C.96 model intact; it leaves
+a different, underclosed system.  This is why the full source reconstruction
+after C.96 is part of the mathematical argument rather than implementation
+decoration.
+
+The family overview has assigned each group of rows an economic job.  That is
+not yet enough for a reader who wants to check how the jobs follow from
+choices.  We therefore pause before judging candidate specifications and work
+through the household, firm, bank, policy, measurement, and shock families at
+fuller mathematical resolution.  The derivations keep the same twenty-unit
+purchase in view, so every first-order condition returns with a physical
+meaning rather than as an isolated line from Appendix C.
+
+\input{bgs_math_notation_repaired_2026_08_01/chapter_8_appendix_family_derivations}
+
+\pagebreak[4]
+\section{The Finite Candidate Questions}
+% BGS-VISUAL-P048 (D054)
+\BGSVisualPlacement{P048}
+
+The reconstruction has earned a small set of falsifiable questions.  They are
+more useful than a long catalogue of warnings because each changes a named
+downstream quantity:
+
+\begin{enumerate}
+\item \textbf{Capital clock and investment shock.} Which stock supplies current
+production, and in which units does the investment disturbance enter installed
+capital?  The first affected object is $R^k_{t+1}$.
+\item \textbf{Banker discount factor.} Which sign and timing follow from the
+bank value recursion?  The first affected objects are $\nu_{k,t}$ and
+$\nu_{b,t}$.
+\item \textbf{Entrant asset base.} Do new banks inherit a fraction of
+bank-held assets or total assets?  The first affected object is aggregate
+bank net worth.
+\item \textbf{Liquidity units.} Is each occurrence a level, an absolute
+deviation, or a GDP-scaled observation?  The first affected objects are the
+incentive constraint and measured balance sheet.
+\item \textbf{Long-bond payoff.} Which price and coefficient convention follows
+from the level bond?  The first affected objects are the bond return, fiscal
+budget, and spread.
+\item \textbf{Lower-bound object.} Do private contracts and the FFR measurement
+use the actual rate while the rule and QE response retain the notional rate?
+The first affected objects are $r^d_t$ and $FFR_t$.
+\item \textbf{Closure.} Are the flexible allocation, helpers, observations,
+and steady state present?  Otherwise the candidate is a printed-row subset,
+not the empirical model.
+\end{enumerate}
+
+For each question, the next chapter will write the alternative equations, propagate
+the first difference through connected rows, and discard any branch that
+breaks timing, units, accounting, measurement, or source meaning.  Only after
+that work may computation compare candidate likelihoods, replays, or
+counterfactuals.
+
+\section{What We Have Learned, And What Comes Next}
+
+We have assembled a causal skeleton rather than an equation catalogue.
+Households price dated payoffs.  Firms create the capital return and carry
+financial conditions into investment, marginal cost, inflation, wages, and
+resources.  Banks use scarce net worth to hold those claims, so asset
+composition can matter.  The lower bound separates a notional policy desire
+from the actual traded and observed rate.  QE responds to the shortfall,
+changes market clearing in the correct units, and reaches bank capacity through
+equilibrium holdings.  Persistent shocks move named economic quantities.  Measurement
+and filtering connect a fully defined candidate to data.
+
+This establishes why a coherent BGS mechanism is scientifically plausible.  It
+does not establish that the public materials select one unique candidate, or
+that a successful filter run validates the structural counterfactual.  That
+boundary matters because the committee is not choosing between “a model” and
+“no model.”  It is deciding which member of a finite, source-grounded family is
+actually supported.
+
+The next question is therefore precise: when the live BGS ambiguities are
+written as alternative equations, which combinations remain coherent, and
+which reported results survive the change?  The next chapter constructs that family.
+
+\section*{The Next Question Is A Choice Between Economies}
+\addcontentsline{toc}{section}{The Next Question Is A Choice Between Economies}
+
+We now know what each equation family is supposed to accomplish.  The public
+materials nevertheless allow several consequential readings of the bank
+discount factor, entrant asset base, investment shock, long-bond payoff,
+liquidity units, and capital clock.  The next chapter therefore does not begin
+another source tour.  It places each alternative inside the familiar economy
+and asks which downstream quantity changes first.
+
+That order gives the algebra a purpose.  A sign matters because it changes the
+value of future bank net worth.  An asset-base subscript matters because it
+changes tomorrow's capacity after today's purchase.  A shock normalization
+matters because it changes how many machines are installed.  Once those
+consequences are visible, the verification record can later show every
+coefficient and exact source location without interrupting the scientific
+choice now in front of the reader.

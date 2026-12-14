@@ -1,0 +1,131 @@
+--- before/visual_master_catalog.tex
++++ after/visual_master_catalog.tex
+@@ -1057,14 +1057,22 @@
+ 
+ % P136 / D146 / guess_solve_verify
+ \expandafter\def\csname bgsvisual@P136\endcsname{%
+-  \BGSVisualQuestion{why must a failed inequality check send the solver back to revise the guessed regime path?}%
+-  \BGSVisualCycle{guess regime path}{solve equations}{check inequalities}{accept or revise}{OccBin makes the path logic and inequality test explicit before any algebraic compression.}%
++  \BGSVisualQuestion{Why must a failed inequality check send the solver back to revise the guessed regime path?}%
++  \begin{center}\begin{tikzpicture}[>=Latex,node distance=9mm]
++  \node[bgsflow] (a) {propose regime path};
++  \node[bgsflow,right=of a] (b) {solve equations};
++  \node[bgsflow,right=of b] (c) {check dated inequalities};
++  \node[bgsemphasis,below=13mm of c] (d) {consistent path: accept};
++  \draw[bgsarrow] (a)--(b); \draw[bgsarrow] (b)--(c);
++  \draw[bgsarrow] (c)--node[right,font=\scriptsize]{all satisfied}(d);
++  \draw[bgsarrow] (c.north)--++(0,9mm)-|node[above,pos=.25,font=\scriptsize]{failure: revise proposal}(a.north);
++  \end{tikzpicture}\end{center}\BGSVisualAfter{OccBin solves the equations for a proposed sequence of regimes and then checks its inequalities. Only a failed check requires revision; a consistent path ends the iteration.}%
+ }
+ 
+ % P137 / D147 / regime_path
+ \expandafter\def\csname bgsvisual@P137\endcsname{%
+-  \BGSVisualQuestion{why does a pointwise max require a path of binding and slack equations in a forward-looking model?}%
+-  \BGSVisualTimeline{notional rule}{bound crossed}{actual rate}{regime sequence}{the equilibrium regime path selects binding and slack equation systems; the max only clips the resulting rate.}%
++  \BGSVisualQuestion{Why must the lower-bound equation be solved jointly with the rest of the expected path?}%
++  \BGSVisualCards{notional policy rule}{actual-rate constraint}{private-sector choices}{expected future regimes}{These relations must hold together along the solved path. On each date, the notional rate must imply the binding or slack regime assumed in that solution. Clipping the rate after solving the other equations does not establish this consistency.}%
+ }
+ 
+ % P138 / D148 / piecewise_rules
+@@ -1076,7 +1084,15 @@
+ % P139 / D149 / guess_solve_verify
+ \expandafter\def\csname bgsvisual@P139\endcsname{%
+   \BGSVisualQuestion{How is a proposed sequence of binding dates checked?}%
+-  \BGSVisualCycle{guess regime path}{solve equations}{check inequalities}{accept or revise}{A proposed path is consistent only when its notional rate satisfies the assumed inequality at every date.}%
++  \begin{center}\begin{tikzpicture}[>=Latex,node distance=9mm]
++  \node[bgsflow] (a) {propose regime path};
++  \node[bgsflow,right=of a] (b) {solve equations};
++  \node[bgsflow,right=of b] (c) {check dated inequalities};
++  \node[bgsemphasis,below=13mm of c] (d) {consistent path: accept};
++  \draw[bgsarrow] (a)--(b); \draw[bgsarrow] (b)--(c);
++  \draw[bgsarrow] (c)--node[right,font=\scriptsize]{all satisfied}(d);
++  \draw[bgsarrow] (c.north)--++(0,9mm)-|node[above,pos=.25,font=\scriptsize]{failure: revise proposal}(a.north);
++  \end{tikzpicture}\end{center}\BGSVisualAfter{A proposed path is consistent only when its notional rate satisfies the assumed inequality at every date. Failure requires another proposal; satisfying all dated conditions permits acceptance.}%
+ }
+ 
+ % P140 / D150 / backward_induction
+@@ -1087,14 +1103,14 @@
+ 
+ % P141 / D151 / duration_multiples
+ \expandafter\def\csname bgsvisual@P141\endcsname{%
+-  \BGSVisualQuestion{how does one additional binding period change today's asset price?}%
+-  \BGSVisualCards{no binding}{one period}{two periods}{three periods}{duration changes current valuation even when the current state is unchanged.}%
++  \BGSVisualQuestion{How does one additional binding period change today's asset price?}%
++  \BGSVisualCards{no binding}{one period}{two periods}{three periods}{Duration changes current valuation even when the current state is unchanged.}%
+ }
+ 
+ % P142 / D152 / nk_regimes
+ \expandafter\def\csname bgsvisual@P142\endcsname{%
+   \BGSVisualQuestion{How do the Euler and Phillips equations interact under normal and binding policy?}%
+-  \BGSVisualCompare{normal policy row}{binding policy row}{Euler demand}{Phillips inflation}{The lower bound changes the joint demand-inflation solution, not only the interest-rate equation.}%
++  \BGSVisualCompare{Normal policy}{Euler and Phillips equations with the ordinary rate rule}{Binding lower bound}{Euler and Phillips equations with the rate fixed at its floor}{Both cases solve demand and inflation jointly with policy. The lower bound changes their joint solution through the actual-rate equation.}%
+ }
+ 
+ % P143 / D153 / matrix_overlay
+@@ -1147,8 +1163,8 @@
+ 
+ % P151 / D161 / substitution_ladder
+ \expandafter\def\csname bgsvisual@P151\endcsname{%
+-  \BGSVisualQuestion{how do entry delay $l$ and duration $k$ become checkable sign conditions in the scalar example?}%
+-  \BGSVisualTimeline{one substitution}{two substitutions}{three substitutions}{general geometric sum}{the scalar example applies the matrix representation's same before, during, and after inequalities.}%
++  \BGSVisualQuestion{How do entry delay $l$ and duration $k$ become checkable sign conditions in the scalar example?}%
++  \BGSVisualTimeline{initial slack periods}{entry into the bound}{consecutive binding periods}{exit and slack continuation}{The entry delay counts the initial slack periods; the duration counts the following binding periods. The scalar calculation checks the corresponding inequality before entry, throughout the binding spell, and after exit, just as the matrix representation does.}%
+ }
+ 
+ % P152 / D162 / rank_coordinates
+@@ -1615,7 +1631,7 @@
+ % P227 / D247 / regime_margin
+ \expandafter\def\csname bgsvisual@P227\endcsname{%
+   \BGSVisualQuestion{Which reconstructed paths pass the regime checks?}%
+-  \BGSVisualTimeline{local candidate}{author shock masks}{candidate path}{regime checks}{The lower-bound failures in the restricted B16 reconstruction and the later 185-period comparison for the active-liquidity model are distinct local tests. They do not establish failures in the saved author calculations used to replay the published headline (local record D140).}%
++  \BGSVisualFlow{remove selected shocks}{recompute local paths}{test dated inequalities}{locate failed regimes}{The arrows show the calculation, not calendar time. The lower-bound failures in the restricted B16 reconstruction and the later 185-period comparison for the active-liquidity model are distinct local tests. They do not establish failures in the saved author calculations used to replay the published headline (local record D140).}%
+ }
+ 
+ % P228 / D248 / restricted_surface
+@@ -1638,8 +1654,8 @@
+ 
+ % P231 / D252 / source_provenance
+ \expandafter\def\csname bgsvisual@P231\endcsname{%
+-  \BGSVisualQuestion{which official files supply sampler, data, states, shocks, masks, and rendered figures?}%
+-  \BGSVisualFlow{official files}{stored objects}{published output}{reproducible conclusion}{Each positive result has an inspectable input lineage.}%
++  \BGSVisualQuestion{How do the released inputs reproduce a published table or figure?}%
++  \BGSVisualFlow{saved draws and paths}{original calculation routines}{recalculated table or figure}{compare published result}{The comparison identifies the saved numerical inputs and the calculation used to recover the reported result. Repeating that calculation is distinct from estimating the model independently.}%
+ }
+ 
+ % P232 / D253 / appendix_cards
+@@ -1650,8 +1666,8 @@
+ 
+ % P233 / D254 / regime_margin
+ \expandafter\def\csname bgsvisual@P233\endcsname{%
+-  \BGSVisualQuestion{why do visually faithful paths not prove exact OBC validity?}%
+-  \BGSVisualTimeline{official mask}{notional rate}{binding/slack margin}{violated dates}{plotted outcomes and structural regime consistency are different evidence.}%
++  \BGSVisualQuestion{Why does reproducing a graph leave its lower-bound conditions to be checked?}%
++  \BGSVisualFlow{specified shock removals}{simulated path}{dated regime inequalities}{check each condition}{Shock-removal instructions specify the counterfactual inputs. The resulting path must still satisfy the equations and the binding or slack inequality at every date; a matching graph does not perform those tests.}%
+ }
+ 
+ % P234 / D255 / missing_link
+@@ -1669,7 +1685,7 @@
+ % P236 / D259 / software_layers
+ \expandafter\def\csname bgsvisual@P236\endcsname{%
+   \BGSVisualQuestion{Which issues are compatibility, model design, posterior geometry, or cross-software comparison?}%
+-  \BGSVisualLayer{file compatibility}{parsed model}{numerical solve}{economic interpretation}{Runtime access, model definition, numerical geometry, and implementation comparison support different conclusions.}%
++  \BGSVisualCards{file compatibility}{model specification}{posterior shape}{program comparison}{Loading a file, specifying an economic model, examining its posterior and comparing numerical implementations answer different questions. Success in one does not settle the others.}%
+ }
+ 
+ % P237 / D261 / belief_updates
+@@ -1698,13 +1714,13 @@
+ % P242 / D266 / capital_clock
+ \expandafter\def\csname bgsvisual@P242\endcsname{%
+   \BGSVisualQuestion{Which relations have been derived, and what remains to be reconciled?}%
+-  \BGSVisualTimeline{bank value and entry}{investment and bond return}{liquidity and capital timing}{derived consequences}{The derivations identify which quantities change when an equation is corrected; reconciling all equations in one complete model remains a separate task.}%
++  \BGSVisualCards{bank value and entry}{investment and bond return}{liquidity relations}{capital timing}{These are related equation families, not successive dates. Their derivations identify which quantities change when an equation is corrected; reconciling them in one complete model remains a separate task.}%
+ }
+ 
+ % P243 / D267 / equation_family_map
+ \expandafter\def\csname bgsvisual@P243\endcsname{%
+   \BGSVisualQuestion{How do the equation families depend on one another?}%
+-  \BGSVisualFlow{household and firm choices}{banks and policy constraints}{measurement and likelihood}{reported results}{Economic choices determine the model's quantities; measurement equations connect those quantities to data and estimation.}%
++  \BGSVisualFlow{household, firm and bank equations}{joint equilibrium}{measurement equations}{likelihood and estimates}{Private choices and policy constraints jointly determine equilibrium quantities. Measurement equations connect those quantities to observed data, whose likelihood is then evaluated. The arrows distinguish stages of calculation, not a chronology of economic decisions.}%
+ }
+ 
+ % P244 / D268 / qe_causal_chain

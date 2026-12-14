@@ -1,0 +1,77 @@
+\section*{Node: \texttt{NODE-C77-L68-ASSET-BASE}}
+
+\subsection*{Question}
+
+The node asks whether new bankers' starting net worth in BGS C.77 is seeded
+from bank-held assets or from total economy-wide asset stocks. The printed
+paper uses bank-held quantities; official YAML line 68 uses total capital and
+bond variables.
+
+\subsection*{Source-Favored Bank-Held Branch}
+
+BGS C.77 reads, in the chapter notation,
+\begin{equation}
+N_n n_{n,t}
+=\frac{\omega}{\gamma}
+\left[
+K_b(q_{t-1}+k_{b,t-1})
++Q^bB_b(q^b_{t-1}+b_{b,t-1})
+\right].
+\label{eq:r7-c77-bank-held}
+\end{equation}
+This branch is consistent with the bank balance sheet and with old-bank net
+worth C.76, where bank-held \(k_{b,t-1}\) and \(b_{b,t-1}\) appear explicitly.
+
+\subsection*{YAML Total-Asset Comparator}
+
+Official YAML line 68 instead has the structure
+\begin{equation}
+N_n n_{n,t}
+=\frac{\omega}{\gamma}
+\left[
+K_b(q_{t-1}+k_{t-1})
++Q^bB_b(q^b_{t-1}+b_{t-1})
+\right],
+\label{eq:r7-c77-total}
+\end{equation}
+where \(k_{t-1}\) and \(b_{t-1}\) are total asset stocks in the same YAML file.
+
+\subsection*{Algebraic Difference}
+
+Subtracting \eqref{eq:r7-c77-bank-held} from
+\eqref{eq:r7-c77-total} gives
+\begin{equation}
+N_n(n^{B}_{n,t}-n^{A}_{n,t})
+=\frac{\omega}{\gamma}
+\left[
+K_b(k_{t-1}-k_{b,t-1})
++Q^bB_b(b_{t-1}-b_{b,t-1})
+\right].
+\label{eq:r7-c77-delta}
+\end{equation}
+YAML lines 76--77 define total stocks as bank-held plus household-held plus QE
+holdings:
+\begin{align}
+k_t&=\frac{K_h}{K}k_{h,t}+\frac{K_b}{K}k_{b,t}+\epsilon^{QEK}_t,\\
+b_t&=\frac{B_h}{B}b_{h,t}+\frac{B_b}{B}b_{b,t}+\epsilon^{QEB}_t .
+\label{eq:r7-c77-clearing}
+\end{align}
+Therefore \eqref{eq:r7-c77-delta} is generally nonzero when household or
+central-bank portfolios move separately from bank portfolios.
+
+\subsection*{Model Consequence}
+
+The branch changes entrant banker net worth, and entrant banker net worth is
+added into aggregate bank net worth in C.76. A candidate using the total-asset
+branch lets household and central-bank asset reallocations seed new bankers
+directly. A candidate using the bank-held branch does not.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+C77_BANK_HELD_BRANCH_SOURCE_FAVORED_FOR_PLANNING
+C77_TOTAL_ASSET_BRANCH_RETAINED_AS_OFFICIAL_YAML_COMPARATOR
+NO_YAML_BUG_CLAIM
+NO_SINGLETON_C77_RESOLUTION
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+\end{verbatim}

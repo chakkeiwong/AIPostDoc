@@ -1,0 +1,94 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+173
+For a candidate spell, define
+ct = f(l, k, st−1),
+(11.27)
+st = g(l, k, st−1).
+(11.28)
+For fixed (l, k), both functions are affine in the inherited state:
+f(l, k, st−1) = ef(l, k)st−1 + ¯f(l, k)¯r,
+(11.29)
+g(l, k, st−1) = eg(l, k)st−1 + ¯g(l, k)¯r.
+(11.30)
+The recursion starts from the stable ordinary solution:
+f(0, 0, s) = Ωs,
+g(0, 0, s) = Gs,
+¯f(0, 0) = ¯g(0, 0) = 0,
+where G is the ordinary state-transition matrix in these coordinates. When k = 0 there is no
+binding spell, so l is redundant and the same base maps apply. The zero intercepts use steady-state
+deviation coordinates and no future unknown innovations. When k > 0, these maps can be computed
+recursively, provided every displayed state block is nonsingular. If l > 0, today is still slack, and next
+period’s control map is f(l −1, k, ·). If l = 0, today binds, and the next control map is f(0, k −1, ·).
+Substitution into the corresponding system gives
+g(l, k, s) =
+
+
+
+
+
+
+bP11 + bP12 ef(l −1, k)
+−1 
+c
+M11s −bP12 ¯f(l −1, k)¯r
+
+,
+l > 0,
+
+P11 + P12 ef(0, k −1)
+−1 
+M11s + h0,s¯r −P12 ¯f(0, k −1)¯r
+
+,
+l = 0,
+(11.31)
+f(l, k, s) =
+
+
+
+
+bP21 + bP22 ef(l −1, k)
+
+g(l, k, s) −c
+M21s + bP22 ¯f(l −1, k)¯r,
+l > 0,
+
+P21 + P22 ef(0, k −1)
+
+g(l, k, s) −M21s + P22 ¯f(0, k −1)¯r −h0,c¯r,
+l = 0.
+(11.32)
+For each pair (l, k), these equations store slopes and intercepts mapping inherited states into current
+controls and next states. The l > 0 branch removes one slack date; the l = 0 branch removes one
+binding date. During estimation, a candidate can therefore be evaluated with a stored affine map
+and then tested against both regime inequalities above, including the full ordinary tail, without
+resolving its anticipated path from scratch.
+Boehl’s printed equations (28)–(29) attach the unhatted blocks to l > 0 and the hatted blocks
+plus h0 to l = 0. That assignment is the reverse of his printed slack and binding systems (22)–(23).
+The branches above follow direct substitution into those regime systems: slack dates use the hatted
+blocks and binding dates use the unhatted blocks plus the bound forcing.
+One numerical affine spell recursion.
+The preceding formula is easier to trust when its
+recursion is made numerical. Take one inherited state and one current control, so every state/control
+block in (11.26) is 1 × 1. For a binding date, use the illustrative transformed blocks
+P11 = 1,
+P12 = 0.25,
+P21 = −0.10,
+P22 = 1,
+M11 = 0.60,
+M21 = 0.20,
+h0,s = 0.10,
+h0,c = 0,
+¯r = −0.02.
+(11.33)
+These numbers are chosen only to expose the mechanics. Suppose that after one binding period the
+slack solution supplies the terminal control map ct+1 = 0.5st, with zero intercept. Substitution into
+the first transformed row gives the next-state map for a one-period spell:
+g(0, 1, st−1) = 0.60st−1 + 0.10(−0.02)
+1 + 0.25(0.5)
+= 0.533333st−1 −0.001778,
+(11.34)
+f(0, 1, st−1) =
+−0.10 + 1(0.5)
+g(0, 1, st−1) −0.20st−1 = 0.013333st−1 −0.000711.
+(11.35)

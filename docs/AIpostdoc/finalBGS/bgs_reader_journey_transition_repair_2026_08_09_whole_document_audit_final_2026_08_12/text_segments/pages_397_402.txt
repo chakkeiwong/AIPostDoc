@@ -1,0 +1,199 @@
+Technical Verification Record
+
+
+
+
+             382
+How To Use The Technical Verification
+Record
+
+Parts I–VII have completed the scientific argument and the committee verdict. The chapters that
+follow preserve the implementation guides, numerical diagnostics, published-object comparisons,
+and development history behind that verdict. They are organized for a specialist checking a named
+calculation, equation translation, or source object. A continuous first reading may stop at the
+committee conclusion and return here through a citation or contents entry.
+    This placement is part of the evidentiary discipline. Likelihood agreement, posterior geometry,
+public-output replay, and lower-bound validation answer different questions; their full numerical
+records should remain available, but their chronology must not interrupt the argument before the
+reader learns what each result changes. No premise needed for the committee verdict is introduced
+here for the first time, and no conclusion in this record supersedes Chapter 22.
+Choose an entry point. Use the implementation chapters to check how a declared candidate is
+represented in pydsge and Dynare. Use the numerical record to inspect likelihood, posterior, synthetic-
+data, and regime diagnostics. Use the published-object record to inspect tables, figures, and appendix
+reconstructions. Internal identifiers such as D246 and D289 are reproduction coordinates, not stages
+that a general reader must memorize.
+
+
+
+
+                                                   383
+Chapter 23
+
+What The Computations Establish
+About The BGS Result
+
+Which evidence class is earned by the reconstructed economy before computation
+begins?
+
+                                        same-surface
+                    mechanics                                    replay           exact regime test
+                                         comparison
+
+
+Visual. Derivation, software consistency, author-object reproduction, and exact structural validation
+supply different evidence.
+
+The preceding computational chapter has already fixed the three evidence objects and their boundaries:
+same-surface implementation agreement, author-output replay, and exact-regime validation. This
+chapter advances to the stronger question those objects leave open: how much evidence is needed
+before a replayed or matched result can support an economic interpretation? The detailed definitions
+below are reminders attached to the new comparison, not a second computational introduction.
+
+A coherent derivation nominates candidate models; computation compares the declared candidates,
+stored outputs, and regime paths. The results remain attached to those distinct objects throughout
+this chapter.
+
+
+23.1       Why A Derivation Monograph Talks About Code
+The complete candidate specifications have converted source disagreements into named mathematical
+objects. Computation enters only now because those objects can finally be held fixed while the
+implementation, data, or regime test changes.
+    A reader may reasonably ask why this derivation report discusses pydsge, Dynare, likelihoods,
+and author-output paths at all. The reason is that BGS is an estimated quantitative model. A
+derivation tells us what the equations mean. Computation tells us whether a particular interpreted
+equation system can be solved, estimated, compared across software stacks, and used to generate
+the reported counterfactual objects. The two tasks are connected but not identical.
+    The scientific analogy is an instrument cross-check. Writing the equations is like specifying the
+sample and measurement principle. Implementing them in pydsge or Dynare is like constructing
+two instruments. Agreement is valuable only after we verify that both instruments were pointed at
+the same sample under the same calibration. It can expose an implementation accident; it cannot
+decide that the sample itself is the uniquely correct BGS object.
+
+                                                       384
+Technical Verification Record                                                                             385
+
+    For a reader who has not used DSGE estimation software, begin with the model specification,
+denoted by M. It contains the equations, state variables, shocks, observables, parameters, priors,
+and solution method for one interpretation of BGS. Changing a consequential source reading changes
+M; it is not merely changing a file.
+    Given data Y and parameters θ, the likelihood ℓ(Y | θ, M) measures how readily that model
+could have generated the observed data. This is the first object that two independent programs
+should agree on when they receive the same specification and data.
+    Bayesian estimation then combines the likelihood with a prior p(θ | M), the probability weight
+assigned to parameter values before seeing these data. Their sum in logs is the posterior kernel.
+This distinction will matter shortly: two programs can agree closely on the likelihood while differing
+by a prior normalizing constant.
+    Finally, a counterfactual path is a simulated history after selected policy shocks or instruments
+are changed. It is the object behind the reported LSAP effects. Agreement on a likelihood at one
+parameter point and reproduction of a counterfactual path are therefore not the same achievement.
+    The computation chapter therefore has a narrow purpose. It does not replace the derivation.
+It asks which computational claims are already supported once the candidate surface has been
+specified.
+The question to carry forward. Each calculation must be read together with the object it holds
+fixed. The software comparison holds the model specification fixed. The output reproduction holds the
+released arrays fixed. The lower-bound test holds the proposed path up against the regime inequalities.
+A success can answer only the question that was asked.
+
+
+23.2       The Evidence Objects Are Fixed
+
+How do mathematical reconstruction, same-surface software comparison, and published-
+object replay differ?
+
+                   input object                              diagnostic          bounded
+                                          calculation
+                                                                                conclusion
+
+
+Visual. Each check answers a distinct scientific question.
+
+    Chapter 17 has already separated the computational objects; the present chapter uses that
+separation to ask what each result can support. The same-surface comparison changes only the
+software implementation of a fixed candidate and therefore speaks to a likelihood residual. The
+author-output replay holds the released arrays and counterfactual construction fixed and therefore
+speaks to the reported statistic. The exact-regime test holds the proposed path up against its
+notional-rate inequalities. These are different treatments and outcomes, so a success in one cannot
+be donated to another.
+    For the first object, if one candidate model M is supplied to both pydsge and Dynare with the
+same equations, data, observables, parameter values, and priors, agreement supports the statement:
+
+                   the local candidate surface is not merely a one-software accident.
+
+It does not prove that the candidate is the unique correct BGS model.
+    For the second object, replaying public posterior or counterfactual arrays asks whether the stored
+construction reproduces the headline numbers. Agreement supports the statement:
+
+       the public author-output path is consistent with the reported headline counterfactual.
+Technical Verification Record                                                                           386
+
+It does not prove that an independent reconstruction has regenerated the same posterior from the
+paper, data, and source equations.
+    For the third object, finiteness of a counterfactual array is not structural validation. In efficient
+OBC notation the candidate pair (l, k), with l current constrained periods and k anticipated
+constrained periods, must satisfy the regime inequalities. If the official masks require a fallback
+approximation rather than an accepted pair, the output may remain replayable, but its effect sizes
+are not exact structural OBC counterfactuals. The next sections apply these fixed definitions to
+stronger evidence and to the observed results; they do not reopen the computational taxonomy.
+
+
+23.3       What Would Count As Stronger Evidence
+
+What new object upgrades each current result?
+
+                  economic                                                             posterior
+                                       measurement              likelihood
+                  transition
+
+
+Visual. Stronger claims require specific new models or calculations, not more repetitions of the same
+check.
+Technical Verification Record                                                                   387
+
+   The evidence ladder is:
+
+                                                   derived candidate equations
+                                                                          quad
+                                                                   Rightarrow
+                                       quadone-stack runnable implementation
+
+
+
+                                                                          quad
+                                                                   Rightarrow
+                                        quadtwo-stack same-surface agreement
+
+
+
+                                                                          quad
+                                                                   Rightarrow
+                                quadposterior-region agreement and diagnostics
+
+
+
+                                                                          quad
+                                                                   Rightarrow
+                                      quadauthor-output counterfactual replay
+
+
+
+                                                                          quad
+                                                                   Rightarrow
+                         quadexact-regime structural counterfactual validation
+
+
+
+                                                                          quad
+                                                                   Rightarrow
+                   quadindependent reproduction of reported counterfactuals.
+
+The present chapter sits in the middle of that ladder. It reports a strong same-surface check for a
+restricted local candidate and a strong replay check for the public author-output counterfactual. It
+also reports that the exact OBC validation remains unsupported for the official cumulative masks.
+This does not establish the stronger final-BGS counterfactual.
+
+
+23.4     From A Derived Candidate To A Computable Comparison
+The derivation has already done the work that must precede computation: it has named the
+candidate surface and kept unresolved source branches visible. The new question is what must
+remain identical when that surface moves between a derivation, pydsge, Dynare, and a counterfactual
+

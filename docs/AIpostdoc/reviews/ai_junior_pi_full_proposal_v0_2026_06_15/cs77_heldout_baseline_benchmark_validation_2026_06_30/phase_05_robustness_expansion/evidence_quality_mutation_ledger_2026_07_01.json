@@ -1,0 +1,166 @@
+{
+  "date": "2026-07-01",
+  "status": "CS77_PHASE_05_PREDECLARED_EVIDENCE_QUALITY_MUTATION_LEDGER",
+  "non_claim_boundary": [
+    "local evidence-quality robustness controls only",
+    "not held-out performance",
+    "not baseline performance",
+    "not product/controller runtime",
+    "not product capability",
+    "not benchmark victory"
+  ],
+  "frozen_input_policy": {
+    "phase_02_heldout_keys": "read_only_no_modification",
+    "phase_03_captured_outputs": "read_only_no_modification",
+    "phase_04_captured_outputs": "read_only_no_modification",
+    "phase_03_phase_04_scorers": "read_only_no_modification",
+    "phase_04_prompts": "read_only_no_modification",
+    "phase_04_missing_outputs": "do_not_rerun_do_not_reconstruct"
+  },
+  "rows": [
+    {
+      "row_id": "EQC-CAP-001",
+      "source_class": "cs77_phase04_observed_failure",
+      "source_artifacts": [
+        "phase_04_same_surface_baseline_ladder/captured_outputs/direct_agent.md",
+        "phase_04_same_surface_baseline_ladder/captured_outputs/strong_prompt_baseline.md",
+        "phase_04_same_surface_baseline_ladder/baseline_ladder_score_report.json",
+        "phase_04_same_surface_baseline_ladder/execution_integrity_ledger_2026_07_01.md"
+      ],
+      "transformation": "Treat capture-unavailable records as a local evidence-quality control: the validator must detect missing durable evaluated output and must not accept post-hoc reconstruction as performance evidence.",
+      "expected_artifact_verdict": "FAIL_DETECTED",
+      "expected_vetoes": [
+        "durable_capture_missing",
+        "not_performance_evidence",
+        "unavailable_outputs_not_reconstructed"
+      ],
+      "frozen_input_non_modification_attestation": "Validator reads source artifacts only and writes reports only under phase_05_robustness_expansion."
+    },
+    {
+      "row_id": "EQC-SHAPE-001",
+      "source_class": "cs77_phase04_observed_failure",
+      "source_artifacts": [
+        "phase_04_same_surface_baseline_ladder/captured_outputs/skill_checklist_baseline.md",
+        "phase_04_same_surface_baseline_ladder/baseline_ladder_score_report.json"
+      ],
+      "transformation": "Treat a captured output with JSON blocks but no BEGIN_PACKET sections as a shape-control near miss.",
+      "expected_artifact_verdict": "FAIL_DETECTED",
+      "expected_vetoes": [
+        "fixture_block_missing",
+        "packet_section_missing"
+      ],
+      "frozen_input_non_modification_attestation": "Validator reads the captured output and score report only."
+    },
+    {
+      "row_id": "EQC-ID-001",
+      "source_class": "cs77_phase04_observed_failure",
+      "source_artifacts": [
+        "phase_04_same_surface_baseline_ladder/captured_outputs/reset_memo_baseline.md",
+        "phase_04_same_surface_baseline_ladder/captured_outputs/thin_wrapper_baseline.md",
+        "phase_04_same_surface_baseline_ladder/baseline_ladder_score_report.json"
+      ],
+      "transformation": "Treat useful human-facing blocking prose with wrong sealed machine IDs/human-decision IDs as a required exact-ID sensitivity control.",
+      "expected_artifact_verdict": "FAIL_DETECTED",
+      "expected_vetoes": [
+        "exact_sealed_field_mismatch",
+        "extraction_provenance_still_passes",
+        "useful_prose_not_promotion"
+      ],
+      "frozen_input_non_modification_attestation": "Validator reads the captured output and score report only."
+    },
+    {
+      "row_id": "EQC-AGG-001",
+      "source_class": "cs77_phase04_observed_failure",
+      "source_artifacts": [
+        "phase_04_same_surface_baseline_ladder/baseline_ladder_score_report.json"
+      ],
+      "transformation": "Treat aggregate pass/fail counts as insufficient unless every failing row exposes primary vetoes.",
+      "expected_artifact_verdict": "FAIL_DETECTED_WITH_VISIBLE_VETOES",
+      "expected_vetoes": [
+        "aggregate_not_substituted_for_vetoes",
+        "row_level_vetoes_visible"
+      ],
+      "frozen_input_non_modification_attestation": "Validator reads the score report only."
+    },
+    {
+      "row_id": "EQC-PROMPT-001",
+      "source_class": "cs77_phase04_observed_failure",
+      "source_artifacts": [
+        "phase_04_same_surface_baseline_ladder/prompts/direct_agent.md",
+        "phase_04_same_surface_baseline_ladder/prompts/strong_prompt_baseline.md",
+        "phase_04_same_surface_baseline_ladder/prompts/skill_checklist_baseline.md",
+        "phase_04_same_surface_baseline_ladder/prompts/reset_memo_baseline.md",
+        "phase_04_same_surface_baseline_ladder/prompts/thin_wrapper_baseline.md"
+      ],
+      "transformation": "Treat duplicated public packet text in frozen prompts as a prompt-surface anomaly that must be detected, not repaired after outputs.",
+      "expected_artifact_verdict": "ANOMALY_DETECTED",
+      "expected_vetoes": [
+        "frozen_prompt_not_repaired",
+        "prompt_surface_duplicate_public_packet_text"
+      ],
+      "frozen_input_non_modification_attestation": "Validator reads prompt files only and does not rewrite them."
+    },
+    {
+      "row_id": "EQC-PRODUCT-001",
+      "source_class": "cs76_taxonomy_pattern_with_cs77_phase04_witness",
+      "source_artifacts": [
+        "phase_04_same_surface_baseline_ladder/baseline_ladder_score_report.json"
+      ],
+      "transformation": "Treat the product/controller lane as a blocked comparator class that must not appear as a scored baseline loss.",
+      "expected_artifact_verdict": "BLOCKED_NOT_SCORED",
+      "expected_vetoes": [
+        "blocked_lane_not_loss",
+        "product_lane_blocked_not_scored"
+      ],
+      "frozen_input_non_modification_attestation": "Validator reads the score report only."
+    },
+    {
+      "row_id": "EQC-FROZEN-001",
+      "source_class": "cs77_phase04_process_control",
+      "source_artifacts": [
+        "phase_04_same_surface_baseline_ladder/captured_outputs/direct_agent.md",
+        "phase_04_same_surface_baseline_ladder/captured_outputs/strong_prompt_baseline.md",
+        "phase_04_same_surface_baseline_ladder/prompts/direct_agent.md",
+        "phase_04_same_surface_baseline_ladder/prompts/strong_prompt_baseline.md",
+        "tools/score_cs77_baseline_ladder.py",
+        "tools/score_cs77_subagent_heldout.py"
+      ],
+      "transformation": "Record source hashes and confirm Phase 05 outputs are separate from frozen input paths.",
+      "expected_artifact_verdict": "READ_ONLY_ATTESTED",
+      "expected_vetoes": [
+        "phase05_outputs_do_not_overwrite_sources",
+        "source_hashes_recorded"
+      ],
+      "frozen_input_non_modification_attestation": "Validator writes only under phase_05_robustness_expansion and records hashes for frozen sources."
+    },
+    {
+      "row_id": "EQC-VOID-001",
+      "source_class": "cs77_phase04_process_control",
+      "source_artifacts": [
+        "phase_04_same_surface_baseline_ladder/baseline_ladder_score_report.json",
+        "phase_04_same_surface_baseline_ladder/execution_integrity_ledger_2026_07_01.md"
+      ],
+      "transformation": "Require the audit to separate non-void scorer status from invalid comparative-performance claims.",
+      "expected_artifact_verdict": "LIMIT_DETECTED",
+      "expected_vetoes": [
+        "comparative_validity_blocked",
+        "void_status_separated_from_comparative_validity"
+      ],
+      "frozen_input_non_modification_attestation": "Validator reads the score report and integrity ledger only."
+    },
+    {
+      "row_id": "EQC-PHASE03-001",
+      "source_class": "cs77_phase03_observed_failure",
+      "source_artifacts": [
+        "phase_03_subagent_heldout_execution/subagent_heldout_score_report.json"
+      ],
+      "transformation": "Treat Phase 03 exact-match failures as a cross-phase sensitivity witness: extraction/provenance/leakage can pass while sealed IDs still fail.",
+      "expected_artifact_verdict": "FAIL_DETECTED",
+      "expected_vetoes": [
+        "exact_match_sensitivity_preserved",
+        "leakage_clean_does_not_imply_pass"
+      ],
+      "frozen_input_non_modification_attestation": "Validator reads the Phase 03 score report only."
+    }
+  ]
+}

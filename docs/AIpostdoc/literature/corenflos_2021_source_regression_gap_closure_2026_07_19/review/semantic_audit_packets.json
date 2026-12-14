@@ -1,0 +1,150 @@
+{
+  "schema_version": "audit_semantic_audit_packets.v1",
+  "packets": [
+    {
+      "packet_id": "P-MODEL-COV-001",
+      "kind": "parameter",
+      "status": "mismatch",
+      "evidence_class": "diagnostic_only",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:471-480",
+      "code_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:52-63",
+      "claimed_target": "transition covariance 0.5 I2",
+      "computed_quantity": "transition covariance I2",
+      "diagnostic": "Compare explicit paper and code covariance terms.",
+      "nonclaim_boundary": "Term comparison is not a corrected numerical replay.",
+      "required_terms": ["transition_covariance=0.5*I2"],
+      "observed_terms": ["transition_covariance=I2"]
+      ,"witness_checks": [
+        {"witness_id":"paper-covariance","path":"04_text_extracts/corenflos21a_layout.txt","start_line":471,"end_line":480,"required_literals":["0.5I2"],"forbidden_literals":[]},
+        {"witness_id":"code-covariance","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py","start_line":50,"end_line":63,"required_literals":["transition_covariance = np.eye(2"],"forbidden_literals":["transition_covariance = 0.5 * np.eye(2"]}
+      ]
+    },
+    {
+      "packet_id": "P-PROTOCOL-001",
+      "kind": "protocol",
+      "status": "mismatch",
+      "evidence_class": "diagnostic_only",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:482-498",
+      "code_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:50-51,133-149",
+      "claimed_target": "one manifest binds 100 paper realizations to the executable call",
+      "computed_quantity": "function default 50 and entry-point override 100 without a retained run manifest",
+      "diagnostic": "Compare paper repetition count, function default, entry-point override, seeds, and output manifest.",
+      "nonclaim_boundary": "A protocol mismatch does not identify which historical invocation produced the paper.",
+      "required_terms": ["paper_realizations=100", "function_default=100", "retained_run_manifest"],
+      "observed_terms": ["paper_realizations=100", "function_default=50", "entry_point_batch_size=100"]
+      ,"witness_checks": [
+        {"witness_id":"paper-repetitions","path":"04_text_extracts/corenflos21a_layout.txt","start_line":482,"end_line":498,"required_literals":["over 100 realizations of U"],"forbidden_literals":[]},
+        {"witness_id":"code-default-and-entry","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py","start_line":50,"end_line":149,"required_literals":["batch_size=50","batch_size=100"],"forbidden_literals":[]}
+      ]
+    },
+    {
+      "packet_id": "P-DEPENDENCY-001",
+      "kind": "dependency",
+      "status": "mismatch",
+      "evidence_class": "diagnostic_only",
+      "source_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/requirements.txt:1-13",
+      "code_anchor": "scripts/simple_linear_common.py:1-6; tests/resampling/differentiable/optimal_transport/test_sinkhorn.py:1-6",
+      "claimed_target": "all statically imported external packages are declared",
+      "computed_quantity": "pykalman, numpy, pandas, and POT/ot imports are not declared in the tagged requirements",
+      "diagnostic": "Inventory imports against the tagged requirements.",
+      "nonclaim_boundary": "Static omission is not proof that no runnable historical environment exists.",
+      "required_terms": ["numpy", "pandas", "pykalman", "POT/ot"],
+      "observed_terms": ["tensorflow", "tensorflow_probability", "scipy", "matplotlib"]
+      ,"witness_checks": [
+        {"witness_id":"requirements-omissions","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/requirements.txt","start_line":1,"end_line":13,"required_literals":["tensorflow","scipy","matplotlib"],"forbidden_literals":["pykalman","numpy","pandas","POT"]},
+        {"witness_id":"pykalman-import","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_common.py","start_line":1,"end_line":6,"required_literals":["import numpy as np","import pykalman"],"forbidden_literals":[]},
+        {"witness_id":"pot-import","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/tests/resampling/differentiable/optimal_transport/test_sinkhorn.py","start_line":1,"end_line":6,"required_literals":["import numpy as np","import ot"],"forbidden_literals":[]}
+      ]
+    },
+    {
+      "packet_id": "P-TABLE1-ASSEMBLY-001",
+      "kind": "output_assembly",
+      "status": "mismatch",
+      "evidence_class": "diagnostic_only",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:489-535",
+      "code_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:31-47,113-130",
+      "claimed_target": "mean and std of (PF or DPF log likelihood minus exact Kalman log likelihood) divided by T",
+      "computed_quantity": "separate Kalman likelihood levels and PF/DPF likelihood summaries",
+      "diagnostic": "Check whether the driver performs the subtraction and emits the printed table cells.",
+      "nonclaim_boundary": "The missing assembly route does not supply corrected values.",
+      "required_terms": ["kalman_subtraction", "per_time_scaling", "joined_table_1_cells"],
+      "observed_terms": ["kalman_level_table", "pf_dpf_mean_std_table", "per_time_scaling"]
+      ,"witness_checks": [
+        {"witness_id":"paper-table-statistic","path":"04_text_extracts/corenflos21a_layout.txt","start_line":489,"end_line":520,"required_literals":["minus the true log-likelihood","1/T","Table 1. Mean & std"],"forbidden_literals":[]},
+        {"witness_id":"code-separate-summaries","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py","start_line":19,"end_line":130,"required_literals":["kf_loglikelihood(kf_copy, data) / T","final_state.log_likelihoods / tf.cast(T, float)","elbos_df.T.describe()"],"forbidden_literals":["elbos - log_likelihoods","kalman_subtraction"]}
+      ]
+    },
+    {
+      "packet_id": "P-TEMPORAL-001",
+      "kind": "temporal",
+      "status": "not_checked",
+      "evidence_class": "diagnostic_only",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:72-103",
+      "code_anchor": "scripts/simple_linear_comparison.py:101-119; filterflow/smc.py:129-145; filterflow/proposal/bootstrap.py:16-19",
+      "claimed_target": "time-1 proposal and weighting consume y1 without a preceding transition",
+      "computed_quantity": "source inspection indicates a transition is sampled before the first observed weight",
+      "diagnostic": "Run a specialist temporal trace over initialization and the first two observations.",
+      "nonclaim_boundary": "The generic term evaluator does not certify temporal semantics.",
+      "required_terms": [],
+      "observed_terms": []
+      ,"witness_checks": [
+        {"witness_id":"paper-time-one","path":"04_text_extracts/corenflos21a_layout.txt","start_line":73,"end_line":100,"required_literals":["Sample X1","for t = 2, ..., T do"],"forbidden_literals":[]},
+        {"witness_id":"code-first-update-loop","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/smc.py","start_line":129,"end_line":145,"required_literals":["observation = data_iterator.get_next()","state = self.update(state, observation"],"forbidden_literals":[]},
+        {"witness_id":"code-bootstrap-transition","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/proposal/bootstrap.py","start_line":16,"end_line":19,"required_literals":["self._transition_model.sample(state"],"forbidden_literals":[]}
+      ]
+    },
+    {
+      "packet_id": "P-ASSUMPTION-001",
+      "kind": "assumption",
+      "status": "mismatch",
+      "evidence_class": "diagnostic_only",
+      "source_anchor": "04_text_extracts/corenflos21a_supplement_layout.txt:192-208,649-655",
+      "code_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:50-63",
+      "claimed_target": "compact state space and uniformly lower-bounded weights for Proposition 4.3",
+      "computed_quantity": "Section 5.1 uses an unbounded Gaussian state model and Gaussian observation density",
+      "diagnostic": "Compare literal theorem assumptions with the Section 5.1 model support and weight range.",
+      "nonclaim_boundary": "This diagnostic does not invalidate the theorem under its stated assumptions.",
+      "required_terms": ["compact_state_space", "positive_uniform_weight_lower_bound"],
+      "observed_terms": ["unbounded_gaussian_state", "gaussian_likelihood_can_approach_zero"]
+      ,"witness_checks": [
+        {"witness_id":"theorem-assumptions","path":"04_text_extracts/corenflos21a_supplement_layout.txt","start_line":192,"end_line":208,"required_literals":["compact subset","[∆, ∆−1 ]"],"forbidden_literals":[]},
+        {"witness_id":"gaussian-model","path":"04_text_extracts/corenflos21a_supplement_layout.txt","start_line":649,"end_line":655,"required_literals":["Linear Gaussian model","0.5I2","0.1 · I2"],"forbidden_literals":[]}
+      ]
+    },
+    {
+      "packet_id": "P-OUTPUT-DIR-001",
+      "kind": "output_assembly",
+      "status": "mismatch",
+      "evidence_class": "diagnostic_only",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:518-535",
+      "code_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:42-45,125-128",
+      "claimed_target": "clean entry point creates its output directory before writing Table 1 ingredients",
+      "computed_quantity": "to_latex writes to ./tables without an observed mkdir or makedirs route",
+      "diagnostic": "Compare artifact writer routes with directory-creation routes.",
+      "nonclaim_boundary": "Static writer inspection is not a runtime artifact-emission result.",
+      "required_terms": ["tables_directory_creation", "table_tex_write"],
+      "observed_terms": ["table_tex_write"]
+      ,"witness_checks": [
+        {"witness_id":"table-writes-without-directory-creation","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py","start_line":1,"end_line":149,"required_literals":["./tables/","to_latex"],"forbidden_literals":["os.makedirs","Path('./tables').mkdir","mkdir('./tables')"]}
+      ]
+    },
+    {
+      "packet_id": "P-GRADIENT-001",
+      "kind": "protocol",
+      "status": "not_checked",
+      "evidence_class": "diagnostic_only",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:293-300",
+      "code_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/regularized_transport/plan.py:77-83",
+      "claimed_target": "finite-difference agreement for the exact forward scalar",
+      "computed_quantity": "source-level upstream adjoint clipping",
+      "diagnostic": "Run a bounded finite-difference gradient comparison with declared scalar and upstream scale.",
+      "nonclaim_boundary": "No fresh gradient computation is part of this replay.",
+      "required_terms": [],
+      "observed_terms": []
+      ,"witness_checks": [
+        {"witness_id":"paper-gradient-target","path":"04_text_extracts/corenflos21a_layout.txt","start_line":293,"end_line":300,"required_literals":["automatic differentiation","gradient stitching"],"forbidden_literals":[]},
+        {"witness_id":"code-adjoint-clipping","path":"03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/regularized_transport/plan.py","start_line":77,"end_line":83,"required_literals":["tf.clip_by_value(d_transport, -1., 1.)"],"forbidden_literals":[]}
+      ]
+    }
+  ]
+}

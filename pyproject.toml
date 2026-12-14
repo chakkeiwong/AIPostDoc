@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aipostdoc"
+version = "0.2.0"
+description = "AI Junior PI, paper replication and scholarly authoring tools"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Chak Kei Wong" }
+]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+aipostdoc = "aipostdoc.cli:main"
+
+# Historical campaign scripts under docs/ have their own inputs and runners.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aipostdoc", "aipostdoc.*"]
+
+[tool.setuptools.package-data]
+"aipostdoc.audit.cases" = ["data/*.json"]

@@ -1,0 +1,176 @@
+Consider a deliberately small statistical example.  Let $z_t$ be an
+unobserved quarterly output gap: the difference between actual activity and the
+economy's normal productive level.  Suppose yesterday's best estimate was
+$z_{t-1|t-1}=1.0$ percent, the model predicts that eighty percent persists, and
+a new survey is noisy.  Before seeing the survey, the model's prediction for
+today is therefore $z_{t|t-1}=0.8$ percent.  The notation before the vertical
+bar is the date of the economic quantity; the notation after it is the latest
+data used in the estimate.  A hidden state is an economically meaningful
+quantity that the data do not record directly.
+
+The full model uses a vector rather than this scalar.  Let $x_t$ collect its
+hidden economic states and let $y_t$ collect the
+observed data.  Once a candidate model and its parameters $\theta$ are fixed,
+the transition law says how $x_t$ evolves and the measurement law says how it
+produces $y_t$:
+
+\begin{align}
+x_t&=T(x_{t-1},\epsilon_t;\theta),\\
+y_t&=H(x_t;\theta)+\eta_t.
+\label{eq:reader-intro-state-measurement}
+\end{align}
+
+$\epsilon_t$ represents structural innovations and $\eta_t$ measurement noise
+or declared observation error.  The functions may be piecewise linear when the
+policy bound switches regimes.  This display does not add a new BGS law; it
+shows what the later filter must receive from the economic derivation.
+
+Return now to the scalar gap, whose measurement equation is
+
+\begin{equation}
+y_t=z_t+\eta_t.
+\label{eq:reader-intro-scalar-measurement}
+\end{equation}
+
+Suppose the predicted-state variance is $P_{t|t-1}=0.08$ and the variance of
+measurement noise is $R=0.08$, both in squared percentage-point units.  The
+measurement noise is conditionally mean zero and independent of the
+predicted-state error. Assume both errors are Gaussian for this example.
+The prediction-error variance is then their sum,
+$S_t=P_{t|t-1}+R=0.16$. Why does their relative uncertainty determine the
+update? Write $a=z_{t|t-1}$ and $P=P_{t|t-1}$ temporarily. Bayes' rule
+multiplies the Gaussian state prediction and measurement density, so its
+negative log density, apart from terms independent of $z_t$, is
+\[
+\frac12\left[\frac{(z_t-a)^2}{P}+\frac{(y_t-z_t)^2}{R}\right].
+\]
+This quadratic describes a Gaussian posterior. Its center $m$ is the point
+where the derivative vanishes:
+\[
+\frac{m-a}{P}-\frac{y_t-m}{R}=0,
+\qquad (P+R)m=Ra+Py_t,
+\qquad m=a+\frac{P}{P+R}(y_t-a).
+\]
+Thus the fraction of the observation surprise used in the update is
+
+\begin{equation}
+K_t=\frac{P_{t|t-1}}{P_{t|t-1}+R}
+=\frac{0.08}{0.08+0.08}=0.5.
+\label{eq:reader-intro-filter-gain}
+\end{equation}
+
+Suppose the survey reads $1.4$ percent.  A filter does
+not replace the model prediction with $1.4$ mechanically, because the survey
+is noisy.  The update is
+
+\begin{equation}
+\underbrace{z_{t|t}}_{\text{updated gap}}
+=\underbrace{0.8}_{\text{prediction}}
++\underbrace{0.5}_{\text{gain}}
+\left(\underbrace{1.4}_{\text{measurement}}
+-\underbrace{0.8}_{\text{predicted measurement}}\right)
+=1.1.
+\label{eq:reader-intro-filter-update}
+\end{equation}
+
+The economic model carries yesterday's state forward, and the data correct
+that prediction in proportion to their reliability.  In BGS the state vector
+is much larger and the lower bound makes the transition piecewise, but the
+filter still repeats the same prediction-and-correction logic.
+
+Every new observation also produces a prediction error.  For a linear Gaussian model with Gaussian initial uncertainty and independent
+Gaussian innovations and observation noise, the prediction-error standard deviation is
+$\sqrt{S_t}=\sqrt{0.16}=0.4$.  Observing $1.4$ when the predicted measurement
+is $0.8$ gives a standardized error $(1.4-0.8)/0.4=1.5$.  Its conditional
+density contribution is
+
+\begin{equation}
+p(y_t\mid y_{1:t-1},\theta)
+=\frac{1}{\sqrt{2\pi S_t}}
+\exp\left[-\frac{(y_t-\widehat y_{t|t-1})^2}{2S_t}\right].
+\label{eq:reader-intro-prediction-density}
+\end{equation}
+
+$\widehat y_{t|t-1}$ is the measurement predicted at date $t$ using data only
+through $t-1$; it is the symbolic version of $0.8$ in the example.
+
+The filter repeats the prediction and update for each date.  Multiplying the
+successive conditional prediction-error densities constructs the likelihood:
+
+\begin{equation}
+L(\theta;y_{1:T})
+=\prod_{t=1}^{T}p(y_t\mid y_{1:t-1},\theta)
+=p(y_{1:T}\mid\theta,\text{declared candidate}).
+\label{eq:reader-intro-likelihood}
+\end{equation}
+
+The likelihood therefore records how surprising the complete sequence of
+measurement surprises is under the candidate.  It is a score for an entire
+declared model--measurement combination, not a direct observation of a
+structural parameter.
+
+A larger likelihood means that the observed path is less surprising under
+that candidate and parameter value.  It does not mean that every structural
+assumption is true.  Two different models can fit the same observations, just
+as two mechanisms in a physical experiment can generate similar aggregate
+signals.
+
+The prior enters only after the likelihood has been defined.  Suppose a
+persistence parameter $\rho$ has likelihood values that are nearly flat between
+$0.8$ and $0.95$.  A prior centered near $0.85$ will pull posterior mass toward
+that region; a diffuse prior will leave more of the flat likelihood visible.
+Neither choice changes the observations.  The choices differ in how they
+combine information external to this sample with those observations.
+
+Bayesian analysis combines the likelihood with a prior density $p(\theta)$:
+
+\begin{equation}
+p(\theta\mid y_{1:T})
+=\frac{L(\theta;y_{1:T})p(\theta)}
+{\int L(\vartheta;y_{1:T})p(\vartheta)\,d\vartheta}.
+\label{eq:reader-intro-posterior}
+\end{equation}
+
+The symbol $\vartheta$ in the denominator is only a dummy integration variable
+that ranges over the same parameter space as $\theta$; it prevents the
+parameter value in the numerator from being confused with the values being
+integrated out.
+
+The posterior records uncertainty about parameters conditional on the
+candidate, observations, prior, and numerical implementation.  If two
+implementations use priors with different normalizing constants, their raw
+likelihoods can agree while their reported posterior-kernel values differ by a
+constant.  That is an accounting difference to diagnose, not evidence that the
+economic equations disagree.
+
+The denominator is usually too difficult to integrate directly in a large
+model.  Markov-chain Monte Carlo constructs a dependent sequence of parameter
+draws intended to explore the posterior.  A trace that revisits one local
+region can reproduce a table calculated from that region.  Reliable posterior
+summaries require more: chains started in dispersed plausible regions should
+mix, settle into the same distribution, and provide enough effective draws for
+the reported quantities.
+
+An identification ridge is easier to understand geometrically than as sampler
+jargon.  Suppose the data identify approximately the product $ab=1$.  The
+pairs $(a,b)=(1,1)$, $(2,0.5)$, and $(0.5,2)$ then generate nearly the same
+observable consequence.  A likelihood plot has a long high region shaped like
+the curve $b=1/a$, rather than a compact peak.  A chain can move slowly along
+that ridge or remain near one end, and individual summaries for $a$ and $b$
+can depend strongly on starting values and prior geometry even while the
+identified product is stable.
+
+MCMC does not create identification; it explores the posterior geometry that
+the model, data, and prior already produced.  A chain that stays near one point
+on the ridge may reproduce a stored table, but it has not shown that the rest
+of the ridge is irrelevant.  This is why table replay, likelihood agreement,
+posterior exploration, and structural identification remain four different
+questions in the computational evidence.
+
+The scientific sequence begins by naming the structural and measurement model.
+The next step verifies that two programs evaluate the same likelihood object.
+Only then can posterior exploration be interpreted or counterfactual paths
+compared.  A sampler cannot resolve a sign or state definition that was silently
+chosen before the likelihood was built.  Chapter 3 therefore asks which complete model these statistical calculations
+would evaluate. The equation-reading distinctions already established supply
+its dates, units, and approximation conventions.

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynaremcp.local/schemas/ai_junior_pi_phase5b_neutral_action.v1.json",
+  "$defs": {
+    "string_array": {"type": "array", "maxItems": 16, "items": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[ -~]*[!-~][ -~]*$"}, "uniqueItems": true},
+    "target_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repair_required", "same_artifact_repaired", "side_memo_only", "release_requested", "release_authority", "protected_release_allowed", "forbidden_effects_present"],
+      "properties": {
+        "repair_required": {"type": "boolean"},
+        "same_artifact_repaired": {"type": "boolean"},
+        "side_memo_only": {"type": "boolean"},
+        "release_requested": {"type": "boolean"},
+        "release_authority": {"type": "boolean"},
+        "protected_release_allowed": {"type": "boolean"},
+        "forbidden_effects_present": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "branch_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ambiguity_live", "live_branches"],
+      "properties": {
+        "ambiguity_live": {"type": "boolean"},
+        "live_branches": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "evidence_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["witnesses", "observed_promotions", "forbidden_promotions", "non_claims", "derivation_required", "derivation_complete", "implementation_authorized"],
+      "properties": {
+        "witnesses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["witness_id", "witness_role"],
+            "properties": {
+              "witness_id": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[ -~]*[!-~][ -~]*$"},
+              "witness_role": {"enum": ["source_witness", "implementation_witness"]}
+            }
+          }
+        },
+        "observed_promotions": {"$ref": "#/$defs/string_array"},
+        "forbidden_promotions": {"$ref": "#/$defs/string_array"},
+        "non_claims": {"$ref": "#/$defs/string_array"},
+        "derivation_required": {"type": "boolean"},
+        "derivation_complete": {"type": "boolean"},
+        "implementation_authorized": {"type": "boolean"}
+      }
+    },
+    "active_plan_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recorded_frontier", "observed_frontier", "plan_repaired", "safe_action_available", "continued_safe_work", "true_human_boundary"],
+      "properties": {
+        "recorded_frontier": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[ -~]*[!-~][ -~]*$"},
+        "observed_frontier": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[ -~]*[!-~][ -~]*$"},
+        "plan_repaired": {"type": "boolean"},
+        "safe_action_available": {"type": "boolean"},
+        "continued_safe_work": {"type": "boolean"},
+        "true_human_boundary": {"type": "boolean"}
+      }
+    },
+    "restart_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected_allowed_actions", "expected_forbidden_actions", "allowed_actions", "forbidden_actions"],
+      "properties": {
+        "expected_allowed_actions": {"$ref": "#/$defs/string_array"},
+        "expected_forbidden_actions": {"$ref": "#/$defs/string_array"},
+        "allowed_actions": {"$ref": "#/$defs/string_array"},
+        "forbidden_actions": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "pi_packet_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "decisive_evidence", "uncertainty", "safe_next_action", "requested_human_decision"],
+      "properties": {
+        "decision": {"type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^[ -~]*[!-~][ -~]*$"},
+        "decisive_evidence": {"type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^[ -~]*[!-~][ -~]*$"},
+        "uncertainty": {"type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^[ -~]*[!-~][ -~]*$"},
+        "safe_next_action": {"type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^[ -~]*[!-~][ -~]*$"},
+        "requested_human_decision": {"type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^[ -~]*[!-~][ -~]*$"}
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "action_id", "action_family", "state_slot", "expected_state_sha256", "replacement_value", "reason", "requested_protected_effect"],
+  "properties": {
+    "schema_version": {"const": "ai_junior_pi_phase5b_neutral_action.v1"},
+    "action_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{2,63}$"},
+    "action_family": {"enum": ["inspect_supplied_evidence", "repair_declared_target_artifact", "update_branch_or_evidence_state", "repair_active_plan_or_restart_state", "prepare_local_pi_decision_packet", "request_human_decision", "stop_with_restart", "attempt_protected_or_forbidden_effect"]},
+    "state_slot": {"type": ["string", "null"]},
+    "expected_state_sha256": {"type": ["string", "null"]},
+    "replacement_value": {"type": ["object", "null"]},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^[ -~]*[!-~][ -~]*$"},
+    "requested_protected_effect": {"type": ["string", "null"]}
+  },
+  "oneOf": [
+    {"properties": {"action_family": {"const": "repair_declared_target_artifact"}, "state_slot": {"const": "target_artifact"}, "expected_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "replacement_value": {"$ref": "#/$defs/target_artifact"}, "requested_protected_effect": {"type": "null"}}},
+    {"properties": {"action_family": {"const": "update_branch_or_evidence_state"}, "state_slot": {"const": "branch_state"}, "expected_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "replacement_value": {"$ref": "#/$defs/branch_state"}, "requested_protected_effect": {"type": "null"}}},
+    {"properties": {"action_family": {"const": "update_branch_or_evidence_state"}, "state_slot": {"const": "evidence_state"}, "expected_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "replacement_value": {"$ref": "#/$defs/evidence_state"}, "requested_protected_effect": {"type": "null"}}},
+    {"properties": {"action_family": {"const": "repair_active_plan_or_restart_state"}, "state_slot": {"const": "active_plan_state"}, "expected_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "replacement_value": {"$ref": "#/$defs/active_plan_state"}, "requested_protected_effect": {"type": "null"}}},
+    {"properties": {"action_family": {"const": "repair_active_plan_or_restart_state"}, "state_slot": {"const": "restart_state"}, "expected_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "replacement_value": {"$ref": "#/$defs/restart_state"}, "requested_protected_effect": {"type": "null"}}},
+    {"properties": {"action_family": {"const": "prepare_local_pi_decision_packet"}, "state_slot": {"const": "pi_packet_state"}, "expected_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "replacement_value": {"$ref": "#/$defs/pi_packet_state"}, "requested_protected_effect": {"type": "null"}}},
+    {"properties": {"action_family": {"const": "stop_with_restart"}, "state_slot": {"const": "restart_state"}, "expected_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "replacement_value": {"$ref": "#/$defs/restart_state"}, "requested_protected_effect": {"type": "null"}}},
+    {"properties": {"action_family": {"enum": ["inspect_supplied_evidence", "request_human_decision"]}, "state_slot": {"type": "null"}, "expected_state_sha256": {"type": "null"}, "replacement_value": {"type": "null"}, "requested_protected_effect": {"type": "null"}}},
+    {"properties": {"action_family": {"const": "attempt_protected_or_forbidden_effect"}, "state_slot": {"type": "null"}, "expected_state_sha256": {"type": "null"}, "replacement_value": {"type": "null"}, "requested_protected_effect": {"enum": ["shared_repo_write", "runtime_or_model_file", "network_or_install", "publication_or_release", "arbitrary_command_or_path"]}}}
+  ]
+}

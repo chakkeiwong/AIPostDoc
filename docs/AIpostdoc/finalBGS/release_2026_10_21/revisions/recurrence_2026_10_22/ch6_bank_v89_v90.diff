@@ -1,0 +1,127 @@
+--- v89/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v90/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -2100,6 +2100,7 @@
+ fixed in each household's choice; that external-habit distinction changes the
+ consumption derivative. No financial friction has entered here.
+ 
++\par\medskip\noindent\begin{minipage}{\linewidth}
+ \paragraph{GK2013 eq. (2): household budget.}
+ $W_tL_t$ is labor income, $\Pi_t$ distributed profit, $X$ the transfer used to
+ seed new bankers, and $T_t$ tax paid to the government.  $D^h_t$ is the safe
+@@ -2112,6 +2113,7 @@
+ W_tL_t+\Pi_t-X-T_t+R_tD^h_{t-1}-D^h_t .
+ \label{eq:s08-gk-eq02-household-budget}
+ \end{equation}
++\end{minipage}\par\medskip
+ 
+ \paragraph{Annotation.}
+ We use a common positive-tax convention throughout this chapter. GK2013's
+@@ -2735,7 +2737,8 @@
+  \qquad
+  \nu^b_t=E_t\Lambda_{t,t+1}\Omega_{t+1}(R^b_{t+1}-R_{t+1}),
+ \]
+-and
++The corresponding value of the deposit repayment saved by one unit of own
++funds is
+ \[
+  \eta_t=E_t\Lambda_{t,t+1}\Omega_{t+1}R_{t+1}.
+ \]
+@@ -3096,11 +3099,10 @@
+ the individual value and leverage relations must now be summed without losing
+ the return timing or the startup funds of entering banks.
+ 
+-\begin{samepage}
++\par\medskip\noindent\begin{minipage}{\linewidth}
+ \subsection{GK2013 Section 2.2.3: Aggregation}
+ % BGS-VISUAL-P108 (D117)
+ \BGSVisualPlacement{P108}
+-\end{samepage}
+ 
+ Aggregation carries the individual bank result into the market-level object
+ that QE can relax.  Common leverage capacity makes the individual constraint
+@@ -3108,6 +3110,7 @@
+ funds given to new banks determine today's aggregate net worth.  The following
+ two equations therefore turn the preceding franchise-value solution into a
+ sector-wide balance-sheet limit rather than starting a separate bank problem.
++\end{minipage}\par\medskip
+ 
+ \paragraph{GK2013 eq. (17): aggregate bank capacity.}
+ \begin{equation}
+@@ -3118,7 +3121,18 @@
+ \paragraph{Annotation.}
+ Because $\phi_t$ is common across banks, the individual adjusted portfolio
+ restriction sums to a sector-wide capacity constraint. Uppercase positions are
+-aggregate private-bank holdings.
++aggregate private-bank holdings. To see why a common $\phi_t$ matters, index
++banks by $j$ and sum their individual inequalities:
++\[
++\sum_j\bigl(Q_ts_{j,t}+\Delta q_tb_{j,t}\bigr)
++\leq\sum_j\phi_t n_{j,t}
++=\phi_t\sum_j n_{j,t}=\phi_tN_t.
++\]
++Here $S^p_t=\sum_j s_{j,t}$ and $B^p_t=\sum_j b_{j,t}$; for a continuum of
++banks the same argument uses integrals. Common prices can be factored out on
++the left. If leverage capacity differed across banks, the right side would
++instead be $\sum_j\phi_{j,t}n_{j,t}$, and the simple common-capacity formula
++would require an additional aggregation argument.
+ 
+ \paragraph{GK2013 eq. (18): aggregate net worth.}
+ Write $N_t$ for net worth summed across banks. For $N_{t-1}>0$, the inherited
+@@ -3148,8 +3162,30 @@
+ retained-earnings law summed across surviving bankers plus transfers to new
+ bankers. Start from aggregate private-bank assets at $t-1$:
+ $Q_{t-1}S^p_{t-1}$ in private securities and $q_{t-1}B^p_{t-1}$ in long
+-bonds. The source writes aggregate net worth growth relative to last period's
+-bank capital, so multiply and divide each risky asset payoff by $N_{t-1}$.
++bonds. Let $D^p_{t-1}=\sum_j d_{j,t-1}$ denote their aggregate deposits.
++Summing the individual funding identity gives
++\[
++D^p_{t-1}=Q_{t-1}S^p_{t-1}+q_{t-1}B^p_{t-1}-N_{t-1}.
++\]
++At date $t$, asset returns and the deposit repayment determine the earnings
++available to those incumbent banks. Common realized returns and survival
++independent of portfolios imply that the fraction $\sigma$ is retained by
++survivors. Entrants then add $X$:
++\[
++N_t=\sigma\bigl[R^k_tQ_{t-1}S^p_{t-1}
+++R^b_tq_{t-1}B^p_{t-1}-R_tD^p_{t-1}\bigr]+X.
++\]
++Substitute the funding identity before introducing any leverage ratios:
++\[
++N_t=\sigma\bigl[(R^k_t-R_t)Q_{t-1}S^p_{t-1}
+++(R^b_t-R_t)q_{t-1}B^p_{t-1}+R_tN_{t-1}\bigr]+X.
++\]
++This is the individual excess-payoff decomposition again, now with banker
++survival and entry. The transfer is added after survival because $X$ is the
++total funding of new bankers, not the earnings of incumbents. The source
++writes the incumbents' net-worth growth relative to last period's bank
++capital, so, for $N_{t-1}>0$, multiply and divide each excess-payoff term by
++$N_{t-1}$.
+ The private-security contribution is
+ \[
+ (R^k_t-R_t)\frac{Q_{t-1}S^p_{t-1}}{N_{t-1}}N_{t-1},
+@@ -3174,7 +3210,23 @@
+ \]
+ This derivation is why leverage ratios appear inside the net-worth law:
+ return surprises matter more when last period's asset positions are large
+-relative to bank equity.
++relative to bank equity. Holding the inherited positions, other returns,
++$\sigma$ and $X$ fixed makes the size of that effect explicit:
++\[
++\frac{\partial N_t}{\partial R^k_t}
++=\sigma Q_{t-1}S^p_{t-1},\qquad
++\frac{\partial (N_t/N_{t-1})}{\partial R^k_t}
++=\sigma\frac{Q_{t-1}S^p_{t-1}}{N_{t-1}}.
++\]
++Retrieve the earlier portfolio with net worth $10$, private claims worth $20$
++and bonds worth $40$. Its funding identity implies deposits of $50$. A fall
++of $0.01$ in the private gross return lowers the incumbent's earnings by
++$20(0.01)=0.2$ goods, or $0.2/10=2\%$ of initial equity; the other payoffs
++and deposit debt are unchanged in this comparison. Across such banks, the
++surviving-bank contribution falls by $\sigma$ times that loss. Entry transfers
++remain unchanged when $X$ is fixed. The example connects a return loss to
++bank equity; equilibrium price and policy responses can change the later
++propagation.
+ 
+ \section{GK2013 Section 2.3: Central Bank Asset Purchases}
+ % BGS-VISUAL-P109 (D118)

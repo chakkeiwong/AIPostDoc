@@ -1,0 +1,1755 @@
+% Generated analytical visual grammar.  Each placement is local to a reader question.
+\tikzset{
+  bgsflow/.style={readernode,text width=2.35cm,font=\scriptsize},
+  bgsemphasis/.style={readeraccent,text width=2.35cm,font=\scriptsize},
+  bgswarn/.style={readerwarning,text width=2.35cm,font=\scriptsize},
+  bgsarrow/.style={->,thick,draw=readerblue},
+  bgsexpect/.style={->,thick,dashed,draw=readergold}
+}
+\newcommand{\BGSVisualQuestion}[1]{\par\medskip\noindent{\bfseries\color{readerblue}#1}\par\smallskip}
+\newcommand{\BGSVisualAfter}[1]{\visualcaption{#1}\par\medskip}
+\newcommand{\BGSVisualRecall}[3]{\par\smallskip\noindent\textcolor{readerblue}{\if\relax\detokenize{#2}\relax\else\ifdefined\bgscompanionflag #2\else\if\relax\detokenize{#1}\relax #2\else\hyperref[vis:#1]{#2}\fi\fi\fi}\ #3\par\smallskip}
+\newcommand{\BGSVisualFlow}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=7mm]
+  \node[bgsflow] (a) {#1}; \node[bgsflow,right=of a] (b) {#2};
+  \node[bgsflow,right=of b] (c) {#3}; \node[bgsemphasis,right=of c] (d) {#4};
+  \draw[bgsarrow] (a)--(b); \draw[bgsarrow] (b)--(c); \draw[bgsarrow] (c)--(d);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualTimeline}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=3.05cm,y=1cm]
+  \draw[bgsarrow] (0,0)--(3.35,0);
+  \draw (0,.12)--(0,-.12); \node[align=center,font=\scriptsize,text width=2.45cm,above=3mm] at (0,0){#1};
+  \draw (1,.12)--(1,-.12); \node[align=center,font=\scriptsize,text width=2.45cm,above=3mm] at (1,0){#2};
+  \draw (2,.12)--(2,-.12); \node[align=center,font=\scriptsize,text width=2.45cm,above=3mm] at (2,0){#3};
+  \draw (3,.12)--(3,-.12); \node[align=center,font=\scriptsize,text width=2.45cm,above=3mm] at (3,0){#4};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualCompare}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=10mm]
+  \node[bgsflow,text width=4.3cm] (a) {#1\\[2pt]\textit{#2}};
+  \node[bgsemphasis,text width=4.3cm,right=18mm of a] (b) {#3\\[2pt]\textit{#4}};
+  \draw[<->,thick,draw=readergold] (a)--(b);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualMatched}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=16mm]
+  \node[bgsflow,text width=4.15cm,align=left] (a) {\textbf{Implementation A}\\[3pt]
+    1. #1\\2. #2\\3. #3\\4. #4};
+  \node[bgsemphasis,text width=4.15cm,align=left,right=of a] (b) {\textbf{Implementation B}\\[3pt]
+    1. #1\\2. #2\\3. #3\\4. #4};
+  \draw[<->,thick,draw=readergold]
+    ([yshift=4mm]a.north east)--node[above,font=\scriptsize]{match row by row}
+    ([yshift=4mm]b.north west);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualTree}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=7mm]
+  \node[bgsemphasis,text width=3.2cm] (r) {#1};
+  \node[bgsflow,below left=10mm and 18mm of r] (a) {#2};
+  \node[bgsflow,below=10mm of r] (b) {#3};
+  \node[bgsflow,below right=10mm and 18mm of r] (c) {#4};
+  \draw[bgsarrow] (r)--(a); \draw[bgsarrow] (r)--(b); \draw[bgsarrow] (r)--(c);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualCycle}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=8mm]
+  \node[bgsflow] (a) {#1}; \node[bgsflow,right=18mm of a] (b) {#2};
+  \node[bgsflow,below=10mm of b] (c) {#3}; \node[bgsemphasis,left=18mm of c] (d) {#4};
+  \draw[bgsarrow] (a)--(b); \draw[bgsarrow] (b)--(c); \draw[bgsarrow] (c)--(d); \draw[bgsarrow] (d)--(a);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualCards}[5]{%
+  \begin{center}\begin{tikzpicture}[node distance=5mm]
+  \node[bgsflow] (a) {#1}; \node[bgsflow,right=of a] (b) {#2};
+  \node[bgsflow,right=of b] (c) {#3}; \node[bgsemphasis,right=of c] (d) {#4};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualLayer}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=7mm]
+  \node[bgsflow,text width=4cm] (a) {#1}; \node[bgsflow,text width=4cm,right=12mm of a] (b) {#2};
+  \node[bgsflow,text width=4cm,below=7mm of a] (c) {#3}; \node[bgsemphasis,text width=4cm,below=7mm of b] (d) {#4};
+  \draw[bgsarrow] (a)--(b); \draw[bgsarrow] (a)--(c); \draw[bgsarrow] (b)--(d); \draw[bgsarrow] (c)--(d);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualRates}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=7mm]
+  \node[bgsflow,text width=4cm] (a) {#1}; \node[bgsflow,text width=4cm,right=12mm of a] (b) {#2};
+  \node[bgsflow,text width=4cm,below=7mm of a] (c) {#3}; \node[bgsemphasis,text width=4cm,below=7mm of b] (d) {#4};
+  \draw[bgsarrow] (a)--(b); \draw[bgsarrow] (a)--(c); \draw[bgsarrow] (b)--(d);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualBalanceSheet}[5]{%
+  \begin{center}\begin{tikzpicture}[node distance=7mm]
+  \node[bgsflow,text width=4cm] (a) {#1}; \node[bgsflow,text width=4cm,right=12mm of a] (b) {#2};
+  \node[bgsflow,text width=4cm,below=7mm of a] (c) {#3}; \node[bgsemphasis,text width=4cm,below=7mm of b] (d) {#4};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5 The upper boxes list the two asset classes;
+  below them are their funding sources and the portfolio constraint.}}
+\newcommand{\BGSVisualGeometry}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(10,0) node[right,font=\scriptsize]{#1};
+  \draw[->,thick] (0,0)--(0,3) node[above,font=\scriptsize,align=center]{#2};
+  \draw[thick,readerblue] (.6,.45).. controls (3,2.5) and (7,.5)..(9.2,2.45);
+  \draw[dashed,readergold,thick] (.8,.8)--(8.8,2.15);
+  \node[readernode,font=\scriptsize] at (3.0,2.45) {#3};
+  \node[readeraccent,font=\scriptsize] at (7.4,.75) {#4};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualBudget}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(9.5,0) node[right,font=\scriptsize]{$C_0$};
+  \draw[->,thick] (0,0)--(0,3.4) node[above,font=\scriptsize]{$C_1$};
+  \draw[thick,readerblue] (0,2.6)--(8,0);
+  \draw[thick,dashed,readergold] (0,3.05)--(9.38,0);
+  \fill[readerblue] (4,1.3) circle (2.2pt);
+  \node[font=\scriptsize,below left] at (4,1.3) {#3};
+  \node[font=\scriptsize,rotate=-18] at (6.5,.75) {#1};
+  \node[font=\scriptsize,rotate=-18] at (6.6,1.2) {#2};
+  \node[align=center,font=\scriptsize] at (5,2.8)
+    {More current income shifts the budget outward.\\At an interior optimum, $dV/dY_0=\lambda_0$.};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5 Schematic consumption coordinates;
+  the multiplier is a utility derivative, not a geometric distance.}}
+\newcommand{\BGSVisualIsoquant}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(10,0) node[right,font=\scriptsize]{#1};
+  \draw[->,thick] (0,0)--(0,3.35) node[above,font=\scriptsize,align=center]{#2};
+  \draw[thick,readerblue,domain=1.3:9,samples=80] plot (\x,{4/\x});
+  \draw[thick,dashed,readergold] (.5,1.875)--(7.8,.05);
+  \fill[readerblue] (4,1) circle (2.2pt);
+  \node[font=\scriptsize,below] at (4,.9) {$(L,K)=(4,1)$};
+  \node[readernode,font=\scriptsize,text width=2.5cm] at (7.6,2.6) {#3: $K=4/L$};
+  \node[readeraccent,font=\scriptsize,text width=2.6cm] at (4.4,2.6) {#4: $K=2-L/4$};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5 The curve and line share
+  value 1 and slope $-1/4$ at $L=4$; the implied relative input price is $w/r_k=1/4$.}}
+\newcommand{\BGSVisualPortfolio}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(10,0) node[right,font=\scriptsize]{#1};
+  \draw[->,thick] (0,0)--(0,3.35) node[above,font=\scriptsize,align=center]{#2};
+  \fill[readerblue!8] (.2,.15)--(.2,3.0)--(8.8,.15)--cycle;
+  \draw[thick,readerblue] (.2,3.0)--(8.8,.15);
+  \fill[readerblue] (3.0,1.0) circle (2.2pt);
+  \node[readernode,font=\scriptsize,text width=2.15cm] at (2.75,1.95) {#3};
+  \fill[readergold] (5.45,1.26) circle (2.4pt);
+  \node[readeraccent,font=\scriptsize,text width=2.25cm] at (7.55,2.45) {#4};
+  \draw[bgsexpect] (6.8,2.1)--(5.55,1.36);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualPosterior}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(10,0); \draw[->,thick] (0,0)--(0,3.35);
+  \begin{scope}[rotate around={13:(5,1.7)}]
+    \draw[readerblue!28,line width=15pt] (5,1.7) ellipse (3.7 and .42);
+    \draw[readerblue,very thick] (5,1.7) ellipse (3.7 and .42);
+    \draw[dashed,readergold,thick] (5,1.7) ellipse (4.35 and .74);
+  \end{scope}
+  \fill[readerblue] (4.25,1.54) circle (2.5pt);
+  \node[readernode,font=\scriptsize,text width=1.9cm] at (2.05,2.65) {#1};
+  \draw[readerblue,thick] (4.25,1.54)--(4.55,1.82)--(4.9,1.58)--(5.2,1.95)--(5.55,1.72);
+  \node[readernode,font=\scriptsize,text width=1.9cm] at (6.0,.65) {#2};
+  \node[readeraccent,font=\scriptsize,text width=2.0cm] at (7.65,2.55) {#3};
+  \node[bgswarn,font=\scriptsize,text width=2.0cm] at (8.25,.75) {#4};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualLinearization}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(10,0) node[right,font=\scriptsize]{$x$};
+  \draw[->,thick] (0,0)--(0,3.7) node[above,font=\scriptsize]{$f(x)$};
+  \draw[thick,readerblue,domain=.8:9,samples=80] plot (\x,{1+.25*(\x-4)+.04*(\x-4)^2});
+  \draw[thick,dashed,readergold] (1,.25)--(9,2.25);
+  \fill[readerblue] (4,1) circle (2.5pt);
+  \node[font=\scriptsize,above left] at (4,1) {#1: $(4,1)$};
+  \node[readernode,font=\scriptsize,text width=2.3cm] at (3.5,3.1) {#2};
+  \node[readeraccent,font=\scriptsize,text width=2.0cm] at (6.25,.8) {#3};
+  \draw[<->,thick] (3.3,.2)--node[above,font=\scriptsize]{neighborhood}(4.7,.2);
+  \node[bgswarn,font=\scriptsize,text width=1.6cm] at (8.8,.65) {#4};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5 Here
+  $f(x)=1+(x-4)/4+0.04(x-4)^2$ and its tangent is $1+(x-4)/4$;
+  they share value and slope at the reference point.}}
+\newcommand{\BGSVisualSearch}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(10,0) node[right,font=\scriptsize]{#1};
+  \draw[->,thick] (0,0)--(0,3.35) node[above,font=\scriptsize,align=center]{#2};
+  \fill[readerblue!8,rounded corners] (1.0,.45) rectangle (5.55,2.8);
+  \draw[readerblue,thick,dashed,rounded corners] (1.0,.45) rectangle (5.55,2.8);
+  \node[readernode,font=\scriptsize,text width=2.25cm] at (3.25,1.65) {#3};
+  \fill[readergold] (7.75,2.25) circle (2.6pt);
+  \node[readeraccent,font=\scriptsize,text width=2.25cm] at (7.65,1.0) {#4};
+  \draw[bgsexpect] (6.75,1.45)--(7.65,2.1);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualCapacity}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(10,0) node[right,font=\scriptsize]{#1};
+  \draw[->,thick] (0,0)--(0,3.35) node[above,font=\scriptsize,align=center]{#4};
+  \draw[thick,readerblue] (.8,.45).. controls (3.0,1.35) and (6.6,2.2)..(9.0,2.48);
+  \draw[thick,dashed,readergold] (.8,.78).. controls (3.0,1.72) and (6.6,2.55)..(9.0,2.82);
+  \node[readernode,font=\scriptsize,text width=2.15cm] at (6.9,1.25) {#2};
+  \node[readeraccent,font=\scriptsize,text width=2.15cm] at (3.25,2.65) {#3};
+  \draw[bgsexpect] (4.7,1.62)--(4.7,1.98);
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualResponse}[5]{%
+  \begin{center}\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  \draw[->,thick] (0,0)--(10,0) node[right,font=\scriptsize]{#1};
+  \draw[->,thick] (0,0)--(0,3.35) node[above,font=\scriptsize,align=center]{#2};
+  \draw[thick,readerblue] (.7,.35).. controls (3.0,1.9) and (6.0,2.75)..(9.1,2.95);
+  \draw[thick,dashed,readergold] (.7,.35).. controls (3.0,.9) and (6.0,1.55)..(9.1,2.05);
+  \node[readernode,font=\scriptsize,text width=2.05cm] at (6.65,2.85) {#3};
+  \node[readeraccent,font=\scriptsize,text width=2.05cm] at (7.05,1.15) {#4};
+  \end{tikzpicture}\end{center}\BGSVisualAfter{#5}}
+\newcommand{\BGSVisualPlacement}[1]{\begin{samepage}\typeout{BGS-VISUAL-RENDER:#1}\phantomsection\label{vis:#1}\ifcsname bgsvisual@#1\endcsname\csname bgsvisual@#1\endcsname\else\PackageError{bgsvisual}{Unknown visual #1}{}\fi\end{samepage}}
+
+% P001 / D001 / economy_cast
+\expandafter\def\csname bgsvisual@P001\endcsname{%
+  \BGSVisualQuestion{How do saving, production, bank finance, and monetary policy fit together?}%
+  \BGSVisualCycle{household}{firm}{bank}{central bank}{Four participants in the
+opening economy. The arrows follow the order in which we introduce their
+decisions; they do not represent transactions or a causal sequence.}%
+}
+
+% P002 / D002 / saving_timeline
+\expandafter\def\csname bgsvisual@P002\endcsname{%
+  \BGSVisualQuestion{What moves between today and tomorrow when the household
+saves?}%
+  \BGSVisualTimeline{income today}{saving}{gross payoff tomorrow}{future consumption}{Two-date saving timeline used in the household example.}%
+}
+
+% P003 / D003 / multiplier_geometry
+\expandafter\def\csname bgsvisual@P003\endcsname{%
+  \BGSVisualQuestion{Why does relaxing a budget constraint by one unit have a
+value?}%
+  \BGSVisualBudget{original budget}{relaxed budget}{old optimum}{value of one more unit}{Budget geometry for the multiplier example.}%
+}
+
+% P004 / D004 / state_payoff_tree
+\expandafter\def\csname bgsvisual@P004\endcsname{%
+  \BGSVisualQuestion{Why can two assets with the same mean payoff have different prices?}%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=10mm]
+  \node[bgsemphasis] (r) {asset bought today};
+  \node[bgsflow,below left=10mm and 8mm of r] (g) {good-state payoff\\lower marginal utility};
+  \node[bgsflow,below right=10mm and 8mm of r] (b) {bad-state payoff\\higher marginal utility};
+  \draw[bgsarrow] (r)--(g); \draw[bgsarrow] (r)--(b);
+  \end{tikzpicture}\end{center}
+  \BGSVisualAfter{There are two future states. The value of each payoff depends
+  on consumption in that same state; state-dependent value is not a third outcome.}%
+}
+
+% P005 / D005 / capital_clock
+\expandafter\def\csname bgsvisual@P005\endcsname{%
+  \BGSVisualQuestion{When does a unit of investment become a productive machine?}%
+  \BGSVisualTimeline{investment at t}{installation}{capital at t+1}{services and payoff}{Investment, installation and the first productive services of capital.}%
+}
+
+% P006 / D006 / isoquant_cost
+\expandafter\def\csname bgsvisual@P006\endcsname{%
+  \BGSVisualQuestion{How do labor and capital services jointly determine the cost of one more unit of output?}%
+  \BGSVisualIsoquant{labor}{capital services}{production target}{least-cost tangent}{Least-cost input geometry for the production example.}%
+}
+
+% P007 / D007 / price_vintages
+\expandafter\def\csname bgsvisual@P007\endcsname{%
+  \BGSVisualQuestion{Why does lower marginal cost affect prices gradually rather than instantly?}%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=8mm]
+  \node[bgsflow] (future) {expected future costs\\and demand};
+  \node[bgsflow,right=of future] (reset) {reset price chosen\\today};
+  \node[bgsemphasis,right=of reset] (index) {current price index\\and inflation};
+  \node[bgsflow,below=of reset] (old) {nonresetters'\\inherited prices};
+  \draw[bgsarrow] (future)--(reset);\draw[bgsarrow] (reset)--(index);
+  \draw[bgsarrow] (old)-|(index);
+  \end{tikzpicture}\end{center}
+  \BGSVisualAfter{Future expectations affect today's reset choice; inherited and reset prices
+  aggregate at the same current date. Arrows show dependence, not passage of time.}%
+}
+
+% P008 / D008 / bank_balance_capacity
+\expandafter\def\csname bgsvisual@P008\endcsname{%
+  \BGSVisualQuestion{What is scarce on a bank balance sheet, and why does asset ownership matter?}%
+  \BGSVisualBalanceSheet{capital claims}{long bonds}{deposits + net worth}{financing capacity}{Bank assets, their funding sources, and the financing constraint.}%
+}
+
+% P009 / D009 / holder_worlds
+\expandafter\def\csname bgsvisual@P009\endcsname{%
+  \BGSVisualQuestion{How does a central-bank purchase change the spread when private bank capacity is scarce?}%
+  \BGSVisualCompare{households absorb}{assets beyond bank capacity}{central-bank purchase}{less private supply}{A purchase reduces the total quantity of assets held privately; equilibrium determines which private holdings fall.}%
+}
+
+% P010 / D010 / circular_flow
+\expandafter\def\csname bgsvisual@P010\endcsname{%
+  \BGSVisualQuestion{How do individually sensible household, firm, bank, and policy choices become one economy?}%
+  \BGSVisualCards{households: labor and saving}{firms: goods and wages}{banks: deposits and assets}{central bank: assets and liabilities}{Linked accounts in general equilibrium: wages paid by firms are household income; deposits are household assets and bank liabilities. All goods and asset markets must clear.}%
+}
+
+% P011 / D011 / quarter_clock
+\expandafter\def\csname bgsvisual@P011\endcsname{%
+  \BGSVisualQuestion{Which quantities are inherited, revealed, chosen, carried forward, and measured within a quarter?}%
+  \BGSVisualTimeline{inherited state}{new information}{current choice}{next state and observation}{Within-quarter timing used to classify model quantities.}%
+}
+
+% P012 / D012 / local_linearization
+\expandafter\def\csname bgsvisual@P012\endcsname{%
+  \BGSVisualQuestion{What does a linear approximation retain and discard?}%
+  \BGSVisualLinearization{steady state}{nonlinear relation}{local tangent}{outside local region}{Nonlinear relation, reference point, and local tangent.}%
+}
+
+% P013 / D013 / future_regime_paths
+\expandafter\def\csname bgsvisual@P013\endcsname{%
+  \BGSVisualQuestion{Why can tomorrow's bound change today's consumption?}%
+  \BGSVisualCompare{future path stays slack}{future path binds}{expected real return}{choice today}{Slack and binding future-path comparison.}%
+}
+
+% P014 / D015 / foundation_composition
+\expandafter\def\csname bgsvisual@P014\endcsname{%
+  \BGSVisualQuestion{Which standard model contributes which part of the explanation?}%
+  \BGSVisualFlow{GK bank friction}{SW macroeconomic propagation}{OBC regime path}{BGS model}{Earlier models supply the bank, macroeconomic, and lower-bound relations combined in BGS.}%
+}
+
+% P015 / D016 / experiment_cards
+\expandafter\def\csname bgsvisual@P015\endcsname{%
+  \BGSVisualQuestion{Which model, data, and numerical result does each experiment examine?}%
+  \BGSVisualCards{model and data}{numerical calculation}{comparison or test}{economic interpretation}{A numerical result is interpreted by specifying the model and data, explaining the calculation, and stating what the comparison tests.}%
+}
+
+% P016 / D017 / equations_to_posterior
+\expandafter\def\csname bgsvisual@P016\endcsname{%
+  \BGSVisualQuestion{How does an economic equation become a likelihood contribution?}%
+  \BGSVisualFlow{economic transition}{measurement}{likelihood}{posterior}{Statistical path from model transition to posterior.}%
+}
+
+% P017 / D019 / equation_roles
+\expandafter\def\csname bgsvisual@P017\endcsname{%
+  \BGSVisualQuestion{How do identities, constraints, and optimality conditions differ?}%
+  \BGSVisualCards{identity}{constraint}{choice condition}{market clearing}{Algebraic appearance does not determine economic role.}%
+}
+
+% P018 / D020 / unit_transform
+\expandafter\def\csname bgsvisual@P018\endcsname{%
+  \BGSVisualQuestion{What transformations are valid for positive levels, zero-baseline levels, rates, and observed ratios?}%
+  \BGSVisualCards{positive level: log change}{zero baseline: level change}{rate: net or gross}{data: scaled observable}{The reference level and units determine whether a log deviation, level deviation, or rate transformation is appropriate.}%
+}
+
+% P019 / D022 / reconstruction_cards
+\expandafter\def\csname bgsvisual@P019\endcsname{%
+  \BGSVisualQuestion{What is the difference among reconstruction, reproduction, and structural validation?}%
+  \BGSVisualCards{reconstruct equations}{reproduce a result}{validate structure}{different conclusions}{Reconstructing equations, recovering numbers, and validating mechanisms require different evidence.}%
+}
+
+% P020 / D024 / candidate_propagation
+\expandafter\def\csname bgsvisual@P020\endcsname{%
+  \BGSVisualQuestion{Why can a change in one equation affect many others?}%
+  \BGSVisualFlow{disputed equation}{relation in levels}{linear equations}{predictions and QE effects}{A change in a payoff or constraint can alter the linearized equations, predicted observations and counterfactual effects.}%
+}
+
+% P021 / D026 / asset_payoff_clock
+\expandafter\def\csname bgsvisual@P021\endcsname{%
+  \BGSVisualQuestion{What is bought at date t and paid at date t+1?}%
+  \BGSVisualTimeline{purchase at t}{rental or coupon}{resale at t+1}{funding repaid}{Return timing must be fixed before optimization.}%
+}
+
+% P022 / D027 / bank_balance_capacity
+\expandafter\def\csname bgsvisual@P022\endcsname{%
+  \BGSVisualQuestion{How are the bank's two asset positions funded and how does diversion restrict them?}%
+  \BGSVisualBalanceSheet{capital claims}{long bonds}{deposits + net worth}{diversion-weighted capacity}{The promise-keeping constraint acts on asset composition, not merely total leverage.}%
+}
+
+% P023 / D028 / portfolio_feasible_set
+\expandafter\def\csname bgsvisual@P023\endcsname{%
+  \BGSVisualQuestion{How do net worth and asset composition locate a portfolio inside or on the capacity boundary?}%
+  \BGSVisualPortfolio{bank-held capital}{bank-held bonds}{slack portfolio}{binding capacity boundary}{The multiplier is zero for slack capacity and can be positive at the boundary; QE shifts the required private portfolio.}%
+}
+
+% P024 / D029 / bond_yield_bridge
+\expandafter\def\csname bgsvisual@P024\endcsname{%
+  \BGSVisualQuestion{How does a required-return wedge change a coupon bond's price and reported yield?}%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=10mm]
+  \node[bgsflow] (cash) {coupon payments};
+  \node[bgsflow,below=10mm of cash] (returns) {required-return path};
+  \node[bgsemphasis,right=18mm of cash,yshift=-9mm] (price) {bond price};
+  \node[bgsflow,right=18mm of price] (yield) {reported yield};
+  \draw[bgsarrow] (cash)--(price);
+  \draw[bgsarrow] (returns)--(price);
+  \draw[bgsarrow] (price)--(yield);
+  \draw[bgsarrow] (cash.north) -- ++(0,6mm) -| (yield.north);
+  \end{tikzpicture}\end{center}
+  \BGSVisualAfter{Given coupon payments and a deterministic path of required returns, discounting determines the bond price. The price and coupon payments then determine the reported yield.}%
+}
+
+% P025 / D030 / three_sign_propagation
+\expandafter\def\csname bgsvisual@P025\endcsname{%
+  \BGSVisualQuestion{If QE lowers the required spread, which decisions transmit the change?}%
+  \BGSVisualTree{lower required return}{capital value and investment}{production cost and prices}{real return and consumption}{These are three margins to derive. Their signs depend on installation costs,
+factor-price responses, price setting, and the expected lower-bound path.}%
+}
+
+% P026 / D031 / fisher_euler_sign
+\expandafter\def\csname bgsvisual@P026\endcsname{%
+  \BGSVisualQuestion{How does a fixed nominal rate and falling expected inflation raise the real return and lower current consumption?}%
+  \BGSVisualCompare{normal: nominal rate adjusts}{bound: nominal rate fixed}{expected inflation falls}{real return rises}{The consumption sign depends on the nominal rate's inability to fall with expected inflation.}%
+}
+
+% P027 / D032 / q_investment_bridge
+\expandafter\def\csname bgsvisual@P027\endcsname{%
+  \BGSVisualQuestion{How does the financial return wedge reach the capital producer's q and investment decision?}%
+  \BGSVisualFlow{required capital return}{installed-capital price q}{installation margin}{investment}{Finance affects installation through q, not by inserting a spread directly into the resource constraint.}%
+}
+
+% P028 / D033 / isoquant_cost
+\expandafter\def\csname bgsvisual@P028\endcsname{%
+  \BGSVisualQuestion{How do additional future services move factor costs, marginal cost, reset prices, and aggregate inflation?}%
+  \BGSVisualIsoquant{labor}{capital services}{production target}{least-cost tangent}{The supply-side inflation effect requires both production technology and nominal rigidity.}%
+}
+
+% P029 / D034 / qe_causal_chain
+\expandafter\def\csname bgsvisual@P029\endcsname{%
+  \BGSVisualQuestion{How can investment rise while inflation and consumption fall without contradiction?}%
+  \BGSVisualFlow{central-bank purchase}{bank spread and q}{investment and costs}{inflation and consumption}{The three signs occur on different margins and dates.}%
+}
+
+% P030 / D035 / three_rates
+\expandafter\def\csname bgsvisual@P030\endcsname{%
+  \BGSVisualQuestion{How does the policy rule determine the actual traded rate, and how is that rate measured in the data?}%
+  \BGSVisualRates{notional policy rate}{actual traded rate}{regime inequalities}{observed rate}{The notional rate determines whether the bound binds; the actual rate enters choices and the observation equation.}%
+}
+
+% P031 / D036 / three_rates
+\expandafter\def\csname bgsvisual@P031\endcsname{%
+  \BGSVisualQuestion{Which rate determines whether the bound binds, and which rate do households and banks face?}%
+  \BGSVisualRates{notional policy rate}{actual traded rate}{regime inequalities}{observed rate}{The notional rule, traded rate, and recorded series require separate definitions.}%
+}
+
+% P032 / D037 / future_regime_paths
+\expandafter\def\csname bgsvisual@P032\endcsname{%
+  \BGSVisualQuestion{What changes when the policy-rate floor is not zero?}%
+  \BGSVisualCompare{Above the floor}{use the policy rule}{At the floor $\bar r$}{fix the actual rate}{The two equations retain the same expected future variable. The binding equation also includes the contribution of the interest-rate floor.}%
+}
+
+% P033 / D038 / guess_solve_verify
+\expandafter\def\csname bgsvisual@P033\endcsname{%
+  \BGSVisualQuestion{How do the scalar regime conditions extend to several economic variables?}%
+  \BGSVisualFlow{household, firm and policy equations}{two regime matrices}{backward conditional rules}{forward sign verification}{The matrices collect the economic equations. Each proposed regime path is solved backward and checked forward.}%
+}
+
+% P034 / D039 / rank_coordinates
+\expandafter\def\csname bgsvisual@P034\endcsname{%
+  \BGSVisualQuestion{how can singularity arise from a bad coordinate partition rather than a nonsensical economy?}%
+  \BGSVisualCompare{dependent coordinates}{rank-revealing rotation}{independent block}{economic validity separate}{rank and economic validity are different questions.}%
+}
+
+% P035 / D040 / substitution_ladder
+\expandafter\def\csname bgsvisual@P035\endcsname{%
+  \BGSVisualQuestion{What happens between one substitution and a general geometric sum, and why does the order matter?}%
+  \BGSVisualFlow{one substitution}{two substitutions}{three substitutions}{general geometric sum}{Repeated substitution produces a matrix power and a sum of dated contributions. The arrows show algebraic steps.}%
+}
+
+% P036 / D041 / substitution_ladder
+\expandafter\def\csname bgsvisual@P036\endcsname{%
+  \BGSVisualQuestion{How do the initial state and repeated forcing determine the later value?}%
+  \BGSVisualFlow{one substitution}{two substitutions}{three substitutions}{general geometric sum}{Each substitution adds another period. The closed form collects those substitutions without adding an assumption.}%
+}
+
+% P037 / D043 / equation_family_map
+\expandafter\def\csname bgsvisual@P037\endcsname{%
+  \BGSVisualQuestion{when two plausible conventions diverge, which economic equation changes first and how does the difference reach the data?}%
+  \BGSVisualFlow{households and firms}{bank valuation}{policy and regimes}{measurement and evidence}{a BGS candidate is specified only when household and firm choices, bank valuation, policy, shocks, market closure, and measurement form one causal system.}%
+}
+
+% P038 / D044 / hidden_state_filter
+\expandafter\def\csname bgsvisual@P038\endcsname{%
+  \BGSVisualQuestion{Why can the econometrician not simply read the model state from the data?}%
+  \BGSVisualCycle{prior state}{predict observation}{forecast error}{update state}{Filtering infers latent states from forecast errors while conditioning each prediction on the candidate regime path.}%
+}
+
+% P039 / D045 / payoff_receiver_map
+\expandafter\def\csname bgsvisual@P039\endcsname{%
+  \BGSVisualQuestion{Which payoffs enter the bank's portfolio decision?}%
+  \BGSVisualCompare{Household saving}{discounts future payoffs}{Firm decisions}{determine asset payoffs}{The bank uses both the discount factor and the asset payoffs to value its portfolio. Neither alone determines the required spread.}%
+}
+
+% P040 / D046 / bank_value_recursion
+\expandafter\def\csname bgsvisual@P040\endcsname{%
+  \BGSVisualQuestion{How does the bank's incentive constraint connect portfolio choice to required returns?}%
+  \BGSVisualCycle{portfolio today}{payoffs tomorrow}{bank net worth}{continuation value}{The bank compares future portfolio payoffs with the funding permitted by its incentive constraint.}%
+}
+
+% P041 / D047 / qe_balance_swap
+\expandafter\def\csname bgsvisual@P041\endcsname{%
+  \BGSVisualQuestion{Why does the identity of the seller matter for a central-bank purchase?}%
+  \BGSVisualCompare{The bank sells}{its asset holdings fall}{The household sells}{bank holdings need not fall}{The same purchase changes ownership without changing total asset supply on impact. At unchanged prices, it reduces the bank's divertible assets only to the extent that the bank sells.}%
+}
+
+% P042 / D048 / equation_family_map
+\expandafter\def\csname bgsvisual@P042\endcsname{%
+  \BGSVisualQuestion{How do the BGS household, firm, bank, and policy equations determine asset purchases and returns?}%
+  \BGSVisualCards{household and firm choices}{bank valuation}{policy and regimes}{measured quantities}{These equations jointly determine choices, prices, and holdings. Measurement equations then connect those quantities to observed series.}%
+}
+
+% P043 / D049 / shock_receivers
+\expandafter\def\csname bgsvisual@P043\endcsname{%
+  \BGSVisualQuestion{Which economic quantity does each shock change first?}%
+  \BGSVisualFlow{named innovation}{shock state}{affected quantity}{economic propagation}{A shock process acquires economic meaning through the equation it enters.}%
+}
+
+% P044 / D050 / closure_map
+\expandafter\def\csname bgsvisual@P044\endcsname{%
+  \BGSVisualQuestion{Which definitions are still needed after BGS appendix equation (C.96)?}%
+  \BGSVisualCards{flexible-price allocation}{asset returns and bank accounts}{measurement equations}{steady-state values}{The printed equations use quantities that these additional relations must define. The steady state and equilibrium allocation must be determined consistently.}%
+}
+
+% P045 / D051 / price_wage_recursions
+\expandafter\def\csname bgsvisual@P045\endcsname{%
+  \BGSVisualQuestion{How do a price and a wage chosen today affect later inflation and labor costs?}%
+  \BGSVisualCompare{Price setters}{some prices remain in force}{Wage setters}{some wages remain in force}{Both decisions affect later periods through staggered adjustment. Their marginal conditions and the gaps being corrected differ.}%
+}
+
+% P046 / D052 / liquidity_loop
+\expandafter\def\csname bgsvisual@P046\endcsname{%
+  \BGSVisualQuestion{How does liquidity funding affect bank value, lending capacity, and the observed balance sheet?}%
+  \BGSVisualCards{liquidity funding}{current and future value}{bank incentive constraint}{GDP-scaled observation}{Liquidity enters the funding, valuation, and incentive equations. The observation equation measures that same funding quantity in different units.}%
+}
+
+% P047 / D053 / financial_row_ladder
+\expandafter\def\csname bgsvisual@P047\endcsname{%
+  \BGSVisualQuestion{How do bank shadow values become aggregate balance sheets, rates, and observables?}%
+  \BGSVisualFlow{asset payoffs}{shadow values}{net worth and spreads}{aggregates and data}{Asset payoffs affect data through shadow values, net worth, aggregates, and measurement equations.}%
+}
+
+% P048 / D054 / candidate_tree
+\expandafter\def\csname bgsvisual@P048\endcsname{%
+  \BGSVisualQuestion{Which model choices remain unresolved, and which expressions are mathematically undefined?}%
+  \BGSVisualCards{bank discounting}{entrant asset holdings}{investment shock scale}{zero-liquidity baseline}{The first three comparisons require consistent definitions across equations. A log deviation from a zero liquidity baseline is undefined; it is not another admissible convention.}%
+}
+
+% P049 / D055 / candidate_tree
+\expandafter\def\csname bgsvisual@P049\endcsname{%
+  \BGSVisualQuestion{Which economic relations differ between the printed equations and their implementation?}%
+  \BGSVisualCards{bank discounting}{new-bank funding}{investment efficiency}{bond returns and liquidity}{Each comparison begins with the economic relation and its units. A different implementation may express the same relation, contain an error, or define a different model.}%
+}
+
+% P050 / D056 / discount_sign
+\expandafter\def\csname bgsvisual@P050\endcsname{%
+  \BGSVisualQuestion{What does the conditional Euler equation establish about bank discounting?}%
+  \BGSVisualCards{contracted deposit return}{expected household valuation}{valuation surprise}{bank continuation value}{The Euler equation fixes expected household valuation. Realized valuation also contains a surprise, while changes in bank continuation value retain the product-rule coefficient. BGS appendix equation (C.75) is compared with that derivation.}%
+}
+
+% P051 / D057 / entrant_base
+\expandafter\def\csname bgsvisual@P051\endcsname{%
+  \BGSVisualQuestion{How does a sale by banks affect the funds supplied to new banks?}%
+  \BGSVisualCards{transfer next period}{bank-held asset base}{mixed code weights}{total-asset alternative}{A sale to the central bank reduces bank holdings while leaving total assets unchanged. It therefore distinguishes the bank-held transfer rule from the other two rules, but not those two from each other. The source rules are BGS appendix equations (C.25) and (C.77).}%
+}
+
+% P052 / D058 / shock_normalization
+\expandafter\def\csname bgsvisual@P052\endcsname{%
+  \BGSVisualQuestion{How does the factor $(1+b_i)$ change installed capital?}%
+  \BGSVisualCompare{published coefficient}{given investment shock}{coefficient without the factor}{same numerical shock}{Holding the shock value fixed, the coefficient in the capital-accumulation equation changes installed capital. Rescaling the shock throughout the model is a separate operation. The published coefficient is in BGS appendix equation~C.59.}%
+}
+
+% P053 / D059 / bond_linearization
+\expandafter\def\csname bgsvisual@P053\endcsname{%
+  \BGSVisualQuestion{Which price is the acquisition cost, and which is the continuation value?}%
+  \BGSVisualCompare{price paid previously}{cost of acquiring the bond}{coupon and resale value}{payoff received today}{The return compares today's coupon and resale value with the earlier acquisition cost. These two dates determine the price signs in the linearization of BGS appendix equation (C.47).}%
+}
+
+% P054 / D060 / unit_transform
+\expandafter\def\csname bgsvisual@P054\endcsname{%
+  \BGSVisualQuestion{How is liquidity measured when its steady-state stock is zero?}%
+  \BGSVisualCards{real liquidity level}{zero reference stock}{nominal value}{share of nominal GDP}{The bank equations use the real liquidity level. The observation equation expresses its nominal value as a share of nominal GDP; the numerator and denominator use the same price level.}%
+}
+
+% P055 / D062 / candidate_tree
+\expandafter\def\csname bgsvisual@P055\endcsname{%
+  \BGSVisualQuestion{Which equations agree with the published model, and which define alternatives?}%
+  \BGSVisualCards{discounting correction}{entrant transfer base}{investment coefficient}{liquidity valuation}{The discounting correction follows from the level equation. The other comparisons require the stated asset base, shock units and liquidity-value equation. They cannot be combined as independent binary choices.}%
+}
+
+% P056 / D063 / experiment_cards
+\expandafter\def\csname bgsvisual@P056\endcsname{%
+  \BGSVisualQuestion{Which question does each numerical comparison answer?}%
+  \BGSVisualCards{agreement between programs}{reproducing saved results}{lower-bound consistency}{posterior exploration}{The first three comparisons concern likelihood evaluation, published calculations and regime inequalities. Posterior exploration is a separate question taken up later.}%
+}
+
+% P057 / D064 / equations_to_posterior
+\expandafter\def\csname bgsvisual@P057\endcsname{%
+  \BGSVisualQuestion{Why can two posterior values differ when their likelihoods nearly agree?}%
+  \BGSVisualCards{likelihood contribution}{prior contribution}{posterior sum}{same data and parameters}{The log posterior kernel adds log likelihood and log prior density. Comparing the components at the same parameter point identifies the source of a numerical discrepancy.}%
+}
+
+% P058 / D065 / author_replay
+\expandafter\def\csname bgsvisual@P058\endcsname{%
+  \BGSVisualQuestion{What is recalculated from the authors' saved results?}%
+  \BGSVisualCards{saved parameter draws}{states and shocks}{shock-removal dates}{counterfactual calculation}{The saved inputs and shock-removal instructions recover the reported policy paths. This reproduction does not independently estimate parameters or establish an exact lower-bound solution.}%
+}
+
+% P059 / D066 / regime_margin
+\expandafter\def\csname bgsvisual@P059\endcsname{%
+  \BGSVisualQuestion{Does the computed notional rate satisfy the condition assigned to each date?}%
+  \BGSVisualCards{supplied regime labels}{computed notional rate}{comparison with the floor}{dates that fail}{A date labelled slack must permit a rate at or above the floor. A date labelled binding must meet the convention specified by the model. The test compares the rate with its assigned condition.}%
+}
+
+% P060 / D067 / liquidity_loop
+\expandafter\def\csname bgsvisual@P060\endcsname{%
+  \BGSVisualQuestion{Which economic relations must agree when liquidity varies?}%
+  \BGSVisualCards{liquidity funding}{bank valuation}{current and future net worth}{observed GDP share}{Liquidity enters these equations with linked units and dates. Adjusting a covariance matrix changes a numerical likelihood calculation; it does not supply or reconcile the economic equations.}%
+}
+
+% P061 / D068 / qe_causal_chain
+\expandafter\def\csname bgsvisual@P061\endcsname{%
+  \BGSVisualQuestion{How does a purchase from banks affect investment and inflation?}%
+  \BGSVisualFlow{central-bank purchase}{bank financing and q}{investment and costs}{inflation and consumption}{The purchase transfers claims from banks to the central bank. Bank funding, asset valuation and production equations determine how that transaction affects the economy.}%
+}
+
+% P062 / D069 / shock_receivers
+\expandafter\def\csname bgsvisual@P062\endcsname{%
+  \BGSVisualQuestion{How much capital does the same normalized innovation add?}%
+  \BGSVisualCompare{BGS shock coefficient}{0.004975 added to capital}{alternative coefficient}{0.0025 added to capital}{Holding the numerical innovation fixed, the two coefficients give different capital contributions. A consistent shock renormalization would also change the innovation and its standard deviation.}%
+}
+
+% P063 / D070 / discount_sign
+\expandafter\def\csname bgsvisual@P063\endcsname{%
+  \BGSVisualQuestion{What does the Euler condition determine, and what does the product rule retain?}%
+  \BGSVisualCompare{household Euler condition}{conditional mean of discounting}{bank discount-factor product}{household and continuation changes}{The Euler condition restricts expected household discounting. The realized bank discount factor also retains unexpected household valuation news and changes in banker continuation value, with their steady multipliers.}%
+}
+
+% P064 / D071 / qe_balance_swap
+\expandafter\def\csname bgsvisual@P064\endcsname{%
+  \BGSVisualQuestion{How does a purchase from banks change the transfer to entrants?}%
+  \BGSVisualCards{bank-held asset base}{historical mixed formula}{total economy-wide assets}{steady entrant wealth}{At fixed prices and total quantities, only the bank-held rule responds to the transfer of assets to the central bank. The historical mixed formula and total-asset rule also differ in their steady weights.}%
+}
+
+% P065 / D072 / bond_linearization
+\expandafter\def\csname bgsvisual@P065\endcsname{%
+  \BGSVisualQuestion{Which price is paid, and which price enters the payoff?}%
+  \BGSVisualCompare{acquisition at t-1}{price paid for the bond}{payoff at t}{coupon plus continuation value}{The holding return compares the payoff with the earlier purchase price. The coupon and continuation value are received at the same payoff date. This level payoff determines the signs in the first-order approximation, BGS appendix equation (C.79).}%
+}
+
+% P066 / D073 / three_rates
+\expandafter\def\csname bgsvisual@P066\endcsname{%
+  \BGSVisualQuestion{How do the notional, traded and observed policy rates differ?}%
+  \BGSVisualRates{notional policy rate}{actual traded rate}{regime inequalities}{observed rate}{The lower bound constrains the traded rate. The observation equation converts that rate into the units of the recorded series.}%
+}
+
+% P067 / D074 / wage_anchor
+\expandafter\def\csname bgsvisual@P067\endcsname{%
+  \BGSVisualQuestion{How does the household marginal rate of substitution determine the wage-setting gap?}%
+  \BGSVisualCards{consumption marginal utility}{marginal labor disutility}{household MRS wage}{wage gap and inflation}{The household wage is the ratio of marginal labor disutility to consumption marginal utility. Its gap from the paid wage enters wage setting.}%
+}
+
+% P068 / D075 / measurement_transform
+\expandafter\def\csname bgsvisual@P068\endcsname{%
+  \BGSVisualQuestion{How do structural levels become growth, annualized rates, spreads, and GDP-scaled QE/liquidity data?}%
+  \BGSVisualCards{growth rates}{annualized rates}{return spreads}{GDP shares}{Each observation equation converts the relevant model quantity into the units of its recorded series before the likelihood is evaluated.}%
+}
+
+% P069 / D076 / equation_family_map
+\expandafter\def\csname bgsvisual@P069\endcsname{%
+  \BGSVisualQuestion{Which equations must jointly complete the model?}%
+  \BGSVisualCards{households and firms}{bank valuation}{policy and regimes}{measurement equations}{Choices, valuations, policy, market clearing and measurement must be specified together. These are complementary parts of the model, not a causal sequence.}%
+}
+
+% P070 / D077 / appendix_cards
+\expandafter\def\csname bgsvisual@P070\endcsname{%
+  \BGSVisualQuestion{What changes across the four appendix models?}%
+  \BGSVisualCards{Appendix I: QE rule}{Appendix J: sample endpoint}{Appendix K: longer sample}{Appendix L: borrowing households}{The endogenous purchase rule, sample definitions and household structure change the model or data being estimated. In the extended-sample calculation, persistence and liquidity remain weakly identified.}%
+}
+
+% P071 / D078 / qe_causal_chain
+\expandafter\def\csname bgsvisual@P071\endcsname{%
+  \BGSVisualQuestion{How do the corrected equations change the interpretation of a purchase?}%
+  \BGSVisualFlow{central-bank purchase}{bank financing and q}{investment and costs}{inflation and consumption}{A purchase from banks affects their asset holdings. Its effects on financing, investment and inflation depend on consistent valuation, capital timing, wages and measurement equations.}%
+}
+
+% P072 / D079 / software_layers
+\expandafter\def\csname bgsvisual@P072\endcsname{%
+  \BGSVisualQuestion{Which steps must work before a model can be evaluated?}%
+  \BGSVisualFlow{load files and libraries}{parse model equations}{compute coefficients}{evaluate model}{Compatibility repairs allow loading and parsing to proceed. The subsequent calculation still requires correctly specified economic equations and statistical assumptions.}%
+}
+
+% P073 / D080 / liquidity_loop
+\expandafter\def\csname bgsvisual@P073\endcsname{%
+  \BGSVisualQuestion{Which pydsge equations must change together when liquidity is active?}%
+  \BGSVisualCards{balance sheet}{incentive constraint}{continuation value}{retained earnings}{Removing liquidity effects requires consistent changes to all of these economic relations; setting one coefficient to zero is insufficient.}%
+}
+
+% P074 / D081 / equations_to_posterior
+\expandafter\def\csname bgsvisual@P074\endcsname{%
+  \BGSVisualQuestion{How do sampler coordinates become economic parameters and probability density?}%
+  \BGSVisualFlow{sampler coordinates}{economic parameters}{likelihood and prior}{sampler density}{The parameter transformation determines where the model is evaluated; its Jacobian converts the density into sampler coordinates. Derived quantities and covariance must use the same parameter point.}%
+}
+
+% P075 / D082 / diagnostic_tree
+\expandafter\def\csname bgsvisual@P075\endcsname{%
+  \BGSVisualQuestion{Which calculation should be checked first when a run fails?}%
+  \BGSVisualTree{observed failure}{access or parsing}{numerical evaluation}{economic model}{A loading failure, an invalid numerical calculation and an incorrectly specified economic relation require different repairs.}%
+}
+
+% P076 / D083 / experiment_cards
+\expandafter\def\csname bgsvisual@P076\endcsname{%
+  \BGSVisualQuestion{How do the model equations and observed data determine the likelihood?}%
+  \BGSVisualCards{state dynamics}{observation equations}{shock distributions}{recorded data}{The likelihood combines these ingredients to assign a probability density to the observed history.}%
+}
+
+% P077 / D084 / experiment_cards
+\expandafter\def\csname bgsvisual@P077\endcsname{%
+  \BGSVisualQuestion{What does each computational comparison tell us?}%
+  \BGSVisualCards{program agreement}{stored-result reproduction}{posterior exploration}{equilibrium conditions}{Agreement between programs, recovery of saved results, exploration of parameter uncertainty and validation of a policy path answer separate questions.}%
+}
+
+% P078 / D085 / equations_to_posterior
+\expandafter\def\csname bgsvisual@P078\endcsname{%
+  \BGSVisualQuestion{How does a state prediction become evidence about parameters?}%
+  \BGSVisualFlow{state prediction}{observation density}{data likelihood}{parameter posterior}{The predictive density integrates uncertainty about the hidden state. Likelihood contributions accumulate over dates; the prior then determines the posterior together with that likelihood.}%
+}
+
+% P079 / D086 / measurement_transform
+\expandafter\def\csname bgsvisual@P079\endcsname{%
+  \BGSVisualQuestion{Which operation converts each key model variable into its observed series?}%
+  \BGSVisualCards{output: difference and trend}{rates: annualize}{stocks: divide by GDP}{spreads: subtract returns}{Each observation requires the transformation appropriate to its quantity. The following equations specify the dates, units and steady-state terms.}%
+}
+
+% P080 / D087 / same_object_stack
+\expandafter\def\csname bgsvisual@P080\endcsname{%
+  \BGSVisualQuestion{What must two implementations hold fixed before their likelihoods are comparable?}%
+  \BGSVisualMatched{equations and timing}{parameters and transforms}{data, measurement, covariance, and priors}{initial state, shocks, and regime path}{Matching variable names is insufficient: both programs must implement the same equations, data and statistical assumptions.}%
+}
+
+% P081 / D088 / residual_decomposition
+\expandafter\def\csname bgsvisual@P081\endcsname{%
+  \BGSVisualQuestion{Why do the posterior log kernels differ when the likelihoods nearly agree?}%
+  \BGSVisualCards{likelihood residual}{prior-density difference}{posterior-kernel residual}{same parameter point}{Most of the local log-kernel difference comes from the prior terms; the tested likelihoods are close.}%
+}
+
+% P082 / D089 / generated_truth
+\expandafter\def\csname bgsvisual@P082\endcsname{%
+  \BGSVisualQuestion{Why did the generated shocks differ from the specification used to evaluate them?}%
+  \BGSVisualCards{intended shock scale}{shock-name lookup}{actual generated scale}{evaluation scale}{A failed name lookup and a scale mismatch caused the initial comparisons to evaluate data generated under different assumptions from those declared.}%
+}
+
+% P083 / D090 / liquidity_loop
+\expandafter\def\csname bgsvisual@P083\endcsname{%
+  \BGSVisualQuestion{Which economic relations must change in a no-liquidity comparison?}%
+  \BGSVisualCards{liquidity quantity}{continuation value}{bank capacity}{retained earnings}{A no-liquidity comparison must specify all these relations and the corresponding measurement equation. Setting one direct coefficient to zero leaves other channels potentially active.}%
+}
+
+% P084 / D091 / author_replay
+\expandafter\def\csname bgsvisual@P084\endcsname{%
+  \BGSVisualQuestion{How are the reported policy paths recovered from the released calculations?}%
+  \BGSVisualCards{saved parameter draws}{states and shocks}{shock-removal instructions}{counterfactual calculation}{The released calculation uses these inputs together to reproduce the reported paths. Solving and testing an independently specified model is a separate comparison.}%
+}
+
+% P085 / D092 / three_sign_propagation
+\expandafter\def\csname bgsvisual@P085\endcsname{%
+  \BGSVisualQuestion{Which stored author calculations yield the headline numbers?}%
+  \BGSVisualCards{saved policy paths}{investment rises}{inflation falls}{consumption falls}{These are the signs recovered from the authors' stored calculations. Their economic interpretation depends on the bank, production and lower-bound mechanisms derived earlier.}%
+}
+
+% P086 / D093 / replay_exactness
+\expandafter\def\csname bgsvisual@P086\endcsname{%
+  \BGSVisualQuestion{Which path does each numerical test evaluate?}%
+  \BGSVisualCompare{author-output replay}{headline recovered}{local B16 paths}{regime test fails}{The author replay and the B16 regime diagnostics concern different model outputs; their verdicts cannot be transferred between paths.}%
+}
+
+% P087 / D094 / object_taxonomy
+\expandafter\def\csname bgsvisual@P087\endcsname{%
+  \BGSVisualQuestion{Which calculations reproduce the tables, figures, and simulated policy effects?}%
+  \BGSVisualCards{printed summary}{stored path}{rendered figure}{structural counterfactual}{Matching a table or figure does not establish that independently solved equations generate its results.}%
+}
+
+% P088 / D095 / appendix_cards
+\expandafter\def\csname bgsvisual@P088\endcsname{%
+  \BGSVisualQuestion{How do the appendix variants change the equations, sample, or posterior calculation?}%
+  \BGSVisualCards{Appendix I: QE rule}{Appendix J: sample endpoint}{Appendix K: longer sample}{Appendix L: borrowers}{The purchase rule, sample dates and household structure change different parts of the model or estimation problem. Each requires corresponding equations and numerical results.}%
+}
+
+% P089 / D096 / evidence_map
+\expandafter\def\csname bgsvisual@P089\endcsname{%
+  \BGSVisualQuestion{Which positive results and which vetoes can coexist?}%
+  \BGSVisualCards{mechanics}{same-model comparison}{replay}{exact regime test}{A negative exactness result does not erase a positive replay or same-model result.}%
+}
+
+% P090 / D098 / bank_balance_capacity
+\expandafter\def\csname bgsvisual@P090\endcsname{%
+  \BGSVisualQuestion{How do bank discounting, new-bank funding and bond returns affect financing capacity?}%
+  \BGSVisualBalanceSheet{capital claims}{long bonds}{deposits + net worth}{diversion-weighted capacity}{Bank discounting, new-bank funding and the long-bond return jointly affect bank capacity. Their first-order source equations are (C.75), (C.77) and (C.79) in the BGS appendix.}%
+}
+
+% P091 / D099 / break_map
+\expandafter\def\csname bgsvisual@P091\endcsname{%
+  \BGSVisualQuestion{How do four apparently separate unit and definition problems connect to the model-data comparison?}%
+  \BGSVisualCards{liquidity levels}{traded interest rate}{household wage}{recorded observations}{Each quantity needs a consistent definition, date and unit before it can enter the economic or measurement equation.}%
+}
+
+% P092 / D100 / equations_to_posterior
+\expandafter\def\csname bgsvisual@P092\endcsname{%
+  \BGSVisualQuestion{At which stage can a numerical result fail without invalidating the economic equations?}%
+  \BGSVisualCards{data generation}{likelihood comparison}{posterior exploration}{equilibrium checks}{Incorrect shock scales, disagreement between programs, incomplete sampling and violated equilibrium conditions require different corrections.}%
+}
+
+% P093 / D101 / amplitude_axis
+\expandafter\def\csname bgsvisual@P093\endcsname{%
+  \BGSVisualQuestion{What part of the shock-amplitude range was actually tested?}%
+  \BGSVisualCompare{tested shock amplitude}{$0.15\sigma_j$}{full shock amplitude}{$1.0\sigma_j$}{The repaired likelihood comparison passed at the smaller amplitude. Earlier attempts at larger amplitudes failed under their recorded conditions. Neither result establishes parameter recovery at the full amplitude for the corrected experiment.}%
+}
+
+% P094 / D102 / failure_cards
+\expandafter\def\csname bgsvisual@P094\endcsname{%
+  \BGSVisualQuestion{Does the failure concern file loading, parameter search, matrix rank, or equilibrium?}%
+  \BGSVisualCards{file loading}{parameter search}{matrix rank}{regime consistency}{Reading a saved file, admitting a parameter value, separating independent equations and checking equilibrium conditions require different tests.}%
+}
+
+% P095 / D103 / search_region
+\expandafter\def\csname bgsvisual@P095\endcsname{%
+  \BGSVisualQuestion{How can a search restriction exclude the candidate it is said to test?}%
+  \BGSVisualSearch{parameter value}{root distance}{stale admissible region}{target candidate outside}{The restriction changed the candidate set, not the model's economic result.}%
+}
+
+% P096 / D104 / matched_inputs
+\expandafter\def\csname bgsvisual@P096\endcsname{%
+  \BGSVisualQuestion{Which path differences can be attributed to initial state or shocks after exact mapping?}%
+  \BGSVisualMatched{equations and timing}{initial state}{dated residual shocks}{regime conditions}{Once initial states and shock units match, their mismatch no longer explains the remaining difference between the computed paths.}%
+}
+
+% P097 / D105 / sampler_spec
+\expandafter\def\csname bgsvisual@P097\endcsname{%
+  \BGSVisualQuestion{How do the stored sampling arrays differ from the procedure described in the appendix?}%
+  \BGSVisualCompare{appendix description}{samples and chains}{saved draws}{steps, walkers, coordinates}{The dimensions differ even though the saved draws reproduce the printed summaries. The text gives the dimensions and the missing explanation.}%
+}
+
+% P098 / D106 / evidence_lineage
+\expandafter\def\csname bgsvisual@P098\endcsname{%
+  \BGSVisualQuestion{Which evidence belongs to which candidate version?}%
+  \BGSVisualCards{model equations}{parameter values}{observed series}{solution rule}{Results from different specifications are comparable only after their economic and statistical differences are stated. A shared file format does not make the models equivalent.}%
+}
+
+% P099 / D108 / stronger_evidence
+\expandafter\def\csname bgsvisual@P099\endcsname{%
+  \BGSVisualQuestion{which new evidence would change each part of the conclusion?}%
+  \BGSVisualFlow{current result}{unsettled inference}{new evidence}{possible revision}{each limitation has a concrete test that could change it.}%
+}
+
+% P100 / D109 / bank_value_recursion
+\expandafter\def\csname bgsvisual@P100\endcsname{%
+  \BGSVisualQuestion{Which link carries the effect back from continuation value to portfolio today?}%
+  \BGSVisualCycle{portfolio today}{payoffs tomorrow}{bank net worth}{continuation value}{Future bank net worth affects today's asset values through the value of continuing as an intermediary.}%
+}
+
+% P101 / D110 / gk_source_ribbon
+\expandafter\def\csname bgsvisual@P101\endcsname{%
+  \BGSVisualQuestion{How does GK connect household saving, bank portfolios, asset purchases, and production?}%
+  \BGSVisualCards{households}{banks}{QE purchases}{production and equilibrium}{The derivation follows the order of GK2013, linking household pricing to bank finance and the rest of the economy.}%
+}
+
+% P102 / D111 / asset_journey
+\expandafter\def\csname bgsvisual@P102\endcsname{%
+  \BGSVisualQuestion{How does one long asset move through the household, bank, central bank, and back to future payoffs?}%
+  \BGSVisualTimeline{asset purchased}{bank finances it}{payoff arrives}{capacity changes}{Holder identity changes price only because valuation and financing differ.}%
+}
+
+% P103 / D112 / first_year_map
+\expandafter\def\csname bgsvisual@P103\endcsname{%
+  \BGSVisualQuestion{How do the household SDF, bank continuation value, incentive constraint, central-bank purchase, direct household arbitrage, and long-bond yield fit together?}%
+  \BGSVisualFlow{save and finance}{buy long assets}{earn excess payoff}{carry net worth forward}{The preceding derivation connects asset pricing to the evolution of bank net worth.}%
+}
+
+% P104 / D113 / household_choice_fan
+\expandafter\def\csname bgsvisual@P104\endcsname{%
+  \BGSVisualQuestion{How does the household budget generate the safe-return and risky-asset pricing margins used by the bank?}%
+  \BGSVisualTree{one household budget}{consumption}{saving and assets}{labor supply}{Household marginal utility supplies the common valuation baseline.}%
+}
+
+% P105 / D114 / bank_value_recursion
+\expandafter\def\csname bgsvisual@P105\endcsname{%
+  \BGSVisualQuestion{How do bank accounting, future net worth, continuation value, diversion, and spreads form one system?}%
+  \BGSVisualCycle{portfolio today}{payoffs tomorrow}{bank net worth}{continuation value}{The bank's values and portfolio conditions follow from its constrained intertemporal choice.}%
+}
+
+% P106 / D115 / bank_value_recursion
+\expandafter\def\csname bgsvisual@P106\endcsname{%
+  \BGSVisualQuestion{How do augmented discounting, the multiplier, asset shadow values, adjusted leverage, and marginal net-worth value follow from the choice?}%
+  \BGSVisualCycle{fund an extra asset}{earn its excess payoff}{value extra net worth}{price scarce capacity}{The compact bank solution connects the portfolio margin to the marginal value of net worth.}%
+}
+
+% P107 / D116 / bad_return_steps
+\expandafter\def\csname bgsvisual@P107\endcsname{%
+  \BGSVisualQuestion{How does a loss on bank assets affect net worth and required spreads?}%
+  \BGSVisualFlow{lower asset payoff}{lower bank net worth}{scarcer bank capacity}{higher required spread}{With inherited positions fixed, losses reduce net worth; the later spread response requires the binding-capacity conditions in the text.}%
+}
+
+% P108 / D117 / entrant_base
+\expandafter\def\csname bgsvisual@P108\endcsname{%
+  \BGSVisualQuestion{How do individual banker balance sheets, survival, entrant transfers, and asset holdings become aggregate bank net worth?}%
+  \begin{center}
+  \begin{tikzpicture}[>=Latex]
+  \node[bgsflow,text width=3.0cm] (earnings)
+    {Surviving banks\\Retained earnings from inherited positions};
+  \node[right=3mm of earnings,font=\large] (plus) {$+$};
+  \node[bgsflow,text width=2.6cm,right=3mm of plus] (entry)
+    {Entering banks\\Household transfer $X$};
+  \node[bgsemphasis,text width=2.5cm,right=12mm of entry] (total)
+    {Aggregate bank net worth\\$N_t$};
+  \draw[bgsarrow] (entry)--(total);
+  \end{tikzpicture}
+  \end{center}
+  \BGSVisualAfter{Surviving banks retain their share of realized earnings; new banks add the transfer $X$. Their sum funds the sector's next portfolio.}%
+}
+
+% P109 / D118 / qe_balance_swap
+\expandafter\def\csname bgsvisual@P109\endcsname{%
+  \BGSVisualQuestion{How does a central-bank purchase change private adjusted capacity through market clearing?}%
+  \BGSVisualCompare{Before the purchase}{bank holds long assets financed partly by deposits}{After the purchase}{central bank holds the purchased assets; selling bank retires deposits}{At fixed prices, the transfer leaves total asset supply and bank equity unchanged while reducing the selling bank\textquotesingle s weighted asset load.}%
+}
+
+% P110 / D119 / household_absorption
+\expandafter\def\csname bgsvisual@P110\endcsname{%
+  \BGSVisualQuestion{When do households undo the bank-capacity effect of QE?}%
+  \BGSVisualCompare{Households readily adjust}{lower spreads induce offsetting household sales}{Household adjustment is costly}{more of the initial bank-capacity relief remains}{A QE price effect requires limits to household arbitrage as well as constrained banks.}%
+}
+
+% P111 / D120 / bond_yield_bridge
+\expandafter\def\csname bgsvisual@P111\endcsname{%
+  \BGSVisualQuestion{How do coupon payments, continuation value, price, one-period return, and yield to maturity differ?}%
+  \BGSVisualFlow{coupon stream}{pricing relation}{bond price today}{constant yield}{The yield summarizes today\textquotesingle s price of all coupons. A one-period holding return also depends on the next resale price.}%
+}
+
+% P112 / D121 / macro_closure
+\expandafter\def\csname bgsvisual@P112\endcsname{%
+  \BGSVisualQuestion{How do capital prices affect production, and how do policy and market clearing affect those prices?}%
+  \BGSVisualCycle{capital price}{production and prices}{policy and resources}{asset clearing}{Investment, production, policy, and market clearing jointly determine the effects of bank financing conditions.}%
+}
+
+% P113 / D122 / factor_payments
+\expandafter\def\csname bgsvisual@P113\endcsname{%
+  \BGSVisualQuestion{How do capital services and labor produce the rental payoff priced by banks?}%
+  \BGSVisualFlow{labor + capital services}{production}{marginal product}{rental payoff}{The capital claim's payoff comes from productive services.}%
+}
+
+% P114 / D123 / capital_clock
+\expandafter\def\csname bgsvisual@P114\endcsname{%
+  \BGSVisualQuestion{How does $Q$ connect the value of capital to current investment?}%
+  \BGSVisualTimeline{investment at t}{installation}{capital at t+1}{services and payoff}{Valuation affects installation before it affects productive services.}%
+}
+
+% P115 / D124 / price_vintages
+\expandafter\def\csname bgsvisual@P115\endcsname{%
+  \BGSVisualQuestion{How do staggered reset prices aggregate into inflation?}%
+  \BGSVisualCompare{Resetters: fraction $1-\gamma$}{choose the common price $P^*_t$}{Nonresetters: fraction $\gamma$}{keep their own previous prices}{The price index combines both groups. Expected future costs affect the price chosen by today\textquotesingle s resetters.}%
+}
+
+% P116 / D125 / source_mapping
+\expandafter\def\csname bgsvisual@P116\endcsname{%
+  \BGSVisualQuestion{Which GK equations and variables carry over to BGS and where do liquidity and the lower bound extend the model?}%
+  \BGSVisualCompare{source equation}{economic role}{BGS equation}{implementation}{BGS extends the inherited constrained-bank mechanism with liquidity and lower-bound policy.}%
+}
+
+% P117 / D126 / macro_carrier
+\expandafter\def\csname bgsvisual@P117\endcsname{%
+  \BGSVisualQuestion{How do financing costs affect investment, inflation, consumption, and the policy rate?}%
+  \BGSVisualFlow{required return and q}{investment and services}{marginal cost and prices}{policy, consumption, data}{SW supplies propagation, not a separate QE mechanism.}%
+}
+
+% P118 / D127 / three_sign_propagation
+\expandafter\def\csname bgsvisual@P118\endcsname{%
+  \BGSVisualQuestion{How does one financial wedge travel through the medium-scale economy?}%
+  \BGSVisualTree{reported BGS QE pattern}{investment rises}{inflation falls}{consumption falls}{These are BGS's reported signs at their respective headline dates. The SW equations supply propagation channels; they do not imply this sign combination for every purchase policy or parameterization.}%
+}
+
+% P119 / D128 / isoquant_cost
+\expandafter\def\csname bgsvisual@P119\endcsname{%
+  \BGSVisualQuestion{Which optimizing or accounting problem creates each later log-linear family?}%
+  \BGSVisualIsoquant{labor}{capital services}{production target}{least-cost tangent}{The linear model is a set of approximated primitive problems, not a formula list.}%
+}
+
+% P120 / D130 / household_choice_fan
+\expandafter\def\csname bgsvisual@P120\endcsname{%
+  \BGSVisualQuestion{Which household margins generate consumption, labor, capital valuation, and bond pricing?}%
+  \BGSVisualTree{one household budget}{consumption}{saving and assets}{labor supply}{The household equations are coordinated by one intertemporal budget, not separate behavioral rules.}%
+}
+
+% P121 / D131 / source_mapping
+\expandafter\def\csname bgsvisual@P121\endcsname{%
+  \BGSVisualQuestion{Which household and firm equations does BGS inherit from Smets--Wouters?}%
+  \BGSVisualCompare{source equation}{economic role}{BGS equation}{implementation}{BGS combines the inherited household and firm equations with banking, asset purchases, liquidity and the lower bound.}%
+}
+
+% P122 / D132 / habit_timeline
+\expandafter\def\csname bgsvisual@P122\endcsname{%
+  \BGSVisualQuestion{Why does current consumption depend on past and expected future consumption, labor, and the real return?}%
+  \BGSVisualCards{past consumption}{expected future consumption}{labor and real-return terms}{current consumption}{The Euler equation combines these influences on today's consumption. Habit carries past consumption into current marginal utility.}%
+}
+
+% P123 / D133 / investment_adjustment
+\expandafter\def\csname bgsvisual@P123\endcsname{%
+  \BGSVisualQuestion{How do q and adjustment costs make investment depend on adjacent dates?}%
+  \BGSVisualCards{lagged investment}{current installation}{expected future investment}{capital value q}{Current investment responds to the value of installed capital and to the adjustment costs created today and tomorrow.}%
+}
+
+% P124 / D134 / capital_clock
+\expandafter\def\csname bgsvisual@P124\endcsname{%
+  \BGSVisualQuestion{Which capital stock is installed, which service is used now, and where does utilization enter?}%
+  \BGSVisualTimeline{investment at t}{installation}{stock at end of t}{services at t+1}{Investment creates capital at the end of the current period. That capital supplies services in the next period.}%
+}
+
+% P125 / D135 / wage_vintages
+\expandafter\def\csname bgsvisual@P125\endcsname{%
+  \BGSVisualQuestion{How do resetting and indexed wage contracts determine aggregate wage inflation?}%
+  \BGSVisualCompare{Contracts reset today}{choose a wage using household labor valuation and expected future demand}{Contracts not reset}{adjust the inherited wage by the indexation rule}{The wage index combines both groups. The gap between the actual wage and household labor valuation governs the incentive to reset.}%
+}
+
+% P126 / D136 / policy_measurement
+\expandafter\def\csname bgsvisual@P126\endcsname{%
+  \BGSVisualQuestion{Which quantities determine the notional policy rate?}%
+  \begin{center}\begin{tikzpicture}[>=Latex]
+  \node[bgsflow,text width=3.4cm] (a) {inflation};
+  \node[bgsflow,text width=3.4cm,below=5mm of a] (b) {output gap and its change};
+  \node[bgsflow,text width=3.4cm,below=5mm of b] (c) {lagged rate and policy shock};
+  \node[bgsemphasis,text width=3.4cm,right=28mm of b] (d) {notional policy rate};
+  \draw[bgsarrow] (a.east)--(d.north west);
+  \draw[bgsarrow] (b.east)--(d.west);
+  \draw[bgsarrow] (c.east)--(d.south west);
+  \end{tikzpicture}\end{center}
+  \BGSVisualAfter{The SW rule combines these terms to determine the desired rate. BGS separately defines the constrained rate and its observed measure.}%
+}
+
+% P127 / D137 / resource_allocation
+\expandafter\def\csname bgsvisual@P127\endcsname{%
+  \BGSVisualQuestion{Where can an extra unit of current output go, and which uses consume resources rather than produce them?}%
+  \BGSVisualCards{consumption}{investment and installation}{government use}{extra utilization costs}{Investment can crowd out current consumption unless current output or other absorption changes.}%
+}
+
+% P128 / D138 / habit_timeline
+\expandafter\def\csname bgsvisual@P128\endcsname{%
+  \BGSVisualQuestion{How does habit-adjusted utility imply the linear consumption equation?}%
+  \BGSVisualFlow{surplus consumption}{marginal utility}{saving condition}{consumption equation}{Substitution into the saving condition gives the lagged, expected, labor, and real-return terms. These arrows show steps in the derivation, not dates.}%
+}
+
+% P129 / D139 / risk_premium_units
+\expandafter\def\csname bgsvisual@P129\endcsname{%
+  \BGSVisualQuestion{Where must the deposit-return wedge use the same units?}%
+  \BGSVisualTree{one deposit-return wedge}{household saving condition}{bank funding cost}{shock scale and priors}{Households and banks face the same deposit return. Changing the wedge\textquotesingle s units also changes the scale of its innovations and priors.}%
+}
+
+% P130 / D140 / q_investment_bridge
+\expandafter\def\csname bgsvisual@P130\endcsname{%
+  \BGSVisualQuestion{How do capital value, investment, productive services, and the capital return affect one another?}%
+  \BGSVisualFlow{q and investment}{installed capital}{capital services}{capital holding return}{The capital return depends on the installation and production dates. BGS appendix equations (C.58)--(C.62) summarize those relations.}%
+}
+
+% P131 / D141 / utilization_valve
+\expandafter\def\csname bgsvisual@P131\endcsname{%
+  \BGSVisualQuestion{How do installed capital and utilization determine productive services and resource costs?}%
+  \begin{center}\begin{tikzpicture}[>=Latex]
+  \node[bgsflow] (a) {inherited capital stock};
+  \node[bgsflow,below=10mm of a] (b) {utilization};
+  \node[bgsemphasis,right=18mm of a] (c) {effective capital services};
+  \node[bgsflow,right=18mm of b] (d) {utilization cost};
+  \draw[bgsarrow] (a)--(c); \draw[bgsarrow] (b)--(c);
+  \draw[bgsarrow] (b)--(d);
+  \end{tikzpicture}\end{center}
+  \BGSVisualAfter{Services are inherited capital multiplied by utilization. Using capital more intensively raises services and resource costs without changing the installed stock.}%
+}
+
+% P132 / D142 / price_vintages
+\expandafter\def\csname bgsvisual@P132\endcsname{%
+  \BGSVisualQuestion{How do resetting and indexed prices produce the hybrid Phillips curve?}%
+  \BGSVisualCompare{Firms resetting today}{choose prices using expected future costs and demand}{Firms not resetting}{index inherited prices to past inflation}{The price index combines both groups. Forward-looking reset choices and lagged indexation account for the two inflation terms.}%
+}
+
+% P133 / D143 / price_vintages
+\expandafter\def\csname bgsvisual@P133\endcsname{%
+  \BGSVisualQuestion{How do resetting and indexed wage contracts determine aggregate wage inflation?}%
+  \BGSVisualCompare{Contracts reset today}{choose a wage using household labor valuation and expected future demand}{Contracts not reset}{adjust the inherited wage by the indexation rule}{The wage index combines both groups. The gap between the actual wage and household labor valuation governs the incentive to reset.}%
+}
+
+% P134 / D144 / three_rates
+\expandafter\def\csname bgsvisual@P134\endcsname{%
+  \BGSVisualQuestion{How do flexible-price output, the output gap, the notional policy rate, the actual constrained rate, and observed series relate?}%
+  \BGSVisualRates{notional policy rate}{actual traded rate}{regime inequalities}{observed rate}{The notional rule, the constrained traded rate, and the observed rate are distinct quantities; the output gap also requires a model-defined flexible allocation.}%
+}
+
+% P135 / D145 / q_investment_bridge
+\expandafter\def\csname bgsvisual@P135\endcsname{%
+  \BGSVisualQuestion{Where exactly do the SW macro equations connect to the GK bank block?}%
+  \BGSVisualFlow{required capital return}{installed-capital price q}{installation margin}{investment}{Holding expectations fixed, a higher required return lowers capital value and investment. In equilibrium, expected production and policy also affect those values.}%
+}
+
+% P136 / D146 / guess_solve_verify
+\expandafter\def\csname bgsvisual@P136\endcsname{%
+  \BGSVisualQuestion{why must a failed inequality check send the solver back to revise the guessed regime path?}%
+  \BGSVisualCycle{guess regime path}{solve equations}{check inequalities}{accept or revise}{OccBin makes the path logic and inequality test explicit before any algebraic compression.}%
+}
+
+% P137 / D147 / regime_path
+\expandafter\def\csname bgsvisual@P137\endcsname{%
+  \BGSVisualQuestion{why does a pointwise max require a path of binding and slack equations in a forward-looking model?}%
+  \BGSVisualTimeline{notional rule}{bound crossed}{actual rate}{regime sequence}{the equilibrium regime path selects binding and slack equation systems; the max only clips the resulting rate.}%
+}
+
+% P138 / D148 / piecewise_rules
+\expandafter\def\csname bgsvisual@P138\endcsname{%
+  \BGSVisualQuestion{How can the same inherited state imply different choices under different future binding dates?}%
+  \BGSVisualCompare{Ordinary continuation}{current choice from its decision rule}{Expected binding episode}{current choice from its conditional rule}{The inherited state can be identical. Different expected binding dates change the intercepts and slopes of the decision rules.}%
+}
+
+% P139 / D149 / guess_solve_verify
+\expandafter\def\csname bgsvisual@P139\endcsname{%
+  \BGSVisualQuestion{How is a proposed sequence of binding dates checked?}%
+  \BGSVisualCycle{guess regime path}{solve equations}{check inequalities}{accept or revise}{A proposed path is consistent only when its notional rate satisfies the assumed inequality at every date.}%
+}
+
+% P140 / D150 / backward_induction
+\expandafter\def\csname bgsvisual@P140\endcsname{%
+  \BGSVisualQuestion{How does a future regime sequence affect the rule for today's choices?}%
+  \BGSVisualFlow{terminal condition}{last-period rule}{substitute backward}{today's choice}{The arrows show the order of calculation: start with the terminal condition and substitute backward toward today.}%
+}
+
+% P141 / D151 / duration_multiples
+\expandafter\def\csname bgsvisual@P141\endcsname{%
+  \BGSVisualQuestion{how does one additional binding period change today's asset price?}%
+  \BGSVisualCards{no binding}{one period}{two periods}{three periods}{duration changes current valuation even when the current state is unchanged.}%
+}
+
+% P142 / D152 / nk_regimes
+\expandafter\def\csname bgsvisual@P142\endcsname{%
+  \BGSVisualQuestion{How do the Euler and Phillips equations interact under normal and binding policy?}%
+  \BGSVisualCompare{normal policy row}{binding policy row}{Euler demand}{Phillips inflation}{The lower bound changes the joint demand-inflation solution, not only the interest-rate equation.}%
+}
+
+% P143 / D153 / matrix_overlay
+\expandafter\def\csname bgsvisual@P143\endcsname{%
+  \BGSVisualQuestion{How are the New Keynesian equations collected into the two-regime matrices?}%
+  \BGSVisualCards{household Euler equation}{price-setting equation}{policy equations}{two-regime matrices}{The matrices collect the household, price-setting and policy equations. They introduce no additional economic mechanism.}%
+}
+
+% P144 / D154 / occbin_bgs
+\expandafter\def\csname bgsvisual@P144\endcsname{%
+  \BGSVisualQuestion{Which equations change when the policy rate reaches its floor, and how is the proposed path checked?}%
+  \BGSVisualLayer{shared equilibrium equations}{actual rate fixed at floor}{notional policy rate}{check dated inequalities}{The proposed path must satisfy the bound in the assumed binding periods and the slack condition on the other dates.}%
+}
+
+% P145 / D155 / state_control
+\expandafter\def\csname bgsvisual@P145\endcsname{%
+  \BGSVisualQuestion{how do the inherited state, current controls, and invertible equation block jointly determine the next state?}%
+  \BGSVisualLayer{inherited state}{current controls}{invertible block}{next state}{the efficient representation preserves the economic regime conditions while reorganizing repeated path algebra.}%
+}
+
+% P146 / D156 / max_system
+\expandafter\def\csname bgsvisual@P146\endcsname{%
+  \BGSVisualQuestion{what are the state, control, forcing, and constraint objects before algebraic compression?}%
+  \BGSVisualLayer{state and controls}{normal equations}{binding equations}{max constraint}{the efficient method starts from the same piecewise economic system.}%
+}
+
+% P147 / D157 / stored_spell_map
+\expandafter\def\csname bgsvisual@P147\endcsname{%
+  \BGSVisualQuestion{How does storing transition rules reduce repeated path calculations?}%
+  \BGSVisualFlow{entry and duration}{precomputed map}{candidate path}{same sign test}{Stored transition rules generate a proposed path; its lower-bound inequalities still need to be checked.}%
+}
+
+% P148 / D158 / state_control
+\expandafter\def\csname bgsvisual@P148\endcsname{%
+  \BGSVisualQuestion{Which quantities are inherited, and which choices adjust today?}%
+  \BGSVisualCompare{Inherited states}{capital and previous net worth}{Current controls}{consumption, prices and policy}{The equations link quantities inherited at the start of the period to current choices and the next state. Solving them also requires sufficient independent restrictions.}%
+}
+
+% P149 / D159 / substitution_ladder
+\expandafter\def\csname bgsvisual@P149\endcsname{%
+  \BGSVisualQuestion{How do the starting date, duration, inherited state, and known forcing determine a proposed path?}%
+  \BGSVisualCards{entry delay l}{duration k}{inherited state}{known forcing}{These are inputs to the conditional solution, not consecutive dates. The terminal condition determines today\textquotesingle s controls for each proposed spell.}%
+}
+
+% P150 / D160 / spell_timeline
+\expandafter\def\csname bgsvisual@P150\endcsname{%
+  \BGSVisualQuestion{What must hold before, during, and after a proposed binding episode?}%
+  \BGSVisualTimeline{slack before}{binding spell}{first slack date}{later slack dates}{The notional rate must lie below the floor during the binding episode and at or above it before and afterward.}%
+}
+
+% P151 / D161 / substitution_ladder
+\expandafter\def\csname bgsvisual@P151\endcsname{%
+  \BGSVisualQuestion{how do entry delay $l$ and duration $k$ become checkable sign conditions in the scalar example?}%
+  \BGSVisualTimeline{one substitution}{two substitutions}{three substitutions}{general geometric sum}{the scalar example applies the matrix representation's same before, during, and after inequalities.}%
+}
+
+% P152 / D162 / rank_coordinates
+\expandafter\def\csname bgsvisual@P152\endcsname{%
+  \BGSVisualQuestion{How does QL decomposition separate independent equations before solving for states and controls?}%
+  \BGSVisualCompare{Original equations}{may contain redundant restrictions}{Transformed equations}{separate independent restrictions}{The transformation preserves the solutions. It cannot supply a missing restriction or make inconsistent equations agree.}%
+}
+
+% P153 / D163 / obc_failure_tree
+\expandafter\def\csname bgsvisual@P153\endcsname{%
+  \BGSVisualQuestion{What can prevent the search from finding a unique consistent binding episode?}%
+  \BGSVisualCards{no consistent spell found}{several consistent spells}{insufficient or inconsistent equations}{wrong rate tested}{These are distinct problems. The equations and inequalities must identify which one occurred before the calculation can be repaired.}%
+}
+
+% P154 / D164 / equation_family_map
+\expandafter\def\csname bgsvisual@P154\endcsname{%
+  \BGSVisualQuestion{Which BGS equations jointly determine purchases, returns, and the observed data?}%
+  \BGSVisualCards{households and firms}{bank valuation}{policy and regimes}{measured quantities}{Household, firm, bank, and policy equations jointly determine equilibrium. Measurement equations express those quantities in the units recorded by the data.}%
+}
+
+% P155 / D165 / method_to_likelihood
+\expandafter\def\csname bgsvisual@P155\endcsname{%
+  \BGSVisualQuestion{How does the solution method connect the BGS model to observed data?}%
+  \BGSVisualFlow{candidate equations}{regime transition}{filter}{likelihood}{The OBC solution supplies the transition used in statistical evaluation; it is not itself empirical evidence.}%
+}
+
+% P156 / D166 / hidden_state_filter
+\expandafter\def\csname bgsvisual@P156\endcsname{%
+  \BGSVisualQuestion{How does the forecast error turn a prior state prediction into an updated state estimate?}%
+  \BGSVisualCycle{prior state}{predict observation}{forecast error}{update state}{Observed data do not reveal the latent BGS state or the lower-bound spell directly.}%
+}
+
+% P157 / D167 / three_rates
+\expandafter\def\csname bgsvisual@P157\endcsname{%
+  \BGSVisualQuestion{Which BGS rate and inequality decide each date of the spell?}%
+  \BGSVisualRates{notional BGS rate}{actual BGS rate}{binding/slack margin}{observed federal funds rate}{Spell consistency is checked against the notional-rate inequality, while private agents transact at the actual constrained rate.}%
+}
+
+% P158 / D168 / qe_causal_chain
+\expandafter\def\csname bgsvisual@P158\endcsname{%
+  \BGSVisualQuestion{How do purchases at the lower bound affect private financing and spending?}%
+  \BGSVisualFlow{central-bank purchases}{bank spread and q}{investment and costs}{inflation and consumption}{The example follows changes in asset ownership through bank financing, investment, production costs, and household consumption. These relations describe transmission within a jointly determined equilibrium.}%
+}
+
+% P159 / D169 / experiment_cards
+\expandafter\def\csname bgsvisual@P159\endcsname{%
+  \BGSVisualQuestion{What does each of the three diagnostics test?}%
+  \BGSVisualCards{actual deposit return}{observed policy rate}{purchase-unit conversion}{consistency across equations}{The diagnostics separately test the rate used in private contracts, the rate measured by the data, and the conversion of purchases into asset quantities. Passing them does not establish consistency of the full model.}%
+}
+
+% P160 / D170 / foundation_composition
+\expandafter\def\csname bgsvisual@P160\endcsname{%
+  \BGSVisualQuestion{Which earlier models supply the household, firm, and bank mechanisms used by BGS?}%
+  \BGSVisualCards{Smets--Wouters households and firms}{Gertler--Karadi banks}{lower-bound policy rate}{purchases and liquidity}{BGS combines these economic relations in one model. The boxes identify their different roles, not successive dates or causal stages.}%
+}
+
+% P161 / D171 / source_order_ribbon
+\expandafter\def\csname bgsvisual@P161\endcsname{%
+  \BGSVisualQuestion{Which household and firm conditions supply the prices and payoffs used by banks?}%
+  \BGSVisualCards{household valuation}{firm production}{price and wage setting}{asset payoffs}{The BGS appendix groups household equations (C.1)--(C.6), firm equations (C.7)--(C.14), and price and wage equations (C.15)--(C.21). This is an order of exposition; these decisions are jointly determined in equilibrium.}%
+}
+
+% P162 / D172 / household_composition
+\expandafter\def\csname bgsvisual@P162\endcsname{%
+  \BGSVisualQuestion{Why do workers and bankers within a household share one consumption valuation?}%
+  \BGSVisualFlow{workers and bankers}{shared consumption}{marginal utility}{asset pricing}{Insurance within each household gives its members a common consumption stream despite their different occupations.}%
+}
+
+% P163 / D173 / budget_flow
+\expandafter\def\csname bgsvisual@P163\endcsname{%
+  \BGSVisualQuestion{Which uses and sources of funds share the household budget multiplier?}%
+  \BGSVisualFlow{income and payoffs}{one budget constraint}{shadow value}{asset choices}{All household asset first-order conditions arise from one resource constraint.}%
+}
+
+% P164 / D174 / wage_anchor
+\expandafter\def\csname bgsvisual@P164\endcsname{%
+  \BGSVisualQuestion{How do consumption marginal utility and labor disutility define the efficient wage?}%
+  \BGSVisualCards{consumption marginal utility}{marginal labor disutility}{efficient wage}{wage gap and inflation}{The efficient wage is the ratio of marginal labor disutility to consumption marginal utility. Its difference from the actual wage enters wage setting.}%
+}
+
+% P165 / D175 / holdings_response
+\expandafter\def\csname bgsvisual@P165\endcsname{%
+  \BGSVisualQuestion{How does household portfolio-cost curvature limit substitution away from bank intermediation?}%
+  \BGSVisualResponse{expected spread}{household holdings}{low curvature}{high curvature}{Direct household arbitrage governs how much QE can move bank-held assets and spreads.}%
+}
+
+% P166 / D176 / capital_clock
+\expandafter\def\csname bgsvisual@P166\endcsname{%
+  \BGSVisualQuestion{Where does the capital payoff priced by households and banks come from?}%
+  \BGSVisualTimeline{investment at t}{installation}{capital at t+1}{services and payoff}{Capital installed at the end of one period supplies rental income and resale value in the next.}%
+}
+
+% P167 / D177 / q_investment_bridge
+\expandafter\def\csname bgsvisual@P167\endcsname{%
+  \BGSVisualQuestion{How does $q$ translate into current installation and next-period stock under adjustment costs?}%
+  \BGSVisualFlow{required capital return}{installed-capital price q}{installation margin}{investment}{Adjustment costs make investment dynamic and separate it from current services.}%
+}
+
+% P168 / D178 / price_vintages
+\expandafter\def\csname bgsvisual@P168\endcsname{%
+  \BGSVisualQuestion{How do unchanged and newly chosen prices determine current inflation?}%
+  \BGSVisualCards{previously chosen prices}{indexation}{new reset prices}{aggregate inflation}{Firms that can reset weigh current and expected future costs. Current inflation reflects their new prices together with the indexed prices of firms that cannot reset.}%
+}
+
+% P169 / D179 / wage_vintages
+\expandafter\def\csname bgsvisual@P169\endcsname{%
+  \BGSVisualQuestion{How does the household's valuation of work enter staggered wage setting?}%
+  \BGSVisualCards{household efficient wage}{indexed existing wages}{new reset wages}{aggregate wage inflation}{The household efficient wage measures the opportunity cost of work. Unions choose reset wages with that cost in mind; new and indexed existing wages determine the aggregate wage.}%
+}
+
+% P170 / D180 / payoff_receiver_map
+\expandafter\def\csname bgsvisual@P170\endcsname{%
+  \BGSVisualQuestion{How do the first 21 household and firm equations determine bank payoffs?}%
+  \BGSVisualCards{household discount factor}{firm asset payoffs}{bank portfolio choices}{spreads and quantities}{The bank uses household discounting to value the payoffs generated by firms. Both enter its portfolio conditions, together with funding costs and the incentive constraint.}%
+}
+
+% P171 / D181 / bank_balance_capacity
+\expandafter\def\csname bgsvisual@P171\endcsname{%
+  \BGSVisualQuestion{How do capital, bonds, liquidity, and net worth enter the bank incentive constraint?}%
+  \BGSVisualCards{capital and bond holdings}{asset diversion fractions}{net worth}{liquidity funding}{Asset diversion limits deposit funding. Net worth and central-bank liquidity help finance the portfolio; liquidity also reduces the diversion payoff under the BGS assumption. A zero steady liquidity stock requires level deviations.}%
+}
+
+% P172 / D182 / liquidity_loop
+\expandafter\def\csname bgsvisual@P172\endcsname{%
+  \BGSVisualQuestion{How do current funding savings and future liquidity determine the value of a central-bank loan?}%
+  \BGSVisualCards{funding cost saving}{incentive relief}{persistent liquidity}{continuation value}{Liquidity saves deposit funding costs and relaxes the incentive constraint. When it persists, it also affects future bank value. The derivation separates these contributions.}%
+}
+
+% P173 / D183 / capacity_surface
+\expandafter\def\csname bgsvisual@P173\endcsname{%
+  \BGSVisualQuestion{How do portfolio composition and liquidity affect the assets a bank can finance?}%
+  \BGSVisualCapacity{bank net worth}{asset mix}{liquidity}{carrying capacity}{The incentive constraint makes feasible leverage depend on asset composition, net worth, and liquidity.}%
+}
+
+% P174 / D184 / policy_measurement
+\expandafter\def\csname bgsvisual@P174\endcsname{%
+  \BGSVisualQuestion{How do the notional rule, actual rate, QE positions, liquidity, fiscal accounting, clearing, and observables connect?}%
+  \BGSVisualFlow{flexible allocation}{notional policy rule}{actual constrained rate}{observed series}{The policy rule, market-clearing conditions, and measurement equations must use consistent quantities and units.}%
+}
+
+% P175 / D185 / fiscal_clearing
+\expandafter\def\csname bgsvisual@P175\endcsname{%
+  \BGSVisualQuestion{How do government payments, goods use, and asset holdings fit together?}%
+  \BGSVisualCards{government budget}{resource use}{asset-market clearing}{GDP-scaled purchases}{The budget accounts for financing; the resource constraint accounts for goods use. Asset clearing divides claims among their holders, and measurement converts purchases into GDP shares.}%
+}
+
+% P176 / D186 / three_sign_propagation
+\expandafter\def\csname bgsvisual@P176\endcsname{%
+  \BGSVisualQuestion{Which household and firm decisions transmit changes in financing conditions?}%
+  \BGSVisualCards{household saving and portfolios}{capital accumulation}{price and wage setting}{aggregate responses}{BGS appendix equations (C.52)--(C.68) jointly determine consumption, investment, costs, prices, and wages. Financing conditions enter both household valuation and firm decisions.}%
+}
+
+% P177 / D187 / entrant_base
+\expandafter\def\csname bgsvisual@P177\endcsname{%
+  \BGSVisualQuestion{How do asset payoffs affect bank capacity and next-period net worth?}%
+  \BGSVisualFlow{asset payoffs}{shadow values and multiplier}{asset capacity}{surviving and entrant wealth}{The first-order banking relations, BGS appendix equations (C.69)--(C.77), connect valuation to quantities and next-period net worth.}%
+}
+
+% P178 / D188 / financial_row_ladder
+\expandafter\def\csname bgsvisual@P178\endcsname{%
+  \BGSVisualQuestion{Which scale applies to log asset quantities, value-normalized shadow values, and absolute liquidity?}%
+  \BGSVisualFlow{asset payoffs}{shadow values}{net worth and spreads}{aggregates and data}{One block uses three local representations that cannot be silently interchanged.}%
+}
+
+% P179 / D189 / discount_sign
+\expandafter\def\csname bgsvisual@P179\endcsname{%
+  \BGSVisualQuestion{Where do discount-factor and entrant-funding differences first affect banks?}%
+  \BGSVisualCards{discount factor}{asset shadow values}{entrant funding rule}{new-bank net worth}{A discount-factor change first affects asset valuation; an entrant-funding change directly affects new-bank net worth. Their effects meet in aggregate net worth and the bank capacity constraint.}%
+}
+
+% P180 / D190 / financial_row_ladder
+\expandafter\def\csname bgsvisual@P180\endcsname{%
+  \BGSVisualQuestion{How do fiscal budget, bond return, policy rate, liquidity, purchase residuals, and observables follow after the bank block?}%
+  \BGSVisualFlow{asset payoffs}{shadow values}{net worth and spreads}{aggregates and data}{These rows carry bank and policy objects into accounting and data.}%
+}
+
+% P181 / D191 / shock_receivers
+\expandafter\def\csname bgsvisual@P181\endcsname{%
+  \BGSVisualQuestion{Which disturbances are exogenous shocks, which are policy-tool states, and which economic receivers do they move?}%
+  \BGSVisualFlow{macro disturbances}{investment and markups}{capital divertibility}{purchases and liquidity}{C.86--C.96 state the disturbance laws and their economic receivers.}%
+}
+
+% P182 / D192 / shock_receivers
+\expandafter\def\csname bgsvisual@P182\endcsname{%
+  \BGSVisualQuestion{What is the minimal state history implied by AR(1), ARMA, and AR(2) rows?}%
+  \BGSVisualFlow{named innovation}{shock state}{affected quantity}{economic propagation}{Different process orders require different inherited information.}%
+}
+
+% P183 / D193 / shock_receivers
+\expandafter\def\csname bgsvisual@P183\endcsname{%
+  \BGSVisualQuestion{How do innovations propagate through AR(1), ARMA, capital-divertibility, purchase, and liquidity processes?}%
+  \BGSVisualFlow{innovation}{AR or ARMA state}{lagged state memory}{equilibrium receiver}{Persistence and moving-average memory have distinct mechanics.}%
+}
+
+% P184 / D194 / closure_map
+\expandafter\def\csname bgsvisual@P184\endcsname{%
+  \BGSVisualQuestion{Which additional equations complete the historical system after C.96?}%
+  \BGSVisualFlow{flexible allocation}{output gap and spreads}{measurement equations}{steady-state coefficients}{The historical YAML adds these equation families beyond the printed appendix.}%
+}
+
+% P185 / D195 / endogenous_qe
+\expandafter\def\csname bgsvisual@P185\endcsname{%
+  \BGSVisualQuestion{How does endogenous QE respond to economic states rather than arrive as an exogenous purchase shock?}%
+  \BGSVisualCycle{economic state}{QE rule}{asset holdings}{bank capacity}{When purchases respond to economic conditions, their effects must be evaluated with that response included.}%
+}
+
+% P186 / D196 / candidate_tree
+\expandafter\def\csname bgsvisual@P186\endcsname{%
+  \BGSVisualQuestion{Which alternatives branch from the candidate economy, and where do their consequences separate?}%
+  \BGSVisualTree{candidate economy}{SDF consistency}{entrant base}{shock scale}{Each proposed interpretation must be propagated through the full model before it is a coherent alternative.}%
+}
+
+% P187 / D197 / candidate_construction
+\expandafter\def\csname bgsvisual@P187\endcsname{%
+  \BGSVisualQuestion{How is a branch propagated from source interpretation to a complete candidate?}%
+  \BGSVisualTree{source ambiguity}{complete reading A}{complete reading B}{downstream receivers}{A candidate is a coherent propagated interpretation, not a patched equation.}%
+}
+
+% P188 / D198 / candidate_tree
+\expandafter\def\csname bgsvisual@P188\endcsname{%
+  \BGSVisualQuestion{What choices generate the live candidates?}%
+  \BGSVisualTree{candidate economy}{discount relation}{entrant base}{shock scale}{Each proposed combination needs a coherent derivation.}%
+}
+
+% P189 / D199 / notation_harmonization
+\expandafter\def\csname bgsvisual@P189\endcsname{%
+  \BGSVisualQuestion{How can source, local, YAML, and Dynare notation describe the same economic quantities?}%
+  \BGSVisualCompare{source notation}{local notation}{same economic quantity}{declared conversion}{Equivalent notation must preserve the quantity, date and units; renaming a symbol cannot resolve a disputed equation.}%
+}
+
+% P190 / D200 / foundation_composition
+\expandafter\def\csname bgsvisual@P190\endcsname{%
+  \BGSVisualQuestion{Which additions distinguish BGS from the earlier models?}%
+  \BGSVisualCards{liquidity funding}{changing asset divertibility}{separate purchase policies}{observed policy quantities}{BGS adds these relations to the earlier household, firm and bank models. The lower-bound solution and the observation equations must use the resulting economic specification consistently.}%
+}
+
+% P191 / D201 / entrant_base
+\expandafter\def\csname bgsvisual@P191\endcsname{%
+  \BGSVisualQuestion{How does each ambiguity alter a different economic mechanism?}%
+  \BGSVisualCompare{bank-held asset base}{economy-wide base}{same holder swap}{different persistence}{Source differences matter because they change named economic receivers.}%
+}
+
+% P192 / D202 / capital_clock
+\expandafter\def\csname bgsvisual@P192\endcsname{%
+  \BGSVisualQuestion{What must remain consistent across each candidate?}%
+  \BGSVisualTimeline{investment at t}{installation}{capital at t+1}{services and payoff}{A candidate survives only if its branch choice propagates through all receivers.}%
+}
+
+% P193 / D203 / evidence_map
+\expandafter\def\csname bgsvisual@P193\endcsname{%
+  \BGSVisualQuestion{Which kinds of evidence do the computations distinguish?}%
+  \BGSVisualCards{mechanics}{same-model comparison}{replay}{exact regime test}{Derivation, software consistency, reproduction of stored author results, and exact structural validation supply different evidence.}%
+}
+
+% P194 / D204 / experiment_cards
+\expandafter\def\csname bgsvisual@P194\endcsname{%
+  \BGSVisualQuestion{What is held fixed when we compare programs, reproduce saved results, or test a lower-bound path?}%
+  \BGSVisualCards{same model and data}{same saved draws}{same proposed path}{different comparisons}{The comparisons test implementation agreement, numerical reproduction, and satisfaction of equilibrium conditions, respectively.}%
+}
+
+% P195 / D205 / equations_to_posterior
+\expandafter\def\csname bgsvisual@P195\endcsname{%
+  \BGSVisualQuestion{What additional evidence would support a stronger conclusion?}%
+  \BGSVisualCards{complete equations}{matched implementations}{posterior exploration}{verified policy paths}{A successful software comparison leaves model completeness, posterior exploration and counterfactual verification as separate questions.}%
+}
+
+% P196 / D206 / equations_to_posterior
+\expandafter\def\csname bgsvisual@P196\endcsname{%
+  \BGSVisualQuestion{What must match when comparing likelihood, posterior, and counterfactual outputs across software?}%
+  \BGSVisualFlow{economic transition}{measurement}{likelihood}{posterior}{Agreement at one layer does not imply agreement at the next.}%
+}
+
+% P197 / D207 / shared_evaluator
+\expandafter\def\csname bgsvisual@P197\endcsname{%
+  \BGSVisualQuestion{Which inputs enter both programs, and how far apart are their likelihoods?}%
+  \BGSVisualCompare{pydsge}{likelihood and prior}{Dynare}{likelihood and prior}{Both programs use the same restricted model, data and parameter vector. Separating likelihood from prior terms explains their log-kernel difference.}%
+}
+
+% P198 / D208 / author_replay
+\expandafter\def\csname bgsvisual@P198\endcsname{%
+  \BGSVisualQuestion{What is replayed from the public package?}%
+  \BGSVisualFlow{saved paired paths}{difference at each date}{average across draws}{extremum over time}{Reapplying the reported summary calculation recovers the headline quantities; it does not independently estimate the model or verify the lower-bound path.}%
+}
+
+% P199 / D209 / regime_margin
+\expandafter\def\csname bgsvisual@P199\endcsname{%
+  \BGSVisualQuestion{Where do the local B16 paths violate their regime inequalities?}%
+  \BGSVisualTimeline{restricted local model}{author shock masks}{inequality margin}{violated dates}{The tested paths from the restricted local reconstruction, historically labeled B16, fail the exact lower-bound regime conditions. This diagnostic does not evaluate the stored author draws used in the separate counterfactual replay (local record D140).}%
+}
+
+% P200 / D210 / replay_exactness
+\expandafter\def\csname bgsvisual@P200\endcsname{%
+  \BGSVisualQuestion{How can two approximation methods agree while both fail the structural regime test?}%
+  \BGSVisualCompare{stored-path replay}{approximate solver agreement}{exact inequality test}{different verdicts}{Mutual agreement is not exactness when both condition on the same inconsistent mask or approximation.}%
+}
+
+% P201 / D211 / replay_exactness
+\expandafter\def\csname bgsvisual@P201\endcsname{%
+  \BGSVisualQuestion{What is shared, method-specific, and missing from both?}%
+  \BGSVisualCompare{stored-path replay}{approximate solver agreement}{exact inequality test}{different verdicts}{Different search mechanics share the same need for a valid economic regime path.}%
+}
+
+% P202 / D212 / evidence_map
+\expandafter\def\csname bgsvisual@P202\endcsname{%
+  \BGSVisualQuestion{Which evidence supports source fidelity, same-model consistency, reproduction of stored author results, exact structural validation, or a paper-error conclusion?}%
+  \BGSVisualCards{mechanics}{same-model comparison}{replay}{exact regime test}{The evidence classes are different dimensions, not rungs on a single success ladder.}%
+}
+
+% P203 / D213 / implementation_objects
+\expandafter\def\csname bgsvisual@P203\endcsname{%
+  \BGSVisualQuestion{Which equations, data, parameters, and solution conventions must match?}%
+  \BGSVisualLayer{model file}{parameters and data}{solver output}{scientific quantity}{Equivalence is established by matching mathematical objects, measurements, data, and parameter coordinates across two implementations.}%
+}
+
+% P204 / D214 / implementation_objects
+\expandafter\def\csname bgsvisual@P204\endcsname{%
+  \BGSVisualQuestion{How do YAML model definition, data, parameters/mode, covariance, MOD file, solution, observables, and likelihood relate?}%
+  \BGSVisualLayer{model file}{parameters and data}{solver output}{scientific quantity}{Comparison requires coordinated model, measurement, data, and parameter objects.}%
+}
+
+% P205 / D215 / restricted_surface
+\expandafter\def\csname bgsvisual@P205\endcsname{%
+  \BGSVisualQuestion{Which parts of BGS are active, restricted, or absent on the limited-B16 model?}%
+  \BGSVisualCards{included equations}{fixed coefficients}{missing full-model relations}{restricted-model results}{The early B16 comparison concerns its stated equations and restrictions. It is distinct from the later model with an estimated liquidity coefficient.}%
+}
+
+% P206 / D216 / yaml_mod
+\expandafter\def\csname bgsvisual@P206\endcsname{%
+  \BGSVisualQuestion{What translation steps convert the YAML model into an equivalent MOD file?}%
+  \BGSVisualMatched{equations and dates}{parameters and priors}{observations and units}{shocks and their variances}{A translation preserves the model only when these quantities have the same meanings in both programs.}%
+}
+
+% P207 / D217 / data_order
+\expandafter\def\csname bgsvisual@P207\endcsname{%
+  \BGSVisualQuestion{How are model variables transformed and ordered into the eleven matched data series?}%
+  \BGSVisualFlow{structural model variable}{timing, units, and transform}{ordered observation vector}{eleven matched data columns}{Transformation, units, timing, and column order must all match.}%
+}
+
+% P208 / D218 / diagnostic_tree
+\expandafter\def\csname bgsvisual@P208\endcsname{%
+  \BGSVisualQuestion{What should a student inspect in a first bounded reproduction?}%
+  \BGSVisualTree{observed failure}{access or parsing}{numerical evaluation}{economic model}{Each step answers a concrete implementation question.}%
+}
+
+% P209 / D219 / implementation_objects
+\expandafter\def\csname bgsvisual@P209\endcsname{%
+  \BGSVisualQuestion{Which MOD blocks correspond to household, firm, bank, policy, measurement, and shock decisions?}%
+  \BGSVisualCards{households and firms}{bank funding}{policy constraints}{observed data}{The model file represents these economic relations, together with the priors and numerical settings needed for estimation.}%
+}
+
+% P210 / D220 / posterior_ridge
+\expandafter\def\csname bgsvisual@P210\endcsname{%
+  \BGSVisualQuestion{What roles do a mode point, local covariance, proposal distribution, and sampled posterior play?}%
+  \BGSVisualPosterior{posterior mode}{local covariance ellipse}{short MCMC path}{wider ridge geometry}{A finite short chain is a mechanics check, not posterior exploration.}%
+}
+
+% P211 / D221 / evidence_map
+\expandafter\def\csname bgsvisual@P211\endcsname{%
+  \BGSVisualQuestion{Which question does each of the five numerical checks answer?}%
+  \begin{center}\begin{tikzpicture}[node distance=4mm]
+  \node[bgsflow,text width=1.9cm] (a) {mechanics};
+  \node[bgsflow,text width=1.9cm,right=of a] (b) {same-model\\likelihood};
+  \node[bgsflow,text width=1.9cm,right=of b] (c) {posterior\\exploration};
+  \node[bgsflow,text width=1.9cm,right=of c] (d) {author-output\\replay};
+  \node[bgsemphasis,text width=1.9cm,right=of d] (e) {exact regime\\test};
+  \end{tikzpicture}\end{center}
+  \BGSVisualAfter{Agreement of likelihoods, exploration of parameters, reproduction of saved output, and regime consistency require different evidence.}%
+}
+
+% P212 / D222 / evidence_map
+\expandafter\def\csname bgsvisual@P212\endcsname{%
+  \noindent The five checks in the opening diagram are unpacked below: what is calculated, what that calculation supports, and which stronger inference still needs evidence.\par
+}
+
+% P213 / D224 / generated_truth
+\expandafter\def\csname bgsvisual@P213\endcsname{%
+  \BGSVisualQuestion{Do generation and likelihood evaluation use the same shocks and variances?}%
+  \BGSVisualCards{shock names}{innovation scales}{measurement noise}{matching likelihoods}{The repaired comparison gives both programs the same model, shock variances, and generated observations. Agreement still leaves parameter recovery to be tested.}%
+}
+
+% P214 / D226 / replay_exactness
+\expandafter\def\csname bgsvisual@P214\endcsname{%
+  \BGSVisualQuestion{Which results concern the authors' saved paths, and which concern local reconstructions?}%
+  \BGSVisualCompare{author-output replay}{headline recovered}{local reconstruction}{regime failures}{Checking the authors' path requires their model equations; failure of a local reconstruction does not establish failure of that path.}%
+}
+
+% P215 / D227 / evidence_map
+\expandafter\def\csname bgsvisual@P215\endcsname{%
+  \BGSVisualQuestion{Which tables and figures reproduce from saved results, and which require a new model calculation?}%
+  \BGSVisualCards{tables}{counterfactual paths}{impulse responses}{appendix variants}{Matching a summary table, replaying a saved path, and independently estimating a model require different calculations.}%
+}
+
+% P216 / D228 / evidence_map
+\expandafter\def\csname bgsvisual@P216\endcsname{%
+  \noindent The table identifies the calculation behind each published result. Its last column states what still requires an independent estimation, a regime-consistent path, or the corresponding appendix model.\par
+}
+
+% P217 / D234 / evidence_lineage
+\expandafter\def\csname bgsvisual@P217\endcsname{%
+  \BGSVisualQuestion{Which parts of the economic explanation must a numerical comparison preserve?}%
+  \BGSVisualCards{bank constraint}{shock processes}{observations}{policy path}{Financing, propagation, measurement and the lower bound must refer to the same specified economy.}%
+}
+
+% P218 / D235 / evidence_lineage
+\expandafter\def\csname bgsvisual@P218\endcsname{%
+  \BGSVisualQuestion{Which historical model produced the reported calculation?}%
+  \BGSVisualCards{fixed liquidity coefficient}{intermediate reconstruction}{estimated liquidity coefficient}{full 54-parameter model}{These historical models differ in equations and estimated parameters. The prose below defines their names and the results obtained for each.}%
+}
+
+% P219 / D236 / posterior_ridge
+\expandafter\def\csname bgsvisual@P219\endcsname{%
+  \BGSVisualQuestion{How can banker survival and shock size share the explanation of the data?}%
+  \BGSVisualPosterior{banker survival}{shock scales}{similar objective}{inspected local region}{A schematic ridge shows weak local discrimination; its shape is not a fitted contour or a proof of global non-identification.}%
+}
+
+% P220 / D237 / regime_margin
+\expandafter\def\csname bgsvisual@P220\endcsname{%
+  \BGSVisualQuestion{What remains after the tested inputs and timing have been matched?}%
+  \BGSVisualTimeline{local mask failure}{wider spell search}{matched inputs}{prefix agreement; full-path divergence}{The tests concern local reconstructed paths. The stored author-output path requires its own equilibrium test.}%
+}
+
+% P221 / D239 / scientific_statement_cards
+\expandafter\def\csname bgsvisual@P221\endcsname{%
+  \noindent The six questions in the opening diagram distinguish a successful numerical operation from the economic result it is intended to establish.\par
+}
+
+% P222 / D240 / experiment_cards
+\expandafter\def\csname bgsvisual@P222\endcsname{%
+  \BGSVisualQuestion{What does each numerical calculation establish about the model?}%
+  \begin{center}\begin{tikzpicture}[node distance=4mm]
+  \node[bgsflow,text width=3.1cm] (a) {finite execution};
+  \node[bgsflow,text width=3.1cm,right=of a] (b) {matched likelihoods};
+  \node[bgsflow,text width=3.1cm,right=of b] (c) {posterior exploration};
+  \node[bgsflow,text width=3.1cm,below=of a] (d) {author-output replay};
+  \node[bgsflow,text width=3.1cm,right=of d] (e) {regime consistency};
+  \node[bgsemphasis,text width=3.1cm,right=of e] (f) {independent replication};
+  \end{tikzpicture}\end{center}
+  \BGSVisualAfter{Each calculation answers one of these six questions for its recorded model and inputs.}%
+}
+
+% P223 / D241 / experiment_cards
+\expandafter\def\csname bgsvisual@P223\endcsname{%
+  \noindent The following list states both the positive historical result and the stronger comparison that remains unresolved.\par
+}
+
+% P224 / D243 / mcmc_landscape
+\expandafter\def\csname bgsvisual@P224\endcsname{%
+  \BGSVisualQuestion{Why do finite chains and plausible acceptance not establish posterior convergence?}%
+  \BGSVisualPosterior{starting region}{short chain}{posterior ridge}{unexplored mass}{This schematic contrasts local movement with exploration of the distribution; it is not an estimated posterior contour.}%
+}
+
+% P225 / D244 / restricted_surface
+\expandafter\def\csname bgsvisual@P225\endcsname{%
+  \BGSVisualQuestion{What do the stored B16 medians mean in the household, pricing, policy and bank equations?}%
+  \BGSVisualCards{household behavior}{price adjustment}{policy feedback}{bank financing}{Interpret each coefficient in its own equation before asking whether the stored draws reliably estimate it.}%
+}
+
+% P226 / D245 / generated_truth
+\expandafter\def\csname bgsvisual@P226\endcsname{%
+  \BGSVisualQuestion{What must agree before generated data can test parameter recovery?}%
+  \BGSVisualTree{specified model}{generated shocks}{recorded observations}{evaluated likelihood}{Check shock names and scales, measurement covariance and the declared generating vector before interpreting recovery.}%
+}
+
+% P227 / D247 / regime_margin
+\expandafter\def\csname bgsvisual@P227\endcsname{%
+  \BGSVisualQuestion{Which reconstructed paths pass the regime checks?}%
+  \BGSVisualTimeline{local candidate}{author shock masks}{candidate path}{regime checks}{The lower-bound failures in the restricted B16 reconstruction and the later 185-period comparison for the active-liquidity model are distinct local tests. They do not establish failures in the saved author calculations used to replay the published headline (local record D140).}%
+}
+
+% P228 / D248 / restricted_surface
+\expandafter\def\csname bgsvisual@P228\endcsname{%
+  \BGSVisualQuestion{What does the model with an estimated liquidity coefficient establish, and what remains unresolved?}%
+  \BGSVisualCards{restricted equations}{two implementations}{matched likelihoods}{full model unresolved}{The likelihood comparison concerns the specified restricted model. Completing the financial relations is necessary before repeating that comparison for the full model.}%
+}
+
+% P229 / D250 / object_taxonomy
+\expandafter\def\csname bgsvisual@P229\endcsname{%
+  \BGSVisualQuestion{Which published result is being classified here, and what input lineage does it require?}%
+  \BGSVisualCards{printed summary}{stored path}{rendered figure}{structural counterfactual}{Each table or figure has a precise object, input lineage, and strongest reproducible conclusion.}%
+}
+
+% P230 / D251 / object_taxonomy
+\expandafter\def\csname bgsvisual@P230\endcsname{%
+  \BGSVisualQuestion{Which calculation produced each published table, figure, and appendix result?}%
+  \BGSVisualCards{printed summary}{stored path}{rendered figure}{structural counterfactual}{Each comparison must identify the reported quantity and the calculation that produced it.}%
+}
+
+% P231 / D252 / source_provenance
+\expandafter\def\csname bgsvisual@P231\endcsname{%
+  \BGSVisualQuestion{which official files supply sampler, data, states, shocks, masks, and rendered figures?}%
+  \BGSVisualFlow{official files}{stored objects}{published output}{reproducible conclusion}{Each positive result has an inspectable input lineage.}%
+}
+
+% P232 / D253 / appendix_cards
+\expandafter\def\csname bgsvisual@P232\endcsname{%
+  \BGSVisualQuestion{Which model and estimation inputs are needed to reproduce each appendix?}%
+  \BGSVisualCards{Appendix I: QE rule}{Appendix J: pre-crisis}{Appendix K: extended sample}{Appendix L: borrowers}{The QE rule, sample window, and borrower extension require separate reconstructions.}%
+}
+
+% P233 / D254 / regime_margin
+\expandafter\def\csname bgsvisual@P233\endcsname{%
+  \BGSVisualQuestion{why do visually faithful paths not prove exact OBC validity?}%
+  \BGSVisualTimeline{official mask}{notional rate}{binding/slack margin}{violated dates}{plotted outcomes and structural regime consistency are different evidence.}%
+}
+
+% P234 / D255 / missing_link
+\expandafter\def\csname bgsvisual@P234\endcsname{%
+  \BGSVisualQuestion{Which published results still lack the model specifications or numerical inputs needed for replication?}%
+  \BGSVisualCards{model equations}{sample and observables}{posterior draws}{simulation inputs}{Missing specifications or numerical inputs prevent the corresponding published results from being reconstructed.}%
+}
+
+% P235 / D257 / equations_to_posterior
+\expandafter\def\csname bgsvisual@P235\endcsname{%
+  \BGSVisualQuestion{What do the numerical comparisons establish about the reported policy effects?}%
+  \BGSVisualCards{stored results}{likelihood agreement}{posterior exploration}{equilibrium tests}{Reproducing a saved figure, matching likelihoods, assessing posterior draws and checking an equilibrium answer different questions about replication.}%
+}
+
+% P236 / D259 / software_layers
+\expandafter\def\csname bgsvisual@P236\endcsname{%
+  \BGSVisualQuestion{Which issues are compatibility, model design, posterior geometry, or cross-software comparison?}%
+  \BGSVisualLayer{file compatibility}{parsed model}{numerical solve}{economic interpretation}{Runtime access, model definition, numerical geometry, and implementation comparison support different conclusions.}%
+}
+
+% P237 / D261 / belief_updates
+\expandafter\def\csname bgsvisual@P237\endcsname{%
+  \BGSVisualQuestion{Which findings explain the purchase, and which establish its reported size?}%
+  \BGSVisualCards{bank capacity and investment}{matched likelihoods}{reproduced magnitudes}{full paths still unverified}{The economic mechanism, agreement between programs, and reproduction of saved results provide different evidence about the QE effect.}%
+}
+
+% P238 / D262 / belief_updates
+\expandafter\def\csname bgsvisual@P238\endcsname{%
+  \BGSVisualQuestion{What still prevents a unique, independently verified quantitative result?}%
+  \BGSVisualCards{ambiguous equations}{weakly identified parameters}{local regime failures}{author paths unverified}{Model specification, posterior uncertainty, and equilibrium verification each need their own evidence. A local path failure is not a test of the authors' saved path.}%
+}
+
+% P239 / D263 / question_evidence
+\expandafter\def\csname bgsvisual@P239\endcsname{%
+  \noindent The historical names below distinguish model changes from new calculations on an unchanged model.\par
+}
+
+% P240 / D264 / belief_updates
+\expandafter\def\csname bgsvisual@P240\endcsname{%
+  \BGSVisualQuestion{What do the numerical comparisons establish about the QE result?}%
+  \BGSVisualCards{mechanism explained}{likelihoods matched}{magnitudes reproduced}{exact paths unresolved}{The first three findings do not establish that an independent solution of the full model satisfies every equilibrium condition and reproduces the authors' paths.}%
+}
+
+% P242 / D266 / capital_clock
+\expandafter\def\csname bgsvisual@P242\endcsname{%
+  \BGSVisualQuestion{Which relations have been derived, and what remains to be reconciled?}%
+  \BGSVisualTimeline{bank value and entry}{investment and bond return}{liquidity and capital timing}{derived consequences}{The derivations identify which quantities change when an equation is corrected; reconciling all equations in one complete model remains a separate task.}%
+}
+
+% P243 / D267 / equation_family_map
+\expandafter\def\csname bgsvisual@P243\endcsname{%
+  \BGSVisualQuestion{How do the equation families depend on one another?}%
+  \BGSVisualFlow{household and firm choices}{banks and policy constraints}{measurement and likelihood}{reported results}{Economic choices determine the model's quantities; measurement equations connect those quantities to data and estimation.}%
+}
+
+% P244 / D268 / qe_causal_chain
+\expandafter\def\csname bgsvisual@P244\endcsname{%
+  \BGSVisualQuestion{What changes first, and how does that change reach inflation and consumption?}%
+  \BGSVisualFlow{central-bank purchase}{bank spread and q}{investment and costs}{inflation and consumption}{The banking mechanism of Gertler and Karadi and the production and price-setting relations of Smets and Wouters explain different stages of the same economic adjustment.}%
+}
+
+% P245 / D269 / future_regime_paths
+\expandafter\def\csname bgsvisual@P245\endcsname{%
+  \BGSVisualQuestion{How does today's expected real return differ when the future path stays slack rather than binding?}%
+  \BGSVisualCompare{Earlier exit from the floor}{one path of expected future rates}{Later exit from the floor}{a different expected rate path}{The expected duration affects future demand and inflation, which enter today\textquotesingle s saving and pricing decisions.}%
+}
+
+% P246 / D270 / equation_family_map
+\expandafter\def\csname bgsvisual@P246\endcsname{%
+  \BGSVisualQuestion{How do the household, bank, and policy equations determine the quantities measured in the data?}%
+  \BGSVisualCards{household and firm choices}{bank valuation}{policy and regimes}{observed quantities}{Choices, prices, and holdings are determined jointly. Measurement equations relate them to the data, so differences between the source equations can change both the economic interpretation and the predicted series.}%
+}
+
+% P247 / D271 / experiment_cards
+\expandafter\def\csname bgsvisual@P247\endcsname{%
+  \BGSVisualQuestion{Which declared input and bounded conclusion belong to this experiment?}%
+  \BGSVisualCards{specified inputs}{calculation}{diagnostic}{bounded conclusion}{Interpreting each result requires knowing its inputs and the question the calculation tests.}%
+}
+
+% P248 / D277 / bank_exit_branch
+\expandafter\def\csname bgsvisual@P248\endcsname{%
+  \BGSVisualQuestion{Which alternatives branch from future bank net worth, and where do their consequences separate?}%
+  \begin{center}\begin{tikzpicture}[>=Latex,node distance=8mm]
+  \node[bgsemphasis,text width=3.2cm] (wealth) {future bank net worth};
+  \node[bgsflow,text width=4cm,below left=10mm and 8mm of wealth] (exit) {exit: payout to household};
+  \node[bgsflow,text width=4cm,below right=10mm and 8mm of wealth] (stay) {continue: retain internal funds};
+  \node[bgsemphasis,text width=4cm,below=of stay] (franchise) {value inside the continuing franchise};
+  \draw[bgsarrow] (wealth)--(exit);
+  \draw[bgsarrow] (wealth)--(stay);
+  \draw[bgsarrow] (stay)--(franchise);
+  \end{tikzpicture}\end{center}
+  \BGSVisualAfter{The banker either exits or continues. Franchise value belongs
+  to continuation; it is not a third survival outcome. The augmented discount
+  factor combines the two outcomes with their probabilities.}%
+}
+
+% P249 / D300 / result_consequences
+\expandafter\def\csname bgsvisual@P249\endcsname{%
+  \BGSVisualQuestion{What would failure of each calculation tell us?}%
+  \BGSVisualCards{saved-result reproduction}{likelihood agreement}{posterior exploration}{equilibrium conditions}{These comparisons test different properties of the calculation. Posterior exploration measures whether the sampling has covered the distribution; identification asks how sharply the observations distinguish the economic parameters.}%
+}

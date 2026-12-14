@@ -1,0 +1,298 @@
+\part{Competing neural designs}
+
+The reconstruction has isolated what Maliar et al. actually contribute and
+what they leave to empirical design. AiO preserves a particular squared
+conditional-mean target, but it does not decide whether all equilibrium
+functions should be learned jointly, how a distribution should be represented,
+which economic identities should be exact, or whether the model is better
+written as a continuous-time PDE. The papers in this Part are relevant because
+each changes one of those choices. They are not merely alternative network
+architectures for the same problem.
+
+\section{Deep Equilibrium Nets: learn the complete recursive equilibrium}
+
+The Deep Equilibrium Nets working paper begins from a different organizing
+choice \citep{azinovic2022deqn}. Rather than present several interchangeable
+objectives, it defines a functional recursive equilibrium and asks one densely
+connected network to output all equilibrium functions needed at a state. In
+its overlapping-generations application, these include age-specific saving or
+capital choices and Kuhn--Tucker multipliers. The loss is a sum of relative
+Euler errors, complementarity or KKT errors, and other equilibrium conditions.
+
+The state dimension is economically meaningful. Sixty overlapping generations
+carry asset positions into the current state; aggregate productivity and
+depreciation shocks add uncertainty; borrowing limits create kinks. The
+working paper's benchmark has roughly 120 state dimensions. A tensor grid would
+be hopelessly large, while a regular sparse grid would struggle with both the
+dimension and the constraint surfaces.
+
+DEQN's training loop alternates between the economy and the optimizer. Starting
+from an economically feasible state, the current network simulates an episode.
+Those states are split into minibatches, and Adam updates the network on the
+equilibrium loss. The endpoint begins the next episode. Once trained, the
+network can simulate without solving a nonlinear system at every period. The
+paper also notes that states can be sampled directly when a desired domain is
+known.
+
+Several constraint choices are embedded in this construction. Softplus outputs
+make selected savings and multipliers nonnegative. Complementarity still enters
+through a penalty. This is stronger than hoping that a generic output will stay
+feasible, but weaker than an architecture that solves market clearing or a
+resource identity exactly. It can also alter gradients close to zero, so
+boundary-specific validation remains necessary.
+
+The working paper reports average relative Euler errors of order $10^{-4}$ in
+the large OLG example and examines errors on long simulated paths. It uses the
+solution to study how borrowing limits change consumption responses by age, and
+then enriches the economy with illiquid capital and a liquid bond. Those
+experiments show that the method can produce a detailed high-dimensional
+recursive equilibrium under its diagnostics. They do not isolate the effect of
+joint outputs, softplus restrictions, episode refresh, architecture size, and
+hardware relative to the Maliar method.
+
+The timeline also resists a simple successor story. The inspected DEQN working
+paper is dated 2019, before the 2021 journal publication of Maliar et al.; later
+journal versions overlap with the same emerging literature. DEQN is best
+understood as a parallel residual-learning lineage. Both methods train on model
+conditions and simulated states. Maliar's distinctive device is AiO expectation
+integration; DEQN's distinctive demonstration is joint equilibrium-function
+learning with explicit KKT structure in a large OLG model.
+
+\begin{boundary}
+The publisher version of DEQN was not publicly accessible in this campaign.
+Technical details and numerical values above refer to the inspected author
+working paper and repository. They are not asserted to be byte-identical to the
+journal article.
+\end{boundary}
+
+\section{DeepHAM: learn the distributional summary as part of the solution}
+
+DEQN keeps a large economically meaningful state and learns many equilibrium
+functions jointly. A heterogeneous-agent model raises a different question:
+must the network receive every individual state in an arbitrary order, or can
+it learn a summary that respects exchangeability?
+
+DeepHAM begins from a weakness shared by generic polynomial and neural methods:
+the raw state representation can ignore economic symmetry
+\citep{han2021deepham}. In a heterogeneous-agent economy, the distribution of
+individual states matters, but the ordering of otherwise identical agents does
+not. Feeding the vector $(s_1,\ldots,s_N)$ into a generic network makes it learn
+the same answer under every permutation. Using only mean wealth is efficient
+but may discard information relevant to decisions.
+
+The paper introduces learned generalized moments. For an encoder $Q_\psi$,
+\begin{equation}
+ q_t=\frac{1}{N}\sum_{i=1}^{N}Q_\psi(s_{it})                 \label{eq:deepham-moment}
+\end{equation}
+is permutation invariant by construction. A policy or value network then uses
+the individual's state, aggregate state, and $q_t$. If $Q_\psi$ is the identity,
+the object is an ordinary mean; with a learned encoder, it becomes a
+numerically selected summary. The dimension of $q_t$ is chosen independently
+of the number of agents.
+
+Representation is only the first half of DeepHAM. Its outer iteration resembles
+an actor--critic algorithm. Given a policy, simulate the stationary distribution.
+Use realized discounted utility to update a value network. Then optimize a
+policy network over a multi-period simulated horizon plus a terminal value.
+Repeat after the new policy changes the stationary distribution. The reported
+algorithm uses separate learned moments for policy and value, allowing each
+objective to select different distributional information.
+
+The Krusell--Smith experiments compare Bellman errors under conventional and
+learned moment choices. Further applications increase the complexity of the
+heterogeneous-agent environment and solve a constrained-efficiency problem.
+The evidence supports the central mechanism: a learned permutation-invariant
+summary can retain decision-relevant information that a predetermined first
+moment misses, without making network size grow with the number of agents.
+
+This is not a drop-in architecture change to Maliar. DeepHAM changes the state
+representation, the approximated value and policy objects, and the optimization
+scheme. A lower Bellman error cannot identify which of those changes matters.
+Its contribution is a concrete answer to the representation question; its
+unresolved question is whether the learned moments remain sufficient under new
+shocks, parameters, or regimes.
+
+\section{Neural parameterized expectations: an older lineage made modern}
+
+DeepHAM changes the representation of a distribution and alternates value and
+policy updates. Neural parameterized expectations instead retains the older
+fixed point in a conditional forecast and changes the family used to represent
+that forecast.
+
+Valaitis and Villa make the connection to classical PEA explicit
+\citep{valaitis2023projection}. Their neural expectations algorithm does not
+minimize a complete equilibrium residual in the DEQN sense. It parameterizes
+the conditional-expectation objects appearing in a recursive optimal-policy
+problem, simulates under the implied decision rules, trains on the updated
+expectation targets, and iterates.
+
+The economic application is optimal debt maturity with several outstanding
+government bonds. Lagged debt positions and multipliers create many highly
+correlated state variables. A polynomial PEA must select interactions and can
+suffer severe multicollinearity. The network supplies nonlinear interactions
+without an explicit high-order polynomial expansion. Moving bounds restrict
+early simulations; once a stable solution is reached, the bounds shrink and a
+learning phase refines the approximation.
+
+The paper compares the neural expectations algorithm with a condensed PEA and
+reports forecast errors, simulated moments, and runtime. It attributes much of
+the runtime gain to avoiding repeated expensive regression operations under
+ill-conditioning. The comparison is economically relevant but not a pure basis
+ablation: training, initialization, moving bounds, and update mechanics differ.
+
+This paper clarifies the taxonomy. Neural solvers can belong to at least three
+distinct traditions:
+
+\begin{itemize}
+  \item approximate an economically selected conditional expectation, as in
+        neural PEA;
+  \item minimize a system of equilibrium conditions, as in DEQN and the Euler
+        route of Maliar; or
+  \item learn policy and value objects through simulated reward, as in DeepHAM.
+\end{itemize}
+
+Calling all three ``deep learning'' hides the mathematical target that actually
+defines the method.
+
+\section{Explicit high-dimensional structure: sparse components rather than a generic net}
+
+The preceding neural methods ask a network to learn useful interactions. A
+non-neural alternative asks whether the important interactions can be declared
+and refined directly, so that the approximation never becomes a generic
+high-dimensional function.
+
+Eftekhari and Scheidegger provide a deliberately non-neural counterpoint
+\citep{eftekhari2022high}. Their high-dimensional model representation writes a
+policy as a sum of low-dimensional component functions:
+\begin{equation}
+ g(s_1,\ldots,s_d)
+ \approx g_0+\sum_i g_i(s_i)+\sum_{i<j}g_{ij}(s_i,s_j)+\cdots. \label{eq:hdmr}
+\end{equation}
+Each retained component is approximated with an adaptive sparse grid. If the
+economy's important interactions are mostly low order, the representation can
+avoid approximating a generic $d$-dimensional function. Adaptive refinement
+also reveals which variables and interactions create complexity.
+
+The method is embedded in conventional time iteration. At each grid state, a
+nonlinear equilibrium system is solved using the previous policy interpolant.
+Because interpolation can consume most of the runtime, the paper adds a
+vectorized kernel and hybrid distributed/shared-memory parallelism. Its smooth
+and irreversible-investment international business-cycle examples scale to 300
+continuous state variables and report strong parallel scaling to about 1,000
+compute nodes.
+
+This evidence is impressive and non-comparable in exactly the way a good survey
+must explain. The test model has structured country interactions, the method
+uses large high-performance computing resources, and accuracy comes from
+adaptive sparse components inside time iteration. It does not establish that a
+generic network fails at 300 states or that the method transfers to a full
+distributional state. It establishes that declared interaction structure is a
+powerful alternative to asking a dense network to rediscover every symmetry and
+weak interaction.
+
+For Maliar, the implication is not ``replace the network with a sparse grid.''
+It is to treat representation as an economic hypothesis. Permutation invariance,
+country symmetry, separability, and low-order interactions can be enforced or
+tested before increasing generic capacity.
+
+\section{Economic architecture and homotopy: solve easier neighboring economies}
+
+Representation alone does not explain why training can fail. Even a capable
+network can waste optimization effort on identities that should hold exactly,
+or generate destructive states before it has learned a difficult portfolio
+choice. Economic layers and homotopy address those two failures separately.
+
+Azinovic and Zemlicka focus on two failures that arise during training, not
+after it \citep{azinovic2023homotopies}. First, a weighted loss asks the
+optimizer to negotiate among identities that economics says must hold exactly.
+Their market-clearing layers compute dependent allocations or prices so that
+market clearing and selected borrowing restrictions hold by construction.
+Only the remaining equilibrium conditions enter the loss.
+
+Second, portfolio choice can be weakly identified while Euler errors are still
+large. Early policies jump between corners, generate implausible states, and
+then train the network on those states. The paper's homotopy starts with a
+one-asset economy. It gradually turns on another asset's Euler equation, output
+mask, and net supply, using the previous solution as the next initial condition.
+Additional assets and relaxed short-sale restrictions enter through further
+small steps.
+
+The OLG experiments use thousands of parallel trajectories and evaluate
+age-specific distributions of relative Euler and KKT errors. A 121-state,
+three-asset economy is reached through continuation. The reported errors on a
+forward simulation without retraining support the feasibility of the
+architecture and schedule in that application. They do not show that homotopy
+is necessary in all models or determine an optimal schedule.
+
+One mathematical statement needs correction. The paper describes the exact
+Fischer--Burmeister function as differentiable. It is not differentiable at the
+origin, although it is semismooth and its zero set still represents
+complementarity. The paper's useful architectural and continuation ideas do not
+depend on that incorrect differentiability claim.
+
+This work sharpens two improvement principles for Maliar. Exact economic
+identities should leave the loss when an architecture can enforce them without
+changing the solution set. And when the target economy creates an unstable
+policy--state feedback loop, a sequence of nearby economic problems may be more
+effective than a generic optimizer change.
+
+\section{Deep-MacroFin: continuous-time equations change the target}
+
+The final neighboring method changes more than architecture, representation,
+or training schedule. In continuous time the economic problem becomes a
+system of HJB and equilibrium equations with state derivatives, so derivative
+and boundary accuracy replace AiO's nested conditional-mean problem.
+
+Deep-MacroFin belongs in the survey because it examines neural equilibrium
+solution, constraints, derivative accuracy, and continuation, but it should not
+be presented as another implementation of AiO \citep{wu2025deepmacrofin}.
+Continuous-time models lead to Hamilton--Jacobi--Bellman equations and coupled
+algebraic conditions. A network represents value, price, or policy functions;
+automatic differentiation supplies first and second derivatives; PDE and
+equilibrium residuals form the loss.
+
+The paper tests basic PDEs, free-boundary problems, neoclassical growth, a Lucas
+orchard, and continuous-time macro-finance systems. Where analytic or numerical
+references exist, it reports function errors, derivative norms, and
+free-boundary violations. This is methodologically valuable: a small function
+error can coexist with poor derivatives, while a small average PDE residual can
+coexist with a misplaced boundary.
+
+For nonlinear stationary HJB equations, the paper introduces a time-stepping
+scheme inspired by conventional numerical methods. The transient problem gives
+the network a sequence of easier targets rather than demanding the stationary
+solution immediately. The paper reports improved stability and examples up to
+50 economic dimensions, with higher-dimensional PDE benchmarks used for
+resource scaling.
+
+The comparison boundary is fundamental. A continuous-time PDE residual contains
+state derivatives and no discrete conditional-expectation square of the Maliar
+form. The reported memory and FLOP comparisons concern other PDE software, not
+the discrete-time solvers reviewed above. Deep-MacroFin supports derivative,
+boundary, and continuation diagnostics; it does not supply evidence that AiO
+should be replaced.
+
+\section{What the competing methods change}
+
+The neural literature does not converge on one architecture. It branches
+according to the bottleneck each paper treats as primary:
+
+\begin{itemize}
+  \item DEQN learns all recursive equilibrium functions jointly and emphasizes
+        residual/KKT enforcement on simulated episodes.
+  \item DeepHAM learns a permutation-invariant distributional representation
+        jointly with policy and value functions.
+  \item neural PEA retains a conditional-expectation fixed point and changes
+        the regression family.
+  \item high-dimensional model representation declares low-order interactions
+        and retains sparse-grid time iteration.
+  \item economic architectures remove identities from the loss, while
+        homotopy changes the path by which the hard economy is reached.
+  \item Deep-MacroFin changes the mathematical setting to continuous-time PDEs
+        and makes derivatives and free boundaries first-class diagnostics.
+\end{itemize}
+
+No paper demonstrates that all of these changes should be combined. The
+literature instead supplies a set of mechanisms. The next task is to ask, one
+design question at a time, which mechanisms address a documented weakness of
+the Maliar framework without silently changing its target.

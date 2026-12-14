@@ -1,0 +1,336 @@
+--- docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v23/source/bgs_mathematical_economic_teaching_reconstruction.tex
++++ docs/AIpostdoc/finalBGS/release_2026_10_21/source/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -4697,9 +4697,12 @@
+ wedge moves the rest of the economy. BGS then reconnects the carrier system to
+ direct household holdings, bank balance sheets, QE tools, and the lower bound.
+ 
++\par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \section{Primitive Problems Behind The SW Equations}
+ % BGS-VISUAL-P119 (D128)
+ \BGSVisualPlacement{P119}
++\end{minipage}\par
+ 
+ GK supplies a financial wedge: a change in the required return on capital
+ claims. A small model could map that wedge directly into one investment
+@@ -4829,6 +4832,7 @@
+ real wage implied by cost minimization.
+ 
+ \par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \subsection*{Household problem and multipliers}
+ % BGS-VISUAL-P120 (D130)
+ \BGSVisualPlacement{P120}
+@@ -5487,9 +5491,12 @@
+ optimality condition. Together with the other equilibrium conditions, it
+ determines $q_t$ from expected payoffs and the required return.
+ 
++\par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \subsection*{The Investment-\(q\) Block As The Predecessor To BGS C.58--C.62}
+ % BGS-VISUAL-P130 (D140)
+ \BGSVisualPlacement{P130}
++\end{minipage}\par
+ 
+ The household's required return connects directly to the physical side of QE.
+ A capital claim is valuable because it buys a stream of rental payoffs and an
+@@ -6397,9 +6404,12 @@
+ uses the divided Phillips coefficient as a regular formula at the second has
+ changed the wage-timing object.
+ 
++\par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \section{Policy Rule, Output Gap, And Observables}
+ % BGS-VISUAL-P134 (D144)
+ \BGSVisualPlacement{P134}
++\end{minipage}\par
+ 
+ The model now produces consumption, investment, output, marginal cost,
+ inflation, and wages.  Two final translations are needed before it can meet the
+--- docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v23/source/parts_ii_iii_causal_reader_route.tex
++++ docs/AIpostdoc/finalBGS/release_2026_10_21/source/parts_ii_iii_causal_reader_route.tex
+@@ -2024,8 +2024,9 @@
+ \end{equation}
+ 
+ where $E^\sigma\varepsilon_t$ is added when shocks are written explicitly.
+-Columns of $X_t$ are ordered variables, not equations; rows of $A^\sigma$,
+-$B^\sigma$, and $C^\sigma$ are equilibrium conditions.  Predetermined
++Entries of the column vector $X_t$ are ordered variables. Columns of
++$A^\sigma$, $B^\sigma$, and $C^\sigma$ correspond to those variables;
++their rows correspond to equilibrium conditions. Predetermined
+ capital and bank-net-worth states enter the inherited $X_{t-1}$ block, while
+ consumption, inflation, and the policy rate can enter the current and expected
+ blocks.  A dimensionally valid matrix is therefore not yet an economically
+@@ -2073,14 +2074,16 @@
+ derived.  The superscript changes only the rows affected by the lower bound.
+ 
+ Suppose the backward calculation has already obtained next period's conditional
+-rule:
++rule. Its $n_x\times n_x$ matrix $P_{t+1}$ maps today's variables into
++tomorrow's, while the $n_x\times1$ vector $R_{t+1}$ collects constants
++and known forcing. Along the anticipated path, the rule is
+ \begin{equation}
+ X_{t+1}=P_{t+1}X_t+R_{t+1}.
+ \label{eq:reader-p23-known-next-rule}
+ \end{equation}
+-The matrix $P_{t+1}$ maps today's vector into tomorrow's conditional vector;
+-$R_{t+1}$ collects constants and forcing terms.  This is the vector counterpart
+-of writing tomorrow's scalar value as a linear function of today's $q_t$.
++Here $P_{t+1}$ takes the role of the scalar slope $s_1$, and $R_{t+1}$
++the role of the intercept $s_0$. Their values depend on the future regime
++sequence currently being assumed.
+ 
+ Substitute it into the row for today's guessed regime $\sigma_t$:
+ \begin{equation}
+@@ -2093,6 +2096,8 @@
+ \[
+ M_t\equiv A^{\sigma_t}P_{t+1}+B^{\sigma_t}.
+ \]
++This matrix plays the role of $1-as_1$ in the one-period scalar calculation:
++substituting tomorrow's response changes the coefficient on today's unknown.
+ Then the preceding equation says
+ \begin{equation}
+ M_tX_t
+@@ -2126,10 +2131,10 @@
+ their right sides, and record the map back to the original variables. A new
+ partition cannot turn inconsistent equations into a solution.
+ 
+-\paragraph{A two-equation singular example.}
+-The rank issue is easiest to see in a system whose economics is perfectly
+-ordinary.  Let $s_{t-1}$ be an inherited capital state and $c_t$ a current
+-control.  Suppose the two written rows are
++\paragraph{Two equations with one independent restriction.}
++Redundancy is easiest to see before forming a square system. Let $s_{t-1}$
++be an inherited capital state and $c_t$ a current control. Suppose the two
++written rows are
+ \begin{align}
+ c_t-s_{t-1}&=0,\\
+ 2c_t-2s_{t-1}&=0.
+@@ -2137,9 +2142,12 @@
+ \end{align}
+ The second row is twice the first: it is a redundant accounting identity, not
+ a second behavioral condition.  The coefficient matrix on $c_t$ is
+-$M=\left[\begin{smallmatrix}1\\2\end{smallmatrix}\right]$, which has rank one
+-and cannot be inverted as a two-by-two square block.  Nevertheless the
+-equilibrium set is clear: $c_t=s_{t-1}$.
++$M=\left[\begin{smallmatrix}1\\2\end{smallmatrix}\right]$, a $2\times1$
++matrix of rank one. It has full column rank, so a consistent right side
++determines the one control uniquely. It is rectangular and has no two-sided
++inverse; it is not a singular $2\times2$ matrix. The equilibrium set is
++clear: $c_t=s_{t-1}$. This example shows why two written rows need not mean
++two independent restrictions.
+ 
+ To expose that set, premultiply by the orthogonal matrix
+ \begin{equation}
+@@ -2153,8 +2161,10 @@
+ =\begin{bmatrix}\sqrt5\\0\end{bmatrix}c_t.
+ \label{eq:reader-p23-ql-transformed-example}
+ \end{equation}
++Apply the same transformation to the right side:
++$Q[1\ \ 2]'s_{t-1}=[\sqrt5\ \ 0]'s_{t-1}$.
+ The first transformed row contains the independent equation and the second
+-row contains only zero.  Dropping the zero row after recording its identity
++is $0=0$. Dropping the zero row after recording its identity
+ leaves $\sqrt5c_t=\sqrt5s_{t-1}$, hence $c_t=s_{t-1}$.  The transformation has
+ not changed the equilibrium set: $Q$ is invertible, and the zero row was
+ already implied by the first row.
+@@ -2173,8 +2183,11 @@
+ 
+ \section{Return to consumption and inflation}
+ 
+-The scalar example is not a decorative mathematical detour.  At the lower
+-bound, the household Euler equation contains the real-rate deviation
++Return to the household's saving tradeoff. In Chapter 7, the expected real
++deposit return entered the habit Euler equation with a negative coefficient,
++holding its other arguments fixed. The small model here retains that same
++return channel. At the lower bound, the policy part of the real-rate
++deviation is
+ \[
+ r^n_t-\bar r^n-E_t\pi_{t+1},
+ \]
+@@ -2247,7 +2260,9 @@
+ partition; the final inequalities still decide whether the compact label was
+ truthful.
+ 
+-Separate inherited states $s_{t-1}$ from controls $c_t$ chosen at date $t$:
++Separate inherited states $s_{t-1}$ from controls $c_t$ chosen at date $t$.
++If there are $n_s$ states and $n_c$ controls, their stacked vector has
++$n_s+n_c$ entries:
+ \begin{equation}
+ x_t=\begin{bmatrix}s_{t-1}\\c_t\end{bmatrix}.
+ \label{eq:reader-p23-state-control-vector}
+@@ -2257,8 +2272,15 @@
+ controls adjust now.  It lets the solver ask for current controls as a
+ function of the inherited state and proposed spell.
+ 
+-For one lower-bound constraint, the conditional transition can be represented
+-schematically as
++Let $\widehat N$ and $N$ be square transition matrices of that size,
++for slack and binding dates respectively. The column vector $q_0$ has
++the same number of entries as $x_t$; it records how the bound enters
++each transition equation. Here $\bar r$ is the scalar floor in the chosen
++rate coordinate. It is generally nonzero when rates are measured relative
++to their ordinary steady state, even if the net-rate floor is zero.
++The compact form places any ordinary intercept or known forcing in
++augmented state components as needed. For one lower-bound constraint,
++the conditional transition is
+ \begin{equation}
+ E_tx_{t+1}=
+ \begin{cases}
+@@ -2280,7 +2302,8 @@
+ Chapter 8 solved backward from a terminal policy rule. Here we first move
+ forward under a proposed binding spell, accumulating the same forcing term
+ at each date. A scalar example makes that accumulation explicit before we
+-combine states and controls in a matrix:
++combine states and controls in a matrix. Temporarily let $x_t$ be a scalar,
++$n$ its one-period propagation coefficient and $d$ a constant addition:
+ \begin{equation}
+ x_{t+1}=nx_t+d.
+ \label{eq:sme-efficient-scalar-law}
+@@ -2306,7 +2329,10 @@
+ is zero, only the most recent forcing term matters. Those limiting cases tell
+ us what the persistence parameter is doing before matrices obscure it.
+ 
+-Matrices do the same job. Order now matters, but the logic does not.
++Return now to the stacked state/control vector $x_t$. The matrix $N$
++replaces the scalar coefficient $n$, the vector $q_0\bar r$ replaces
++$d$, and $I$ denotes the identity matrix of size $n_s+n_c$. Matrix
++multiplication must preserve the order in which transitions occur.
+ 
+ During a binding spell, iterate the affine law
+ \begin{equation}
+@@ -2341,15 +2367,20 @@
+ only evaluates that sum when the inverse exists; it adds no new economic
+ assumption.
+ 
+-The path still needs an ending. Let the unique stable solution with an
+-all-slack continuation be
++The path still needs an ending. At its first permanently slack date,
++controls must lie on the ordinary stable solution. Let the $n_c\times n_s$
++matrix $\Omega$ map inherited states into those controls. Suppressing the
++date for a moment, that relation is
+ \begin{equation}
+ c=\Omega s.
+ \label{eq:sme-efficient-terminal-rule}
+ \end{equation} This terminal rule applies when the
+ bound remains slack thereafter; a single slack date before a later binding
+-episode does not justify it.  Move both sides
+-to one expression and define
++episode does not justify it. For an immediately binding spell of length
++$k$, the dated relation is $c_{t+k}=\Omega s_{t+k-1}$, because
++$x_{t+k}$ contains $s_{t+k-1}$ and $c_{t+k}$.
++Move both sides to one expression. With $I$ now the $n_c\times n_c$
++identity acting on controls, define the $n_c\times(n_s+n_c)$ block matrix
+ \[
+ \Psi=(-\Omega\ \ I).
+ \]
+--- docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v23/source/sme_scene_efficient_obc.tex
++++ docs/AIpostdoc/finalBGS/release_2026_10_21/source/sme_scene_efficient_obc.tex
+@@ -38,7 +38,7 @@
+ 
+ In the efficient OBC calculation, $\Omega$ is the ordinary-regime matrix
+ that maps inherited states into controls; it is not the bank discount factor
+-from the QE mechanism. The row matrix $\Psi$ tests the terminal solution; it
++from the QE mechanism. The block matrix $\Psi$ tests the terminal solution; it
+ is not the long-bond yield wedge. The repeated letters follow their respective
+ source traditions, but the objects are unrelated.
+ 
+--- docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v23/source/sme_scene_obc.tex
++++ docs/AIpostdoc/finalBGS/release_2026_10_21/source/sme_scene_obc.tex
+@@ -53,7 +53,12 @@
+ 
+ \section*{The household makes the future regime matter today}
+ 
+-Use the familiar log-linear demand condition
++Recall Chapter 1's saving tradeoff: expected consumption tomorrow and the
++real return determine how costly it is to consume today. To isolate the
++lower-bound mechanism, use the small New Keynesian version without SW's
++habit and labor terms. Let $x_t$ be its output gap and let $\sigma>0$
++be the consumption-curvature coefficient, so $1/\sigma$ measures demand's
++local sensitivity to the real-rate gap. The demand condition is
+ \begin{equation}
+ x_t=E_tx_{t+1}-\frac{1}{\sigma}
+ \left(i^n_t-\bar i-E_t\pi_{t+1}-\widetilde r^*_t\right),
+@@ -68,7 +73,10 @@
+ raises current demand. Expected future demand enters because the household is
+ choosing a path, not a single isolated purchase.
+ 
+-Prices add a second forward-looking relation:
++Chapter 1's price-setting argument supplies the second forward-looking
++relation. In this small model marginal cost is proportional to the output
++gap. The slope $\kappa>0$ combines that proportionality with the price
++adjustment coefficient; $0<\beta<1$ is the household discount factor:
+ \begin{equation}
+ \pi_t=\beta E_t\pi_{t+1}+\kappa x_t,
+ \qquad \kappa>0.
+@@ -76,7 +84,9 @@
+ \end{equation}
+ Weak demand lowers current marginal cost and inflation. Expected future
+ inflation also matters because a price chosen today may remain in force.
+-Finally let the notional policy rule be
++Finally let $\phi_\pi$ and $\phi_x$ be policy responses to inflation
++and the output gap, and let $v_t$ be the policy disturbance. The notional
++rule is
+ \begin{equation}
+ i^s_t=\bar i+\phi_\pi\pi_t+\phi_xx_t+v_t.
+ \label{eq:sme-obc-notional-rule}
+@@ -92,7 +102,10 @@
+ \section*{A scalar episode that can be solved on paper}
+ 
+ A scalar model isolates the expectational logic of the full New Keynesian
+-system.  Let $q_t$ be a composite forward-looking variable satisfying
++system. Let $q_t$ be a composite demand or price variable, with $a$
++measuring its dependence on tomorrow, $\rho$ its inherited-state loading,
++and $u_t$ an external forcing term. This illustrative $q_t$ does not carry
++SW's installed-capital interpretation. It satisfies
+ \begin{equation}
+ q_t=aE_tq_{t+1}+\rho q_{t-1}-\gamma i^n_t+u_t,
+ \qquad 0<a<1,
+@@ -101,20 +114,33 @@
+ For this separate scalar teaching model set its reference-rate intercept to
+ zero and let $i^s_t=\phi q_t$, with $\gamma>0$ the rate-sensitivity
+ coefficient (unrelated to SW trend growth).  When the floor binds,
+-$i^n_t=0$.  Once the floor is over, suppose the ordinary continuation is
++$i^n_t=0$. Once the floor is over, write the ordinary continuation with
++slope $s_1$ and intercept $s_0$:
+ \begin{equation}
+ E_tq_{t+1}=s_1q_t+s_0.
+ \label{eq:sme-obc-terminal-rule}
+ \end{equation}
+ This must be a solution of the ordinary slack equation, not arbitrary
+-terminal data. For constant future forcing $\bar u$, substitution of
+-$q_{t+1}=s_1q_t+s_0$ into
+-$(1+\gamma\phi)q_{t+1}=a q_{t+2}+\rho q_t+\bar u$ requires
++terminal data. For constant future forcing $\bar u$, the slack equation
++one date ahead is
++\[
++(1+\gamma\phi)q_{t+1}=a q_{t+2}+\rho q_t+\bar u.
++\]
++Apply the continuation rule twice:
++$q_{t+1}=s_1q_t+s_0$ and
++$q_{t+2}=s_1(s_1q_t+s_0)+s_0$. Substitution gives
++\[
++(1+\gamma\phi)(s_1q_t+s_0)
++=(as_1^2+\rho)q_t+a(s_1+1)s_0+\bar u.
++\]
++The rule must work for every inherited $q_t$ in this slack continuation,
++so match its coefficient and the constant separately. Rearranging gives
+ \[
+ a s_1^2-(1+\gamma\phi)s_1+\rho=0,\qquad
+ s_0[1+\gamma\phi-a(1+s_1)]=\bar u.
+ \]
+-Select its stable root and later verify that the resulting tail remains slack.
++Select the root with $|s_1|<1$ and solve the second relation for $s_0$;
++then verify that the resulting tail remains slack.
+ It is an ordinary continuation, not a third regime.
+ 
+ First guess that the floor binds today only. Substitute the continuation rule
+@@ -168,7 +194,7 @@
+ $u_{t+j}=\bar u=0.075$ for every $j\geq1$. The two continuation identities
+ hold: $0.5(0.1)^2-2.05(0.1)+0.2=0$ and
+ $0.05[2.05-0.5(1.1)]=0.075$. The other slope root is 4 and is unstable. Here $\phi$ is the
+-response of the notional policy rate to the asset-price state; the financial
++response of the notional policy rate to the scalar variable $q_t$; the financial
+ chapter uses $\phi_t$ for the adjusted bank-leverage coefficient, a different
+ object. The one-period formula gives
+ \begin{equation}

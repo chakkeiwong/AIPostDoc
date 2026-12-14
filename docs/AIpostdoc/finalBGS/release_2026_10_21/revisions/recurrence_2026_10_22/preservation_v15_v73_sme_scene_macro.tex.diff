@@ -1,0 +1,107 @@
+--- v15/source/sme_scene_macro.tex
++++ v73/source/sme_scene_macro.tex
+@@ -6,13 +6,16 @@
+ 
+ Suppose the economy produces 100 units of final goods in quarter $t$. The
+ units can be consumed, installed as capital, used by government, or spent on
+-the real resources required to adjust capital and prices. A stripped-down
++other real resource costs. A stripped-down
+ resource account is
+ \begin{equation}
+ Y_t=C_t+I_t+G_t+\mathcal A_t,
+ \label{eq:sme-macro-resource-account}
+ \end{equation}
+-where $\mathcal A_t$ collects adjustment costs. If $Y_t=100$, $G_t=15$,
++where $\mathcal A_t$ collects those other costs for this accounting example.
++In the SW model below, utilization uses goods and investment adjustment
++reduces the capital installed from a given investment flow; Calvo price
++stickiness does not itself add a separate goods cost. If $Y_t=100$, $G_t=15$,
+ $\mathcal A_t=5$, and $I_t=20$, consumption is 60. If investment rises to 21
+ while the other entries are held fixed for this accounting exercise,
+ consumption must be 59.
+@@ -46,7 +49,8 @@
+ 
+ The source model has a richer adjustment-cost function. For a transparent
+ local calculation, let the real cost of moving investment away from a normal
+-level $\bar I$ be
++level $\bar I$ have curvature $\kappa>0$. This is installation-cost curvature,
++distinct from the household portfolio-cost parameter in the bank chapter:
+ \begin{equation}
+ \mathcal C(I_t)
+ =I_t+\frac{\kappa}{2}(I_t-\bar I)^2,
+@@ -126,8 +130,8 @@
+ 
+ \section*{How more productive services can lower marginal cost}
+ 
+-Now let a competitive intermediate producer combine capital services $K_t$
+-and labor $L_t$:
++Now let a producer combine capital services $K_t>0$ and labor $L_t>0$ with
++productivity $A_t>0$ to meet a positive output requirement:
+ \begin{equation}
+ Y_t=A_tK_t^{\alpha}L_t^{1-\alpha},
+ \qquad 0<\alpha<1.
+@@ -135,7 +139,8 @@
+ \end{equation}
+ For a given required output, it chooses inputs to minimize the cost
+ $Z_tK_t+W_tL_t$, where $Z_t$ is the rental price of capital services and
+-$W_t$ is the real wage. Attach multiplier $MC_t$ to the production
++$W_t$ is the real wage. Assume positive factor prices and an interior input
++choice. Attach multiplier $MC_t$ to the production
+ requirement:
+ \begin{equation}
+ \mathcal L=Z_tK_t+W_tL_t
+@@ -199,12 +204,16 @@
+ \qquad \kappa_p>0,
+ \label{eq:sme-macro-phillips}
+ \end{equation}
+-where $\widehat{mc}_t$ is marginal cost relative to its normal level. This is
++where $\widehat{mc}_t=\log(MC_t/MC_*)$ is the log deviation of real marginal
++cost, and $\pi_t$ is inflation in log units relative to its steady rate.
++This is
+ not merely ``inflation depends on cost.'' Current inflation reflects both
+ today's cost pressure and the inflation expected while prices remain sticky.
+-If expected future inflation is held fixed for one numerical step, a one-point
+-fall in marginal cost lowers current inflation by $\kappa_p$ points. If
+-$\kappa_p=0.10$, a two-point fall lowers inflation by 0.20 points. The numbers
++If expected future inflation is held fixed for one numerical step, a
++one-percent fall in marginal cost ($\Delta\widehat{mc}_t\simeq-0.01$)
++lowers log inflation by $0.01\kappa_p$. If $\kappa_p=0.10$, a two-percent
++cost fall lowers log inflation by $0.002$, approximately 0.20 percentage
++points of net inflation near a zero steady inflation rate. The numbers
+ are illustrative, but the sign comes from the price-setting condition.
+ 
+ The limiting cases again matter. With fully flexible prices, the local slope
+@@ -215,9 +224,12 @@
+ 
+ \section*{Why consumption can fall when the nominal rate cannot}
+ 
+-For the household, the expected real net return on a nominally safe asset is,
+-to first order, the nominal net rate minus expected inflation. The realized
+-real payoff instead uses realized inflation:
++For the household, let $i^{\rm actual}_t$ be the nominal net rate fixed today
++and let $\Pi_{t+1}=P_{t+1}/P_t$ be next period's gross inflation. The realized
++real net return is $(1+i^{\rm actual}_t)/\Pi_{t+1}-1$.
++Around zero net rates and inflation, this is approximately
++$i^{\rm actual}_t-\pi_{t+1}$, where $\pi_{t+1}=\log\Pi_{t+1}$.
++Taking today's conditional expectation gives the expected real net return:
+ \begin{equation}
+ r^{\rm real}_t\simeq i^{\rm actual}_t-E_t\pi_{t+1}.
+ \label{eq:sme-real-return-example}
+@@ -242,7 +254,7 @@
+ 
+ The BGS sign pattern is a dated sequence, not three simultaneous arrows:
+ \begin{enumerate}
+-\item A bank purchase relaxes scarce carrying capacity and lowers a required
++\item A central-bank purchase relaxes scarce carrying capacity and lowers a required
+ capital return, conditional on the bank being the marginal constrained holder.
+ \item A lower required return raises $Q_t$ and current installation $I_t$,
+ conditional on the investment adjustment technology.
+@@ -250,6 +262,8 @@
+ start of $t$.
+ \item Cheaper or more abundant capital services can lower marginal cost, and
+ sticky-price firms translate the cost path into a lower inflation path.
++They can respond today to lower costs expected tomorrow, even before the
++new capital provides services.
+ \item At the policy-rate floor, lower expected inflation raises the real safe
+ return and can lower current consumption; the resource account can reinforce
+ the decline while investment absorbs goods.

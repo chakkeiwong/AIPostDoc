@@ -1,0 +1,444 @@
+--- v84/source/sme_scene_macro.tex
++++ v86/source/sme_scene_macro.tex
+@@ -42,10 +42,12 @@
+ \section*{The price of an installed machine}
+ 
+ Let $Q_t$ be the value of one extra unit of installed capital measured in
+-units of current goods. A value $Q_t=1$ says that the next installed unit is
+-worth exactly its one-unit purchase and installation cost. If $Q_t>1$, the
+-installed unit is worth more than its replacement cost and the capital-goods
+-producer has a reason to invest.
++units of current goods. At normal investment, the next installed unit costs
++one unit of goods in the illustration below. Thus $Q_t=1$ equates its value
++and marginal cost at that normal pace. If $Q_t>1$, the installed unit is worth
++more than its marginal cost there, giving the capital-goods producer a reason
++to raise investment above normal. The cost of the next unit then rises as the
++pace of installation increases.
+ 
+ The source model has a richer adjustment-cost function. For a transparent
+ local calculation, let the real cost of moving investment away from a normal
+@@ -58,7 +60,16 @@
+ \label{eq:sme-macro-installation-cost}
+ \end{equation}
+ The producer pays $\mathcal C(I_t)$ goods and receives $Q_tI_t$ units of value
+-from the installed capital. Its date-$t$ problem is
++from the installed capital. Here $I_t$ units become installed machines, while
++the quadratic term is an additional use of current goods. If this illustration
++is combined with the opening resource account, that additional cost belongs
++in $\mathcal A_t$; it must not be counted again in $I_t$. The later SW
++technology instead starts with investment expenditure and lets adjustment
++reduce the machines produced from it. Both make rapid adjustment costly, but
++their resource and installation equations differ.
++
++Take $\bar I>0$ and consider nonnegative investment. For an interior choice,
++the producer's date-$t$ problem is
+ \begin{equation}
+ \max_{I_t}\;Q_tI_t-\mathcal C(I_t).
+ \label{eq:sme-macro-investment-problem}
+@@ -73,7 +84,18 @@
+ $\kappa(I_t-\bar I)$ term is the additional installation cost created by
+ moving faster than normal. The capital price $Q_t$ is the benefit of the next
+ installed unit. Investment rises until benefit and marginal installation cost
+-are equal.
++are equal. This stationary point is a maximum because the objective's second
++derivative is $-\kappa<0$. If the interior formula would be negative,
++nonnegative investment places the optimum at zero:
++\[
++I_t^{\rm opt}=\max\!\left\{0,\bar I+\frac{Q_t-1}{\kappa}\right\},
++\qquad I_t^{\rm opt}=0\quad\text{when}\quad Q_t\leq1-\kappa\bar I.
++\]
++This is the same boundary logic used for household saving in Chapter 1.
++At zero investment, the marginal gain $Q_t-1+\kappa\bar I$ is nonpositive;
++when investment is positive, it is zero at the chosen level. A price below
++one can still support positive investment: one is the price associated with
++normal investment, not generally the zero-investment threshold.
+ 
+ Take $\bar I=5$, $\kappa=0.25$, and let a lower required capital return raise
+ $Q_t$ from $1.00$ to $1.05$. Equation
+@@ -83,10 +105,12 @@
+ \]
+ The additional 0.20 illustrates the investment rule; it is not a BGS
+ calibration.  A higher financial valuation has changed a real installation
+-choice.  If $\kappa$ were very large, investment would barely move.  If
+-$Q_t\leq1$ and investment had a non-negativity or irreversibility boundary,
+-the interior condition could cease to apply.  A lower spread therefore does
+-not guarantee a large investment response.  The adjustment technology and
++choice.  If $\kappa$ were very large, investment would barely move. With these
++particular numbers the zero-investment threshold is $1-0.25(5)=-0.25$,
++so a positive capital price keeps this example interior. Other parameter
++values or an additional irreversibility restriction can make a boundary
++relevant. A lower spread therefore does not guarantee a large investment
++response.  The adjustment technology and
+ feasible set determine how much investment changes.
+ 
+ \section*{The capital clock: investment today, services tomorrow}
+@@ -130,8 +154,15 @@
+ 
+ \section*{How more productive services can lower marginal cost}
+ 
+-Now let a producer combine capital services $K_t>0$ and labor $L_t>0$ with
+-productivity $A_t>0$ to meet a positive output requirement:
++The economy's inherited machine stock is fixed when the quarter begins.
++An individual producer can nevertheless choose how many of those machines'
++services to rent. The rental market allocates the available services across
++firms; it does not create new machines today. In this simple example,
++utilization is fixed at one, so service units and machine units coincide.
++The later SW block makes utilization an additional choice by capital owners.
++
++Now let a producer combine rented capital services $K_t>0$ and labor $L_t>0$
++with productivity $A_t>0$ to meet a positive output requirement:
+ \begin{equation}
+ Y_t=A_tK_t^{\alpha}L_t^{1-\alpha},
+ \qquad 0<\alpha<1.
+@@ -160,7 +191,7 @@
+ \frac{K_t}{L_t}=\frac{\alpha}{1-\alpha}\frac{W_t}{Z_t}.
+ \label{eq:sme-macro-input-ratio}
+ \end{equation}
+-For the omitted substitution, put
++To substitute the input ratio back into marginal cost, put
+ $\zeta_t=K_t/L_t=[\alpha/(1-\alpha)]W_t/Z_t$. Production gives
+ $Y_t=A_t\zeta_t^\alpha L_t$, so the second FOC implies
+ \[
+@@ -216,12 +247,26 @@
+ points of net inflation near a zero steady inflation rate. The numbers
+ are illustrative, but the sign comes from the price-setting condition.
+ 
++The forward-looking term also explains how next period's cheaper production
++can affect prices today. If the expected inflation term obeys the convergent
++forward solution and no explosive terminal component remains, iterating the
++simple equation gives
++\[
++\pi_t=\kappa_p\sum_{j=0}^{\infty}\beta^jE_t\widehat{mc}_{t+j}.
++\]
++A lower expected cost next period then lowers today's inflation by its
++weight $\beta\kappa_p$, holding the other expected costs fixed. This recalls
++Chapter 1's price setter: a price chosen today may remain in place when the
++new machines begin producing. The fuller price-setting derivation below
++adds the source's growth, indexation and demand-curvature terms.
++
+ The limiting cases again matter. With fully flexible prices, the local slope
+ and the adjustment pattern differ. If demand pressure or wages rise enough to
+ offset the capital-cost channel, marginal cost need not fall. More investment
+ is therefore not by itself a proof of lower inflation. The BGS mechanism needs
+ the complete cost and price-setting blocks to deliver that sign.
+ 
++\Needspace{13\baselineskip}
+ \section*{Why consumption can fall when the nominal rate cannot}
+ 
+ For the household, let $i^{\rm actual}_t$ be the nominal net rate fixed today
+--- v84/source/parts_ii_iii_causal_reader_route.tex
++++ v86/source/parts_ii_iii_causal_reader_route.tex
+@@ -1147,17 +1147,36 @@
+ internal-habit model would add the effect of today's consumption on tomorrow's
+ habit utility and would be a different preference problem.
+ 
++The letter $\Lambda_t$ here denotes marginal utility at one date. In Chapter 4,
++$\Lambda_{t,t+1}$ denoted a discount factor across two dates. The corresponding
++factor here is $\beta\Lambda_{t+1}/\Lambda_t$, later written $M_{t,t+1}$.
++The number of dates in the subscript distinguishes the two uses.
++
+ Now write $H=h/\gamma<1$ for the balanced-growth habit coefficient, where
+ $\gamma>0$ is gross balanced growth. Lowercase $c_t$ and $l_t$ denote
+ log deviations of consumption and hours from that path. Around the
+-balanced-growth path, the percentage movement in the habit-adjusted amount is
++balanced-growth path, $\bar C_t=\gamma\bar C_{t-1}$, so the reference
++habit-adjusted amount is
++$\bar X_t=\bar C_t-h\bar C_{t-1}=\bar C_t(1-H)>0$.
++A small movement around that path gives
++\[
++dX_t=dC_t-h\,dC_{t-1}
++=\bar C_t c_t-h\bar C_{t-1}c_{t-1}
++=\bar C_t(c_t-Hc_{t-1})
++\quad\text{to first order}.
++\]
++Divide by $\bar X_t$. Since $dX_t/\bar X_t$ is the first-order log
++deviation $\widehat X_t$, the percentage movement in the habit-adjusted amount is
+ \begin{equation}
+ \widehat X_t
+ =\frac{1}{1-H}c_t-\frac{H}{1-H}c_{t-1}.
+ \label{eq:reader-p23-habit-linear-step}
+ \end{equation}
+ The two coefficients arise by differentiating $C_t-hC_{t-1}$ and then dividing
+-by its steady value $C_*(1-H)$.  Taking logs of
++by its balanced-growth value $\bar C_t(1-H)$. Let $W^h_*$ denote
++the household's marginal rate of substitution between hours and consumption,
++expressed as a real wage at that reference allocation; it is derived just
++below. Taking logs of
+ \eqref{eq:reader-p23-habit-marginal-utility} gives
+ \begin{equation}
+ m_t\equiv\widehat\Lambda_t
+@@ -1166,8 +1185,19 @@
+ \label{eq:reader-p23-marginal-utility-log-step}
+ \end{equation}
+ The labor factor first contributes
+-$(\sigma_c-1)L_*^{1+\sigma_l}l_t$.  The household labor first-order
+-condition uses the marginal rate of substitution between hours and goods:
++$(\sigma_c-1)L_*^{1+\sigma_l}l_t$. To express this in consumption and
++wage units, differentiate the source utility with respect to hours, holding
++consumption and the external habit standard fixed:
++\[
++U_{L,t}
++=\frac{X_t^{1-\sigma_c}}{1-\sigma_c}
++ \mathcal E_t(\sigma_c-1)L_t^{\sigma_l}
++=-X_t^{1-\sigma_c}\mathcal E_tL_t^{\sigma_l}.
++\]
++This expression extends to $\sigma_c=1$ by the stated utility limit.
++Dividing its negative by $U_{C,t}=X_t^{-\sigma_c}\mathcal E_t$ cancels
++the labor factor and leaves one power of $X_t$. The household labor
++first-order condition therefore uses the marginal rate of substitution
+ \[
+ W^h_t=-\frac{U_{L,t}}{U_{C,t}}=X_tL_t^{\sigma_l}.
+ \]
+@@ -1177,8 +1207,8 @@
+ wage is $W_*=\phi_w W^h_*$; substituting it directly would overstate this
+ coefficient. This is the required steady-state substitution
+ between the preference derivative and the reported consumption row.
+-Substituting \eqref{eq:reader-p23-habit-linear-step} into this last line
+-produces the marginal-utility row used below:
++Substituting \eqref{eq:reader-p23-habit-linear-step} into
++\eqref{eq:reader-p23-marginal-utility-log-step} produces the marginal-utility row used below:
+ \begin{equation}
+ m_t=-\frac{\sigma_c}{1-H}c_t
+ +\frac{\sigma_cH}{1-H}c_{t-1}
+@@ -1189,8 +1219,23 @@
+ written in the source's steady-state consumption units.  Thus $m_t$ is not a
+ new behavioral shock; it is the log movement in the household budget
+ multiplier derived from preferences.  The
+-deposit first-order condition~\eqref{eq:reader-p23-consumption-level-euler},
+-after log-linearization, says
++deposit first-order condition~\eqref{eq:reader-p23-consumption-level-euler}
++connects those movements across dates. Let $\bar\Lambda_t$ be marginal utility
++on the deterministic balanced-growth path and $\bar R^d$ its steady real
++payoff. The steady Euler condition is
++$\bar\Lambda_t=\beta\bar\Lambda_{t+1}\bar R^d$.
++Write the realized log payoff deviation as
++$\widehat R^d_{t+1}=\log(R^d_{t+1}/\bar R^d)$ and recall that
++$r_t^d=E_t\widehat R^d_{t+1}$ in the linear system. Divide the level Euler
++condition by its steady counterpart, then expand the exponentials:
++\[
++e^{m_t}=E_t\!\left[e^{m_{t+1}+\widehat R^d_{t+1}}\right]
++\quad\Longrightarrow\quad
++1+m_t\simeq1+E_tm_{t+1}+E_t\widehat R^d_{t+1}.
++\]
++Products and squares of deviations are second order here. This step does not
++replace the log of an expectation by the expectation of a log in the exact
++stochastic model. The first-order equation is
+ \begin{equation}
+ m_t=E_tm_{t+1}+r^d_t.
+ \label{eq:reader-p23-bond-foc-linear}
+@@ -1267,11 +1312,12 @@
+ first change the capital producer's marginal
+ installation condition before any goods are committed to investment.
+ 
+-\par\noindent\begin{minipage}{\textwidth}
++\par\bigskip
++\Needspace{23\baselineskip}
++\noindent\begin{minipage}{\textwidth}
+ \section{Why a lower required capital return raises investment}
+ % BGS-VISUAL-P027 (D032)
+ \BGSVisualPlacement{P027}
+-\end{minipage}\par
+ 
+ A capital claim is valuable because one installed unit yields rental income
+ and can be resold after depreciation. In levels, let $Q_t$ be the date-$t$
+@@ -1286,6 +1332,7 @@
+ \left\{\mathcal Z_{t+1}+(1-\delta)Q_{t+1}\right\}\right].
+ \label{eq:reader-p23-q-level}
+ \end{equation}
++\end{minipage}\par\medskip
+ Here $\mathcal Z_{t+1}$ is the rental payoff after utilization cost.
+ This is SW's model-appendix capital FOC, equation 18, divided by current
+ marginal utility.
+@@ -1355,7 +1402,7 @@
+ Here $\widehat M_{t,t+1}=\log(M_{t,t+1}/M_*)=m_{t+1}-m_t$;
+ $m_t$ is the marginal-utility deviation, whereas $\widehat M$ compares
+ marginal utility across two dates. The earlier deposit Euler equation now
+-supplies precisely the missing term:
++expresses that mean discount-factor movement in return units:
+ \[
+ E_t\widehat M_{t,t+1}=E_tm_{t+1}-m_t
+ =-r^d_t=-\left(r^n_t-E_t\pi_{t+1}+v_{u,t}\right).
+@@ -1384,8 +1431,14 @@
+ than jumping without limit.  For that, building quickly must be costly at the
+ margin.
+ 
+-Capital producers compare this value with the marginal cost of changing the
+-pace of installation.  Let $S(I_t/I_{t-1})$ be an adjustment-cost function
++The installation margin compares this value with the marginal cost of
++changing the pace of investment. In SW's model appendix, the household owns
++capital and chooses investment and utilization. Describing an installation
++producer is a way to isolate that household's investment margin, with its
++own capital value and financing multiplier; it does not add a new source
++agent. The source adjustment cost depends on investment growth, unlike the
++simple level-cost example at the start of this chapter.
++Let $S(I_t/I_{t-1})$ be an adjustment-cost function
+ with $\gamma$ the steady gross investment-growth rate,
+ $S(\gamma)=S'(\gamma)=0$, and $S''(\gamma)>0$. Around balanced growth, write
+ $x_t=i_t-i_{t-1}$ for the movement in investment growth.  The derivative of
+@@ -1399,7 +1452,24 @@
+ capital, zero in steady state. Write $g_t=I_t/I_{t-1}$ and
+ $G_t=e^{v_{i,t}}[1-S(g_t)]I_t$ for installed investment. In this derivative
+ calculation $G_t$ denotes installed investment, not the exogenous spending
+-in the resource account. Direct differentiation gives
++in the resource account. Hold the efficiency disturbances and adjacent
++investment choices fixed while changing $I_t$. The two ratios respond as
++\[
++\frac{\partial g_t}{\partial I_t}=\frac{1}{I_{t-1}},
++\qquad
++\frac{\partial g_{t+1}}{\partial I_t}
++=-\frac{I_{t+1}}{I_t^2}=-\frac{g_{t+1}}{I_t}.
++\]
++For current installation, the product rule differentiates both $I_t$ and
++$1-S(g_t)$. For next period, $I_{t+1}$ is fixed, and the two minus signs
++from $1-S$ and its ratio derivative cancel:
++\[
++\frac{\partial G_{t+1}}{\partial I_t}
++=-e^{v_{i,t+1}}I_{t+1}S'(g_{t+1})
++ \left(-\frac{I_{t+1}}{I_t^2}\right)
++=e^{v_{i,t+1}}g_{t+1}^2S'(g_{t+1}).
++\]
++The current and next-date derivatives together are
+ \begin{align*}
+ \frac{\partial G_t}{\partial I_t}
+  &=e^{v_{i,t}}[1-S(g_t)-g_tS'(g_t)],\\
+@@ -1527,7 +1597,15 @@
+ Let $K^p_t$ be installed physical capital at the end of $t$, $K^s_t$ the
+ capital services used during $t$, and $Z_t$ utilization of inherited
+ capital. Their lowercase versions are log deviations from balanced growth;
+-normal utilization is one. The distinction is easiest to see on a clock:
++normal utilization is one. In levels, services are the inherited stock times
++its intensity of use:
++\[
++K^s_t=Z_tK^p_{t-1},\qquad
++\frac{K^s_t}{\bar K^s_t}
++=\frac{Z_t}{1}\frac{K^p_{t-1}}{\bar K^p_{t-1}}.
++\]
++Taking logs gives $k^s_t=k^p_{t-1}+z_t$; no new installation enters this
++current-services relation. The distinction is easiest to see on a clock:
+ \[
+ \begin{array}{c@{\quad\longrightarrow\quad}c@{\quad\longrightarrow\quad}c}
+ \text{end of }t-1&\text{production during }t&\text{end of }t\\
+@@ -1542,7 +1620,15 @@
+ $\bar I_t/\bar K^p_t=1-(1-\delta)/\gamma\equiv\chi_i$.
+ Positive steady investment requires $\gamma>1-\delta$.
+ Divide the level change by $\bar K^p_t$ to obtain the source's
+-growth-adjusted accumulation law (SW equation 8):
++growth-adjusted accumulation law (SW equation 8). The intermediate
++first-order level change shows where the three terms come from:
++\[
++\bar K^p_t k^p_t
++\simeq(1-\delta)\bar K^p_{t-1}k^p_{t-1}
++ +\bar I_t(i_t+v_{i,t}).
++\]
++The existing stock contributes the first term; ordinary investment and its
++conversion efficiency contribute the other two. Division gives
+ \begin{equation}
+ k^p_t=\frac{1-\delta}{\gamma}k^p_{t-1}
+ +\left(1-\frac{1-\delta}{\gamma}\right)i_t
+@@ -1573,8 +1659,17 @@
+ \end{align}
+ The positive inherited stock cancels from the interior FOC: the capital owner runs each existing
+ machine harder until the rental benefit of another unit of intensity equals
+-its marginal utilization cost.  Normalizing steady utilization to one and
+-log-linearizing gives
++its marginal utilization cost. At the reference intensity one,
++$R_{k,*}=a'(1)>0$. With $a''(1)>0$, differentiating the FOC gives
++\[
++d\mathcal R^k_t=a''(1)dZ_t,\qquad
++R_{k,*}r^k_t\simeq a''(1)z_t,\qquad
++z_t=\frac{a'(1)}{a''(1)}r^k_t\quad\text{to first order}.
++\]
++SW writes the cost-curvature ratio as
++$\psi=a''(1)/[a'(1)+a''(1)]\in(0,1)$, so
++$a'(1)/a''(1)=(1-\psi)/\psi$. Combining this response with the services
++identity gives
+ \begin{equation}
+ k^s_t=k^p_{t-1}+z_t,
+ \qquad
+@@ -1583,10 +1678,14 @@
+ \end{equation}
+ Recall the distinction: $k^p_t$ is installed physical capital at the end of
+ the period, while $k^s_t$ is the service flow used in current production.
+-With positive marginal utilization cost $a'(1)>0$ and curvature
+-$a''(1)>0$, the utilization parameter is defined by
+-$\psi=a''(1)/[a'(1)+a''(1)]\in(0,1)$. Indeed, the linearized FOC gives
+-$r_t^k=[a''(1)/a'(1)]z_t$, which yields the displayed coefficient.  When $\psi$ approaches one, utilization barely responds.
++The same FOC can be read in the opposite direction:
++$r_t^k=[a''(1)/a'(1)]z_t$. With $\psi=1/2$, positive marginal cost and
++curvature are equal, so a one-percent rental-price movement induces a
++one-percent utilization movement to first order. Return to the opening
++100-machine example. If the inherited stock stays fixed, raising utilization
++from one to approximately $1.01$ supplies approximately 101 service units today.
++It does not install a 101st machine. This is the current-production margin
++that remains available while new investment is still being installed.
+ 
+ The limiting cases are physical rather than merely algebraic.  When
+ utilization-cost curvature is very high, $\psi\to1$ and current services are
+@@ -1683,7 +1782,19 @@
+ state, no indexation, a constant desired markup, and common marginal cost.
+ The following prices and costs are log deviations, so the steady markup
+ cancels. To first order the desired nominal price is the aggregate price
+-plus real marginal cost. The resetting firm chooses the discounted average
++plus real marginal cost. This is the same price-setting comparison taught in Chapter 1. In the
++constant-markup approximation, each possible future date contributes a
++marginal profit term proportional to the gap between the chosen price and
++that date's desired price. Discounting and survival give weights
++$(b_p\xi_p)^j$. With $0<b_p\xi_p<1$, the first-order condition is
++\[
++0=\sum_{j=0}^{\infty}(b_p\xi_p)^j
++ E_t\!\left[p_t^*-(p_{t+j}+mc_{t+j})\right].
++\]
++The chosen $p_t^*$ is known at $t$, and
++$\sum_{j\geq0}(b_p\xi_p)^j=1/(1-b_p\xi_p)$.
++Move the desired-price terms to the other side and divide by that total
++weight. The resetting firm therefore chooses the discounted average
+ \begin{equation}
+ p^*_t
+ =(1-b_p\xi_p)\sum_{j=0}^{\infty}(b_p\xi_p)^j
+@@ -1705,7 +1816,10 @@
+ 
+ The price index supplies the second equation.  A fraction $1-\xi_p$ resets and
+ a fraction $\xi_p$ carries its old price forward.  With no indexation, the
+-first-order price-index law is
++first-order price index is the weighted mean
++$p_t=(1-\xi_p)p_t^*+\xi_p p_{t-1}$.
++Subtract $p_t$ from both sides, use $p_t^*-p_t=x_t$, and use
++$p_{t-1}-p_t=-\pi_t$. The resulting law is
+ \begin{equation}
+ 0=-\xi_p\pi_t+(1-\xi_p)x_t,
+ \qquad
+@@ -1713,15 +1827,22 @@
+ \label{eq:reader-p23-price-index-linear}
+ \end{equation}
+ Insert this expression for $x_t$ and $x_{t+1}$ into
+-\eqref{eq:reader-p23-reset-recursion}.  Multiplying by
+-$(1-\xi_p)/\xi_p$ leaves
++\eqref{eq:reader-p23-reset-recursion}. Before cancelling the common factor,
++\[
++\frac{\xi_p}{1-\xi_p}\pi_t
++=(1-b_p\xi_p)mc_t
++ +b_p\xi_p E_t\!\left[
++ \frac{\xi_p}{1-\xi_p}\pi_{t+1}+\pi_{t+1}\right].
++\]
++The bracket has coefficient
++$\xi_p/(1-\xi_p)+1=1/(1-\xi_p)$ on next inflation.
++Multiplying by $(1-\xi_p)/\xi_p$ leaves
+ \begin{equation}
+ \pi_t=b_pE_t\pi_{t+1}
+ +\frac{(1-\xi_p)(1-b_p\xi_p)}{\xi_p}mc_t.
+ \label{eq:reader-p23-calvo-collected}
+ \end{equation}
+-Nothing has leapt from a firm's choice to aggregate inflation: the reset-price
+-recursion says what a price setter wants, and the price-index law says how many
++The reset-price recursion says what a price setter wants, and the price-index law says how many
+ such setters move the aggregate.
+ 
+ The BGS/Smets--Wouters block adds partial indexation and Kimball demand
+@@ -1855,6 +1976,7 @@
+ equation and can fail separately.
+ \end{lesson}
+ 
++\Needspace{20\baselineskip}
+ \section{Why a lower bound now becomes unavoidable}
+ 
+ The consumption equation contains expected inflation and the actual nominal

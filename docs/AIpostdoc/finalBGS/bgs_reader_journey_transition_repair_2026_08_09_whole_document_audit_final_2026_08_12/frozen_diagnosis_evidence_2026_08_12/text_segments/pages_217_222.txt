@@ -1,0 +1,352 @@
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                               202
+
+member is propagated through the transition associated with its candidate regime. Let Xt|t−1 denote
+the prior state ensemble. The corresponding predicted-observation ensemble Zt|t−1 contains the
+measurement map evaluated at those states plus measurement-error draws. Sample cross-covariance
+between the two ensembles then determines which hidden-state coordinates move when the observed
+data are surprising. With centered ensemble anomalies denoted by bars, the update is
+    The scalar analogue makes the update easier to read. Let x−                                    −
+                                                               t be a predicted hidden state, let zt
+be its noisy predicted observation, and let zt be the observed datum. Then
+
+                                   −             −                      Cov(x−    −
+                                                                             t , zt )
+                              t = xt + Kt (zt − zt ),
+                             x+                               Kt =                    .
+                                                                         Var(zt− )
+
+The innovation zt − zt− is the observed surprise. The gain is large when predicted hidden states and
+noisy predicted observations co-move strongly. Replacing the scalar covariance and variance with
+ensemble cross-products gives
+                                                                       −1                 
+                                                ′               ′
+                      Xt|t = Xt|t−1 + X̄t|t−1 Z̄t|t−1 Z̄t|t−1 Z̄t|t−1           zt 1′ − Zt|t−1 .   (14.4)
+
+The common 1/(J − 1) normalization cancels between the sample cross-covariance and observation
+covariance. The first term is the prior state ensemble; the second is the gain times the observation
+innovation. Omitting the first term would leave only an increment. Equation (14.4) is therefore a
+local, dimensionally coherent reconstruction of the EnKF update under the stated noisy-observation
+convention. It is inference machinery, not a household or bank equation. If a compact source display
+omits the prior term or the noise convention, that omission remains a source-boundary issue rather
+than an executable update.
+     In plain language, the new state estimate equals the prior prediction plus a correction from the
+data. The correction is large when a hidden state and the observed surprise move together across
+the ensemble, and small when they do not. Filtering changes inference about latent states; it does
+not add a household preference or bank constraint. Numerical stabilization may therefore repair the
+filter calculation while leaving an error in the economic transition untouched.
+
+
+14.2       The Filter As The Empirical Receiver Of The Spell
+
+How does the forecast error turn a prior state prediction into an updated state estimate?
+
+                                     prior state                   predict ob-
+                                                                    servation
+
+
+
+
+                                    update state                  forecast error
+
+
+
+Visual. Observed data do not reveal the latent BGS state or the lower-bound spell directly.
+
+     The spell is a conditional path, not an observation. This section records the same inherited
+filtering interface in the form used by the applied BGS reconstruction: a predicted hidden state
+produces observations, and the forecast error updates the latent distribution. It does not reopen
+the lower-bound derivation.
+     The econometrician sees consumption growth, inflation, the federal funds rate, balance-sheet
+quantities, and spreads under their measurement conventions. Bank net worth, shadow values,
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                        203
+
+notional policy rates, and many structural shocks remain latent. The forecast error in the visual
+therefore updates a distribution over those hidden quantities rather than revealing one state or spell
+directly.
+    In a purely linear Gaussian model, the Kalman filter gives an exact recursive update. The prior
+step predicts the state and observables before seeing the new data:
+
+                                    xt|t−1 = Et−1 xt ,       zt|t−1 = Hxt|t−1 .
+
+The update compares the actual observation zt with zt|t−1 and moves the latent state in the direction
+that makes the observation less surprising. The lower-bound transition is piecewise because it
+depends on the selected spell, so the applied implementation replaces closed-form covariances with
+sample covariances from an ensemble. Equation (14.4) is the inherited update used here; the
+BGS-specific question is which transition and measurement rows feed it.
+
+Why this matters for the BGS reconstruction. BGS reports empirical effects of asset
+purchases and liquidity tools. Those estimates depend both on the structural equations and on how
+the filter infers latent shocks and states from observed data. A source-led reconstruction specifies
+the transition and measurement equations being tested; the filter determines how that specification
+reads the historical observations. An error can therefore enter on either side:
+    Location                       Example mistake                          Consequence
+    Transition equation            wrong lower-bound spell object or        the model simulates the wrong
+                                   wrong bank net-worth law                 economic dynamics
+    Measurement equation           wrong GDP scaling for QE or              the same simulated state is
+                                   liquidity observables                    compared to the wrong data object
+    Prior or parameter map         a parameter is transformed               posterior kernels differ even when
+                                   differently across software              model equations are identical
+    Filter update                  ensemble covariance is singular or       likelihood diagnostics may reflect
+                                   stabilized differently                   numerical filtering behavior rather
+                                                                            than economic disagreement
+
+A successful filter run evaluates one declared transition, measurement, parameter, and numerical-
+update specification. It does not derive those equations or show that they equal the model described
+by the paper.
+
+
+14.3       BGS Lower-Bound Spell Consistency
+
+Which BGS rate and inequality decide each date of the spell?
+
+                               actual BGS rate                       notional BGS rate
+
+
+
+
+                          observed federal funds rate               binding/slack margin
+
+
+Visual. Spell consistency is checked against the notional-rate inequality, while private agents transact
+at the actual constrained rate.
+   Filtering can only infer a path after the model specifies which rate enters private pricing and
+which rate selects the regime. We therefore return from the statistical object to the three rate roles
+before introducing the BGS equation families.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                               204
+
+    The BGS lower-bound row is short, but the row is not self-contained. It becomes an economic
+equilibrium restriction only after it is attached to a notional-rate rule, a constrained actual rate, a
+spell-selection rule, and the measurement equation for the federal funds rate. This section spells out
+that attachment before the paper-specific BGS deltas are introduced.
+    There are three rate roles to keep separate. The notional rate rts says what the Taylor rule
+would choose. The actual rate rtn says what households and banks can transact at after the bound
+is enforced. The federal funds series measures that actual instrument plus its level intercept. During
+a binding spell the first rate can keep falling while the latter two remain at the bound. Their gap
+measures the missing conventional-policy movement and can become an input to an endogenous QE
+rule.
+    Use rts for the notional, or shadow, short nominal rate generated by the Taylor rule. Use rtn for
+the actual constrained short nominal rate that enters household and bank pricing equations. In net
+log-deviation notation the source lower-bound row is
+                                            rtn = max{0, rts }.                                   (14.5)
+The equivalent two-regime equation is
+                              slack regime:        rtn − rts = 0,    rts ≥ 0,                     (14.6)
+                                binding regime:         rtn = 0,     rts < 0.                     (14.7)
+Equations (14.6)–(14.7) are the BGS version of the OccBin regime switch. The model row that
+changes is the actual-rate equation. The notional rule is still computed in both regimes because its
+sign verifies the spell.
+    The notional rule has three BGS-specific ingredients beyond the usual inflation response: the
+output gap, output-gap growth, and the credit-spread term. Write it compactly as
+                  rts = ρrt−1
+                          s
+                              + (1 − ρ) ϕπ πt + ϕy ytgap + ϕ∆y ∆ytgap − ϕs sprt + vr,t ,          (14.8)
+                                                                                
+
+                   ytgap ≡ yt − yt∗ ,    ∆ytgap ≡ ytgap − yt−1
+                                                           gap
+                                                               ,                                  (14.9)
+                               k      d
+                   sprt ≡ Et rt+1 − rt .                                                         (14.10)
+The output gap uses the flex-price-flex-wage allocation yt∗ . It is not raw output growth. The spread
+uses the expected capital return relative to the deposit return. It is not the observed GZ spread
+unless the observation equation has already mapped the model spread into that data series.
+   Now substitute the Fisher/deposit bridge into the spread. The deposit return used by households
+and banks is
+                                      rtd = rtn − Et πt+1 + vu,t .                             (14.11)
+Therefore the spread entering the notional rule is
+                                  sprt = Et rt+1
+                                             k
+                                                 − rtn + Et πt+1 − vu,t .                        (14.12)
+This equation is the first useful diagnostic. In the slack regime rtn = rts , so the notional rule partly
+feeds back on itself through the deposit-return component of the spread. In the binding regime
+rtn = 0, so the current actual short rate no longer carries the negative shadow-rate movement into the
+deposit return. The negative shadow-rate movement still matters, but it matters through expected
+spell duration and through policy rules that explicitly use the shadow-rate shortfall.
+    Combining (14.8) and (14.12) gives the regime-aware shadow rule:
+                         rts = ρrt−1
+                                 s
+                                     + (1 − ρ) ϕπ πt + ϕy ytgap + ϕ∆y ∆ytgap
+                                               
+
+                                    − ϕs (Et rt+1
+                                              k
+                                                  − rtn + Et πt+1 − vu,t ) + vr,t .              (14.13)
+                                                                            
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                        205
+
+This display explains why replacing rtn with rts everywhere is not a harmless convention. At the
+lower bound the two objects differ by
+
+                                          t ≡ rt − rt = max{0, −rt }.
+                                       gapZ                                                                (14.14)
+                                               n    s            s
+
+
+If a candidate model puts rts in the Euler or deposit row, it adds the extra term rts − rtn = −gapZ  t
+to the household and bank funding return whenever the lower bound binds. That is a different
+transmission mechanism: the lower bound would no longer prevent the current short rate from
+falling below zero inside private-sector pricing equations.
+     The algebra identifies three distinct economic objects: the actual rate, the notional shadow rate,
+and their lower-bound shortfall. It does not establish that the regime sequence used for the published
+BGS counterfactual satisfies the lower-bound inequalities at every date. A finite simulated path can
+exist even when its proposed binding dates contradict the notional rate along that same path. The
+spell test must therefore be derived separately and applied to the released counterfactual.1
+     The OccBin/Boehl spell test can now be written in BGS variables. For a candidate spell pair
+(l, k), let
+                                                   (l,k)
+                                                 xt+j
+denote the model path produced by imposing the slack row before the spell, the binding row during
+the spell, and the unrestricted terminal solution after the spell. Along that path define the notional
+selector
+                                             (l,k)   s,(l,k)
+                                            χt+j ≡ rt+j .                                      (14.15)
+The candidate pair is coherent only if
+                              (l,k)
+                             χt+j ≥ 0,                                0 ≤ j < l,                           (14.16)
+                              (l,k)
+                             χt+j < 0,                                l ≤ j < l + k,                       (14.17)
+                              (l,k)
+                             χt+j ≥ 0,                                j ≥ l + k.                           (14.18)
+
+The inequalities use the notional rate, not the observed federal funds rate. The federal funds rate
+observes rtn . During a binding spell it tells the reader that the lower bound is active, but it does not
+reveal how far below the bound the notional Taylor rule would have put the economy.
+    This point becomes crucial once endogenous QE rules are added. A natural BGS-style QE
+response uses the shortfall gapZ t = rt − rt as the state variable. In the notation of (14.14), the
+                                         n     s
+
+capital-claim purchase rule can be written as
+                      fcb,t = ρk,1 K
+                      K            fcb,t−1 + ρk,2 K
+                                                  fcb,t−2
+                                    ϕk 1 − ρk,1 − ρk,2                  
+                                                                             QEK
+                              +                           gapZ − ρgap t−1 + ϵt
+                                                                      Z
+                                                                                 ,                         (14.19)
+                                 1 − ϕk       1−ρ            t
+
+
+and the government-bond purchase rule is
+                       ecb,t = ρb,1 B
+                       B            ecb,t−1 + ρb,2 B
+                                                   ecb,t−2
+                                     ϕb 1 − ρb,1 − ρb,2                 
+                                                                             QEB
+                               +                              t − ρgapt−1 + ϵt
+                                                           gapZ       Z
+                                                                                 .                         (14.20)
+                                   1 − ϕb      1−ρ
+These equations are the same policy idea as (14.429)–(14.430), expressed with the explicit actual-
+minus-notional shortfall. They show two limiting cases. If the economy is slack, gapZ
+                                                                                    t = 0 and the
+   1
+    A symbolic check confirms the substitutions in (14.13)–(14.14). The scientific conclusion rests on the economic
+derivation and path inequalities, not on the checking software.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                206
+
+endogenous lower-bound response disappears. If the economy is binding, gapZ t > 0 and the purchase
+rule responds to the depth and change of the shadow-rate shortfall. QE is then a policy response
+to the missing conventional-rate movement, not an independent replacement for the lower-bound
+solution.
+    The federal funds rate observation attaches to the actual constrained rate:
+
+                                            F F Rt = R̄obs + rtn ,                                 (14.21)
+
+where R̄obs is the steady-state observation intercept in the same units as the data. Therefore, during
+a binding spell,
+                                      F F Rt = R̄obs ,     rts < 0.                            (14.22)
+This is not a contradiction. It is exactly the point of the shadow-rate construction: the observed
+rate is pinned at the bound while the notional rule continues to move and to discipline expected
+future regimes.
+    The complete BGS spell-consistency ladder is therefore:
+   1. Compute the flex-output allocation and the output gap ytgap = yt − yt∗ .
+   2. Compute the deposit return from the actual constrained rate through (14.11).
+   3. Compute the capital spread sprt = Et rt+1
+                                            k   − rtd .
+   4. Compute the notional rate from (14.8) or (14.13).
+   5. Impose rtn = rts in slack periods and rtn = 0 in binding periods.
+   6. Recompute the equilibrium path under the assumed spell.
+   7. Accept the spell only if (14.16)–(14.18) hold.
+   8. Map the actual rate, not the notional rate, into the observed federal funds rate.
+   9. If endogenous QE is active, feed the shortfall gapZt into the QE purchase rules, then verify
+      that the resulting asset quantities and bank constraints remain coherent.
+These steps give mathematical content to the statement that the Taylor rule is subject to a lower
+bound. They also expose three consequential reconstruction errors. Copying the max row is
+insufficient if the model never tests spell consistency, maps the notional rate into the observed federal
+funds series, or lets the negative shadow rate enter private Euler equations as the current transaction
+rate. Passing the spell test answers whether the proposed regime sequence is admissible; it does
+not yet reveal what one binding date sends into the private-pricing, purchase, and measurement
+equations. That transmission is the next object to follow.
+
+
+14.4      Worked Transmission Accounting At The Bound
+
+How does one change at the lower bound travel through the BGS transmission equa-
+tions?
+
+                                       bank spread            investment           inflation and
+               QE holder swap
+                                          and q                and costs           consumption
+
+
+Visual. The worked accounting follows one dated perturbation through every receiving equation.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                              207
+
+    Hold one admissible binding date fixed and follow the resulting policy shortfall through the
+economic equations. The calculation does not solve the full model by hand; it identifies which dated
+object moves at each step and which receiver would change if the notional rate, actual rate, or
+purchase quantity were substituted for one another.
+    Hold date t inside a binding spell and follow the policy shortfall through five receiving relations:
+the observed short rate, household deposits, the capital spread, the QE rule, and bank balance-sheet
+capacity. At each step distinguish the notional rate, the actual rate, a return, a GDP-scaled policy
+series, and a balance-sheet quantity. That distinction prevents a numerical path from being read as
+a different economic model.
+    Assume date t is inside a binding spell, so
+
+                              rts < 0,     rtn = 0,         t = −rt > 0.
+                                                         gapZ     s
+                                                                                                (14.23)
+
+The federal funds rate observation is pinned by the actual rate:
+
+                                            F F Rt = R̄obs .                                    (14.24)
+
+The same period can still have a large negative notional rate. The observed short rate therefore does
+not measure the depth of the conventional policy shortfall. The depth is gapZ t , and it is computed
+from the shadow rule.
+   Start with the household funding row. Substituting rtn = 0 into the deposit bridge gives
+
+                                         rtd = −Et πt+1 + vu,t .                                (14.25)
+
+The negative notional rate does not enter this expression directly. If a candidate instead used rts , it
+would imply
+                            rtd,wrong = rts − Et πt+1 + vu,t = rtd − gapZ
+                                                                        t .                   (14.26)
+The candidate would lower the current deposit return by the shadow-rate shortfall even though
+the policy instrument is constrained. That changes both household intertemporal substitution and
+bank funding costs. The correction is not a cosmetic renaming; it changes the economics of the
+lower bound.
+    The consumption Euler row reacts to the real deposit return. In BGS C.53–C.54, rtd is already
+that real-return deviation: rrt is the Fisher real rate and vu,t is added to it. To keep a mnemonic
+for the Euler object without changing its units, define
+
+                                               Rdt ≡ rtd .                                      (14.27)
+
+At the bound,
+                                         Rdt = −Et πt+1 + vu,t .                                (14.28)
+There is no second inflation subtraction. Doing so would treat the C.53 object as a nominal return
+even though C.54 has already converted the actual nominal policy rate into the real rate. A nominal
+deposit-return convention would need a distinct symbol and a rewritten C.53 bridge. The invariant
+point is that the actual constrained rate, not the notional rate, enters the private real return paid
+today.
+   Now follow the bank spread. The capital spread in the policy rule is
+
+                                          sprt = Et rt+1
+                                                     k
+                                                         − rtd .                                (14.29)
+
+At the bound this becomes
+                                    sprt = Et rt+1
+                                               k
+                                                   + Et πt+1 − vu,t .                           (14.30)
+

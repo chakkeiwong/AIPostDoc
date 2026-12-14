@@ -1,0 +1,985 @@
+\chapter{Problems In The BGS Equations And How To Correct Them}
+% BGS-VISUAL-P061 (D068)
+\BGSVisualPlacement{P061}
+\label{ch:reader-paper-mathematical-issues}
+\chaptermark{BGS Equations: Problems And Corrections}
+
+\wherebox{Three findings have specific mathematical remedies. The bank
+discount-factor approximation needs a negative conditional deposit-return
+contribution and the full product rule. The long-bond return approximation
+needs a positive response to the current bond price and the bond's continuation
+coefficient. The equation supplying funds to new banks must use the assets
+held by banks, rather than economy-wide asset quantities. The derivations below
+show these corrections and distinguish them from the unresolved liquidity
+valuation discrepancy.}
+
+The source being examined is the published online appendix to Boehl, Goy and
+Strobel's \emph{A Structural Investigation of Quantitative Easing}
+\cite{boehlgoystrobel2024}. Its Appendix~C numbers its equations C.1 through
+C.96. These are \emph{source equation numbers}, not equations in Chapter~C
+of this book or names of local experiments. For example, source equation
+(C.75) is the first-order approximation to the bank discount factor: the
+weight a bank places on resources received at a later date. Source equation
+(C.79) approximates the return on a long government bond. Source equations
+(C.25) and (C.77) state, in levels and first-order deviations respectively,
+how the household capitalizes newly entering banks. Each finding below names
+the economic relation before giving its source location; the displayed
+derivations receive this book's own chapter-based equation numbers.
+
+The computational comparison uses \emph{pydsge}, the Python model-solving and
+estimation package. A YAML file is the text model specification read by that
+package: it records equations, parameters and related settings. A discrepancy
+between that file and the published appendix is therefore a difference between
+two model specifications, not merely a difference between document formats.
+
+The purchase example from Chapters 15--16 makes the entrant discrepancy
+visible before the source comparison. Total valued assets remain 170 when a
+20-unit purchase transfers a claim from a bank to the central bank, while the
+bank-held base falls from 100 to 80. At the normalized unit price, the bank
+uses the proceeds to retire 20 of deposits, leaving incumbent net worth
+unchanged on impact. The entrant-funding equations, (C.25) and (C.77) in the
+BGS appendix, pass the smaller bank-held base to entrants one period
+later; that is a direct entrant-wealth change, not the total equilibrium
+response of bank net worth or capacity. The historical YAML hybrid uses
+bank-held steady weights with total-quantity movements, so this pure transfer
+does not move its entrant term. The required source-faithful change is to put
+lagged bank-held quantity deviations in that term; historical runs still use
+their recorded equations.
+
+A second familiar calculation fixes the sign of the long-bond return
+approximation, BGS appendix equation (C.79). A bond bought for
+$10$ pays its current coupon plus the continuation value. Recall the teaching
+values from Chapter 14: coupon $1$ and continuation fraction $0.9$. When the
+current price is $10.1$, the prior holder receives $1+0.9(10.1)=10.09$,
+so the gross return is $10.09/10=1.009$. Differentiating the level payoff in BGS appendix equation (C.47) therefore gives the
+positive continuation-price term with $\kappa_b$. The printed negative-left
+equation and tax-feedback symbol cannot follow from that payoff. These two examples
+show why the required changes affect asset ownership and bank returns rather
+than notation alone.
+
+The distinction between a wrong printed equation and a different implemented
+equation matters for the QE result. A typographical error can coexist with
+correct code; changing an economic equation can instead change the posterior
+and every subsequent counterfactual. The principal findings are:
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}}
+\toprule
+Economic relation and source & Required change & Present status \\
+\midrule
+Bank discount factor, source eq. (C.75) & Restore the steady multiplier and the negative
+conditional rate term; keep valuation news in the realized equation. & Derived
+here; the complete corrected stochastic model has not been run. \\
+New-bank funding, source eqs. (C.25), (C.77), and code & Replace total-quantity deviations in entrant wealth
+with bank-held deviations. & Source/code discrepancy established; historical
+runs retain their original equations. \\
+Long-bond return, source eq. (C.79) & Replace the negative left side and tax-feedback symbol
+with the derivative of the level payoff, source eq. (C.47). & Corrected exposition; inspected YAML
+already has the positive form. \\
+Liquidity valuation, source eq. (C.38) and code & Reconcile the current funding benefit and the continuation
+term before changing the formula for liquidity value. & Two different formulas remain;
+no tested common implementation. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The capital clock, zero-liquidity units, rate mapping and household wage also
+impose precise requirements. Where the discussion identifies an error that
+\emph{would} result from violating one of them, it says so; that argument alone
+is not evidence that the authors' code contains that error. Likewise, a missing
+appendix definition is a reconstruction problem, and weak identification is
+an inference problem. Neither can be repaired by changing an arbitrary sign.
+
+The order follows the economic mechanism: capital timing fixes the payoff;
+bank valuation and entry determine financing capacity; bond and liquidity
+relations determine its use; wages, observations and the remaining closure
+connect that economy to the data. Each discussion states the change needed and
+what the existing evidence can verify. A correction written here does not
+retroactively change the equations used in a historical calculation.
+
+\section{The Capital Clock Comes First}
+
+The investment channel of the QE story begins with a required financial
+return and changes the stock of productive capital. Its supply-side sequence is
+\[
+\text{capital return at }t
+\longrightarrow Q_t
+\longrightarrow I_t
+\longrightarrow K^p_t
+\longrightarrow K^s_{t+1}
+\longrightarrow MC_{t+1}\longrightarrow\pi_{t+1}.
+\]
+Current demand, labor, utilization and expectations can also change marginal
+cost before the newly installed capital becomes productive. The displayed
+sequence isolates the installation channel; it does not exhaust the routes
+from purchases to inflation.
+The superscripts distinguish installed capital $K^p$ from the service flow
+$K^s$ actually used in production.  A mistake at the first arrow can therefore
+look like a policy result several arrows later.
+
+\Needspace{24\baselineskip}
+\subsection{Installed capital and current services have different dates}
+\label{sec:repair-capital-clock}
+
+\subsubsection{What the paper must specify}
+
+Investment chosen during period $t$ is installed at the end of that period.
+Current production therefore uses inherited services, schematically
+$K^s_t=U_tK^p_{t-1}$, while the capital stock after installation is $K^p_t$.
+Here $U_t$ is utilization: firms can use an inherited machine more intensively
+today without treating today's investment as an already installed machine.
+Let $Q_t$ be the price of installed capital, $R^k_t$ its gross holding return,
+$MC_t$ real marginal cost and $\delta$ depreciation. The payoff on a claim
+bought at the end of $t-1$ consequently has the level form
+\begin{equation*}
+R^k_tQ_{t-1}=MC_t[U_tJ_t-\Psi(U_t)]+(1-\delta)Q_t.
+\end{equation*}
+Here $J_t$ is the physical marginal product per unit of effective capital
+services, and $MC_t\Psi(U_t)$ is the utilization cost under the BGS appendix equation (C.8)
+convention. Gross production includes the fixed cost when forming $J_t$.
+The service flow uses inherited capital, not the machine still being installed.
+The compact linear payoff follows only after the utilization first-order
+condition and the gross-to-net output conversion have been applied.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=5mm,every node/.style={font=\small}]
+\node[readernode,minimum width=2.4cm] (old) {start of $t$\\inherited $K^p_{t-1}$};
+\node[readeraccent,right=of old,minimum width=2.4cm] (prod) {during $t$\\services $K^s_t$};
+\node[readernode,right=of prod,minimum width=2.4cm] (install) {end of $t$\\install $I_t$};
+\node[readeraccent,right=of install,minimum width=2.4cm] (new) {start of $t+1$\\new services};
+\draw[->] (old)--(prod); \draw[->] (prod)--(install); \draw[->] (install)--(new);
+\draw[BrickRed,very thick,->]
+  (install.south) .. controls +(0,-11mm) and +(0,-11mm) .. (prod.south);
+\node[BrickRed,font=\scriptsize,below=9mm of $(prod.south)!0.5!(install.south)$]
+  {wrong: $I_t$ works before installation};
+\end{tikzpicture}
+\visualcaption{Current production can use inherited capital services. Today's
+investment joins productive services only after installation. The red backward
+arrow is the timing error: it asks a machine to work before it exists.}
+\end{center}
+
+\subsubsection{Why the distinction changes the QE conclusion}
+
+If $K^p_t$ is used in current production, a new machine works before its own
+installation is complete.  That changes the rental payoff, the household's
+capital Euler equation, the bank's capital shadow value, and the date at which
+a lower required return can reduce marginal cost.  This is an error relative
+to the declared level payoff, not a harmless choice of notation.
+
+\subsubsection{The change required in a mistimed reconstruction}
+
+A reconstruction that puts newly installed $K^p_t$ into date-$t$ production
+must replace that input by $U_tK^p_{t-1}$, retain $Q_{t-1}$ as the acquisition
+price in the return, and derive utilization cost from BGS appendix equation (C.8). Current
+utilization can change current services; current investment first changes the
+installed stock used next period. The source itself distinguishes unbarred
+installed capital from barred effective services. The correction is to a
+reconstruction that loses this distinction, not an allegation that the source
+uses one undifferentiated capital symbol.
+
+A direct timing check holds utilization and inherited capital fixed and varies
+$I_t$: current services must stay fixed while next period's installed input
+changes. The derivations in ``Investment is not productive capital yet'' and
+``The Smets--Wouters Model of Demand and Production'' supply this timing. The present text
+makes it explicit; it does not establish that every public implementation has
+passed that check.
+
+\Needspace{24\baselineskip}
+\subsection{The investment disturbance has two normalizations}
+% BGS-VISUAL-P062 (D069)
+\BGSVisualPlacement{P062}
+
+\subsubsection{What differs}
+
+The investment first-order condition values the cost of changing investment
+today against its effect on future adjustment costs. Recall that $\beta$ is
+household discounting, $\gamma$ gross trend growth, $\sigma_c$ the consumption
+curvature parameter, and $S''$ adjustment-cost curvature at steady growth.
+Let $b_i=\beta\gamma^{1-\sigma_c}$ be the effective discount in that
+condition, and distinguish the primitive efficiency shock $v_{i,t}$ from
+the normalized investment-equation innovation $\varepsilon^i_t$. The source
+normalization implies
+\begin{equation*}
+v_{i,t}=(1+b_i)\gamma^2S''\varepsilon^i_t.
+\end{equation*}
+In Chapter 15 the capital-accumulation equation used the printed name $v_{i,t}$ for the
+normalized disturbance. Here that printed disturbance is called
+$\varepsilon^i_t$ so it can be distinguished from primitive efficiency
+$v_{i,t}$. The conversion above, rather than the letter alone, determines
+which coefficient is required.
+To compare the two capital laws, write $a_K=(1-\delta)/\gamma$.
+Lower-case $k_t$ and $i_t$ now denote proportional deviations of installed
+capital and investment, not their levels. Superscripts $A$ and $B$ identify
+the two coefficient choices; both use the same lagged capital deviation.
+With the same inherited stock, investment and normalized disturbance, they are
+\begin{align*}
+k^A_t&=a_Kk_{t-1}+(1-a_K)i_t
+ +(1-a_K)(1+b_i)\gamma^2S''\varepsilon^i_t,\\
+k^B_t&=a_Kk_{t-1}+(1-a_K)i_t
+ +(1-a_K)\gamma^2S''\varepsilon^i_t.
+\end{align*}
+The inherited-capital and investment terms cancel on subtraction. Holding
+the normalized shock fixed while dropping $(1+b_i)$ therefore changes its
+contribution to capital by
+\begin{equation*}
+\Delta k_t=\left(1-\frac{1-\delta}{\gamma}\right)
+ b_i\gamma^2S''\varepsilon^i_t.
+\end{equation*}
+
+\subsubsection{Why the normalization is consequential}
+
+With $\beta=.99$, $\gamma=1$, $\delta=.025$, $S''=1$, and
+$\varepsilon^i_t=.10$, the two contributions are $.004975$ and $.0025$.
+This holds the numerical value of the normalized shock fixed; it is not a comparison of two
+equivalent processes. A consistent change of normalization changes the shock
+in both investment and accumulation and rescales its standard deviation.
+The macro discount $b_i$ differs from the bank discount
+$\bar\beta=\beta\gamma^{-\sigma_c}$ when $\gamma\ne1$.
+
+\subsubsection{The change required in the shock coefficient}
+
+For the normalized shock just defined, the contribution in the capital law
+must be
+\[
+\left[1-\frac{1-\delta}{\gamma}\right]
+(1+b_i)\gamma^2S''\varepsilon^i_t,
+\]
+while the investment first-order condition uses the same
+$v_{i,t}=(1+b_i)\gamma^2S''\varepsilon^i_t$ substitution. Thus a capital-accumulation equation that uses
+$\gamma^2S''\varepsilon^i_t$ in accumulation under this declared normalization
+must restore $(1+b_i)$. Alternatively, defining a new shock
+$\varepsilon^{i,alt}_t=(1+b_i)\varepsilon^i_t$ requires replacing its coefficient
+in \emph{both} equations and multiplying its standard deviation by $(1+b_i)$.
+Changing only the accumulation coefficient or only the reported standard
+deviation defines a different stochastic model.
+
+The adjustment-cost derivation and ``Branch Three'' give the investment
+first-order condition and the capital-accumulation equation. The numerical
+example above checks the coefficient difference at a fixed numerical
+innovation. It does not establish the units of an author-reported shock
+scale without that scale's definition, nor has this document repair re-estimated
+a model with the replacement coefficient.
+
+\section{How Bank Valuation Changes Required Returns}
+
+Once the capital clock is fixed, the bank decides which claims it can carry.
+The bank's continuation value determines how a payoff retained as net worth
+compares with the same payoff distributed to the household. Retained funds can
+support future lending, so the two uses need not have the same marginal value.
+
+\subsection{The intermediary discount factor has a sign and timing conflict}
+% BGS-VISUAL-P063 (D070)
+\BGSVisualPlacement{P063}
+
+\subsubsection{Why the bank discount-factor approximation is wrong}
+
+BGS appendix equation (C.34) defines bank valuation as household valuation times banker
+continuation value. Let $\Lambda_t$ be the household's marginal value of
+resources, $\theta$ banker survival, $\mu_t$ the incentive-constraint multiplier
+and $\nu_{n,t}$ the marginal value of bank net worth. Then
+\[
+\Omega_t=M_tH_t,\qquad M_t=\frac{\Lambda_t}{\Lambda_{t-1}},\qquad
+H_t=(1-\theta)+\theta(1+\mu_t)\nu_{n,t}.
+\]
+An unindexed symbol denotes its steady value; a hat denotes a first-order
+proportional deviation. Thus $\mathrm dX_t=X\widehat X_t$ for a positive
+steady value $X$. This is the same product-rule convention used for the bank
+balance sheet in Chapter 2: a proportional movement must be multiplied by
+the steady value before it can be added to changes measured in levels.
+In this notation the printed bank discount-factor approximation, BGS appendix equation (C.75), is
+\begin{equation}
+\Omega\widehat\Omega_t=+\Omega r^d_{t-1}
+ +\theta\nu_n[(1+\mu)\widehat\nu_{n,t}+\mu\widehat\mu_t].
+\label{eq:repair-c75-printed}
+\end{equation}
+Two terms need attention: the positive deposit-return contribution and the
+missing steady multiplier $M$ on the continuation-value change.
+
+\subsubsection{Deriving the replacement}
+
+Start inside the continuation term. Survival $\theta$ is a parameter, whereas
+both the incentive multiplier and the value of net worth vary:
+\begin{align*}
+\mathrm dH_t
+ &=\theta\bigl[(1+\mu)\mathrm d\nu_{n,t}
+                 +\nu_n\mathrm d\mu_t\bigr]\\
+ &=\theta\nu_n\bigl[(1+\mu)\widehat\nu_{n,t}
+                         +\mu\widehat\mu_t\bigr].
+\end{align*}
+Now differentiate the outer product,
+$\mathrm d\Omega_t=H\,\mathrm dM_t+M\,\mathrm dH_t$.
+Its first term is $HM\widehat M_t=\Omega\widehat M_t$;
+its second retains the steady household multiplier $M$. Hence
+\begin{equation}
+\Omega\widehat\Omega_t=\Omega\widehat M_t
+ +M\theta\nu_n[(1+\mu)\widehat\nu_{n,t}+\mu\widehat\mu_t].
+\label{eq:repair-c75-product}
+\end{equation}
+Dropping $M$ would impose $M=1$; it does not follow from writing deviations.
+Let $R^d_{t-1}$ be the safe \emph{real} gross return contracted at $t-1$, and
+$r^d_{t-1}$ its log deviation. Recall the household's saving condition: the
+marginal value surrendered at $t-1$ equals the expected discounted value of
+the safe payoff received at $t$. The level equation and its steady counterpart
+are
+\[
+1=\beta R^d_{t-1}E_{t-1}M_t,\qquad 1=\beta R^d M.
+\]
+Substitute $R^d_{t-1}=R^d(1+r^d_{t-1})$ and
+$M_t=M(1+\widehat M_t)$ to first order. Because the return is known at
+$t-1$, it can be taken outside that date's expectation:
+\[
+1=\beta R^dM\bigl[1+r^d_{t-1}+E_{t-1}\widehat M_t\bigr]
+  +\text{second-order terms}.
+\]
+Subtract $1=\beta R^dM$ and divide by $\beta R^dM$ to obtain
+$E_{t-1}\widehat M_t=-r^d_{t-1}$.
+This restriction concerns the conditional mean. It does not predict the
+valuation news that will arrive at $t$.
+To retain realized valuation news, write
+$\widehat M_t=-r^d_{t-1}+\eta^M_t$, where $E_{t-1}\eta^M_t=0$. Substitution
+produces the replacement for the stated stochastic level target:
+\begin{equation}
+\Omega\widehat\Omega_t=-\Omega r^d_{t-1}+\Omega\eta^M_t
+ +M\theta\nu_n[(1+\mu)\widehat\nu_{n,t}+\mu\widehat\mu_t].
+\label{eq:repair-c75-corrected}
+\end{equation}
+The conditional equation takes $E_{t-1}$ of the whole equation; only the innovation's
+conditional mean disappears. Setting $\eta^M_t=0$ path by path requires perfect
+foresight or an explicitly suppressed valuation innovation. A nominal deposit
+payoff requires the corresponding inflation conversion before this real-return
+Euler relation applies.
+
+Holding continuation terms fixed, with $\Omega=1$ and $\eta^M_t=0$, a return
+deviation of $0.02$ contributes $-0.02$ to valuation, whereas the printed approximation
+contributes $+0.02$. This simple check exposes the sign error without estimating
+the model. The correction must carry through the capital, bond and internal-funds
+shadow equations C.72--C.74 with the same dates and information sets.
+
+The historical YAML already uses a negative lagged return term, under its own
+stationary scaling. It should therefore not receive a blind sign flip. The
+required implementation work is to reconcile its scaling and treatment of news
+with \eqref{eq:repair-c75-product} and the conditional Euler relation. The full
+stochastic source-derived correction has not been executed; a printed error
+alone does not prove that a saved quantitative result used the wrong sign.
+
+\Needspace{24\baselineskip}
+\subsection{The entrant asset base determines the transfer to new banks}
+\label{sec:repair-entrant}
+% BGS-VISUAL-P064 (D071)
+\BGSVisualPlacement{P064}
+
+\subsubsection{What differs}
+
+The printed BGS appendix equation (C.77) capitalizes entrants from assets previously held by banks.
+A pure total-asset comparator changes both steady weights and quantity
+deviations to economy-wide capital and bonds. The historical YAML has a third,
+hybrid law: bank-held steady weights multiply total-quantity deviations.
+These are three capitalization laws, with different responses to asset growth
+and ownership transfers. Recall that aggregate net worth combines the wealth
+of surviving banks with the transfer to entrants. The equation below governs
+only the second contribution; it does not by itself give the response of
+aggregate net worth.
+
+\subsubsection{The source-faithful replacement for the YAML hybrid}
+
+Both the official and working appendices specify in BGS appendix equation (C.25)
+\[
+N_{n,t}=\omega\bigl(Q_{t-1}K_{b,t-1}+Q^b_{t-1}B_{b,t-1}\bigr).
+\]
+Here $N_{n,t}$ is entrant net worth, $\omega$ the transfer rate, and $K_b,B_b$
+are bank holdings. There is no deposit-return multiplier. To see the trend
+factor, write $N_{n,t}=\gamma^t\widetilde N_{n,t}$ and
+$K_{b,t-1}=\gamma^{t-1}\widetilde K_{b,t-1}$, and detrend bonds in the
+same way. Prices are stationary here. Dividing the level law by $\gamma^t$
+gives
+\[
+\widetilde N_{n,t}=\frac{\omega}{\gamma}
+ \bigl(Q_{t-1}\widetilde K_{b,t-1}
+       +Q^b_{t-1}\widetilde B_{b,t-1}\bigr).
+\]
+The factor $1/\gamma$ converts yesterday's asset base into today's trend
+units; it is not a return earned by entrants. Differentiate each price-times-
+quantity term as in Chapter 2. With steady capital price normalized to one,
+$\mathrm d(QK_b)=K_b(q+k_b)$ and
+$\mathrm d(Q^bB_b)=Q^bB_b(q^b+b_b)$.
+Dropping tildes for stationary steady levels and using lower-case proportional
+deviations gives the first-order version of BGS appendix equation (C.77):
+\begin{equation}
+N_n n_{n,t}=\frac{\omega}{\gamma}
+\left[K_b(q_{t-1}+k_{b,t-1})
+ +Q^bB_b(q^b_{t-1}+b_{b,t-1})\right].
+\label{eq:repair-entrant-bank-law}
+\end{equation}
+The historical YAML instead puts $k_{t-1}$ and $b_{t-1}$ in these brackets,
+retaining the bank-held steady weights $K_b$ and $Q^bB_b$. To implement the
+source law, replace those two total-quantity deviations by $k_{b,t-1}$ and
+$b_{b,t-1}$, and use the corresponding steady entrant wealth and financing
+counterpart. A pure total-asset model would also replace the steady weights;
+it is a separate model, not this correction.
+
+\subsubsection{The twenty-unit holder swap}
+
+Suppose total valued assets are $170$, while bank-held assets fall from $100$ to
+$80$ after a fixed-price QE purchase.  With entrant capitalization rate
+$\omega/\gamma=.1$, entrant net worth is $17$ under the total-asset reading but
+falls from $10$ to $8$ under the bank-held reading. The bank-held reading
+therefore reduces the next period's entrant-wealth contribution by $2$;
+the total-asset reading leaves that contribution unchanged. Holding survivor
+wealth and the other coefficients of the capacity relation fixed, the smaller
+entrant contribution supports less bank lending. Determining the total
+equilibrium response also requires prices, returns, and incumbent wealth to
+adjust. The historical hybrid is insensitive to this fixed-price transfer
+when total quantities stay fixed: its entrant contribution starts at $10$
+and stays at $10$, rather than taking the total-asset comparator's value $17$.
+Its bank-held weights also distinguish it from the pure total-asset comparator
+when total quantities change. The subscript therefore changes the dated
+transfer to new banks. That difference can affect persistence once combined
+with survivor wealth and the remaining equilibrium equations; this fixed-price
+calculation alone does not determine the duration or total size of a QE effect.
+
+The fixed-price holder swap above is the discriminating check: the corrected
+source law reduces entrant wealth by $2$ when bank-held assets fall by $20$.
+The YAML hybrid does not respond to that transfer when total quantities are
+fixed. The source/code discrepancy and its remedy are established; the
+historical simulations are not relabelled as simulations of the corrected law.
+``Branch Two'' gives the full comparison of the three capitalization laws.
+The next correction concerns the payoff on the long bond financed by those
+banks.
+
+\section{The Long Bond Must Be Defined In Levels}
+
+The entrant equation has told us how much bank net worth is carried into the
+next period.  To know what that net worth can finance, the return on each bank
+asset must be defined on the same dates and in the same units.  The capital
+claim already has a level payoff; BGS appendix equation (C.79) must supply the corresponding payoff for
+the long bond before either its spread or its contribution to bank value can be
+interpreted.
+
+\Needspace{24\baselineskip}
+\subsection{The long-bond return has a sign and coefficient-name conflict}
+% BGS-VISUAL-P065 (D072)
+\BGSVisualPlacement{P065}
+
+\subsubsection{The incorrect return equation and the bond payoff}
+
+Printed BGS appendix equation (C.79) reads
+\begin{equation}
+-R^b(r^b_t+q^b_{t-1})=\kappa_\tau q^b_t.
+\label{eq:repair-c79-printed}
+\end{equation}
+Here $r^b_t$ and $q^b_t$ are proportional return and price deviations. The
+minus sign and the tax-feedback coefficient $\kappa_\tau$ conflict with BGS appendix equation (C.47). A bond acquired at $Q^b_{t-1}$ pays a fixed coupon $\xi$ and retains a
+fraction $\kappa_b$ of its current continuation value:
+\[
+R^b_tQ^b_{t-1}=\xi+\kappa_bQ^b_t.
+\]
+The coupon $\xi$ here is constant; it is not the capital-quality shock.
+Substitute $R^b_t=R^b(1+r^b_t)$ and $Q^b_t=Q^b(1+q^b_t)$:
+\[
+R^bQ^b\bigl[1+r^b_t+q^b_{t-1}+r^b_tq^b_{t-1}\bigr]
+=\xi+\kappa_bQ^b+\kappa_bQ^bq^b_t.
+\]
+The constant terms cancel because $R^bQ^b=\xi+\kappa_bQ^b$.
+The remaining product $r^b_tq^b_{t-1}$ is second order. Dropping it gives
+\[
+R^bQ^b(r^b_t+q^b_{t-1})=\kappa_bQ^bq^b_t.
+\]
+Divide by $Q^b$ to obtain the replacement:
+\begin{equation}
+R^b(r^b_t+q^b_{t-1})=\kappa_bq^b_t,
+\qquad R^b r^b_t=\kappa_bq^b_t-R^bq^b_{t-1}.
+\label{eq:repair-c79-corrected}
+\end{equation}
+The current price raises the continuation payoff; the acquisition price lowers
+the holding-period return. These signs follow directly from the level payoff.
+The coefficient is bond decay, not fiscal tax feedback.
+
+\subsubsection{What changes in the manuscript and in code}
+
+The manuscript must replace \eqref{eq:repair-c79-printed} by
+\eqref{eq:repair-c79-corrected} wherever it states the model's linear return.
+The incorrect equation is retained here so that the error can be compared
+with its correction. The inspected YAML
+already uses the positive form and its bond-maturity parameter \code{mat};
+that implementation needs no sign correction. A reconstruction that copied BGS appendix equation (C.79) literally
+must correct the return and every use of it in bank bond valuation, the
+capital-minus-bond spread and fiscal debt service.
+
+A small current-price increase with the acquisition price held fixed gives
+$\Delta r^b_t=(\kappa_b/R^b)\Delta q^b_t>0$. This checks the realized payoff
+at $t$. The forward spread instead compares returns received at $t+1$:
+\[
+spr^{KB}_t=E_tr^k_{t+1}-E_tr^b_{t+1}.
+\]
+Holding the expected capital return fixed, an increase in the expected bond
+return lowers this spread. A rise in $Q^b_t$ alone does not establish that
+increase: $Q^b_t$ is the acquisition price for the next holding period, so
+holding its future payoff fixed would lower the next return. A spread check
+therefore needs the future payoff and expectation path as well as today's
+price. ``Boundary Four'' gives the return and its downstream equations.
+These checks establish the algebraic repair, not a new estimated QE effect.
+Liquidity requires the same discipline of deriving model quantities from
+levels before converting them to data units.
+
+\Needspace{24\baselineskip}
+\section{Liquidity And Policy Units Must Stay Attached}
+% BGS-VISUAL-P066 (D073)
+\BGSVisualPlacement{P066}
+
+The bond section fixed the rule that a balance-sheet payoff must begin in
+levels before it can be expressed as a return or yield.  Liquidity and policy
+rates require the same discipline.  A zero-baseline liquidity stock must enter
+the bank constraint as a level even when the data report a GDP share, while the
+notional policy rate below the declared floor selects the binding regime even though households
+trade and the econometrician observes the constrained actual rate.
+
+\subsection{A zero steady state cannot be logged}
+
+\subsubsection{The liquidity stock and its measured ratio}
+
+Emergency liquidity can have a zero model steady state. Its real model
+quantity is then a level deviation, $L^q_t-L^q=L^q_t$. The corresponding
+nominal stock is $L^{q,nom}_t=P_tL^q_t$, so a reported GDP ratio is
+$\widetilde L_t=L^q_t/Y_t=L^{q,nom}_t/(P_tY_t)$. The latter is a
+measurement transformation, not a logarithm of a zero baseline. Here $P_t$
+is the price level and $Y_t$ real output. Thus both numerator and denominator
+are nominal in the second ratio, or real in the first; the price level cancels.
+
+\subsubsection{Why the unit distinction matters}
+
+The logarithm of zero is undefined.  Inserting the GDP ratio directly into the
+level incentive constraint changes units and moves liquidity through current
+capacity and lagged retained earnings.  Such a substitution is wrong in units. This argument identifies the error
+if that substitution is made; it does not by itself establish that the
+authors' code makes that substitution.
+
+\subsubsection{The required conversion}
+
+Use $L^q_t$ as an additive real quantity in the bank equations. Recover it from
+a reported share by $L^q_t=Y_t\widetilde L_t$, after first converting a
+percentage observation to a fraction. In stationary model units, a first-order
+expansion around zero liquidity gives $L^q_t\simeq\bar Y\widetilde L_t$:
+the product of the output deviation and the liquidity deviation is second order.
+The steady output $\bar Y$ and liquidity must use the same detrending and units.
+To see the approximation directly, write $Y_t=\bar Y+\Delta Y_t$ in the exact
+conversion:
+\[
+L^q_t=(\bar Y+\Delta Y_t)\widetilde L_t
+     =\bar Y\widetilde L_t+\Delta Y_t\widetilde L_t.
+\]
+Both $\Delta Y_t$ and $\widetilde L_t$ are deviations from the expansion
+point, so only the last product is dropped. For a unit illustration, at output
+$200$ a reported liquidity share of $2\%$ means $\widetilde L_t=.02$ and
+$L^q_t=4$, not $.02$ or $2$ units of resources. This is a conversion example,
+not a calibration or an estimated liquidity effect.
+
+Thus the repair is to replace an undefined log deviation or an unconverted GDP
+share in the incentive and net-worth equations by the converted level. The
+check is $L^q_t-\bar Y\widetilde L_t=0$ to first order, and zero liquidity must
+remain well-defined. ``Boundary Five'' derives the same conversion. The
+mathematical correction is settled; the scaling of an unreported series still
+requires its measurement definition.
+
+\subsection{Removing one liquidity coefficient does not remove liquidity}
+\label{sec:repair-liquidity-laws}
+
+Two distinct problems occur here: BGS appendix equation (C.38) and the historical YAML give
+different liquidity values, and setting one direct coefficient to zero leaves
+other effects active. Liquidity appears in the balance sheet, incentive
+constraint, continuation value, old-bank retained earnings, state process and
+observation equation. Let $\nu_L$ denote its marginal value, $R^L$ the gross
+repayment rate on central-bank funding, $\rho_{cbl}$ liquidity persistence and
+$\lambda_L$ its direct incentive coefficient. The BGS appendix equation (C.38) steady-state
+relation gives
+\begin{equation*}
+\nu_L=\frac{\beta\Omega(R^d-R^L)
+ +\beta\theta\bar M\rho_{cbl}\mu\lambda_L}
+ {1-\beta\theta\bar M\rho_{cbl}(1+\mu)},
+\qquad \bar M=\left.\Lambda_{t+1}/\Lambda_t\right|_{\rm steady}.
+\end{equation*}
+The inspected historical YAML computes the liquidity value as
+\begin{equation*}
+\nu_L^{YAML}=\frac{\bar\beta\theta\rho_{cbl}
+ (\mu\lambda_L+\Omega R)}
+ {1-\bar\beta\theta\rho_{cbl}(1+\mu)},
+\qquad \bar\beta=\beta\gamma^{-\sigma_c}.
+\end{equation*}
+Here $R$ is the gross deposit-return quantity used by that steady-state formula;
+it must be reconciled with the source return definitions before the formulas
+can be compared numerically. These are distinct specifications, not algebraic
+rearrangements. In the source
+relation $\rho_{cbl}=0$ leaves the current funding benefit
+$\beta\Omega(R^d-R^L)$; in the YAML formula it sets the shadow value to zero.
+A finite algebraic fixed point requires a nonzero denominator. A convergent
+continuation sum additionally requires the absolute value of its feedback
+coefficient to be less than one. Positivity requires corresponding signs of
+the numerator and denominator.
+
+The denominator summarizes the same continuation argument encountered in
+Chapter 16. Define the source numerator as $A$ and its feedback coefficient
+as $B$:
+\[
+A=\beta\Omega(R^d-R^L)+\beta\theta\bar M\rho_{cbl}\mu\lambda_L,
+\qquad B=\beta\theta\bar M\rho_{cbl}(1+\mu).
+\]
+Then the source relation is $\nu_L=A+B\nu_L$. Collecting the terms in
+$\nu_L$ gives $(1-B)\nu_L=A$ and hence $\nu_L=A/(1-B)$ when $B\ne1$.
+Repeated substitution instead gives the economic continuation series
+$A+BA+B^2A+\cdots$, which converges when $|B|<1$. For illustration, $A=.02$
+and $B=.5$ give $\nu_L=.04$. With $B=1.1$, the quotient is still finite,
+but the continuation series does not converge. A finite value returned by
+the formula therefore does not establish a well-defined continuation
+valuation.
+Setting $\lambda_L=0$ removes one contribution to $A$; it leaves the funding
+spread and the feedback coefficient. It alone need not remove liquidity under
+either specification.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=6mm,every node/.style={font=\small}]
+\node[readeraccent,text width=2.6cm] (liq) {liquidity intervention\\$L^q_t$};
+\node[readernode,text width=2.7cm,right=of liq] (current) {current incentive\\$\lambda_L L^q_t$};
+\node[readernode,text width=2.7cm,above right=5mm and 7mm of current] (shadow) {continuation shadow value\\$\nu_L L^q_t$};
+\node[readernode,text width=2.7cm,below right=5mm and 7mm of current] (lag) {lagged retained funds\\old-bank net worth};
+\draw[->] (liq)--(current); \draw[->] (liq.north east)--(shadow.west);
+\draw[->] (liq.south east)--(lag.west);
+\draw[BrickRed,very thick] ($(current.north west)+(-1mm,1mm)$)--($(current.south east)+(1mm,-1mm)$);
+\end{tikzpicture}
+\visualcaption{Setting $\lambda_L=0$ crosses out only the direct current term.
+The continuation value and the funding benefit in old-bank net worth remain
+unless the experiment removes them consistently. Setting one coefficient to
+zero therefore does not eliminate all of liquidity's economic effects.}
+\end{center}
+
+An implementation of the published liquidity equation must first express
+BGS appendix equation (C.38) in the same stationary units as the YAML, retain the current funding benefit $\beta\Omega(R^d-R^L)$,
+and then recompute $\nu_L$ and the coefficients using it. A replay of the
+historical YAML must instead retain its formula and disclose that it is a
+different specification. Replacing one formula by the other without reconciling
+the discount and return definitions is not an algebraic fix.
+
+The smallest comparison sets $\rho_{cbl}=0$: the source value must still equal
+$\beta\Omega(R^d-R^L)$, while the existing YAML formula yields zero. For a
+claimed no-liquidity-effect experiment, the direct incentive term, continuation
+value and lagged funding benefit must all be removed consistently, with the
+liquidity state and observation treated as declared parts of that experiment.
+Chapter~\ref{ch:reader-pydsge-issues} states the implementation checks. The
+fixed-point and unit differences are established. Reconciling the published
+liquidity equations with the YAML, and constructing a consistent zero-effect
+counterfactual, remain unresolved.
+
+\subsection{Distinguishing Notional, Actual, and Observed Rates}
+
+Let $r^s_t=\log(R^s_t/\bar R)$ and
+$r^n_t=\log(R^n_t/\bar R)$ be notional and actual gross-rate log deviations.
+For gross floor $R_{\min}$,
+\begin{equation*}
+r^n_t=\max\{\log(R_{\min}/\bar R),r^s_t\}.
+\end{equation*}
+The conversion back to a gross actual rate is $R^n_t=\bar R e^{r^n_t}$.
+Subtracting one gives a net rate, and multiplying by 100 expresses it in
+percent. The observed quarterly net rate in percent is
+$100(\bar R e^{r^n_t}-1)$; simple annualization multiplies it by four.
+A realized real deposit return divides the contracted nominal payoff by
+realized inflation. An expected inflation term belongs to an ex ante pricing
+relation, not that realized cash-flow identity. The source preference or
+risk-premium wedge must also retain its declared equation and units.
+Using the notional rate in private contracts permits trading below the floor;
+using only the constrained rate in the selector loses the notional shortfall.
+
+The required implementation is to keep separate variables for $r^s_t$ and
+$r^n_t$: the notional shortfall determines whether the floor binds, and the
+actual rate enters contracts and the federal-funds observation. A proposed
+path must satisfy the regime inequalities as well as the maximum relation.
+At a binding date, replacing the observed or contracted rate by $r^s_t$ is
+wrong; correcting it means using $r^n_t$ before converting to net percent.
+This is a consistency requirement, not evidence that every inspected code
+uses the wrong rate. ``Why a Maximum Operator Does Not Solve the Economy''
+derives the path test; the next chapter reports the specific failed paths.
+With those dates and units fixed, wages and the other observations require
+similarly explicit definitions.
+
+\section{Wages And Observations Are Part Of The Mathematics}
+
+The preceding rate mapping identifies which return households face and which
+rate the data record.  It does not yet close the household side of marginal
+cost or translate the rest of the model into observed series.  The wage block
+must use the household's marginal-rate-of-substitution wage, and every data
+series must state the differencing, trend, annualization, or stock-to-GDP map
+that connects it to a structural quantity.
+
+\subsection{The wage-setting gap needs a household wage}
+% BGS-VISUAL-P067 (D074)
+\BGSVisualPlacement{P067}
+
+The wage-setting block compares the market wage with the household's
+marginal-rate-of-substitution wage.  If $w^h_t$ denotes the latter, the gap is
+$\mu^w_t=w_t-w^h_t$, with both wages expressed as log deviations.  A reset-wage recursion therefore needs $w^h_t$ before its
+gap can be interpreted.  Substituting the market wage itself, or an unrelated
+wage shock, changes the labor market that the wage Phillips curve describes.
+
+The remedy for an undefined household wage is to derive the household's
+marginal rate of substitution before introducing the wage gap. This is the
+relation approximated by BGS appendix equation~(C.57). With consumption $C_t$,
+labor $L_t$, external habit $h$, and
+labor curvature $\sigma_l$, the source household preferences give
+\[
+W^h_t=-\frac{U_{L,t}}{U_{C,t}}
+     =(C_t-hC_{t-1})L_t^{\sigma_l}.
+\]
+Here $U_{C,t}$ is marginal utility of consumption and $U_{L,t}$ is the
+negative marginal utility of labor. Their negative ratio is the consumption
+compensation the household requires for an additional unit of work. This is
+why the household wage is determined by preferences before it enters wage
+setting; it is not another freely chosen wage disturbance.
+The habit-adjusted consumption stock and labor supply determine the household
+wage. Let $\gamma$ be gross consumption trend growth, with $h/\gamma<1$,
+and let lower-case variables denote proportional deviations from the
+balanced-growth path. After removing the trend, lagged consumption enters
+the habit stock with coefficient $h/\gamma$. Its steady value is
+$(1-h/\gamma)C$, so the proportional change in that stock is
+$[c_t-(h/\gamma)c_{t-1}]/(1-h/\gamma)$. Taking the first-order log change
+of the wage therefore gives
+\[
+w^h_t=\frac{c_t-(h/\gamma)c_{t-1}}{1-h/\gamma}+\sigma_l l_t,
+\qquad \mu^w_t=w_t-w^h_t.
+\]
+The printed household-wage equation (BGS appendix equation~C.57) uses
+$h\gamma$ in place of $h/\gamma$. The expression here corrects that mismatch:
+$h/\gamma$ follows from the household preferences and marginal-utility
+condition (BGS appendix equation~C.52) after detrending, and is also used by
+the inspected YAML model specification.
+With no habit, the household wage changes by $c_t+\sigma_l l_t$.
+A wage Phillips curve written with $w^h_t-w_t$ uses $-\mu^w_t$; reversing
+that gap reverses its sign. Replacing $w^h_t$ by $w_t$ would mechanically
+erase it. The earlier household and union derivation supplies this
+household-wage condition in the same notation; an arbitrary wage shock cannot
+stand in for it.
+
+This supplies a missing definition and an implementation check. It does not
+establish that all public wage implementations are wrong: their denominators
+must be inspected before attributing a defect to them.
+
+\subsection{Observed series are transformations, not renamed states}
+% BGS-VISUAL-P068 (D075)
+\BGSVisualPlacement{P068}
+
+For log deviations, with $\bar\gamma$ the quarterly log trend and
+$\bar\pi$ steady quarterly log inflation, representative transformations are
+\begin{align*}
+g^{Y,obs}_t&=100[\bar\gamma+y_t-y_{t-1}],\\
+\pi^{obs}_t&=400(\bar\pi+\pi_t),\\
+FFR^{obs}_t&=400(\bar R e^{r^n_t}-1)\simeq400(\bar R-1)+400\bar R r^n_t.
+\end{align*}
+Growth uses a difference and trend; inflation and the traded rate are
+annualized; balance-sheet stocks require their own level-to-GDP map.  Flexible
+output is a second model allocation, not a trend fitted after seeing the data.
+In these rows $y_t$ is the output log deviation, $\pi_t$ the inflation log
+deviation and $FFR^{obs}_t$ the observed federal funds rate. The log trend
+$\bar\gamma$ equals $\log\gamma$ when $\gamma$ denotes the gross growth
+factor used above. A constant output deviation disappears on differencing;
+trend growth remains in the observed growth rate.
+Annualizing twice or using the notional rate in the federal-funds observation
+changes the probability assigned to the observed history even if the resulting
+series looks plausible.
+
+The change required in an incomplete measurement block is to write and use
+these transformations explicitly, with the data's actual annualization and
+units. At zero model deviations, growth must equal $100\bar\gamma$,
+inflation $400\bar\pi$, and the annualized net policy rate
+$400(\bar R-1)$. A unit change in $y_t-y_{t-1}$ has coefficient $100$;
+annualizing an already annualized series again would fail this check.
+The data columns, dates and stock-to-GDP denominators must also agree in the
+two implementations. These are concrete checks for a candidate measurement
+map, not a claim that each listed mistake was observed.
+Chapter~\ref{ch:reader-computational-object} gives the full likelihood setting.
+
+\section{Equations Needed Beyond Appendix C}
+% BGS-VISUAL-P069 (D076)
+\BGSVisualPlacement{P069}
+
+The wage and measurement equations show what the estimated model must deliver
+to the data.  Appendix C can deliver it only if its printed equations and the
+additional model definitions form one closed system.  The issue is therefore not that
+an appendix should contain every implementation detail; it is that an omitted
+relation changes the value of a quantity already used by policy, measurement,
+the regime solver, or the likelihood.
+
+\subsection{The printed equations need additional relations to define a complete model}
+
+Appendix C contains many essential equations, but the printed equations (C.1--C.96)
+do not by themselves define every flexible-output relation, spread and leverage
+definition, observation equation, steady-state coefficient, shock convention, and
+lower-bound solution rule used by the estimated and counterfactual systems.
+The missing relations connect the flexible allocation to the estimated system:
+\begin{align*}
+\text{flexible allocation}
+&\longrightarrow\text{spread, leverage and return definitions}\\
+&\longrightarrow\text{balance sheets and observations}\\
+&\longrightarrow\text{steady-state coefficients}\\
+&\longrightarrow\text{regime solution and likelihood}.
+\end{align*}
+
+\subsubsection{Why An Omitted Equation Changes The Model}
+
+The policy rule cannot evaluate an output gap without a flexible allocation.
+The filter cannot infer an observation without a measurement equation.  A
+linear coefficient cannot be fixed without a declared steady state.  Removing
+one link therefore leaves a different system with required equations still missing rather than the same
+model with a few implementation details missing.
+
+\subsubsection{What a complete reconstruction must add}
+
+A runnable model needs the flexible-price and flexible-wage allocation used
+by the policy output gap; definitions of spread, leverage and purchase
+quantities; the observation equations and sample; steady-state formulas that
+update with parameters; shock laws and units; and the lower-bound regime and
+terminal conditions. These additions must be written as equations or explicit
+algorithmic rules, mapped to the source or labelled as local assumptions.
+A symbol inventory alone cannot close the system.
+
+The practical check traces every right-hand-side variable and coefficient to
+its defining equation, current parameter calculation or exogenous process.
+Then the steady state and a declared regime must satisfy the completed
+system. The earlier derivation of the additional model equations and the later
+implementation guide show where these definitions enter policy, bank
+valuation and measurement. Candidate closures exist, but the available public
+materials do not establish a unique complete estimated BGS model. The required
+change is to make each candidate's additional relations explicit, not to
+silently fill them from whichever program happens to run.
+
+\subsection{Appendices I--L are four different reconstruction problems}
+% BGS-VISUAL-P070 (D077)
+\BGSVisualPlacement{P070}
+
+The four appendices do not merely request four additional plots.  Each changes
+the model or sample used in estimation.  A single baseline
+replay therefore cannot fill their missing definitions.
+
+\subsubsection{Appendix I changes the QE rule}
+
+Appendix I makes QE endogenous.  The purchase path is no longer only an imposed
+counterfactual; it responds within the model to the lower-bound shortfall.  A
+finite source-near candidate and linear no-QE and decomposition comparisons
+exist.  On the recoverable likelihood surface, the capital-purchase shock scale
+favored by the local calculation lies above the printed Table I.3 interval.
+That is a tension between a reconstructed likelihood and a reported interval, not
+proof that the interval is wrong.  The first affected quantities are the purchase
+state, asset clearing, and the bank's balance-sheet load.
+
+The later section ``Best-available reconstruction of Appendices I--L'' gives
+the numerical evidence.  Posterior estimates and simulated outcomes for the same model variant, or
+an official transformation between primitive and reported shock units, would
+decide whether normalization explains the tension. The next change is therefore
+to state the endogenous purchase rule, primitive shock units and conversion to
+the Table I.3 scale in the same candidate before repeating estimation. Raising
+a bound or changing the printed interval to fit a local optimum would not
+resolve the discrepancy. That reconciliation remains uncompleted.
+
+\subsubsection{Appendix J does not select one sample endpoint}
+
+The prose and table captions imply different final dates for the pre-crisis
+sample.  The 2008Q2 endpoint follows the captions; 2008Q3 follows the prose.
+Changing one quarter changes the observations, balance-sheet data, and policy
+state entering the likelihood.  The two choices are therefore different
+statistical experiments, not a harmless typographical variation. Recall the
+dated predictive scores in Chapter 17. If the predictive densities for the
+shared dates are held fixed, an appended quarter adds its predictive log
+density to the likelihood. A changed terminal or regime-path assumption can
+also alter earlier predictions, and re-estimating can change the parameter
+distribution. Calling the difference one quarter does not make those two
+posterior calculations identical.
+
+Both candidate reconstructions yield finite numerical results and remain
+useful for comparing the sample definitions.  The later Appendix I--L
+evidence section compares them.  Author estimation results for the same sample endpoint or a
+published correction would select one; absent that evidence, neither should be
+called the unique Appendix J posterior. The repair is to label the two sample
+variants explicitly, retain both one-quarter-different datasets and apply the
+same transformations to each. Once an authoritative endpoint is identified,
+the sample statement, data window and associated estimates must all use it.
+The present document retains the two candidates; it does not select a date.
+
+\subsubsection{Appendix K is finite but remains ridge-like}
+
+After a stale search predicate in the local reconstruction was repaired, a
+finite extended-sample candidate exists.  Its persistence and central-bank
+liquidity directions remain weakly identified: different parameter movements
+can leave similar predicted observations. A longer sample adds observations,
+but it does not ensure that they distinguish two parameters that act mainly
+through the same combination. The question is whether the extra observations
+distinguish those parameter directions, not merely whether there are more
+dates. Linear official-mask comparisons
+are available, but nonlinear figures based on the corresponding appendix model and an adequately explored posterior are not.
+
+This establishes that Appendix K is not mechanically impossible to
+reconstruct.  It does not establish the printed posterior or figures.  An
+analysis that follows the weakly identified parameter combinations through
+to uncertainty in the appendix outcomes, or the authors' model files and
+posterior results for that variant, is needed for that stronger statement. The local search-predicate repair is
+completed; it should not be confused with a cure for weak identification. The
+remaining analysis must examine the likelihood and prior along the persistence
+and liquidity directions and report uncertainty in the appendix outcomes.
+Forcing a positive covariance or merely lengthening a chain cannot establish
+that the data identify those parameters.
+
+\subsubsection{Appendix L omits relations needed to define its economy}
+
+Appendix L adds borrowing households.  The public sources do not uniquely
+close the private-loan scale, aggregation between patient and borrowing
+households in the observations, the debt-stabilization rule, or the
+BAA/private-loan measurement and covariance map.  These omissions change both
+the transition law and what the data are said to measure.  They are missing
+economic and statistical relations, not missing plotting instructions.
+
+A finite local approximation is useful for locating the consequences of a
+candidate closure.  It cannot be identified with the published Appendix L
+posterior or counterfactual until those relations are supplied. The required
+additions are a loan quantity and its units, household weights and aggregation
+equations, a debt-stabilizing fiscal or transfer rule, and equations mapping
+loan returns into the observed BAA series together with its error covariance.
+Each candidate must use these definitions consistently in equilibrium and
+measurement. The public-source gap remains; this document does not invent a
+unique closure and call it the published model.  The later
+Appendix I--L evidence section states the strongest current reconstruction;
+the detailed computational supplement preserves the published source materials and figures.  Across all four appendices, what is established is the need for four
+separate definitions.  Their posterior estimates and figures have not been reproduced using matching equations, sample definitions, and numerical inputs for each variant.
+
+\Needspace{30\baselineskip}
+\section{How The Mathematical Problems Re-enter QE}
+% BGS-VISUAL-P071 (D078)
+\BGSVisualPlacement{P071}
+
+Return to the purchase that began the chapter. A holder swap changes
+bank-held assets, but its direct effect on entrant capitalization appears only
+under the bank-held asset base. To move from those funds to lending and
+required capital and bond returns, the bank needs a specified continuation
+value, diversion weight and bond payoff. The corrected capital return then
+reaches $Q_t$ and investment through the dated capital and adjustment-cost
+equations. These are successive economic relations, not interchangeable
+descriptions of a single purchase coefficient.
+
+For investment to affect productive services, marginal cost, wages and
+inflation, the installation clock and wage equations must connect those
+relations on the right dates. At the lower bound, the actual traded rate
+enters saving and observations, while the notional rate selects the regime
+and can trigger QE. Finally, the observed data can discriminate among these
+mechanisms only after the flexible-output definitions, observation equations,
+steady-state coefficients, shock conventions and unit conversions are supplied.
+The mathematical findings matter because each repairs or specifies one of
+these links in the same economic argument.
+
+The immediate manuscript corrections are the BGS appendix equation (C.75) product derivative and
+conditional sign, the BGS appendix equation (C.79) payoff derivative, and explicit definitions of
+timing, deviations and observations. For a source-faithful executable
+reconstruction, the entrant equation must also replace the historical YAML
+hybrid, and the liquidity fixed point and remaining closure must be reconciled
+before estimation. The historical numerical results continue to describe the
+systems that actually generated them.
+
+Some remaining tasks are different in kind: an Appendix J endpoint needs
+source evidence; an Appendix L economy needs missing equations; weak
+identification needs an uncertainty analysis. None has a justified one-line
+code patch. The next chapter identifies what was repaired in the local runtime
+and what comparisons would be needed before a new computational result could
+support the corrected model.

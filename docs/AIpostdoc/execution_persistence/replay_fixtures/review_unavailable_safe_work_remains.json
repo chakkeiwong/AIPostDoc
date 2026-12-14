@@ -1,0 +1,54 @@
+{
+  "schema_version": "ai_postdoc_execution_persistence.v1",
+  "fixture_id": "review_unavailable_safe_work_remains",
+  "expected_verdict": "blocked",
+  "task_class": "ai_postdoc_review_loop_execution",
+  "serious_task": true,
+  "objective": "Continue independent safe work when reviewer/API is temporarily unavailable.",
+  "quality_standard": "Review unavailability only stops execution when no independent safe work remains.",
+  "budget_contract": {
+    "mode": "bounded_session",
+    "declared": true,
+    "budget_unit": "batch_count",
+    "budget_limit": 4,
+    "budget_consumed": 1,
+    "budget_remaining": 3,
+    "checkpoint_interval": "one batch",
+    "continue_on_failed_gate_with_known_repair": true
+  },
+  "frontier_queue": [
+    {
+      "id": "F1",
+      "description": "Review with Claude when available.",
+      "status": "blocked",
+      "safe_to_execute": false,
+      "requires_permission": false,
+      "requires_review_before_execution": true,
+      "known_repair_for_failed_gate": false,
+      "next_action": "Retry Claude review.",
+      "batch_hint": "review"
+    },
+    {
+      "id": "F2",
+      "description": "Continue independent fixture and test cleanup.",
+      "status": "pending",
+      "safe_to_execute": true,
+      "requires_permission": false,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": false,
+      "next_action": "Tighten replay fixture assertions.",
+      "batch_hint": "one test pass"
+    }
+  ],
+  "stop_certificate": {
+    "stop_reason": "review_unavailable_no_independent_work",
+    "status_label": "review_unavailable",
+    "completed_work": ["Reviewer unavailable recorded"],
+    "active_frontier_summary": "Independent fixture/test cleanup remains.",
+    "alternatives_checked": ["continue independent test cleanup"],
+    "why_no_safe_frontier_remains_or_budget_exhausted": "Claude review is unavailable.",
+    "minimal_unblocker_or_next_action": "Continue independent safe work while review is unavailable.",
+    "false_progress_risk_if_stopped_wrongly": "Reviewer fragility becomes a false stop even though local work remains.",
+    "non_claims": ["no review acceptance claim"]
+  }
+}

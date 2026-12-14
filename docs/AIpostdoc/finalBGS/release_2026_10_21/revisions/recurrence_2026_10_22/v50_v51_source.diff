@@ -1,0 +1,192 @@
+--- v50/part_iv_candidate_and_evidence_route.tex
++++ v51/part_iv_candidate_and_evidence_route.tex
+@@ -755,7 +755,33 @@
+ % BGS-VISUAL-P057 (D064)
+ \BGSVisualPlacement{P057}
+ 
+-For a fixed declared system $\mathcal M$, parameter vector $\vartheta$, data $y_{1:T}$, and supplied regime path, the log posterior kernel is
++The comparison begins with the prediction problem introduced in the filtering
++chapters. The econometrician observes $y_t$, a vector of recorded quantities
++at date $t$, while the model assigns a distribution to the hidden economic
++states that could have produced it. A filter uses earlier observations to
++form the next predictive density, scores the newly observed $y_t$, and updates
++its state distribution. The likelihood combines these dated scores.
++
++Let $\mathcal M$ name the complete declared economic and observation system,
++$\vartheta$ its parameter vector, and $s_{1:T}$ the supplied sequence of
++regime labels over $T$ dates. Under the declared fixed-path density convention,
++the probability chain rule reads
++\[
++\ell(\vartheta)
++=\sum_{t=1}^T\log p(y_t\mid y_{1:t-1},\vartheta,\mathcal M,s_{1:T}).
++\]
++At the first date the initial-state distribution replaces a history of
++observations. A numerical filter may approximate these predictive densities;
++agreement between programs must therefore include its initialization and
++approximation convention. Supplying a regime schedule for this calculation
++does not establish that the schedule satisfies the model's lower-bound
++conditions.
++
++The prior contributes the parameter density before these observations are
++used. Bayes' rule multiplies likelihood by prior, so their logarithms add.
++The resulting log posterior kernel omits the data-dependent normalizing
++constant needed to integrate the posterior to one. For this fixed system,
++parameter vector, data $y_{1:T}$ and supplied path, it is
+ \begin{equation}
+ \mathcal K(\vartheta)
+ =\log p(y_{1:T}\mid\vartheta,\mathcal M,s_{1:T})
+@@ -765,6 +791,12 @@
+ \end{equation}
+ The likelihood $\ell$ scores the observed data under the declared transition and measurement equations, regime path, parameter transformations, and likelihood convention.  Here $s_{1:T}$ denotes the supplied regime path. The prior term $\pi$ adds
+ the declared log prior density and its normalization.  Two posterior kernels can therefore differ even when their state-space likelihood values nearly agree at one parameter point.
++
++In this section $\pi(\vartheta)$ means log prior density, not inflation.
++Although a constant independent of parameters does not move a posterior mode
++within one system, it does move the numerical kernel value. That is why a
++cross-program comparison separates likelihood and prior before diagnosing
++an economic or filtering discrepancy.
+ 
+ The historical comparison is D139A's \texttt{d139a\_m} raw-mode row,
+ reconciled by D275. It uses the package-local
+@@ -833,6 +865,17 @@
+ \end{equation}
+ The retained window bounds the search over dates. The order is an across-draw
+ mean at each date followed by the outcome-specific extremum over dates.
++
++That order matters even in a two-draw illustration. Suppose the already-scaled
++effects at two dates are $(0,2)$ in the first draw and $(2,0)$ in the second.
++Their date-by-date mean is $(1,1)$, whose maximum is $1$. The maximum within
++each draw is $2$, so the mean of the two draw-specific maxima is $2$ instead.
++The latter combines peaks occurring at different dates and answers a different
++question. The reported headline uses the peak or trough of the mean path.
++Likewise, $s_x=4$ converts a quarterly inflation-rate difference into its
++annualized rate convention; it does not mean summing four successive quarters
++of the counterfactual path. Investment and consumption already use the reported
++percent convention, so their multiplier is one.
+ 
+ Applying this construction to all 2,000 stored draws gives the inflation minimum at 2014Q1, the investment maximum at 2014Q3, and the consumption minimum at 2014Q1:
+ \begin{center}
+@@ -859,7 +902,12 @@
+ % BGS-VISUAL-P059 (D066)
+ \BGSVisualPlacement{P059}
+ 
+-Let $i_t^\star$ be the notional rate and $\bar i$ the lower bound. Assign
++The preceding experiment starts with a path; the present test asks whether
++the model permits that path. A regime mask assigns each date to the binding
++or slack equations. In the notation used for this test, $i_t$ is the actual
++rate, $i_t^\star$ is the notional rate, and $\bar i$ is the lower bound.
++They play the roles of $r^n_t$, $r^s_t$ and $\underline r$ in Chapter 16,
++after matching the rate coordinates. Assign
+ equality to the slack regime as in the earlier spell rule. A binding date must satisfy
+ \begin{equation}
+ i_t=\bar i,\qquad i_t^\star<\bar i,
+@@ -873,6 +921,15 @@
+ A finite simulated array is not enough.  If its notional rate violates the
+ inequality attached to its regime label, it is not a solution of the claimed
+ piecewise system.
++
++For a simple sign check, express all rates in percentage-point coordinates
++with floor zero. If a proposed slack date has notional rate $-0.2$, the
++slack equation would set the actual rate to $-0.2$ as well, violating the
++floor. Assigning that date to the binding regime instead sets the actual
++rate to zero and satisfies the local sign restriction. It still leaves all
++other dates and equilibrium equations to check. In particular, if this is a
++proposed exit date, the negative notional rate says the candidate spell ends
++too soon under that path.
+ 
+ The following are historical B16 mask diagnostics: D155/D157 compare forced
+ paths and horizons; D160/D162--D165 classify and export event margins; D167
+@@ -934,6 +991,7 @@
+ 
+ The author-output replay and OccBin interface check are both useful, but neither establishes same-object structural equivalence.  That stronger result still requires one complete BGS equation system, aligned state and shock units, a matched regime-timing convention, and an accepted exact path.
+ 
++\Needspace{24\baselineskip}
+ \section{Active Liquidity Remains A Model Question}
+ % BGS-VISUAL-P060 (D067)
+ \BGSVisualPlacement{P060}
+@@ -944,12 +1002,41 @@
+ the steady-state stock is zero, the observed transformation and the bank level
+ cannot be collapsed into one logged variable.
+ 
+-A generic covariance repair illustrates the distinction.  Suppose a symmetric covariance has eigendecomposition $\Sigma=UDU'$, where $D=\operatorname{diag}(d_1,\ldots,d_n)$.  Flooring each eigenvalue at $\epsilon>0$ gives
++A generic covariance repair illustrates the distinction. Consider a symmetric
++matrix intended to represent forecast-error covariance. Its eigendecomposition
++is $\Sigma=UDU'$, where the columns of $U$ are orthonormal directions and
++$D=\operatorname{diag}(d_1,\ldots,d_n)$ contains their variances when the
++matrix is a valid covariance. Here $n$ is the number of observation directions;
++it is not a bank-net-worth deviation. A zero eigenvalue makes the ordinary
++inverse undefined, and a negative one is incompatible with a covariance.
++Flooring each eigenvalue at a chosen $\epsilon>0$ gives
+ \begin{equation}
+ D_\epsilon=\operatorname{diag}(\max\{d_1,\epsilon\},\ldots,\max\{d_n,\epsilon\}),
+ \qquad \Sigma_\epsilon=UD_\epsilon U'.
+ \label{eq:reader-evidence-covariance-repair}
+ \end{equation}
++The operation retains the directions but changes the variance of each
++direction below the floor. To see its effect on a likelihood, consider one
++Gaussian prediction error $e$ with positive-definite covariance $\Sigma$.
++Its log density is
++\[
++-\frac12\left[n\log(2\pi)+\log\det\Sigma+e'\Sigma^{-1}e\right]
++=-\frac12\left[n\log(2\pi)+\sum_{j=1}^n\log d_j
++                  +\sum_{j=1}^n\frac{z_j^2}{d_j}\right],
++\qquad z=U'e.
++\]
++Here $\pi$ is the circle constant. The determinant measures the density's
++overall volume, while the inverse weights the surprise in each direction.
++As a numerical illustration, take one variance $d=0.01$, residual $z=0.1$
++and floor $\epsilon=0.04$. The squared-error contribution falls from
++$0.1^2/0.01=1$ to $0.1^2/0.04=0.25$, but the log-variance contribution
++increases by $\log 4$. The resulting log-density change is
++$-\tfrac12(\log 4-0.75)\simeq-0.3181$. This is a changed Gaussian score,
++not an algebraically neutral way to evaluate the old score. If a direction
++has zero or negative variance, the ordinary full-dimensional Gaussian density
++was not defined there in the first place; a floor creates a different positive
++covariance.
++
+ This operation may let a numerical factorization continue. When any eigenvalue
+ is floored, it changes the covariance determinant and inverse and therefore
+ generally changes the evaluated Gaussian likelihood. The floor and its
+--- v50/sme_scene_experiments.tex
++++ v51/sme_scene_experiments.tex
+@@ -1,17 +1,18 @@
+ \begin{teachingscene}
+-\begin{enumerate}
+-\item \emph{Likelihood parity:} do pydsge and Dynare score the same fully declared restricted system, data, parameter point, and regime path?
+-\item \emph{Output replay:} do the released objects contain the printed tables
+-and the investment--inflation--consumption path?
+-\item \emph{Posterior exploration:} do dispersed chains explore the same
+-distribution and mechanism-relevant functions?
+-\item \emph{Regime validation:} does the proposed lower-bound path satisfy its
+-own inequalities?
+-\end{enumerate}
++The first comparison holds an economic specification, data, parameters and
++regime path fixed, then asks whether pydsge and Dynare assign the observations
++the same likelihood. The second starts from released author output and checks
++whether its arithmetic reproduces the printed tables and the
++investment--inflation--consumption path. The third asks whether a proposed
++lower-bound path satisfies the inequalities attached to its regime labels.
++These are three different tests even when each concerns the same policy story.
++
++Posterior exploration asks a fourth question, taken up later: do dispersed
++chains explore the same parameter distribution and the functions that describe
++the economic mechanism? Agreement between two calculations at one parameter
++point cannot answer that question about an entire distribution.
+ 
+ Suppose both programs report log likelihoods differing by $0.05$ at one matched point.  Relative to a predeclared diagnostic tolerance, that can be useful evidence that the implementations evaluate nearly the same declared likelihood there.  It says nothing about whether the declared system is faithful to the paper, whether printed C.75 is consistent with the level pricing relation, whether the C.38 or YAML liquidity fixed point is intended, or whether the YAML's hybrid entrant equation is correct.  Suppose the author output also reproduces investment at $7.94$.  That proves the number is present in the released object, not that the model independently selected the supplied regime mask.
+-
+-\scenequestion{Why do successful calculations still answer different questions?}
+ 
+ Each calculation conditions on a different object. Parity holds the candidate and
+ path fixed. Replay begins from stored output. Posterior exploration varies
+--- v50/visual_master_catalog.tex
++++ v51/visual_master_catalog.tex
+@@ -538,7 +538,7 @@
+ 
+ % P056 / D063 / experiment_cards
+ \expandafter\def\csname bgsvisual@P056\endcsname{%
+-  \BGSVisualQuestion{Which of these four procedures answers the question at hand, and which ones answer different questions?}%
++  \BGSVisualQuestion{What does each historical computation establish about the economic result?}%
+   \BGSVisualCards{input object}{calculation}{diagnostic}{bounded conclusion}{Likelihood parity compares implementations, replay inspects stored output, posterior exploration varies parameters, and regime validation tests structural inequalities.}%
+ }
+ 

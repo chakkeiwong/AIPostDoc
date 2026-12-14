@@ -1,0 +1,5 @@
+# D329 Node 001: Active Surface Parameter/Jacobian
+
+Verdict: `D329_CROSS_SURFACE_PARAMETER_JACOBIAN_BLOCKER`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d329_active_surface_parameter_jacobian_audit_2026_07_02/run/d329_active_surface_parameter_jacobian_audit_result.json`.

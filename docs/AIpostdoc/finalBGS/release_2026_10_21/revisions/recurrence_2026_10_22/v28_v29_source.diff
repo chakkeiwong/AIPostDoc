@@ -1,0 +1,178 @@
+--- v28/chapter_7_reader_route.tex
++++ v29/chapter_7_reader_route.tex
+@@ -170,6 +170,7 @@
+ those operations separate while adding the hidden-state and measurement maps
+ needed to evaluate either one.
+ 
++\par\medskip\noindent\begin{minipage}{\textwidth}
+ \section{Which BGS State The Filter Is Allowed To Infer}
+ % BGS-VISUAL-P038 (D044)
+ \BGSVisualPlacement{P038}
+@@ -185,6 +186,7 @@
+ balance-sheet series. Bank net worth, asset shadow values, structural shocks,
+ and the notional policy rate are latent. Before the model can test a spell, it
+ must infer a distribution over those latent quantities.
++\end{minipage}
+ 
+ Conditional on the BGS transition, measurement, and regime conventions, the
+ filter performs the familiar cycle:
+@@ -310,6 +312,7 @@
+ declared transition and measurement system. It does not establish that the
+ system is the BGS economy intended by the paper.
+ 
++\par\medskip\noindent\begin{minipage}{\textwidth}
+ \section{Which BGS Payoffs The Bank Receives}
+ % BGS-VISUAL-P039 (D045)
+ \BGSVisualPlacement{P039}
+@@ -320,6 +323,7 @@
+ deposit, liquidity, and measurement conventions that the candidate must choose.
+ The equations below are substitutions and source checks, not a second household
+ foundation.
++\end{minipage}
+ 
+ Let household utility depend on habit-adjusted consumption and labor.  To see
+ where asset pricing comes from, isolate one saving decision.  The household
+@@ -640,8 +644,12 @@
+ \end{align}
+ Division requires a nonzero denominator. Summing the forward continuation
+ requires $|\beta\theta M\rho(1+\mu)|<1$ and the appropriate terminal condition.
+-The recovered author YAML instead defines $b_Y=\beta\gamma^{-\sigma_c}$ and
+-uses
++The recovered author YAML instead places its growth adjustment in
++$b_Y=\beta\gamma^{-\sigma_c}$, where $\gamma$ is gross trend growth and
++$\sigma_c$ is the household's coefficient of relative risk aversion. In
++the following code formula, $R$ is the steady gross real deposit return and
++$\Omega$ denotes the code's steady bank continuation weight, named
++\texttt{OM}. The helper is
+ \begin{equation}
+ \nu_L^Y=\frac{b_Y\theta\rho(\mu\lambda_L+\Omega R)}
+  {1-b_Y\theta\rho(1+\mu)}.
+@@ -665,6 +673,7 @@
+ the reported ratio directly into the bank constraint would change the units of
+ the economic quantity.
+ 
++\par\medskip\noindent\begin{minipage}{\textwidth}
+ \section{Follow One QE Purchase Through The Balance Sheets}
+ % BGS-VISUAL-P041 (D047)
+ \BGSVisualPlacement{P041}
+@@ -678,6 +687,7 @@
+ than the temporary abbreviation for liquidity persistence above. The
+ coefficient $\omega_k$ converts the current-minus-smoothed-lagged rate
+ shortfall into a purchase response.
++\end{minipage}
+ 
+ The recovered author YAML uses the following AR(2) feedback rule. Printed
+ Appendix C.42 gives the exogenous AR(2) process, while Appendix I.1 adds
+--- v28/chapter_8_appendix_family_derivations.tex
++++ v29/chapter_8_appendix_family_derivations.tex
+@@ -174,8 +174,9 @@
+ 
+ This local block checks the receiver of the capital-clock ambiguity: the rental
+ service and resale terms that enter the capital return valued by households and
+-banks.  For an intermediate firm with effective capital services $K^s_t$ and labor
+-$L_t$, write net output as
++banks. For an intermediate firm, let $K^s_t$ denote effective capital services,
++$L_t$ labor and $A_t$ productivity. The gross-output elasticity of capital is
++$\alpha$, and $\Phi$ is the fixed cost in units of output. Write net output as
+ $Y_t=A_t(K^s_t)^\alpha L_t^{1-\alpha}-\Phi$ and real marginal cost as
+ $MC_t$. The nominal wage and service rental price from the auxiliary budget
+ then satisfy
+@@ -206,7 +207,7 @@
+ that substitution may be smooth, but it belongs to a different capital-timing
+ model.
+ 
+-\noindent\begin{minipage}{\textwidth}
++\par\medskip\noindent\begin{minipage}{\textwidth}
+ \subsubsection{Propagation test: price and wage rows receive the dated payoff}
+ % BGS-VISUAL-P045 (D051)
+ \BGSVisualPlacement{P045}
+@@ -356,7 +357,7 @@
+ impulse response therefore cannot identify the capacity channel unless the
+ seller allocation, constraint, and multiplier are reported.
+ 
+-\noindent\begin{minipage}{\textwidth}
++\par\medskip\noindent\begin{minipage}{\textwidth}
+ \subsubsection{Liquidity must be carried through every receiver}
+ % BGS-VISUAL-P046 (D052)
+ \BGSVisualPlacement{P046}
+@@ -432,7 +433,11 @@
+ distinct from the unconstrained steady gross rate used in our log deviations.
+ 
+ Fiscal accounts, policy quantities, and asset holdings must retain their own
+-units. Market clearing gives the stock identities
++units. Let $S_t$ denote outstanding capital claims and $B_t$ outstanding long
++bonds; the superscripts $h$, $b$ and $cb$ identify households, private banks and
++the central bank. Here $S$ names the financial claims on capital; the timing
++example used $K_t$ for the underlying physical stock. Market clearing gives
++the stock identities
+ \begin{align}
+ S_t&=S^h_t+S^b_t+S^{cb}_t,\\
+ B_t&=B^h_t+B^b_t+B^{cb}_t.
+@@ -486,7 +491,11 @@
+ deviations. Parameters remain fixed during this expansion; a parameter
+ comparative static would be an additional, separately defined perturbation.
+ 
+-The household equation has the C.52 structure
++Recall that lower-case $c_t$ and $l_t$ denote consumption and labor deviations.
++The feasible nominal-rate deviation is $r^n_t$, expected inflation is
++$E_t\pi_{t+1}$, and $v_{u,t}$ is the wedge added to the real deposit return.
++With $c_1$, $c_2$ and $c_3$ denoting the coefficients on habit, labor changes
++and the deposit return, the household equation has the C.52 structure
+ \begin{equation}
+ c_t=c_1c_{t-1}+(1-c_1)E_tc_{t+1}
+  +c_2(l_t-E_tl_{t+1})
+@@ -507,6 +516,7 @@
+ Until one of those routes supplies the missing relation and units, the
+ coefficient's provenance is unsupported.
+ 
++\par\medskip\noindent\begin{minipage}{\textwidth}
+ \subsubsection{C.69--C.85 carry valuation into aggregates and data}
+ % BGS-VISUAL-P047 (D053)
+ \BGSVisualPlacement{P047}
+@@ -521,6 +531,7 @@
+ to net worth and spreads. Changing only the C.84--C.85 GDP conversion changes
+ the recorded representation unless that quantity is also substituted back
+ into a structural equation.
++\end{minipage}
+ 
+ Pricing, holdings, and measurement are separate relations. The same asset
+ can appear in all three with different dates, units, and owners. A code equation
+--- v28/sme_scene_bgs_candidate.tex
++++ v29/sme_scene_bgs_candidate.tex
+@@ -29,9 +29,10 @@
+ 
+ \subsection{How future bank net worth is discounted}
+ 
+-Consider one extra unit of bank net worth tomorrow. Under one convention, the
+-banker exits with probability $1-\sigma$; if it survives, the unit supports
+-future assets. Its value is
++Consider one extra unit of bank net worth tomorrow. In this illustration,
++$\sigma$ is the banker's survival probability, the role played by $\theta$
++in the BGS notation above. The banker exits with probability $1-\sigma$;
++if it survives, the unit supports future assets. Its value is
+ \begin{equation}
+ \Omega_{t+1}=(1-\sigma)+\sigma
+ \frac{\partial V_{t+1}}{\partial N_{t+1}}.
+@@ -82,8 +83,9 @@
+ \subsection{Where an investment shock enters}
+ 
+ An innovation earns the name investment shock only after its economic effect
+-is specified. In one deliberately separate illustration a price-unit
+-disturbance $\eta^Q_t$ enters the capital-goods price condition:
++is specified. In one deliberately separate illustration, let $\bar I$ be
++reference investment and let $\kappa$ measure how its deviation raises the
++capital-goods price. A price-unit disturbance $\eta^Q_t$ enters that condition:
+ \begin{equation}
+ Q_t-1-\kappa(I_t-\bar I)=\eta^Q_t.
+ \label{eq:sme-bgs-candidate-investment-shock}
+@@ -118,7 +120,9 @@
+ \label{eq:sme-bgs-candidate-bond-return}
+ \end{equation}
+ This example isolates a nominal coupon's conversion into goods. BGS instead
+-specifies a real coupon and a decaying claim, giving the return
++specifies a real coupon and a decaying claim. Here $\kappa$ is the fraction of
++the bond claim remaining after payment, a different coefficient from the
++investment-price slope in the preceding illustration. This gives the return
+ $(1+\kappa q_{t+1})/q_t$ in its real-price convention. Its unit coupon and
+ decay factor must be carried together when comparing that equation with code.
+ Scaling the coupon by annualized output, or treating $q$ as a yield rather than

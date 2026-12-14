@@ -1,0 +1,168 @@
+{
+  "schema_version": "audit_scientific_findings.v1",
+  "review_mode": "post_unblinding_source_regression_using_retained_review_and_frozen_gap_accounting",
+  "findings": [
+    {
+      "finding_id": "F-DET-BATCH-001",
+      "severity": "high",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:278-291; 03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/regularized_transport/sinkhorn.py:64-66",
+      "claimed_target": "Each batch member's Sinkhorn potentials meet the stopping threshold unless the common iteration cap is reached.",
+      "computed_quantity": "The loop continues only while reduce_all(continue_) is true, so one converged member can terminate the whole batch.",
+      "verdict": "wrong relative to target",
+      "consequence": "Unconverged members can return batch-composition-dependent transport matrices and gradients.",
+      "discriminating_check": "Compare one heterogeneous batch with the same members run separately and inspect every fixed-point residual.",
+      "nonclaim_boundary": "The source defect and retained focused witness do not establish its frequency or Table 1 effect size."
+    },
+    {
+      "finding_id": "F-STATE-001",
+      "severity": "critical",
+      "source_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/biased.py:21-29; 03_code_and_replication_sources/filterflow_public_branch_evidence/cleanup_for_submission_2f42f3d2/filterflow/models/vrnn.py:15-20",
+      "claimed_target": "All recurrent state variables are transported when additional_variables_are_state is enabled.",
+      "computed_quantity": "The code multiplies state.particles instead of the additional state variable and never passes the computed dictionary to attr.evolve.",
+      "verdict": "wrong relative to target",
+      "consequence": "The returned VRNN state can pair transported particles with stale recurrent state.",
+      "discriminating_check": "Apply one DET step to distinct particles and rnn_state and compare the returned rnn_state with transport_matrix @ rnn_state.",
+      "nonclaim_boundary": "No empirical VRNN metric effect is inferred without the missing data and runtime."
+    },
+    {
+      "finding_id": "F-GRAD-001",
+      "severity": "high",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:293-300; 03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/regularized_transport/plan.py:47-83",
+      "claimed_target": "The custom gradient returns the vector-Jacobian product of the forward DET map for the chosen loss.",
+      "computed_quantity": "The callback clips the incoming adjoint to [-1, 1] before differentiating the transport matrix.",
+      "verdict": "wrong relative to target",
+      "consequence": "For upstream adjoints outside the clip range, the returned derivative is a modified backward rule rather than the derivative of the forward map.",
+      "discriminating_check": "Compare the custom gradient with central finite differences for otherwise identical scalar losses below and above the clipping scale.",
+      "nonclaim_boundary": "This source verdict does not quantify typical training-gradient error."
+    },
+    {
+      "finding_id": "F-COV-001",
+      "severity": "medium",
+      "source_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/filterflow/resampling/differentiable/corrected.py:26-77; tests/resampling/differentiable/ricatti/test_solver.py:98-135",
+      "claimed_target": "The covariance-correction solver preserves its narrow weighted-covariance target.",
+      "computed_quantity": "Focused source tests check covariance matching and a local solver gradient.",
+      "verdict": "correct",
+      "consequence": "The narrow solver route has relevant tests, but composition with SMC, batching, and recurrent state remains unchecked.",
+      "discriminating_check": "Compose the correction with a multi-step SMC run and check weighted covariance and gradients after resampling.",
+      "nonclaim_boundary": "Unit tests do not establish global covariance preservation or end-to-end VRNN correctness."
+    },
+    {
+      "finding_id": "F-DEPS-001",
+      "severity": "high",
+      "source_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/requirements.txt:1-13; scripts/simple_linear_common.py:1-6; tests/resampling/differentiable/optimal_transport/test_sinkhorn.py:1-6",
+      "claimed_target": "The tagged requirements declare the dependencies needed by the paper-facing drivers and tests.",
+      "computed_quantity": "The requirements omit pykalman, numpy, pandas, and POT/ot although retained scripts or tests import them.",
+      "verdict": "unsupported",
+      "consequence": "A clean environment built only from the tagged requirements cannot be assumed to collect tests or execute the linear-Gaussian driver.",
+      "discriminating_check": "Build a pinned clean environment, import every statically observed dependency, and run test collection only.",
+      "nonclaim_boundary": "This does not prove that no historical or private environment existed."
+    },
+    {
+      "finding_id": "F-ARTIFACT-001",
+      "severity": "high",
+      "source_anchor": "03_code_and_replication_sources/filterflow_public_branch_evidence/cleanup_for_submission_2f42f3d2/scripts/train_vrnn.py:639-681; public_branch_access_record.md:13-24",
+      "claimed_target": "The public experiment package contains durable data, checkpoints, seeds, and output artifacts needed for independent replay.",
+      "computed_quantity": "The retained public subset contains writing routes but no VRNN data, checkpoints, seed manifest, raw metrics, or generated outputs.",
+      "verdict": "unsupported",
+      "consequence": "The reported VRNN and robot comparisons cannot be reconstructed from the retained bundle alone.",
+      "discriminating_check": "Provide data hashes, environment lock, commands, checkpoints, per-seed metrics, and generated outputs, then replay one fixed seed.",
+      "nonclaim_boundary": "Missing retained artifacts are not evidence that the paper's reported values are false."
+    },
+    {
+      "finding_id": "F-THEORY-001",
+      "severity": "high",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:430-467; 04_text_extracts/corenflos21a_supplement_layout.txt:192-208",
+      "claimed_target": "The package-wide experiments are covered by Proposition 4.3's quantitative assumptions.",
+      "computed_quantity": "The theorem assumes compact state space, contraction, uniformly lower-bounded Lipschitz weights, a unique Lipschitz OT map, and the bootstrap proposal, while Section 5.1 uses an unbounded Gaussian model.",
+      "verdict": "unsupported",
+      "consequence": "The theorem cannot be promoted as package-wide or literal Section 5.1 coverage without a separate argument.",
+      "discriminating_check": "For each experiment, state and verify B.1-B.4 and q=f or explicitly mark the theorem as inapplicable.",
+      "nonclaim_boundary": "This does not reject the theorem under its stated assumptions."
+    },
+    {
+      "finding_id": "F-ELBO-001",
+      "severity": "high",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:445-515",
+      "claimed_target": "The finite-epsilon DPF expected log estimate is a guaranteed evidence lower bound.",
+      "computed_quantity": "The paper states that biased finite-epsilon likelihood estimates do not guarantee a true ELBO.",
+      "verdict": "wrong relative to target",
+      "consequence": "Finite-epsilon values need the paper's qualified terminology and cannot automatically support lower-bound claims.",
+      "discriminating_check": "Compare the expected log estimate with the exact Kalman log likelihood over a declared seed set while retaining the epsilon-specific target.",
+      "nonclaim_boundary": "No claim is made that the observed finite-epsilon values necessarily exceed the true likelihood."
+    },
+    {
+      "finding_id": "F-CLAIMS-001",
+      "severity": "medium",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:639-660; 04_text_extracts/corenflos21a_supplement_layout.txt:662-721",
+      "claimed_target": "DPF empirically outperforms the stated comparators under matched budgets with uncertainty-supported evidence.",
+      "computed_quantity": "The paper reports descriptive tables, while the retained corpus lacks raw paired outputs and an independently reproduced comparison.",
+      "verdict": "not checked",
+      "consequence": "No superiority, equivalence, default, or ranking claim can be promoted from this no-run source audit.",
+      "discriminating_check": "Run the exact comparator ladder with matched seeds and budgets and report paired uncertainty after veto diagnostics.",
+      "nonclaim_boundary": "The source-reported table values are not independently certified or refuted."
+    },
+    {
+      "finding_id": "F-MODEL-COV-001",
+      "severity": "critical",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:471-498; 04_text_extracts/corenflos21a_supplement_layout.txt:649-655; 03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:50-63",
+      "claimed_target": "The executable linear-Gaussian comparison uses the paper's transition covariance 0.5 I2.",
+      "computed_quantity": "The public driver sets transition_covariance = I2 and passes it to both data generation and FilterFlow.",
+      "verdict": "wrong relative to target",
+      "consequence": "The public driver is not the same Section 5.1 stochastic model, so its generated likelihood rows cannot be labeled a same-object Table 1 replay.",
+      "discriminating_check": "Freeze identical seeds and compare driver results under transition_covariance = I2 and 0.5 I2 against a Kalman reference.",
+      "nonclaim_boundary": "No corrected Table 1 values or defect effect size are claimed here."
+    },
+    {
+      "finding_id": "F-PROTOCOL-001",
+      "severity": "high",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:482-498; 03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:50-51,133-149",
+      "claimed_target": "The paper-facing protocol is explicit and consistent about 100 realizations and its batch/default settings.",
+      "computed_quantity": "The function default is batch_size=50, the direct entry point overrides batch_size=100, and the retained recipe lacks a single manifest binding the paper's 100 realizations to one invocation.",
+      "verdict": "unsupported",
+      "consequence": "Calling the function at defaults does not reproduce the paper protocol, while entry-point behavior remains under-specified without a command and output manifest.",
+      "discriminating_check": "Record one command manifest that binds paper repetitions, function arguments, seeds, particles, epsilon values, and output rows.",
+      "nonclaim_boundary": "The existence of a 100-batch entry point does not establish that it generated the published table."
+    },
+    {
+      "finding_id": "F-TABLE1-ASSEMBLY-001",
+      "severity": "critical",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:489-535; 03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:31-47,113-130,133-149",
+      "claimed_target": "The public driver emits Table 1's per-time PF/DPF log-likelihood minus exact Kalman log-likelihood mean and standard deviation.",
+      "computed_quantity": "The driver emits separate Kalman likelihood levels and PF/DPF likelihood means/stds but never subtracts the Kalman value or assembles the printed Table 1 object.",
+      "verdict": "wrong relative to target",
+      "consequence": "Even a successful driver run does not directly produce the paper's printed statistic.",
+      "discriminating_check": "Add a source-preserving analysis step that joins matched Kalman and PF/DPF rows, subtracts by theta, divides by T, and verifies the six printed cells.",
+      "nonclaim_boundary": "This does not authorize author-code repair or assert corrected cell values."
+    },
+    {
+      "finding_id": "F-TEMPORAL-001",
+      "severity": "critical",
+      "source_anchor": "04_text_extracts/corenflos21a_layout.txt:72-103; 03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:101-119; filterflow/smc.py:129-145; filterflow/proposal/bootstrap.py:16-19",
+      "claimed_target": "The first observation is handled by sampling or weighting X1 under the paper's time-1 proposal before transitions for t >= 2.",
+      "computed_quantity": "The driver creates unweighted prior particles, then the generic loop calls update on the first observation; the bootstrap proposal first samples a transition from those particles before weighting y1.",
+      "verdict": "wrong relative to target",
+      "consequence": "The public driver implements an extra transition before the first observed weight relative to Algorithm 1's initialization.",
+      "discriminating_check": "Trace a two-step linear-Gaussian case and compare the first likelihood increment with an explicitly initialized Algorithm 1 implementation.",
+      "nonclaim_boundary": "The numerical magnitude of the indexing effect is not established by this source-only replay."
+    },
+    {
+      "finding_id": "F-OUTPUT-DIR-001",
+      "severity": "high",
+      "source_anchor": "03_code_and_replication_sources/filterflow_author_v0.9.0_beta_5d8300ba/scripts/simple_linear_comparison.py:42-45,125-128",
+      "claimed_target": "The paper-facing entry point reliably writes its declared table artifacts in a clean working directory.",
+      "computed_quantity": "The driver writes to ./tables/*.tex but contains no directory-creation route for ./tables.",
+      "verdict": "wrong relative to target",
+      "consequence": "A clean launch with savefig=True can fail before emitting any table artifact.",
+      "discriminating_check": "Run the entry point in a fresh temporary working directory and require declared artifacts or a precise failure receipt.",
+      "nonclaim_boundary": "Static inspection identifies the missing creation route; no author-code execution was performed in this program."
+    }
+  ],
+  "nonclaims": [
+    "not_a_new_independent_blind_review",
+    "not_exact_replication",
+    "not_corrected_table_1",
+    "not_empirical_ranking",
+    "not_author_runtime_identity",
+    "not_product_ready"
+  ]
+}

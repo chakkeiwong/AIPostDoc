@@ -1,0 +1,5 @@
+# D282 Node 001: Active-Lambda Two-Replicate Posterior Diagnostic
+
+Verdict: `D282_ACTIVE_LAMBDA_TWO_REPLICATE_POSTERIOR_SUPPORT_WITH_LIMITS`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d282_active_lambda_two_replicate_posterior_diagnostic_2026_07_01/run/d282_active_lambda_two_replicate_posterior_result.json`.

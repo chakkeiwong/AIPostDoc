@@ -1,0 +1,285 @@
+\hypertarget{bgs-reconstruction-what-we-know-now}{%
+\section{BGS Reconstruction: What We Know
+Now}\label{bgs-reconstruction-what-we-know-now}}
+
+Date: 2026-06-14
+
+\hypertarget{plain-english-bottom-line}{%
+\subsection{Plain-English Bottom Line}\label{plain-english-bottom-line}}
+
+We do not yet have ``the'' BGS model.
+
+What we have is more modest, but useful: the paper, the public code
+witness, and the closest predecessor models narrow the reconstruction to
+a small family of eight plausible model versions. One version is the
+best starting point for further debugging, but the evidence does not
+justify declaring it the unique corrected BGS model.
+
+The best current practical summary is:
+
+\begin{verbatim}
+BGS is reconstructed as a finite family of eight candidates, not as one final model.
+\end{verbatim}
+
+The best current starting point for any future debugging is:
+
+\begin{verbatim}
+cand_l64a_l68a_eq8a
+\end{verbatim}
+
+That name is only an audit label. In human terms, it means the version
+that follows the strongest current reading of the line-64 equation, the
+new-bankers balance-sheet equation, and the capital-law equation.
+
+\hypertarget{why-a-single-model-cannot-be-claimed-yet}{%
+\subsection{Why A Single Model Cannot Be Claimed
+Yet}\label{why-a-single-model-cannot-be-claimed-yet}}
+
+The obstacle is not that the computer failed to run a model. The
+obstacle is that the source record does not identify one model.
+
+The BGS paper is not a clean textbook specification. It contains
+typographical hazards, omitted implementation choices, and places where
+the paper and code witnesses do not fully agree. If we pick one version
+too early, we risk spending weeks debugging our own guess rather than
+debugging the BGS model.
+
+The main unresolved issue is line 64. The public code/YAML witness
+supports one sign and timing choice, while the printed source record
+leaves a conflicting or ambiguous reading. That conflict is strong
+enough that a final singleton claim would be premature.
+
+There are also practical implementation boundaries that a real runtime
+replication would still need to settle:
+
+\begin{itemize}
+\tightlist
+\item
+  how the CBL convention is represented in executable units;
+\item
+  how the occasionally binding constraint and zero lower bound should be
+  implemented;
+\item
+  how QE observables should be measured;
+\item
+  how much authority the YAML witness should have when it conflicts with
+  printed or predecessor structure.
+\end{itemize}
+
+Those are not cosmetic details. They affect whether a future model file
+is a faithful BGS replication or merely a convenient runnable object.
+
+\hypertarget{the-eight-candidates-in-human-terms}{%
+\subsection{The Eight Candidates In Human
+Terms}\label{the-eight-candidates-in-human-terms}}
+
+The eight candidates come from three unresolved yes-or-no choices.
+
+Choice 1: line 64.
+
+\begin{itemize}
+\tightlist
+\item
+  Version A follows the public code/Euler-style reading with a negative
+  lagged deposit-rate term.
+\item
+  Version B preserves the printed/source-stress alternative.
+\item
+  A broader possible Version C remains only a source-boundary issue,
+  because it has not yet been reduced to one precise executable
+  equation.
+\end{itemize}
+
+Choice 2: the new-bankers balance-sheet equation.
+
+\begin{itemize}
+\tightlist
+\item
+  Version A uses bank-held capital and bonds, which is favored by the
+  source-static reading.
+\item
+  Version B uses total capital and bonds, which remains a real code
+  witness.
+\end{itemize}
+
+Choice 3: the capital law.
+
+\begin{itemize}
+\tightlist
+\item
+  Version A follows the BGS source/YAML factor branch.
+\item
+  Version B keeps the Smets-Wouters/Pfeifer no-factor predecessor
+  comparator.
+\end{itemize}
+
+Combining the A/B choices gives eight executable candidates. All eight
+survived the first Dynare classification ladder, so none can be honestly
+deleted yet.
+
+\hypertarget{what-the-first-runtime-evidence-actually-says}{%
+\subsection{What The First Runtime Evidence Actually
+Says}\label{what-the-first-runtime-evidence-actually-says}}
+
+The first executable ladder was deliberately limited. It checked whether
+the eight candidate model files could pass basic Dynare steps:
+
+\begin{verbatim}
+parser -> resid(1) -> steady -> check -> model_diagnostics
+\end{verbatim}
+
+All eight passed that first ladder. They had zero static residuals at
+the mechanical zero baseline, a steady output, a verified rank
+condition, and no obvious \texttt{model\_diagnostics} problem.
+
+This matters because the candidate family is not just prose. It has
+reached a basic executable classification stage.
+
+But this does not prove the candidates are correct. The ladder was not a
+simulation, not an estimation, not an empirical replication, and not a
+full validation of the BGS occasionally binding constraint,
+zero-lower-bound, or QE environment.
+
+The branch-stress probes also show that the choices matter. Changing the
+line-64 branch, the new-bankers balance-sheet branch, or the capital-law
+branch changes residual signatures under off-baseline probes. So the
+family is not just eight names for the same model.
+
+\hypertarget{why-the-leading-candidate-leads}{%
+\subsection{Why The Leading Candidate
+Leads}\label{why-the-leading-candidate-leads}}
+
+The leading candidate is the one that uses the strongest current branch
+in each of the three choice points:
+
+\begin{itemize}
+\tightlist
+\item
+  line 64: the public code/Euler-supported branch;
+\item
+  new-bankers balance sheet: the source-static bank-held capital and
+  bonds branch;
+\item
+  capital law: the BGS source/YAML factor branch.
+\end{itemize}
+
+That is why \texttt{cand\_l64a\_l68a\_eq8a} is the right first debugging
+target.
+
+It is not a truth certificate. It is a disciplined starting point. The
+retained alternatives remain important because they show where to branch
+if the leading candidate fails stronger source, convention, or runtime
+diagnostics.
+
+\hypertarget{what-a-senior-pi-should-decide}{%
+\subsection{What A Senior PI Should
+Decide}\label{what-a-senior-pi-should-decide}}
+
+There are two reasonable decisions.
+
+Decision 1: accept this as the current honest BGS reconstruction
+endpoint.
+
+That means we stop claiming there is a single recovered BGS model and
+instead report the finite candidate family, the leading debugging
+candidate, and the unresolved blockers.
+
+Decision 2: authorize a separate debug contract for the leading
+candidate.
+
+That contract should start with \texttt{cand\_l64a\_l68a\_eq8a}, keep
+the other seven candidates as fallbacks, and state in advance what would
+count as success or failure for line 64, CBL, OBC/ZLB, QE measurement,
+and runtime diagnostics.
+
+What we should not do is restart a broad candidate search or pretend the
+leading candidate is already the final BGS model.
+
+\hypertarget{audit-appendix-candidate-labels}{%
+\subsection{Audit Appendix: Candidate
+Labels}\label{audit-appendix-candidate-labels}}
+
+Internal status label:
+
+\begin{verbatim}
+HONEST_NON_IDENTIFIABILITY_REPORT_WITH_FINITE_CANDIDATE_FAMILY
+\end{verbatim}
+
+The eight executable candidates are:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{cand\_l64a\_l68a\_eq8a}: L64-A / L68-A / EQ8-A. This is the
+  planning-leading candidate.
+\item
+  \texttt{cand\_l64a\_l68a\_eq8b}: L64-A / L68-A / EQ8-B. This keeps the
+  predecessor capital-law comparator.
+\item
+  \texttt{cand\_l64a\_l68b\_eq8a}: L64-A / L68-B / EQ8-A. This keeps the
+  YAML total-asset balance-sheet comparator.
+\item
+  \texttt{cand\_l64b\_l68a\_eq8a}: L64-B / L68-A / EQ8-A. This keeps the
+  printed line-64 stress branch.
+\item
+  \texttt{cand\_l64a\_l68b\_eq8b}: L64-A / L68-B / EQ8-B. This keeps two
+  comparator choices.
+\item
+  \texttt{cand\_l64b\_l68a\_eq8b}: L64-B / L68-A / EQ8-B. This keeps two
+  comparator choices.
+\item
+  \texttt{cand\_l64b\_l68b\_eq8a}: L64-B / L68-B / EQ8-A. This keeps two
+  comparator choices.
+\item
+  \texttt{cand\_l64b\_l68b\_eq8b}: L64-B / L68-B / EQ8-B. This keeps all
+  comparator choices.
+\end{itemize}
+
+\texttt{L64-C} is not listed as a ninth executable candidate. It remains
+a source-boundary item because the line-64 timing/sign ambiguity has not
+been reduced to a precise third equation.
+
+\hypertarget{audit-appendix-what-would-be-needed-for-a-singleton-claim}{%
+\subsection{Audit Appendix: What Would Be Needed For A Singleton
+Claim}\label{audit-appendix-what-would-be-needed-for-a-singleton-claim}}
+
+A future report could claim a single corrected BGS model only after
+stronger evidence settles:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  line 64, either by source, erratum, or derivation;
+\item
+  the CBL level/GDP-ratio convention;
+\item
+  the OBC/ZLB implementation method;
+\item
+  the QE observable and measurement contract;
+\item
+  a debugging and validation ladder for the leading candidate with
+  promotion and veto criteria stated before running.
+\end{enumerate}
+
+Until then, the honest result is finite-family non-identifiability.
+
+\hypertarget{non-claims}{%
+\subsection{Non-Claims}\label{non-claims}}
+
+This report does not claim:
+
+\begin{verbatim}
+final debugged BGS model
+singleton corrected BGS model
+branch truth
+BGS correctness
+simulation validity
+empirical replication
+executable readiness
+runtime readiness
+thesis progress
+product capability
+funding readiness
+unsupervised autonomy
+\end{verbatim}

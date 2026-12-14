@@ -1,0 +1,309 @@
+Chapter 20
+
+Test the BGS Candidate: From
+Computed Object to Evidence
+
+Which of these four objects answers the question at hand, and which answer a different
+question?
+
+                   input object                                diagnostic             bounded
+                                         calculation
+                                                                                     conclusion
+
+Visual. a computation is interpretable only after its mathematical, data, and probabilistic object is
+named.
+
+The economic model is no longer a loose collection of rows. We must now bind equations, timing, data,
+priors, and the lower-bound solution rule into one computed object. Only then does agreement or
+disagreement across programs have a scientific meaning.
+
+
+   A recorded number is not yet a mechanism. The economic model has hidden states: bank
+net worth, capital values, shocks, and the notional policy rate are not all observed directly. The
+data contain transformations of those states. Before asking whether a program is correct, we must
+say which object it was asked to calculate.
+
+
+One hidden state and one observation
+Let nt denote bank net worth and let the model transition be
+                                               nt = 0.8nt−1 + εt .                                      (20.1)
+Suppose the database records a balance-sheet measure with noise:
+                                                  yt = nt + ηt .                                        (20.2)
+If the model predicts nt = 8 and the database reports yt = 10, the two-unit surprise has at least
+two explanations: net worth may be 10 and the measurement error zero, or net worth may be 8 and
+the measurement error 2. The observation does not identify the hidden state by itself.
+    Suppose the predictive variance of the state is P = 0.08 and the measurement variance is
+R = 0.08. The scalar filter gain is
+                                P    0.08
+                        K=         =      = 0.5,             nt|t = 8 + 0.5(10 − 8) = 9.                (20.3)
+                              P +R   0.16
+
+                                                       340
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                      341
+
+The update moves halfway from the model prediction to the observation because the two sources
+are declared equally uncertain. If R were four times larger, the update would move much less; if P
+were four times larger, it would move more. The formula is a statistical translation of the transition
+and measurement declarations, not an additional economic law.
+What does the likelihood add to this state update?
+     The filter first predicts an observation and then evaluates how surprising the actual observation
+is under the declared candidate. In the scalar Gaussian case, with predicted observation ybt = 8,
+variance S = P + R = 0.16, and yt = 10, the log prediction density apart from the constant
+− 21 log(2π) is
+                                      1              (10 − 8)2
+                                        "                      #
+                                ℓt = − log(0.16) +               ≃ −11.58.                      (20.4)
+                                      2                0.16
+The large negative value says that a two-unit surprise is unusual under this candidate’s declared
+uncertainty. It does not say which structural equation is wrong. A candidate with a larger
+measurement variance would assign a less surprising likelihood to the same observation, even though
+its hidden-state update would also move differently.
+    The full BGS state-space object has the same two laws in vector form:
+
+                                         xt = Tst (ϑ)xt−1 + Gst (ϑ)εt ,                         (20.5)
+                                          yt = H(ϑ)xt + d(ϑ) + ηt .                             (20.6)
+
+xt contains the latent economy, yt the recorded series, and st the declared lower-bound regime. The
+measurement matrix H is not clerical. It decides whether the data record a level, a growth rate, an
+annualized rate, a GDP ratio, or a transformed balance-sheet object.
+
+
+Four calculations that are often called one calculation
+
+Which of these four objects answers the question at hand, and which answer a different
+question?
+
+                   input object                              diagnostic     bounded
+                                          calculation
+                                                                           conclusion
+
+
+
+Visual. Each calculation conditions on a different object.
+
+    Keep the one hidden state in view. Four distinct questions can now be asked.
+
+Replay. If stored draws, shocks, states, and a counterfactual path are read back through the
+published summary formula, do the printed headline numbers appear? Replay tests continuity of an
+existing numerical object. It does not reconstruct the object from equations.
+
+Likelihood parity. If pydsge and Dynare receive the same candidate, parameter vector, data,
+priors, transformations, and regime path, do they return the same likelihood? This tests whether
+two programs score the same declared object on the tested surface. It does not prove that the
+candidate is the intended BGS model.
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                          342
+
+Posterior exploration. If a chain moves through parameter space, does it explore the regions
+implied by the candidate and the data? A chain can replay a table while remaining on a narrow
+ridge. It can also explore a broad ridge while the model’s regime path is not exact.
+
+Regime validation. Does the notional rate lie below the lower bound on every declared binding
+date and above it on every declared slack date? This tests whether the path solves the piecewise
+equations it claims to solve. A finite path that fails this test remains a finite fallback, not an
+accepted exact equilibrium.
+   The four answers need not agree. That is not a contradiction; they inspect different objects. A
+program can reproduce a stored table but compute the wrong likelihood. Two programs can agree
+on a likelihood while both use a misdated capital return. A posterior can mix over a ridge while
+every stored path uses the same failed regime mask.
+
+
+A ridge that a headline table cannot reveal
+Suppose the data identify only the product ab ≈ 1. The parameter pairs
+
+                                     (a, b) = (1, 1),        (2, 0.5),      (0.5, 2)
+
+can therefore produce similar observations. A chain that starts near (1, 1) and never leaves it
+may reproduce the table exactly while saying nothing about the other portions of the ridge. A
+second chain can explore the ridge but produce the same posterior predictive mean. The table is a
+consequence of the candidate, not a map of its uncertainty.
+    This distinction matters for the BGS magnitudes. Replaying the public path can establish that
+the released object contains investment near eight percent, inflation near minus 0.9 percentage points,
+and consumption near minus 1.2 percent. It cannot establish that those magnitudes are uniquely
+determined by one fully identified posterior when branches, regime paths, and ridge directions
+remain open.
+
+
+What each result would change
+
+What scientific belief would each of the four calculations change?
+
+                                            likelihood
+                    replay: pub-                                 posterior ridge:      regime test:
+                                         parity: matched
+                      lic object                                  identification        exactness
+                                         implementation
+
+
+Visual. Each result changes a different scientific belief.
+
+     If replay failed, the claim that the public output contains the headline path would be weakened.
+If likelihood parity failed, we would first inspect whether the programs scored the same object before
+interpreting scientific differences. If posterior exploration were incomplete, uncertainty around
+nonlinear functionals would remain unmeasured. If the regime test failed, the exact structural
+interpretation of the path would be rejected even if replay and likelihood parity passed.
+     The evidence therefore accumulates without collapsing into a single score. A clean computation
+is not a clean model, and a clean replay is not a clean equilibrium. The next chapter reads the
+available BGS results in this order so that a positive result cannot silently erase a failed prerequisite.
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                                    343
+
+20.1      From economic equations to observations
+The model describes an economy whose full state is not observed. Bank net worth, capital values,
+marginal cost, notional policy rates, and shocks evolve inside a transition system. Begin with one
+hidden object rather than the full vector. Suppose the bank’s net worth is nt , the model predicts
+nt = 0.8nt−1 + εt , and the data observe a noisy balance-sheet measure yt = nt + ηt . A high observed
+yt can mean genuinely high bank net worth, a positive measurement error, or some combination.
+The filter’s job is to keep those explanations together until the model’s transition and measurement
+variances tell it how much weight each deserves.
+    The calculation has a direction that is easier to remember than its matrix notation:
+              predict            predict      compare with data           update        score surprise
+           hidden state        observation      form surprise           state belief      likelihood
+
+
+
+      Visual. The measurement equation turns a hidden-state forecast into an observable forecast. The
+      same standardized surprise both updates what we believe about the hidden state and contributes to the
+      likelihood. The update is statistical conditioning, not another economic law.
+
+    The full candidate writes the same idea for every hidden state and observed series. Let xt collect
+bank net worth, capital values, marginal cost, notional policy rates, shocks, and the other latent
+variables. Let yt collect the series that the econometrician can actually record. The two laws must
+be read together:
+                                      xt = Tst (ϑ)xt−1 + Gst (ϑ)εt ,
+                                                                                                (20.7)
+                                      yt = H(ϑ)xt + d(ϑ) + ηt .
+ ϑ is the structural parameter vector, εt contains the economic innovations, and st says whether
+the policy-rate floor is slack or binding. The first line is the transition law: it moves the hidden
+economy from yesterday to today. Its regime subscript matters because the transition changes
+with the lower-bound spell derived earlier. The second line is the measurement law: it says what a
+statistical agency or financial database would record from that hidden economy.
+    H selects and transforms model variables into measured output, inflation, interest rates, balance
+sheets, and other series. The constant d supplies levels or trends, and ηt is declared measurement
+error where the model uses it. A GDP-scaled liquidity series cannot be inserted into a level bank
+constraint merely because both are stored in a vector. The conversion belongs in H or in an explicit
+economic definition.
+
+20.1.1     From a prior state to one likelihood contribution
+
+What is predicted, observed, updated, and scored at one date?
+
+                  economic                                                             posterior
+                                        measurement             likelihood
+                  transition
+
+
+Visual. One likelihood term measures the surprise in the observation after conditioning on the prior
+state.
+    The phrase “the filter evaluates the model” hides four distinct calculations. Write the information
+available through date t−1 as Yt−1 . Before observing yt , the hidden state has a predictive distribution
+
+                                         xt | Yt−1 ∼ N (at|t−1 , Pt|t−1 ).                                    (20.8)
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                                 344
+
+For the linear transition in a fixed regime, prediction has two separate jobs. First move yesterday’s
+best estimate through the economic transition. Then move yesterday’s uncertainty through the
+same transition and add the new shock uncertainty:
+
+                                   at|t−1 = Tst at−1|t−1 ,                                                 (20.9)
+                                   Pt|t−1 = Tst Pt−1|t−1 Ts′t + Gst QG′st ,                               (20.10)
+
+Here a is a state mean, P is a state covariance, and Q is the covariance of the structural innovations.
+The first line moves the center of yesterday’s state distribution; the second moves its uncertainty
+and adds the uncertainty created by today’s shocks.
+   The state prediction is still expressed in hidden economic variables. The measurement equation
+now turns it into a prediction for recorded data. Again there are two jobs: map the predicted mean
+through H, then map predicted state uncertainty through H and add measurement noise:
+
+                                       yt | Yt−1 ∼ N (ybt , St ),                                         (20.11)
+                                                 ybt = Hat|t−1 + d,                                       (20.12)
+                                                                     ′
+                                                 St = HPt|t−1 H + R,                                      (20.13)
+
+where R is measurement-error covariance. The dimensions provide a useful check: if xt has nx
+entries and yt has ny , then H is ny × nx , P is nx × nx , and St is ny × ny . State uncertainty and
+measurement uncertainty add in St because both can make an observation differ from its predicted
+mean. The innovation is
+                                            vt = yt − ybt .                                   (20.14)
+Its sign has a direct meaning: a positive balance-sheet innovation says the observed bank measure
+is above the value predicted from yesterday’s inferred economy.
+    After the data arrive, form the surprise vt . The Kalman update also has three staged jobs:
+determine how much to trust the surprise, move the state mean, and reduce the remaining uncertainty:
+
+                                          Kt = Pt|t−1 H ′ St−1 ,                                          (20.15)
+                                          at|t = at|t−1 + Kt vt ,                                         (20.16)
+                                         Pt|t = Pt|t−1 − Kt St Kt′ .                                      (20.17)
+
+The gain is large when a hidden state covaries strongly with the observed surprise and small when
+that surprise is noisy. The update is therefore not a second economic law. It is Bayesian conditioning
+under the transition and measurement laws already declared.
+     Finally, the same predictive distribution supplies the period-t log likelihood. It is easier to read
+if its three charges are named before they are collected: one constant sets the Gaussian scale, one
+term charges for the declared volume of uncertainty, and one term charges for the observed miss.
+                                                                                                    
+                            1
+                  ℓt (ϑ) = −  ny log(2π) +              log |St |           +      vt′ St−1 vt      .   (20.18)
+                                                                                                     
+                            2 | {z }                     | {z }                     | {z }
+                                Gaussian scale    predictive-volume charge       standardized miss
+
+Summing ℓt over the common date window gives the likelihood used in (20.30). The determinant
+term rewards neither large nor small covariance mechanically; it charges the model for declaring a
+broad predictive distribution. The quadratic term charges it for a surprise that is large relative to
+that distribution. In the scalar case this last term is simply (yt − ybt )2 /St : the squared forecast error
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                        345
+
+divided by the variance the model said to expect. That reduction is the quickest way to see why
+doubling an error is not automatically twice as damaging; the declared uncertainty matters as well.
+    BGS is not globally linear because the regime path can change with the hidden state. The
+ensemble filter replaces analytic moments by moments of simulated state and observation ensembles
+and can attach different conditional regime maps to ensemble members. That is an approximation
+to the nonlinear filtering problem. Equations (20.8)– (20.18) remain the exact linear-Gaussian
+reference: they show which distribution, innovation, covariance, update, and normalizing constant
+an ensemble approximation is trying to represent.
+
+20.1.2     How model deviations become the recorded data
+
+Which operation converts each key model variable into its observed series?
+
+                                        timing and            growth, rates,         recorded
+                model output
+                                       steady state            and spreads          BGS series
+
+
+
+Visual. Data transformations carry timing, units, and steady-state terms.
+
+   The observation matrix H cannot be understood from variable names alone. If yt is the log
+deviation of real output from a balanced-growth path with quarterly log trend γ̄, the observed
+quarterly growth rate in percent is
+
+                                        gtY,obs = 100 [γ̄ + yt − yt−1 ] .                        (20.19)
+
+Consumption, investment, and the real wage use the same difference-plus-trend logic with their own
+model variables. If πt is quarterly log inflation, annualized inflation in percentage points is
+
+                                             πtobs = 400(π̄ + πt ).                              (20.20)
+
+If rtn is the actual quarterly net policy-rate deviation, the annualized federal funds observation is
+
+                                           F F Rtobs = 400(r̄ + rtn ),                           (20.21)
+
+not the unconstrained notional rate rts . Multiplication by four is an annualization convention;
+multiplication by one hundred converts log units to percentage points. Confusing the two creates a
+fourfold measurement error.
+    Balance-sheet quantities require a different bridge. For a level asset stock At and positive
+steady-state nominal GDP P Y , a GDP-scaled percentage observation is, to first order,
+
+                                             At          Ā h                   i
+                               Aobs
+                                t   = 100         ≃ 100       1 + Abt − pt − yt                  (20.22)
+                                            Pt Yt       PY
+
+when Ā > 0. If Ā = 0, as for the emergency-liquidity stock, the log deviation Abt does not exist; use
+the absolute deviation At /(P Y ) instead. Purchases (a flow), holdings (a stock), an asset-clearing
+residual, and a measured ratio may share units but are not the same economic object.
+    Potential output completes the policy observation. Construct ytf by solving the same real
+household, capital, resource, and shock system with price and wage reset frictions removed and
+markup shocks excluded. The policy-rule gap is then yt − ytf . It is not an observed detrended
+GDP series chosen after estimation. This parallel flexible allocation is why the post-C.96 closure is
+required before the policy rule or likelihood is fully defined.
+

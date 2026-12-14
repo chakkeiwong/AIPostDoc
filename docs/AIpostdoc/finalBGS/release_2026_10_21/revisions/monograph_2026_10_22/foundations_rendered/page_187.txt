@@ -1,0 +1,114 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+172
+11.6
+Preprocessing When The Simple Inverse Is Not Available
+how can QL expose solvable state–control blocks without selecting a lower-bound
+regime?
+original coordinates
+QL or SVD
+rank-revealing blocks
+null directions
+Visual. the rotation exposes independent equation blocks; the regime inequalities still decide whether a
+candidate path is valid.
+The simple derivation assumed that the matrices multiplying expected future variables can be
+inverted as a whole. Real DSGE systems often contain identities and static equations, so that
+inverse need not exist. This is a linear-algebra obstacle, not evidence of a new economic regime. A
+QL decomposition rotates the equations and exposes blocks that can solve first for next period’s
+states and then for current controls. The subscripts “11, 12, 21, 22” below name those state/control
+blocks; they are not four new economic sectors.
+A two-equation analogy fixes the purpose before the notation expands. Suppose one row is a
+static accounting identity and the second moves a state forward. Trying to invert both rows as if
+both forecast tomorrow can fail because the static row contains no independent future motion. A
+change of basis can place the genuine transition row in one block and the contemporaneous identity
+in another. We then solve the transition block for next period’s state and use the identity block
+to recover today’s control. QL decomposition performs that separation for the large system while
+preserving the solutions of the original linear equations.
+No approximation is introduced by the rotation itself. The assumptions below are instead rank
+conditions on the blocks that must be inverted. If one of those blocks is singular, the displayed
+recursion is unavailable for that state–control partition. A rank-revealing solve must decide whether
+redundancy can be removed, the equations are inconsistent, or independent restrictions are missing.
+Changing the partition preserves the solution set; it cannot create a unique equilibrium from
+inconsistent or indeterminate equations.
+A numerical rank-revealing example.
+Here is the smallest concrete version of the problem. It
+is a local illustration of the rank logic, not a matrix copied from Boehl’s applied system. Let st−1
+be an inherited state and let c1t, c2t be current controls. Suppose the written system is
+
+
+1
+0
+2
+0
+0
+1
+
+
+|
+{z
+}
+M
+"
+c1t
+c2t
+#
+=
+
+
+1
+2
+0
+
+
+|{z}
+N
+st−1.
+(11.22)
+The first two rows are the same accounting relation written at two scales; the third says that the
+second control is zero. The 3 × 2 control block is not square, but it has full column rank two. A row
+rotation of the first two equations,
+Q =
+
+
+1/
+√
+5
+2/
+√
+5
+0
+−2/
+√
+5
+1/
+√
+5
+0
+0
+0
+1
+
+,
+QM =
+
+
+√
+5
+0
+0
+0
+0
+1
+
+,
+QN =
+
+
+√
+5
+0
+0
+
+,
+(11.23)
+exposes one independent state equation, one redundant zero row, and the second-control equation.
+The rank decision is therefore 2: retain rows one and three and record row two as their linear

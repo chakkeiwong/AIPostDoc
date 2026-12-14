@@ -1,0 +1,464 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{lesson}{Lesson}[chapter]
+
+\newcommand{\claimstatus}[1]{\textsc{#1}}
+\newcommand{\fileid}[1]{\texttt{\small #1}}
+
+\title{BGS Quantitative Easing As A Foundation-Plus-Extension Macro-Finance Reconstruction\\
+\large Thesis Snapshot 07}
+\author{DynareMCP AI-PostDoc Pilot}
+\date{May 23, 2026}
+
+\begin{document}
+\maketitle
+
+\frontmatter
+
+\chapter*{Status, Non-Claims, And Foundation Contract}
+
+This document is a \texttt{partial\_thesis\_candidate}. It is not a
+\texttt{thesis\_grade\_candidate}. It is a foundation-plus-extension rewrite of Snapshot 06. The
+rewrite uses the BGS foundation package:
+
+\begin{center}
+\fileid{docs/AIpostdoc/foundations/bgs\_foundation\_2026\_05\_23/}
+\end{center}
+
+The foundation package supplies the notation contract, the canonical New Keynesian/ZLB/intermediary
+spine, the source-to-LaTeX-to-code alignment matrix, and the project-extension map. BGS is treated
+as a project-specific variation of that foundation, not as the baseline itself.
+
+This snapshot does not claim:
+
+\begin{itemize}
+\item a corrected BGS paper;
+\item a unique corrected BGS model;
+\item an implementation-ready Dynare \texttt{.mod};
+\item solved steady state, determinacy, or OBC runtime validity;
+\item likelihood, posterior, or HMC readiness;
+\item thesis-grade completion.
+\end{itemize}
+
+The intended reader is a macro-finance reader with no pilot history. The reader should first learn
+the canonical baseline, then see how BGS adds QE, banking, data, and diagnostic complications.
+
+\chapter*{Executive Academic Summary}
+
+Boehl, Goy, and Strobel study quantitative easing in a DSGE model with a binding lower bound,
+financial intermediaries, central-bank asset purchases, liquidity injections, and Bayesian nonlinear
+estimation. Snapshot 06 assembled many research artifacts about this model, but it still began from
+the artifact pile. The result was more organized than earlier drafts, yet it read like a logbook.
+
+Snapshot 07 reverses the exposition. The mathematical object is now:
+
+\[
+\text{New Keynesian core}
+\rightarrow
+\text{ZLB/OBC policy constraint}
+\rightarrow
+\text{financial-intermediary balance sheet}
+\rightarrow
+\text{BGS QE variation}.
+\]
+
+The central interpretation is that BGS is not just a collection of disputed appendix equations.
+It is a project-specific extension of a canonical macro-finance model. The New Keynesian core
+explains consumption, investment, marginal cost, inflation, and policy. The ZLB layer explains why
+the policy rule is nonlinear. The intermediary layer explains why bank balance sheets and net worth
+matter. QE then changes asset-domain decompositions and relaxes or shifts the constraints that
+shape intermediation.
+
+The rewrite preserves Snapshot 06's useful local findings, but relocates them. C.52, C.58, C.67,
+and C.68 become medium-scale refinements of the foundation real/nominal core. C.71, C.75, C.76, and
+C.77 become financial-intermediary extension claims. The product-zero OBC shortcut is rejected by
+the foundation's complementarity discipline. Diagnostic \texttt{.mod} branches and YAML equations
+are witnesses, not sovereigns.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Canonical Foundation Before BGS Variation}
+
+\section{The baseline object}
+
+The first mathematical object is not the BGS YAML file and not the Snapshot 06 ledger. It is a
+canonical New Keynesian DSGE environment. Households choose consumption and saving; firms produce
+with nominal rigidities; investment responds to Tobin's \(q\); monetary policy follows a Taylor rule
+unless constrained by a lower bound.
+
+A stripped household Euler equation is
+\[
+  c_t=\mathbb{E}_t c_{t+1}
+  -\frac{1}{\sigma}\left(r_t-\mathbb{E}_t\pi_{t+1}\right).
+\]
+This equation is the foundation under BGS C.52. BGS adds habit, labor-scale terms, preference
+shocks, and household-type aggregation. Those objects matter, but they are variations of an
+intertemporal-substitution equation, not a separate first principle.
+
+The real side includes investment and capital:
+\[
+  i_t=\frac{1}{1+\beta}
+  \left(i_{t-1}+\beta\mathbb{E}_t i_{t+1}+\chi_q q_t\right)+\varepsilon^i_t,
+\]
+\[
+  k_t=(1-\delta)k_{t-1}+\delta i_t.
+\]
+BGS C.58 and C.59 are the medium-scale versions with trend-growth and adjustment-cost scaling. The
+foundation tells the reader what the equations are for before asking them to parse every scale
+factor.
+
+\section{Inflation and marginal cost}
+
+The nominal block is summarized by a New Keynesian Phillips curve:
+\[
+  \pi_t=\beta\mathbb{E}_t\pi_{t+1}+\kappa mc_t.
+\]
+BGS C.67 and C.68 enrich this with indexation, Kimball curvature, wage rigidity, and markup
+terms. The economic role is unchanged: marginal cost is the bridge from real-side financing and
+production conditions to inflation.
+
+This is why the BGS headline result is economically coherent. If QE lowers capital financing costs
+and raises investment enough to reduce marginal cost, then the Phillips curve can produce
+disinflationary supply-side effects even when demand is stimulated. That interpretation should be
+read through the foundation before the reader meets the project-specific disputes.
+
+\section{The lower-bound layer}
+
+Let \(r^n_t\) be the notional Taylor-rule rate:
+\[
+  r^n_t=\rho r^n_{t-1}
+  +(1-\rho)(\phi_\pi\pi_t+\phi_y y_t)+\varepsilon^r_t.
+\]
+The observed rate is constrained:
+\[
+  r_t=\max\{\bar r,r^n_t\}.
+\]
+The equivalent complementarity representation requires inequalities:
+\[
+  r_t\geq \bar r,\qquad
+  r_t\geq r^n_t,\qquad
+  (r_t-\bar r)(r_t-r^n_t)=0.
+\]
+The product equation alone is not a lower-bound model.
+
+\begin{proposition}[OBC semantics before diagnostics]
+A BGS OBC or ZLB diagnostic can enter the thesis only if it preserves the lower-bound inequalities
+or explicitly states that it is testing a weaker algebraic proxy.
+\end{proposition}
+
+\begin{proof}
+The max rule selects a feasible branch. The product equation only states that at least one factor is
+zero. Without inequalities, wrong branches can satisfy the product equation. Therefore a diagnostic
+that keeps only the product relation cannot certify the economic lower-bound constraint.
+\end{proof}
+
+\section{Reader-facing delta against Snapshot 06}
+
+Snapshot 06 opened with status labels and artifact-processing claims. Snapshot 07 opens with the
+model a reader needs. The first page of mathematics now teaches the baseline Euler, investment,
+Phillips, Taylor, and ZLB objects. This closes the main Snapshot 06 failure: BGS evidence no longer
+arrives before the canonical language needed to understand it.
+
+\chapter{The Financial-Intermediary Extension}
+
+\section{Balance-sheet accounting as economics}
+
+QE matters only if the holder of assets matters. The financial-intermediary extension therefore
+begins with the bank balance sheet:
+\[
+  Q_tK_{b,t}+Q^b_tB_{b,t}=N_t+D_t+L^q_t.
+\]
+The notation contract separates \(K_{b,t}\) and \(B_{b,t}\), the assets held by banks, from
+household-held assets and central-bank holdings. The decomposition is
+\[
+  K_t=K_{h,t}+K_{b,t}+K_{cb,t},\qquad
+  B_t=B_{h,t}+B_{b,t}+B_{cb,t}.
+\]
+This is the conceptual bridge from a standard NK model to BGS. Central-bank purchases change
+\(K_{cb,t}\) and \(B_{cb,t}\), and therefore can change the scarcity and pricing of intermediary
+balance-sheet capacity.
+
+\section{The incentive constraint}
+
+The intermediary friction is an incentive constraint:
+\[
+  V_t\geq
+  \lambda_{k,t}Q_tK_{b,t}
+  +\lambda_b Q^b_tB_{b,t}
+  -\lambda_{cbl}L^q_t.
+\]
+Households provide deposits only when banker continuation value is high enough. This gives banks a
+positive excess return and prevents perfect arbitrage. QE and liquidity interventions matter because
+they change the assets and liquidity entering this constraint.
+
+\begin{lesson}[The banking block is not a sign audit]
+C.71, C.75, C.76, and C.77 are best read as pieces of one intermediary mechanism: constraint,
+shadow values, banker stochastic discount factor, old-banker net worth, and new-banker entry.
+\end{lesson}
+
+\section{BGS C.71 as the linearized constraint}
+
+BGS C.71 is a linearized version of the incentive-constraint system. It links shadow values,
+bank-held assets, central-bank liquidity, and net worth. The precise scaling remains a local
+derivation object, but the foundation role is clear:
+\[
+\text{net worth and liquidity support intermediation,}
+\qquad
+\text{divertibility and asset shadow values discipline it.}
+\]
+
+\noindent\textbf{Claim status.} \claimstatus{admitted\_local}. C.71 is admissible as a local
+mechanism skeleton, not as complete primitive closure.
+
+\section{BGS C.75 as banker SDF settlement}
+
+Let \(X_t=\Lambda_t/\Lambda_{t-1}\). If the local settlement identity is \(X_tR^d_t=1\), then
+\[
+\hat X_t+r^d_t=0,\qquad \hat X_t=-r^d_t.
+\]
+Multiplying by the steady banker-SDF scale \(OM\) gives
+\[
+  OM\,\hat X_t=-OM\,r^d_t.
+\]
+Thus the local C.75 deposit-return contribution is negative under the shared settlement notation.
+Snapshot 06 already had this local result; Snapshot 07 explains where it belongs: in the banker
+valuation equation that follows from the intermediary foundation.
+
+\begin{proposition}[C.75 local sign]
+Under the local settlement identity \(X_tR^d_t=1\), the deposit-return contribution in the banker
+SDF is negative.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{proved\_local} for the local sign identity;
+\claimstatus{review\_debt} for final paper/code adjudication.
+
+\section{BGS C.76 and C.77}
+
+Old-banker net worth carries forward asset returns, deposit repayment, liquidity costs, and lagged
+net worth:
+\[
+N_{e,t}=\theta\left[
+R^k_tQ_{t-1}K_{b,t-1}
++R^b_tQ^b_{t-1}B_{b,t-1}
+-R^d_{t-1}D_{t-1}
+-R^L_{t-1}L^q_{t-1}
+\right].
+\]
+BGS C.76 is the linearized version. The local evidence favors the \(\theta/\gamma\) leading-factor
+normalization for the tested block, but full term-by-term closure remains open.
+
+C.77 is more important as a negative result. If new-banker entry uses aggregate assets instead of
+bank-held assets, the residual is
+\[
+\frac{\omega}{\gamma}\left[
+KB_Y\left(\frac{K_H}{K}(k_h-k_b)+\varepsilon^k_{QE}\right)
++QB\,BB_Y\left(\frac{B_H}{B}(b_h-b_b)+\varepsilon^b_{QE}\right)
+\right].
+\]
+This is not generically zero. In a QE model, the central-bank terms are the point.
+
+\begin{proposition}[Aggregate alias rejection]
+Replacing bank-held assets by aggregate assets in the new-banker entry law is not generically valid
+when household, bank, and central-bank holdings are all active.
+\end{proposition}
+
+\noindent\textbf{Claim status.} \claimstatus{rejected\_world} for the generic aggregate-alias
+shortcut; \claimstatus{admitted\_local} for the residual as a branch-pruning result.
+
+\chapter{BGS QE As A Variation Of The Foundation}
+
+\section{The project-specific instruments}
+
+BGS adds three central-bank intervention objects:
+\[
+  K_{cb,t},\qquad B_{cb,t},\qquad L^q_t.
+\]
+Capital-claim purchases, government-bond purchases, and liquidity injections enter different
+places. Asset purchases change holder decompositions; liquidity injections directly enter the bank
+balance sheet and incentive constraint.
+
+The BGS YAML expresses these objects with `eps\_qe\_k`, `eps\_qe\_b`, and `cbl`. The YAML is a
+project witness. It helps map equations, but it does not override the foundation or the paper.
+
+\section{Cost-channel interpretation}
+
+The BGS introduction says QE can lower firms' costs for capital, stimulate investment, lower
+marginal costs, and thereby reduce inflation. In the foundation notation, that narrative is:
+\[
+\text{QE}\rightarrow
+\text{lower external finance premia}
+\rightarrow
+\text{higher } i_t \text{ and } k_t
+\rightarrow
+\text{lower } mc_t
+\rightarrow
+\text{lower } \pi_t.
+\]
+At the ZLB, lower inflation can raise real deposit returns and crowd out consumption. This
+interpretation is not a paradox once the Phillips curve and lower-bound layer have been taught.
+
+\section{Project-extension map}
+
+\begin{longtable}{p{0.16\textwidth}p{0.30\textwidth}p{0.32\textwidth}p{0.12\textwidth}}
+\toprule
+BGS object & Foundation element & Snapshot 07 interpretation & Status \\
+\midrule
+C.52 & Euler equation & habit/labor-scale extension & \claimstatus{admitted\_local} \\
+C.58 & investment-q relation & medium-scale adjustment-cost extension & \claimstatus{admitted\_local} \\
+C.67 & NK Phillips curve & indexation/Kimball extension & \claimstatus{admitted\_local} \\
+C.71 & incentive constraint & bank balance-sheet mechanism & \claimstatus{admitted\_local} \\
+C.75 & banker SDF & settlement/sign local theorem & \claimstatus{proved\_local} \\
+C.76 & old-banker net worth & timing/growth normalization blocker & \claimstatus{admitted\_local} \\
+C.77 & new-banker entry & asset-domain alias rejection & \claimstatus{rejected\_world} \\
+C.80 & ZLB/OBC rule & complementarity/max semantics & \claimstatus{admitted\_local} \\
+YAML & code-like witness & project implementation source, not truth & \claimstatus{diagnostic} \\
+\bottomrule
+\end{longtable}
+
+\section{Reader-facing delta against Snapshot 06}
+
+The reader no longer needs to infer why banking, household, real-side, OBC, and Dynare packets are
+related. The relation is the foundation stack. Every major BGS object now has a place in the stack.
+
+\chapter{Household And Real-Side Extensions}
+
+\section{Household block}
+
+The foundation Euler equation gives the organizing principle. BGS C.52 adds habit, labor, and
+preference terms:
+\[
+  c_t
+  =a_1c_{t-1}+a_2\mathbb{E}_t c_{t+1}
+  +a_3(\ell_t-\mathbb{E}_t\ell_{t+1})
+  -a_4(r_t-\mathbb{E}_t\pi_{t+1}+u_t).
+\]
+The exact coefficients depend on trend normalization, habit, and household aggregation. Snapshot 06
+treated these as local packet claims. Snapshot 07 treats them as extensions of the baseline Euler
+equation with explicit remaining blockers.
+
+C.57 defines the efficient wage or marginal rate of substitution:
+\[
+  wh_t=\frac{1}{1-h/\gamma}(c_t-hc_{t-1}/\gamma)+\sigma_\ell \ell_t.
+\]
+The foundation role is labor-supply discipline. The open BGS problem is not whether labor supply
+matters; it is which trend and household aggregation convention closes the exact coefficient map.
+
+\section{Real side}
+
+BGS C.58 is the enriched investment-q equation. C.67 is the enriched price Phillips curve. C.68 is
+the wage Phillips curve. These belong after the foundation real and nominal blocks:
+\[
+\text{baseline }q\text{ investment}\rightarrow
+\text{BGS adjustment-cost scaling},
+\]
+\[
+\text{baseline NKPC}\rightarrow
+\text{BGS indexation/Kimball markup slope}.
+\]
+
+\begin{lesson}[Coefficient evidence is not primitive proof]
+Matching a coefficient pattern to a known New Keynesian template is useful, but primitive proof
+requires the underlying optimization problem, timing, normalization, and steady-state definitions.
+\end{lesson}
+
+\section{Implication for QE}
+
+The household and real-side extensions explain why BGS can produce an investment expansion and a
+consumption decline. QE works through financing conditions and investment; at the ZLB, the inflation
+response changes real deposit returns. Snapshot 07 therefore frames household and real-side blockers
+as central to interpretation, not as cleanup after banking.
+
+\chapter{OBC, Data, And Diagnostic Code Boundaries}
+
+\section{OBC semantics}
+
+The lower-bound rule is a mathematical constraint, not just a coding device. Any diagnostic branch
+that represents the ZLB must preserve the max/complementarity semantics. A product-zero-only branch
+is useful as a rejected shortcut, not as a final model.
+
+\section{Data and likelihood}
+
+The final BGS CSV and `load\_data.m` are witnesses for the data layer. They do not by themselves
+provide:
+\[
+\text{raw data provenance}
++\text{observation matrix}
++\text{covariance policy}
++\text{solved state vector}
++\text{likelihood readiness}.
+\]
+Snapshot 07 keeps these objects separate. A model chapter may cite the final CSV as a witness, but
+posterior readiness remains blocked.
+
+\section{Diagnostic Dynare branches}
+
+The local diagnostic \texttt{.mod} branches are valuable because they make hypothesis worlds
+concrete. They are not implementation-ready models. In the Snapshot 07 structure, they appear after
+the mathematical foundation and project-extension map, not before them.
+
+\begin{proposition}[Diagnostic code boundary]
+A diagnostic \texttt{.mod} branch can support a branch-status claim only when the corresponding
+foundation equation, BGS source equation, and code block are mapped. It cannot certify the corrected
+BGS model by parsing or matching equation counts.
+\end{proposition}
+
+\chapter{From Snapshot 06 To Snapshot 07}
+
+\section{What was preserved}
+
+Snapshot 07 preserves the useful scientific content of Snapshot 06:
+
+\begin{itemize}
+\item the C.75 local sign result;
+\item the C.77 aggregate-alias negative result;
+\item the C.76 leading-factor normalization evidence;
+\item household and real-side local blockers;
+\item the OBC product-zero rejection;
+\item the diagnostic-code non-promotion rule;
+\item the tool-design lessons tied to exact blockers.
+\end{itemize}
+
+\section{What changed}
+
+The structure changed from:
+\[
+\text{artifact disposition}\rightarrow
+\text{local packet summaries}\rightarrow
+\text{economic interpretation}
+\]
+to:
+\[
+\text{canonical foundation}\rightarrow
+\text{BGS variation}\rightarrow
+\text{local claims and blockers}.
+\]
+
+This is a material thesis-body change. The reader can now understand why each BGS packet matters
+before being shown the packet history.
+
+\section{Current honest label}
+
+This snapshot is best labeled:
+\[
+\texttt{partial\_thesis\_candidate\_foundation\_plus\_extension\_rewrite}.
+\]
+It is materially better than Snapshot 06 as a monograph draft, but it is not thesis-grade. The
+remaining blockers are primitive derivations, source-code adjudication, OBC runtime validation,
+state-space closure, and likelihood readiness.
+
+\end{document}
+

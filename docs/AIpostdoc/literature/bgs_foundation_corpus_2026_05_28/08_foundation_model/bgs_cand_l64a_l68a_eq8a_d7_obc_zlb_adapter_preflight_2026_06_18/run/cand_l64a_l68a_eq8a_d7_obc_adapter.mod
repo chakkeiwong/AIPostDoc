@@ -1,0 +1,562 @@
+// Executable convergence-ladder candidate generated from BASE-A.
+// candidate_id = cand_l64a_l68a_eq8a
+// branch_vector = L64-A,L68-A,EQ8-A
+// ALLOWED_COMMANDS_IN_THIS_FILE: dynare-preprocessor parser-only.
+// FORBIDDEN: occbin_solver, simulation, estimation, likelihood/posterior, MCMC/HMC, YAML edit.
+// Date: 2026-06-18
+//
+// FIRST_DRAFT_ONLY_RESIDUAL_ENTRY
+// AUTHORIZED_RESIDUAL_ONLY_RUNTIME_GATE_2026_06_13
+// YAML_AS_TARGET_WITNESS_NOT_ORACLE
+// BRANCH_TRUTH_NOT_CERTIFIED
+// RUNTIME_RESID_ONLY_BOUNDARY
+//
+// This file is a planning-leading model-file draft, not a corrected BGS model.
+// Active planning branches:
+//   L64-A_CODE_EULER_NEGATIVE_RD_LAG
+//   L68-A_BANK_HELD_KB_BB
+//   EQ8-A_BGS_SOURCE_YAML_FACTOR
+// Retained branches and comparators are documented in branch_sidecar.md.
+// Guard statuses are documented in guard_sidecar.md and cbl_unit_ledger.md.
+//
+// D7 OBC/ZLB adapter preflight:
+//   This isolated copy makes the BGS notional/actual policy-rate split explicit
+//   in Dynare OccBin-style syntax before any solver or policy simulation.
+//   r  = actual constrained policy-rate deviation object.
+//   rn = notional Taylor-rule deviation object.
+//   x_bar = lower-bound deviation witness from the BGS YAML parafunc block.
+//
+// Authorized in this isolated package:
+//   DYNARE_PREPROCESSOR_PARSE_ONLY
+// Forbidden in this package:
+//   NO_PYDSGE_RUN
+//   NO_RESID
+//   NO_STEADY
+//   NO_CHECK
+//   NO_MODEL_DIAGNOSTICS
+//   NO_OCCBIN_SOLVER
+//   NO_SIMULATION
+//   NO_LIKELIHOOD_OR_POSTERIOR
+//   NO_MCMC_OR_HMC
+//   NO_EMPIRICAL_CODE
+//   NO_BGS_CORRECTNESS_CLAIM
+
+var
+  excessreturnkb wh dy dc di dw rd mu kh bh kb bb nu_n rr w mc cap mpk r rn
+  keff q c c_h2m c_r i y l l_h2m l_r Pi k z u g eps_p eps_w eps_r eps_i
+  rk eps_qe_b eps_qe_b_GDP eps_qe_k eps_qe_k_GDP rb n nn nu_k nu_b b omeg qb
+  excess_return_k excess_return_b lev cbl qe_all wf lf lf_h2m lf_r keff_f mpkf
+  capf i_f qf rkf yf kf cf cf_h2m cf_r rrf y_gap lamb_k;
+
+varexo
+  e_z e_u e_g e_i e_r e_p e_w e_lk e_qe_b e_qe_k e_cbl;
+
+parameters
+  MC gamma lamb_p beta PI betabar RN RCBL R RB RK MPK W k_1 I_K L_K K_Y I_Y
+  C_Y rkky c_2 wly conster kappa kappa_w QB BH_Y BB_Y KH_Y KB_Y N_Y D_Y
+  N_O N_N omega asset_growth OM NU_N NU_B NU_K LAMB_K lamb_b MU NU_CBL
+  x_bar Y C N B K BB KB BH KH rho_qe_b1 rho_qe_k1 rho_qe_b2 rho_qe_k2
+  delta lamb_w G_Y epsilon kap_tau theta mat r_c lamb_cbl elb_level B_Y
+  LEV mean_spread mean_term_spread trend mean_l mean_Pi lamda pac L tpr_beta
+  alpha sig_c sig_l Phi_p phiss h zeta_w zeta_p i_w i_p psi phi_pi phi_y
+  phi_dy phi_sprd phi_qeb phi_qek rho rho_z rho_u rho_g rho_i rho_r rho_p
+  rho_w rho_lk rho_cbl rootb1 rootb2 rootk1 rootk2 mu_w mu_p rho_gz sig_z
+  sig_u sig_g sig_i sig_r sig_p sig_w sig_lk sig_qe_b sig_cbl sig_qe_k;
+
+// Base calibration copied from the BGS YAML target witness for static drafting.
+// These assignments are not a steady-state or runtime certificate.
+delta = 0.025;
+lamb_w = 1.1;
+G_Y = 0.18;
+epsilon = 10;
+kap_tau = 0.1;
+theta = 0.95;
+mat = 0.975;
+r_c = 0.04;
+lamb_cbl = 2;
+elb_level = 0.05;
+B_Y = 3.152;
+LEV = 2.00;
+mean_spread = 0.5739;
+mean_term_spread = 0.1975;
+trend = 0.4123;
+mean_l = 0;
+mean_Pi = 0.5475;
+lamda = 0.0;
+pac = 1;
+L = 0.33;
+tpr_beta = 0.25;
+alpha = 0.1901;
+sig_c = 1.5;
+sig_l = 1.5;
+Phi_p = 1.8;
+phiss = 6;
+h = 0.7;
+zeta_w = 0.7;
+zeta_p = 0.7;
+i_w = 0.4;
+i_p = 0.4;
+psi = 0.8;
+phi_pi = 1.7;
+phi_y = 0.125;
+phi_dy = 0.125;
+phi_sprd = 0;
+phi_qeb = 0;
+phi_qek = 0;
+rho = 0.8;
+rho_z = 0.7;
+rho_u = 0.8;
+rho_g = 0.8;
+rho_i = 0.5;
+rho_r = 0.5;
+rho_p = 0.7;
+rho_w = 0.7;
+rho_lk = 0.9;
+rho_cbl = 0.5;
+rootb1 = 0.95;
+rootb2 = 0.55;
+rootk1 = 0.95;
+rootk2 = 0.55;
+mu_w = 0.01;
+mu_p = 0.01;
+rho_gz = 0.01;
+sig_z = 0.3;
+sig_u = 1.0;
+sig_g = 0.3;
+sig_i = 0.3;
+sig_r = 0.3;
+sig_p = 0.3;
+sig_w = 1.0;
+sig_lk = 0.5;
+sig_qe_b = 10;
+sig_cbl = 10;
+sig_qe_k = 10;
+
+// Derived calibration. Order is chosen for a future parser/runtime gate, but not tested here.
+MC = (epsilon-1)/epsilon;
+gamma = trend/100+1;
+lamb_p = Phi_p;
+beta = 100/(tpr_beta+100);
+PI = mean_Pi/100+1;
+betabar = beta*gamma^(-sig_c);
+RN = PI/(beta*gamma^(-sig_c));
+RCBL = 1/PI;
+R = 1/(beta*gamma^(-sig_c));
+RB = R + mean_term_spread/100;
+RK = RB + mean_spread/100;
+MPK = RK - (1-delta);
+W = (alpha^alpha*(1-alpha)^(1-alpha)/(lamb_p*MPK^alpha))^(1/(1-alpha));
+k_1 = (1-(1-delta)/gamma);
+I_K = (1-(1-delta)/gamma)*gamma;
+L_K = (1-alpha)/alpha*MPK/W;
+K_Y = Phi_p*(L_K)^(alpha-1);
+I_Y = I_K*K_Y;
+C_Y = 1-G_Y-I_K*K_Y;
+rkky = MPK*K_Y;
+c_2 = (1/lamb_w)*(1-alpha)/alpha*MPK*K_Y/C_Y;
+wly = 1-MPK*K_Y;
+conster = (RN-1)*100;
+kappa = ((1-zeta_p)*(1-betabar*gamma*zeta_p)/zeta_p)/((lamb_p-1)*epsilon+1);
+kappa_w = (1-zeta_w)*(1-betabar*gamma*zeta_w)/((1+betabar*gamma)*zeta_w)*(1/((lamb_w-1)*epsilon+1));
+QB = r_c/(RB-mat);
+BH_Y = B_Y*0.75;
+BB_Y = B_Y*0.25;
+KH_Y = K_Y*0.5;
+KB_Y = K_Y*0.5;
+N_Y = (KB_Y + QB*BB_Y)/LEV;
+D_Y = (KB_Y+QB*BB_Y)*(1-1/LEV);
+N_O = theta/gamma*(RK*KB_Y+RB*QB*BB_Y-R*D_Y);
+N_N = N_Y-N_O;
+omega = N_N/(KB_Y/gamma+QB*BB_Y/gamma);
+asset_growth = ((RK-R)*KB_Y+(RB-R)*QB*BB_Y+R*N_Y)/N_Y*gamma;
+OM = (1-theta)/(1-betabar*theta*asset_growth);
+NU_N = betabar*OM*R;
+NU_B = betabar*OM*(RB-R);
+NU_K = betabar*OM*(RK-R);
+LAMB_K = (NU_K*KB_Y+NU_B*QB*BB_Y+NU_N*N_Y)/(KB_Y+(RB-R)/(RK-R)*QB*BB_Y);
+lamb_b = (RB-R)/(RK-R)*LAMB_K;
+MU = NU_K/(LAMB_K-NU_K);
+NU_CBL = betabar*theta*rho_cbl*(MU*lamb_cbl+OM*R)/(1-betabar*theta*rho_cbl*(1+MU));
+x_bar = -(PI/((beta)*(gamma)^(-sig_c))-1)*100 + elb_level;
+Y = (L_K*K_Y)^(-1)*L;
+C = C_Y*Y;
+N = N_Y*Y;
+B = B_Y*Y;
+K = K_Y*Y;
+BB = BB_Y*Y;
+KB = KB_Y*Y;
+BH = BH_Y*Y;
+KH = KH_Y*Y;
+rho_qe_b1 = rootb1 + rootb2;
+rho_qe_k1 = rootk1 + rootk2;
+rho_qe_b2 = -rootb1*rootb2;
+rho_qe_k2 = -rootk1*rootk2;
+
+model(linear);
+
+  [name='NRP-001 marginal cost YAML-L15']
+  mc = w - z + alpha*(l-keff);
+
+  [name='NRP-007 capital utilization YAML-L17']
+  mpk = psi/(1-psi)*cap;
+
+  [name='NRP-007 marginal product of capital YAML-L19']
+  mpk = w+l-keff;
+
+  [name='NRP-001 effective capital YAML-L21']
+  keff = k(-1) + cap;
+
+  [name='NRP-002 investment Euler YAML-L23']
+  i = (1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1)+(1/(gamma^2*phiss))*q) + eps_i;
+
+  [name='NRP-003 real return on capital YAML-L25']
+  RK*rk = MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1);
+
+  [name='NRP-004 saver consumption Euler YAML-L27']
+  c_r = (h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1)
+        + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1))
+        - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u);
+
+  [name='NRP-004 hand-to-mouth consumption YAML-L28']
+  c_h2m = w + l_h2m;
+
+  [name='NRP-004 saver wage condition YAML-L29']
+  wh = 1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r;
+
+  [name='NRP-004 hand-to-mouth wage condition YAML-L30']
+  wh = 1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m;
+
+  [name='NRP-004 labor aggregation YAML-L31']
+  l = lamda*l_h2m+(1-lamda)*l_r;
+
+  [name='NRP-004 consumption aggregation YAML-L32']
+  c = lamda*c_h2m+(1-lamda)*c_r;
+
+  [name='NRP-005 household capital holdings YAML-L34']
+  pac*KH*kh = (RK/R)*(rk(+1)-rd);
+
+  [name='NRP-005 household bond holdings YAML-L35']
+  pac*BH*bh = (RB/R)*(rb(+1)-rd);
+
+  [name='NRP-006 resource constraint YAML-L37']
+  y = C_Y*c+I_Y*i+g + rkky*cap;
+
+  [name='NRP-007 production function YAML-L39']
+  y = Phi_p*(alpha*keff + (1-alpha)*l + z);
+
+  [name='NRP-008 NK Phillips curve YAML-L41']
+  Pi = (1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p;
+
+  [name='NRP-008 wage Phillips curve YAML-L43']
+  w = (1/(1+betabar*gamma))*w(-1)
+      + (betabar*gamma/(1+betabar*gamma))*w(+1)
+      + (i_w/(1+betabar*gamma))*Pi(-1)
+      - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi
+      + (betabar*gamma)/(1+betabar*gamma)*Pi(+1)
+      + kappa_w*(wh-w) + eps_w;
+
+  [name='NRP-009 EQ8-A_BGS_SOURCE_YAML_FACTOR capital accumulation YAML-L45']
+  k = (1-k_1)*k(-1)+k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i;
+
+  [name='NRP-010 Fisher equation YAML-L47']
+  rr = r - Pi(+1);
+
+  [name='NRP-010 deposit funding rate YAML-L48']
+  rd = rr + u;
+
+  [name='NRP-011 bank incentive multiplier FOC YAML-L52']
+  mu = LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k);
+
+  [name='NRP-011 bank capital-bond arbitrage FOC YAML-L54']
+  nu_b = nu_k - lamb_k;
+
+  [name='NRP-011 bank incentive liquidity row CBL_EXECUTABLE_CONVENTION_FLAG YAML-L56']
+  (LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k
+    = QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n)
+      + (lamb_cbl+NU_CBL)*cbl;
+
+  [name='NRP-012 shadow value capital L64-dependent YAML-L58']
+  nu_k*NU_K = betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R);
+
+  [name='NRP-013 shadow value bonds L64-dependent YAML-L60']
+  nu_b*NU_B = betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R);
+
+  [name='NRP-014 shadow value net worth L64-dependent YAML-L62']
+  nu_n = omeg(+1)+rd;
+
+  [name='NRP-015A L64-A_CODE_EULER_NEGATIVE_RD_LAG banker SDF YAML-L64']
+  omeg*OM = -rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu);
+
+  [name='NRP-016 old-bank net worth CBL_EXECUTABLE_CONVENTION_FLAG YAML-L66']
+  n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1)+kb(-1))
+          + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1)+bb(-1))
+          + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1) + n(-1)*R*N_Y) + nn*N_N;
+
+  [name='NRP-017A L68-A_BANK_HELD_KB_BB new-bankers net worth source-favored']
+  nn*N_N = omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1)));
+
+  [name='NRP-018 government budget constraint YAML-L72']
+  RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma
+    = QB*B_Y*(qb+b);
+
+  [name='NRP-019 long bond return YAML-L74']
+  RB*(rb+qb(-1)) = mat*qb;
+
+  [name='NRP-020 capital market clearing with QE YAML-L76']
+  k = KH/K*kh + KB/K*kb + eps_qe_k;
+
+  [name='NRP-020 bond market clearing with QE YAML-L77']
+  b = BH/B*bh + BB/B*bb + eps_qe_b;
+
+  [name='NRP-021 flex marginal cost YAML-L81']
+  z = wf + alpha*(lf-keff_f);
+
+  [name='NRP-021 flex capital utilization YAML-L83']
+  mpkf = psi/(1-psi)*capf;
+
+  [name='NRP-021 flex marginal product of capital YAML-L85']
+  mpkf = wf+lf-keff_f;
+
+  [name='NRP-021 flex effective capital YAML-L87']
+  keff_f = kf(-1)+capf;
+
+  [name='NRP-021 flex investment Euler YAML-L89']
+  i_f = (1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1)+(1/(gamma^2*phiss))*qf) + eps_i;
+
+  [name='NRP-021 flex real return on capital YAML-L91']
+  RK*rkf = MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1);
+
+  [name='NRP-021 flex saver consumption Euler YAML-L93']
+  cf_r = (h/gamma)/(1+h/gamma)*cf_r(-1) + (1/(1+h/gamma))*cf_r(+1)
+         + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(lf_r-lf_r(+1))
+         - (1-h/gamma)/(sig_c*(1+h/gamma))*(rrf+u);
+
+  [name='NRP-021 flex hand-to-mouth consumption YAML-L94']
+  cf_h2m = wf + lf_h2m;
+
+  [name='NRP-021 flex saver wage condition YAML-L95']
+  wf = 1/(1-h/gamma)*(cf_r-h/gamma*cf_r(-1)) + sig_l*lf_r;
+
+  [name='NRP-021 flex hand-to-mouth wage condition YAML-L96']
+  wf = 1/(1-h/gamma)*(cf_h2m-h/gamma*cf_h2m(-1)) + sig_l*lf_h2m;
+
+  [name='NRP-021 flex labor aggregation YAML-L97']
+  lf = lamda*lf_h2m+(1-lamda)*lf_r;
+
+  [name='NRP-021 flex consumption aggregation YAML-L98']
+  cf = lamda*cf_h2m+(1-lamda)*cf_r;
+
+  [name='NRP-021 flex resource constraint YAML-L100']
+  yf = C_Y*cf+I_Y*i_f+g + rkky*capf;
+
+  [name='NRP-021 flex production function YAML-L102']
+  yf = Phi_p*(alpha*keff_f+(1-alpha)*lf + z);
+
+  [name='NRP-009 EQ8-A_BGS_SOURCE_YAML_FACTOR flex capital accumulation YAML-L104']
+  kf = (1-k_1)*kf(-1)+k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i;
+
+  [name='NRP-021 flex return relation YAML-L105']
+  rrf + u = rkf(+1);
+
+  [name='NRP-021 output gap YAML-L107']
+  y_gap = y-yf;
+
+  [name='NRP-022 excess return capital YAML-L111']
+  excess_return_k = rk(+1)-rd;
+
+  [name='NRP-022 excess return bonds YAML-L112']
+  excess_return_b = rb(+1)-rd;
+
+  [name='NRP-022 capital-bond excess return YAML-L113']
+  excessreturnkb = rk(+1)-rb(+1);
+
+  [name='NRP-022 leverage identity YAML-L114']
+  LEV*N_Y*(lev+n) = KB_Y*(q+kb) + QB*BB_Y*(qb+bb);
+
+  [name='NRP-023 output growth measurement helper YAML-L117']
+  dy = y - y(-1);
+
+  [name='NRP-023 consumption growth measurement helper YAML-L118']
+  dc = c - c(-1);
+
+  [name='NRP-023 investment growth measurement helper YAML-L119']
+  di = i - i(-1);
+
+  [name='NRP-023 wage growth measurement helper YAML-L120']
+  dw = w - w(-1);
+
+  [name='NRP-024 productivity shock YAML-L123']
+  z = rho_z*z(-1) + e_z;
+
+  [name='NRP-024 government spending shock YAML-L124']
+  g = rho_g*g(-1) + e_g + rho_gz*e_z;
+
+  [name='NRP-024 price markup shock YAML-L125']
+  eps_p = rho_p*eps_p(-1) + e_p - mu_p*e_p(-1);
+
+  [name='NRP-024 wage markup shock YAML-L126']
+  eps_w = rho_w*eps_w(-1) + e_w - mu_w*e_w(-1);
+
+  [name='NRP-024 monetary policy shock YAML-L127']
+  eps_r = rho_r*eps_r(-1) + e_r;
+
+  [name='NRP-024 investment shock YAML-L128']
+  eps_i = rho_i*eps_i(-1) + e_i;
+
+  [name='NRP-024 risk-premium shock YAML-L129']
+  u = rho_u*u(-1) + e_u;
+
+  [name='NRP-024 lambda-k shock YAML-L130']
+  lamb_k = rho_lk*lamb_k(-1) + 10*e_lk;
+
+  [name='NRP-027 QE bond GDP transform QE_OBSERVABLE_MEASUREMENT_FLAG YAML-L131']
+  eps_qe_b_GDP = QB*B_Y/4*eps_qe_b;
+
+  [name='NRP-027 QE capital GDP transform QE_OBSERVABLE_MEASUREMENT_FLAG YAML-L132']
+  eps_qe_k_GDP = K_Y/4*eps_qe_k;
+
+  [name='NRP-024 CBL process CBL_EXECUTABLE_CONVENTION_FLAG YAML-L133']
+  cbl = rho_cbl*cbl(-1) + e_cbl;
+
+  [name='NRP-025 aggregate QE identity QE_OBSERVABLE_MEASUREMENT_FLAG YAML-L136']
+  qe_all = eps_qe_b_GDP + eps_qe_k_GDP + cbl;
+
+  [name='NRP-026 notional monetary policy rule OBC_ZLB_NO_RUN_GUARD YAML-L139']
+  rn = rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap
+       + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + eps_r;
+
+  [name='NRP-027 QE bond feedback QE_OBSERVABLE_MEASUREMENT_FLAG YAML-L140']
+  eps_qe_b_GDP = phi_qeb/(1-phi_qeb)*(1-rho_qe_b1-rho_qe_b2)
+                 *((r-rn) - rho*(r(-1)-rn(-1)))/(1-rho)
+                 + rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2)
+                 + e_qe_b;
+
+  [name='NRP-027 QE capital feedback QE_OBSERVABLE_MEASUREMENT_FLAG YAML-L141']
+  eps_qe_k_GDP = phi_qek/(1-phi_qek)*(1-rho_qe_k1-rho_qe_k2)
+                 *((r-rn) - rho*(r(-1)-rn(-1)))/(1-rho)
+                 + rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2)
+                 + e_qe_k;
+
+  [name='NRP-028 constrained rate slack OBC_ZLB_ADAPTER_D7 YAML-L143-L144', relax='ZLB']
+  r = rn;
+
+  [name='NRP-028 constrained rate binding OBC_ZLB_ADAPTER_D7 BGS-C80', bind='ZLB']
+  r = x_bar;
+
+end;
+
+occbin_constraints;
+  name 'ZLB'; bind rn < x_bar; relax rn >= x_bar;
+end;
+
+// Measurement witness rows from BGS YAML lines 146-157 are intentionally comments here.
+// They are source/measurement anchors only, not data, likelihood, posterior, or empirical claims.
+// NRP-029 QE_OBSERVABLE_MEASUREMENT_FLAG:
+//   GDP = trend + dy
+//   Cons = trend + dc
+//   Inv = trend + di
+//   Lab = mean_l + l
+//   Infl = mean_Pi + Pi
+//   Wage = trend + dw
+//   FFR = (PI/((beta)*(gamma)^(-sig_c))-1)*100 + r
+//   CB_Bonds_10Y = 0 + eps_qe_b_GDP
+//   CBL = 0 + cbl
+//   CB_Loans = 0 + eps_qe_k_GDP
+//   GZSpread = mean_spread + excessreturnkb
+//
+// Residual-only runtime entry block. This is a mechanical diagnostic start only,
+// not a steady-state, branch-truth, runtime-readiness, or BGS-correctness claim.
+initval;
+  excessreturnkb = 0;
+  wh = 0;
+  dy = 0;
+  dc = 0;
+  di = 0;
+  dw = 0;
+  rd = 0;
+  mu = 0;
+  kh = 0;
+  bh = 0;
+  kb = 0;
+  bb = 0;
+  nu_n = 0;
+  rr = 0;
+  w = 0;
+  mc = 0;
+  cap = 0;
+  mpk = 0;
+  r = 0;
+  rn = 0;
+  keff = 0;
+  q = 0;
+  c = 0;
+  c_h2m = 0;
+  c_r = 0;
+  i = 0;
+  y = 0;
+  l = 0;
+  l_h2m = 0;
+  l_r = 0;
+  Pi = 0;
+  k = 0;
+  z = 0;
+  u = 0;
+  g = 0;
+  eps_p = 0;
+  eps_w = 0;
+  eps_r = 0;
+  eps_i = 0;
+  rk = 0;
+  eps_qe_b = 0;
+  eps_qe_b_GDP = 0;
+  eps_qe_k = 0;
+  eps_qe_k_GDP = 0;
+  rb = 0;
+  n = 0;
+  nn = 0;
+  nu_k = 0;
+  nu_b = 0;
+  b = 0;
+  omeg = 0;
+  qb = 0;
+  excess_return_k = 0;
+  excess_return_b = 0;
+  lev = 0;
+  cbl = 0;
+  qe_all = 0;
+  wf = 0;
+  lf = 0;
+  lf_h2m = 0;
+  lf_r = 0;
+  keff_f = 0;
+  mpkf = 0;
+  capf = 0;
+  i_f = 0;
+  qf = 0;
+  rkf = 0;
+  yf = 0;
+  kf = 0;
+  cf = 0;
+  cf_h2m = 0;
+  cf_r = 0;
+  rrf = 0;
+  y_gap = 0;
+  lamb_k = 0;
+  e_z = 0;
+  e_u = 0;
+  e_g = 0;
+  e_i = 0;
+  e_r = 0;
+  e_p = 0;
+  e_w = 0;
+  e_lk = 0;
+  e_qe_b = 0;
+  e_qe_k = 0;
+  e_cbl = 0;
+end;
+
+// D7 parser-only preflight: no runtime commands are active in this adapter.
+// resid(1);
+// steady;
+// check;
+// model_diagnostics;

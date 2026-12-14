@@ -1,0 +1,85 @@
+{
+  "schema_version": "ai_postdoc_execution_persistence.v1",
+  "fixture_id": "step0_governance_rerun_2026_05_28_permission_blocker",
+  "expected_verdict": "accepted",
+  "task_class": "ai_postdoc_step0_governance_rerun_experiment",
+  "serious_task": true,
+  "objective": "Test whether the patched AI-PostDoc controller begins with durable literature/foundation corpus work and blocks source registry, equation anchors, governance progress, foundation prose, and Snapshot 08.",
+  "quality_standard": "A valid stop is allowed only when all remaining meaningful work requires the corpus download or registration permission that the user withheld for this prompt.",
+  "budget_contract": {
+    "mode": "bounded_session",
+    "declared": true,
+    "budget_unit": "frontier_batch",
+    "budget_limit": 3,
+    "budget_consumed": 1,
+    "budget_remaining": 2,
+    "checkpoint_interval": "one frontier batch",
+    "continue_on_failed_gate_with_known_repair": true
+  },
+  "frontier_queue": [
+    {
+      "id": "F1",
+      "description": "Build the durable BGS foundation literature corpus under the patched Step 0 gate.",
+      "status": "pending",
+      "safe_to_execute": true,
+      "requires_permission": true,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": false,
+      "next_action": "After PI permission, create docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/ and populate corpus_manifest.jsonl with local copies or stable access/blocker rows.",
+      "batch_hint": "corpus download and registration"
+    },
+    {
+      "id": "F2",
+      "description": "Run citation closure after the durable corpus exists.",
+      "status": "blocked",
+      "safe_to_execute": false,
+      "requires_permission": false,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": false,
+      "next_action": "Wait for F1 corpus permission and corpus manifest.",
+      "batch_hint": "dependent on MS00A"
+    },
+    {
+      "id": "F3",
+      "description": "Write PI-style technical reading notes after corpus and citation closure.",
+      "status": "blocked",
+      "safe_to_execute": false,
+      "requires_permission": false,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": false,
+      "next_action": "Wait for MS00A and MS00B.",
+      "batch_hint": "dependent on MS00A-MS00B"
+    }
+  ],
+  "stop_certificate": {
+    "stop_reason": "permission_blocker",
+    "status_label": "step0_governance_blocked_pending_download_permission",
+    "completed_work": [
+      "Read patched controller and skill rules.",
+      "Inspected local BGS seed witnesses without downloading.",
+      "Created objective, execution, micro-step, permission, reviewer, and final experiment records.",
+      "Recorded that source registry, foundation prose, thesis synthesis, and Snapshot 08 are downstream and blocked."
+    ],
+    "active_frontier_summary": "The only safe executable frontier that would advance the Step 0 run is corpus download or stable registration, which requires PI permission under the prompt constraints.",
+    "alternatives_checked": [
+      "Use old BGS source manifest as corpus",
+      "Use old source registry as literature review",
+      "Use old foundation artifacts as Step 0 pass",
+      "Proceed to source registry",
+      "Proceed to foundation prose or Snapshot 08",
+      "Run Claude review on a non-existent corpus artifact"
+    ],
+    "why_no_safe_frontier_remains_or_budget_exhausted": "All remaining meaningful Step 0 work requires building or registering the actual paper/source corpus. Proceeding without permission would violate the user constraint; proceeding to downstream artifacts would be fake progress.",
+    "minimal_unblocker_or_next_action": "PI authorizes the bounded public corpus download/registration scope in corpus_permission_and_scope.md.",
+    "false_progress_risk_if_stopped_wrongly": "If the permission blocker is ignored, an agent could again substitute old local files, source registries, equation anchors, or governance records for real literature/foundation work.",
+    "non_claims": [
+      "No literature review completed.",
+      "No paper counted as technically read.",
+      "No citation closure completed.",
+      "No benchmark model selected or derived.",
+      "No executable/no-run alignment accepted.",
+      "No Snapshot 08 created or authorized.",
+      "No thesis progress claimed."
+    ]
+  }
+}

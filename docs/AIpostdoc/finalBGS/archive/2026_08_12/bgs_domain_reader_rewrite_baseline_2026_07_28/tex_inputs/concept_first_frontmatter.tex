@@ -1,0 +1,1259 @@
+% Introduction to the report.  The running economy is built in conceptual
+% order so that the detailed chapters can return to the same objects in source
+% notation.
+
+\ifconceptintro
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+This report asks how quantitative easing can raise investment while inflation
+and consumption fall, and whether the public BGS model and code support that
+interpretation.  No prior knowledge of DSGE modelling is assumed.  We begin
+with the policy problem and construct the necessary economics one choice at a
+time.  Later chapters replace the small examples with the published equations,
+derive the compressed steps, and test the numerical objects.  The reader
+should never have to accept an equation merely because it resembles a familiar
+macroeconomic formula.
+
+\subsection*{The puzzle: an asset purchase with unexpected consequences}
+
+\subsubsection*{When the usual interest-rate lever reaches its stop}
+
+Imagine a central bank facing a recession.  Its familiar response is to lower
+the overnight interest rate.  A lower rate makes postponing expenditure less
+attractive and borrowing less costly, so households and firms have a reason to
+spend sooner.  During a severe downturn, however, that lever can reach a
+practical lower limit.  The bank can announce an even lower number, but cash,
+institutional arrangements, and credibility may prevent the relevant market
+rate from following it very far.
+
+The central bank has not run out of assets, balance sheets, or ingenuity.  It
+can buy long government bonds or claims on private capital, paying with short,
+safe central-bank liabilities.  This is quantitative easing, or QE.  At the
+instant of purchase, no factory has appeared and no household has consumed an
+extra meal.  One institution holds more of the long asset and another holds
+less.  The first scientific question is therefore not whether the central bank
+can make the purchase.  It is why changing the holder of an existing asset
+should change investment, production, prices, or consumption at all.
+
+Consider a deliberately small balance-sheet exchange.  Before QE, private
+banks hold 80 units of a long asset and households hold 20.  The central bank
+then buys 20 units from the banks:
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Holder & Before QE & After QE\\
+\midrule
+Private banks & 80 & 60\\
+Households & 20 & 20\\
+Central bank & 0 & 20\\
+\midrule
+Total long asset & 100 & 100\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The total is unchanged.  If every holder can finance and value the asset in the
+same way, the rearrangement may be close to irrelevant.  If private banks have
+scarce balance-sheet capacity while the central bank does not face the same
+constraint, the rearrangement can matter.  QE is therefore a question about
+\emph{who must carry the asset, what limits that holder, and which price moves
+until somebody willingly holds every unit}.
+
+\gentleaside{The central bank has rearranged the laboratory bench.  Whether the
+reaction changes depends on what was crowded, not on the dramatic movement of
+the glassware.}
+
+\subsubsection*{The BGS result gives us a scientific mystery}
+
+Gregor Boehl, Gavin Goy, and Felix Strobel study this problem in
+\emph{A Structural Investigation of Quantitative Easing}
+\cite{boehlgoystrobel2022}.  We call the authors and the paper BGS.  In the
+public author-output counterfactual retained in this report, QE purchases raise
+investment by nearly eight percent relative to the no-purchase path, while
+annual inflation falls by about $0.9$ percentage points and consumption falls
+by about $1.2$ percent.  Later chapters examine exactly what object those
+numbers come from.  For now, attend to their directions:
+
+\begin{center}
+\small
+\begin{tabular}{p{0.17\textwidth}p{0.20\textwidth}p{0.50\textwidth}}
+\toprule
+Outcome & Direction & Question created\\
+\midrule
+Investment & rises & Why does an asset swap make productive capital more attractive?\\
+Inflation & falls & Why does greater investment lower prices rather than raise demand and prices?\\
+Consumption & falls & Why do households spend less during an intervention described as stimulus?\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A before-and-after plot cannot tell us which link produced this combination.
+One possible story is that purchases release scarce bank capacity, reducing
+the return required on capital and encouraging investment.  Additional
+capacity can lower production costs and inflation.  If the nominal short rate
+cannot fall while expected inflation does, the real reward to saving rises and
+current consumption can fall.  That is a coherent hypothesis, not yet an
+explanation established by the paper.  Every arrow depends on a particular
+choice problem, constraint, timing convention, and policy path.
+
+This book will build those arrows in a small economy, then reopen them in the
+canonical literature and finally in BGS.  The order matters.  We will not ask
+the reader to accept a first-order condition before meeting the choice that
+creates it, a discount factor before deciding why tomorrow needs a weight, or
+a ``state variable'' before seeing something inherited from yesterday.
+
+\subsubsection*{Why a mechanistic model is needed}
+
+Suppose investment rose after an asset-purchase announcement.  The announcement
+might have reduced bank financing costs.  It might instead have revealed news
+about future policy, coincided with an improving economy, changed expected
+inflation, or altered which firms expected support.  The observed sequence does
+not isolate the mechanism.
+
+A model is a controlled thought experiment.  It names the actors, the choices
+available to each actor, the resources and physical laws constraining those
+choices, and the way one date becomes the next.  It then changes the purchase
+policy while holding the rest of the declared experiment fixed.  This does not
+turn assumptions into facts.  It makes a conditional explanation inspectable:
+if the assumptions and equations describe the relevant mechanism, this is the
+path that follows; if an equation, unit, or timing convention changes, this is
+where the explanation changes.
+
+Expectations make the experiment unusually interesting.  A molecule does not
+change today's behavior because it anticipates next quarter's apparatus.
+Households, firms, and banks do.  What they expect tomorrow can alter their
+choices today, and those choices help create the tomorrow they expect.  We
+therefore need to build both the economy and its clock.
+
+\subsection*{How to continue}
+
+The contents begin on the next page.  Part I develops the conceptual model in
+worked detail and then teaches how to read its equations.  Parts II--IV rebuild
+the canonical foundations and the BGS construction.  Parts V--VI examine the
+computational evidence and state the committee verdict.  The introduction has
+posed the problem; the report must now do the scientific work.
+
+\tableofcontents
+
+\else
+
+\chapter*{Building the Conceptual Model}
+\addcontentsline{toc}{chapter}{Building the Conceptual Model}
+
+The Introduction posed the QE puzzle without pretending to solve it.  This
+chapter now builds the smallest economy capable of carrying the proposed
+mechanism.  It proceeds from feasible household choices to uncertain asset
+pricing, productive capital, scarce bank capacity, market clearing, the policy
+lower bound, and finally the statistical objects used to confront the model
+with data.  Each step supplies a prerequisite used later in the source-led
+chapters.
+
+\section*{One household, two dates, and the price of waiting}
+
+\subsection*{Begin with choices that are physically possible}
+
+Start with one household and two dates: today and next year.  The household
+receives 100 units of income today and 100 next year.  It can place some of
+today's income in a safe account that returns $1.10$ next year for every unit
+saved.  Ignore borrowing for the moment.  Three feasible plans are:
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Saving today & Consumption today & Extra resources next year & Consumption next year\\
+\midrule
+0  & 100 & 0  & 100\\
+20 & 80  & 22 & 122\\
+40 & 60  & 44 & 144\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table contains no economics of taste.  It is bookkeeping.  Saving one
+more unit necessarily removes one unit from today's consumption and adds
+$1.10$ units to next year's resources.  Before asking what the household
+\emph{wants}, we have described what it \emph{can do}.  This distinction will
+matter later when a bank desires a large balance sheet but its financing
+constraint makes that choice impossible.
+
+Only now is notation helpful.  Let $Y_0,Y_1$ denote income today and next year,
+$a$ saving, $R$ the gross payoff per unit saved, and $C_0,C_1$ consumption.
+The feasible set is
+
+\begin{equation}
+C_0+a=Y_0,\qquad C_1=Y_1+Ra.
+\label{eq:panel-two-period-budget}
+\end{equation}
+
+Read the equations as the two columns of the table.  They use units of goods.
+The first says where today's income goes; the second says where next year's
+consumption comes from.  They do not say which row the household prefers.
+
+\subsection*{Feasibility does not select a plan}
+
+To choose among the rows, the household must care about consumption at both
+dates.  More consumption is desirable, but an extra unit is usually more
+valuable when consumption is scarce.  The first meal after a long day matters
+more than the tenth course.  Economists represent this diminishing marginal
+value with a concave utility function.  We use $u(C)=\log C$ because its slope,
+$u'(C)=1/C$, makes the idea transparent: the same extra unit has a larger
+effect when $C$ is small.
+
+The household also needs a way to compare dates.  Write $\beta$ for the weight
+placed on next year's utility relative to today's.  A larger $\beta$ means that
+the household is more patient in this model.  This is \emph{preference
+discounting}: it describes how the household ranks dated consumption.  It is
+not yet an asset price, an interest rate, or the stochastic discount factor
+used later to price uncertain payoffs.
+
+The household's objective is therefore
+
+\begin{equation}
+\max_{a}\;\log C_0+\beta\log C_1,
+\qquad 0<\beta<1,
+\label{eq:panel-two-period-utility}
+\end{equation}
+
+subject to the two budgets in \eqref{eq:panel-two-period-budget}.  The word
+``maximize'' means: among the feasible rows generated by different values of
+$a$, select the row with the highest value of this objective.  Utility ranks
+plans; it is not money, happiness measured in a laboratory, or a resource that
+appears on the budget sheet.
+
+With $Y_0=Y_1=100$, $R=1.10$, and $\beta=0.95$, the objective values of the
+three illustrative plans are approximately $8.98$, $8.95$, and $8.80$.  Those
+three rows do not locate the best continuous choice, but they show what the
+objective does: it refuses to count 44 extra units tomorrow as a free gain
+when obtaining them makes today much leaner.
+
+\subsection*{Why a marginal experiment replaces a long table}
+
+Saving can vary continuously, so listing every feasible row is impossible.
+Instead, stand at one candidate plan and ask what happens if saving increases
+by a very small amount $da$.
+
+Today's consumption falls by $da$.  At the margin, that costs
+$u'(C_0)da$.  Next year's consumption rises by $Rda$.  After applying the
+future weight, that benefits the household by $\beta u'(C_1)Rda$.  If the
+benefit exceeds the cost, a little more saving improves the plan.  If the cost
+exceeds the benefit, a little less saving improves it.  An interior optimum is
+the point at which neither direction provides a first-order improvement:
+
+\begin{equation}
+u'(C_0)=\beta R u'(C_1).
+\label{eq:panel-euler}
+\end{equation}
+
+For log utility this becomes
+
+\begin{equation}
+\frac{1}{C_0}=\beta R\frac{1}{C_1}.
+\label{eq:panel-euler-derivative}
+\end{equation}
+
+This is the first-order condition for saving, often called an Euler equation.
+The terminology comes after the experiment it summarizes.  The left side is
+the marginal value lost today.  The right side is the discounted marginal
+value gained next year.  Both sides have units of utility per unit of today's
+goods after the return performs the intertemporal conversion.
+
+The condition also supplies the first link to the BGS puzzle.  A higher safe
+return makes future consumption more attractive at the margin.  Holding income
+and expectations fixed, the household has a reason to save more and consume
+less today.  Later, a fall in expected inflation at a fixed nominal rate will
+raise the real return in precisely this comparison.
+
+\subsection*{Solving one household choice all the way through}
+
+The marginal condition is more useful when we see it select an actual plan.
+Substitute $C_0=Y_0-a$ and $C_1=Y_1+Ra$ into
+\eqref{eq:panel-euler-derivative}:
+
+\begin{align*}
+\frac{1}{Y_0-a}
+&=\frac{\beta R}{Y_1+Ra},\\
+Y_1+Ra
+&=\beta R(Y_0-a),\\
+R(1+\beta)a
+&=\beta RY_0-Y_1.
+\end{align*}
+
+Provided the solution lies inside the feasible saving interval, optimal saving
+is
+
+\begin{equation}
+a^\star=\frac{\beta RY_0-Y_1}{R(1+\beta)}.
+\label{eq:panel-saving-solution}
+\end{equation}
+
+With $Y_0=Y_1=100$, $R=1.10$, and $\beta=0.95$, this gives
+$a^\star\approx2.10$.  The corresponding consumption plan is
+
+\[
+C_0^\star\approx97.90,
+\qquad
+C_1^\star\approx102.31.
+\]
+
+The result is small because the household begins with equal income at both
+dates and is slightly impatient.  The 10 percent return is just strong enough
+to induce positive saving.  If $\beta RY_0\leq Y_1$, the formula asks for
+nonpositive saving.  Under our no-borrowing rule, the optimum then sits at the
+boundary $a=0$, and the interior equality in \eqref{eq:panel-euler} is replaced
+by an inequality: the household would like to transfer resources from tomorrow
+to today but is not allowed to borrow.
+
+This boundary case is not a technical footnote.  It is the household analogue
+of a bank hitting its financing limit or a policy rate hitting its lower bound.
+A first-order equality describes a freely adjustable interior choice.  At a
+boundary, the direction that would improve the objective may be infeasible,
+and a multiplier records the value of relaxing the obstruction.
+
+The solution also separates two comparisons that later coexist in BGS.  If
+$R$ rises while future income is held fixed, postponing consumption becomes
+more attractive.  If future income or expected inflation changes at the same
+time, the final response depends on the complete equilibrium.  An Euler
+equation identifies the tradeoff; it is not a one-equation forecast detached
+from the rest of the model.
+
+\subsection*{What a multiplier is measuring}
+
+The direct marginal experiment works because the household has one choice and
+two simple budgets.  Large models keep many choices visible at once.  Before
+introducing their bookkeeping device, ask another concrete question: how much
+better off would the household be if today's income rose from 100 to 101?
+
+The extra unit expands the feasible set.  Its value is not automatically one
+unit of utility; it depends on the best use the household can make of it.  Call
+that marginal value $\lambda_0$.  Define $\lambda_1$ similarly for an extra
+unit of next year's resources.  These are \emph{shadow values}: they price a
+small relaxation of each budget in utility units.
+
+A Lagrangian places the objective and those resource accounts on one page:
+
+\begin{align}
+\mathcal L={}&\log C_0+\beta\log C_1
++\lambda_0(Y_0-C_0-a)
++\lambda_1(Y_1+Ra-C_1).
+\label{eq:panel-household-lagrangian}
+\end{align}
+
+The expressions in parentheses are resources minus uses, so they equal zero
+at a feasible plan.  Their multipliers record how valuable a small relaxation
+would be.  Now differentiate one choice at a time:
+
+\begin{align}
+\frac{\partial\mathcal L}{\partial C_0}&=\frac{1}{C_0}-\lambda_0=0,
+&
+\frac{\partial\mathcal L}{\partial C_1}&=\frac{\beta}{C_1}-\lambda_1=0,
+\label{eq:panel-consumption-focs}\\
+\frac{\partial\mathcal L}{\partial a}&=-\lambda_0+R\lambda_1=0,
+&
+\frac{\partial\mathcal L}{\partial\lambda_j}
+&=\text{the corresponding budget}=0.
+\label{eq:panel-saving-foc}
+\end{align}
+
+The first row says that an extra unit of resources is worth the marginal
+utility it permits.  The saving condition says that surrendering one unit of
+today's resource value, $\lambda_0$, must buy $R$ units of next year's resource
+value, $R\lambda_1$.  Substitution returns us to
+\eqref{eq:panel-euler}.  The Lagrangian has not added an economic assumption.
+It has kept the same marginal experiment organized.
+
+This interpretation will carry directly to the bank.  When a financing
+constraint binds, its multiplier measures the value of a little more
+balance-sheet capacity.  When the constraint is slack, relaxing it changes
+nothing locally and the multiplier is zero.
+
+\section*{Uncertain tomorrows and the value of a payoff}
+
+\subsection*{Two assets with the same average payoff}
+
+The household so far knows next year's income and asset payoff.  Real assets
+do not offer that courtesy.  Suppose next year can be good or bad, each with
+probability one half.  Consumption before the asset pays is 140 in the good
+state and 60 in the bad state.  Compare two claims, each with an average payoff
+of one unit:
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Claim & Good-state payoff & Bad-state payoff & Expected payoff\\
+\midrule
+Good-times claim & 2 & 0 & 1\\
+Bad-times claim & 0 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Equal expected payoff does not imply equal value.  With log utility, marginal
+utility is $1/140$ in the good state and $1/60$ in the bad state.  The second
+claim pays exactly where another unit of consumption is more valuable.  To
+price uncertain payoffs, the model must weight not only how much an asset pays
+and how likely the state is, but also the marginal value of consumption in
+that state.
+
+\subsection*{Deriving the state-dependent discount}
+
+At date $t$, let $Q_t$ be the price in units of current consumption of one
+additional asset.  Let $X_{t+1}$ be its payoff in units of next-period
+consumption.  Buying a little more costs $Q_t$ today and pays a random amount
+tomorrow.  Repeating the marginal experiment gives
+
+\begin{equation}
+Q_tu'(C_t)
+=\beta E_t\left[u'(C_{t+1})X_{t+1}\right].
+\label{eq:panel-stochastic-asset-foc}
+\end{equation}
+
+The left side is the marginal utility cost paid today.  Inside the expectation
+on the right, the payoff in each possible state is multiplied by that state's
+marginal utility.  $E_t$ means that the average uses probabilities and
+information available at date $t$; it is not an average computed with facts
+learned tomorrow.
+
+Divide by today's marginal utility and collect the intertemporal and
+state-dependent weights in one object:
+
+\begin{equation}
+M_{t,t+1}=\beta\frac{u'(C_{t+1})}{u'(C_t)}.
+\label{eq:panel-sdf-definition}
+\end{equation}
+
+Then
+
+\begin{equation}
+Q_t=E_t\left[M_{t,t+1}X_{t+1}\right].
+\label{eq:panel-sdf-pricing}
+\end{equation}
+
+$M_{t,t+1}$ is called the stochastic discount factor.  ``Discount'' records
+the conversion from future utility value to current consumption value;
+``stochastic'' records that the conversion differs across future states.  In
+the bad state of the table, consumption is scarce and $M$ is high, so a payoff
+there receives a larger weight.
+
+If the asset's gross return is $R_{t+1}=X_{t+1}/Q_t$, divide the pricing
+equation by $Q_t$:
+
+\begin{equation}
+1=E_t\left[M_{t,t+1}R_{t+1}\right].
+\label{eq:panel-return-pricing}
+\end{equation}
+
+This condition does not say that every asset has the same expected return.
+Assets can pay in different states, and financial constraints can prevent
+otherwise attractive trades.  The BGS investigation asks whether its return
+gaps come from coherent state pricing and scarce bank capacity, or from an
+ambiguous sign, timing, or asset definition.
+
+\subsection*{Pricing the two claims in numbers}
+
+Set current consumption to 100 and retain $\beta=0.95$.  In the good state,
+next-period consumption is 140, so
+
+\[
+M_{\rm good}=0.95\frac{1/140}{1/100}\approx0.679.
+\]
+
+In the bad state, consumption is only 60:
+
+\[
+M_{\rm bad}=0.95\frac{1/60}{1/100}\approx1.583.
+\]
+
+Each state occurs with probability one half.  The good-times claim pays two
+units in the good state and zero in the bad state, so its price is
+
+\[
+Q_{\rm good}=\tfrac12(0.679)(2)+\tfrac12(1.583)(0)
+\approx0.679.
+\]
+
+The bad-times claim reverses the payoffs:
+
+\[
+Q_{\rm bad}=\tfrac12(0.679)(0)+\tfrac12(1.583)(2)
+\approx1.583.
+\]
+
+Both claims pay one unit on average.  The second costs more than twice as much
+because it delivers insurance when consumption is scarce.  Equivalently, the
+cheaper good-times claim must offer a higher expected return to persuade the
+household to hold it.  A return difference can therefore compensate for bad
+timing across states even in a frictionless market.
+
+This gives the bank chapter a clean burden.  Before attributing a spread to
+scarce intermediary capacity, it must separate ordinary state-contingent risk
+compensation from the additional return created by the bank's incentive
+constraint.  A bank multiplier is not a generic label for every risky return.
+
+\section*{A firm builds capacity before it can produce with it}
+
+\subsection*{Consumption and investment use goods for different purposes}
+
+The household equation explains why a return can change current consumption.
+It does not explain why BGS investment rises.  Add a firm that can use current
+goods to build productive capacity.  A good consumed today provides current
+service.  A good invested today becomes part of a capital stock that provides
+services later.  Conflating the two makes the BGS sign pattern look more
+paradoxical than it is.
+
+Let $K_{t-1}$ be the capital inherited at the start of date $t$.  After
+depreciation and current installation, the end-of-date stock is
+
+\begin{equation}
+K_t=(1-\delta)K_{t-1}+\Phi(I_t),
+\qquad \Phi'>0,\quad\Phi''<0.
+\label{eq:panel-capital-installation}
+\end{equation}
+
+$I_t$ is current investment, $\delta$ is the fraction of inherited capital
+that wears out, and $\Phi(I_t)$ is installed capital created by the investment
+project.  Concavity says that installing additional units becomes increasingly
+costly at the margin.  Notice the clock: current production normally uses
+capital inherited from the previous date; $I_t$ changes capacity available
+after the investment is installed.
+
+Suppose one installed unit is worth $q_t$ units of current goods.  The firm
+compares the value created by installation with the goods it uses:
+
+\begin{equation}
+\max_{I_t}\;q_t\Phi(I_t)-I_t.
+\label{eq:panel-investment-problem}
+\end{equation}
+
+An extra unit of investment costs one unit of goods and creates
+$\Phi'(I_t)$ additional units of capital worth $q_t\Phi'(I_t)$.  The marginal
+condition is therefore
+
+\begin{equation}
+q_t\Phi'(I_t)=1.
+\label{eq:panel-investment-foc}
+\end{equation}
+
+Because $\Phi'$ falls as investment rises, a higher value of installed capital
+$q_t$ supports more investment.  This $q_t$ is Tobin's $q$: a shadow value of
+installed capacity relative to the cost of creating it.  It is not a physical
+quantity of capital and not the price of every asset appearing later.
+
+The missing financial link is now precise.  If QE lowers the return investors
+require for holding claims on productive capital, the discounted value of the
+capital's future payoffs can rise.  That raises $q_t$, which raises investment.
+
+\subsection*{A small installation calculation}
+
+Let the installation technology be $\Phi(I)=2\sqrt I$.  It is increasing and
+concave, with marginal installation product
+
+\[
+\Phi'(I)=\frac{1}{\sqrt I}.
+\]
+
+The optimality condition $q\Phi'(I)=1$ becomes
+
+\[
+\frac{q}{\sqrt I}=1,
+\qquad\text{so}\qquad I=q^2.
+\]
+
+If installed capital is worth one unit per unit created, $q=1$ and investment
+is $I=1$.  If a lower required return raises the capital value to $q=1.2$,
+investment rises to $I=1.44$.  The increase is not assumed by drawing an arrow
+from finance to investment.  It follows from the installation technology and
+the value assigned to the future capital it creates.
+
+The calculation also shows why adjustment costs matter.  With a linear
+technology, the model could ask for an abrupt or unbounded investment response
+when $q$ crosses one.  Concavity turns the response into a finite margin.  The
+SW chapter uses a richer adjustment-cost function tied to changes in
+investment, but it answers the same question: how much new capital is worth
+installing when the shadow value of capacity moves?
+
+\subsection*{From productive services to the cost of one more unit}
+
+Let the firm combine capital services $K$ and labor $L$ according to
+
+\begin{equation}
+Y=AK^{\alpha}L^{1-\alpha},\qquad 0<\alpha<1,
+\label{eq:panel-production}
+\end{equation}
+
+where $A$ is productivity.  For a required output $Y$, the firm chooses the
+least costly mix of inputs at rental rate $r_k$ and wage $w$.  Before writing
+the Lagrangian, the physical question is simple: if one extra unit of output is
+required, how much does minimum total cost rise?  Call that marginal cost
+$\xi$.
+
+The cost problem is
+
+\begin{equation}
+\mathcal L_c=wL+r_kK
++\xi\left[Y-AK^\alpha L^{1-\alpha}\right].
+\label{eq:panel-cost-lagrangian}
+\end{equation}
+
+Changing each input a little gives
+
+\begin{align}
+r_k&=\xi\alpha AK^{\alpha-1}L^{1-\alpha},\\
+w&=\xi(1-\alpha)AK^\alpha L^{-\alpha}.
+\label{eq:panel-input-focs}
+\end{align}
+
+Each input price equals the input's marginal product multiplied by the value
+$\xi$ of relaxing the output requirement.  Solving for the cost-minimizing
+input mix gives unit marginal cost
+
+\begin{equation}
+MC=\xi=
+\frac{r_k^\alpha w^{1-\alpha}}
+{A\,\alpha^\alpha(1-\alpha)^{1-\alpha}}.
+\label{eq:panel-unit-marginal-cost}
+\end{equation}
+
+The formula makes the physical link visible.  Cheaper capital services lower
+the cost of producing an additional unit, holding wages and productivity
+fixed.  Greater installed capacity can also reduce the scarcity value of
+capital services.  Thus investment can rise while marginal cost falls.
+
+Why should marginal cost affect inflation rather than prices adjusting
+instantly?  BGS inherits a sticky-price environment in which only some firms
+can reset prices at each date.  A compact local relation is
+
+\begin{equation}
+\pi_t=\beta E_t\pi_{t+1}+\kappa_p mc_t,
+\qquad\kappa_p>0,
+\label{eq:panel-phillips-curve}
+\end{equation}
+
+where $mc_t$ is marginal cost relative to its normal value.  Current inflation
+depends on expected future inflation and current cost pressure.  This relation
+is not assumed to be a universal law; the SW chapter derives its richer source
+version from staggered price setting.  Here it earns the next question: if QE
+can lower marginal cost and inflation, what prevents the nominal rate from
+falling enough to keep the real return unchanged?
+
+\section*{A bank whose own funds are scarce}
+
+\subsection*{A balance sheet before a financial friction}
+
+The firm story still does not explain why a central-bank purchase changes the
+required return on capital.  Return to the 100 units of long assets in the
+opening and place 80 on a private bank's balance sheet.  Suppose the bank uses
+20 units of its own net worth and 60 units of deposits:
+
+\begin{equation}
+A_b=D+N_b.
+\label{eq:panel-bank-balance-sheet}
+\end{equation}
+
+This is an accounting identity.  It says that assets have to be funded.  It
+does not yet limit the bank.  If depositors are willing to supply any amount at
+the safe rate, the bank can expand without bound whenever a risky asset offers
+even a slightly higher return.  Such a model cannot explain a persistent
+spread or why the central bank's identity matters.
+
+Suppose instead that depositors will fund at most four units of assets for each
+unit of bank net worth.  With $N_b=20$, the bank can carry at most 80:
+
+\begin{equation}
+A_b\leq\phi N_b,\qquad\phi=4.
+\label{eq:panel-bank-capacity}
+\end{equation}
+
+The capacity is exactly full in the example.  If losses reduce net worth to
+15, capacity falls to 60 even though the physical stock of long assets has not
+fallen.  Somebody else must carry 20 units, or their price must fall until the
+return is high enough to attract another holder.  This is the financial
+accelerator in miniature: losses shrink internal funds; smaller internal funds
+tighten financing capacity; tighter capacity raises required spreads and
+depresses asset prices; lower asset prices can produce further losses.
+
+In Gertler--Karadi, the capacity limit is derived from an incentive problem:
+a banker can divert some assets, so depositors lend only when honest
+continuation is worth more than diversion.  The multiplier on that incentive
+constraint measures the value of relaxing scarce financing capacity.  The
+numerical inequality above is not a substitute for that derivation.  It gives
+the reader a physical object to carry into it.
+
+\subsection*{Who holds the asset determines the spread}
+
+Let the fixed supply of the long asset be $S$.  The central bank holds $G$,
+households hold $H$, and constrained private banks hold $A_b$.  Every unit must
+be somewhere:
+
+\begin{equation}
+S=G+H+A_b.
+\label{eq:panel-asset-clearing}
+\end{equation}
+
+For this small calculation, normalize the current asset price to one.  The
+symbols $S,G,H,A_b$ can then be read both as asset units and as current values.
+The source-led chapters restore explicit asset prices; the normalization here
+prevents a quantity from being silently added to a currency value.
+
+This is market clearing, not a behavioral equation.  It closes the accounting
+question left by the bank loss: if one holder carries less, another must carry
+more.
+
+Let $s$ be the expected excess return on the long asset over deposits.
+Households may be willing to hold more when this spread rises.  A deliberately
+simple demand curve is
+
+\begin{equation}
+H=\kappa s,\qquad\kappa\geq0.
+\label{eq:panel-household-asset-demand}
+\end{equation}
+
+For the numerical example below, $s$ is measured in illustrative spread units,
+not percentage points.  The exercise is about ownership and signs; the later
+source and estimation chapters restore economically calibrated return units.
+
+Large $\kappa$ means households readily replace banks; small $\kappa$ means
+that doing so is difficult or costly.  In the region where bank capacity is
+tight, summarize the price pressure by
+
+\begin{equation}
+s=\gamma(A_b-\phi N_b),\qquad\gamma>0.
+\label{eq:panel-bank-pressure}
+\end{equation}
+
+This last relation is a transparent reduced form, not an equation attributed
+to BGS.  The source-led GK chapter will derive the spread from bank
+optimization.  Here it lets us solve the ownership arithmetic.  Substitute
+$A_b=S-G-\kappa s$ from market clearing:
+
+\begin{align}
+s&=\gamma(S-G-\kappa s-\phi N_b),\\
+(1+\gamma\kappa)s&=\gamma(S-G-\phi N_b),\\
+s&=\frac{\gamma}{1+\gamma\kappa}
+\left(S-G-\phi N_b\right).
+\label{eq:panel-qe-spread-solution}
+\end{align}
+
+The signs now have a direct interpretation:
+
+\begin{align}
+\frac{\partial s}{\partial G}
+&=-\frac{\gamma}{1+\gamma\kappa}<0,
+&
+\frac{\partial s}{\partial N_b}
+&=-\frac{\gamma\phi}{1+\gamma\kappa}<0.
+\label{eq:panel-qe-comparative-statics}
+\end{align}
+
+A central-bank purchase removes assets that constrained banks would otherwise
+carry.  More bank net worth expands private carrying capacity.  Either change
+reduces the spread in this binding region.  The limiting cases are as
+important as the central result.  If the bank constraint is slack, this
+capacity channel disappears.  If $\kappa$ is extremely large, households
+absorb the asset readily and QE has little effect on the spread.  A claim that
+QE always works would therefore contradict the mechanism used to explain it.
+
+\subsection*{Solving the ownership response in numbers}
+
+Choose $S=120$, bank net worth $N_b=20$, leverage capacity $\phi=4$,
+$\gamma=0.10$, and household responsiveness $\kappa=10$.  Private bank
+capacity is $\phi N_b=80$.  Before the central bank buys anything,
+\eqref{eq:panel-qe-spread-solution} gives
+
+\[
+s=\frac{0.10}{1+0.10(10)}(120-0-80)=2.
+\]
+
+Households then hold $H=\kappa s=20$, leaving banks with
+$A_b=120-20=100$.  Required bank holdings exceed ordinary capacity by 20, and
+the pressure equation returns the same spread: $0.10(100-80)=2$.  The equations
+and the asset account agree.
+
+Now let the central bank buy $G=20$.  The new solution is
+
+\[
+s=\frac{0.10}{2}(120-20-80)=1.
+\]
+
+Household holdings fall to $H=10$ because the lower spread makes the long asset
+less attractive to them.  Bank holdings become
+$A_b=120-20-10=90$.  Thus a 20-unit central-bank purchase reduces bank holdings
+by only 10 units in the new equilibrium; households give back the other 10 by
+reducing their own holdings.  The spread nevertheless falls from 2 to 1 because
+the pressure on scarce bank capacity falls from 20 units to 10.
+
+This calculation is the portfolio-balance mechanism in a form that can be
+checked with ordinary arithmetic.  It also identifies the empirical and
+structural questions hidden inside the phrase ``QE purchase.''  From whom did
+the central bank buy?  How elastic are household holdings?  Which bank assets
+consume scarce capacity?  Does the purchase rule respond to the spread it is
+trying to change?  The full BGS equations must answer all four.
+
+\section*{When separate decisions have to fit together}
+
+\subsection*{One person's purchase is another person's sale}
+
+We have constructed household saving, uncertain asset pricing, firm
+investment, production cost, bank capacity, and asset ownership separately.
+They cannot be solved independently in an economy.  The household's deposit is
+the bank's liability.  The firm's claim is an asset held by a bank, household,
+or central bank.  Investment uses goods that cannot also be consumed.  Wages,
+rental rates, asset prices, and returns move until desired choices respect the
+same resource and ownership accounts.
+
+That mutual consistency is \emph{general equilibrium}.  The name does not
+mean that every market works perfectly or that the economy is socially ideal.
+It means that all declared choices, constraints, prices, expectations, policy
+rules, and clearing conditions describe one possible economy rather than
+several incompatible partial stories.
+
+In the small economy, the resource account has the schematic form
+
+\begin{equation}
+Y_t=C_t+I_t+G^{\mathrm{use}}_t+\text{adjustment and utilization costs}.
+\label{eq:panel-resource-account}
+\end{equation}
+
+If investment rises while output is temporarily slow to respond, something
+else in absorption may fall.  This accounting fact alone does not explain the
+BGS consumption response, but it prevents us from treating higher investment
+and unchanged use of goods elsewhere as a free combination.
+
+\subsection*{A clearing experiment with goods}
+
+Suppose current output is 100 units and government absorption plus adjustment
+costs uses 15.  Households initially consume 65 and firms invest 20.  The
+resource account clears:
+
+\[
+100=65+20+15.
+\]
+
+If the financial mechanism raises desired investment to 28 while current
+output and other uses cannot adjust immediately, desired absorption is
+$65+28+15=108$.  Those plans cannot all occur.  Prices, wages, production,
+consumption, inventories, or policy must move until uses again equal available
+goods.  The final consumption response is not obtained by subtracting eight
+mechanically: future income, expected returns, labor, output, and policy also
+change.  But the failed account proves that the household and firm blocks
+cannot be solved as independent stories.
+
+General equilibrium is the process of finding a common set of quantities and
+prices that makes every behavioral condition and every account hold at once.
+This is why an intuitively plausible arrow can reverse after it enters a large
+model.  The arrow must share resources and prices with all the others.
+
+\subsection*{The clock creates different kinds of variables}
+
+At the start of a quarter, the economy inherits installed capital, outstanding
+bonds and deposits, bank net worth shaped by past returns, and persistent
+conditions left by earlier shocks.  Current news then arrives.  Households,
+firms, banks, and the central bank make choices or set prices.  They do so while
+forecasting future returns, inflation, income, and policy.  Finally, an analyst
+records transformations such as GDP growth, annualized inflation, an interest
+rate, a spread, and QE purchases scaled by GDP.
+
+Only after seeing that sequence do the standard names become useful:
+
+\begin{center}
+\small
+\begin{tabular}{p{0.19\textwidth}p{0.35\textwidth}p{0.35\textwidth}}
+\toprule
+Name & Meaning in the running economy & Examples\\
+\midrule
+State & inherited information that current choices cannot freely reset & installed capital, bank net worth, outstanding bonds, persistent policy conditions\\
+Control or jump object & a current choice or price that can react when current information is known & consumption, investment, asset prices, portfolio holdings, policy instruments\\
+Shock & new information that moves the environment but is not a private choice & productivity, risk, policy, markup, and capital-quality innovations\\
+Expectation & a date-$t$ probability-weighted forecast using date-$t$ information & expected return, inflation, and duration of the lower-bound episode\\
+Observable & a defined transformation connecting a model object to a data series & GDP growth, inflation, policy rate, spread, QE share, liquidity measure\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An observable is not automatically a behavioral law.  A recorded spread may
+be a transformation of model returns; it does not create those returns.  A QE
+series scaled by GDP is not necessarily the balance-sheet quantity appearing
+in a bank constraint.  This distinction becomes decisive when BGS uses a
+zero-normal-liquidity object structurally and a scaled liquidity series in its
+measurement system.
+
+\subsection*{Now the acronym has something to name}
+
+The apparatus we have just built is a dynamic stochastic general equilibrium
+model, or DSGE model.
+
+\begin{description}
+\item[Dynamic] means that current choices create inherited conditions for later
+dates: investment changes future capital and current returns change future bank
+net worth.
+\item[Stochastic] means that news and uncertain outcomes alter the path, while
+agents make choices using probability distributions rather than foreknowledge.
+\item[General equilibrium] means that all actors use mutually consistent prices,
+quantities, expectations, accounts, and policy rules.
+\end{description}
+
+The acronym adds no mechanism.  It names the disciplined requirement that the
+household, firm, bank, policy, and market-clearing pieces be solved together.
+BGS is a large quarterly version of this construction, with habits, wage and
+price frictions, many shocks, long bonds, liquidity tools, data mappings, and a
+lower-bound solution method.
+
+\subsection*{Why economists compare movements around a normal configuration}
+
+The full equations are nonlinear.  Asset values multiply quantities; returns
+contain price ratios; constraints switch between slack and binding regions.
+For local fluctuations, economists often begin from a steady state: a reference
+configuration in which variables are constant, or grow at a common trend, when
+new shocks are absent.  A steady state is not a claim that the observed economy
+is stationary or ideal.  It is the reference point for asking how a small
+disturbance moves the system.
+
+For a positive variable $K_t$ with reference value $\bar K$, define the log
+deviation
+
+\begin{equation}
+k_t=\log K_t-\log\bar K.
+\label{eq:panel-log-deviation}
+\end{equation}
+
+If $K_t$ rises from 100 to 101, then $k_t=\log(1.01)\approx0.00995$, close to
+a one-percent change.  Log deviations make products locally additive.  If
+$Z_t=X_tY_t$ and all reference values are positive, then
+
+\begin{equation}
+z_t\approx x_t+y_t.
+\label{eq:panel-product-linearization}
+\end{equation}
+
+For a sum, reference shares matter.  If $Z_t=X_t+Y_t$, then
+
+\begin{equation}
+z_t\approx\frac{\bar X}{\bar Z}x_t
++\frac{\bar Y}{\bar Z}y_t.
+\label{eq:panel-sum-linearization}
+\end{equation}
+
+These are first-order approximations, not new primitive assumptions.  They
+retain local slopes and discard higher-order curvature.  Their domain matters.
+If a variable has reference value zero, $\log0$ is undefined; an absolute or
+scaled level movement must be used instead.  This elementary fact is one of the
+important BGS reconstruction issues, because normal central-bank liquidity is
+zero in the relevant specification.
+
+After the economy is understood, it can be compressed schematically as
+
+\begin{equation}
+E_tF(x_{t+1},y_{t+1},x_t,y_t,x_{t-1},\epsilon_t;\theta)=0,
+\label{eq:intro-dsge-restriction}
+\end{equation}
+
+where $x$ collects inherited states, $y$ current choices and prices,
+$\epsilon$ shocks, and $\theta$ parameters.  This is a container, not an
+explanation.  The household, firm, bank, policy, and measurement chapters are
+needed because the scientific content lies inside $F$.
+
+\subsection*{A weighted approximation in numbers}
+
+Suppose a bank normally holds 80 units of capital claims and 20 units of bonds,
+so total assets are 100.  A one-percent rise in capital holdings with bonds
+unchanged raises total assets by only $0.8$ percent:
+
+\[
+\widehat A\approx0.8\widehat K_b+0.2\widehat B_b
+=0.8(0.01)+0.2(0)=0.008.
+\]
+
+If capital and bond holdings both rise one percent, total assets rise one
+percent.  The steady-state shares translate component movements into a total;
+they are not estimates of how strongly the bank ``cares'' about each asset.
+
+Now suppose a reconstruction mistakenly uses total capital of 200 rather than
+bank-held capital of 80 as the entrant asset base.  The level error changes the
+reference share before any shock occurs.  Every linear coefficient derived
+from that share can then be algebraically correct for the wrong balance sheet.
+This is the concrete danger behind the BGS entrant-net-worth question.
+
+\section*{Why the lower bound is a path, not a clipped number}
+
+\subsection*{Inflation changes the real reward to waiting}
+
+Return to the household.  A nominal deposit promises currency next period;
+the household cares about the goods that currency will buy.  If the nominal
+short rate is $i_t$ and expected inflation is $E_t\pi_{t+1}$, the expected real
+return is approximately $i_t-E_t\pi_{t+1}$.  A local version of the household
+Euler equation is
+
+\begin{equation}
+c_t=E_tc_{t+1}
+-\frac{1}{\sigma}
+\left(i_t-E_t\pi_{t+1}-r_t^\ast\right),
+\label{eq:panel-is-euler}
+\end{equation}
+
+where $\sigma$ governs the willingness to shift consumption across dates and
+$r_t^\ast$ collects preference or natural-rate terms defining the reference
+path.  The equation says: when the real reward to postponing consumption rises,
+current consumption falls relative to expected future consumption.
+
+Away from the lower bound, policy can respond to falling inflation by lowering
+$i_t$.  At the bound, the nominal rate may be unable to fall.  Expected
+inflation can then decline while $i_t$ remains fixed, raising the real return
+and depressing current consumption.  This completes the economic possibility
+behind the BGS sign pattern.
+
+\subsection*{Tomorrow's bound changes today's equation}
+
+It is tempting to write the actual rate as the larger of zero and a notional
+policy rate, calculate that maximum separately at each date, and declare the
+problem solved.  But today's consumption, prices, and asset values contain
+expectations of tomorrow.  Whether tomorrow is constrained changes today's
+solution, which can change whether today's and tomorrow's notional rates lie
+below the bound.
+
+A two-date calculation makes the loop visible.  Let $x_t$ be the output gap
+and consider
+
+\begin{align}
+x_t&=E_tx_{t+1}-\left(i_t-E_t\pi_{t+1}-r_t^\ast\right),
+\label{eq:panel-obc-is}\\
+\pi_t&=0.99E_t\pi_{t+1}+0.1x_t,
+\label{eq:panel-obc-pc}\\
+i_t&=\max\{0,1.5\pi_t\}.
+\label{eq:panel-obc-policy}
+\end{align}
+
+Set values after date 1 to zero and let $r_0^\ast=-0.02$ and
+$r_1^\ast=-0.01$.  First guess that the bound applies at both dates, so
+$i_0=i_1=0$.  At date 1,
+
+\begin{align*}
+x_1&=-(0-0-(-0.01))=-0.01,\\
+\pi_1&=0.1x_1=-0.001.
+\end{align*}
+
+The notional policy rate $1.5\pi_1=-0.0015$ is below zero, so the binding guess
+is consistent.  Move backward to date 0:
+
+\begin{align*}
+x_0&=x_1-(0-\pi_1-r_0^\ast)=-0.031,\\
+\pi_0&=0.99(-0.001)+0.1(-0.031)=-0.00409.
+\end{align*}
+
+Again the notional rate is negative.  The two-date binding path survives its
+own inequalities.
+
+Now guess that only date 0 binds.  A slack date 1 would use
+$i_1=1.5\pi_1$.  Solving the date-1 equations gives
+
+\begin{equation*}
+x_1=-0.00870,\qquad\pi_1=-0.000870,\qquad i_1=-0.00130.
+\end{equation*}
+
+But a slack actual rate cannot be negative.  This candidate path contradicts
+its own regime definition.  The solution procedure must therefore guess a
+path, solve the equations conditional on that path, and verify every binding
+and slack inequality.  OccBin and efficient occasionally binding constraint
+methods are names for ways of organizing this fixed-point problem.  A stored
+sequence of policy masks supplies a path to replay; it does not by itself show
+that the reconstructed model would select that path.
+
+\section*{The complete hypothesis and the questions it earns}
+
+\subsection*{One chain, with a test at every arrow}
+
+The small economy can now express the candidate explanation for the BGS result:
+
+\begin{equation}
+\boxed{
+G\uparrow\Rightarrow s\downarrow\Rightarrow q\uparrow
+\Rightarrow I\uparrow\Rightarrow MC\downarrow
+\Rightarrow\pi\downarrow
+\overset{\substack{\text{lower bound}\\i\text{ fixed}}}{\Longrightarrow}
+(i-E\pi)\uparrow\Rightarrow C\downarrow.}
+\label{eq:panel-complete-sign-chain}
+\end{equation}
+
+Read it from left to right.  Central-bank purchases reduce the long assets that
+constrained private banks must carry.  Scarcer private capacity is relieved,
+so the required spread falls.  A lower required return raises the value of
+installed capital and investment.  Added capacity can lower marginal cost and,
+with staggered price adjustment, inflation.  If the nominal short rate is
+fixed at its lower bound, lower expected inflation raises the real deposit
+return and encourages households to postpone consumption.
+
+Every arrow has a failure case.  Household substitution can neutralize the
+portfolio shift.  Bank capacity may be slack.  Investment costs and capital
+timing may weaken the response.  Wages, demand, or policy expectations may
+offset the marginal-cost effect.  The lower bound may not bind for the path
+agents expect.  The chain is valuable because it turns one surprising graph
+into a sequence of discriminating questions.
+
+\subsection*{The literature solves the component problems}
+
+BGS did not invent every arrow.  The report therefore follows a predecessor
+ladder, but the papers enter as answers rather than as a bibliography tour.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.28\textwidth}p{0.26\textwidth}p{0.35\textwidth}}
+\toprule
+Question now open & Foundation & What the detailed chapter must establish\\
+\midrule
+Why can ownership affect a spread? & Gertler--Karadi & household pricing, bank incentive constraint, net worth, direct holdings, and QE clearing\\
+How does a spread reach investment, cost, inflation, wages, and consumption? & Smets--Wouters & the medium-scale household, capital, production, and sticky-price carrier\\
+How is a lower-bound path selected? & OccBin and efficient OBC & conditional regime solutions and binding/slack verification\\
+What exact combined object is estimated? & BGS & liquidity, purchases, policy, measurements, shocks, and all source-to-code commitments\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The later source-led derivations are intentionally more detailed than this
+small economy.  Their job is to determine whether the familiar mechanism
+survives richer preferences, asset payoffs, bank turnover, capital timing,
+nominal frictions, measurement equations, and a full lower-bound solution.
+
+\subsection*{Where the published construction becomes scientifically consequential}
+
+Several BGS rows admit more than one consequential reading.  The reader can now
+see why these are not copy-editing curiosities:
+
+\begin{center}
+\small
+\begin{tabular}{p{0.27\textwidth}p{0.28\textwidth}p{0.34\textwidth}}
+\toprule
+Question & Object at stake & Arrow affected\\
+\midrule
+Which capital is producing today? & inherited stock versus current productive services & $q\to I\to K\to MC$\\
+How is future bank net worth discounted? & sign and timing of the bank valuation factor & spread and bank-capacity persistence\\
+What asset base does a new bank inherit? & bank-held versus total assets & future aggregate net worth\\
+Can zero-normal liquidity be logged? & structural level versus scaled measurement & strength and identification of the liquidity channel\\
+What does the long bond pay? & payoff and price convention & bond spread, fiscal accounting, and purchase composition\\
+Is the lower-bound path supplied or solved? & replayed masks versus endogenous regime choice & $\pi\to(i-E\pi)\to C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reconstruction must write alternative readings explicitly and propagate
+them to the first downstream equation that changes.  A successful numerical
+run cannot decide an ambiguity that was silently fixed before the run began.
+
+\subsection*{Five experiments, five different answers}
+
+Once a candidate model has been named, computation proceeds as a scientific
+sequence rather than a single verdict button.
+
+First, can the declared apparatus run and produce finite objects?  Second, do
+pydsge and Dynare evaluate the same declared equations, states, shocks,
+observations, parameters, and initial conditions?  Third, can stored author
+objects reproduce printed tables and the headline counterfactual path?  Fourth,
+do independent posterior chains explore the same distribution, or do they
+remain separated along a ridge?  Fifth, does the reconstructed model itself
+select the lower-bound path whose output is being interpreted?
+
+The positive answers accumulate, but they do not collapse into one claim.
+Output replay is stronger than having no accessible result.  Matched-model
+cross-software agreement is stronger than one implementation running alone.
+Neither determines whether the source specifies a unique model, whether the
+posterior has been adequately explored, or whether supplied policy masks solve
+the structural regime problem.
+
+\subsection*{How equations become evidence about data}
+
+The structural model produces quantities such as quarterly output, the price
+level, a deposit return, asset holdings, and bank net worth.  The data contain
+recorded series with conventions: annualized GDP growth, annualized inflation,
+an observed policy rate, a corporate spread, QE divided by GDP, and a reported
+liquidity measure.  Measurement equations are the translators.  Without them,
+the same word can conceal different units or timing.
+
+Let $x_t$ collect the model's hidden economic state and let $y_t$ collect the
+observed data.  Once a candidate model and its parameters $\theta$ are fixed,
+the transition law says how $x_t$ evolves and the measurement law says how it
+produces $y_t$:
+
+\begin{align}
+x_t&=T(x_{t-1},\epsilon_t;\theta),\\
+y_t&=H(x_t;\theta)+\eta_t.
+\label{eq:panel-state-measurement}
+\end{align}
+
+$\epsilon_t$ represents structural innovations and $\eta_t$ measurement noise
+or declared observation error.  The functions may be piecewise linear when the
+policy bound switches regimes.  This display does not add a new BGS law; it
+shows what the later filter must receive from the economic derivation.
+
+For a given parameter value, the likelihood asks how much probability the
+candidate assigns to the observed historical sequence:
+
+\begin{equation}
+L(\theta;y_{1:T})=p(y_{1:T}\mid\theta,\text{declared candidate}).
+\label{eq:panel-likelihood}
+\end{equation}
+
+A larger likelihood means that the observed path is less surprising under
+that candidate and parameter value.  It does not mean that every structural
+assumption is true.  Two different models can fit the same observations, just
+as two mechanisms in a physical experiment can generate similar aggregate
+signals.
+
+Bayesian analysis combines the likelihood with a prior density $p(\theta)$:
+
+\begin{equation}
+p(\theta\mid y_{1:T})
+=\frac{L(\theta;y_{1:T})p(\theta)}
+{\int L(\vartheta;y_{1:T})p(\vartheta)\,d\vartheta}.
+\label{eq:panel-posterior}
+\end{equation}
+
+The posterior records uncertainty about parameters conditional on the
+candidate, observations, prior, and numerical implementation.  If two
+implementations use priors with different normalizing constants, their raw
+likelihoods can agree while their reported posterior-kernel values differ by a
+constant.  That is an accounting difference to diagnose, not evidence that the
+economic equations disagree.
+
+The denominator is usually too difficult to integrate directly in a large
+model.  Markov-chain Monte Carlo constructs a dependent sequence of parameter
+draws intended to explore the posterior.  A trace that revisits one local
+region can reproduce a table calculated from that region.  Publication-grade
+posterior evidence asks more: chains started in dispersed plausible regions
+should mix, settle into the same distribution, and provide enough effective
+draws for the reported summaries.  A ridge can let many parameter combinations
+fit similarly, leaving individual parameters weakly identified.
+
+This sequence explains the order of the computational chapters.  First name
+the structural and measurement model.  Then verify that two programs
+evaluate the same likelihood object.  Only then interpret posterior exploration
+or compare counterfactual paths.  A sampler cannot resolve a sign or state
+definition that was silently chosen before the likelihood was built.
+
+The detailed report now begins.  It will return repeatedly to the same sign
+chain and ask which arrow each equation establishes, changes, or leaves open.
+Nothing in this conceptual chapter should be treated as a substitute for those
+derivations, source comparisons, computational checks, or the final verdict.
+
+\section*{From the small economy to the published model}
+
+The small economy has done its job when the reader can say why each larger
+object is needed.  Part II now replaces the illustrative bank-capacity equation
+with the banker's actual optimization problem and replaces the small firm with
+the Smets--Wouters propagation system inherited by BGS.  Part III determines a
+self-consistent lower-bound path.  Part IV then reconstructs the BGS equations
+and follows each consequential ambiguity to the first economic quantity it
+changes.  Part V asks what the public code and numerical results reveal, and
+Part VI returns to the original three-sign puzzle with the committee's
+scientific conclusion.  A technical supplement follows for readers who want
+the full implementation and reproduction record.
+
+The source-led chapters repeat some equations in richer notation.  That is not
+a second model.  It is a controlled change of resolution: the small economy
+gave each object a physical role; the source chapters determine whether the
+published literature supplies that role with coherent assumptions, units, and
+timing.
+
+\fi

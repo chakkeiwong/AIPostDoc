@@ -1,0 +1,81 @@
+\section*{Node: \texttt{NODE-C79-BOND-COEFFICIENT}}
+
+\subsection*{Question}
+
+The node asks how to interpret the long-bond return row C.79. The printed
+Appendix C extract shows a negative left side and a coefficient named like the
+tax-feedback parameter, while the YAML uses a positive current-price
+coefficient named \(\texttt{mat}\).
+
+\subsection*{Level Return Source}
+
+BGS C.47 defines the long-bond return from a coupon/decay payoff and the
+current resale price:
+\begin{equation}
+R^b_t=\frac{\xi+\kappa_b Q^b_t}{Q^b_{t-1}}.
+\label{eq:r7-c79-level}
+\end{equation}
+Linearizing \eqref{eq:r7-c79-level} gives
+\begin{equation}
+R^b r^b_t=\kappa_b Q^b q^b_t-R^b q^b_{t-1}.
+\label{eq:r7-c79-linear-raw}
+\end{equation}
+Equivalently,
+\begin{equation}
+R^b(r^b_t+q^b_{t-1})=\kappa_b Q^b q^b_t.
+\label{eq:r7-c79-positive-form}
+\end{equation}
+The timing implication is clear: \(q^b_{t-1}\) is the price paid for the
+inherited long bond, and \(q^b_t\) is today's continuation price.
+
+\subsection*{Printed and YAML Forms}
+
+The printed C.79 extraction reads like
+\begin{equation}
+-R^b(r^b_t+q^b_{t-1})=\kappa_\tau q^b_t.
+\label{eq:r7-c79-printed}
+\end{equation}
+The official YAML line 74 has the sign convention
+\begin{equation}
+R^b(r^b_t+q^b_{t-1})=\texttt{mat}\,q^b_t.
+\label{eq:r7-c79-yaml}
+\end{equation}
+Equation \eqref{eq:r7-c79-yaml} matches the positive form
+\eqref{eq:r7-c79-positive-form} if \(\texttt{mat}\) is the model-file name for
+the long-bond price coefficient \(\kappa_bQ^b\). The printed row
+\eqref{eq:r7-c79-printed} differs in sign and displays \(\kappa_\tau\), which
+is also used for fiscal tax feedback in C.46/C.78.
+
+\subsection*{Boundary Representation}
+
+The safe branch-preserving representation is
+\begin{equation}
+s_{79}R^b(r^b_t+q^b_{t-1})
+=\kappa^b_{\mathrm{price}}q^b_t,
+\qquad
+s_{79}\in\{-1,+1\},
+\qquad
+\kappa^b_{\mathrm{price}}\in
+\{\kappa_bQ^b,\texttt{mat},\kappa_\tau\hbox{ as printed}\}.
+\label{eq:r7-c79-boundary}
+\end{equation}
+The source-level derivation favors \(s_{79}=+1\) with a bond-price
+coefficient. The printed row must remain visible until the rendered paper and
+code naming convention have been reconciled.
+
+\subsection*{Model Consequence}
+
+This node feeds the bond excess-return object in C.73 and the fiscal budget
+row C.78. A wrong sign or a tax-feedback coefficient mistakenly substituted
+for the bond-price coefficient would change the bond return and therefore the
+bank's government-bond shadow value.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+C79_SOURCE_LEVEL_DERIVATION_FAVORS_POSITIVE_CURRENT_PRICE_COEFFICIENT
+C79_YAML_LINE74_MATCHES_POSITIVE_FORM_WITH_MAT_COEFFICIENT
+C79_PRINTED_SIGN_AND_KAPPA_TAU_NAME_RETAINED_AS_SOURCE_BOUNDARY
+NO_SINGLETON_C79_RESOLUTION
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+\end{verbatim}

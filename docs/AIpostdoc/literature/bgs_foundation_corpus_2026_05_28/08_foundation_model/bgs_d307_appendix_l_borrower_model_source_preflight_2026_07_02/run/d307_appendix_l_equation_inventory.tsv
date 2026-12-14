@@ -1,0 +1,26 @@
+source_equation_id	family	description	delta_role	required_symbols	source_anchor_present	transcription_status
+L.1	impatient_household_budget	budget constraint for borrower consumption, labor income, private-loan stock and private-loan price	new_household_block	Cm,Lm,Qp,Bm,Rp,W	True	needs_level_to_linear_mapping
+private-loan return after L.1	private_loan_return_definition	private-loan yield-price relation with coupon xi and decay kappa_p	new_return_block	Rp,Qp,xi,kappa_p	True	needs_linearized_return_row
+L.2	impatient_household_utility	utility with habit, labor disutility, and debt disutility	new_household_block	beta_m,Theta,Gamma,Bm	True	source_is_nonlinear_utility_not_direct_yaml_row
+L.3	borrower_marginal_utility	borrower marginal utility of consumption	new_household_block	Ucm,Cm,Lm,h,sigma_c,sigma_l	True	needs_linear_mapping_to_yaml
+L.4	borrower_euler_private_loan	borrower Euler equation for private-loan debt with debt-disutility wedge	new_household_block	Ucm,beta_m,Rp,Theta,Gamma,Bm	True	needs_linearized_equation
+L.5	borrower_labor_foc	borrower reservation wage equation	new_household_block	W,Cm,Lm,h,sigma_l	True	needs_aggregate_labor_split
+L.6	linear_borrower_consumption_euler	linearized borrower consumption Euler with habit, labor, private-loan rate, and debt terms	new_linear_household_equation	cm,lm,rp,bp,Theta_tilde,Gamma_tilde	True	printed_equation_is_wrapped_and_must_be_transcribed_carefully
+L.7	bank_balance_sheet_with_private_loans	bank assets now include capital claims, government bonds, private loans, net worth, deposits, and central-bank liquidity	replace_bank_balance_sheet	QK,QbB,QpBp,N,D,Lq	True	requires_new_private_loan_state_and_steady_share
+L.8	bank_net_worth_with_private_loans	bank net worth law adds private-loan returns and liquidity borrowing costs	replace_net_worth_law	Rk,Rb,Rp,QpBp,Rd,D,RL,Lq	True	requires_private_loan_return_and_liquidity_timing
+L.9	banker_value_function	same terminal-value recursion using patient-household SDF	benchmark_bank_value_extension	Lambda_p,beta_p,theta,N,V	True	conceptual_same_as_benchmark
+L.10	incentive_constraint_with_private_loans	divertibility constraint adds private loans and liquidity term	replace_incentive_constraint	lambda_k,lambda_b,lambda_p,lambda_L	True	requires_lambda_p_and_lambda_L_policy
+L.11	value_function_guess_with_private_loans	linear value-function guess adds private-loan and liquidity coefficients	replace_value_guess	nu_k,nu_b,nu_p,nu_n,nu_L	True	requires_new_nu_p_state
+L.12	capital_asset_foc	capital FOC in terms of mu and lambda_k	bank_foc_extension	nu_k,lambda_k,mu	True	benchmark_analog
+L.13	government_bond_foc	government bond FOC in terms of mu and lambda_b	bank_foc_extension	nu_b,lambda_b,mu	True	benchmark_analog
+L.14	private_loan_foc	new private-loan FOC in terms of mu and lambda_p	new_bank_foc	nu_p,lambda_p,mu	True	new_equation_required
+L.15	incentive_multiplier_identity	identity linking net worth, liquidity, and asset excess values	replace_arbitrage_equation	nu_n,N,nu_L,Lq,lambda_j,nu_j	True	requires_private_loan_term
+L.16	capital_demand_rewrite	rewrites bank demand for capital claims with government bonds, private loans, liquidity, and net worth	replace_loan_supply_equation	QK,QbB,QpBp,Lq,N	True	requires_private_loan_steady_share
+L.17	terminal_value_rewrite	terminal value as function of net worth and liquidity	replace_value_rewrite	V,mu,nu_n,N,nu_L,lambda_L,Lq	True	benchmark_CBL_analog
+L.18	bank_sdf	bank stochastic discount factor definition	bank_sdf_extension	Omega,Lambda_p,theta,mu,nu_n	True	benchmark_analog
+post L.18 value equation	substituted_value_function	value function with private-loan return and liquidity continuation term	replace_value_equation	Rp,Rd,QpBp,RL,Lq	True	requires_linearized_expectations
+L.19	nu_k_continuation	shadow value of capital claims	bank_shadow_value	nu_k,Omega,Rk,Rd	True	benchmark_analog
+L.20	nu_b_continuation	shadow value of government bonds	bank_shadow_value	nu_b,Omega,Rb,Rd	True	benchmark_analog
+L.21	nu_p_continuation	shadow value of private loans	new_bank_shadow_value	nu_p,Omega,Rp,Rd	True	new_equation_required
+L.22	nu_n_continuation	shadow value of net worth	bank_shadow_value	nu_n,Omega,Rd	True	benchmark_analog
+L.23	nu_L_continuation	shadow value of liquidity	liquidity_shadow_value_extension	nu_L,Rd,RL,rho_cbl,mu,lambda_L	True	requires_lambda_symbol_consistency

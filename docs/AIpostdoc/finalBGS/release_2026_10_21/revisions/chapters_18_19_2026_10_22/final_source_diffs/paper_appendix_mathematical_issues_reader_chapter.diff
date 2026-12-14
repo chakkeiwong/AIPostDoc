@@ -1,0 +1,727 @@
+--- integrated_v11/source/paper_appendix_mathematical_issues_reader_chapter.tex
++++ integrated_v16/source/paper_appendix_mathematical_issues_reader_chapter.tex
+@@ -1,37 +1,57 @@
+-\chapter{Mathematical And Theoretical Issues In The BGS Paper And Appendices}
++\chapter{Problems In The BGS Equations And How To Correct Them}
+ % BGS-VISUAL-P061 (D068)
+ \BGSVisualPlacement{P061}
+ \label{ch:reader-paper-mathematical-issues}
+-\chaptermark{Mathematical And Theoretical Issues}
+-
+-\wherebox{The BGS mechanism is now on the page in the order a reader needs it:
+-capital becomes productive with a delay, banks finance assets with scarce net
+-worth, the lower bound separates a desired rate from a traded rate, and QE
+-changes who holds which assets.  Before turning to pydsge, we collect the
+-problems in the paper and Appendix C themselves.  This chapter is deliberately
+-about economics and mathematics.  Chapter~\ref{ch:reader-pydsge-issues}
+-separately discusses implementation, runtime, and numerical failures; the two
+-kinds of finding must not be quietly exchanged.}
+-
+-The chapter now changes mode from construction to diagnosis. For each issue,
+-the reader should carry one already-defined object forward, locate the first
+-equation or source boundary where its meaning branches, and then ask whether a
+-later computation can discriminate the branches. This order keeps a paper
+-ambiguity from becoming a software accusation and keeps a runtime symptom from
+-becoming a claim about the economics.
+-
+-The findings below are not a dense catalogue.  Each one answers five questions
+-in a fixed order: what is written or missing, why it matters, where the first
+-mathematical difference appears, where the detailed derivation lives, and what
+-the available evidence does and does not establish.  The reader can therefore
+-return to the mechanism rather than taking a verdict on trust.
+-
+-The order is cumulative.  The capital clock fixes the date of the first payoff;
+-bank valuation and the long-bond row then determine which assets use scarce
+-capacity; liquidity, wages, and observations determine what the candidate means
+-for policy and data; and the closure section asks whether those relations form
+-a complete estimated system.  A later numerical result can test one of these
+-objects only after the earlier one has been fixed.
++\chaptermark{BGS Equations: Problems And Corrections}
++
++\wherebox{Three findings have specific mathematical remedies. Printed C.75
++needs a negative conditional deposit-return contribution and the full product
++rule. Printed C.79 needs the positive bond-price derivative and the bond-decay
++coefficient. The historical YAML entrant equation must use bank-held quantity
++deviations to implement C.25/C.77. These corrections are derived below.
++The liquidity valuation discrepancy and the appendix variants require further
++model definitions before a unique computational repair can be claimed.}
++
++The distinction between a wrong printed equation and a different implemented
++equation matters for the QE result. A typographical error can coexist with
++correct code; changing an economic equation can instead change the posterior
++and every subsequent counterfactual. The principal findings are:
++
++\begin{center}
++\small
++\begin{tabular}{>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}}
++\toprule
++Location & Required change & Present status \\
++\midrule
++C.75, bank valuation & Restore the steady multiplier and the negative
++conditional rate term; keep valuation news in the realized equation. & Derived
++here; the complete corrected stochastic model has not been run. \\
++C.25/C.77 versus YAML & Replace total-quantity deviations in entrant wealth
++with bank-held deviations. & Source/code discrepancy established; historical
++runs retain their original equations. \\
++C.79, bond return & Replace the negative left side and tax-feedback symbol
++with the C.47 payoff derivative. & Corrected exposition; inspected YAML
++already has the positive form. \\
++C.38 versus YAML & Reconcile the current funding benefit and the continuation
++term before changing the liquidity helper. & Two different formulas remain;
++no tested common implementation. \\
++\bottomrule
++\end{tabular}
++\end{center}
++
++The capital clock, zero-liquidity units, rate mapping and household wage also
++impose precise requirements. Where the discussion identifies an error that
++\emph{would} result from violating one of them, it says so; that argument alone
++is not evidence that the authors' code contains that error. Likewise, a missing
++appendix definition is a reconstruction problem, and weak identification is
++an inference problem. Neither can be repaired by changing an arbitrary sign.
++
++The order follows the economic mechanism: capital timing fixes the payoff;
++bank valuation and entry determine financing capacity; bond and liquidity
++relations determine its use; wages, observations and the remaining closure
++connect that economy to the data. Each discussion states the change needed and
++what the existing evidence can verify. A correction written here does not
++retroactively change the equations used in a historical calculation.
+ 
+ \section{The Capital Clock Comes First}
+ 
+@@ -50,6 +70,7 @@
+ look like a policy result several arrows later.
+ 
+ \subsection{Installed capital and current services are different objects}
++\label{sec:repair-capital-clock}
+ 
+ \subsubsection{What the paper must specify}
+ 
+@@ -92,16 +113,23 @@
+ a lower required return can reduce marginal cost.  This is an error relative
+ to the declared level payoff, not a harmless choice of notation.
+ 
+-\subsubsection{Where to check it}
+-
+-The physical clock and utilization choice are derived earlier in
+-``Investment is not productive capital yet.''  The benchmark service-flow
+-derivation is in the earlier chapter
+-``Smets--Wouters Medium-Scale Backbone.''  The source-led branch in the
+-preceding candidate-family chapter records the level payoff and its linear approximation.  The
+-computational evidence can replay a chosen timing, but it cannot decide which
+-timing the paper intended.  What is established is the timing consequence;
+-what remains open is which public implementation, if any, follows every step.
++\subsubsection{The change required in a mistimed reconstruction}
++
++A reconstruction that puts newly installed $K^p_t$ into date-$t$ production
++must replace that input by $U_tK^p_{t-1}$, retain $Q_{t-1}$ as the acquisition
++price in the return, and derive utilization cost from source C.8. Current
++utilization can change current services; current investment first changes the
++installed stock used next period. The source itself distinguishes unbarred
++installed capital from barred effective services. The correction is to a
++reconstruction that loses this distinction, not an allegation that the source
++uses one undifferentiated capital symbol.
++
++A direct timing check holds utilization and inherited capital fixed and varies
++$I_t$: current services must stay fixed while next period's installed input
++changes. The derivations in ``Investment is not productive capital yet'' and
++``Smets--Wouters Medium-Scale Backbone'' supply this timing. The present text
++makes it explicit; it does not establish that every public implementation has
++passed that check.
+ 
+ \subsection{The investment disturbance has two normalizations}
+ % BGS-VISUAL-P062 (D069)
+@@ -133,15 +161,28 @@
+ The macro discount $b_i$ differs from the bank discount
+ $\bar\beta=\beta\gamma^{-\sigma_c}$ when $\gamma\ne1$.
+ 
+-\subsubsection{Where to check it}
+-
+-The earlier section ``Why a lower required capital return raises investment''
+-derives the adjustment-cost FOC.  The earlier Smets--Wouters
+-chapter derives the comparator normalization.  ``Branch Three'' in the
+-preceding candidate-family chapter places the two candidate rows side by side.
+-The evidence establishes that mixing the
+-definitions is wrong relative to either coherent target; it does not establish
+-which convention the author intended without an authoritative shock definition.
++\subsubsection{The change required in the shock coefficient}
++
++For the normalized shock just defined, the contribution in the capital law
++must be
++\[
++\left[1-\frac{1-\delta}{\gamma}\right]
++(1+b_i)\gamma^2S''\varepsilon^i_t,
++\]
++while the investment first-order condition uses the same
++$v_{i,t}=(1+b_i)\gamma^2S''\varepsilon^i_t$ substitution. Thus a row that uses
++$\gamma^2S''\varepsilon^i_t$ in accumulation under this declared normalization
++must restore $(1+b_i)$. Alternatively, defining a new shock
++$\varepsilon^{i,alt}_t=(1+b_i)\varepsilon^i_t$ requires replacing its coefficient
++in \emph{both} equations and multiplying its standard deviation by $(1+b_i)$.
++Changing only the accumulation coefficient or only the reported standard
++deviation defines a different stochastic model.
++
++The adjustment-cost derivation and ``Branch Three'' give the two receiving
++rows. The numerical example above checks the coefficient difference at a fixed
++written innovation. It does not establish the units of an author-reported shock
++scale without that scale's definition, nor has this document repair re-estimated
++a model with the replacement coefficient.
+ 
+ \section{Bank Valuation Is The Second Hinge}
+ 
+@@ -154,43 +195,70 @@
+ % BGS-VISUAL-P063 (D070)
+ \BGSVisualPlacement{P063}
+ 
+-\subsubsection{The level relation}
+-
+-The level object is a product of household valuation and banker continuation:
+-\begin{equation*}
+-\Omega_t=M_tH_t,
+-\qquad M_t=\frac{\Lambda_t}{\Lambda_{t-1}},
+-\qquad H_t=(1-\theta)+\theta(1+\mu_t)\nu_{n,t}.
+-\end{equation*}
+-The product rule gives $\widehat\Omega_t=\widehat M_t+\widehat H_t$.
+-It does not identify a realized multiplier ratio with a safe return.
+-Under the declared safe-real-return normalization, the first-order household
+-Euler equation instead implies
+-\begin{equation*}
+-E_{t-1}\widehat M_t=-r^d_{t-1},\qquad
+-\widehat M_t=-r^d_{t-1}+\xi^M_t,\qquad E_{t-1}\xi^M_t=0.
+-\end{equation*}
+-Thus $\widehat M_t=-r^d_{t-1}$ path by path requires perfect foresight or
+-an explicitly suppressed valuation innovation. A nominal safe payoff also
+-requires inflation in the real-return conversion.
+-
+-\subsubsection{Why the distinction changes valuation}
+-
+-The printed positive lagged-return term in C.75 conflicts with this
+-conditional negative-return contribution under the declared normalization.
+-That is a conditional sign diagnosis. Realized valuation also contains
+-$\xi^M_t$ and banker-continuation news. Capital, bond, and internal-funds
+-shadow equations must retain the same timing and conditional information.
+-
+-\subsubsection{Where to check it}
+-
+-The bank chapter derives the value recursion and augmented discount factor;
+-the candidate-family chapter separates the printed row from the conditional
+-Euler implication. These support the stated local discrepancy without
+-silently equating an expected pricing relation to a realized payoff or
+-inferring an error in a saved quantitative result from the printed sign alone.
++\subsubsection{What is wrong in C.75}
++
++Source C.34 defines bank valuation as household valuation times banker
++continuation value. Let $\Lambda_t$ be the household's marginal value of
++resources, $\theta$ banker survival, $\mu_t$ the incentive-constraint multiplier
++and $\nu_{n,t}$ the marginal value of bank net worth. Then
++\[
++\Omega_t=M_tH_t,\qquad M_t=\frac{\Lambda_t}{\Lambda_{t-1}},\qquad
++H_t=(1-\theta)+\theta(1+\mu_t)\nu_{n,t}.
++\]
++An unindexed symbol denotes its steady value; a hat denotes a first-order
++proportional deviation. In this notation the printed C.75 row is
++\begin{equation}
++\Omega\widehat\Omega_t=+\Omega r^d_{t-1}
++ +\theta\nu_n[(1+\mu)\widehat\nu_{n,t}+\mu\widehat\mu_t].
++\label{eq:repair-c75-printed}
++\end{equation}
++Two terms need attention: the positive deposit-return contribution and the
++missing steady multiplier $M$ on the continuation-value change.
++
++\subsubsection{Deriving the replacement}
++
++Differentiating the product gives $d\Omega=H\,dM+M\,dH$. Hence
++\begin{equation}
++\Omega\widehat\Omega_t=\Omega\widehat M_t
++ +M\theta\nu_n[(1+\mu)\widehat\nu_{n,t}+\mu\widehat\mu_t].
++\label{eq:repair-c75-product}
++\end{equation}
++Dropping $M$ would impose $M=1$; it does not follow from writing deviations.
++Let $R^d_{t-1}$ be the safe \emph{real} gross return contracted at $t-1$, and
++$r^d_{t-1}$ its log deviation. The household Euler equation gives
++\[
++1=\beta R^d_{t-1}E_{t-1}M_t,
++\qquad E_{t-1}\widehat M_t=-r^d_{t-1}.
++\]
++To retain realized valuation news, write
++$\widehat M_t=-r^d_{t-1}+\eta^M_t$, where $E_{t-1}\eta^M_t=0$. Substitution
++produces the replacement for the stated stochastic level target:
++\begin{equation}
++\Omega\widehat\Omega_t=-\Omega r^d_{t-1}+\Omega\eta^M_t
++ +M\theta\nu_n[(1+\mu)\widehat\nu_{n,t}+\mu\widehat\mu_t].
++\label{eq:repair-c75-corrected}
++\end{equation}
++The conditional equation takes $E_{t-1}$ of the whole row; only the innovation's
++conditional mean disappears. Setting $\eta^M_t=0$ path by path requires perfect
++foresight or an explicitly suppressed valuation innovation. A nominal deposit
++payoff requires the corresponding inflation conversion before this real-return
++Euler relation applies.
++
++Holding continuation terms fixed, with $\Omega=1$ and $\eta^M_t=0$, a return
++deviation of $0.02$ contributes $-0.02$ to valuation, whereas the printed row
++contributes $+0.02$. This simple check exposes the sign error without estimating
++the model. The correction must carry through the capital, bond and internal-funds
++shadow equations C.72--C.74 with the same dates and information sets.
++
++The historical YAML already uses a negative lagged return term, under its own
++stationary scaling. It should therefore not receive a blind sign flip. The
++required implementation work is to reconcile its scaling and treatment of news
++with \eqref{eq:repair-c75-product} and the conditional Euler relation. The full
++stochastic source-derived correction has not been executed; a printed error
++alone does not prove that a saved quantitative result used the wrong sign.
+ 
+ \subsection{The entrant asset base changes persistence}
++\label{sec:repair-entrant}
+ % BGS-VISUAL-P064 (D071)
+ \BGSVisualPlacement{P064}
+ 
+@@ -215,18 +283,37 @@
+ from the pure total-asset comparator when total quantities change. Hence the
+ subscript changes persistence in the QE mechanism.
+ 
+-\subsubsection{Where to check it}
+-
+-``Branch Two'' in the preceding candidate-family chapter gives the two
+-equations and the numerical holder-swap example.  The source-led aggregation derivation maps the entrant
+-row to aggregate net worth.  The printed appendix supports the bank-held base;
+-a total-asset implementation is a comparator unless an official definition
+-shows otherwise.  The evidence does not select the comparator merely because
+-it is convenient to run.  Fixing that asset base determines how a holder swap
+-changes future bank capacity.  It still leaves the payoff on one of the assets
+-using that capacity unsettled: the long government bond must have one level
+-payoff whose price, bank valuation, fiscal treatment, and observed yield all
+-agree.
++\subsubsection{The source-faithful replacement for the YAML hybrid}
++
++Both the official and working appendices specify in C.25
++\[
++N_{n,t}=\omega\bigl(Q_{t-1}K_{b,t-1}+Q^b_{t-1}B_{b,t-1}\bigr).
++\]
++Here $N_{n,t}$ is entrant net worth, $\omega$ the transfer rate, and $K_b,B_b$
++are bank holdings. There is no deposit-return multiplier. With gross trend
++$\gamma$, steady capital price normalized to one, and lower-case proportional
++deviations, the corresponding C.77 row is
++\begin{equation}
++N_n n_{n,t}=\frac{\omega}{\gamma}
++\left[K_b(q_{t-1}+k_{b,t-1})
++ +Q^bB_b(q^b_{t-1}+b_{b,t-1})\right].
++\label{eq:repair-entrant-bank-law}
++\end{equation}
++The historical YAML instead puts $k_{t-1}$ and $b_{t-1}$ in these brackets,
++retaining the bank-held steady weights $K_b$ and $Q^bB_b$. To implement the
++source law, replace those two total-quantity deviations by $k_{b,t-1}$ and
++$b_{b,t-1}$, and use the corresponding steady entrant wealth and financing
++counterpart. A pure total-asset model would also replace the steady weights;
++it is a separate model, not this correction.
++
++The fixed-price holder swap above is the discriminating check: the corrected
++source law reduces entrant wealth by $2$ when bank-held assets fall by $20$.
++The YAML hybrid does not respond to that transfer when total quantities are
++fixed. The source/code discrepancy and its remedy are established; the
++historical simulations are not relabelled as simulations of the corrected law.
++``Branch Two'' gives the full comparison of the three capitalization laws.
++The next correction concerns the payoff on the long bond financed by those
++banks.
+ 
+ \section{The Long Bond Must Be Defined In Levels}
+ 
+@@ -241,36 +328,61 @@
+ % BGS-VISUAL-P065 (D072)
+ \BGSVisualPlacement{P065}
+ 
+-\subsubsection{Start from the payoff}
+-
+-For a coupon bond that retains a fraction of its market value, the level return
+-is
+-\begin{equation*}
+-R^b_t=\frac{\xi+\kappa_bQ^b_t}{Q^b_{t-1}}.
+-\end{equation*}
+-The lagged acquisition price belongs in the denominator; the current
+-continuation price belongs in the numerator.  Linearizing this level relation
+-fixes the signs of the two price deviations.
+-
+-\subsubsection{Why one row cannot be changed in isolation}
+-
+-The bond return enters the bank bond-shadow equation, the capital-minus-bond
+-spread, and the fiscal budget.  The printed C.79 row contains a sign boundary
+-and a coefficient name that collides with fiscal tax-feedback notation, while
+-the inspected code uses a positive current-price coefficient consistent with the
+-level payoff.  Repairing only the displayed row would leave those receivers
+-describing different bonds.
+-
+-\subsubsection{Where to check it}
+-
+-``Boundary Four'' in the preceding candidate-family chapter derives the level
+-and linear forms and shows the first receivers. The source-led C.79 diagnostic
+-carries the return through fiscal accounting. The level payoff fixes both
+-the positive current-price coefficient and its identity as bond decay, rather
+-than tax feedback. The printed row is wrong relative to that payoff.
+-Even a correctly priced bond does not complete the balance sheet, however,
+-because BGS also places central-bank liquidity and the policy rate in equations
+-whose model units differ from their reported data units.
++\subsubsection{The faulty row and the level payoff}
++
++Printed C.79 reads
++\begin{equation}
++-R^b(r^b_t+q^b_{t-1})=\kappa_\tau q^b_t.
++\label{eq:repair-c79-printed}
++\end{equation}
++Here $r^b_t$ and $q^b_t$ are proportional return and price deviations. The
++minus sign and the tax-feedback coefficient $\kappa_\tau$ conflict with source
++C.47. A bond acquired at $Q^b_{t-1}$ pays a fixed coupon $\xi$ and retains a
++fraction $\kappa_b$ of its current continuation value:
++\[
++R^b_tQ^b_{t-1}=\xi+\kappa_bQ^b_t.
++\]
++The coupon $\xi$ here is constant; it is not the capital-quality shock. Substituting
++$R^b_t=R^b(1+r^b_t)$ and $Q^b_t=Q^b(1+q^b_t)$, subtracting the steady-state
++identity $R^bQ^b=\xi+\kappa_bQ^b$, and dropping products of deviations gives
++\[
++R^bQ^b(r^b_t+q^b_{t-1})=\kappa_bQ^bq^b_t.
++\]
++Divide by $Q^b$ to obtain the replacement:
++\begin{equation}
++R^b(r^b_t+q^b_{t-1})=\kappa_bq^b_t,
++\qquad R^b r^b_t=\kappa_bq^b_t-R^bq^b_{t-1}.
++\label{eq:repair-c79-corrected}
++\end{equation}
++The current price raises the continuation payoff; the acquisition price lowers
++the holding-period return. These signs follow directly from the level payoff.
++The coefficient is bond decay, not fiscal tax feedback.
++
++\subsubsection{What changes in the manuscript and in code}
++
++The manuscript must replace \eqref{eq:repair-c79-printed} by
++\eqref{eq:repair-c79-corrected} wherever it states the model's linear return.
++The faulty row is retained here only to locate the error. The inspected YAML
++already uses the positive form and its bond-maturity parameter \code{mat};
++that row needs no sign correction. A reconstruction that copied C.79 literally
++must correct the return and every use of it in bank bond valuation, the
++capital-minus-bond spread and fiscal debt service.
++
++A small current-price increase with the acquisition price held fixed gives
++$\Delta r^b_t=(\kappa_b/R^b)\Delta q^b_t>0$. This checks the realized payoff
++at $t$. The forward spread instead compares returns received at $t+1$:
++\[
++spr^{KB}_t=E_tr^k_{t+1}-E_tr^b_{t+1}.
++\]
++Holding the expected capital return fixed, an increase in the expected bond
++return lowers this spread. A rise in $Q^b_t$ alone does not establish that
++increase: $Q^b_t$ is the acquisition price for the next holding period, so
++holding its future payoff fixed would lower the next return. A spread check
++therefore needs the future payoff and expectation path as well as today's
++price. ``Boundary Four'' gives the return and its downstream equations.
++These checks establish the algebraic repair, not a new estimated QE effect.
++Liquidity requires the same discipline of deriving model quantities from
++levels before converting them to data units.
+ 
+ \section{Liquidity And Policy Units Must Stay Attached}
+ % BGS-VISUAL-P066 (D073)
+@@ -297,28 +409,42 @@
+ 
+ The logarithm of zero is undefined.  Inserting the GDP ratio directly into the
+ level incentive constraint changes units and moves liquidity through current
+-capacity and lagged retained earnings.  This is a demonstrated unit failure,
+-not a surviving economic branch.
+-
+-\subsubsection{Where to check it}
+-
+-``Boundary Five: A Zero Stock Cannot Be Logged'' in the preceding
+-candidate-family chapter derives the level object, measurement conversion, and
+-downstream receivers.  The later section ``From economic equations to
+-observations'' explains how the measurement map
+-must carry the unit conversion.  The evidence establishes the domain error; it
+-does not by itself determine the preferred scaling for an unreported series.
++capacity and lagged retained earnings.  Such a substitution is wrong in units. This argument identifies the error
++if that substitution is made; it does not identify an upstream code occurrence
++by itself.
++
++\subsubsection{The required conversion}
++
++Use $L^q_t$ as an additive real quantity in the bank equations. Recover it from
++a reported share by $L^q_t=Y_t\widetilde L_t$, after first converting a
++percentage observation to a fraction. In stationary model units, a first-order
++expansion around zero liquidity gives $L^q_t\simeq\bar Y\widetilde L_t$:
++the product of the output deviation and the liquidity deviation is second order.
++The steady output $\bar Y$ and liquidity must use the same detrending and units.
++
++Thus the repair is to replace an undefined log deviation or an unconverted GDP
++share in the incentive and net-worth equations by the converted level. The
++check is $L^q_t-\bar Y\widetilde L_t=0$ to first order, and zero liquidity must
++remain well-defined. ``Boundary Five'' derives the same conversion. The
++mathematical correction is settled; the scaling of an unreported series still
++requires its measurement definition.
+ 
+ \subsection{Removing one liquidity coefficient does not remove liquidity}
+-
+-Liquidity appears in the balance sheet, incentive constraint, continuation
+-value, old-bank retained earnings, state process, and observation equation.
+-The source C.38 steady-state relation gives
++\label{sec:repair-liquidity-laws}
++
++Two distinct problems occur here: source C.38 and the historical YAML give
++different liquidity values, and setting one direct coefficient to zero leaves
++other effects active. Liquidity appears in the balance sheet, incentive
++constraint, continuation value, old-bank retained earnings, state process and
++observation equation. Let $\nu_L$ denote its marginal value, $R^L$ the gross
++repayment rate on central-bank funding, $\rho_{cbl}$ liquidity persistence and
++$\lambda_L$ its direct incentive coefficient. The source C.38 steady-state
++relation gives
+ \begin{equation*}
+ \nu_L=\frac{\beta\Omega(R^d-R^L)
+  +\beta\theta\bar M\rho_{cbl}\mu\lambda_L}
+  {1-\beta\theta\bar M\rho_{cbl}(1+\mu)},
+-\qquad \bar M=\Lambda_{t+1}/\Lambda_t.
++\qquad \bar M=\left.\Lambda_{t+1}/\Lambda_t\right|_{\rm steady}.
+ \end{equation*}
+ The inspected historical YAML helper instead uses
+ \begin{equation*}
+@@ -351,12 +477,21 @@
+ them consistently. One labelled knob is not the mechanism's master switch.}
+ \end{center}
+ 
+-The fixed point and local derivatives are derived earlier in ``Build The Bank
+-Constraint From The Choice Problem'' and revisited in ``Boundary Five.''  The
+-later section ``Active Liquidity Remains A Model Question'' interprets the
+-intervention.  The result establishes why
+-the single-knob shortcut is incomplete.  It does not establish that the active
+-liquidity branch is the only intended BGS specification.
++A source-faithful implementation must first write C.38 in the same stationary
++units as the YAML, retain the current funding benefit $\beta\Omega(R^d-R^L)$,
++and then recompute $\nu_L$ and the coefficients using it. A replay of the
++historical YAML must instead retain its helper and disclose that it is a
++different specification. Replacing one formula by the other without reconciling
++the discount and return definitions is not an algebraic fix.
++
++The smallest comparison sets $\rho_{cbl}=0$: the source value must still equal
++$\beta\Omega(R^d-R^L)$, while the existing YAML helper yields zero. For a
++claimed no-liquidity-effect experiment, the direct incentive term, continuation
++value and lagged funding benefit must all be removed consistently, with the
++liquidity state and observation treated as declared parts of that experiment.
++Chapter~\ref{ch:reader-pydsge-issues} states the implementation checks. The
++fixed-point and unit differences are established; no common source/YAML
++liquidity model or zero-effect counterfactual is certified by this text.
+ 
+ \subsection{Notional, actual, and observed rates have different jobs}
+ 
+@@ -375,13 +510,17 @@
+ Using the notional rate in private contracts permits trading below the floor;
+ using only the constrained rate in the selector loses the notional shortfall.
+ 
+-The lower-bound path derivation is in ``Why a Maximum Operator Does Not Solve
+-the Economy'' and ``Represent the Same Spell Efficiently.''  The applied BGS
+-bridge is in ``Two Interest Rates With Two Different Jobs.''  The evidence can test a declared rate
+-mapping; it cannot infer an omitted mapping from a smooth likelihood.  With the
+-policy-rate and liquidity units fixed, the remaining route to the data runs
+-through wages and explicit observation transformations.  Neither can be
+-treated as a label attached after the economic model is solved.
++The required implementation is to keep separate variables for $r^s_t$ and
++$r^n_t$: the notional shortfall determines whether the floor binds, and the
++actual rate enters contracts and the federal-funds observation. A proposed
++path must satisfy the regime inequalities as well as the maximum relation.
++At a binding date, replacing the observed or contracted rate by $r^s_t$ is
++wrong; correcting it means using $r^n_t$ before converting to net percent.
++This is a consistency requirement, not evidence that every inspected code
++uses the wrong rate. ``Why a Maximum Operator Does Not Solve the Economy''
++derives the path test; the next chapter reports the specific failed paths.
++With those dates and units fixed, wages and the other observations require
++similarly explicit definitions.
+ 
+ \section{Wages And Observations Are Part Of The Mathematics}
+ 
+@@ -402,12 +541,37 @@
+ gap can be interpreted.  Substituting the market wage itself, or an unrelated
+ wage shock, changes the labor market that the Phillips-style row describes.
+ 
+-The detailed household and union derivation is in the earlier
+-chapter ``Smets--Wouters Medium-Scale Backbone.''  The source-boundary
+-discussion is retained in the detailed technical exposition. What is established is which equation receives the wage gap: the
+-gap must be formed from the household wage.  Whether every public code path
+-uses the same denominator remains an implementation question, addressed later
+-in the computational evidence rather than declared here.
++The remedy for an undefined household wage is to add the household condition
++underlying C.57 before the wage gap. With consumption $C_t$, labor $L_t$, external habit $h$, and
++labor curvature $\sigma_l$, the source household preferences give
++\[
++W^h_t=-\frac{U_{L,t}}{U_{C,t}}
++     =(C_t-hC_{t-1})L_t^{\sigma_l}.
++\]
++The habit-adjusted consumption stock and labor supply determine the household
++wage. Let $\gamma$ be gross consumption trend growth, with $h/\gamma<1$,
++and let lower-case variables denote proportional deviations from the
++balanced-growth path. After removing the trend, lagged consumption enters
++the habit stock with coefficient $h/\gamma$. Its steady value is
++$(1-h/\gamma)C$, so the proportional change in that stock is
++$[c_t-(h/\gamma)c_{t-1}]/(1-h/\gamma)$. Taking the first-order log change
++of the wage therefore gives
++\[
++w^h_t=\frac{c_t-(h/\gamma)c_{t-1}}{1-h/\gamma}+\sigma_l l_t,
++\qquad \mu^w_t=w_t-w^h_t.
++\]
++Printed C.57 uses $h\gamma$ in place of $h/\gamma$. The expression here
++corrects that mismatch: $h/\gamma$ follows from the household primitive and
++C.52 after detrending, and is also used by the inspected YAML.
++With no habit, the household wage changes by $c_t+\sigma_l l_t$.
++A wage Phillips curve written with $w^h_t-w_t$ uses $-\mu^w_t$; reversing
++that gap reverses its sign. Replacing $w^h_t$ by $w_t$ would mechanically
++erase it. The earlier household and union derivation supplies C.57 in this
++notation; an arbitrary wage shock cannot stand in for this household condition.
++
++This supplies a missing definition and an implementation check. It does not
++establish that all public wage implementations are wrong: their denominators
++must be inspected before attributing a defect to them.
+ 
+ \subsection{Observed series are transformations, not renamed states}
+ % BGS-VISUAL-P068 (D075)
+@@ -427,15 +591,16 @@
+ changes the probability assigned to the observed history even if the resulting
+ series looks plausible.
+ 
+-Chapter~\ref{ch:reader-computational-object}
+-derives the state and measurement equations and the likelihood contribution.
+-That chapter belongs after the economic objects have
+-been defined; it is not a substitute for defining them.  The present finding
+-is a model-definition and units issue, distinct from the pydsge bugs discussed
+-next.  Once these transformations are named, one final source question becomes
+-visible: do the printed Appendix C rows actually supply every helper, flexible
+-allocation, steady-state coefficient, shock convention, and regime rule needed
+-to generate those observations and evaluate their likelihood?
++The change required in an incomplete measurement block is to write and use
++these transformations explicitly, with the data's actual annualization and
++units. At zero model deviations, growth must equal $100\bar\gamma$,
++inflation $400\bar\pi$, and the annualized net policy rate
++$400(\bar R-1)$. A unit change in $y_t-y_{t-1}$ has coefficient $100$;
++annualizing an already annualized series again would fail this check.
++The data columns, dates and stock-to-GDP denominators must also agree in the
++two implementations. These are concrete checks for a candidate measurement
++map, not a claim that each listed mistake was observed.
++Chapter~\ref{ch:reader-computational-object} gives the full likelihood setting.
+ 
+ \section{Appendix C Is Not A Self-Executing Model}
+ % BGS-VISUAL-P069 (D076)
+@@ -471,13 +636,24 @@
+ one link therefore leaves a different, underclosed system rather than the same
+ model with a few implementation details missing.
+ 
+-\subsubsection{Where to check it}
+-
+-The candidate chapter derives the post-C.96 dependency chain immediately before
+-the finite candidate questions.  The detailed source-led archive records each
+-receiver family.  ``From economic equations to observations'' then shows where
+-observations enter the likelihood.  The evidence establishes the closure requirement; it does not
+-claim that every missing public row has a unique reconstruction.
++\subsubsection{What a complete reconstruction must add}
++
++A runnable model needs the flexible-price and flexible-wage allocation used
++by the policy output gap; definitions of spread, leverage and purchase
++quantities; the observation equations and sample; steady-state formulas that
++update with parameters; shock laws and units; and the lower-bound regime and
++terminal conditions. These additions must be written as equations or explicit
++algorithmic rules, mapped to the source or labelled as local assumptions.
++A symbol inventory alone cannot close the system.
++
++The practical check traces every right-hand-side variable and coefficient to
++its defining equation, current parameter calculation or exogenous process.
++Then the steady state and a declared regime must satisfy the completed
++system. The earlier post-C.96 derivation and later implementation guide give
++the receiving blocks. Candidate closures exist, but the available public
++materials do not establish a unique complete estimated BGS model. The required
++change is to make each candidate's additional relations explicit, not to
++silently fill them from whichever program happens to run.
+ 
+ \subsection{Appendices I--L are four different reconstruction problems}
+ % BGS-VISUAL-P070 (D077)
+@@ -501,7 +677,11 @@
+ The later section ``Best-available reconstruction of Appendices I--L'' gives
+ the numerical evidence.  A same-variant posterior and output route, or an
+ official transformation between primitive and reported shock units, would
+-decide whether normalization explains the tension.
++decide whether normalization explains the tension. The next change is therefore
++to state the endogenous purchase rule, primitive shock units and conversion to
++the Table I.3 scale in the same candidate before repeating estimation. Raising
++a bound or changing the printed interval to fit a local optimum would not
++resolve the discrepancy. That reconciliation remains uncompleted.
+ 
+ \subsubsection{Appendix J does not select one sample endpoint}
+ 
+@@ -514,7 +694,11 @@
+ Both finite seeds remain useful reconstructions.  The later Appendix I--L
+ evidence section compares them.  A same-endpoint author estimation object or a
+ published correction would select one; absent that evidence, neither should be
+-called the unique Appendix J posterior.
++called the unique Appendix J posterior. The repair is to label the two sample
++variants explicitly, retain both one-quarter-different datasets and apply the
++same transformations to each. Once an authoritative endpoint is identified,
++the sample statement, data window and associated estimates must all use it.
++The present document retains the two candidates; it does not select a date.
+ 
+ \subsubsection{Appendix K is finite but remains ridge-like}
+ 
+@@ -528,7 +712,12 @@
+ This establishes that Appendix K is not mechanically impossible to
+ reconstruct.  It does not establish the printed posterior or figures.  A
+ ridge-aware posterior-functional analysis tied to the appendix outcomes, or
+-the same-variant author objects, is needed for that stronger statement.
++the same-variant author objects, is needed for that stronger statement. The local search-predicate repair is
++completed; it should not be confused with a cure for weak identification. The
++remaining analysis must examine the likelihood and prior along the persistence
++and liquidity directions and report uncertainty in the appendix outcomes.
++Forcing a positive covariance or merely lengthening a chain cannot establish
++that the data identify those parameters.
+ 
+ \subsubsection{Appendix L omits relations needed to define its economy}
+ 
+@@ -541,7 +730,13 @@
+ 
+ A finite local approximation is useful for locating the consequences of a
+ candidate closure.  It cannot be identified with the published Appendix L
+-posterior or counterfactual until those relations are supplied.  The later
++posterior or counterfactual until those relations are supplied. The required
++additions are a loan quantity and its units, household weights and aggregation
++equations, a debt-stabilizing fiscal or transfer rule, and equations mapping
++loan returns into the observed BAA series together with its error covariance.
++Each candidate must use these definitions consistently in equilibrium and
++measurement. The public-source gap remains; this document does not invent a
++unique closure and call it the published model.  The later
+ Appendix I--L evidence section states the strongest current reconstruction;
+ the detailed computational supplement preserves the public source objects and
+ figures.  Across all four appendices, what is established is the need for four
+@@ -568,24 +763,17 @@
+       post-C.96 closure and unit conversions are supplied.
+ \end{enumerate}
+ 
+-This explains the scientific verdict without asking the reader to choose
+-between ``everything is wrong'' and ``the code ran.''  Some findings are
+-demonstrated errors relative to a stated target: a zero-baseline logarithm,
+-an infeasible rate used in a private contract, or a newly installed machine
+-used too early. The derivations also fix the conditional sign in C.75 and the
+-payoff derivative in C.79; C.25/C.77 establish the source's bank-held entrant
+-base, distinct from the historical YAML hybrid. The source and YAML liquidity
+-fixed points still require reconciliation. Some are missing specifications: the
+-post-C.96 closure and the Appendix I--L variant definitions.  The pydsge
+-chapter that follows addresses a fourth layer, implementation and runtime
+-failures.  A clean pydsge comparison can establish parity for a declared
+-candidate; it cannot choose among these paper-level economies.
+-
+-This closes the paper-side diagnosis.  We now know which missing or conflicting
+-relations a computation would have to hold fixed before its output could be
+-interpreted.  The adjacent pydsge chapter therefore begins with the declared
+-candidate surface, not with a generic runtime history.
+-
+-The reader should now be able to return to any result and ask the right
+-question: which mathematical object generated it, which link in the QE chain
+-does it use, and which unresolved branch would change its interpretation?
++The immediate manuscript corrections are the C.75 product derivative and
++conditional sign, the C.79 payoff derivative, and explicit definitions of
++timing, deviations and observations. For a source-faithful executable
++reconstruction, the entrant equation must also replace the historical YAML
++hybrid, and the liquidity fixed point and remaining closure must be reconciled
++before estimation. The historical numerical results continue to describe the
++systems that actually generated them.
++
++Some remaining tasks are different in kind: an Appendix J endpoint needs
++source evidence; an Appendix L economy needs missing equations; weak
++identification needs an uncertainty analysis. None has a justified one-line
++code patch. The next chapter identifies what was repaired in the local runtime
++and what comparisons would be needed before a new computational result could
++support the corrected model.

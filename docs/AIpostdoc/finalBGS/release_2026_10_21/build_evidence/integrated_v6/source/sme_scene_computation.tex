@@ -1,0 +1,141 @@
+\begin{teachingscene}
+\textbf{A recorded number is not yet a mechanism.} The economic model has
+hidden states: bank net worth, capital values, shocks, and the notional policy
+rate are not all observed directly. The data contain transformations of those
+states. Before asking whether a program is correct, we must say which object it
+was asked to calculate.
+
+\section*{One hidden state and one observation}
+
+Let $n_t$ denote bank net worth and let the model transition be
+\begin{equation}
+n_t=0.8n_{t-1}+\varepsilon_t.
+\label{eq:sme-computation-transition}
+\end{equation}
+Suppose the database records a balance-sheet measure with noise:
+\begin{equation}
+y_t=n_t+\eta_t.
+\label{eq:sme-computation-measurement}
+\end{equation}
+If the model predicts $n_t=8$ and the database reports $y_t=10$, the two-unit
+surprise has at least two explanations: net worth may be 10 and the measurement
+error zero, or net worth may be 8 and the measurement error 2. The observation
+does not identify the hidden state by itself.
+
+Assume a Gaussian predictive state and independent, zero-mean Gaussian
+measurement error. Suppose the predictive variance of the state is $P=0.08$
+and the measurement variance is $R=0.08$. The scalar filter gain is
+\begin{equation}
+K=\frac{P}{P+R}=\frac{0.08}{0.16}=0.5,
+\qquad
+n_{t|t}=8+0.5(10-8)=9.
+\label{eq:sme-computation-filter-update}
+\end{equation}
+The update moves halfway from the model prediction to the observation because
+the two sources are declared equally uncertain. If $R$ were four times larger,
+the update would move much less; if $P$ were four times larger, it would move
+more. The formula is a statistical translation of the transition and
+measurement declarations, not an additional economic law.
+
+\scenequestion{What does the likelihood add to this state update?}
+
+The filter first predicts an observation and then evaluates how surprising the
+actual observation is under the declared candidate. In the scalar Gaussian
+case, with predicted observation $\widehat y_t=8$, variance
+$S=P+R=0.16$, and $y_t=10$, the log prediction density apart from the constant
+$-\tfrac12\log(2\pi)$ is
+\begin{equation}
+\ell_t
+=-\frac12\left[\log(0.16)+\frac{(10-8)^2}{0.16}\right]
+\simeq-11.58.
+\label{eq:sme-computation-likelihood-contribution}
+\end{equation}
+The large negative value says that a two-unit surprise is unusual under this
+candidate's declared uncertainty. It does not say which structural equation
+is wrong. A candidate with a larger measurement variance would assign a less
+surprising likelihood to the same observation, even though its hidden-state
+update would also move differently.
+
+The full BGS state-space object has the same two laws in vector form:
+\begin{align}
+x_t&=c_{s_t}(\vartheta)+T_{s_t}(\vartheta)x_{t-1}+G_{s_t}(\vartheta)\varepsilon_t,\\
+y_t&=H(\vartheta)x_t+d(\vartheta)+\eta_t.
+\label{eq:sme-computation-state-space}
+\end{align}
+$x_t$ contains the latent economy, $y_t$ the recorded series, and $s_t$ the
+declared conditional spell choice, including its start and duration. The
+intercept $c_{s_t}$ is needed because a nonzero floor in deviation coordinates
+makes the conditional transition affine. The measurement matrix $H$ is not clerical. It
+decides whether the data record a level, a growth rate, an annualized rate, a
+GDP ratio, or a transformed balance-sheet object.
+
+\section*{Four calculations that are often called one calculation}
+% BGS-VISUAL-P077 (D084)
+\BGSVisualPlacement{P077}
+
+Keep the one hidden state in view. Four distinct questions can now be asked.
+
+\paragraph{Replay.} If stored draws, shocks, states, and a counterfactual path
+are read back through the published summary formula, do the printed headline
+numbers appear? Replay tests continuity of an existing numerical object. It
+does not reconstruct the object from equations.
+
+\paragraph{Likelihood parity.} If pydsge and Dynare receive the same candidate,
+parameter vector, data, priors, transformations, and regime path, do they
+return the same likelihood? This tests whether two programs score the same
+declared object on the tested surface. It does not prove that the candidate is
+the intended BGS model.
+
+\paragraph{Posterior exploration.} If a chain moves through parameter space,
+does it explore the regions implied by the candidate and the data? A chain can
+replay a table while remaining on a narrow ridge. It can also explore a broad
+ridge while the model's regime path is not exact.
+
+\paragraph{Regime validation.} Does the notional rate lie below the lower bound
+on every declared binding date and above it on every declared slack date? This
+tests whether the path solves the piecewise equations it claims to solve. A
+finite path that fails this test remains a finite fallback, not an accepted
+exact equilibrium.
+
+The four answers need not agree. That is not a contradiction; they inspect
+different objects. A program can reproduce a stored table but compute the
+wrong likelihood. Two programs can agree on a likelihood while both use a
+misdated capital return. A posterior can mix over a ridge while every stored
+path uses the same failed regime mask.
+
+\section*{A ridge that a headline table cannot reveal}
+
+Suppose the data identify only the product $ab\approx1$. The parameter pairs
+\[
+(a,b)=(1,1),\qquad(2,0.5),\qquad(0.5,2)
+\]
+can therefore produce similar observations. A chain that starts near $(1,1)$
+and never leaves it may reproduce the table exactly while saying nothing about
+the other portions of the ridge. A second chain can explore the ridge but
+produce the same posterior predictive mean. The table is a consequence of the
+candidate, not a map of its uncertainty.
+
+This distinction matters for the BGS magnitudes. Replaying the public path can
+establish that the released object contains investment near eight percent,
+inflation near minus 0.9 percentage points, and consumption near minus 1.2
+percent. It cannot establish that those magnitudes are uniquely determined by
+one fully identified posterior when branches, regime paths, and ridge
+directions remain open.
+
+\section*{What each result would change}
+% BGS-VISUAL-P249 (D300)
+\BGSVisualPlacement{P249}
+
+If replay failed, the claim that the public output contains the headline path
+would be weakened. If likelihood parity failed, we would first inspect whether
+the programs scored the same object before interpreting scientific differences.
+If posterior exploration were incomplete, uncertainty around nonlinear
+functionals would remain unmeasured. If the regime test failed, the exact
+structural interpretation of the path would be rejected even if replay and
+likelihood parity passed.
+
+The evidence therefore accumulates without collapsing into a single score. A
+clean computation is not a clean model, and a clean replay is not a clean
+equilibrium. The next chapter reads the available BGS results in this order so
+that a positive result cannot silently erase a failed prerequisite.
+\end{teachingscene}

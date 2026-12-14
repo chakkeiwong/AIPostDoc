@@ -1,0 +1,17 @@
+VERDICT: PASS
+
+| test | answer |
+| --- | --- |
+| Retell Test: what is this artifact about, in plain language? | It proposes a small checkpointing discipline for AI research work: show a weak artifact, block it for the exact missing proof, repair that same artifact, pass only the repaired version, and save the exact restart point so the next session does not wander off into fake progress. |
+| Who is the intended reader/user? | A skeptical PI, builder, or funder deciding whether this narrow idea deserves a stronger proposal review and one more bounded test. |
+| Decision Test: what decision is the artifact asking the reader to make? | Whether to advance this bounded Workbench proposal to a stronger proposal review for the next one-week slice. |
+| Page-Proportion Test: how many pages/screens, how many carry the actual argument, where does patience run out? | Roughly 2 screens of text. Most of it carries the argument. Patience starts to run out once the proof exhibit begins repeating the same point instead of showing one more concrete trace or tougher case. |
+| Two-Minute Memory Test: what do you remember after reading? | The memorable idea is: do not reward fluent busywork; require visible proof on the page; save the next restart point. I also remember the bounded ask and the before/after repair example. |
+| Confusion Ledger: first confusing page/paragraph and repeated confusions | First confusion: what exactly is the “Workbench” in practice—software, prompt template, review protocol, or all three? Repeated confusions: what the machine-readable record actually looks like, where restart points are stored, and who or what emits the block/pass judgment. |
+| No-Rescue Rule: did you need outside context, source files, repo history, or governance claims? | No for understanding the ask. Yes would be needed only if I were asked to trust implementation readiness, which this artifact does not ask me to do. |
+| Common-Sense Veto: what ordinary reader expectation fails, if any? | No fatal veto. The main shortfall is ordinary readers will expect at least one literal trace or screenshot next time, not just a narrated miniature. |
+| First-Action Test, mandatory for builder persona: what should be built or tested first? | Add one adjacent test case around the same loop and force the same visible outputs: goal, weak artifact, block reason, same-artifact repair, pass reason, and restart point. Then check whether two fresh readers identify the same restart point without help. |
+| Approval Decision: what approval decision is requested? | Approve advancement to a stronger proposal review only. Not implementation approval, not product acceptance, not capability acceptance. |
+| Strongest Objection: what is the strongest reason to reject? | The “proof” is still mostly a narrated example, not a hard artifact trace. I can see the logic, but I still do not fully know what concrete thing exists beyond the writeup. |
+| Repair Check: did the artifact plainly show the weak opening, block reason, repaired opening, pass reason, and restart point? | Yes. This is the repaired draft’s strongest feature, and it is clear enough on the page. |
+| Reader-Pull Note: is the artifact merely understandable, or does it also seem worth continuing to a stronger proposal review? | It is understandable and just barely worth continuing, because the ask is small, the proof loop is visible, and the next step is disciplined. But the stronger review should demand one real trace and one tougher neighboring case. |

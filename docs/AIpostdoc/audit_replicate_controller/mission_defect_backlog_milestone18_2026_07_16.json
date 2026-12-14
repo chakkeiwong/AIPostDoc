@@ -1,0 +1,191 @@
+{
+  "schema_version": "audit_replicate_milestone18_defect_backlog.v1",
+  "lane_id": "audit_replicate_controller",
+  "governing_milestone_id": "arc_milestone_18_evidence_authority_and_capability_closure",
+  "status": "complete_with_limits",
+  "updated_at": "2026-07-17",
+  "source_audit": "Clean-checkout and mission-level review of commit 94022b9b on 2026-07-16",
+  "closure_rule": "A defect closes only after the original counterexample is rejected or correctly classified, focused and compatibility tests pass, a clean extracted or committed tree passes the relevant check, and the final audit finds no equivalent scientific-authority bypass.",
+  "defects": [
+    {
+      "defect_id": "arc18_gap_01_clean_checkout_and_git_provenance",
+      "severity": "high",
+      "status": "closed",
+      "dependency_ids": [],
+      "problem": "A clean checkout normalizes four retrieved Matlab originals and fails two provenance tests; linked worktrees record source_archive_without_git_metadata instead of the commit.",
+      "required_closure": "Preserve retrieved bytes across Git extraction and record qualified commit provenance from ordinary repositories, linked worktrees, and source archives.",
+      "required_tests": [
+        "retrieved source hashes survive git extraction",
+        "Aguiar provenance tests pass outside the original working tree",
+        "linked worktree run records the real commit"
+      ],
+      "plan_phase": "P1",
+      "closed_at": "2026-07-17",
+      "closure_artifacts": [
+        ".gitattributes",
+        "src/dynaremcp/audit/service.py",
+        "tests/test_audit_aguiar_p6_closure.py",
+        "tests/test_audit_core_cli.py",
+        "docs/plans/audit_replicate_milestone18_evidence_authority_and_capability_closure_2026_07_16_result.md"
+      ]
+    },
+    {
+      "defect_id": "arc18_gap_02_exact_replication_self_certifiable",
+      "severity": "critical",
+      "status": "closed",
+      "dependency_ids": ["arc18_gap_01_clean_checkout_and_git_provenance"],
+      "problem": "The recipe author controls the runtime boolean, expected check, and prose identity assertion that together produce exact_replication.",
+      "required_closure": "Require independently bound target identity, target comparison, tolerance provenance, and validator provenance outside the runtime output under test.",
+      "required_tests": [
+        "runtime-authored same-object boolean cannot promote exact",
+        "prose-only identity cannot promote exact",
+        "target substitution and tolerance weakening are rejected"
+      ],
+      "plan_phase": "P3",
+      "closed_at": "2026-07-17",
+      "closure_artifacts": [
+        "src/dynaremcp/audit/adapters/manifest.py",
+        "tests/test_audit_manifest_recipe.py",
+        "docs/plans/audit_replicate_milestone18_evidence_authority_and_capability_closure_2026_07_16_result.md"
+      ]
+    },
+    {
+      "defect_id": "arc18_gap_03_failure_taxonomy_collapsed",
+      "severity": "high",
+      "status": "closed",
+      "dependency_ids": ["arc18_gap_01_clean_checkout_and_git_provenance"],
+      "problem": "Nonzero exit, timeout, numerical veto, and no-run all collapse into true_blocked_with_reconstruction.",
+      "required_closure": "Separate engineering, indeterminate, numerical, evidence-insufficient, repairable, and reviewed true-scientific-blocker states with non-promoting terminal outcomes.",
+      "required_tests": [
+        "nonzero and timeout are engineering failures",
+        "numerical veto is not proof of scientific impossibility",
+        "true blocker requires reviewed blocker evidence and overturning evidence"
+      ],
+      "plan_phase": "P2",
+      "closed_at": "2026-07-17",
+      "closure_artifacts": [
+        "src/dynaremcp/audit/domain.py",
+        "src/dynaremcp/audit/adapters/manifest.py",
+        "tests/test_audit_manifest_recipe.py",
+        "docs/plans/audit_replicate_milestone18_evidence_authority_and_capability_closure_2026_07_16_result.md"
+      ]
+    },
+    {
+      "defect_id": "arc18_gap_04_gate_status_declared_not_evaluated",
+      "severity": "high",
+      "status": "closed",
+      "dependency_ids": [
+        "arc18_gap_02_exact_replication_self_certifiable",
+        "arc18_gap_03_failure_taxonomy_collapsed"
+      ],
+      "problem": "Recipe-declared applicable gates become accepted based on evidence-ID presence even when their target surfaces are incomplete or their review is structural only.",
+      "required_closure": "Compute accepted, partial, blocked, not_applicable, or failed from gate-specific evidence evaluators.",
+      "required_tests": [
+        "HP figure-table gate is partial",
+        "structural readback is not independent review",
+        "incomplete target surfaces cannot produce accepted gate status"
+      ],
+      "plan_phase": "P4",
+      "closed_at": "2026-07-17",
+      "closure_artifacts": [
+        "src/dynaremcp/audit/adapters/manifest.py",
+        "tests/test_audit_manifest_recipe.py",
+        "docs/plans/audit_replicate_milestone18_evidence_authority_and_capability_closure_2026_07_16_result.md"
+      ]
+    },
+    {
+      "defect_id": "arc18_gap_05_scientific_progression_pre_authored",
+      "severity": "high",
+      "status": "closed",
+      "dependency_ids": [
+        "arc18_gap_03_failure_taxonomy_collapsed",
+        "arc18_gap_04_gate_status_declared_not_evaluated"
+      ],
+      "problem": "The active controller validates and copies a human-authored recipe but is described as producing corpus, derivation, candidates, interpretation, and scientific progression.",
+      "required_closure": "State L1 recipe execution accurately and implement L2 draft producers whose output is source-located, restartable, and draft_unreviewed until scientific review.",
+      "required_tests": [
+        "L1 cannot claim controller-produced science",
+        "L2 output is visibly draft_unreviewed",
+        "L2 output cannot satisfy exact or independent-review gates"
+      ],
+      "plan_phase": "P6",
+      "closed_at": "2026-07-17",
+      "closure_artifacts": [
+        "src/dynaremcp/audit/draft.py",
+        "src/dynaremcp/cli.py",
+        "tests/test_audit_draft_production.py",
+        "docs/plans/audit_replicate_milestone18_evidence_authority_and_capability_closure_2026_07_16_result.md"
+      ]
+    },
+    {
+      "defect_id": "arc18_gap_06_report_scientifically_thin",
+      "severity": "medium",
+      "status": "closed",
+      "dependency_ids": [
+        "arc18_gap_02_exact_replication_self_certifiable",
+        "arc18_gap_04_gate_status_declared_not_evaluated"
+      ],
+      "problem": "The reader report is primarily a recipe summary, candidate score table, limitations, and nonclaims rather than a forensic scientific evidence report.",
+      "required_closure": "Generate source, derivation, target, diagnostic, discrepancy, blocker/falsifier, reproducibility, capability, and review sections from controller evidence.",
+      "required_tests": [
+        "report exposes target-by-target statuses",
+        "report exposes diagnostics and discrepancies",
+        "report changes when bound evidence changes"
+      ],
+      "plan_phase": "P5",
+      "closed_at": "2026-07-17",
+      "closure_artifacts": [
+        "src/dynaremcp/audit/adapters/manifest.py",
+        "tests/test_audit_manifest_recipe.py",
+        "docs/plans/audit_replicate_milestone18_evidence_authority_and_capability_closure_2026_07_16_result.md"
+      ]
+    },
+    {
+      "defect_id": "arc18_gap_07_mission_control_accepts_stale_closure",
+      "severity": "medium",
+      "status": "closed",
+      "dependency_ids": [],
+      "problem": "The mission validator accepts closed backlog rows from dates and artifact lists without binding the active post-commit counterexamples or closure tests.",
+      "required_closure": "Make Milestone 18 and its live defect counts authoritative and reject stale or missing active defect evidence.",
+      "required_tests": [
+        "missing Milestone 18 ledger fails",
+        "state summary drift fails",
+        "mission cannot close while a Milestone 18 defect is open"
+      ],
+      "plan_phase": "P0",
+      "closed_at": "2026-07-17",
+      "closure_artifacts": [
+        "docs/AIpostdoc/audit_replicate_controller/validate_audit_replicate_mission_control.py",
+        "tests/test_audit_replicate_mission_control.py",
+        "docs/plans/audit_replicate_milestone18_evidence_authority_and_capability_closure_2026_07_16_result.md"
+      ]
+    },
+    {
+      "defect_id": "arc18_gap_08_generalization_evidence_missing",
+      "severity": "medium",
+      "status": "closed",
+      "dependency_ids": [
+        "arc18_gap_02_exact_replication_self_certifiable",
+        "arc18_gap_03_failure_taxonomy_collapsed",
+        "arc18_gap_04_gate_status_declared_not_evaluated",
+        "arc18_gap_05_scientific_progression_pre_authored",
+        "arc18_gap_06_report_scientifically_thin"
+      ],
+      "problem": "HP is a development fixture; no independent pilot pair establishes L3 source-specific generated-recipe execution across success and incomplete-runtime routes.",
+      "required_closure": "Run the frozen two-pilot ladder or terminalize L3 as unproven while preserving accurately bounded L1/L2 capability.",
+      "required_tests": [
+        "held-out executable-code pilot has no generic-core paper branch",
+        "held-out incomplete-runtime pilot does not false-promote",
+        "L3 remains unclaimed when either pilot is unavailable or fails"
+      ],
+      "plan_phase": "P7",
+      "closed_at": "2026-07-17",
+      "closure_disposition": "L3_unproven_after_two_target_neutral_L2_portability_checks; no qualifying independently reviewed generated-recipe runtime pair existed within authority.",
+      "closure_artifacts": [
+        "src/dynaremcp/audit/draft.py",
+        "tests/test_audit_draft_production.py",
+        "docs/plans/audit_replicate_milestone18_evidence_authority_and_capability_closure_2026_07_16_result.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+object	target	changed	old	new	rationale
+model_equation	(lamb_cbl+NU_CBL)*cbl	True	    ~ (LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb + bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n +n) + (lamb_cbl+NU_CBL)*cbl	    ~ (LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb + bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n +n) # D131 no-CBL robustness: CBL incentive term omitted	zero contemporaneous CBL bank-incentive effect
+model_equation	(R-RCBL)/Y*cbl(-1)	True	    ~ n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N	    ~ n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N # D131 no-CBL robustness: lagged CBL cashflow omitted	zero lagged old-bank CBL cashflow
+model_equation	cbl          = rho_cbl*cbl(-1) + e_cbl	True	    ~ cbl          = rho_cbl*cbl(-1) + e_cbl # central bank liquidity injection	    ~ cbl          = 0 # D131 no-CBL robustness: state fixed at zero	replace CBL AR(1) with zero CBL state
+model_equation	qe_all    = eps_qe_b_GDP + eps_qe_k_GDP + cbl	True	    ~ qe_all    = eps_qe_b_GDP + eps_qe_k_GDP + cbl	    ~ qe_all    = eps_qe_b_GDP + eps_qe_k_GDP # D131 no-CBL robustness	remove CBL from aggregate QE accounting
+parafunc	NU_CBL	True	    NU_CBL  : betabar*theta*rho_cbl*(MU*lamb_cbl+OM*R)/(1-betabar*theta*rho_cbl*(1+MU)) #shadow value of central bank liquidities 	    NU_CBL  : 0 # D131 no-CBL robustness	clean no-CBL bank-effect contract
+parameter	lamb_cbl	True	    lamb_cbl  : 0.149	    lamb_cbl  : 0 # D131 no-CBL robustness	inactive under no-CBL robustness target
+parameter	rho_cbl	True	    rho_cbl  : 0.5	    rho_cbl  : 0 # D131 no-CBL robustness	inactive under no-CBL robustness target
+parameter	sig_cbl	True	    sig_cbl     : 10	    sig_cbl     : 0 # D131 no-CBL robustness	inactive under no-CBL robustness target
+observable	CBL	True	    CBL       : 0 + cbl	REMOVED	Appendix-J-style no-CBL observable robustness target
+prior	rho_cbl	True	    rho_cbl : [beta, 0.5, 0.2]	REMOVED	not estimated under no-CBL robustness target
+prior	sig_cbl	True	    sig_cbl  : [inv_gamma,0.1,.25]	REMOVED	not estimated under no-CBL robustness target
+prior	lamb_cbl	False		REMOVED	not estimated under no-CBL robustness target
+covariance	e_cbl	True	    e_cbl  : sig_cbl	REMOVED	no CBL shock under no-CBL robustness target
+data	CBL column	True	present	REMOVED	observable removed from package-local model

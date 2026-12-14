@@ -1,0 +1,5 @@
+# D258 Node 001: D246 Two-Replicate Posterior Diagnostic
+
+Verdict: `D258_D246_TWO_REPLICATE_POSTERIOR_DIAGNOSTIC_SUPPORT_WITH_LIMITS`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d258_d246_two_replicate_posterior_diagnostic_2026_06_30/run/d258_d246_two_replicate_posterior_diagnostic_result.json`.

@@ -1,0 +1,5 @@
+# D368 Node: Appendix K Full-54 Posterior-Mechanics Dossier
+
+Verdict: `D368_APPENDIX_K_FULL54_POSTERIOR_MECHANICS_WEAK_INCOHERENT_PARTIAL`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d368_appendix_k_full54_posterior_mechanics_dossier_2026_07_03/run/d368_appendix_k_full54_posterior_mechanics_dossier_result.json`.

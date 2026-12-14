@@ -1,0 +1,43 @@
+{
+  "schema_version": "ai_postdoc_execution_persistence.v1",
+  "fixture_id": "valid_explicit_user_pause_stop",
+  "expected_verdict": "accepted",
+  "task_class": "ai_postdoc_paused_execution",
+  "serious_task": true,
+  "objective": "Pause execution because the user explicitly requested a pause.",
+  "quality_standard": "Explicit user pause can stop even when safe frontier and budget remain.",
+  "budget_contract": {
+    "mode": "overnight",
+    "declared": true,
+    "budget_unit": "wall_time_hours",
+    "budget_limit": 8,
+    "budget_consumed": 2,
+    "budget_remaining": 6,
+    "checkpoint_interval": "30 minutes",
+    "continue_on_failed_gate_with_known_repair": true
+  },
+  "frontier_queue": [
+    {
+      "id": "F1",
+      "description": "Continue the next safe batch after user resumes.",
+      "status": "pending",
+      "safe_to_execute": true,
+      "requires_permission": false,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": true,
+      "next_action": "Resume the next batch after user pause is lifted.",
+      "batch_hint": "25 artifacts"
+    }
+  ],
+  "stop_certificate": {
+    "stop_reason": "explicit_user_pause",
+    "status_label": "user_explicitly_paused_execution",
+    "completed_work": ["Checkpoint written"],
+    "active_frontier_summary": "Safe frontier remains but user explicitly paused execution.",
+    "alternatives_checked": ["continue execution after user resumes"],
+    "why_no_safe_frontier_remains_or_budget_exhausted": "The user explicitly paused execution despite remaining budget and frontier.",
+    "minimal_unblocker_or_next_action": "User asks to resume.",
+    "false_progress_risk_if_stopped_wrongly": "A pause should not be misreported as completion.",
+    "non_claims": ["no completion claim"]
+  }
+}

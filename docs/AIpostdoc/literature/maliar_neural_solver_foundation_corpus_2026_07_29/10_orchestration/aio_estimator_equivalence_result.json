@@ -1,0 +1,461 @@
+{
+  "aggregate_results": [
+    {
+      "aio_mean": 0.00038617868638378454,
+      "difference": 1.7211942707103181e-06,
+      "difference_mcse": 4.82647742328893e-06,
+      "equation": "IS",
+      "nested_mean": 0.0003844574921130742,
+      "passed": true,
+      "same_draw_mean": 0.002541044411407972,
+      "z_abs": 0.35661500505630384,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 3.844304081652144e-06,
+      "difference": 2.1355117086142823e-08,
+      "difference_mcse": 1.4070063111243952e-07,
+      "equation": "NKPC",
+      "nested_mean": 3.822948964566001e-06,
+      "passed": true,
+      "same_draw_mean": 8.595027433107035e-05,
+      "z_abs": 0.15177698150534302,
+      "z_critical_familywise": 3.436981723726939
+    }
+  ],
+  "analytic_fixture": {
+    "blocks": 96,
+    "checks": [
+      {
+        "analytic_target": 0.12249999999999998,
+        "difference": -0.00013801699268682632,
+        "equation_index": 0,
+        "estimate": 0.12236198300731316,
+        "estimator": "aio",
+        "mcse": 0.0008565935743283551,
+        "passed": true,
+        "z_abs": 0.1611230772949048,
+        "z_critical_familywise": 3.143980287069073
+      },
+      {
+        "analytic_target": 0.04000000000000001,
+        "difference": -0.0003086693372145871,
+        "equation_index": 1,
+        "estimate": 0.03969133066278542,
+        "estimator": "aio",
+        "mcse": 0.0003971090117058312,
+        "passed": true,
+        "z_abs": 0.7772911923823121,
+        "z_critical_familywise": 3.143980287069073
+      },
+      {
+        "analytic_target": 0.12249999999999998,
+        "difference": -0.0012444017281712239,
+        "equation_index": 0,
+        "estimate": 0.12125559827182876,
+        "estimator": "nested",
+        "mcse": 0.0005757041194964979,
+        "passed": true,
+        "z_abs": 2.1615300047871098,
+        "z_critical_familywise": 3.143980287069073
+      },
+      {
+        "analytic_target": 0.04000000000000001,
+        "difference": -0.00029965682632043106,
+        "equation_index": 1,
+        "estimate": 0.03970034317367958,
+        "estimator": "nested",
+        "mcse": 0.0002835247143724711,
+        "passed": true,
+        "z_abs": 1.0568984329414293,
+        "z_critical_familywise": 3.143980287069073
+      },
+      {
+        "analytic_target": 0.305,
+        "difference": 0.000867887406301282,
+        "equation_index": 0,
+        "estimate": 0.3058678874063013,
+        "estimator": "same_draw_control",
+        "mcse": 0.0012205155827915662,
+        "passed": true,
+        "z_abs": 0.7110826101181337,
+        "z_critical_familywise": 3.143980287069073
+      },
+      {
+        "analytic_target": 0.14,
+        "difference": 0.0008040633655193308,
+        "equation_index": 1,
+        "estimate": 0.14080406336551934,
+        "estimator": "same_draw_control",
+        "mcse": 0.0006334381452468835,
+        "passed": true,
+        "z_abs": 1.26936366487046,
+        "z_critical_familywise": 3.143980287069073
+      }
+    ],
+    "draws_per_block": 1024,
+    "loadings": [
+      [
+        0.4,
+        -0.15
+      ],
+      [
+        0.1,
+        0.3
+      ]
+    ],
+    "model": "f(epsilon) = offset + loading @ epsilon, epsilon ~ N(0, I)",
+    "offsets": [
+      0.35,
+      -0.2
+    ],
+    "passed": true,
+    "same_draw_second_moment_target": [
+      0.305,
+      0.14
+    ],
+    "squared_expected_residual_target": [
+      0.12249999999999998,
+      0.04000000000000001
+    ]
+  },
+  "assumptions": [
+    "eps1 and eps2 are generated from independent standard-normal RNG calls",
+    "shock draws have the same conditional distribution",
+    "the current state, structural parameters, and fixed network are identical across paired evaluations",
+    "residual samples are finite and integrable on the tested region",
+    "the tested objective is the product of residuals before learned weighting or derivative penalties"
+  ],
+  "boundary": "The diagnostic compares two Monte Carlo estimators on one fixed, untrained SmallNK neural residual surface. It does not validate neural optimization, economic solution accuracy, parameter derivatives, filtering, HMC, other models, Fischer--Burmeister terms, learned residual weights, or Sobolev penalties.",
+  "config": {
+    "blocks": 96,
+    "comparison_count": 17,
+    "draws_per_block": 512,
+    "family_alpha": 0.01,
+    "n_states": 8,
+    "network_architecture": [
+      16,
+      16
+    ],
+    "network_weights_sha256": "890127b9445d03d0d8416404f74a1c1faa9411514df42fc0ec9508c64a3fe764",
+    "seed": 20260729,
+    "theta": [
+      0.985,
+      0.15,
+      1.5,
+      1.7,
+      0.25,
+      0.8,
+      0.55,
+      0.02,
+      0.015
+    ],
+    "training_performed": false,
+    "z_critical_familywise": 3.436981723726939
+  },
+  "decision": {
+    "decision": "Accept the local two-draw product as a viable estimator of the scoped fixed-network squared expected residual.",
+    "main_uncertainty": "This verifies one fixed random network and SmallNK residual surface, not trained-solver or cross-model equivalence.",
+    "next_action": "Write the WP4 fixed-parameter baseline experiment contract; keep training closed until that contract passes review.",
+    "nonclaim": "No training quality, solver correctness, HMC validity, method ranking, or default readiness is established.",
+    "primary_criterion": "all 16 state-equation and aggregate-objective comparisons pass a family-wise 1% Monte Carlo screen, and the analytic fixture passes",
+    "status": "PASSED_TARGET_EQUIVALENCE_DIAGNOSTIC",
+    "veto_status": "clear"
+  },
+  "finite_veto_clear": true,
+  "objective_result": {
+    "aio_mean": 0.00019501149523271837,
+    "definition": "unweighted mean across tested states and residual equations",
+    "difference": 8.712746938982324e-07,
+    "difference_mcse": 2.464100314478779e-06,
+    "nested_mean": 0.00019414022053882012,
+    "passed": true,
+    "same_draw_mean": 0.0013134973428695212,
+    "z_abs": 0.3535873473895196,
+    "z_critical_familywise": 3.436981723726939
+  },
+  "run_manifest": {
+    "assumption_contract_path": "docs/AIpostdoc/literature/maliar_neural_solver_foundation_corpus_2026_07_29/07_derivation_notes/aio_assumption_contract.md",
+    "assumption_contract_sha256": "aaa31ebc329e2aef99eed927f7eb65395b87f86a720cb2adbdea61fc4c59d11e",
+    "command": "LD_PRELOAD=/home/chakwong/miniconda3/envs/tfgpu/lib/liblapacke.so CUDA_VISIBLE_DEVICES=-1 MPLCONFIGDIR=/tmp/maliar-mpl /home/chakwong/miniconda3/envs/tfgpu/bin/python scripts/run_maliar_aio_estimator_equivalence.py",
+    "device_policy": "CPU-only; CUDA_VISIBLE_DEVICES=-1 set before TensorFlow import",
+    "dsge_hmc_commit": "66a2bdfa75e4ed563817d4fc9802cd9448b8788e",
+    "dsge_hmc_dirty": true,
+    "dsge_hmc_source_hashes": {
+      "src/dsge_hmc/solvers/neural/_base_solver.py": "0c05d89431678c52ab3562de1a0ce5182710e6f878776f6d419ed1b23f01bb28",
+      "src/dsge_hmc/solvers/neural/_networks.py": "312bcff4caa42bf8121033f004d54507dfb349ca048be69449b726164b9c1a89",
+      "src/dsge_hmc/solvers/neural/_nk.py": "58fbf3bd768aa969f186b0d1f5093a2fef2169cf9258fb7735807b2bfb849a87"
+    },
+    "dynaremcp_commit": "f4986798e9d90c23799aad8250b32d460176cbd5",
+    "dynaremcp_dirty": true,
+    "ld_preload": "/home/chakwong/miniconda3/envs/tfgpu/lib/liblapacke.so",
+    "matplotlib_config_dir": "/tmp/maliar-mpl",
+    "output_json": "/home/chakwong/python/DynareMCP/docs/AIpostdoc/literature/maliar_neural_solver_foundation_corpus_2026_07_29/10_orchestration/aio_estimator_equivalence_result.json",
+    "output_md": "/home/chakwong/python/DynareMCP/docs/AIpostdoc/literature/maliar_neural_solver_foundation_corpus_2026_07_29/10_orchestration/aio_estimator_equivalence_result.md",
+    "plan_path": "docs/plans/maliar_aio_estimator_equivalence_diagnostic_2026_07_29.md",
+    "plan_sha256": "30b6f0f5a0998e52185f42700bc19b026b07b0d7248a2b3b2a6985ceb52e98e1",
+    "python": "3.11.15",
+    "tensorflow": "2.20.0-dev0+selfbuilt",
+    "tensorflow_visible_gpus": [],
+    "wall_time_seconds": 8.338335075997747
+  },
+  "schema_version": "maliar-aio-estimator-equivalence-result-v1",
+  "state_results": [
+    {
+      "aio_mean": 6.822792996152082e-05,
+      "difference": 6.772198066072041e-06,
+      "difference_mcse": 1.0248980956738993e-05,
+      "equation": "IS",
+      "nested_mean": 6.145573189544877e-05,
+      "passed": true,
+      "same_draw_mean": 0.0021193387455768382,
+      "state": [
+        -0.03755506521506593,
+        -0.02973864491184568
+      ],
+      "state_index": 0,
+      "z_abs": 0.6607679431406427,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 2.3530783014125327e-05,
+      "difference": 2.3029326639147757e-08,
+      "difference_mcse": 5.402047605270573e-07,
+      "equation": "NKPC",
+      "nested_mean": 2.3507753687486177e-05,
+      "passed": true,
+      "same_draw_mean": 0.00010533692759825306,
+      "state": [
+        -0.03755506521506593,
+        -0.02973864491184568
+      ],
+      "state_index": 0,
+      "z_abs": 0.04263073619839802,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 0.0006113429014876437,
+      "difference": -7.433794453872277e-06,
+      "difference_mcse": 1.4193992229243155e-05,
+      "equation": "IS",
+      "nested_mean": 0.000618776695941516,
+      "passed": true,
+      "same_draw_mean": 0.0028560717758688028,
+      "state": [
+        0.01410575137689575,
+        -0.016317356829999522
+      ],
+      "state_index": 1,
+      "z_abs": 0.5237282319034113,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 5.484423861679195e-07,
+      "difference": -3.7084133629514326e-08,
+      "difference_mcse": 3.768212733485653e-07,
+      "equation": "NKPC",
+      "nested_mean": 5.855265197974337e-07,
+      "passed": true,
+      "same_draw_mean": 8.341047315194537e-05,
+      "state": [
+        0.01410575137689575,
+        -0.016317356829999522
+      ],
+      "state_index": 1,
+      "z_abs": 0.09841305746878826,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 7.093595906730707e-05,
+      "difference": 3.371482610152447e-06,
+      "difference_mcse": 1.0607498221922279e-05,
+      "equation": "IS",
+      "nested_mean": 6.756447645715463e-05,
+      "passed": true,
+      "same_draw_mean": 0.0022676043182621943,
+      "state": [
+        0.006314388048941202,
+        -0.004830526762218453
+      ],
+      "state_index": 2,
+      "z_abs": 0.31783956401563934,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 2.609232197460845e-07,
+      "difference": 2.567188705740559e-07,
+      "difference_mcse": 3.705470037360091e-07,
+      "equation": "NKPC",
+      "nested_mean": 4.204349172028365e-09,
+      "passed": true,
+      "same_draw_mean": 8.269015246072586e-05,
+      "state": [
+        0.006314388048941202,
+        -0.004830526762218453
+      ],
+      "state_index": 2,
+      "z_abs": 0.6928105422138336,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 0.0014607514638290814,
+      "difference": -4.876357250331439e-06,
+      "difference_mcse": 1.6065487441433055e-05,
+      "equation": "IS",
+      "nested_mean": 0.0014656278210794127,
+      "passed": true,
+      "same_draw_mean": 0.003570486248016191,
+      "state": [
+        -0.02913880632313544,
+        0.017450912282785093
+      ],
+      "state_index": 3,
+      "z_abs": 0.303529990490999,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 5.2743905488209156e-08,
+      "difference": 6.79682184506328e-08,
+      "difference_mcse": 3.373547433915628e-07,
+      "equation": "NKPC",
+      "nested_mean": -1.5224312962423694e-08,
+      "passed": true,
+      "same_draw_mean": 8.089897443586904e-05,
+      "state": [
+        -0.02913880632313544,
+        0.017450912282785093
+      ],
+      "state_index": 3,
+      "z_abs": 0.20147402632410322,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 0.0008494006829283494,
+      "difference": 2.9045813743092038e-05,
+      "difference_mcse": 1.5167169740093552e-05,
+      "equation": "IS",
+      "nested_mean": 0.0008203548691852574,
+      "passed": true,
+      "same_draw_mean": 0.00301560107707736,
+      "state": [
+        -0.012115706801260097,
+        0.022074637487244197
+      ],
+      "state_index": 4,
+      "z_abs": 1.9150450770199452,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 2.1309539988370018e-06,
+      "difference": -3.496848382622834e-09,
+      "difference_mcse": 4.132065442009746e-07,
+      "equation": "NKPC",
+      "nested_mean": 2.1344508472196244e-06,
+      "passed": true,
+      "same_draw_mean": 8.482743972870595e-05,
+      "state": [
+        -0.012115706801260097,
+        0.022074637487244197
+      ],
+      "state_index": 4,
+      "z_abs": 0.008462712974173139,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 4.483705715744834e-05,
+      "difference": 1.768017746743577e-05,
+      "difference_mcse": 1.0966809263306574e-05,
+      "equation": "IS",
+      "nested_mean": 2.7156879690012578e-05,
+      "passed": true,
+      "same_draw_mean": 0.00215456451703146,
+      "state": [
+        -0.008794983606392793,
+        -0.01636365062908396
+      ],
+      "state_index": 5,
+      "z_abs": 1.612153274753414,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 4.944370059107755e-06,
+      "difference": 9.284156816040812e-07,
+      "difference_mcse": 4.166245651726422e-07,
+      "equation": "NKPC",
+      "nested_mean": 4.015954377503674e-06,
+      "passed": true,
+      "same_draw_mean": 8.554319945674e-05,
+      "state": [
+        -0.008794983606392793,
+        -0.01636365062908396
+      ],
+      "state_index": 5,
+      "z_abs": 2.2284228036802425,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": -1.5532552520755876e-05,
+      "difference": -2.9329404317383396e-05,
+      "difference_mcse": 1.0323264728309836e-05,
+      "equation": "IS",
+      "nested_mean": 1.379685179662751e-05,
+      "passed": true,
+      "same_draw_mean": 0.0021680877436339274,
+      "state": [
+        -0.004743277588951586,
+        -0.0016398299882733752
+      ],
+      "state_index": 6,
+      "z_abs": 2.8410977621209677,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": -9.254681737682538e-07,
+      "difference": -1.0987157735082692e-06,
+      "difference_mcse": 3.936500074611154e-07,
+      "equation": "NKPC",
+      "nested_mean": 1.7324759974001514e-07,
+      "passed": true,
+      "same_draw_mean": 8.221824089969797e-05,
+      "state": [
+        -0.004743277588951586,
+        -0.0016398299882733752
+      ],
+      "state_index": 6,
+      "z_abs": 2.791098063466441,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": -5.339508403181424e-07,
+      "difference": -1.4605616994826403e-06,
+      "difference_mcse": 9.20387898657105e-06,
+      "equation": "IS",
+      "nested_mean": 9.26610859164497e-07,
+      "passed": true,
+      "same_draw_mean": 0.002176600865797004,
+      "state": [
+        -0.0019436022373531536,
+        -0.003747794252287627
+      ],
+      "state_index": 7,
+      "z_abs": 0.15868979824850782,
+      "z_critical_familywise": 3.436981723726939
+    },
+    {
+      "aio_mean": 2.1168424351310986e-07,
+      "difference": 3.400559494163076e-08,
+      "difference_mcse": 3.5423438524915833e-07,
+      "equation": "NKPC",
+      "nested_mean": 1.776786485714792e-07,
+      "passed": true,
+      "same_draw_mean": 8.267678691662566e-05,
+      "state": [
+        -0.0019436022373531536,
+        -0.003747794252287627
+      ],
+      "state_index": 7,
+      "z_abs": 0.09599744225200554,
+      "z_critical_familywise": 3.436981723726939
+    }
+  ]
+}

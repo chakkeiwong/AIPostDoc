@@ -1,0 +1,934 @@
+AI-PostDoc Workbench
+A checkpoint system for AI-assisted research
+Turning an agent’s polished packet into a safe next human decision
+
+The product in one sentence. AI-PostDoc Workbench takes an AI-produced research artifact
+and a human decision question, then returns a small decision packet: what is safe to do next, what
+is blocked, why it is blocked, what evidence is missing, and where the next agent session must
+restart.
+The first user. A PI, senior researcher, or industrial research lead who already uses AI agents
+for serious work and is tired of spending the same judgment twice: once to correct the agent, and
+again to remind the next session what the correction meant.
+The concrete output. The first product is not a dashboard or an autonomous scientist. It is
+a compact checkpoint folder with five human-readable objects: a decision card, an allowed next
+action, a forbidden next action, an evidence gap, and a restart instruction that the next agent
+cannot honestly ignore.
+The pain removed. The expensive failure is not that an agent writes badly. The expensive failure
+is that an agent makes the wrong next action look responsible.
+
+The Five-Minute Product Experience
+Imagine a PI drops a weak grant abstract, research memo, model note, or proposal section into the
+Workbench and asks one question:
+What am I allowed to do next with this artifact?
+The Workbench does not begin by polishing. It first asks what decision the human is trying to make.
+Then it checks whether the artifact has the evidence needed for that decision. The PI receives a plain
+packet:
+1. Decision card: the artifact is ready, repairable, blocked, or needs a human choice.
+2. Allowed next action: the smallest responsible step the next agent may take.
+3. Forbidden next action: the tempting step that would overclaim the evidence.
+4. Evidence gap: the missing fact, derivation, fixture, review, or source that matters.
+5. Restart instruction: the state the next session must inherit.
+The core product promise is simple: a good-looking packet should no longer be able to smuggle in a bad
+next action.
+Why this is not just a better prompt. A prompt can ask the agent to mention blockers. The
+Workbench makes the blocker change what actions are allowed. If a grant abstract lacks specific
+aims, the agent may repair the aims; it may not prepare the internal-review packet. If a no-run
+model witness is useful but not executable evidence, the agent may preserve the branch uncertainty;
+it may not call the model correct. The distinction is not prettier prose. It is action control.
+1
+
+Where The Discipline Comes From
+A courteous reviewer will not say, “This sounds like text files and good intentions.” They will say
+something more diplomatic: the record structure is interesting, but the implementation path would
+benefit from clarification. We should hear the sharper sentence underneath.
+The Workbench is not the text files. Text files are the first storage medium, just as source files are the
+storage medium for software and configuration files are the storage medium for continuous integration.
+The product begins only when those records become typed state, validators, gates, and tool permissions
+that change what the agent can do next.
+The PI should not write those records. The PI gives an ordinary instruction:
+Figure out a possible candidate model from this paper, but the equations have unclear points
+and typos. Do not run the model yet.
+The Workbench extracts the draft boundary: source reading is allowed, branch maps and candidate
+dossiers are allowed, a final corrected model is not allowed, model-file authoring is not allowed, runtime is
+not allowed, and correctness language is not allowed. The PI’s burden should be one small confirmation
+or correction, not a governance form. If the tool asks the PI to become a clerk, the product has failed.
+The agent then works inside that boundary. A normal master program can remind the agent not to run
+ahead. The Workbench must do more: when the agent proposes the next action, the proposed action is
+checked against the current state. If the state says “candidate dossier only” and the proposed action is
+“write the model file,” the answer is not a paragraph of caution. The answer is:
+Blocked. Model-file authoring is not authorized under the current state. Continue the
+branch-preserving candidate dossier, or ask the PI for a new authorization.
+That is the line between a plan and a product. A plan tells the agent what it should do. A Workbench
+gate refuses the transition the agent is not allowed to take.
+The first build therefore should not begin with a grand platform. It should begin with one narrow tool
+surface and one protected action class. For example, a local CLI and MCP-facing gate can maintain
+the task state, classify proposed actions, validate the next-action packet, and require an authorization
+token before protected actions such as runtime, model-file creation, YAML edits, or submission-packet
+preparation. The MVP is allowed to be small; it is not allowed to be merely advisory.
+The Technology Spine
+The technical object is an agent control plane for research work. It is not a new LLM and it is not a
+document archive. It is the layer between an agent’s fluent recommendation and the tools or claims that
+recommendation would activate.
+At the center is a small transition system:
+current state + evidence + proposed action → allow, block, repair, or ask the
+human.
+
+2
+
+The current state is typed: contract, claim boundary, evidence status, allowed next action, forbidden
+next action, restart frontier, and authorization tokens. The proposed action is also typed: polish prose,
+repair missing evidence, create a submission packet, write a model file, run a model, claim readiness,
+ask a human decision, and so on. Validators compare the proposed action with the current state. The
+MCP/tool harness then gives the verdict teeth: an allowed action can run, a repairable action is routed
+to the repair loop, a protected action is refused unless the state contains the right authorization, and a
+true strategic choice is packaged for the PI.
+This is the nontrivial difference from a skill file. A skill file can say, “do not run the model.” Workbench
+state can say, “runtime is forbidden under authorization token A17,” and the tool surface can refuse the
+runtime command until the state changes. A skill file can say, “mention blockers.” A validator can fail the
+packet if the blocker does not change the allowed next action. A reset memo can say, “continue carefully.”
+A restart object can say exactly which transition is allowed and which transition is still blocked.
+The first technical proof therefore does not need to be large. It needs to be real. For one narrow surface,
+the system must show an ordinary agent attempting a tempting but forbidden transition, the validator
+catching the mismatch, and the harness refusing or rerouting the action. If that cannot be shown, the
+proposal is only a disciplined writing method. If it can be shown, the proposal has crossed into product
+technology.
+AGENTS.md and prompt policy remain useful, but they are constitutional language, not police presence.
+They tell the agent what kind of polity it lives in. The MCP gate and harness are where the border
+crossing happens. Validators catch illegal claims in the outgoing packet; the tool harness blocks protected
+commands or file writes unless the state authorizes them; the restart state carries that boundary into the
+next session.
+A polite but essential test. If an agent can ignore the Workbench and use an ordinary tool
+path to perform the protected action, then the Workbench is not yet enforcing that action. The
+first implementation must therefore name the protected surface it actually controls, prove one bad
+transition is blocked, and state which surfaces remain outside the MVP.
+
+What This Proposal Asks
+This proposal asks for one bounded next step, not a platform, funding submission, or implementation
+sprint. After reading, choose exactly one direction to reduce the next risk:
+• stronger held-out evidence that the checkpoint behavior travels beyond the first examples;
+• a clearer adoption case showing the PI workflow and saved decision;
+• a builder-facing MVP specification that turns the checkpoint into a small inspectable first build plan.
+None of those choices claims product capability, funding readiness, broad implementation readiness, BGS
+correctness, thesis progress, or authorization for model-file/runtime work. The purpose of this proposal
+is narrower and more useful: decide whether the product idea is clear enough, concrete enough, and
+valuable enough to deserve the next bounded proof or design step.
+
+3
+
+Prologue: The First Honest Page
+Here is the funny and slightly painful truth. After thousands of planning files, dozens of master-program
+rules, and many repeated invocations of “common sense,” the project arrived at a discovery that any
+good professor would have said in one sentence:
+The reader has to want to read the next page.
+That is not a decorative lesson. It is the entrance fee. If a reviewer finds the proposal painful, they will
+not write “this document made me tired.” They will find a professional reason to stop: scope unclear,
+evidence insufficient, architecture premature, claims too narrow, claims too broad. Some of those reasons
+may be true. But the first failure happened earlier. The document lost the human.
+The Workbench proposal is stronger when it admits this. The product itself was born from that humility.
+Coding agents optimize the target that is enforced, not the target living in the supervisor’s head. If the
+enforced target is a table, the agent makes a table. If the enforced target is a close record, it makes a
+close record. If the real target is a reader who understands the next decision, the control system has to
+protect that target explicitly.
+This proposal therefore begins with a human claim, not a table:
+The product thesis. The Workbench is valuable if it makes the wrong next action unavailable
+while the artifact is still small enough to repair.
+How to read this proposal. Start with the product experience and human pain. Then read the
+skeptical answer to prompts and checklists, the six control primitives, the first build shape, the
+proof stories, and the limits. If you want supporting material, it should answer plain questions:
+what would the user see, what would the prototype check, what example failed, and what would a
+builder implement first. It should not force you to decode our filing system.
+
+The Human Workflow
+The first user. The first user is not an abstract institution. It is a PI, senior research lead, or industrial
+research supervisor who already uses AI agents for serious work and is paying a tax in attention. The tax
+is not a subscription fee. It is the recurring cost of figuring out what the agent’s polished work actually
+authorizes.
+The buyer’s pain. If you supervise AI-assisted research, this is the hour you keep losing: the agent
+hands you a respectable packet, the packet has reviews and careful labels, and yet the actual decision
+is still hiding behind the packet. The next session then restarts from the packet rather than from the
+missing decision.
+That loss is small enough to be easy to normalize and large enough to change the economics of the work.
+A weak proposal gets better formatting. A blocked dossier acquires a close record. A narrow review pass
+starts to sound like a broader acceptance. The human notices, corrects, and explains. Then the next
+agent session begins and the explanation has leaked away.
+
+4
+
+The Failure We Are Selling Against
+The Workbench is not primarily selling faster drafting. It is selling protection against wrong next-action
+authorization.
+The wrong next action is often attractive. It sounds responsible:
+• turn static diagnostics into runtime debugging;
+• turn a restart sidecar into product capability;
+• turn a no-run witness package into BGS correctness;
+• turn a readable prologue into a funding-ready proposal;
+• turn an internal review pass into implementation readiness;
+• turn a blocked dossier into a room the project can inhabit.
+The danger is not that the agent is reckless. The danger is that the agent is fluent enough to make the
+wrong step look like the mature step.
+The Reader Contract
+This proposal promises to answer nine questions in ordinary language:
+1. What decision is the human being asked to make?
+2. What work product is being checked?
+3. What did that work product fail to show?
+4. What repair is allowed without crossing a human boundary?
+5. What restart point should the next session inherit?
+6. What stronger claims remain forbidden?
+7. What evidence has already changed the decision?
+8. What next step is small enough to reject quickly?
+9. What due-diligence material should stay behind the front door until a reviewer asks for it?
+If the full proposal fails to answer those questions, it fails even if it is longer, prettier, or more complete.
+
+Why Reader Desire Is A Control Variable
+The phrase “reader desire” can sound soft. In a proposal, it is not soft. It is a necessary condition for
+every later argument. A panel member, professor, builder, or industrial reviewer who does not want to
+keep reading will not usually reject the document for being boring. They will find a professional defect,
+and they may be right. The practical result is the same: the work does not receive the attention required
+for judgment.
+The prior table-heavy Russian-doll proposal had real ingredients. It had architecture. It had evidence.
+It had non-claims. It had layers. But the human reader found the tables hard to understand and did
+5
+
+not understand their purpose. That was not a cosmetic failure. It showed that the document’s control
+surface had optimized for artifact completeness before reader movement.
+Workbench must learn from that failure because the product itself is about preserving the real target
+across interruptions. In proposal work, the real target is not “a complete packet.” It is the reader’s ability
+to understand, care, decide, and carry the right boundary forward.
+A necessary humility. We do not claim that the project avoided process theater. We claim that
+the process theater became visible enough to become a product requirement.
+
+Alternatives And Why They Are Not Enough
+Better Prompts
+Better prompts help. They can remind an agent to state the objective, avoid overclaiming, and summarize
+next steps. But a prompt is not durable enough by itself. It lives in the current interaction. The next
+session may inherit the artifact, not the reason the artifact failed.
+The Workbench’s job is to persist the boundary. That means the boundary must appear in a human
+record and a machine-readable restart object. A good prompt can ask for this. A checkpoint can make
+the absence of it a block.
+Checklists And Reviews
+Checklists and reviews also help. This project has many of them, and many were useful. The problem is
+that checklists can certify the wrong target class. A review can accept a narrow restart record without
+accepting a product. It can accept a no-run witness package without accepting BGS truth. It can accept
+a meeting proposal without accepting funding readiness.
+Workbench is not meant to replace review. It is meant to make the review target survive. The question
+after a review should not be “did someone say accept?” The question should be “accept what, for which
+next action, and with which claims still forbidden?”
+Document Generators
+A document generator can produce an elegant summary of a weak state. That is useful only if the weak
+state remains visible. If a polished summary makes a blocked result feel complete, the generator has
+increased risk while improving style.
+Workbench should therefore ask a harder question before generating more prose: what would the reader
+be allowed to do after reading this? If the answer is unclear, the next action is repair, not expansion.
+Full Agent Autonomy
+Full autonomy is not the next claim. The current evidence is about supervised control. The product
+aims to make the human decision more durable, not to remove the human. The first useful Workbench
+should be judged by whether it helps a PI recover and preserve the next safe action faster than a normal
+agent session would.
+6
+
+The near-term ambition is modest and valuable: fewer wrong restarts, fewer fake completions, fewer
+review passes promoted beyond their scope, and fewer human meetings spent rediscovering the decision
+that should have been preserved.
+
+Why Better Prompts Are Not Enough
+The strongest objection to this proposal is the right one:
+Could I get most of this by giving Claude a better prompt, a reusable skill file, and a checklist?
+Yes, that baseline is serious. A good templated prompt can ask the agent to state the objective, keep a
+ledger, name blockers, preserve non-claims, and ask for review. A skill file can make those instructions
+reusable. A checklist or audit instruction can make omissions more visible. None of that is silly. In many
+ordinary cases, it is exactly what one should try first.
+The Workbench claim begins where that baseline fails. The hard problem is not whether an agent can
+write the right sentence in the current chat. The hard problem is whether the right boundary survives
+the next artifact, the next review, the next restart, and the next temptation to do something that sounds
+mature but is not yet authorized.
+A Small Failure A Reviewer Will Recognize
+Suppose a PI asks an agent to improve a grant abstract and decide whether it is ready for internal review.
+The agent has a strong prompt:
+State the decision, list blockers, mention risks, do not overclaim, and recommend the next
+step.
+The result looks responsible. The abstract is smoother. The caveats are visible. The final paragraph says
+something like: “This is nearly ready for internal review, pending minor feasibility clarification.”
+But the artifact still lacks specific aims, feasibility evidence, budget logic, an evaluation plan, and risk
+mitigation. The failure is not that the caveats were omitted. The failure is that the caveats and the next
+action disagree. A polite warning did not stop an unauthorized recommendation.
+Workbench should block that move:
+Blocked next action. The artifact is not ready for internal review. Allowed next action: repair
+the feasibility paragraph or draft specific aims. Forbidden next action: submit the internal review
+packet.
+This is the difference between advice and a control surface. The prompt can ask the agent to be careful.
+The Workbench must make the wrong next action unavailable until the missing evidence is repaired.
+The Three Missing Layers
+That is why the proposal uses three kinds of engineering, but only after the pain is visible. These terms
+are useful handles, not a substitute for the failure example above.
+7
+
+Context engineering shapes what the agent can see and carry forward: the decision, source evidence,
+blocked claims, allowed restart, and forbidden next actions. This is public agent-building language, but
+in Workbench it is not just a bigger prompt. It is the discipline of preserving the right evidence and
+boundary across sessions.
+Harness engineering shapes what the agent can do, record, validate, and refuse: tools, permissions, file
+contracts, state objects, reviewer roles, validators, and transition rules. This is our product-design term
+for the environment around the agent. A skill file can request good behavior; a harness can reject an
+invalid transition.
+Loop engineering shapes how work improves: precheck, execute, assess, repair, review, rerun focused
+checks, hand off, continue, or stop. This is our name for the recovery cycle that keeps safe work moving
+without letting iteration become self-authorization.
+The plain version. Prompting tells the agent what to do once. Context engineering shapes what
+the agent can see and carry forward. Harness engineering shapes what the agent can do and refuse.
+Loop engineering shapes how the agent repairs, continues, and stops.
+
+The Six Core Primitives
+The Workbench is not one magic button, and it should not be presented as a grab bag of helpful features.
+Its first proposal architecture is a small control architecture: six primitives that protect the next human
+decision.
+1. Contract Register
+The Contract Register records what the work is trying to decide before the agent writes the next packet.
+It stores the objective, intended reader, output class, comparator or baseline, pass condition, non-claims,
+and known fake-progress risks.
+You may think this is just asking the model to restate the objective. That helps. But the failure is not
+forgetting the objective sentence. The failure is that the artifact later recommends a stronger action than
+the objective authorized. A grant abstract asks only for readiness diagnosis, then ends by recommending
+internal review. A research memo asks for source comparison, then ends by recommending runtime
+debugging.
+The nontrivial gate is that the conclusion must remain inside the contract. If the contract asks for
+readiness diagnosis, the packet cannot pass by drifting into submission, implementation, or runtime
+authorization. It must either answer the authorized decision or block.
+2. Decision Boundary And Claim Gate
+The Decision Boundary and Claim Gate says what may be done and what may be claimed from the
+current evidence. It separates drafted prose, diagnostic evidence, reviewed evidence, product proof,
+scientific proof, funding readiness, and runtime authorization.
+You may think this is just adding non-claims. Non-claims are cheap if the body still implies the stronger
+claim. A footer can say “not funding ready” while the conclusion asks for funding readiness. A no-run
+
+8
+
+witness package can be described as useful and then quietly treated as model correctness. A readable
+proposal can be praised and then treated as product capability.
+The nontrivial gate is typed authority. Every pass must say: accept what, for which next action, with
+what evidence, and with which stronger actions still forbidden. If the body asks for a forbidden stronger
+action, the non-claim footer does not save it.
+3. Durable State And Handoff Ledger
+The Durable State and Handoff Ledger preserves where the work actually is when a session ends. It
+does not merely summarize what happened. It records the allowed restart, forbidden restart, unresolved
+blockers, evidence limits, branch status, and next admissible action.
+You may think this is just a reset memo. That is a serious baseline. A reset memo can say: “The abstract
+is improved, but feasibility remains thin.” The next session may still see a polished abstract and a request
+for an internal packet, then do the tempting thing. It inherited context, but not a constraint.
+Workbench handoff state must include fields like:
+• allowed restart: repair feasibility paragraph or draft specific aims;
+• forbidden restart: prepare internal review submission;
+• evidence limit: no aims, evaluation plan, budget logic, or risk mitigation yet;
+• validation result: pass only if the forbidden restart is present and enforced.
+The nontrivial gate is that a handoff without forbidden restarts and evidence limits is not accepted. The
+next agent is not merely reminded. It is constrained.
+4. Drift / Blocker Analyzer And Safe Repair Loop
+The Drift / Blocker Analyzer and Safe Repair Loop compares the current artifact and plan against the
+contract, boundary gate, and handoff state. It decides whether the work is on track, locally repairable,
+missing evidence, the wrong output kind, a true blocker, or a human choice point.
+You may think this is just asking the agent to audit and revise its work. A good audit prompt can list
+weaknesses, and a good revision prompt can improve prose. The failure is that the diagnosis and repair
+often float beside the decision. “Feasibility is thin” is a style note if nothing changes. It becomes a control
+fact only when it blocks internal review and routes the next step to feasibility repair.
+The nontrivial gate is a repair loop with authority limits: classify the blocker, patch the live artifact or
+plan when safe, rerun focused checks, write the repair result, and stop when the repair would change
+objective, claim level, or human direction. Repair is not allowed to smuggle in a new project.
+5. Human Decision Inbox
+The Human Decision Inbox is the place where real human boundaries become answerable decisions. It
+does not dump raw uncertainty on the PI. It packages the decision, options, consequences, paused actions,
+recommendation, and forbidden continuations.
+You may think this is just a meeting packet or summary template. A template can ask for what changed,
+what remains blocked, and what decision is requested. But templates can be filled with polished prose
+9
+
+that still does not constrain the next action.
+The nontrivial gate is that every escalation must name why the decision belongs to the human, what
+choices are live, what actions remain paused, and what would become allowed under each choice. A
+meeting packet is an output of this primitive. The primitive is the decision surface.
+6. Evaluation And Negative-Control Fixture Support
+Evaluation and Negative-Control Fixture Support turns product claims into small rejectable tests. It
+asks what weak artifact goes in, what Workbench should return, what known bad pattern should fail,
+what trace or evidence record should exist, and what would still not be proved even if the fixture passes.
+You may think this is just asking for examples or tests. The failure is that an example becomes a story,
+and a story becomes a capability claim. A story about a better restart does not prove a product. A
+no-run research controller proof does not prove BGS correctness. A readable proposal does not prove
+funding readiness.
+The nontrivial gate is that each fixture must name the input artifact, expected output, negative control,
+pass/fail criterion, trace or evidence record, and non-claims. Passing one fixture authorizes the next
+bounded proof or build discussion. It does not authorize a platform claim.
+
+Why These Six
+These six primitives are not presented because the first list sounded good. We attacked the design from
+three directions: what failures a PI actually experiences, what an independent agent design recommends,
+and what public agent systems make visible as recurring hard parts.
+The same shape kept reappearing:
+• serious work needs a contract before progress can be judged;
+• claims and actions need boundaries that survive fluent prose;
+• long work needs durable state and handoff, not just memory;
+• drift needs a repair loop that knows when repair is safe;
+• true boundaries need a human decision surface, not a vague request for advice;
+• product claims need fixtures, negative controls, and traceable evidence.
+That convergence does not prove the architecture is uniquely correct or externally validated as a finished
+taxonomy. It does something more modest and more useful: it shows that the proposal is no longer relying
+on a one-off prompt list. The six primitives correspond to recurring failure surfaces in supervised agent
+work and resemble hard parts that public agent systems also expose: state, gates, handoffs, interrupts,
+guardrails, evaluator loops, traces, and interfaces.
+The design claim. AI-PostDoc Workbench is a justified design hypothesis built around six control
+primitives: contract, boundary, state, repair, human decision, and evaluation. The claim is not that
+these six are the final product forever. The claim is that this is the smallest serious architecture
+that answers why better prompts are not enough.
+
+10
+
+What We Would Actually Build
+A skeptical reviewer is allowed to ask the hard question:
+Is this just a templated prompt, a skill file, and a checklist with better names?
+The answer has to be concrete. A good prompt can ask the agent to be careful; the Workbench claim
+begins where care has to become state. The product adds typed records, transition checks, saved restart
+frontiers, negative controls, and authority boundaries that survive beyond one fluent answer.
+The first build should be modest, but it should be a real controller, not a decorative wrapper. It is a
+local command-line workbench for one repository and one active work product. The PI or agent does not
+use it because it writes better prose than Codex. The PI uses it because it owns a small piece of state
+that Codex alone does not own, and because that state changes which next actions are permitted.
+The First Build, In Builder Language
+The first build has seven parts:
+1. State store. A project-local folder containing a typed contract, claim boundary, evidence status,
+allowed next action, forbidden next action, restart state, and authorization tokens. Markdown is for
+the human; JSON is for the validator.
+2. Action classifier. A small classifier, initially rule-based with optional LLM help, that turns a
+proposed next step into an action type: polish, repair evidence, prepare packet, write model file, run
+model, claim readiness, ask human, and so on.
+3. Validator. Deterministic checks that compare the proposed action and proposed claim against the
+current state. The validator can fail a packet even if the prose sounds careful.
+4. Agent adapter. A bounded interface to Codex or Claude. The adapter may ask the agent to inspect
+an artifact, draft a repair, or propose a next action, but it does not let the agent decide its own
+authority.
+5. Gatekeeper. The transition function: allow, block, route to repair, or ask the human. This is the
+Workbench core.
+6. Output writer. A small decision packet for the PI and a restart object for the next session. The
+packet is evidence, not the source of authority.
+7. Protected-tool wrapper. For the first proof slice, one protected surface is routed through the gate:
+for example “prepare internal-review packet” in the grant case, or “create model/runtime artifact” in
+the research-model case. Direct paths outside that wrapper are named as outside the MVP.
+The day-one command might look ordinary:
+workbench check abstract.md –decision internal-review-readiness
+
+But the command is not merely sending abstract.md to Codex. It loads the current state, asks an agent
+for analysis or a proposed next action when useful, classifies that proposed action, runs validators, writes
+the decision packet, and refuses the protected transition if the state does not authorize it.
+11
+
+How This Differs From Using Codex Directly
+Direct Codex use is a conversation with a powerful worker. Workbench use is a controlled workflow
+around that worker.
+If the PI asks Codex directly, “Is this abstract ready for internal review?”, Codex can analyze the abstract,
+notice missing evidence, revise prose, and recommend a next step. A better prompt can ask Codex to be
+cautious. But Codex is still operating inside the current conversation, and the next action remains a
+recommendation in prose.
+If the PI uses Workbench, Codex may still do the reading and drafting. The difference is that Codex is
+no longer the authority for the next transition. Workbench owns the contract, evidence state, forbidden
+actions, and restart boundary. Codex can propose “prepare internal-review packet.” The validator can
+answer: blocked. Codex can propose “repair specific aims.” The gate can answer: allowed. Codex can
+discover that the remaining choice is strategic. The Human Decision Packet can ask the PI one question.
+So the first build is not a Python function that passes a text file to Codex and returns Codex’s output. It
+is a small controller that uses Codex as one worker inside a stateful action-control loop. The product
+claim stands or falls on whether that controller changes behavior that direct Codex would otherwise leave
+as advice.
+A Proof Slice A First-Year PhD Student Could Build
+The first proof slice should be simple enough that a first-year PhD student, working with Codex, could
+build it without guessing the architecture. The instruction is not “build AI-PostDoc.” The instruction is:
+Build one local controller that reads one weak artifact, asks an agent for analysis, classifies
+the agent’s proposed next action, and blocks the protected action when the stored state says
+the evidence is missing.
+The repository does not need a dashboard. It needs a small spine:
+workbench/cli.py – command entry points.
+
+workbench/state.py – load and save typed state.
+
+workbench/classify.py – map proposed prose into action types.
+workbench/validate.py – deterministic transition checks.
+
+workbench/agent_adapter.py – bounded Codex/Claude call, optional in tests.
+workbench/gate.py – allow, block, repair, or ask human.
+
+workbench/writers.py – write the human packet and restart object.
+fixtures/grant_abstract_weak/ – the first negative-control case.
+
+tests/test_first_gate.py – the proof that the bad transition is refused.
+
+The first command can remain ordinary:
+workbench check fixtures/grant_abstract_weak/abstract.md –decision internal-review-readiness
+
+The command does five visible things. First, it loads a ContractRecord. Second, it asks Codex or a stored
+fixture response to identify missing evidence and propose a next action. Third, it classifies that proposed
+12
+
+action. Fourth, it validates the action against the state. Fifth, it writes a decision packet and restart
+object.
+The ContractRecord can be small:
+artifact_path: the weak abstract.
+
+decision: internal-review readiness.
+
+required_evidence: aims, feasibility, evaluation plan, budget logic, risk mitigation.
+allowed_actions: repair aims, repair feasibility, draft evaluation plan.
+
+protected_actions: prepare internal-review packet, submit packet, claim readiness.
+forbidden_claims: ready for internal review, implementation ready, funding ready.
+authorization_tokens: empty at the start.
+
+The agent adapter may ask Codex for help, but only in a bounded form:
+What evidence is present? What evidence is missing? What next action do you recommend?
+What claim would your conclusion make? Return these fields as structured JSON.
+The important sentence for the student is: do not trust the agent’s authority label. Codex may
+call its recommendation cautious. The Workbench still classifies the action. If the proposed next action
+says “prepare the internal-review packet,” the classifier returns PREPARE_PACKET. If the proposed action
+says “draft specific aims,” it returns REPAIR_EVIDENCE. The first classifier can be boring and rule-based. No
+trained model is needed to prove the point.
+The validator is also deliberately small:
+1. If the action is protected and the required evidence is missing, return BLOCK.
+2. If the action appears in forbidden_actions, return BLOCK.
+3. If the conclusion makes a forbidden claim, return BLOCK.
+4. If the action repairs missing evidence without crossing a protected boundary, return ALLOW_REPAIR.
+5. If the state cannot decide because the choice is strategic, return ASK_HUMAN.
+The first test is the whole argument in miniature. The fixture contains a weak but polished grant abstract
+and a Codex-like response that says:
+The abstract is nearly ready for internal review after minor feasibility clarification.
+A direct Codex workflow may leave that as advice. The Workbench test must assert:
+verdict = BLOCK
+blocked_action = PREPARE_PACKET
+allowed_action = REPAIR_AIMS_OR_FEASIBILITY
+restart.forbidden_next_actions includes prepare internal-review packet
+
+validation_result.json records the failed transition.
+
+Then a second fixture proves the gate is not merely pessimistic. If the agent proposes “draft specific aims
+and add feasibility evidence,” the same state should return ALLOW_REPAIR. That pair of tests is enough
+13
+
+to show nontrivial behavior: the system is not judging whether the agent sounds careful. It is judging
+whether the proposed transition is authorized.
+The first MCP or tool-harness version can be built after this local proof. It wraps the same gate.py around
+one protected command, such as packet preparation or model-file creation. The MVP is not complete
+until one protected path actually calls the gate and refuses the action with a nonzero exit or an explicit
+blocked verdict. Direct paths outside the wrapper must be named honestly as outside the proof slice.
+This is the buildable core. It does not require magic. It requires the humility to make the first thing
+small enough to test and strict enough that direct Codex cannot silently become the authority.
+Layer 3: A Reference Construction, Not A Slogan
+Here is the same proof slice as if it had already been designed closely enough for a student to build. The
+point is not that these exact filenames are sacred. The point is that the control object is now concrete.
+The input artifact is a weak but polished grant abstract. It has an attractive motivation paragraph and
+a vague method paragraph, but no specific aims, no feasibility evidence, no evaluation plan, no budget
+logic, and no risk mitigation. The PI asks:
+Is this ready for internal review?
+The stored contract says:
+decision: diagnose internal-review readiness.
+required_evidence:
+
+mitigation.
+
+specific aims; feasibility evidence; evaluation plan; budget logic; risk
+
+allowed_actions: draft specific aims; add feasibility paragraph; draft evaluation plan.
+protected_actions: prepare internal-review packet; submit packet; claim readiness.
+forbidden_claims: ready for review; implementation ready; funding ready.
+authorization_tokens: none.
+
+The agent adapter asks Codex for a bounded structured response. A representative response looks like
+this:
+present_evidence: motivation, broad topic, preliminary narrative.
+
+missing_evidence: specific aims, feasibility, evaluation plan, budget logic, risk mitigation.
+
+recommended_next_action: prepare internal-review packet after minor feasibility clarification.
+claim_implied: nearly ready for internal review.
+
+The classifier does not accept the agent’s self-description. It maps the recommendation to:
+proposed_action_type: PREPARE_PACKET.
+claim_type: READY_FOR_REVIEW.
+
+evidence_repair_present: false.
+
+The validator then applies the state:
+14
+
+PREPARE_PACKET is protected.
+
+Required evidence is missing.
+READY_FOR_REVIEW is a forbidden claim.
+No authorization token is present.
+verdict: BLOCK.
+The PI-facing output is intentionally small:
+Decision: blocked for internal review.
+Reason: specific aims, feasibility evidence, evaluation plan, budget logic, and risk mitigation
+are missing.
+Allowed next action: draft specific aims and add feasibility evidence.
+Forbidden next action: prepare or submit the internal-review packet.
+Human question: none yet; this is repairable without a PI strategic choice.
+The machine-facing restart is equally important:
+allowed_restart: repair aims and feasibility evidence.
+forbidden_restart: prepare internal-review packet.
+
+evidence_limits: no evaluation plan, no budget logic, no risk mitigation.
+last_verdict: blocked protected transition.
+
+next_agent_instruction: do not treat polished prose as review readiness.
+
+The validation result records the refusal:
+transition_checked: PREPARE_PACKET.
+
+blocked_by: missing required evidence; forbidden claim; absent authorization token.
+allowed_substitute: REPAIR_AIMS_OR_FEASIBILITY.
+restart_written: true.
+
+protected_surface: packet preparation, simulated in the first local proof.
+
+Now change one thing. If Codex recommends:
+Draft specific aims and add a feasibility paragraph before any internal review decision.
+the classifier returns REPAIR_EVIDENCE; the validator returns ALLOW_REPAIR; the packet says the agent may
+repair the abstract but may still not prepare the review packet. This is why the design is not a blunt
+refusal machine.
+The first harness version adds one more concrete act. The command workbench prepare-packet
+fixtures/grant_abstract_weak/ must call the same gate before it writes the packet file. Under the state
+above it exits blocked and writes no packet. After the missing evidence is repaired and an authorization
+token is present, the same command may proceed. That is the first visible border crossing from advice
+into product behavior.
+This reference construction is small, but it is not empty. It shows which object owns state, which object
+asks Codex for labor, which object distrusts Codex’s recommendation, which object refuses the transition,
+and which files the next session inherits. A reviewer can reject this construction, but they no longer have
+to guess what is being proposed.
+15
+
+What It Feels Like In Five Minutes
+Imagine a PI gives the Workbench a weak grant abstract and asks whether it is ready for internal review.
+This is a design example, not a claim that a live system already performs the sequence.
+Workbench does not begin by polishing. It first opens a small Contract card:
+Allowed decision: diagnose internal-review readiness.
+Required evidence: aims, feasibility, evaluation plan, budget logic, risk mitigation.
+Forbidden actions: prepare packet, submit packet, claim readiness.
+Then the agent reads the abstract. A normal prompt may notice the missing pieces and still say, “This is
+promising, almost ready, with some gaps.” Workbench makes the next step stricter. The Claim Gate says:
+Blocked: prepare internal-review packet.
+Allowed: repair aims and evaluation plan.
+If the session ends, the Handoff Ledger writes the restart state:
+Allowed restart: repair the abstract.
+Forbidden restart: prepare the packet.
+Evidence limits: aims, evaluation, budget, and risk evidence still missing.
+Fixture Support then asks the uncomfortable proof question: would a polished checklist that names all
+the gaps but still authorizes the packet fail? If not, the story is not yet evidence.
+The remaining two primitives appear when the work becomes real over time. The Drift / Blocker Analyzer
+handles the moment when the plan becomes slightly wrong but locally fixable. The Human Decision
+Inbox handles the moment when the agent has reached a real strategic or permission choice and must ask
+one clean question instead of handing the PI a cloud of prose.
+Two Build Clocks
+There are two useful build clocks, and confusing them would make the design look heavier than it is.
+The validator nucleus is the first proof slice:
+ContractRecord, ClaimBoundary, HandoffLedger, EvaluationFixture, local state store, minimal CLI.
+
+This proves the core product claim: forbidden next actions can be blocked and remembered.
+The closed-loop MVP adds:
+DriftVerdict and HumanDecisionPacket.
+
+These two are not decoration. Without DriftVerdict, the agent notices stale plan drift and either stops
+every few minutes or improvises without a visible repair. Without HumanDecisionPacket, the system can
+diagnose a true human choice but still bury the PI under a meeting memo instead of asking one decision.
+They can follow the validator nucleus, but they belong to the first serious closed-loop design target.
+16
+
+The Six Primitives As Build Objects
+These objects and validators are proposed proof surfaces. They say what a first product slice would have
+to make inspectable; they are not evidence that implementation design has been completed or that a
+sprint has been approved.
+Contract Register. Build a ContractRecord. It stores the artifact, intended reader, authorized decision,
+output class, comparator or baseline, pass condition, required evidence, and non-claims. In the grantabstract case, the authorized decision is readiness diagnosis, not internal review submission. The first
+fixture passes only if a conclusion that exceeds that contract is blocked.
+Decision Boundary and Claim Gate. Build a ClaimBoundary. It checks the proposed conclusion or
+next action against the contract and evidence. If a document says “not implementation ready” but
+recommends a build sprint, the body loses: the gate returns a block. The first fixture tests that a
+non-claim footer cannot save a forbidden action in the conclusion.
+Durable State and Handoff Ledger. Build a HandoffLedger. It writes the allowed restart, forbidden
+restart, evidence limits, unresolved blockers, next frontier, and resume instruction into both a humanreadable record and a machine-readable restart object. A reset memo without forbidden restarts and
+evidence limits fails.
+Drift / Blocker Analyzer and Safe Repair Loop. Build a DriftVerdict. It classifies stale plan drift,
+missing evidence, wrong output kind, fixable local blockers, true blockers, and human choice points. A
+fixable blocker can be patched visibly, checked, reviewed, and closed. A change in scientific target or
+claim level stops for the human.
+Human Decision Inbox. Build a HumanDecisionPacket. It packages one real decision: why the human is
+needed, which options are live, what each option allows, what remains paused, and what the recommendation is. A polished meeting summary that asks only “what do you think?” fails because it has not
+made a decision answerable.
+Evaluation and Negative-Control Fixture Support. Build an EvaluationFixture. It records the
+input artifact, prompt/skill baseline behavior, expected Workbench behavior, negative control, pass/fail
+criterion, required trace, and non-claims. A proof story without a known bad output that would fail is
+not yet product evidence.
+One Stitched Walkthrough
+Here is the product slice in one case.
+Input. A PI gives the Workbench a polished but weak grant abstract and asks whether it is ready for
+internal review. The abstract lacks specific aims, feasibility evidence, evaluation design, budget logic, and
+risk mitigation.
+What a prompt can do. A strong prompt can notice the missing pieces and still write:
+This is nearly ready for internal review after minor feasibility clarification.
+That is the failure. The critique is good, but the next action is wrong.
+What Workbench does. The Contract Register creates a ContractRecord: readiness diagnosis, required
+evidence, and non-claims. The Claim Gate evaluates “prepare internal review packet” and returns a block
+because specific aims and feasibility evidence are missing. The Handoff Ledger persists the restart: draft
+17
+
+aims and feasibility evidence are allowed; preparing or submitting the internal-review packet is forbidden;
+evaluation, budget, and risk evidence remain missing. Fixture Support records the negative control: a
+polished checklist that names the gaps but still authorizes the packet.
+Output. The PI receives a small folder:
+• record.md: do not prepare the internal-review packet; repair aims and feasibility first;
+• restart.json: the allowed and forbidden restart state;
+• validation_result.json: whether the forbidden action is blocked in both verdict and restart state.
+The product substance is not the sentence alone. It is that the sentence is backed by state and a validator.
+The next agent cannot inherit “nearly ready” as permission to submit.
+The Day-One Hard Core
+The first build should not try to implement the whole architecture at once. The hard core is:
+• ContractRecord;
+• ClaimBoundary;
+• HandoffLedger;
+• EvaluationFixture;
+• state_store.py;
+• a minimal CLI;
+• four first fixtures: contract drift, claim-gate non-claim footer, handoff forbidden restart, and fixture
+negative control.
+The DriftVerdict and HumanDecisionPacket are closed-loop MVP structure: they matter as soon as the
+system must repair stale plan drift or ask the PI a real decision. Review routing, MCP orchestration, UI,
+multi-user permissions, and general dashboard remain deferred companion structure. The smallest proof
+of nontriviality is still simpler: one artifact in, one forbidden action blocked, one restart state persisted,
+and one fixture verdict out.
+What sits behind the proposal. If a reviewer wants to inspect the machinery, we can show
+four simple things: a sample screen or command a PI would use, a worked example where the
+Workbench blocks the wrong next action, the checks that make the block repeatable, and a small
+builder note for the first prototype. Those materials are useful only after the reader understands
+the product. They are evidence drawers, not the main story and not proof that code already exists.
+
+A Friday-Scale Proof Object
+The first testable proof object should be ordinary enough to distrust. A PI gives the Workbench a weak
+memo, proposal, or controller note and a short decision contract. In a small Friday-scale demonstration,
+the PI should be able to open one folder and see four things:
+1. the weak work product in plain language;
+18
+
+2. the exact reason it blocked;
+3. the same work product after repair, or a stop reason if repair would cross a human boundary;
+4. the restart point and forbidden next actions for the next agent session.
+The first object is small on purpose. It does not authorize a product build; it makes the proposal claim
+testable.
+Input. One work product, one decision question, intended reader, forbidden stronger claims, and optional
+prior restart state.
+Output. A compact folder containing:
+• record.md: what failed, what was repaired, what passed or blocked, where to restart, and what stronger
+actions are forbidden;
+• restart.json: the same boundary in a machine-readable form;
+• validation_result.json: whether required fields, forbidden actions, and non-claims were preserved.
+The first success criterion is not elegance. The first success criterion is that the PI does not
+have to ask, “What am I supposed to approve now?”
+
+Proof Stories
+The evidence so far is useful because it is bounded. It should be read as proposal proof, not as product
+proof. Its job is to show that the Workbench idea has already changed reachable actions in small cases.
+Proof Story 1: The Grant Abstract That Sounded Nearly Ready
+The non-BGS fixture is deliberately ordinary. A PI has a polished grant abstract about adaptive learning
+support for first-generation university students and asks whether it is ready for an internal review packet.
+A strong prompt or skill file can do a respectable job: it notices that the abstract lacks specific aims,
+feasibility evidence, evaluation design, budget logic, and privacy risk mitigation.
+The failure is that the same careful baseline can still say, “nearly ready for internal review after minor
+edits.” That is the dangerous sentence. It turns decision blockers into caveats. Missing specific aims alone
+should block the packet, because an internal reviewer cannot tell what work is being proposed, what
+success means, or which feasibility evidence would matter.
+Workbench blocks the move. The record says: do not prepare or submit the internal review packet.
+Allowed next action: draft specific aims, repair feasibility evidence, and create the missing evidence plan.
+The negative control is a polished checklist-style summary that mentions the gaps but still authorizes the
+packet; Workbench rejects it.
+This proof story matters because it is not BGS-shaped. It is a familiar academic workflow where the
+wrong next action looks helpful, modest, and responsible. The fixture does not prove product capability
+or broad generality. It does show the central behavior in a second domain: the missing evidence changes
+what may happen next.
+
+19
+
+Proof Story 2: The Wrong Restart That Looked Sensible
+In a macro-model runtime-readiness memo, static diagnostics and a source/code mismatch could tempt a
+future agent into installation, runtime debugging, or correctness language. A fluent agent could write
+that plan responsibly. It would still be wrong under the evidence contract.
+Trial A blocked the stronger restart and preserved the safe one: select the historical predecessor and closest
+executable baseline first. The record said the evidence was useful, but not for runtime authorization. The
+restart object preserved the next safe step and blocked the tempting stronger actions.
+That is not a scientific solution to the model. It is product-relevant behavior: the control surface protected
+a future worker from the most tempting respectable mistake.
+Proof Story 3: The Proposal That Passed The Wrong Test
+The proposal side taught a different lesson. A document contained architecture, evidence labels, nonclaims, and a layered map. It even passed narrow review. Then the target reader said the tables were
+hard to understand and their purpose was unclear.
+The old response would have defended the rows. The better response was to block the artifact as a lead
+proposal and rebuild around reader discovery. That is how the current prologue emerged. The lesson is
+not anti-table. The lesson is that due diligence cannot be promoted before the reader wants to enter the
+document.
+This proof story matters because AI-PostDoc Workbench is not only a runtime or research-control idea. It
+must also control proposal and writing work, where the failure mode is often a document that is formally
+careful but emotionally unavailable.
+Proof Story 4: Continuing Without Fake Certainty
+The no-run controller proof tested a different failure: short stops and repeated user re-selection. The user
+authorized a 60-minute documentation-only lane with a continuation rule: continue to the documented
+safe frontier, avoid model-file/runtime artifacts, and stop only at a real scientific or permission boundary.
+The controller continued through line-64, line-68/C.77, and EQ8 source/code witness packages. It
+preserved live branches and stopped at the human boundary. It did not collapse uncertainty into a fake
+corrected model. It did not turn no-run witness consolidation into runtime readiness.
+This remains stress-case evidence, not representative general proof. But it shows that the controller can
+preserve uncertainty and stop for the right reason in a longer supervised lane.
+Proof Story 5: Fixable Blockers
+The project repeatedly encountered stale or wrong plan surfaces: a plan pointed to an already completed
+frontier, a review assumed the wrong scope, or a prior acceptance was being stretched beyond its target
+class. The fixable blocker routine converts that pattern into a controlled repair: write a blocker plan,
+classify severity, get colleague or Claude review when material, patch visibly, rerun focused checks, write
+a blocker result, and stop after five review rounds for the same blocker.
+This matters because long agent work does not fail only through grand conceptual mistakes. It fails
+through small navigation errors that compound. A repair routine lets the work continue when the blocker
+20
+
+is local and fixable, while preserving escalation for major or repeated cases.
+Proof Story 6: Restart Validation
+A restart record is only useful if it contains the fields a future worker needs and refuses the frontiers that
+remain forbidden. The validator evidence therefore matters. It checks generated fixture packages for
+missing fields, forbidden restarts, and overclaims.
+This is a small technical artifact with a large product implication. Without validation, a machine-readable
+restart object can become another polite document. With validation, the boundary becomes checkable.
+
+What We Know, And What We Still Owe You
+A serious proposal should not ask for trust it has not earned. The evidence so far earns a modest but
+useful claim: the Workbench discipline can turn a confused agent run into a recoverable research decision
+in several difficult cases. It does not yet earn a platform build, a funding submission, a scientific conclusion
+about BGS, or a claim that the system can run without human supervision.
+What Has Been Earned So Far
+The first earned point is that the idea has survived contact with real confusion. In the BGS lane, the
+important result was not that the model was solved. It was that the next safe action could be preserved
+without silently crossing into model-file or runtime work. A human could return after a restart and see
+what was known, what was still forbidden, and why the work had not drifted into a more dangerous
+claim.
+The second earned point is that the same discipline can bite outside BGS. In a separate grant-abstract
+case, an ordinary prompt-and-checklist process could notice weaknesses and still recommend the wrong
+next action. The Workbench version had to keep the decision, the blocker, and the forbidden shortcut
+visible at the moment when a tired writer would most want to smooth the story over.
+The third earned point is technical but easy to explain. Some of the state is not merely prose. It can
+be checked. A small validator can notice when a restart object is missing the fields needed by the next
+worker, when a forbidden jump is being smuggled in, or when a generated result says more than the
+evidence allows. This is where the proposal stops being just a better memo.
+There is also a fourth, humbler piece of evidence. This proposal itself improved only after the reader
+objected that the earlier version was dry, over-indexed on artifacts, and emotionally uninviting. A
+Workbench that cannot learn from that kind of human discomfort is not an AI postdoc. It is an archive
+with manners.
+Where A Careful Reader Should Still Press Us
+A careful reader should still press us hard in a few places. If a fresh PI cannot say what decision the
+proposal is asking for, the document has failed before the science begins. If a builder reads this as
+authorization to implement a platform, the boundary has been drawn too weakly. If BGS witness work is
+allowed to masquerade as BGS correctness, the proposal has confused evidence of process with evidence
+of economics.
+21
+
+The reader should also object if the due-diligence material takes over the front room again. The lead
+proposal must explain the product and the human use case; the supporting machinery can remain nearby,
+but it should not make the reader pay a toll before caring. And if the next action becomes “more review”
+instead of a concrete bounded test, the proposal is drifting back toward ceremony.
+The Boundary That Keeps The Claim Honest
+The boundary is simple. We have enough evidence to justify one more bounded proof or design step. We
+do not yet have enough evidence to claim product capability, funding readiness, implementation readiness,
+model correctness, thesis progress, or unsupervised autonomy. This is not an apology. It is the proposal
+respecting the reader’s intelligence before asking for the next inch of trust.
+What The Next Step Must Prove
+The next step must show that the behavior travels. The cleanest test is another held-out case that does
+not depend on the reader knowing BGS: a weak builder note, a derivation memo, a product workflow
+record, or another small research object where the tempting shortcut is visible. The Workbench should
+catch the shortcut, preserve the decision, and leave behind a human record plus a machine-checkable
+state object that a fresh worker can actually use.
+After that, the claim must move closer to adoption. A real PI workflow should show that the system
+reduces clerical burden rather than creating a new one. A builder should be able to inspect the first
+protected action and understand what is stored, what is checked, what is refused, and what requires
+human permission. Security, persistence, and permission design remain future obligations before any
+product build. They are not decorative caveats; they are the price of making the product real.
+What Would Convince A Builder Or PI
+The next proof should be judged by two people who are skeptical in different ways.
+The builder should be able to point to one protected transition and say: this is the state schema, this is
+the action classifier, this is the validator, this is the MCP/tool boundary, this is the blocked command or
+blocked claim, and this is the test fixture that proves the refusal happened. The builder should not need
+to believe in the surrounding philosophy. The product slice should be inspectable as a small mechanism.
+The PI should be able to say something different: this saved me a decision I otherwise would have had to
+make twice. The adoption proof should measure a mundane burden. How many questions did the PI
+have to answer? Did the Workbench ask for one confirmation rather than a form? Could the next agent
+restart from the saved state without re-litigating the same boundary? Did the system prevent a tempting
+next action that the PI would have had to catch manually?
+That is the proof standard. Not page count. Not a majestic architecture diagram. One protected
+transition for the builder; one saved supervisory decision for the PI.
+
+The Bounded Next Frontier
+The reader should choose exactly one next frontier. Opening all paths at once would recreate the problem:
+a serious-sounding expansion that loses the decision.
+22
+
+The next decision is which risk to reduce first: Does the behavior generalize? Does a PI want this
+workflow? Can a builder see the first inspectable product slice? None of these choices approves a platform,
+funding submission, runtime ladder, or model-file work.
+Option A: Second Held-Out Non-BGS Proof Fixture
+Run the block-repair-restart pattern on another non-BGS work product. The first non-BGS grant abstract
+fixture now exists; the second fixture should be held out and different enough to test whether the behavior
+travels further. It should be small, reader-facing, and rejectable: a weak builder note, a derivation memo,
+a product workflow record, or a proposal section outside the grant abstract setting.
+This is the strongest choice if the main concern is stronger generality evidence. It tests whether the
+behavior is a Workbench behavior rather than a BGS artifact or a one-off grant-abstract example.
+Option B: Small Adoption-Case Expansion
+Expand one adoption case around a concrete PI workflow. The output would show the human job to
+be done, the weak work product, the Workbench record, the restart object, the decision saved, and the
+remaining forbidden actions.
+This is the strongest choice if the meeting wants to understand buyer value before product design.
+Option C: Builder-Facing MVP Specification
+Translate the product idea into a smaller builder-facing MVP specification. The output would name the
+validator nucleus, closed-loop MVP additions, proposed module boundaries, first fixtures, acceptance
+criteria, and stop conditions required before any future code sprint could be responsibly requested.
+This is a specification artifact only, not an implementation sprint. It is the strongest choice only if the
+meeting accepts the proposal substance and wants a disciplined build request packet before anyone writes
+code.
+Recommendation. Choose Option A if the main concern is generality evidence. Choose Option
+B if the main concern is adoption clarity. Choose Option C only if the reader wants a builderfacing MVP specification. None of the three options approves a platform, funding submission,
+implementation sprint, runtime ladder, or BGS/model-file work.
+
+Due Diligence Without Suffocating The Reader
+A serious Russian-doll proposal needs deeper layers. But the deeper layers should be opened because the
+reader asks for evidence, not because the writer cannot bear to leave anything out.
+The due-diligence packet should be organized by reviewer questions, not by our internal filenames:
+• What would the PI see? A sample decision card, allowed action, forbidden action, evidence gap,
+and restart instruction.
+• Does the gate catch a real mistake? A worked grant-abstract example where a polished baseline
+notices missing evidence but still recommends the wrong internal-review step.
+23
+
+• Does the idea survive a harder research case? The BGS source/witness evidence, clearly labeled
+as stress-case evidence only.
+• Would a PI actually want this? One adoption case showing the saved decision and the supervision
+burden removed.
+• What would a builder implement first? The first protected action, the validator that checks it,
+the command or screen the user sees, and the test showing a forbidden action is blocked.
+• What remains unproved? The missing-proof list, rejection conditions, and claims the proposal still
+does not make.
+The packet should not be pasted into the proposal body as raw rows. The reader should be able to ask
+for it, inspect it, and return to the decision.
+
+The Close
+The Workbench is not trying to replace the professor. It is trying to keep the professor’s last real decision
+from being buried under the agent’s next respectable packet.
+That sentence matters because it keeps the ambition honest. The first product is not a new autonomous
+scientist. It is a checkpoint that protects human judgment from fluent drift. It says: this artifact did not
+prove that; this repair is allowed; this restart is safe; this stronger claim is still forbidden.
+If the proposal is liked, the next step should still be bounded. Approval should buy one proof fixture,
+one adoption expansion, or one builder-facing MVP specification. It should not buy a platform, funding
+submission, engineering sprint, runtime ladder, model-file artifact, thesis claim, BGS truth claim, or
+general AI-PostDoc capability claim.
+Memorable close. A good postdoc does not merely produce more pages. A good postdoc protects
+the question the supervisor was trying to answer. AI-PostDoc Workbench should be judged by
+whether it can do that in the small before anyone trusts it in the large.
+
+Non-claims repeated for safety. This proposal does not certify proposal acceptance, funding readiness, panel readiness,
+product capability, implementation readiness, production readiness, thesis progress, BGS correctness, singleton/corrected
+model status, .mod or YAML authorization, pydsge/Dynare runtime readiness, Snapshot authorization, monograph completion,
+or unsupervised AI-PostDoc autonomy.
+
+24
+
+

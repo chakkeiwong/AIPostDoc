@@ -1,0 +1,640 @@
+--- v11/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v12/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -8210,16 +8210,16 @@
+ authors of the source paper.}
+ 
+ \BGSORIGINALPYDSGESTART
+-\chapter{pydsge Bugs, Runtime Issues, And Their Mathematical Causes}
++\chapter{Problems In The pydsge Reconstruction And Their Remedies}
+ \label{ch:reader-pydsge-issues}
+ 
+-\wherebox{The preceding derivations specify the equations and economic
+-quantities that the software should evaluate. This chapter distinguishes
+-compatibility failures, runtime symptoms, posterior geometry, and genuine
+-model-design choices. The
+-paper-and-appendix problems themselves are collected immediately before this
+-chapter in Chapter~\ref{ch:reader-paper-mathematical-issues}.}
+-\chaptermark{pydsge Issues and Mathematical Causes}
++\wherebox{The local reconstruction encountered identifiable compatibility
++failures, differences in posterior accounting, unstable curvature calculations
++and lower-bound paths that failed the tested selector. Some compatibility
++repairs are already implemented. Other findings require a changed model or a
++new validation run. This chapter states the failure, the affected calculation
++and the remedy without treating them all as bugs in the upstream pydsge library.}
++\chaptermark{pydsge Reconstruction: Problems And Remedies}
+ 
+ \section{From Software Symptoms To Their Mathematical Causes}
+ 
+@@ -8252,179 +8252,162 @@
+ changing the final numerical routine first can conceal the real failure.}
+ \end{center}
+ 
+-These distinctions suggest five diagnostic questions. Can the
+-historical environment read the files? Do the files encode the intended
+-equations and measurement map? Do two implementations evaluate the same
+-likelihood? Does the posterior surface contain a peak that the data can
+-locate, or a ridge of observationally similar explanations? Does the computed
+-counterfactual satisfy the lower-bound inequalities? These questions separate
+-an obsolete software interface, an incorrectly specified model, weak
+-identification, and a path that violates its own lower-bound conditions.
+-Calling all four ``bugs'' would obscure their different causes and remedies.
+-
+-For example, a failure involving \(\lambda_{CBL}\) is not just a numerical
+-annoyance. It is tied to the bank incentive constraint, the liquidity shadow
+-value, the zero-steady-state liquidity stock, and the distinction between the
+-paper's statement that liquidity has no effect when the coefficient is zero
+-and the code's actual term \((\lambda_{CBL}+\nu_{CBL})L^q_t\). A failure in
+-the posterior kernel is not automatically a failure in the likelihood. It may
+-come from prior normalization, the parameter transformation, or the
+-recalculation of derived parameters.
+-
+-\section{Local Reconstruction Boundary}
+-
+-The pydsge work in this project is a local reconstruction and compatibility
+-exercise, not an upstream source-code patch. The installed
+-historical libraries used by the author-output replay live outside the
+-repository. The retained evidence in this repository consists of working
+-copies of model files, data, and mode files, together with small compatibility
+-shims, diagnostic outputs, and reader-facing reports.
+-
+-This distinction matters scientifically. If the source YAML, source data, or
+-installed pydsge library had been edited, then later agreement could be an
+-agreement with our edited files rather than the BGS source files. The
+-project therefore kept the repair surface local. The boundary has four parts.
+-
+-\begin{enumerate}
+-\item The author model files and public output files were copied into the
+-project for inspection and replay. This made the source files inspectable
+-without editing the original YAML, original data, or original public output
+-objects.
+-\item The historical pydsge runtime was treated as an old software environment
+-that needed compatibility help. Small in-process shims can make older Python
+-objects load, but that is not the same thing as repairing pydsge upstream or
+-changing the model's mathematics.
+-\item Candidate model files were handled as working copies. A working copy can
+-represent the restricted same-surface candidate, an earlier mechanics
+-candidate, or an author-output replay path. None of those copies is, by
+-itself, a unique corrected BGS model.
+-\item The Dynare bridge files are translations created for this reconstruction.
+-They are useful because they test the same mathematical surface in a different
+-software language. They should not be read as files supplied by the original
+-paper.
+-\end{enumerate}
+-
+-Thus the phrase ``pydsge repair'' in this monograph means a repair of the
+-local reconstruction path: make the historical BGS files load, make the
+-candidate surface explicit, account for likelihood and prior components, and
+-compare the same surface against Dynare. It does not mean a general release of
+-a patched pydsge library.
+-
+-\section{How The pydsge Files Represent The Model}
+-
+-The pydsge YAML file is a compact model language. Its blocks have distinct
+-mathematical roles: one stores equilibrium equations, one calculates
+-steady-state constants, one maps unconstrained numerical coordinates into
+-admissible structural parameters, one defines priors, one maps model variables
+-into observed series, and one stores results from earlier runs. Successful
+-parsing shows only that the file satisfies the software's syntax; it does not
+-show that these blocks jointly represent the intended economy.
+-\begin{enumerate}
+-\item The model-equation block stores equilibrium restrictions. In BGS these
+-come from Appendix C plus additional helper definitions after the printed
+-appendix. If this block is incomplete, a residual or likelihood test is
+-testing the wrong model.
+-\item The calibration and steady-state formulas define constants such as
+-\(R^K\), \(R^B\), \(Q^B\), \(N/Y\), \(\Omega\), \(\nu_K\), \(\nu_B\),
+-\(\nu_N\), and \(\mu\). If these formulas are inconsistent with the
+-derivation, the linear coefficients no longer correspond to the intended
+-steady state.
+-\item The parameter transforms and bounds map sampler coordinates into
+-structural parameters. If this map puts the mode near an artificial boundary,
+-the Hessian or covariance can look singular even when the economic equation is
+-not obviously wrong.
+-\item The prior definitions add the prior-density contribution to the
+-posterior kernel. Two programs can agree on the likelihood and still differ in
+-the posterior objective if the prior normalization or support is handled
+-differently.
+-\item The observable definitions map model states and helper variables into
+-data series. A pydsge--Dynare disagreement can therefore come from a data
+-column, date window, or transformation, not from the structural equations.
+-\item The stored result dictionary contains public author posterior and
+-counterfactual objects. Replaying those stored objects is useful evidence, but
+-it is not the same as independently estimating the model.
+-\end{enumerate}
+-
+-Before changing a command, identify which calculation it is testing. A parser error is different from a
+-mode/covariance error. A likelihood difference is different from a posterior
+-difference. A counterfactual replay from stored author draws is different from
+-an independent posterior simulation.
+-
+-\section{Compatibility Issues Are Not Model Equations}
++The concrete findings and next changes are summarized here; their causes and
++checks follow in the same order.
++\begin{center}
++\small
++\begin{tabular}{p{.25\linewidth}p{.40\linewidth}p{.25\linewidth}}
++\toprule
++Observed problem & Required change or diagnostic & Present status \\
++\midrule
++Historical imports and symbol assumptions fail & Restore missing helper
++interfaces and date attributes in the local loader. & In-process shims enabled
++the recorded author-output replay. \\
++Posterior objectives disagree & Compare log likelihood, individual log priors
++and coordinate Jacobians separately. & Prior accounting explains most of one
++matched-point gap; full function agreement is unproved. \\
++Derived constants may stay fixed as parameters move & Recompute every dependent
++steady-state coefficient before evaluating the model. & Required for a complete
++bridge; region-wide validation remains incomplete. \\
++Covariance is not positive definite & Check the objective sign, stationary
++point, derivatives, coordinates and weak directions. & A finite local proposal
++is not an identified or converged posterior. \\
++Liquidity survives a zero direct coefficient & Specify and remove all economic
++liquidity channels for a zero-effect experiment. & Single-coefficient tests do
++not establish zero effect. \\
++A finite OBC path has failure flag 1 & Reject it as an exact solution; inspect
++regime margins and continuation. & Tested failures remain; wider search did
++not resolve them. \\
++\bottomrule
++\end{tabular}
++\end{center}
++
++These remedies differ because they change different calculations. A loader
++repair should preserve the equations; a prior correction changes a density;
++a liquidity intervention changes the economy; and an invalid lower-bound path
++requires a solution that satisfies its inequalities. The first task is to keep
++the identity of the calculation clear enough that a successful rerun answers
++the original question.
++
++\section{Which Files Were Repaired Locally}
++
++The recorded work modified local compatibility code and candidate working
++copies. It did not release a patched upstream pydsge library. Copies of the
++author YAML, data, mode files and public outputs preserve the source evidence;
++the historical installed libraries remain outside the repository. Dynare
++bridge files were written for this reconstruction and are not author-supplied
++models.
++
++This distinction determines what a repair demonstrates. Loading the public
++result dictionary makes stored author draws available. Replaying those draws
++tests the public output calculation. Changing a YAML equilibrium equation
++creates a new candidate, whose likelihood and posterior must be evaluated
++again. A stored author counterfactual cannot serve as validation of that changed
++equation. In particular, the manuscript corrections in
++Chapter~\ref{ch:reader-paper-mathematical-issues} do not turn the historical
++runs into runs of a single corrected BGS model.
++
++\section{Locate The Fault In The Model Or The Runtime}
++
++The YAML and the surrounding runtime perform several different calculations.
++The equilibrium block defines restrictions on states and choices. Calibration
++and the \code{parafunc} formulas produce derived steady-state quantities such
++as $R^K$, $R^B$, $Q^B$, $N/Y$, $\Omega$, $\nu_K$, $\nu_B$, $\nu_N$ and
++$\mu$. Priors and parameter bounds specify admissible values and their prior
++density. The observation block maps model variables into the actual data
++series. Numerical transforms, solver settings and stored posterior or
++counterfactual dictionaries are also part of the estimation and replay path;
++they are not all equilibrium equations or fields of the YAML itself.
++
++The location of a failure identifies the first change to consider. A wrong
++asset quantity belongs in an equilibrium row; a stale leverage ratio belongs
++in the derived-parameter evaluation; a rate expressed in the wrong units belongs
++in the observation map; and a missing historical import belongs in the loader.
++If two likelihoods disagree, first align the candidate equations, observable
++order, data window, state initialization and regime path. Altering a sampler
++cannot repair an input mismatch in those calculations.
++
++The public data also require an explicit parser: the inspected author-style
++CSV is semicolon-delimited and contains mixed date strings, while some local
++copies are comma-normalized. Loading the intended columns, dates and numerical
++values is the check; a table with the expected dimensions alone is insufficient.
++This is a reproducibility requirement, not an allegation that the economic
++model is wrong because its CSV format is old.
++
++\section{Historical Compatibility Failures And The Local Repairs}
+ % BGS-VISUAL-P072 (D079)
+ \BGSVisualPlacement{P072}
+ 
+-Some early pydsge failures were historical-runtime issues. The public BGS path
+-depends on an older pydsge ecosystem, including historical expectations about
+-Python packages, symbolic objects, and helper libraries. The author-output
+-replay used the historical Python 3.8 pydsge environment and in-process
+-compatibility shims to load the public author metadata and stored result
+-dictionary. That class of repair is a runtime bridge, not a mathematical
+-correction.
+-
+-The remedy follows the cause. If an old serialized object uses a
+-retired Python interface, a compatibility shim should recover the old meaning
+-without changing an equilibrium row. If the deposit return has the wrong sign
+-or date, no import shim can repair the economics. The first failure asks
+-whether we can reach the instrument; the second asks whether the instrument
+-measures the intended object.
+-
+-The clean way to state the result is:
+-\[
+-\hbox{historical author files}
+-\quad\hbox{can be loaded and replayed under a compatible local runtime}.
+-\]
+-It is not:
+-\[
+-\hbox{the BGS equations have been independently rederived and re-estimated}.
+-\]
+-The first statement supports the stored author-output replay. The second would require an independent calculation beginning from the
+-model, data, and posterior, whose draws reproduce the paper's reported
+-counterfactuals.
+-
+-\section{Mathematical Issues That Appeared As pydsge Bugs}
+-
+-The deeper failures were not merely software compatibility problems. They were
+-places where the executable object touched a live mathematical ambiguity. The
+-most important cases are:
+-
+-In each case the software symptom points back to a mathematical question. The
+-order below follows those questions rather than the chronology of debugging.
++The Python 3.8 replay environment encountered concrete interface mismatches.
++The D38 setup record and the D140 author-output replay script document four
++in-process repairs:
+ \begin{enumerate}
+-\item The active liquidity coefficient is hard to estimate because it is not an
+-isolated measurement coefficient. It enters the incentive-relaxation term
+-together with the liquidity shadow value:
+-\[
+-(\lambda_{CBL}+\nu_{CBL})L^q_t .
+-\]
+-Thus setting \(\lambda_{CBL}=0\) does not automatically remove every liquidity
+-channel from the model.
+-\item Near-boundary posterior geometry can appear as a failed Hessian or a
+-non-positive covariance matrix. The mathematical object is the transformed
+-parameter support around persistence, leverage, or liquidity dimensions. Such
+-a failure may indicate weak identification or a support problem rather than a
+-rejected economic mechanism.
+-\item A pydsge--Dynare posterior-objective gap is not automatically a
+-likelihood gap. The posterior objective contains both likelihood and prior
+-terms. In the restricted same-surface comparison, the likelihoods were close,
+-while most of the remaining objective difference came from prior accounting.
+-\item Derived-parameter recomputation is a model-surface issue, not a cosmetic
+-coding issue. pydsge can recompute quantities such as steady-state ratios when
+-parameters move. If Dynare treats the corresponding constants as fixed, the
+-two programs are no longer evaluating the same candidate model away from the
+-initial point.
+-\item Stored counterfactual replay is evidence about the author's public
+-output path. It shows whether the reported headline paths can be reproduced
+-from stored draws and policy masks. It does not prove that an independent
+-posterior estimation has reproduced those stored draws.
++\item Historical grgrlib decorators requested Numba disk caching during an
++import path where that setup failed. The local wrapper removed the
++\code{cache} argument from the affected decorator calls. This changes caching
++behavior; it supplies no evidence of a performance improvement.
++\item pydsge imported \code{grgrlib.core}, while the installed historical
++helpers were exposed through \code{grgrlib.generic}. The shim supplied a
++module alias containing \code{map2arr} and \code{timeprint}.
++\item emcwrap expected \code{grgrlib.njitted.mvn\_logpdf}, which that grgrlib
++version lacked. When absent, the shim supplied a wrapper around SciPy's
++multivariate-normal log density, with the same value, mean and covariance
++arguments.
++\item pydsge's \code{TSymbol} assumed that SymPy's assumption dictionary
++already contained \code{date} and \code{exp\_date} during early hashing. The
++local properties first read the available assumption values and use zero only
++when neither stored representation supplies a date.
+ \end{enumerate}
+ 
+-Each item points back to a derivation chapter. Liquidity points to the bank
+-balance-sheet and incentive-constraint equations. Posterior geometry points to
+-parameter support and steady-state admissibility. The objective gap points to
+-the posterior decomposition. Counterfactual replay points to the distinction
+-between model equations, estimated states, shocks, and simulated policy
+-experiments.
++These changes belong in the local loader, before importing or reconstructing
++the historical objects. They do not require changes to the bank equations.
++The recorded result is that the author files loaded and the stored-output
++replay ran. That establishes that these shims were usable on that path, not
++that every historical interface is generally interchangeable.
++
++A new runtime should check the repair at the interface it changes: import the
++two helper names, compare the replacement normal log density at a fixed
++positive-definite covariance, and confirm that lagged, current and expected
++symbols retain distinct dates after loading. A date fallback that collapsed
++those symbols would alter the equations despite a successful import. The
++existing records support the local replay; they are not an upstream regression
++suite or independent posterior estimation.
++
++\section{A Posterior Difference Is Not Yet A Likelihood Bug}
++\label{sec:repair-posterior-accounting}
++
++The restricted B16 pydsge--Dynare comparison initially presents two different
++posterior-objective values. The required first repair is to the comparison:
++express both objectives in the same sign convention and separate their parts.
++Let $\vartheta$ be the structural parameter vector, $y$ the observed sample,
++$\ell$ the log likelihood and $\pi$ the log prior. In structural coordinates,
++\[
++\mathcal K(\vartheta)=\ell(y\mid\vartheta)+\pi(\vartheta).
++\]
++A minimizer may report $-\mathcal K$ instead. Comparing that value directly with
++$\mathcal K$ produces a sign disagreement without a different likelihood.
++
++For the historical D139A matched point, reconciled in D275, the differences
++(pydsge minus Dynare) were
++\[
++\Delta\mathcal K=1.8231292,\qquad
++\Delta\ell=0.0534862,\qquad
++\Delta\pi=1.7696430.
++\]
++The prior component accounts for most of this gap. The remaining likelihood
++difference is nonzero. These results use a restricted 45-parameter candidate,
++186 loaded observations and 11 observables; they do not evaluate the complete
++set of source-derived corrections in Chapter~\ref{ch:reader-paper-mathematical-issues}.
++
++The next correction, if the objective functions are meant to agree, is to
++match the prior for each parameter: support, distribution, hyperparameter
++convention, truncation constant and density coordinate. Compare those terms
++before changing a filter. A constant difference in normalization changes the
++reported kernel but not relative posterior weights on a fixed support; a
++parameter-dependent difference changes the posterior. Values at nearby
++parameter points distinguish these cases. The matched-point accounting is
++completed; equality of the likelihood and posterior functions over a parameter
++region has not been established.
+ 
+ \section{Why Setting One Liquidity Coefficient To Zero Does Not Remove Liquidity}
+ % BGS-VISUAL-P073 (D080)
+@@ -8445,17 +8428,22 @@
+ \[
+ (\lambda_{CBL}+\nu_{CBL})L^q_t .
+ \]
+-The current positive-liquidity anchor used in the reconstruction had
++Here $\lambda_{CBL}$ and $\nu_{CBL}$ are the direct coefficient and shadow
++value denoted by $\lambda_L$ and $\nu_L$ in the preceding chapter.
++The recorded positive-liquidity anchor used in the reconstruction had
+ \[
+ \lambda_{CBL}=0.149,\qquad
+ \nu_{CBL}=0.74106106027890639,
+ \]
+-so the contemporaneous coefficient was approximately
++so, at that anchor, the contemporaneous coefficient was approximately
+ \[
+ \lambda_{CBL}+\nu_{CBL}\simeq0.8901.
+ \]
+ There is also a lagged retained-earnings channel through the old-bank net-worth
+-law. Therefore simply setting \(\lambda_{CBL}=0\) creates a code-surface
++law. At fixed derived shadow value, setting the direct coefficient to zero
++would leave $0.7411$ multiplying current liquidity. If the shadow value is
++recomputed, that particular number changes, but it need not become zero.
++Therefore simply setting \(\lambda_{CBL}=0\) creates a code-surface
+ sensitivity test, not the paper's literal no-liquidity-effect experiment.
+ 
+ The reconstruction therefore separated three interpretations.
+@@ -8474,80 +8462,192 @@
+ before it can become the basis for a strong empirical claim.
+ \end{enumerate}
+ 
+-The mathematical lesson is that ``liquidity coefficient equals zero'' is not
+-the same statement as ``liquidity has no effect'' unless all liquidity
+-channels in the bank equations have been named. The computational lesson is
+-that active \(\lambda_{CBL}\) should remain an unresolved model-design and
+-posterior-support boundary until a source-backed zero-effect candidate and a
+-positive-liquidity candidate both pass comparable computational tests.  Once
+-those candidates are stated, the next question is whether the data locate their
+-parameters or whether transforms, priors, and local curvature make many nearby
+-liquidity and shock combinations observationally similar.
+-
+-\section{Prior, Transform, And Covariance Issues}
++For the literal experiment ``no liquidity intervention,'' set the liquidity
++stock and its innovations to zero and make its observation treatment explicit.
++For the different experiment ``liquidity varies but has no economic effect,''
++remove all of its contributions to the balance sheet, incentive constraint,
++continuation value and retained earnings consistently; specify how its state
++and observed series remain in the model. A derivative check should then give
++zero responses of bank capacity and net worth to current and lagged liquidity,
++holding other inputs fixed. A zero coefficient alone does not perform this check.
++
++Before either intervention is used quantitatively, the C.38/YAML shadow-value
++difference in Section~\ref{sec:repair-liquidity-laws} must be reconciled and
++the derived coefficients recomputed. These are proposed model changes. The
++historical single-coefficient sensitivities and the anchor above do not
++establish that a complete zero-effect candidate has been implemented and
++validated.
++
++\section{Transforms, Derived Parameters And Failed Covariances}
+ % BGS-VISUAL-P074 (D081)
+ \BGSVisualPlacement{P074}
+ 
+-The liquidity branch has produced candidate parameters whose empirical content
+-must be assessed, not merely switched in code.  Several attempts to do so
+-returned ``no usable mode'' or ``non-positive covariance.'' Those phrases are
+-symptoms. The mathematical object is the local posterior geometry:
+-\[
+-\log p(\theta\mid y)
+-=\log L(y\mid\theta,\mathcal M)+\log p(\theta)+\hbox{constant}.
+-\]
+-A sharp isolated peak locates a parameter vector; a
+-long flat valley allows many combinations to explain the data almost equally
+-well. A covariance routine asked to summarize the valley by one local
+-ellipsoid can become unstable. Adding a small diagonal term may make the
+-ellipsoid computable, but it does not turn the valley into an identified peak.
+-The scientific question is which combinations the data distinguish, not only
+-whether a matrix square root exists.
+-
+-The covariance near the mode is a local curvature object. It can fail because
+-the likelihood is ill-behaved, because the prior puts mass near a boundary,
+-because a parameter transform distorts the local geometry, or because a
+-derived parameter is not recomputed consistently when \(\theta\) changes.
+-
+-One important class of failures involved the covariance matrix used by Dynare
+-near a candidate mode. The problematic directions were associated with
+-government-spending persistence and liquidity. The reconstruction also
+-identified a likely mismatch between pydsge's dynamic \code{parafunc}
+-semantics and a Dynare bridge that treated some derived quantities as fixed.
+-That is not a minor software detail. A derived steady-state ratio can enter
+-many linear coefficients. If it is recomputed in pydsge but not in Dynare, the
+-two programs are no longer evaluating the same surface as parameters move.
+-
+-That decomposition determines the order of a defensible rerun.  Before asking
+-a long sampler to explore the geometry, the candidate, data window, observable
+-map, parameter transform, likelihood, and prior contribution must agree at one
+-declared point.  Otherwise the sampler would spend more time exploring a
+-surface whose identity is still unsettled.
++Some local attempts returned ``no usable mode'' or ``non-positive covariance.''
++Those are observed failures of a numerical calculation. They do not identify
++the cause. Three checks separate an incorrect density or stale model from a
++posterior that the data locate poorly.
++
++\subsection{Carry the density through a parameter transformation}
++
++Suppose the sampler uses unconstrained coordinates $z$, with a differentiable,
++one-to-one map $\vartheta=T(z)$ and nonsingular Jacobian
++$J=\partial T/\partial z'$. If the prior and likelihood define a density on
++$\vartheta$, the sampler's log density must be
++\begin{equation}
++f_z(z)=\ell(y\mid T(z))+\pi(T(z))+\log|\det J(z)|.
++\label{eq:repair-density-transform}
++\end{equation}
++Omitting the last term samples a different distribution. Conversely, a prior
++defined directly on $z$ must not receive this Jacobian a second time. Numerical
++optimization of the structural-coordinate mode can also compose its scalar
++objective with $T$ without changing its target to a density on $z$. The code
++must state which of these operations it performs.
++
++For example, a persistence $\rho=(1+e^{-z})^{-1}$ has derivative
++$\rho(1-\rho)$. A uniform prior on $0<\rho<1$ contributes
++$\log[\rho(1-\rho)]$ to the density in $z$, even though its log density in
++$\rho$ is constant. That check exposes a missing or duplicated Jacobian. It is
++a proposed diagnostic for the selected bridge, not evidence that every pydsge
++sampler omitted it.
++
++\subsection{Recompute the steady state whenever primitive parameters move}
++
++The local comparison identified a possible mismatch between pydsge's dynamic
++\code{parafunc} evaluation and a Dynare bridge that freezes some derived
++constants. A stored coefficient can agree at the initial parameter vector and
++still be wrong everywhere around it. For example, if leverage is
++$\phi(\vartheta)=\eta(\vartheta)/[\lambda-\nu_k(\vartheta)]$, both
++$\eta$ and $\nu_k$ must be recomputed before $\phi$ is used.
++
++The concrete remedy is to evaluate derived steady-state formulas after the
++parameter transform and before forming each model or observation matrix.
++Compare the derived quantities and likelihoods at the common point and at
++admissible perturbations in each affected primitive parameter. A missing
++response in one program identifies a stale coefficient. The existing
++one-point comparison cannot pass this check, and the current evidence does
++not certify a region-wide corrected bridge. Thus the suspected recomputation
++mismatch remains a targeted implementation question rather than a proven
++upstream defect.
++
++\subsection{Distinguish incorrect curvature from weak identification}
++
++Let $f$ be the log posterior in the declared coordinates. At an interior
++stationary point that is a strict local maximum with nonsingular curvature,
++the precision $P=-\nabla^2 f$ is positive definite and its inverse supplies a
++local Gaussian covariance approximation. A wrong objective sign, a nonstationary
++candidate, inaccurate differences, an active parameter boundary or a flat
++direction can each invalidate that construction. The problematic local
++directions included government-spending persistence and liquidity; this
++observation alone does not select one cause.
++
++First check the objective sign and gradient, then recompute derivatives with
++consistent parameter updates and more than one differencing scale. Check
++admissibility and inspect the eigenvectors associated with small or negative
++eigenvalues. If the curvature changes materially with differencing scale,
++the numerical derivative needs repair. If stable profiles remain nearly flat,
++the data and priors leave that parameter combination weakly determined; a
++longer run or a forced Cholesky factor is not a mathematical cure.
++
++Coordinate changes also affect curvature. For a structural log density
++$f_\vartheta$, let $g(z)=\log|\det J(z)|$. The full chain rule is
++\begin{equation}
++\nabla_z^2 f_z
++=J'\nabla_\vartheta^2 f_\vartheta J
++ +\sum_i (\partial_{\vartheta_i}f_\vartheta)\nabla_z^2 T_i
++ +\nabla_z^2 g.
++\label{eq:repair-hessian-transform}
++\end{equation}
++At a stationary point of $f_\vartheta$ the middle term vanishes, but the
++log-Jacobian curvature generally remains, and the point need not be a mode of
++$f_z$. A proposal covariance instead obeys the local approximation
++$\Sigma_\vartheta\simeq J\Sigma_zJ'$. Confusing that approximation with an
++exact density-Hessian transformation can manufacture a covariance discrepancy.
++
++If a positive-definite proposal is needed for exploration, a documented ridge
++or eigenvalue floor can supply one. That adjustment changes the proposal, not
++the underlying posterior, provided the acceptance calculation still uses the
++original target correctly. Flooring the innovation covariance \emph{inside the
++likelihood} is different: where active, it changes the evaluated likelihood
++and must be reported as such. Neither operation establishes identification.
++Existing finite proposal and short-chain results remain diagnostics; a stable
++variant posterior and its uncertainty require further evidence.
++
++\section{A Finite Counterfactual Can Still Fail The Lower-Bound Conditions}
++\label{sec:repair-obc-path}
++
++The concrete failure in the restricted B16 mask diagnostics was pydsge OBC
++flag 1: the exact search found no accepted spell pair $(l,k)$ and returned a
++finite fallback approximation. Flag 2 denotes a different failure, exhaustion
++of the fallback return-crossing search at $k_{max}$. Clearing a flag or plotting
++a finite path would not solve the economic restriction.
++
++For a generic convention assigning equality to the slack regime, let $i_t^*$
++be the notional rate and $\underline i$ the lower bound. An exact path obeys
++\[
++\begin{array}{ll}
++\text{binding:}& i_t=\underline i,\quad i_t^*<\underline i,\\
++\text{slack:}& i_t=i_t^*,\quad i_t^*\geq\underline i.
++\end{array}
++\]
++The historical selector allows equality also in its contemporaneous binding
++test. Reproducing it requires retaining that tie convention and testing every
++active selector inequality, including its exit and terminal-continuation
++conditions. Replacing it by the generic strict rule would be a changed test.
++
++The earlier event analysis found 74 exported events whose proposed exit
++violated the active family-4 margin; none had an accepted spell pair in the
++scanned grid. A wider search up to $(6,64)$ still left sixteen official masked
++rows flagged. The largest all-state difference between the compared forced
++paths was $645.7162$. These are specific failures of the tested approximation
++and exact-search comparison, not evidence that no exact solution can exist
++under any horizon or complete model.
++
++The remedy is to retain failure flags, export the state and shock vector,
++reproduce the first violated margin, and solve a candidate path that satisfies
++all active inequalities and continuation conditions. Horizon extensions must
++be checked for both admissibility and path stability. The existing wider search
++did not repair these cases. An exact replacement for the flagged restricted
++paths remains unresolved; it cannot be claimed by increasing the horizon alone.
++
++These diagnostics are distinct from D140's replay of 2,000 author draws. That
++replay had zero flags for the baseline and final all-LSAP path, and eight
++flags for an intermediate path. It reconstructs stored author output and does
++not validate a newly corrected model or independently estimated posterior.
++The returned $(l,k)$ are solver spell indices, not a posterior expected duration
++of the lower-bound episode.
+ 
+ \section{A Reliable Order For Repeating The pydsge Analysis}
+ % BGS-VISUAL-P075 (D082)
+ \BGSVisualPlacement{P075}
+ 
+-A student repeating the pydsge analysis should therefore not begin with a long
+-posterior run. A mode-point likelihood evaluation is cheap and can reveal a
+-wrong data window, observable map, parameter ordering, or prior decomposition
+-before thousands of sampler steps reproduce the same mistake at greater
+-expense. The reliable order is:
++The smallest useful rerun compares calculations whose inputs are already
++matched. The following order localizes a discrepancy before a long sampler
++propagates it:
+ \begin{enumerate}
+-\item Load the working-copy YAML, data, and mode files for the target
+-candidate, leaving the original source witness unchanged.
+-\item Confirm the observable list and data window.
+-\item Evaluate the likelihood and prior at the declared mode point.
+-\item Decompose the posterior objective into likelihood and prior components.
+-\item Only then ask whether the sampler, proposal covariance, or transformed
+-parameter representation is meaningful.
++\item Load the declared working-copy YAML, data and parameter point under the
++recorded compatibility setup. Verify data values, dates and observable order.
++\item Confirm the equation version, shock units, measurement map, state
++initialization and regime convention. Record any departure from the source.
++\item At the common point, compare derived steady-state quantities, log
++likelihood, each log prior and any density Jacobian under one objective sign.
++\item Repeat those comparisons at admissible parameter perturbations. This
++checks changing derived coefficients and density terms that a one-point match
++cannot reveal.
++\item Check gradients, curvature, support and any covariance regularization.
++Decide whether a discrepancy needs a code correction or exposes weakly
++determined parameter combinations.
++\item For each claimed exact counterfactual, check the regime inequalities,
++flags and terminal continuation on the actual simulated path.
++\item Only after those comparisons pass should a posterior run be used to
++assess convergence and uncertainty in the economic outcomes. Replaying stored
++author draws remains a separate calculation.
+ \end{enumerate}
+-This order prevents the most common false conclusion: treating a sampler
+-failure as evidence against a model equation, or treating a successful short
+-chain as a posterior convergence claim.  It also identifies which checks must
+-be cheap enough to repeat while a mismatch is being localized.  The recorded
+-timings can answer that budgeting question, although their heterogeneous
+-targets cannot rank the two software systems.
++
++This is the work still needed for a new corrected candidate. The local loader
++repairs and matched-point objective decomposition are already evidenced; the
++source/YAML liquidity reconciliation, full parameter-region bridge validation,
++variant posteriors and exact replacements for the flagged paths are not.
++The historical timings below help budget those tasks.
+ 
+ \section{Runtime Timing Evidence And Software Stack}
+ 

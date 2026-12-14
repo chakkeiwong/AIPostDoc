@@ -1,0 +1,297 @@
+Technical Verification Record                                                                        438
+
+absolute residuals about
+                           3.76 × 10−5 ,      4.08 × 10−5 ,     2.06 × 10−5 .
+Dynare did return a −11 process code after printing the objective values. That is a reproducibility
+warning and should be documented, but it is not a likelihood-object failure in this diagnostic: the
+objective and prior numbers needed for the comparison were available and agree with pydsge to
+numerical tolerance. At that stage, the two programs could evaluate the same numerical likelihood
+at the tested zero-shock, short nonzero-shock and longer nonzero-shock inputs. The later generator
+audit invalidated their interpretation as known-truth recovery tests. Agreement between programs
+survives as a narrower result because it compares identical inputs, even when the generating
+parameter was misidentified.
+     There is one further nuance. The longer-sample local gap is larger in total log units, but this is
+partly because the sample is longer. Normalized by the number of observations, the mean local
+posterior gap is about 0.196 log units per observation in the shorter D177 samples and about 0.160
+log units per observation in the longer D178 samples. That ratio is about 0.82. So the longer-sample
+result should not be read as an explosive deterioration. Under the subsequently rejected generating
+definition it records persistent local objective differences, without a recovery interpretation: even
+when the two software implementations agree on the likelihood object, the finite generated samples
+still have nearby parameter moves that improve the local objective. The recurring local-search
+movement is also economically interpretable enough to deserve a proper recovery protocol: the
+local search tends to reduce selected shock standard deviations, raise the policy inflation-response
+coefficient, and adjust the inflation-mean and trend terms. Those movements are diagnostic, not a
+posterior estimate.
+     The shock labels in these early runs need care. The generator was instructed to use a nominal
+amplitude factor of 0.1, but its unrepaired name lookup fell back to unit shock scales. The generated
+shocks therefore did not equal 0.1 times the estimated B16 standard deviations. The nominal
+0.25-scale attempts in the short-sample ladder crashed before producing usable result records. The
+finite paths support a narrower result: with the same data and measurement covariance, pydsge and
+Dynare can agree on the likelihood. The nominal “true” vector differed from the generating shock
+scales, so comparisons with that vector do not test parameter recovery. Full-BGS validation still
+requires a correctly specified generating process at the declared amplitude, or a justified alternative
+if that simulation is infeasible.
+     The next historical ladder used nominal amplitude factors 1.0, 0.75, 0.5, 0.25, and 0.2; all crashed
+before producing usable synthetic records. A nominal factor of 0.15 produced three finite, nonzero
+paths with no regime flags. These factors belonged to the same then-unrepaired generator and
+must not be read as multiples of the estimated B16 standard deviations. The finite paths allowed
+another likelihood comparison, but the name-map defect prevented a recovery interpretation. The
+subsequent generator and declared-truth repairs, described below, are required before 0.15σj has its
+intended meaning.
+     On those three 0.15-scale paths, the same fixed-R pydsge–Dynare likelihood comparison still
+passed. The pydsge likelihoods at the generating vector were finite. Dynare printed objective values
+and the separate prior-density probes succeeded. After subtracting the Dynare prior, the absolute
+pydsge–Dynare likelihood residuals were approximately
+                           4.05 × 10−5 ,      4.28 × 10−5 ,     1.54 × 10−5 .
+Dynare again returned a −11 process code after objective extraction, so the replay carries the same
+teardown warning as the longer-sample parity checks. But the likelihood numbers needed for the
+comparison were available and agree with pydsge to the same tolerance scale as before.
+Technical Verification Record                                                                       439
+
+    These calculations belong to the synthetic-generator debugging record, not to a current test of
+recovery. Before the shock-scale mapping was corrected, a bounded local coordinate search on the
+three nominal 0.15-scale paths reported a mean best-minus-declared-truth posterior gap of about
+
+                                                 27.01
+
+log units, or about
+                                                 0.145
+log units per observation. The comparable longer low-amplitude calculation reported about 0.160 per
+observation. These are objective differences at the recorded parameter vectors; because the declared
+shock scales did not match the generating scales, neither gap tests recovery under the intended
+data-generating process. The accompanying movements toward lower selected shock standard
+deviations, a higher policy inflation-response coefficient, and different trend or inflation-mean terms
+likewise do not establish an identification failure.
+    The cross-program comparison answers a narrower question that remains valid: whether pydsge
+and Dynare gave the same likelihood differences at those evaluated inputs. For each sample, both
+programs used the same observations and fixed measurement covariance. The pydsge likelihood
+gains from the declared reference to the bounded local-best vector were about
+
+                                  25.3976,     25.5078,      25.6115,
+
+and the corresponding Dynare-implied likelihood gains were about
+
+                                  25.3975,     25.5078,      25.6115.
+
+The fixed-R likelihood residuals at the local-best points stayed small: about 2.11 × 10−5 , 2.74 × 10−5 ,
+and 1.62 × 10−6 log units. Both programs therefore record the same evaluated likelihood differences.
+This is cross-program parity evidence for those inputs; it does not validate the declared reference as
+the generating parameter or make the objective gains recovery evidence.
+    The next historical diagnostic investigated what had appeared to be a recovery failure. It
+compared the short low-amplitude samples, the longer low-amplitude samples, the intermediate
+0.15-scale samples, and the Dynare replay of the local-best points. Three facts matter. First, the
+gains from moving away from the generating vector are dominated by the likelihood, not by the
+prior. Across the tested samples, the prior accounts for only about 3.6 percent of the absolute
+posterior improvement on average. Second, the gap is persistent when measured per observation:
+the longer-sample gap is about 0.160 log units per observation and the 0.15-scale gap is about 0.145,
+compared with about 0.196 in the shorter low-amplitude samples. The gap gets somewhat smaller,
+but it does not disappear. Third, the movement is not only a change in shock standard deviations.
+The recurring non-shock directions include the inflation mean, the monetary-policy response to
+inflation, and the trend term. The recurring shock-scale directions are the standard deviations of
+the monetary-policy, liquidity, and technology shocks.
+    The historical investigators interpreted this pattern as a possible model or identification problem
+and ran a bounded profile. That inference was premature: the generator audit below shows that
+the claimed and actual shock scales differed. The profile remains part of the diagnostic trail, not
+evidence against recovery under the intended data-generating process.
+    That bounded profile was then run. For each of the three 0.15-scale synthetic samples, we moved
+one parameter at a time from the generating value toward the local-best value and then beyond it.
+The profile covered the inflation mean, the policy response to inflation, the trend term, and the
+standard deviations of the monetary-policy, liquidity, and technology shocks. The result is sharper
+Technical Verification Record                                                                   440
+
+than a vague "identification problem." In thirteen of the eighteen seed-by-parameter profiles, the
+posterior objective was still improving at the edge of the bounded grid. The strongest and most
+recurrent endpoint pressure came from the three shock standard deviations and from the policy
+response to inflation. The trend term was smaller and more mixed. The inflation mean was mostly
+weak or flat in this profile.
+    The grid endpoints show that the preceding bounded-search points were not established local
+optima. They motivated checking the implementation and shock bookkeeping. Because the
+generating definition was wrong, these profiles cannot select between finite-sample uncertainty and
+model failure.
+    We also checked a tempting shortcut. The intermediate-amplitude samples were generated with
+a 0.15 amplitude factor, so one simple hypothesis was that the likelihood was merely being asked to
+recover full-size shock standard deviations from smaller shocks. Under that hypothesis, replacing
+the relevant shock standard deviations by 0.15 times their estimated values should have improved
+the likelihood. It did not. That test was useful, but it did not exhaust the bookkeeping question.
+    A later inspection found the actual problem. The generator formed the shock standard-deviation
+vector by directly looking up each pydsge shock name in the estimated-parameter list. The shock
+names are objects such as e_i, e_r, and e_z. The estimated standard-deviation parameters are
+named sig_i, sig_r, and sig_z. Since e_i is not equal to sig_i, the lookup failed and the generator
+used its fallback value of one. The accepted intermediate-amplitude samples were therefore not
+generated with 0.15 × σi , 0.15 × σr , and so on. They were generated with approximately 0.15 as the
+standard deviation for each structural innovation before the model transition was applied.
+    This changes how the earlier recovery evidence should be read. The very large shock-scale
+pressure in the intermediate-amplitude samples was partly an artifact of a misdeclared synthetic
+truth vector. It was not fair evidence that the B16 candidate fails known-truth recovery under the
+intended data-generating process. Once the active shock standard deviations are reset near the
+effective generated scale, the likelihood improves by more than three hundred log units relative
+to the nominal declared truth. If all shock standard deviations are reset near that effective scale,
+the improvement is over one thousand log units. Those numbers are too large to treat as a minor
+nuisance.
+    The corrected synthetic experiment then regenerated the samples with an explicit shock-to-
+parameter map: e_i uses sig_i, e_r uses sig_r, e_z uses sig_z, and similarly for the other shocks.
+At the same 0.15 amplitude, three finite no-flag paths were obtained. A small local recovery search
+was then repeated around the corrected truth vector. The result is much less alarming than the
+misdeclared experiment, but still not a pass. For the three corrected samples, the best nearby point
+improves the posterior objective by about 16.22, 16.26, and 16.23 log units, or about 0.087 per
+observation. The move is small in parameter space: the local-best point raises the policy response
+to inflation by about 3.0 percent and lowers the investment, monetary-policy, and technology shock
+standard deviations by about 3.0 percent each.
+    The final check was to ask whether this corrected recovery gap is visible only inside pydsge or
+also inside Dynare. The corrected synthetic samples were converted into Dynare data files, and
+Dynare evaluated both the corrected truth and the corrected local-best points under the same fixed
+measurement covariance. Dynare confirms the same likelihood improvements: about 15.964, 16.000,
+and 15.971 log likelihood units across the three samples. The worst pydsge–Dynare likelihood
+residual in this corrected replay is below 4.4 × 10−5 log units. Both programs agree on those
+evaluated inputs. The shock-name map is now correct, but this comparison still uses the wrong
+full-sigma reference vector; the later scale repair supersedes its recovery interpretation.
+    A longer corrected-sample check then asked whether the gap shrinks with more data. Two
+corrected samples with 372 observations and one corrected sample with 744 observations were
+Technical Verification Record                                                                        441
+
+generated at the same 0.15 amplitude. The bounded recovery search again found nearby improving
+points. The per-observation posterior-objective gaps were about 0.08676, 0.08672, and 0.08622, with
+mean 0.08657. That mean is 0.992 of the shorter corrected-sample mean, so the gap scales almost
+exactly with sample length rather than collapsing. Dynare again confirms the same likelihood-
+improvement signs, with worst same-object likelihood residual about 3.9 × 10−5 log units. The
+later scale audit, rather than this sample-length comparison, explains the apparent recovery gap.
+Numerical parity remains specific to the evaluated inputs.
+     One more check asks whether the corrected samples were unfair because they were generated
+as structural observables but evaluated with a likelihood that contains fixed measurement error.
+The measurement-consistent version adds independent measurement-error draws using the same
+fixed covariance used by the pydsge and Dynare likelihoods. This is the appropriate contract if
+the synthetic data are meant to be drawn from the same observation equation that the likelihood
+evaluates. The result improves, but not enough to close the unresolved issue. Across the two
+372-observation samples and the one 744-observation sample, the mean per-observation posterior-
+objective gap falls from about 0.08657 in the structural-only longer samples to about 0.07935. That
+is about 0.917 of the D195 gap. Dynare confirms the same likelihood-improvement signs on these
+measurement-consistent samples, with worst same-object pydsge–Dynare likelihood residual about
+4.9 × 10−5 log units. In other words, adding measurement error makes the recovery problem a little
+smaller, but it does not make the generating vector locally dominant.
+     The next profile check showed why that conclusion was still incomplete. The same four-parameter
+direction that appeared in the small coordinate search remained active when the profile was widened:
+raise ϕπ and lower the three active shock standard deviations σi , σr , and σz . At the edge of the
+tested joint profile, the mean per-observation posterior-objective gain rose to about 0.54673, and
+Dynare again confirmed the selected likelihood evaluations. This would have been a serious recovery
+problem if the declared truth vector had matched the synthetic data-generating process.
+     But the profile exposed a second validation-contract error. The synthetic samples were inten-
+tionally generated at amplitude 0.15. In code, this means the structural innovations were drawn
+with standard deviation 0.15 × σj for each shock j. The likelihood comparisons above, however,
+still declared the truth vector with the full B16 shock standard deviations σj . That is not the same
+known-truth experiment. It asks the likelihood to recover full-amplitude shock variances from data
+generated with low-amplitude shocks.
+     The scale-consistent repair fixes that declaration. It keeps the same measurement-consistent
+synthetic observations, but declares the structural shock standard deviations at 0.15 × σj , matching
+the residuals used to generate the sample. Under this corrected declaration, the scale-consistent
+truth dominates the full-sigma truth by about 9.06329 posterior-objective units per observation.
+Neither the D196 local-best point nor the D197 endpoint point beats the scale-consistent truth
+on any of the three samples. Dynare confirms the same selected likelihood objects, with worst
+pydsge–Dynare likelihood residual about 1.09 × 10−4 .
+     This reclassifies the recent synthetic evidence. The old large intermediate-amplitude crisis was
+a shock-name mapping bug. The later D196–D197 recovery pressure was a declared shock-scale
+mismatch. After both corrections, the low-amplitude measurement-consistent synthetic test no
+longer provides evidence that the candidate fails that known-truth exercise. It still does not close
+the unresolved scientific issue, because a full-BGS validation chapter needs a reviewed full-amplitude
+or accepted-amplitude synthetic protocol, clear shock-scale semantics, and posterior or equivalent
+validation. What it is not is a publication-grade recovery result.
+     The following list preserves the historical diagnostic sequence. Before both shock repairs, objective
+differences and their local-dominance, identification, or recovery interpretations are historical only.
+The same-input pydsge–Dynare parity checks remain evidence of agreement between the two
+Technical Verification Record                                                                      442
+
+programs for the evaluated likelihoods, but do not validate the generating truth. Later items
+describe the corrected low-amplitude checks and their narrower limits:
+
+  1. bounded mechanics tests show that selected candidate files can execute;
+
+  2. same-surface accounting shows pydsge and Dynare likelihoods agree closely at a declared
+     restricted raw-mode point;
+
+  3. synthetic same-object checks showed that pydsge and Dynare agreed closely on zero-shock
+     and bounded nonzero-shock synthetic paths when the measurement covariance is held fixed
+     across both programs;
+
+  4. the original deterministic preflight found nearby parameter points with higher likelihoods than
+     the declared reference, despite cross-software agreement; the generating-definition errors later
+     prevented a recovery or identification conclusion from that comparison;
+
+  5. longer synthetic samples still gave nearby points with higher objectives than the then-declared
+     reference; this historical calculation did not test local dominance of the actual data-generating
+     vector;
+
+  6. the longer synthetic samples also pass fixed-R pydsge–Dynare likelihood parity to about
+     4.1 × 10−5 log units, with a Dynare teardown warning after objective extraction;
+
+  7. per-observation normalization showed that the larger longer-sample total gap mostly scaled
+     with sample length; the pattern described objective differences under the old declaration and
+     did not establish a recovery failure;
+
+  8. those early nonzero synthetic paths established finite execution at their realized shock scales;
+     the unrepaired generator prevented treating them as samples from the intended known
+     data-generating process;
+
+  9. an intermediate-amplitude 0.15-scale ladder found three finite synthetic paths after higher
+     scales crashed, and those paths also pass fixed-R pydsge–Dynare likelihood parity to about
+     4.3 × 10−5 log units;
+
+ 10. the same nominal 0.15-scale paths gave higher objectives at nearby points than at the declared
+     reference; a valid recovery interpretation first required repairing the generator and matching
+     the declared truth to its scales;
+
+ 11. a Dynare replay of the local-best points from those original 0.15-scale samples confirmed the
+     same likelihood-difference signs in both programs, without validating the old reference as the
+     generating parameter;
+
+ 12. before the generator bug was found, the recovery-geometry classifier found that the recorded
+     objective differences were likelihood dominated, persistent per observation, and present in
+     both non-shock and shock-scale directions; the subsequent generator audit withdrew their
+     interpretation as evidence about identification;
+
+ 13. the same pre-correction identification profile showed endpoint pressure in most active directions,
+     especially the shock standard deviations and the policy response to inflation, so those local-best
+     points did not exhaust the tested objective directions under the old declaration;
+Technical Verification Record                                                                       443
+
+ 14. a naive 0.15 × estimated sigma repair was tested and failed, but a later source-code inspection
+     found the real generator bug: shock names such as e_i were not mapped to parameter names
+     such as sig_i, so the generator fell back to unit shock standard deviations before applying the
+     amplitude scale;
+ 15. the old intermediate-amplitude recovery crisis is therefore reclassified as a misdeclared synthetic-
+     DGP exercise and cannot be used as publication-grade evidence against the intended candidate
+     surface;
+ 16. after the first repair corrected the shock-to-parameter map and regenerated the samples,
+     nearby points exceeded the still-misdeclared reference likelihood by about sixteen log units on
+     each of three samples; the smaller gap did not yet measure recovery from the correct truth
+     vector;
+ 17. Dynare confirmed those likelihood differences with same-object residuals below 4.4 × 10−5 log
+     units; this supported the cross-software calculation while the declared-truth error remained;
+ 18. longer samples after the first repair gave a mean per-observation gap of about 0.08657, almost
+     identical to the shorter samples, and Dynare again confirmed the signs; these still used the
+     misdeclared reference;
+ 19. adding fixed-R measurement-error draws reduces the mean per-observation gap against that
+     reference to about 0.07935, or 0.917 of the structural-only longer-sample gap; Dynare confirmed
+     the same signs with worst residual about 4.9 × 10−5 . The later truth-vector correction also
+     supersedes the recovery interpretation of this comparison;
+ 20. a wider profile then shows that the D196 local-best point did not exhaust the tested objective
+     direction: moving ϕπ up and the active shock standard deviations down to the edge of
+     the tested grid raises the mean per-observation gap to about 0.54673, again with Dynare
+     selected-point parity;
+ 21. that profile identifies a second validation-contract error: the synthetic residuals were generated
+     with standard deviations 0.15 × σj , but the likelihood comparisons declared the truth with
+     full σj ;
+ 22. when the declared truth is repaired to use 0.15 × σj , the scale-consistent truth beats the
+     full-sigma truth by about 9.06329 posterior-objective units per observation, and neither the
+     D196 local-best point nor the D197 endpoint point beats it on any of the three tested samples;
+ 23. a generated-data posterior route now runs beyond mechanics: after the 32-step pilot, a 96-step
+     medium continuation on all three accepted-amplitude samples has finite log probabilities, mean
+     corrected acceptance about 0.401, and inclusion of the known truth in 41 of 42 watched sample-
+     parameter rows. These are equal-tailed intervals from the 5th to the 95th percentile, with
+     nominal probability 90%. The rows are correlated and their inclusion counts are descriptive;
+     they do not establish calibrated coverage;
+ 24. the remaining watched miss is pac for seed 19601, where the pilot median is below the known
+     truth by about 2.48 pilot standard deviations, so the next validation protocol must say how
+     persistent truth-coverage misses are judged;
+ 25. the best medium-diagnostic target still rises above the scale-consistent truth by up to about
+     15.3 target units, so the synthetic unresolved issue remains a posterior-validation and recovery-
+     criterion problem, not a mere runtime or likelihood-parity problem;
+

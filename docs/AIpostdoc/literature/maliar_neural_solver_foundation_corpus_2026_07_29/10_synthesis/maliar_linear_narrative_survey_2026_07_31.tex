@@ -1,0 +1,962 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amsfonts,mathtools}
+\usepackage{booktabs,tabularx,array,graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\definecolor{ink}{HTML}{182329}
+\definecolor{navy}{HTML}{174A5B}
+\definecolor{teal}{HTML}{1A7A75}
+\definecolor{rust}{HTML}{B65332}
+\definecolor{sand}{HTML}{F3E9D2}
+\definecolor{mist}{HTML}{E8F1F0}
+\definecolor{graytext}{HTML}{536168}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=rust,
+  pdftitle={From a Constrained Household to a Neural Solver},
+  pdfauthor={AI Junior PI literature-survey test}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.58em}
+\setlist{itemsep=0.22em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.14}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\given}{\mid}
+
+\title{\vspace{-2em}{\color{navy}\bfseries\LARGE From a Constrained Household to a Neural Solver}\par
+\vspace{0.35em}{\large A linear literature survey of Maliar, Maliar, and Winant, perturbation, and global solution}\par
+\vspace{0.35em}{\normalsize Provisional full-content candidate}}
+\author{AI Junior PI literature-survey test}
+\date{31 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This survey asks a practical economic question: how can a researcher recover a
+state-contingent policy in a nonlinear dynamic model when the policy must obey
+expectations and a borrowing constraint? We follow the constrained household
+used by Maliar, Maliar, and Winant from its timing and Kuhn--Tucker conditions
+through the older projection, simulation, and perturbation traditions. The
+household then gives a concrete meaning to the paper's lifetime, Euler, Bellman,
+and All-in-One objectives. We derive the two-draw identity behind AiO, explain
+the exact Fischer--Burmeister differentiability issue, and identify the missing
+gross return in the paper's displayed Bellman ratio relative to its transition.
+The perturbation literature is treated as a way to supply local levels,
+slopes, curvature, and risk corrections, not as a global oracle. The resulting
+proposal is a staged, falsifiable training design: broaden state coverage,
+admit local charts only with fresh residual and feasibility evidence, and let a
+neural residual learn what the local description leaves unexplained. This is a
+literature-derived hypothesis, not an implemented solver or a global-accuracy
+claim.
+\end{abstract}
+
+\begin{quote}\small\color{graytext}
+\textbf{The thread of the argument.} A household needs a rule, not a number.
+The borrowing limit makes that rule piecewise. Expectations make it a fixed
+point. Classical methods solve different parts of the fixed point. Perturbation
+gives a disciplined local description. Maliar et al. make several descriptions
+trainable with stochastic objectives. The remaining question is how to widen
+the useful training region without teaching the network a false global answer.
+\end{quote}
+
+\tableofcontents
+\newpage
+
+\part{The household creates the numerical problem}
+
+\section{One decision repeated across states}
+
+At the beginning of period $t$, a household observes cash-on-hand $w_t$ and an
+income state $y_t$. It chooses consumption $c_t$; the unconsumed cash earns a
+gross return and current income is added to form next period's cash:
+\begin{align}
+ w_{t+1}&=R(w_t-c_t)+\exp(y_t),
+   &y_{t+1}&=\rho y_t+\sigma\varepsilon_{t+1},
+   &\varepsilon_{t+1}&\sim\mathcal N(0,1),\label{eq:linear-household-law}
+\end{align}
+with $0<c_t\leq w_t$. The lifetime problem is
+\begin{equation}
+ \max_{\{c_t\}}\E_0\sum_{t=0}^{\infty}\beta^t u(c_t).
+ \label{eq:linear-household-objective}
+\end{equation}
+The order of events is part of the model: the household chooses before
+tomorrow's innovation is observed. A solution must therefore prescribe a
+choice for every relevant $(w_t,y_t)$, not merely for the initial state.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 8mm,every node/.style={font=\small,align=center},
+box/.style={rounded corners,draw=navy,fill=mist,text width=28mm,minimum height=12mm},
+choice/.style={rounded corners,draw=rust,fill=sand,text width=28mm,minimum height=12mm},
+arr/.style={-{Latex[length=2mm]},thick,draw=graytext}]
+\node[box] (s) {observe\\$(w_t,y_t)$};
+\node[choice,right=of s] (c) {choose\\$0<c_t\leq w_t$};
+\node[box,right=of c] (n) {form cash\\$R(w_t-c_t)+e^{y_t}$};
+\node[box,right=of n] (e) {draw\\$\varepsilon_{t+1}$};
+\node[box,below=of n] (f) {arrive at\\$(w_{t+1},y_{t+1})$};
+\draw[arr](s)--(c)--(n)--(e)|-(f)-|(s);
+\end{tikzpicture}
+\caption{The recurring choice. Consumption is selected before the next
+income innovation, so the policy must be defined on future states as well.}
+\label{fig:linear-timing}
+\end{figure}
+
+Write the stationary policy as
+\begin{equation}
+ c_t=g(w_t,y_t).\label{eq:linear-policy}
+\end{equation}
+The unknown function appears today and again tomorrow, after the transition has
+generated a random state. This is the first reason the problem is not ordinary
+regression: the data used to evaluate the rule are generated by the rule itself.
+
+\section{The borrowing limit changes the equation}
+
+If the household saves strictly, the marginal cost of one more unit of current
+consumption equals its discounted expected return:
+\begin{equation}
+ u'(c_t)=\beta R\E_t[u'(c_{t+1})].\label{eq:linear-euler}
+\end{equation}
+At the borrowing boundary, $c_t=w_t$, the household cannot consume more. Define
+the saving slack and Euler gap,
+\begin{equation}
+ A_t=w_t-c_t,\qquad H_t=u'(c_t)-\beta R\E_t[u'(c_{t+1})].
+ \label{eq:linear-slack-gap}
+\end{equation}
+The complete conditions are
+\begin{equation}
+ A_t\geq0,\qquad H_t\geq0,\qquad A_tH_t=0.
+ \label{eq:linear-complementarity}
+\end{equation}
+Interior saving sets $H_t=0$; binding borrowing sets $A_t=0$ and allows a
+positive Euler gap. The change of regime is economic information. A smooth
+approximator that averages it away can have a small average error while making
+the wrong decision exactly where cash is scarce.
+
+The source normalizes these objects as
+\begin{equation}
+ a_t=1-\frac{c_t}{w_t},\qquad
+ q_t=\frac{\beta R\E_t[u'(c_{t+1})]}{u'(c_t)}.
+ \label{eq:linear-normalized}
+\end{equation}
+The exact Fischer--Burmeister relation is
+\begin{equation}
+ \phi(a_t,1-q_t)=a_t+(1-q_t)-\sqrt{a_t^2+(1-q_t)^2}=0.
+ \label{eq:linear-fb}
+\end{equation}
+Its zero set is precisely the complementarity set under this sign convention.
+The Euclidean norm is not classically differentiable at $(0,0)$, so the exact
+function is semismooth rather than smooth there. A smoothed function is a
+different mathematical target and requires its own limiting argument.
+
+\section{Why the expectation makes this a fixed point}
+
+The Euler equation is not a formula for $c_t$ because the right side contains
+the same unknown policy at the random future state. The numerical solver must
+choose four things together: a representation for $g$, a distribution of states
+where the equations are enforced, an integration rule for future shocks, and a
+way to respect the regime boundary. These choices explain why “dimensionality”
+alone is too coarse a description of the literature.
+
+\part{What older methods learned before neural networks}
+
+\section{Forecast the object the decision needs}
+
+Parameterized expectations approximate
+\begin{equation}
+ H(w,y)=\E[u'(g(w',y'))\given w,y],
+ \label{eq:linear-pea-target}
+\end{equation}
+rather than approximating $g$ directly \citep{denhaan1990pea}. If $H_\alpha$ is
+available, the interior Euler condition can be inverted to obtain a policy.
+Simulated future marginal utility then updates $H_\alpha$. This makes the
+forecast economically meaningful and concentrates computation on states the
+current policy visits. It also makes coverage endogenous: a bad preliminary
+policy can avoid the states in which it is wrong. Duffy and McNelis show that
+neural networks entered this lineage before Maliar et al.; neural function
+approximation is therefore not the 2021 paper's standalone novelty
+\citep{duffy2001neuralpea}.
+
+\section{Projection exposes the residual and its domain}
+
+Projection writes a functional equation as $\mathcal H(g)(s)=0$ and chooses
+coefficients in $g_K(s)=\sum_k a_k\phi_k(s)$ so that a residual is small at
+collocation nodes or in weighted moments \citep{judd1992projection}. Its virtue
+is transparency: the basis, nodes, integration rule, and domain are visible.
+Its cost is the tensor-product growth of nodes and the difficulty of resolving
+kinks without spending many coefficients near them.
+
+\section{Simulation, integration, and sparse domains}
+
+Simulation methods regress on paths generated by the candidate rule. Judd,
+Maliar, and Maliar show that numerical stability, integration accuracy, and
+regression conditioning can dominate the nominal function class
+\citep{judd2011stable}. Smolyak interpolation and adaptive domains exploit
+anisotropy instead of assigning equal resolution to every coordinate
+\citep{judd2014smolyak}. The endogenous-grid method removes a particularly
+troublesome inversion from consumption-saving problems by constructing the grid
+in the endogenous asset coordinate \citep{carroll2006egm}.
+
+The lesson for the neural method is not that one classical route wins. It is
+that every route declares, or silently inherits, a state distribution and an
+integration error. A neural network changes the representation; it does not
+remove those choices.
+
+\section{The five choices hidden inside a ``solver''}
+
+The household makes the choices concrete. A function class answers how $g$ is
+represented, but it does not answer where the equations are enforced. Let
+$\mu$ denote the state distribution used by a numerical method and let
+$\widehat r(s)$ denote its estimated equilibrium residual. A simulation method
+implicitly solves the weighted problem
+\begin{equation}
+ \min_\theta \E_{s\sim\mu_\theta}[\widehat r(s;\theta)^2],
+ \label{eq:linear-endogenous-objective}
+\end{equation}
+where the subscript reminds us that the current policy can determine the
+distribution. A collocation method instead declares nodes $\{s_j\}$ and
+solves a finite system such as
+\begin{equation}
+ \min_\theta \sum_{j=1}^{J} \omega_j\,r(s_j;\theta)^2.
+ \label{eq:linear-collocation-objective}
+\end{equation}
+Neither objective is intrinsically the economic truth. They answer different
+questions about the same functional equation.
+
+The expectation itself introduces another approximation. A quadrature estimate
+uses fixed nodes and weights; Monte Carlo uses random draws; quasi-Monte Carlo
+uses a low-discrepancy sequence; and a learned conditional expectation fits a
+second function. If $f(s,\varepsilon)$ is the one-shock marginal return, a
+finite Monte Carlo average has conditional variance
+\begin{equation}
+ \Var\!\left(\frac1M\sum_{m=1}^{M}f(s,\varepsilon_m)\given s\right)
+ =\frac{\Var(f(s,\varepsilon)\given s)}{M}.
+ \label{eq:linear-mc-variance}
+\end{equation}
+The variance falls with $M$, but the cost of evaluating the policy at each
+draw rises. The AiO identity later in the survey is valuable precisely because
+it changes this integration cost without changing the squared conditional-mean
+target.
+
+Constraints add a third distinction. Positivity can often be imposed by a log
+or exponential output, and a resource identity can be imposed by computing one
+quantity as a remainder. A complementarity condition is different: it selects
+which inequality is active. A penalty, a smoothed Fischer--Burmeister function,
+and a semismooth exact function do not have the same zero set or derivative
+information. The method must state which one it solves.
+
+Finally, an optimization diagnostic is not an accuracy diagnostic. Fresh
+states, stronger integration, regime-specific errors, and a reference solution
+are needed to distinguish a well-optimized wrong objective from a correct
+equilibrium. These five choices recur in every later method, so the survey will
+compare methods by the bottleneck they change rather than by the label
+``neural'' or ``classical.''
+
+\section{Value functions and endogenous grids}
+
+The value-function route removes the need to solve an Euler equation directly,
+but it introduces a maximization and a continuation-value approximation. The
+Bellman operator is a contraction under standard discounting assumptions, yet
+a finite neural or polynomial representation need not preserve that contraction.
+In the household case, the value function is especially useful when the policy
+has a kink: the value itself can be smoother than the policy derivative. The
+endogenous-grid method exploits the same structure from another direction. It
+chooses a grid of next-period assets, computes the implied current marginal
+utility from the Euler equation, and inverts the budget relation to recover the
+current asset grid \citep{carroll2006egm}. This avoids repeatedly inverting a
+highly curved policy relation on an exogenous asset grid.
+
+These methods matter for the neural survey because they provide independent
+references in low-dimensional consumption-saving problems. A neural policy that
+has a small stochastic Euler loss but disagrees with a carefully solved
+endogenous-grid reference at the borrowing boundary has not solved the same
+economic problem. Conversely, a neural method need not reproduce the numerical
+path of an endogenous-grid implementation if both satisfy the same equations
+and constraints within the declared tolerance.
+
+\section{What the pre-neural literature makes possible}
+
+Before 2021, the field already had economically targeted forecast
+approximation, residual projection, stable simulation, adaptive sparse grids,
+endogenous grids, and value-function iteration. It also had explicit warnings
+about approximation lower bounds and the limits of simulation diagnostics
+\citep{judd2017lower}. The historical question is therefore not whether neural
+networks made function approximation possible. It is whether a flexible
+stochastic objective can combine these lessons without hiding the state,
+integration, and constraint choices that older methods exposed.
+
+\part{Perturbation: precise local information}
+
+\section{What is expanded}
+
+For a smooth model collect equilibrium conditions in
+\begin{equation}
+ \E_tF(y_{t+1},y_t,x_{t+1},x_t;\vartheta)=0,
+ \label{eq:linear-perturb-equilibrium}
+\end{equation}
+where $x_t$ are predetermined states and $y_t$ controls. Introduce a
+continuation parameter $\lambda$ in the shock law,
+\begin{equation}
+ x_{t+1}=h(x_t,\lambda;\vartheta)+\lambda\eta\varepsilon_{t+1},
+ \qquad y_t=g(x_t,\lambda;\vartheta),
+ \label{eq:linear-perturb-law}
+\end{equation}
+and keep the model's volatility parameter $\sigma$ separate from $\lambda$.
+At $\lambda=0$ the economy is deterministic; the calibrated stochastic model
+is recovered at $\lambda=1$. Let $(\bar x,\bar y)$ be the deterministic steady
+state. Substitution gives a residual identity $\mathcal R(x,\lambda;g)=0$;
+perturbation differentiates this identity at $(\bar x,0)$
+\citep{schmittgrohe2004second}.
+
+The construction is economical in high dimension because it solves for local
+coefficients rather than every state-grid combination. That same fact is its
+boundary: all information comes from derivatives at one reference point.
+
+\section{First order: slopes without a risk displacement}
+
+With $\widehat x=x-\bar x$,
+\begin{equation}
+ g^{(1)}(x,\lambda)=\bar y+g_x\widehat x+g_\lambda\lambda.
+ \label{eq:linear-first-order}
+\end{equation}
+Differentiating the residual with respect to $\lambda$ gives a homogeneous
+system. Under the regular determinacy conditions of the standard construction,
+$g_\lambda=0$. This is certainty equivalence in the perturbation sense: a
+realized shock still changes the state and therefore the policy through $g_x$,
+but changing the shock scale does not move the constant at first order. First
+order is useful for local responses and a stable coordinate system; it cannot
+teach precautionary displacement or risk premia.
+
+\section{Second and higher order: curvature is not coverage}
+
+At second order,
+\begin{equation}
+ g^{(2)}(x,\lambda)=\bar y+g_x\widehat x
+ +\tfrac12G_{xx}(\widehat x\otimes\widehat x)
+ +\tfrac12g_{\lambda\lambda}\lambda^2.
+ \label{eq:linear-second-order}
+\end{equation}
+The curvature tensor and volatility correction solve linear systems once the
+first-order coefficients are known. State curvature and the leading risk shift
+now enter. Third and higher orders allow risk to alter slopes and add skewness
+and higher interactions; fifth-order implementations exist
+\citep{levintal2017fifth}. More order means more local derivative conditions,
+not a larger region in which the finite polynomial is trustworthy.
+
+To see why, consider $q(d)=\sqrt{1+d}$ and its quadratic Taylor polynomial
+$T_2(d)=1+d/2-d^2/8$. At $d=6$, $q(6)=\sqrt7\approx2.65$ whereas
+$T_2(6)=-0.5$. The derivatives at zero are correct; the extrapolation is not.
+The example is not an economic estimate. It isolates the geometric distinction
+between local coefficient accuracy and state-space coverage.
+
+\section{Pruning repairs recursion, not the center}
+
+A second-order transition such as
+\begin{equation}
+ \widehat x_{t+1}=a\widehat x_t+b\widehat x_t^2+\sigma\varepsilon_{t+1}
+ \label{eq:linear-naive-recursion}
+\end{equation}
+generates cubic and quartic products when the full right side is substituted
+back into its square. Pruning separates $\widehat x_t=x_t^{[1]}+x_t^{[2]}$ and
+uses
+\begin{align}
+ x_{t+1}^{[1]}&=a x_t^{[1]}+\sigma\varepsilon_{t+1},\\
+ x_{t+1}^{[2]}&=a x_t^{[2]}+b(x_t^{[1]})^2+c\sigma^2.
+ \label{eq:linear-pruned}
+\end{align}
+The quadratic forcing sees only the first-order state. Kim et al. develop this
+logic and Andreasen et al. extend the pruned state-space analysis
+\citep{kim2008second,andreasen2018pruned}. Pruning controls order contamination
+and can restore sensible moments. It cannot correct a polynomial that bends in
+the wrong direction away from its center. Stable simulation and accurate
+equilibrium are separate questions.
+
+\section{Ways the perturbation literature moves beyond one point}
+
+The literature repairs locality in distinct ways. A change of variables can
+make positivity or curvature easier to approximate
+\citep{fernandezvillaverde2006change}. A risky steady state moves the center to
+an allocation that already internalizes future risk \citep{coeurdacier2011risky}.
+A deterministic transition path replaces one center with a sequence of local
+centers \citep{ajevskis2017semiglobal}. OccBin solves separate linear models in slack
+and binding regimes and searches for a consistent regime sequence
+\citep{guerrieri2015occbin}. Taylor projection recomputes a local solution at
+an arbitrary smooth point instead of always expanding at the steady state
+\citep{levintal2018taylor}. Extended perturbation combines a nonlinear
+certainty-equivalent path with a local stochastic correction; in its ZLB
+application the nonlinear Taylor rule changes the solved smooth model before
+the local correction is added. Each method addresses a different failure:
+coordinates, center, path, regime, or local residual. None turns one finite
+polynomial into a global solution.
+
+The smooth steady-state construction is easiest to display in a growth
+laboratory rather than at the borrowing kink. Let
+\begin{align}
+ k_{t+1}&=\exp(z_t)k_t^\alpha+(1-\delta)k_t-c_t,\\
+ z_{t+1}&=\rho z_t+\lambda\varepsilon_{t+1},
+ \label{eq:linear-growth-laboratory}
+\end{align}
+with log utility. At zero shock scale the deterministic steady state satisfies
+\begin{equation}
+ 1=\beta\left(\alpha\bar k^{\alpha-1}+1-\delta\right),
+ \qquad \bar c=\bar k^\alpha-\delta\bar k.
+ \label{eq:linear-growth-steady}
+\end{equation}
+This is a teaching laboratory, not a replacement for the Maliar model. It
+supplies the smooth interior center needed to show what is differentiated; the
+borrowing kink returns when we ask where that local rule can be used.
+
+More order means more local derivative conditions. It does not mean that the
+Taylor neighborhood is economically wider. A transformed perturbation can damp
+high-order tails with a factor such as
+\begin{equation}
+ \Phi_\tau(\widehat x)=\exp(-\tau\|\widehat x\|^2),
+ \label{eq:linear-transform-factor}
+\end{equation}
+while preserving the local derivatives. Blasques and Nientker establish
+stability and compact-domain convergence results for their transformed
+construction, but the damping parameter remains a choice to validate with
+fresh Euler errors \citep{blasques2019transformed}.
+
+Den Haan and De Wind isolate the related stability problem with simple policy
+functions: a locally accurate nonlinear rule can cross the 45-degree line and
+create an explosive region farther away \citep{denhaan2012stable}. Pruning and
+transformation respond differently. Pruning prevents unresolved perturbation
+orders from feeding back through recursion; transformation controls the finite
+polynomial's tails. Neither moves a misspecified center or creates a derivative
+at a kink.
+
+A risky steady state moves the center to a constant allocation that internalizes
+future risk; it is not generally the ergodic mean \citep{coeurdacier2011risky}.
+Ajevskis replaces one center with a sequence along a deterministic transition,
+producing time-varying perturbation systems whose validity depends on the path,
+terminal condition, and local determinacy \citep{ajevskis2017semiglobal}.
+OccBin solves separate local systems in slack and binding regimes and searches
+for a consistent regime sequence \citep{guerrieri2015occbin}; Markov-switching
+perturbation instead treats the regime as a stochastic state
+\citep{foerster2016markov}. These are different repairs, not interchangeable
+ways to raise Taylor order.
+
+Heterogeneous-agent perturbation also exploits structure rather than forming a
+dense Taylor tensor over every histogram bin. Reiter projects the stationary
+cross-sectional problem before perturbing aggregate dynamics; Bayer and
+Luetticke use sparse functional representations; Bhandari et al. derive
+directional and distributional derivatives
+\citep{reiter2009projection,bayerluetticke2020,bhandari2023perturbational}.
+Their local aggregate results
+show how economically selected directions can inform a high-dimensional neural
+representation without claiming a global distributional solution.
+
+Taylor projection provides the most direct chart-generation idea. For residual
+$R(x;\Theta)$ and an arbitrary smooth point $x_0$, it solves
+\begin{equation}
+ R(x_0;\Theta)=D_xR(x_0;\Theta)=\cdots=D_x^qR(x_0;\Theta)=0.
+ \label{eq:linear-taylor-projection}
+\end{equation}
+Levintal shows why this is a local residual projection rather than a single
+steady-state expansion \citep{levintal2018taylor}. Conditioning, high-order
+derivatives, and the absence of a binding kink at $x_0$ remain prerequisites.
+
+Andreasen and Kronborg's extended perturbation computes a nonlinear
+certainty-equivalent path at the current state and adds a locally perturbed
+stochastic correction \citep{andreasenkronborg2022extended}. In their ZLB
+application, a smooth nonlinear Taylor rule replaces the original kinked rule
+before the method is applied. It therefore solves a stated modified smooth
+model, not the original occasionally binding specification. A neural teacher
+derived from it must preserve that source boundary.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.0cm]
+  \draw[->,thick,graytext] (0,0)--(7.1,0) node[right] {cash $w$};
+  \draw[->,thick,graytext] (0,0)--(0,4.5) node[above] {consumption $c$};
+  \draw[thick,rust] (0,0)--(4.3,4.3) node[above right] {$c=w$};
+  \draw[very thick,teal] (0.35,0.35) .. controls (1.5,1.5) and (2.6,2.65) ..
+     (3.3,3.05) .. controls (4.2,3.42) and (5.3,3.55) .. (6.6,3.62);
+  \draw[very thick,navy,dashed] (2.0,1.75) .. controls (3.5,3.0) and
+     (4.8,3.75) .. (6.5,4.35);
+  \fill[navy] (3.45,3.05) circle (2pt);
+  \node[navy,below right] at (3.45,3.05) {local center};
+  \node[teal] at (5.7,3.25) {constrained policy};
+  \node[navy] at (5.7,4.05) {local polynomial};
+  \node[align=center,graytext] at (1.0,3.4) {binding\\region};
+\end{tikzpicture}
+\caption{A local polynomial may fit the smooth saving region and still cross
+the feasibility boundary at low cash. Raising the order at the same interior
+center cannot create the missing regime change.}
+\label{fig:linear-policy-kink}
+\end{figure}
+
+\part{Maliar et al.: three objectives and one integration identity}
+
+\section{The lifetime route}
+
+Let $g_\theta$ be a neural consumption policy. Simulate from an initial-state
+distribution and a shock path, then maximize
+\begin{equation}
+ J_T(\theta)=\E\left[\sum_{t=0}^{T}\beta^t u(g_\theta(w_t,y_t))\right].
+ \label{eq:linear-lifetime}
+\end{equation}
+The route is economically intuitive, but its result depends on the horizon,
+initial-state distribution, and long credit-assignment path. A high value is not
+an invariant property of the function; it is a statement about that sampling
+and horizon.
+
+\section{The Euler route and the All-in-One identity}
+
+For a one-shock residual $f(s,\varepsilon;\theta)$ define
+\begin{equation}
+ r(s;\theta)=\E_\varepsilon[f(s,\varepsilon;\theta)\given s],\qquad
+ \mathcal L(\theta)=\E_{s\sim\mu}[r(s;\theta)^2].
+ \label{eq:linear-euler-loss}
+\end{equation}
+The one-draw square targets the wrong object because
+\begin{equation}
+ \E[f(s,\varepsilon;\theta)^2\given s]\neq r(s;\theta)^2
+ \label{eq:linear-nested-warning}
+\end{equation}
+in general. Draw $\varepsilon_1,\varepsilon_2$ conditionally independently
+given the same state. Then
+\begin{align}
+ \E[f_1f_2\given s]&=\E[f_1\given s]\E[f_2\given s]=r(s;\theta)^2,\\
+ \mathcal L(\theta)&=\E_{s,\varepsilon_1,\varepsilon_2}[f_1f_2].
+ \label{eq:linear-aio}
+\end{align}
+This is the AiO identity. It requires the same conditional law, conditional
+independence, a common parameter vector, finite moments, and a conditional mean
+that enters linearly before squaring. A finite product may be negative even
+though its population expectation is nonnegative. That is sampling variation,
+not a contradiction.
+
+For the constrained household, a positive auxiliary function $q_\theta(s)$ can
+represent the normalized expected marginal return. With
+\begin{equation}
+ d(s,\varepsilon;\theta)=
+ \frac{\beta R u'(c_\theta(s'))}{u'(c_\theta(s))}-q_\theta(s),
+ \label{eq:linear-auxiliary-residual}
+\end{equation}
+the Euler objective combines the complementarity relation with the AiO product
+of two independent $d$ draws. AiO solves the nested conditional-mean square;
+it does not choose the state distribution or make the constraint smooth.
+
+More explicitly, the constrained Euler objective has the structure
+\begin{equation}
+ \mathcal L_E(\theta)=\E\!\left[
+ \phi\!\left(1-\frac{c_\theta(s)}{w},1-q_\theta(s)\right)^2
+ +v_q d(s,\varepsilon_1;\theta)d(s,\varepsilon_2;\theta)
+ \right].
+ \label{eq:linear-constrained-euler-objective}
+\end{equation}
+The complementarity term is evaluated at the state-level auxiliary function;
+the two-draw product is used for the conditional expectation that defines that
+auxiliary function. Replacing the whole expression with a one-draw square would
+add conditional variance and change the target. The decomposition is also why
+the exact differentiability issue at the Fischer--Burmeister origin matters for
+automatic differentiation even when the zero set remains economically correct.
+
+\section{The Bellman route and the return factor}
+
+Let $V_\theta(s)$ be a learned value function. The realized Bellman residual is
+\begin{equation}
+ b(s,\varepsilon;\theta)=V_\theta(s)-u(c_\theta(s))-\beta V_\theta(s').
+ \label{eq:linear-bellman-residual}
+\end{equation}
+The transition gives $\partial w'/\partial c=-R$. Therefore the derivative of
+the Bellman right side with respect to consumption is
+\begin{equation}
+ u'(c)-\beta R\E[V_w(s')\given s].\label{eq:linear-bellman-return}
+\end{equation}
+The paper's displayed Bellman ratio omits $R$ although its transition includes
+the gross return and its calibration uses $R=1.04$. Relative to that stated
+transition, the displayed quantity is wrong unless $R=1$ or $V_w$ has been
+redefined to absorb the return; the paper does not state either qualification.
+The Euler route in the available companion implementation does not settle
+whether this article-level omission appears in separate code.
+
+After correcting the return factor, the Bellman route has the schematic
+two-draw objective
+\begin{equation}
+ \mathcal L_B(\theta)=\E\!\left[
+ b(s,\varepsilon_1;\theta)b(s,\varepsilon_2;\theta)
+ +v\,\phi\!\left(1-\frac{c_\theta(s)}{w},1-q^V_\theta(s)\right)^2
+ +v_q d^V_1d^V_2\right],
+ \label{eq:linear-bellman-objective}
+\end{equation}
+where $q^V_\theta$ targets the normalized expected value derivative and
+$d^V$ is its realized residual. The value and policy are not supervised by
+known labels. They are coupled through a fixed point, so the weights $v$ and
+$v_q$ are substantive scaling choices rather than harmless implementation
+details.
+
+\section{What the paper adds, and what its experiments leave open}
+
+The paper's contribution is a combination: lifetime reward, Euler/Kuhn--Tucker,
+and Bellman routes are written as stochastic objectives; AiO supplies an exact
+two-draw estimator for a squared conditional mean; and the same language is
+demonstrated on a constrained household and on a Krusell--Smith economy with a
+distributional state \citep{maliar2021deep}. Earlier neural PEA work means the
+novelty is not neural approximation itself. The experiments establish
+feasibility of the framework under their chosen architectures, sampling,
+optimization, and diagnostics. They do not establish a controlled ranking
+against every classical solver, broad-domain accuracy, optimizer convergence,
+or a global solution.
+
+\section{What the network outputs and how states are generated}
+
+The source's neural policy uses a sigmoid share, so $0<c_\theta(w,y)<w$ by
+construction. Positive auxiliary ratios use an exponential output, while the
+value function is unrestricted. These transformations remove elementary
+infeasibilities but do not enforce the Euler condition, identify the binding
+regime, or prevent poor gradients near saturation.
+
+The observations are artificial. Small examples can draw states from a declared
+box; large examples simulate the current policy and use the resulting states.
+This concentrates computation on economically visited regions and creates the
+same coverage loop as parameterized expectations. For a batch contribution
+$\xi(\omega_i;\theta)$, the update is
+\begin{equation}
+ \theta_{k+1}=\theta_k-\ell_k\frac1n\sum_{i=1}^{n}
+ \nabla_\theta\xi(\omega_i;\theta_k).
+ \label{eq:linear-sgd-update}
+\end{equation}
+ADAM makes this feasible, but its nonconvex optimization does not supply a
+convergence theorem for a new economy. Width, depth, normalization,
+initialization, learning-rate schedule, batch size, and stopping are therefore
+model-specific scientific choices.
+
+In the small household experiment, the paper varies two-hidden-layer widths,
+draws wealth from a declared interval, and evaluates fresh states with a
+higher-order Gauss--Hermite rule. The reported Euler residuals show that the
+three objectives can yield similar policies under those choices. They do not
+establish exactness, universal optimizer settings, or a ranking independent of
+the test model and integration rule.
+
+In the Krusell--Smith exercise \citep{krusell1998income}, the raw distribution
+\begin{equation}
+ \mathcal D_t=\{(y_t^i,w_t^i)\}_{i=1}^{N}
+ \label{eq:linear-distribution-state}
+\end{equation}
+has roughly $2N+1$ coordinates after the aggregate shock is included. A common
+network and two complete shock vectors avoid a tensor-product integration grid.
+Comparisons with hand-chosen moments show that a compressed moment state can
+shift the policy, while more hidden capacity can move it toward the raw-state
+reference. The evidence supports learned representation as a question; it does
+not prove that a dense network discovers a sufficient statistic or respects
+permutation symmetry.
+
+\section{What the source experiments establish}
+
+The experiments demonstrate feasibility of three stochastic objectives on a
+small constrained model and a large heterogeneous-agent model. Their direct
+evidence is conditional on the stated architecture, state sampler, optimizer,
+training budget, and fresh Euler diagnostic. The reported policy similarity
+does not certify the exact solution, optimizer convergence, broad-domain
+accuracy, or superiority over an independently tuned classical method. This
+distinction is why the surrounding literature matters: each neighbor changes a
+different bottleneck.
+
+\part{The neighboring literature changes a different bottleneck}
+
+\section{Global recursive equilibrium and distributional states}
+
+Deep Equilibrium Nets approximate recursive equilibrium functions and train on
+equilibrium residuals along simulated episodes; their state-refresh mechanism
+makes coverage explicit \citep{azinovic2022deqn}. DeepHAM learns a distributional
+summary as part of the heterogeneous-agent solution
+\citep{han2021deepham}. Neural parameterized expectations retain the older
+forecast target while changing its function class \citep{valaitis2023projection}.
+These are related global-solution designs, not replications of AiO: they alter
+the target representation or the distributional state.
+
+\subsection{Deep Equilibrium Nets}
+
+DEQN outputs the recursive equilibrium functions of a high-dimensional
+overlapping-generations economy and trains on relative Euler and KKT residuals
+along simulated episodes \citep{azinovic2022deqn}. Positive layers encode
+selected bounds, while complementarity remains an explicit residual. The
+episode endpoint refreshes the state distribution. This changes the collection
+of learned functions and the state-refresh loop relative to AiO. The technical
+version inspected here is an author working paper; its details are not asserted
+to be identical to the inaccessible publisher version.
+
+\subsection{DeepHAM and learned distributional moments}
+
+DeepHAM makes exchangeability explicit by constructing
+\begin{equation}
+ q_t=\frac1N\sum_{i=1}^{N}Q_\psi(s_{it}).
+ \label{eq:linear-learned-moment}
+\end{equation}
+Policy and value networks receive this learned moment along with individual and
+aggregate states \citep{han2021deepham}. Actor--critic simulation then updates
+the stationary distribution. The method changes representation and
+optimization, not just the activation function; a lower Bellman error cannot
+identify which change matters.
+
+\subsection{Neural PEA and structured representations}
+
+Valaitis and Villa keep the parameterized-expectations target but use a neural
+approximator and address multicollinearity \citep{valaitis2023projection}.
+Eftekhari and Scheidegger use lower-order interaction components to represent
+high-dimensional dynamics \citep{eftekhari2022high}. Neural PEA is a forecast
+target comparator; the structured representation is an interaction-sparsity
+comparator. Neither is an AiO replication.
+
+\subsection{Homotopy and continuous-time neural equations}
+
+Azinovic and Zemlicka deform an easier economic problem into the target and
+encode selected identities architecturally \citep{azinovic2023homotopies}.
+Homotopy is useful only if the continuation terms are removed and the final
+target is checked. Deep-MacroFin instead solves continuous-time equilibrium
+PDEs, so its derivative and boundary diagnostics illuminate training but its
+time-domain target is different \citep{wu2025deepmacrofin}. Sobolev training,
+GradNorm, and PCGrad are possible derivative or loss-balancing mechanisms, not
+evidence of a discrete-time Maliar improvement
+\citep{czarnecki2017sobolev,chen2018gradnorm,yu2020pcgrad}.
+
+\subsection{The common comparison lesson}
+
+DEQN changes recursive outputs and episode refresh; DeepHAM changes the
+distributional state; neural PEA changes a forecast approximator; structured
+representations change interaction assumptions; homotopy changes the
+optimization path; and Deep-MacroFin changes the time domain. Their results
+cannot rank AiO without a matched economic target, state measure, integration,
+budget, and independent error test.
+
+\section{What a fair comparison would hold fixed}
+
+The comparison must hold fixed the economic model and equilibrium object,
+state and shock distributions, computational budget, and independent accuracy
+test. The baseline ladder is: a simple classical method; the best tuned
+classical method available for the model; plain AiO; and any enhanced AiO or
+perturbation-informed variant. Residuals, feasibility, policy error, and
+simulation stability must be reported separately. A shorter training loss or a
+calmer path is not evidence of a better equilibrium solution.
+
+\part{The questions that remain after the comparison}
+
+\section{Integration: which population target is being estimated?}
+
+The AiO identity solves the inner conditional-mean square, but it does not
+choose the outer state measure $\mu$. A policy trained on simulated states
+minimizes errors where its current distribution places weight. A policy trained
+on a uniform box minimizes a different weighted error. This matters when a
+borrowing-boundary failure has small ergodic probability but large economic
+importance.
+
+At fixed state $s$, larger off-diagonal estimators can reduce stochastic noise
+without changing $\E[r(s)^2]$. With $N$ conditionally independent residuals,
+\begin{equation}
+ \widehat{r^2}_{\mathrm{off}}(s)=
+ \frac{1}{N(N-1)}\sum_{i\neq j}f_i f_j
+ \label{eq:linear-offdiagonal}
+\end{equation}
+remains unbiased for the squared conditional mean. Bias-corrected Monte Carlo
+operators provide a related route for more general nested objects
+\citep{pascal2024bcmc}; nested Monte Carlo analysis explains why squaring a
+finite inner average carries variance bias \citep{rainforth2018nesting}. The
+first improvement question is therefore an estimator comparison at matched
+policy evaluations, not an immediate architecture change.
+
+\section{State coverage: relevance, boundaries, and tails}
+
+Simulation is relevant because it visits states the economy actually generates.
+It is dangerous because the current policy generates the state distribution.
+Let $\mu_E$ be the ergodic distribution, $\mu_B$ a boundary sampler, and
+$\mu_X$ an exploratory distribution. A declared mixture is
+\begin{equation}
+ \mu_\pi=\pi_E\mu_E+\pi_B\mu_B+\pi_X\mu_X,
+ \qquad \pi_E+\pi_B+\pi_X=1.
+ \label{eq:linear-state-mixture}
+\end{equation}
+Importance weights are needed if the intended population target is not
+$\mu_\pi$. Adaptive sparse domains, DEQN episode refresh, and economic
+homotopies each address a version of domain collapse, but none determines
+universal mixture weights \citep{judd2014smolyak,azinovic2022deqn,
+azinovic2023homotopies}. The diagnostic is a stratified error report over
+ordinary, tail, and boundary states, with a held-out set never used to nominate
+new training points.
+
+\section{Constraints: bounds, identities, and regimes}
+
+Three objects are often called a constraint even though they require different
+mathematics: a variable bound, an accounting identity, and a complementarity
+regime. Sigmoid or softplus outputs can encode a bound; computing one variable
+as a remainder can encode an identity; neither alone selects the correct active
+regime. A smooth Fischer--Burmeister approximation changes the zero set unless
+its smoothing limit is established. The missing return factor in the Bellman
+route shows why exact enforcement must follow a derivation.
+
+\section{Representation, optimization, and validation}
+
+DeepHAM's permutation-invariant moment, HDMR's low-order interactions, and
+economic layers each remove a burden from a generic network, but each makes a
+substantive assumption. Representation should be tested before generic gradient
+machinery. Sobolev training, GradNorm, and PCGrad can be introduced only when a
+downstream derivative target or a measured loss conflict requires them. A
+balanced gradient plot is not an economic accuracy result.
+
+Euler error, Bellman error, KKT error, policy error, simulation moments, and
+derivative error answer different questions. A proper comparison recomputes all
+equilibrium conditions on fresh states, uses stronger shock integration,
+stratifies by regime and tail, compares with an independent reference where
+available, and reports long-run invariants separately. Judd, Maliar, and
+Maliar's lower-bound work reinforces the one-way nature of an error bound: a
+large lower bound proves inaccuracy, while a small one does not certify a good
+approximation \citep{judd2017lower}. Downstream likelihood or HMC behavior is a
+later validation target, not a substitute for equilibrium accuracy.
+
+\section{A fair baseline ladder}
+
+The scientific comparison should contain four arms: a simple classical
+baseline; the best tuned classical method available for the same model; plain
+Maliar AiO; and an enhanced AiO or perturbation-informed variant. State domain,
+integration, residual weights, capacity, optimizer budget, and seeds must be
+declared. A candidate that passes a hard validity screen remains viable; a
+ranking requires replicated uncertainty evidence. One successful short run can
+show feasibility, not superiority.
+
+\section{Parameter conditioning is a separate extension}
+
+Kase, Melosi, and Rottner and Winberry show why repeated solution over
+structural parameters matters when a solver is used inside estimation
+\citep{kase2022estimating,winberry2018method}. A parameter-conditioned policy
+$g_\theta(s,\vartheta)$ can amortize computation, but it adds parameter
+extrapolation to state extrapolation. The held-out test must exclude both
+states and parameter values. A successful fixed-parameter policy does not
+establish likelihood or posterior accuracy, and a likelihood result does not
+repair an equilibrium residual error.
+
+\part{A broader training surface, stated as a hypothesis}
+
+\section{Why a single local teacher is insufficient}
+
+Let $P_j(s)$ be a perturbation policy centered at $z_j$. It carries derivatives
+that satisfy differentiated equilibrium equations near $z_j$, but it may fail
+far away, at a regime boundary, or in a coordinate system with a poor remainder.
+The proposal is therefore an atlas, not a wider polynomial:
+\begin{equation}
+ g_\theta(s)=P_{j(s)}(s)+\Delta_\theta(s)\quad\text{where a chart is admitted},
+ \label{eq:linear-atlas-policy}
+\end{equation}
+and a free neural branch is used where no chart is admissible. The network is
+trained against the original equilibrium and complementarity residuals, not
+only against the teacher label.
+
+\section{How charts earn a place}
+
+A chart should be considered only when its distance from the center, coefficient
+conditioning, feasibility, regime consistency, and fresh residuals are within
+predeclared limits. For a smooth chart, a remainder estimate or comparison with
+an independently solved local reference supplies evidence about radius. For a
+binding region, regime-specific equations and complementarity residuals matter
+more than polynomial closeness. Teacher--network agreement cannot admit a chart
+because both may share the same extrapolation error.
+
+The current repository boundary matters before any implementation proposal is
+made. The inspected \texttt{dsge\_hmc} stack already contains a single-center
+first- and second-order perturbation teacher, pruned downstream transitions,
+supervised warm-start targets, a first-order curriculum, a residual-correction
+branch, coefficient and residual-jet diagnostics, and a documented
+deterministic-path comparator. A repository-wide source and test inspection did
+not find an executable pathwise perturbation solver, chart-admission logic, or
+an atlas residual branch. The proposed atlas is therefore a missing research
+frontier, not a feature that can be described as already implemented.
+
+That distinction also prevents a false improvement claim. Adding another
+polynomial to an existing single-branch teacher is not the same as implementing
+Taylor projection, a deterministic path, a regime-specific solve, or an
+independently admitted chart. Each requires its own source-aligned equations,
+conditioning checks, and held-out residual evidence.
+
+\section{The smallest useful experiment}
+
+The first comparison should change one component at a time. Hold the Maliar
+Euler target and network architecture fixed. Compare two-draw AiO with a
+larger off-diagonal estimator at matched policy evaluations; then compare the
+same training procedure with one additional perturbation chart selected where
+fresh residuals are large. Use held-out states, higher-accuracy integration,
+constraint-specific errors, and an independently solved reference where
+available. A chart is viable if it passes hard numerical screens; a ranking
+requires replicated uncertainty evidence.
+
+\section{What should follow if the first repair survives}
+
+If integration and coverage defects are controlled, add charts for a moved
+center, a deterministic transition, or a separate regime. If the remaining
+error is representation-specific, use transformed or economically bounded
+coordinates. If loss components conflict, inspect per-equation scales before
+using adaptive weighting. Parameter-conditioned solution maps are a separate
+question because they add parameter extrapolation to state extrapolation.
+
+\part{Conclusion: local knowledge without a global fiction}
+
+The literature has not moved from “classical methods” to “neural networks” in
+one step. Forecast approximation, projection, simulation, sparse domains,
+endogenous grids, and perturbation each solve a different bottleneck. Maliar,
+Maliar, and Winant combine several of those routes in a stochastic learning
+framework and contribute the AiO identity for squared conditional means. That
+identity is exact under its conditional-independence assumptions; it does not
+settle state coverage, constraint handling, architecture, optimization, or
+validation.
+
+The perturbation literature supplies a disciplined local jet. Pruning keeps a
+finite expansion from manufacturing higher-order products during recursion;
+moving centers, paths, coordinates, and regimes address different forms of
+locality. None alone is a global solution. The most defensible improvement is a
+staged hypothesis: preserve local information where independently checked,
+learn residual corrections against the original economics, and leave the
+network free where no local chart earns trust. The first scientific test is not
+whether a wider teacher looks smooth. It is whether the proposed training
+surface reduces fresh equilibrium and feasibility errors at matched cost.
+
+\appendix
+\section{What the survey covers and what it leaves out}
+
+The durable corpus contains the seed paper, its technically relevant cited and
+citing works, depth-two sources needed for imported equations or mechanisms,
+and three perturbation search campaigns. ResearchAssistant provider caps,
+HTTP~429 responses, and the failed semi-global campaign are recorded as access
+evidence, not as evidence that literature is absent. Potentially relevant but
+unavailable records remain blocked rather than being called irrelevant.
+
+Records are explicitly irrelevant when they concern empirical forecasting,
+economic-agent learning rather than numerical equilibrium solution, unrelated
+Monte Carlo applications, option pricing without a recursive economic-solver
+link, or non-economic uses of “perturbation.” Search-hit counts and citation
+relationships do not establish methodological relevance. The full disposition
+ledger is preserved in the durable corpus rather than reproduced as a machine
+inventory in the reading path.
+
+\section{Current implementation boundary}
+
+The inspected \texttt{dsge\_hmc} material documents the neural-policy and equilibrium
+residual path used by the project. A repository-wide inspection did not find an
+executable pathwise perturbation solver, perturbation-chart admission logic,
+or an atlas residual branch. Those are proposed research directions, not
+existing functionality. No solver, training run, HMC run, GPU experiment, or
+default change was performed for this document.
+
+\section{Reader questions}
+
+After reading the survey, a prepared reader should be able to explain: why the
+solution is a function; how the borrowing limit changes the Euler equation; why
+first-order perturbation is certainty equivalent; what second order adds; why
+pruning does not cure off-center error; why AiO uses two independent draws; why
+the Bellman return factor matters; what each neighboring method changes; and
+what evidence would make a perturbation-informed atlas worth implementing.
+
+\bibliographystyle{plainnat}
+\bibliography{maliar_method_literature_survey_references_2026_07_30}
+\end{document}

@@ -1,0 +1,16 @@
+# D437 Node: Appendix J Official-rho_g Covariance Frontier
+
+Node type: `bounded_covariance_frontier_preflight`
+
+Verdict: `appendix_j_official_rhog_covariance_frontier_partial`
+
+Evidence:
+
+- endpoint summary: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d437_appendix_j_official_rhog_covariance_frontier_preflight_2026_07_05/run/d437_appendix_j_endpoint_summary.tsv`
+- diagonal curvature: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d437_appendix_j_official_rhog_covariance_frontier_preflight_2026_07_05/run/d437_appendix_j_diagonal_curvature.tsv`
+- selected Hessian: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d437_appendix_j_official_rhog_covariance_frontier_preflight_2026_07_05/run/d437_appendix_j_selected_hessian.tsv`
+- proposal cloud: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d437_appendix_j_official_rhog_covariance_frontier_preflight_2026_07_05/run/d437_appendix_j_svd_proposal_cloud.tsv`
+- route matrix: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d437_appendix_j_official_rhog_covariance_frontier_preflight_2026_07_05/run/d437_appendix_j_route_matrix.tsv`
+- result JSON: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d437_appendix_j_official_rhog_covariance_frontier_preflight_2026_07_05/run/d437_appendix_j_covariance_frontier_result.json`
+
+Boundary: no posterior/MCMC/table/figure replication claim.

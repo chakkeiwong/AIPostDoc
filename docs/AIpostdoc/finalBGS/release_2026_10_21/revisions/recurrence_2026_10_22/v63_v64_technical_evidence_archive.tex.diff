@@ -1,0 +1,533 @@
+--- v63/technical_evidence_archive.tex
++++ v64/technical_evidence_archive.tex
+@@ -24,24 +24,27 @@
+ \chapter*{How To Use This Technical Record}
+ \fi
+ 
+-\readerbox{\textbf{Why the detailed evidence follows here.} The reader-facing
+-chapters have already stated which candidate claims survive source comparison,
+-implementation translation, posterior diagnostics, public-output replay, and
+-lower-bound path tests. This record lets a specialist verify those judgments.
+-Identifiers such as D246 or D289 point to preserved computations; the reader
+-need not follow their chronology, and no later record silently enlarges the
+-committee verdict.}
+-
+-The economic spine and verdict are already established. Household pricing supplies the
+-safe benchmark; constrained banks in the Gertler--Karadi mechanism
+-\cite{gertlerkaradi2013} create the spread; Smets--Wouters carries that spread
+-into the macroeconomy; and the lower-bound solution tests the policy path.  The
+-evidence record does not teach those mechanisms again.  It asks whether each
+-calculation preserves the object handed to it by the preceding link.
+-
+-For verification, that question creates a fixed order. Source comparison first decides which
+-equations and units belong to the candidate. A second implementation then
+-tests the same transition and measurement object. Posterior diagnostics ask
++Identifiers such as D246 or D289 name preserved computations. They make it
++possible to check which equations, data and parameter values produced a
++reported result. The economic questions remain the same as in the preceding
++chapters: how purchases affect constrained banks, how those effects reach
++investment and prices, and whether the observations distinguish the proposed
++mechanism. The numerical history below explains the evidence behind the
++conclusions already stated.
++
++Recall the connection between bank financing and the policy experiment.
++Household pricing supplies the safe benchmark. In the Gertler--Karadi
++mechanism \cite{gertlerkaradi2013}, constrained banks require an excess return
++on assets that use their scarce balance-sheet capacity. Smets--Wouters
++propagation carries changes in financing costs into investment, production
++and prices. At the lower bound, the nominal policy rate may be unable to
++offset the resulting inflation movement. A numerical comparison must preserve
++these links: matching a likelihood for different bank equations or different
++observables would not test the same economic explanation.
++
++The comparisons therefore begin by fixing equations and units. A second
++implementation can then test the same laws of motion and the same mapping
++from model variables to observations. Posterior diagnostics ask
+ what the data distinguish within that object. Public-output replay asks
+ whether released arrays recover the published quantities. Finally, the
+ binding and slack inequalities ask whether the reported path is an accepted
+@@ -49,9 +52,8 @@
+ next. Chapter~\ref{ch:reader-committee-conclusion} has already combined those
+ bounded answers without transferring evidence across targets.
+ 
+-The fixed order begins with source comparison, so the controlling source
+-witnesses must be explicit.  This version has been rechecked against the two official published RES PDF
+-files supplied for this source comparison: the 17-page published main paper and
++The source comparisons use the two official published RES PDF files supplied
++for this reconstruction: the 17-page published main paper and
+ the 60-page published online appendix for \cite{boehlgoystrobel2024}. Their exact local paths, page counts,
+ and SHA256 hashes are recorded in the D264 official-source comparison note. For
+ source-critical claims about Appendix C, these two PDFs are the controlling
+@@ -72,37 +74,47 @@
+ These are specific derivation and source comparisons. They do not by
+ themselves establish an error in a published quantitative result.
+ 
+-\pagebreak[4]
++\Needspace{17\baselineskip}
+ \BGSArchiveSection{Which model is being compared?}
+ % BGS-VISUAL-P218 (D235)
+ \BGSVisualPlacement{P218}
+ % BGS-VISUAL-P239 (D263)
+ \BGSVisualPlacement{P239}
+ 
+-\readerbox{\textbf{Earlier conclusion supported.} Part IV concluded that the
+-public materials admit the listed candidate interpretations rather than one
+-automatically executable model; the list is not proved exhaustive.  The next block records which restricted candidate was used
+-in each software comparison.  Look for three distinctions: printed source
+-evidence versus code convention, predecessor candidates versus the current
+-restricted candidate, and agreement about a likelihood calculation versus
+-evidence that the candidate is the unique BGS model.}
+-
+-Four short names distinguish economic specifications in the numerical record;
+-a fifth label names their liquidity shadow coefficient.
+-The \emph{early restricted candidate} (the internal label is
+-\emph{limited-B16}) activates only a limited set of parameters and financial
+-channels.  The \emph{source-led candidate} (the preserved internal label is
+-\emph{paper-shadow}) follows the
+-printed paper equations as closely as the public materials permit.  The
+-\emph{current restricted candidate} (internally,
+-\emph{active-lambda paper-shadow}) adds a
+-positive direct central-bank-liquidity coefficient, \(\lambda_{CBL}\), to that
+-source-led reading.  The \emph{full active-liquidity target}
+-(\emph{active-CBL/full-54}) would estimate all 54 parameters and activate every
+-liquidity receiver.  Finally, \(\mathrm{NU}_{CBL}\) is the continuation shadow
+-value of one more unit of central-bank liquidity: it is distinct from the
+-direct constraint-relief coefficient \(\lambda_{CBL}\).  The internal names
+-will appear below only when needed to identify a preserved calculation.
++The public materials admit several candidate interpretations; the list
++below is not proved exhaustive. Their short names identify historical model
++specifications, not successive estimates of one unchanged model. In
++particular, a source correction made in this monograph does not retroactively
++change the equations used in an older computation.
++
++The \emph{early restricted candidate}, called \emph{limited-B16}, estimates
++45 parameters with 11 observables. As recalled in Chapter 24, it fixes the
++direct liquidity coefficient at $0.149$ and uses the historical helper
++convention. Its likelihood comparison is evidence about that specification.
++
++The \emph{source-led candidate}, called \emph{paper-shadow}, is the
++intermediate reconstruction that followed the printed equations as closely
++as the inspected public materials then permitted. D246 records its one-point
++comparison. It remains a predecessor to the historical active-liquidity
++candidate, rather than an alternative name for it.
++
++The \emph{current restricted candidate} in these historical records is
++\emph{active-lambda paper-shadow}. Its 46-parameter calculation estimates a
++positive direct central-bank-liquidity coefficient, $\lambda_{CBL}$, with the
++recorded gamma prior. It holds the separate continuation coefficient
++$\mathrm{NU}_{CBL}$ at zero. A positive direct coefficient changes immediate
++constraint relief; it does not by itself activate the entire dynamic
++liquidity mechanism.
++
++The \emph{full active-liquidity target}, called \emph{active-CBL/full-54},
++would estimate all 54 parameters and activate every liquidity receiver.
++Recall the distinction between the two liquidity coefficients:
++$\lambda_{CBL}$ describes direct relief of the bank constraint, while
++$\mathrm{NU}_{CBL}$ is the continuation shadow value of one more unit of
++central-bank liquidity. The latter concerns future bank value, so it cannot
++be inferred just by estimating the former. Later capital-payoff, discounting
++and liquidity-recursion corrections still require a new matched estimation
++before any historical numerical result can be assigned to the corrected model.
+ 
+ A focused mathematical review searched the report's decisive equations and
+ their links to code.  For most of the macro-finance relations, symbolic
+@@ -134,7 +146,23 @@
+ about \(3.78\times10^{-11}\).  Cross-software disagreement is therefore not
+ the explanation for what happens next.
+ 
+-The next calculation profiles the objective near the generating parameters.
++The next calculation varies parameters near the vector used to generate the
++data. Here a one-dimensional \emph{profile} is a bounded coordinate slice: one
++parameter changes while the remaining parameters stay at the reference, with
++the recorded support restrictions. It is not a profile likelihood obtained by
++reoptimizing every other parameter. Write $q$ for the full parameter vector,
++$q_0$ for the generating vector, and $J(q)$ for the log likelihood plus log
++prior evaluated on the same observations. The reported posterior-objective
++gain and its per-observation version are
++\[
++ \Delta J=J(q)-J(q_0),\qquad \frac{\Delta J}{T},
++\]
++where $T$ is the number of observations. A positive gain means that this
++sample and prior favor the evaluated point over $q_0$. The prior contribution
++must be removed before calling it a likelihood gain. Even a correctly
++specified finite sample need not maximize the objective at its generating
++vector.
++
+ On the two nonzero paths,
+ bounded one-dimensional profiles improve the posterior by about \(7.20\) and
+ \(7.84\) log units relative to the declared generating vector.  Eight further
+@@ -148,41 +176,60 @@
+ that fact alone is not evidence of non-identification. The profiles below
+ provide the separate evidence about local geometry.
+ 
+-Two-dimensional profiles reveal the geometry.  Seven of the eight paths have
+-a combined \(\theta\)--shock-variance ridge, and the joint profile improves on
+-the best one-dimensional profile by as much as \(14.78\) log units.  With four
++The joint grid changes banker survival $\theta$ and the two shock standard
++deviations $\sigma_i$ and $\sigma_r$, holding the other coordinates at their
++reference values. It therefore explores three coordinates, although the
++historical files label the resulting fields \emph{2d}. The economic comparison
++has two ingredients: survival changes the propagation of bank net worth,
++while shock scales change the size of investment and monetary disturbances.
++Their joint movement can offset part of their separate effects on the
++observations. Seven of the eight paths have a combined
++\(\theta\)--shock-variance ridge, and the joint grid improves on the best
++one-dimensional slice by as much as \(14.78\) log units. With four
+ longer, 372-observation paths, the ridge remains in all four but its mean gain
+ per observation falls to about one-third of the corresponding 186-observation
+-value.  When the first half of each long path selects a ridge point, that point
++value. Dividing by sample length distinguishes an accumulated objective gain
++from its average contribution per observation; it does not make these few
++paths a statistical comparison of identification strength.
++
++A separate split-sample check then asks whether a point selected on early
++observations also fits later observations. When the first half of each long
++path selects a ridge point, that point
+ improves likelihood on the held-out second half in three of four paths, with a
+-mean gain of about \(2.20\), or \(0.0118\) per observation.  Points selected
++mean gain of about \(2.20\), or \(0.0118\) per observation (D301).
++The latter number divides the holdout gain by its 186 observations.
++Points selected
+ from each complete long sample improve its second-half score in all four
+ paths (D300). That second comparison is not held out: parameter selection
+-already used the second half.  The ridge is therefore neither a one-program artifact nor merely
+-a single in-sample accident.
++already used the second half. These comparisons show that the pattern recurs
++in the inspected samples and is not explained by the tested software
++differences. Three favorable holdout outcomes out of four remain a bounded
++diagnostic, not an uncertainty-qualified estimate of how often the pattern
++would recur in new samples.
+ 
+ Actual data add an important restraint.  Around four posterior reference
+ points--the mode, two high-posterior points, and the pooled median--the
+ synthetic ridge aligns with the actual-data ridge at only two of four points
+ (D302).  The mean best posterior gain is about \(1.37\) log units.  That is
+-enough to keep weak identification in view, but not enough to revise the model
+-solely because of the synthetic ridge.  The result is identification evidence
+-for the current restricted specification, not parameter recovery,
++enough to motivate further study of weak local discrimination, but not enough
++to revise the model solely because of the synthetic ridge. The result
++concerns local geometry for the current restricted specification, not parameter recovery,
+ publication-grade posterior convergence, exact lower-bound validation,
+ structural QE or liquidity effect-size validation, or final full-BGS recovery.
+ 
++\Needspace{24\baselineskip}
+ \BGSArchiveSection{Does the posterior distinguish the economic mechanisms?}
+ % BGS-VISUAL-P219 (D236)
+ \BGSVisualPlacement{P219}
+ 
+-\readerbox{\textbf{Earlier conclusion supported.} Part VI found an economically
+-important ridge: bank persistence and shock variances can share the work of
+-explaining the observations.  The next paragraphs preserve the generated-data,
+-longer-sample, holdout, and actual-data checks behind that finding.  The reader
+-should look for whether separated parameter combinations receive similar fit,
+-whether the pattern survives new samples, and whether it transfers to actual
+-data.  These checks diagnose identification; they do not by themselves prove
+-posterior convergence or select a unique model.}
++Recall why this ridge matters economically. Banker survival affects how net
++worth and financial amplification persist; the investment and monetary-policy
++shock variances affect the disturbances that must be amplified. Similar fit
++can therefore accompany different allocations of an observed movement to
++financial propagation and exogenous shocks. The generated-data, longer-sample,
++holdout and actual-data checks ask where the inspected objective distinguishes
++those allocations. They do not by themselves establish global identification
++or posterior convergence.
+ 
+ The numerical record concerns the current restricted candidate just defined:
+ the source-led model with a positive direct liquidity coefficient.  The early
+@@ -190,18 +237,6 @@
+ predecessor comparisons; evidence computed for them cannot be reassigned to the
+ current model merely because their file formats look similar.  Nor is the
+ current restricted candidate a final full-BGS reconstruction.
+-
+-The lower-bound evidence concerns two local reconstructions. The B16 model
+-produces flagged fallback paths under the author's cumulative policy masks.
+-The later pydsge--Dynare/OccBin comparison instead uses the active-liquidity
+-candidate and the D286 extracted inputs; its complete path does not pass
+-exact validation or the stated approximation screen. Those failures limit
+-the corresponding local reconstructions. They do not establish failure of
+-the stored D140 author-output path: its baseline and final all-LSAP-removal
+-paths have zero runtime flags, while two intermediate masks each flag 8 of
+-2,000 draws. Zero flags do not independently establish the full author-object
+-equations and regime inequalities, but failures on B16 or D286 cannot supply
+-that missing author-object test either.
+ 
+ The posterior evidence must likewise remain attached to the model that
+ generated it.  Two early chains describe only the early restricted candidate
+@@ -213,6 +248,13 @@
+ D289 instead inspects the captured author HDF sampler, a different historical
+ model/run object; it is not a new chain on the local candidate. Its adverse
+ diagnostics leave author-sampler convergence unestablished.
++
++The three chain summaries describe different features. An acceptance fraction
++near $0.20$ says that about one in five proposed moves was accepted; it does
++not say how far the chain traveled. The best log-posterior difference compares
++the highest stored values, whereas a median difference measured in pooled
++standard deviations compares central locations relative to the sampled
++spread. None alone shows that distant parts of the posterior were explored.
+ 
+ This leaves four distinct statements, which should not be collapsed.  The
+ current restricted model is defined, but a unique full-BGS model is not.
+@@ -254,7 +296,17 @@
+ The crucial later repair is subtler. Those low-amplitude synthetic residuals
+ were generated with standard deviations \(0.15\times\sigma_j\), while the
+ likelihood comparisons still declared the truth vector with full
+-\(\sigma_j\). After repairing the declared truth to use the same
++\(\sigma_j\). With a standardized shock $u_{j,t}$ of variance one, the
++actual disturbance and variance were
++\[
++ \varepsilon_{j,t}=0.15\sigma_j u_{j,t},\qquad
++ \operatorname{Var}(\varepsilon_{j,t})=0.0225\sigma_j^2.
++\]
++Evaluating those data as if their disturbance variance were $\sigma_j^2$
++changes the generating distribution being tested. The unit-name repair and
++this amplitude repair therefore solve different problems.
++
++After repairing the declared truth to use the same
+ \(0.15\times\sigma_j\) scale as the generated residuals, the scale-consistent
+ truth dominates the full-sigma reference by about \(9.06329\) posterior-objective
+ units per observation, and neither the earlier local-best point nor the wider
+@@ -270,28 +322,45 @@
+ data checks on any one restricted specification supports only that
+ specification, not the full paper.
+ 
++\Needspace{20\baselineskip}
+ \BGSArchiveSection{Do the official lower-bound paths satisfy their own inequalities?}
+ % BGS-VISUAL-P220 (D237)
+ \BGSVisualPlacement{P220}
+ 
+-\readerbox{\textbf{Earlier conclusion supported.} Part VI reproduced the public
+-three-sign counterfactual from author output. Separate tests of the local B16
+-reconstruction under the author's masks fail exact binding and slack
+-acceptance. The next block asks the natural
+-alternative explanations in order: search horizon, event alignment, initial
+-state, shock units, independent OccBin construction, and quantitative path
+-error.  Look for which explanation each diagnostic removes.  A working solver
+-or a close early prefix is not evidence that the complete reconstructed path is an
+-exact lower-bound equilibrium.}
+-
+-The lower-bound counterfactual unresolved issue moved in the opposite direction. The
+-public author-output path reproduces the headline counterfactual numbers.
+-D140 reports no runtime flags for its baseline and final all-LSAP-removal
+-paths, and flags for 8 of 2,000 draws in each of two other masks. The local
+-B16 failures described next do not contradict that record: they concern
+-different parameter draws, extracted states, and a restricted model.
+-Independent exact author-object regeneration remains unestablished. A bounded
+-independent regeneration route now computes fresh headline-style quantities
++A counterfactual path must satisfy both the model equations and the rule
++that selects the policy regime. Recall that $r_t^n$ is the notional rate
++prescribed by the unconstrained policy rule, $r_t$ is the implemented rate,
++and $\bar x$ is the lower bound. In the teaching convention that assigns
++equality to the slack regime,
++\[
++ \begin{array}{lll}
++ \text{binding:}&r_t=\bar x,&r_t^n<\bar x,\\
++ \text{slack:}&r_t=r_t^n,&r_t^n\geq\bar x.
++ \end{array}
++\]
++Historical tests retain their recorded equality and numerical-tolerance
++conventions. The substantive test is the same: a proposed exit from the bound
++cannot occur while its own notional rule still requires binding. These
++inequalities must hold along the full path, together with the other equations
++and terminal conditions.
++
++The lower-bound evidence concerns two local reconstructions. The B16 model
++produces flagged fallback paths under the author's cumulative policy masks.
++The later pydsge--Dynare/OccBin comparison instead uses the active-liquidity
++candidate and the D286 extracted inputs; its complete path does not pass
++exact validation or the stated approximation screen. Those failures limit
++the corresponding local reconstructions. They do not establish failure of
++the stored D140 author-output path: its baseline and final all-LSAP-removal
++paths have zero runtime flags, while two intermediate masks each flag 8 of
++2,000 draws. Zero flags do not independently establish the full author-object
++equations and regime inequalities, but failures on B16 or D286 cannot supply
++that missing author-object test either.
++
++The distinction matters when we compare policy effects. As just recalled,
++D140 reproduces the headline numbers from stored author output, whereas the
++local B16 tests use different parameter draws, extracted states and equations.
++Independent exact author-object regeneration remains unestablished. The bounded
++independent regeneration calculation computes headline-style quantities
+ from extracted B16 paths and official masks, but all official masked rows in
+ that diagnostic remain OBC-flagged. A follow-up date-localization check then
+ asks where the regenerated headline extrema occur. Thirteen of fifteen
+@@ -299,9 +368,10 @@
+ and the other two are only one quarter away from a flagged date. The latest
+ full-path check strengthens this boundary: across all flagged official-mask
+ events, no exact spell candidate is found in the tested finite one-spell
+-domain. This is not a proof of global equilibrium nonexistence. That evidence does not prove that
+-the paper is wrong. It tells us what the current reconstruction can and
+-cannot honestly claim. A later approximation-standard test asked whether
++domain. This is not a proof of global equilibrium nonexistence or that the
++paper's stored path fails the same test.
++
++A later approximation-standard test asked whether
+ these flagged official-mask outputs could nevertheless be promoted under a
+ reviewed approximation standard. The answer is no under the current evidence:
+ there is no accepted exact comparator, the source method treats the relevant
+@@ -315,12 +385,10 @@
+ remove the zero-exact official events. Stronger search leaves material
+ binding and relaxation violations. The available comparison ratios are not
+ same-object exact-versus-approximation errors and do not support a
+-five-percent harmless-error rule. Therefore the OBC result should not be left
+-in the live gap list as if another ordinary local debugging pass were the next
+-scientific move. For the restricted scientific report, this resolves the
+-question at the reported evidence level: recognized lower-bound approximation
+-machinery exists, but exact structural lower-bound effect sizes are not
+-established. A stronger conclusion would require an exact replay, an
++five-percent harmless-error rule. The failure has therefore survived the
++inspected timing, extraction and search changes. The available lower-bound
++approximation remains usable for these diagnostics, but its QE effect sizes
++have not been validated as exact structural effects. A stronger conclusion would require an exact replay, an
+ independent timing-aware comparator, a same-object approximation-error bound,
+ or a corrected official mask supported by the source.
+ 
+@@ -339,13 +407,16 @@
+ headline dates could instead support controlled approximate effects. Without
+ that bound, the current local fallback paths remain diagnostic calculations.
+ 
+-A final reopening audit sharpened this point. Dynare and Octave are available
+-in the current environment, and a package-local copy of the selected
+-active-lambda surface can be converted into a tiny OccBin smoke test. That
+-smoke test parses, preprocesses, runs, and binds under a diagnostic monetary
+-policy shock: the minimum \(r^n_t-\bar x\) is about \(-0.0469\), the binding
+-count is one period, and the clamp error is at machine precision. This is
+-useful because it removes a tooling objection. It does not remove the
++The historical reopening calculation established that the recorded Dynare
++and Octave environment could run a small OccBin test of the selected
++active-lambda equations. The test parsed, preprocessed, ran, and bound under
++a diagnostic monetary-policy shock: the minimum \(r^n_t-\bar x\) is about \(-0.0469\), the binding
++count is one period, and the clamp error is at machine precision. Here the
++clamp error measures the discrepancy in imposing the implemented rate's
++lower-bound rule. A tiny clamp residual is necessary but insufficient: the
++notional rule, remaining equilibrium equations and complete regime sequence
++must still agree. This test establishes that the recorded software could
++exercise a binding regime. It does not remove the
+ scientific unresolved issue. The smoke test does not load the author stored shocks,
+ does not impose the official cumulative masks, does not extract the headline
+ QE/CBL quantities, and does not compute a same-object exact-versus-approximate
+@@ -354,9 +425,8 @@
+ quantities, or a source-backed corrected mask object followed by that same
+ validation.
+ 
+-The next preflight builds exactly that missing object at the constructibility
+-level, but not yet at the validation level. Starting from the selected
+-active-lambda Dynare runtime, it generates a same-surface Dynare/OccBin file
++The next historical calculation applied the same active-lambda equations to
++the extracted residuals. It generated a Dynare/OccBin file
+ for the baseline D286 residual path and for each of the four official masks:
+ no monetary-policy shock from 2007Q4 onward, no central-bank-liquidity shock,
+ no central-bank-liquidity and QE-bond shocks, and no central-bank-liquidity,
+@@ -364,10 +434,12 @@
+ extract finite headline quantities. In all five runs the lower-bound adapter
+ binds for seven periods, and the maximum clamp error is at machine precision
+ \((1.11\times 10^{-15}\), or \(8.88\times 10^{-16}\) in the most complete
+-mask). This is real progress: the missing object is no longer ``any
+-same-surface official-mask Dynare/OccBin path.'' The remaining object became
+-more precise after the next two audits. First, the same-object input contract
+-was checked directly. The D286 pydsge extraction has a nonzero initial state,
++mask). This supplies finite calculations under the official masks; it does
++not yet establish that their complete paths agree. 
++The comparison first requires the same starting economy. A lag-aware mapping
++matches both the variable and its date: yesterday's capital cannot be replaced
++by today's capital merely because both programs call it capital. The D286
++pydsge extraction has a nonzero initial state,
+ with Euclidean norm about \(96.90\) and maximum absolute component about
+ \(52.83\). Under the lag-aware mapping, all 85 pydsge initial-state entries
+ are accounted for: 75 map by exact name, four generated Dynare auxiliary
+@@ -379,10 +451,11 @@
+ pydsge shock order also matches the Dynare exogenous order exactly, and the
+ generated Dynare surprise-shock block copies the pydsge residual values with
+ zero detected numerical mismatch. Thus initial-state mapping and shock-unit
+-identity are no longer the live excuse for the full-path OBC unresolved issue.
+-
+-Second, using that same-object input contract, the approximation-bound audit
+-still rejects full-path promotion. The standard non-periodic Dynare path and
++identity have been checked for these extracted inputs. That removes those
++particular mismatches as explanations of the observed path difference.
++
++With those inputs matched, the full-path comparison still fails its declared
++approximation screen. The standard non-periodic Dynare path and
+ pydsge align through period \(101\), and the period-\(102\) periodic-cycle
+ diagnostic remains nonbinding and numerically small: the maximum common-state
+ difference is about \(9.24\times10^{-4}\), and the maximum headline-variable
+@@ -391,7 +464,11 @@
+ common-variable difference is about \(166.41\), its maximum headline-variable
+ difference is about \(22.44\), and the largest headline error relative to the
+ same-variable pydsge path scale is about \(2.11\), far above the five-percent
+-diagnostic bound. It also selects a lower-bound binding spell beginning at
++diagnostic bound. The ratio is 211\% of that comparator scale, not a 2.11\%
++error and not an error measured against a known exact solution. The
++periodic-cycle setting allows the solver to return a diagnostic when regime
++iteration cycles; a returned path under that setting still needs its own
++regime and equation checks. It also selects a lower-bound binding spell beginning at
+ period \(112\), after the standard solver has already failed at period
+ \(102\). D336's stronger pydsge exactness scan remains an additional veto:
+ fallback events begin at period \(109\), and material no-exact-candidate
+@@ -400,19 +477,18 @@
+ The \(185\)-period periodic-cycle path does not establish exact OBC validation
+ or an accepted full-path approximation.
+ 
++\Needspace{14\baselineskip}
+ \BGSArchiveSection{Which published tables and figures are genuinely reproduced?}
+ % BGS-VISUAL-RECALL-D238
+ \typeout{BGS-VISUAL-RECALL-RENDER:D238}\BGSVisualRecall{P089}{}{Exact table arithmetic, visual replay, and structural regeneration are distinct.}
+ 
+-\readerbox{\textbf{Earlier conclusion supported.} Part VI separated four
+-different achievements: reproducing arithmetic from stored draws, recreating a
+-plot from public objects, regenerating a result from an independently checked
+-model, and validating posterior or lower-bound claims.  The next block records
+-which achievement applies to Tables 1--2, Appendix Table D.1, and Figures
+-1--5.  Look for the provenance of the inputs and for the stronger inference
+-that each positive reproduction still cannot support.}
+-
+-The answer differs by published object.
++For a table, the immediate question is whether the recorded draws and summary
++rule recover the printed numbers. For a figure, it is whether the data or
++saved model paths recover the plotted economic quantities. An independently
++estimated model must answer a further question: can new draws and solutions
++produce those results while passing the relevant posterior and equilibrium
++checks? The following comparisons preserve this distinction for Tables 1--2,
++Appendix Table D.1 and Figures 1--5.
+ 
+ \paragraph{Tables 1 and 2.}
+ The exact author summary has been rerun from the author-listed public sampler,
+@@ -449,12 +525,12 @@
+ wide replication questions. The local lower-bound fallback paths remain
+ diagnostic calculations without a validated quantitative error bound.
+ 
+-Finally, the online appendix unresolved issue is no longer vague. Baseline posterior
+-and convergence objects, benchmark-mechanism figures, and robustness/model
+-extension objects now each have named replication frontiers.
+-
+-The latest cross-check is deliberately stricter than the earlier draft. D275
+-first repaired an evidence-hygiene problem: the D139A
++The online appendix requires the same distinctions. Baseline posterior
++summaries, mechanism responses, and model or sample extensions each require
++their corresponding inputs. Chapter 26 explains separately what remains to
++be established for Appendices I--L.
++
++The historical D275 check also repaired a recordkeeping problem: the D139A
+ same-surface pydsge--Dynare bridge had briefly been overwritten by a run in
+ the wrong Python environment, but a fresh run in the historical pydsge
+ environment restores the original restricted-bridge pass with a likelihood
+@@ -473,12 +549,13 @@
+ author-output replication evidence; it may not claim final full-BGS
+ replication.
+ 
+-\readerbox{\textbf{What this historical record adds.} The record explains why
+-the restricted likelihood comparison, posterior-ridge finding, public-output
+-replay, and lower-bound qualification in Parts V--VI have their stated scope.
+-It adds no new committee conclusion.  A reader who needs a particular number
+-can now enter through the corresponding scientific question instead of
+-reconstructing the order in which the computations happened.}
++The restricted likelihood comparisons locate agreement between programs;
++the posterior profiles locate combinations the inspected objectives
++distinguish poorly; and the replay calculations recover published numbers.
++The lower-bound tests address an additional requirement: whether the locally
++regenerated counterfactual is an equilibrium of the declared model. Together
++these findings explain both the positive reproduction result and the
++remaining limits stated in Parts V--VI.
+ 
+ 
+ \section{Locating The Historical Numerical Evidence}

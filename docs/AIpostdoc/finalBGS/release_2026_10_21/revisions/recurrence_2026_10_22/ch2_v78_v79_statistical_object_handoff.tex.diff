@@ -1,0 +1,143 @@
+--- v78/statistical_object_handoff.tex
++++ v79/statistical_object_handoff.tex
+@@ -1,6 +1,8 @@
+ Consider a deliberately small statistical example.  Let $z_t$ be an
+-unobserved quarterly output gap: the difference between actual activity and the
+-economy's normal productive level.  Suppose yesterday's best estimate was
++unobserved quarterly output gap, measured as a log difference from the
++chosen normal productive level and multiplied by 100. A value of 1 therefore
++means output is approximately one percent above that reference; changes in
++$z_t$ are measured in percentage points. Suppose yesterday's best estimate was
+ $z_{t-1|t-1}=1.0$ percent, the model predicts that eighty percent persists, and
+ a new survey is noisy.  Before seeing the survey, the model's prediction for
+ today is therefore $z_{t|t-1}=0.8$ percent.  The notation before the vertical
+@@ -21,9 +23,15 @@
+ \qquad P_{t|t-1}=0.8^2P_{t-1|t-1}+V_\epsilon.
+ \]
+ Here $P_{t-1|t-1}$ is yesterday's state-estimation variance, conditional on
+-the observations then available. Multiplication by 0.8 scales the error and
+-therefore multiplies its variance by $0.8^2$; the independent new disturbance
+-adds $V_\epsilon$. Write the survey reading as $y_t$ and its additional
++the observations then available. To see the variance step, subtract the
++predicted mean from the state equation:
++\[
++z_t-z_{t|t-1}
++=0.8\bigl(z_{t-1}-z_{t-1|t-1}\bigr)+\epsilon_t.
++\]
++The two terms on the right have zero covariance under the stated independence
++assumption. Multiplication by 0.8 scales the old error and therefore multiplies
++its variance by $0.8^2$; the new disturbance adds $V_\epsilon$. Write the survey reading as $y_t$ and its additional
+ measurement noise as $\eta_t$. The measurement equation is
+ 
+ \begin{equation}
+@@ -33,7 +41,8 @@
+ 
+ Suppose this prediction gives $P_{t|t-1}=0.08$ and the variance of
+ measurement noise is $R=0.08$, both in squared percentage-point units. These
+-are teaching values. Take the initial-state uncertainty and the economic and
++are teaching values. Here $R$ denotes a measurement-error variance, not the
++gross asset return denoted by $R$ earlier in the chapter. Take the initial-state uncertainty and the economic and
+ measurement disturbances to be Gaussian, with the disturbances independent
+ across dates and of one another and the initial state. Measurement noise has
+ mean zero, so the predicted survey reading is the predicted gap, 0.8.
+@@ -41,9 +50,17 @@
+ conditional on past observations.
+ The prediction-error variance is then their sum,
+ $S_t=P_{t|t-1}+R=0.16$. Why does their relative uncertainty determine the
+-update? Write $a=z_{t|t-1}$ and $P=P_{t|t-1}>0$ temporarily, with $R>0$. Bayes' rule
+-multiplies the Gaussian state prediction and measurement density, so its
+-negative log density, apart from terms independent of $z_t$, is
++update? Write $a=z_{t|t-1}$ and $P=P_{t|t-1}>0$ temporarily, with $R>0$.
++The state prediction assigns more weight to gaps near $a$; the measurement
++density assigns more weight to gaps near the observed $y_t$. Bayes' rule
++multiplies those two densities. Omitting factors that do not depend on $z_t$,
++the updated state density is proportional to
++\[
++\exp\!\left[-\frac{(z_t-a)^2}{2P}\right]
++\exp\!\left[-\frac{(y_t-z_t)^2}{2R}\right].
++\]
++Taking the negative logarithm turns the product into a sum. Apart from terms
++independent of $z_t$, that negative log density is
+ \[
+ \frac12\left[\frac{(z_t-a)^2}{P}+\frac{(y_t-z_t)^2}{R}\right].
+ \]
+@@ -54,7 +71,9 @@
+ \qquad (P+R)m=Ra+Py_t,
+ \qquad m=a+\frac{P}{P+R}(y_t-a).
+ \]
+-Thus the fraction of the observation surprise used in the update is
++Thus the fraction of the observation surprise used in the update is the
++dimensionless gain $K_t$. In this statistical calculation $K_t$ is an update
++weight, not the capital stock of the earlier economic examples:
+ 
+ \begin{equation}
+ K_t=\frac{P_{t|t-1}}{P_{t|t-1}+R}
+@@ -114,7 +133,28 @@
+ observation. In the scalar Gaussian example, $y_t$ is the sum of a Gaussian
+ state prediction and independent Gaussian measurement noise. Its mean is
+ therefore $\widehat y_{t|t-1}=z_{t|t-1}$ and its variance is
+-$S_t=P_{t|t-1}+R$. With the stated values, its standard deviation is
++$S_t=P_{t|t-1}+R$.
++
++The same quadratic that gave the updated state also evaluates this integral.
++Let $V=PR/(P+R)$ and recall $m=a+P(y_t-a)/(P+R)$. Completing the square gives
++\[
++\frac{(z_t-a)^2}{P}+\frac{(y_t-z_t)^2}{R}
++=\frac{(z_t-m)^2}{V}+\frac{(y_t-a)^2}{P+R}.
++\]
++The last term is independent of $z_t$, so it stays outside the integration.
++The first term is a centered Gaussian kernel whose integral is
++$\sqrt{2\pi V}$. Restoring the two original density normalizers therefore gives
++\[
++\begin{aligned}
++p(y_t\mid y_{1:t-1},\theta)
++&=\frac{\exp[-(y_t-a)^2/(2(P+R))]}{2\pi\sqrt{PR}}
++  \int_{-\infty}^{\infty}\exp[-(z_t-m)^2/(2V)]\,\mathrm dz_t\\
++&=\frac{\exp[-(y_t-a)^2/(2(P+R))]}{\sqrt{2\pi(P+R)}}.
++\end{aligned}
++\]
++This explains why the variance used to score the observation is $P+R$,
++although the variance of the updated state is the smaller $V$. With the
++stated values, the observation's predictive standard deviation is
+ $\sqrt{0.16}=0.4$. Observing 1.4 when the predicted measurement is 0.8
+ gives a standardized error $(1.4-0.8)/0.4=1.5$. The resulting density is
+ 
+@@ -185,8 +225,9 @@
+ declared model--measurement combination, not a direct observation of a
+ structural parameter.
+ 
+-A larger likelihood means that the observed path is less surprising under
+-that candidate and parameter value.  It does not mean that every structural
++For the same observed series, sample dates and measurement units, a larger
++likelihood assigns greater density to the observed path under that candidate
++and parameter value.  It does not mean that every structural
+ assumption is true.  Two different models can fit the same observations, just
+ as two mechanisms in a physical experiment can generate similar aggregate
+ signals.
+@@ -198,8 +239,11 @@
+ Neither choice changes the observations.  The choices differ in how they
+ combine information external to this sample with those observations.
+ 
+-Bayesian analysis combines the likelihood with a prior density $p(\theta)$
+-over the declared parameter space. Provided the denominator is finite and
++This is a second use of Bayes' rule. Earlier, the parameters were fixed and
++we updated uncertainty about the hidden gap $z_t$. Now the observations are
++fixed and we update uncertainty about the parameters $\theta$. The likelihood
++has already averaged over possible hidden-state histories. Bayesian analysis
++combines it with a prior density $p(\theta)$ over the declared parameter space. Provided the denominator is finite and
+ positive, normalization gives
+ 
+ \begin{equation}
+@@ -212,7 +256,11 @@
+ The symbol $\vartheta$ in the denominator is only a dummy integration variable
+ that ranges over the same parameter space as $\theta$; it prevents the
+ parameter value in the numerator from being confused with the values being
+-integrated out.
++integrated out. The earlier integral averaged over hidden states to predict
++a measurement; this integral averages over parameter values to normalize
++what we have learned about the economy. Keeping those two unknowns separate
++prevents a state estimate from being mistaken for an estimate of persistence
++or a shock variance.
+ 
+ The posterior records uncertainty about parameters conditional on the
+ candidate, observations and prior. It is the mathematical distribution that

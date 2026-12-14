@@ -1,0 +1,252 @@
+           Inside the BGS QE Result
+Why the Numbers Reproduce, What the Model Leaves Open,
+          and What pydsge Actually Computes
+
+
+               BGS Reconstruction Study
+
+                     July 30, 2026
+Introduction: The Numbers Reappear.
+What Do They Mean?
+
+Gregor Boehl, Gavin Goy, and Felix Strobel ask an important question in A Structural Investigation
+of Quantitative Easing [1]. When the short-term interest rate has reached its lower bound, can a
+central bank still change investment, prices, and household spending by buying long assets? The
+question is not a historical curiosity. Large central-bank balance sheets have become part of modern
+monetary policy, yet the route from an asset purchase to a factory, a price, or a household decision
+remains contested.
+    We call the paper and its authors BGS. Their released output contains a result that is difficult to
+forget: relative to a no-purchase path, investment rises by nearly eight percent, while annual inflation
+falls by about 0.9 percentage point and consumption falls by about 1.2 percent. An intervention
+usually introduced as monetary stimulus appears to build more machines, lower the pace of price
+increases, and persuade households to consume less.
+    The three numbers deserve attention before a single long equation appears. They are the mystery
+that this book investigates.
+
+                         Investment            Annual inflation Consumption
+                          +7.9447%            −0.8965 pp       −1.1552%
+
+                         relative to the     percentage-point      relative to the
+                        no-purchase path          change          no-purchase path
+
+      Visual. Released BGS author-output directions and approximate magnitudes; panels retain their stated
+      units.
+
+     The diagram states the puzzle, not its explanation. The released experiment contains three
+movements that one mechanism must reconcile: investment rises, while inflation and consumption
+fall. The percentage and percentage-point quantities remain in their own units. We now check
+whether the public paths actually contain that pattern, and state exactly what that replay can
+establish before interpretation begins.
+
+
+The replayed public object
+The regenerated author-output paths make the mystery visible. The black dashed line is the
+central-bank-liquidity case, the red dash-dotted line adds government-bond purchases, and the
+orange line adds purchases of capital claims. In the orange path, investment rises after the financial
+crisis while consumption and inflation fall. The figure is not an artist’s impression; it is drawn from
+the stored public output examined later in this book.
+
+
+
+                                                       i
+                                                                                                             ii
+
+                  Investment
+                                                                            Consumption
+
+
+
+
+                                                  Inflation
+
+
+
+
+      Visual. Regenerated investment, consumption, and inflation panels from the stored BGS author output.
+
+
+    The stored author output contains the reported sign pattern. That is a numerical and provenance
+result, not an explanation of why the signs occur or proof that one uniquely specified model generated
+an admissible lower-bound path. The next question is therefore economic: can a holder whose
+financing constraint is scarce transmit one purchase into all three movements?
+
+     The BGS materials contain a coherent and scientifically interesting QE mechanism, and
+     their public output reproduces the striking headline path. The same public materials do
+     not yet support treating that path as an independently validated exact structural effect
+     of one uniquely specified full BGS model.
+
+
+The evidence boundary and the mechanism to test
+The replay exposes the precise boundary for the rest of the report. The paper, its appendices,
+its YAML model, the historical pydsge environment, stored sampler results, and counterfactual
+outputs are connected, but they are not interchangeable. The code is a strong witness to what
+was computed. It cannot silently settle every ambiguity in the paper. Conversely, a dated Python
+interface that no longer imports does not prove that an economic equation is wrong. A serious
+investigation must keep the chain intact long enough to find the first place where the meaning
+changes.
+    The chain also fixes the order of the rest of the book. The graphs establish a replayed numerical
+object; the mechanism chapters name the economic objects that could generate it; only then can
+code comparisons test whether two implementations evaluate the same candidate surface. Code
+evidence therefore follows, rather than replaces, the mathematical branches.
+                                                                                                              iii
+
+                                                                                   replayed successfully
+                                                               pydsge
+               paper and            YAML model                                       tables, figures,
+                                                               solution
+               appendices            definition                                         QE path
+                                                             and sampler
+
+
+
+
+                                   Does the public                                  Is the replayed
+                                                            Does the offi-
+                                    record define                                    magnitude an
+                                                            cial path pass
+                                     one unique                                       exact struc-
+                                                               the exact
+                                     full model?                                      tural effect?
+                                                             regime test?
+
+                                        the available evidence does not complete this lower chain
+      Visual. Evidence chain from paper and model definition to replayed tables, figures, and QE paths; the
+      red branch marks unresolved validation questions.
+
+
+The mechanism the evidence must test
+The result is surprising, but it is not economic nonsense. Its logic begins with the holder of the
+long asset. A private bank cannot expand its balance sheet indefinitely. Its own net worth and the
+promise it makes to depositors limit the assets it can carry. When that capacity is scarce, the bank
+demands an extra return. A central-bank purchase removes some long assets from the constrained
+private balance sheet, so the required return can fall and the market value of installed capital can
+rise. New investment then becomes more attractive.
+    The next movement is a supply response, not the usual story of households rushing to the shops.
+More investment creates productive capacity. Greater capacity can reduce the marginal cost of
+producing goods, which can lower inflation. If the nominal policy rate is stuck at its lower bound,
+lower expected inflation raises the real return on safe saving. Households then have a reason to
+postpone consumption. The three signs can therefore form one chain:
+
+                   central bank         scarce bank           required
+                                                                                   investment
+                    buys long             capacity             capital
+                                                                                      rises
+                      assets                eases            return falls
+
+                                          safe real
+                                                                                   productive
+                   consumption             return              inflation
+                                                                                     capacity
+                       falls               rises at              falls
+                                                                                   lowers cost
+                                         the bound
+      Visual. A candidate causal chain from asset purchases to the three reported signs.
+
+
+    This explanation also shows why the investigation is worthwhile. If the arrows are correct, BGS
+offers an unusual supply-side account of QE. If one arrow uses the wrong date, sign, unit, or regime,
+the same graph becomes a story attached to numbers rather than a result derived from one declared
+economy. The economic idea deserves better than either reflexive acceptance or reflexive dismissal.
+Because each arrow is a claim-bearing object, the next task is to inspect the dates, units, constraints,
+and regime path that make the chain valid. The following sections do that in that order.
+                                                                                                             iv
+
+Where the public mathematical account breaks or branches
+The problem is not the paper’s economic idea. The public mathematical and computational account
+is too compressed and internally unsettled to support its strongest reading without additional
+choices. Several of those choices are consequential enough to define different economies.
+
+                           Timing and
+                                                  Bank valuation          Domains and units
+                         normalization
+                                                    discount-factor       zero-baseline liquidity;
+                         installed capital
+                                                 sign; entrant assets;       actual, notional,
+                          vs. current ser-
+                                                   long-bond payoff         and observed rates
+                       vices; shock scaling
+
+
+
+                                  Model closure                    Regime solution
+                              Appendix C stops before           the official policy masks
+                          relations used by the estimated       do not pass the available
+                             and counterfactual system        exact lower-bound path test
+
+
+                         Each choice can change the object being measured
+
+                                      bank values, required returns, observables,
+                                      policy paths, and the measured QE effects
+
+      Visual. Five locations at which the public model can branch: timing, bank valuation, units, closure,
+      and regime selection.
+
+    The capital clock is the simplest example. Investment chosen today normally creates installed
+capital for a later date; it does not travel backward in time to produce today’s output. The
+bank-discounting sign is equally small on the page and equally large in consequence: reverse it and
+a higher funding return changes the value of future bank resources in the opposite direction. A
+zero-steady-state liquidity stock creates a different kind of problem. Its logarithm does not exist,
+and a GDP share cannot be inserted into a bank balance sheet as though it were a currency amount.
+    None of these questions can be settled by saying that the program ran. A computer is admirably
+literal. It will solve the equations it receives, not the equations an author intended but did not fully
+specify.
+
+
+What the code investigation adds
+The public BGS work is implemented through a historical pydsge environment. Our investigation
+separates four questions that are too often collapsed into the word “bug.”
+    First, can the historical files and serialized Python objects still be read? Compatibility repairs
+answer that engineering question. Second, do the YAML equations, parameter transformations,
+priors, and observation equations encode the intended economic model? That is a model-definition
+question. Third, do the data locate the mechanism, or do materially different combinations of bank
+continuation and shock variance fit nearly as well? That is an identification question. Fourth, does
+the counterfactual path obey the binding and slack inequalities of the lower-bound solution it claims
+to represent? That is an equilibrium question.
+    Walking through those questions produces both positive and negative findings, but they are not
+yet the final verdict.
+    The headline path and central tables reappear, the historical objects load after compatibility
+repair, and restricted pydsge–Dynare likelihoods align at declared points. At the same time, the
+public record does not identify one unique full active-liquidity model, the posterior does not separate
+                                                                                                      v
+
+mechanism from shocks, and the official lower-bound path has not passed the available exact regime
+test. These computational findings belong after the mathematical branches because a program can
+evaluate only the candidate it receives; the regime and posterior checks therefore qualify, rather
+than replace, the economic reconstruction.
+    The cross-software comparison is especially useful. At several specified parameter settings,
+pydsge and the Dynare translation produce closely aligned likelihood values for the restricted
+source-led model. That agreement makes it unlikely that the restricted result is a numerical quirk
+of one program. This is a genuine success for the restricted reconstruction, but it does not resolve
+every ambiguity in the public model.
+    The strongest negative result concerns the official lower-bound counterfactual. The published
+calculation uses a fast approximation accepted in the literature. Yet the official masks do not pass
+the available exact spell test, and a separate search finds no accepted exact path for the relevant
+flagged events. Nearby forced-regime paths differ materially where the headline interpretation is
+sensitive. The public values remain reproducible author-approximation outputs; current evidence
+does not establish them as independently validated exact structural effects.
+    The posterior raises a different warning. Combinations of banker survival and shock variances
+remain on a ridge with similar fit, but they divide the historical episode differently between financial
+amplification and shocks. Running longer along the same ridge may describe it more thoroughly
+without telling us which explanation is more credible. The problem is identification, not merely
+computing time.
+
+
+How the book earns the answer
+The replay has made the puzzle concrete and the evidence boundary visible. The rest of the book
+follows one cumulative route, with each stage answering the question left by the one before it. It first
+builds the small macro-finance economy needed for the diagnosis; it then follows the source equations
+in their own order, restoring compressed timing and first-order conditions. That foundation permits
+a finite family of economically distinct BGS readings. The report next separates mathematical and
+theoretical problems from compatibility and numerical problems, translates the named restricted
+candidate into Dynare for like-for-like checks, and finally returns to the published tables, figures,
+appendix claims, and headline path. At each stage the object being tested and the strength of the
+conclusion remain explicit.
+    The chapters that follow let a reader examine the diagnosis without opening the paper at every
+equation. The foundations come first because the faults make sense only after we know what the
+disputed equations are supposed to do. The first chapter begins with a household deciding how much
+to save across two dates. That valuation becomes the bank’s discount factor, so the reader meets
+the disputed sign and timing as an economic question rather than as an unexplained correction.
+From there, the Parts move through the constrained-bank mechanism and lower-bound solution,
+candidate reconstruction, evidence, and the final return to the opening purchase.
+

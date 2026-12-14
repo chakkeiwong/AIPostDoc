@@ -1,0 +1,99 @@
+--- v71/bgs_forensic_opening_repaired_main.tex
++++ v72/bgs_forensic_opening_repaired_main.tex
+@@ -15466,8 +15466,13 @@
+ \ifdefined\bgsreferenceflag
+ \backmatter
+ 
+-\part*{Reference Guide}
+-\addcontentsline{toc}{part}{Reference Guide}
++% Write the contents entry while the unnumbered part title is on its page.
++\begingroup
++\edef\BGSReferenceSavedDepth{\number\value{secnumdepth}}
++\setcounter{secnumdepth}{-2}
++\part{Reference Guide}
++\setcounter{secnumdepth}{\BGSReferenceSavedDepth}
++\endgroup
+ 
+ \chapter*{Reference A: Notation And Equation Guide}
+ \addcontentsline{toc}{chapter}{Reference A: Notation And Equation Guide}
+@@ -15543,7 +15548,7 @@
+ $I_t,i_t$ & investment & flow and log deviation & capital-producer FOC C.58 \\
+ $Q_t,q_t$ & capital-claim price or Tobin's $q$ & asset price at end of period & C.8, C.58, C.62 \\
+ $R^k_t,r^k_t$ & gross return on capital claims & payoff on capital bought at the previous price & C.8, C.55, C.62, C.72 \\
+-$MC_t,mct$ & real marginal cost & final-good producer cost object & C.60, C.67 \\
++$MC_t,mc_t$ & real marginal cost & final-good producer cost object & C.60, C.67 \\
+ $MPK_t,mpk_t$ & marginal product of capital & effective-capital object & C.61, C.62, C.64 \\
+ $z_t$ & technology shock in BGS production rows & log deviation process & C.65, C.87 \\
+ $v_{i,t}$ & investment-specific shock & primitive efficiency shock; normalized FOC innovation is defined separately & C.59, C.90 \\
+@@ -15624,6 +15629,7 @@
+ process/observable. The bridge between them is a measurement conversion, not
+ a log transformation of a zero steady-state stock.
+ 
++\clearpage
+ \section*{Settled Derivations And Remaining Model Reconciliation}
+ % BGS-VISUAL-P242 (D266)
+ \BGSVisualPlacement{P242}
+@@ -15667,6 +15673,7 @@
+ the complete corrected system, so its quantitative implications still require
+ a separately specified computation.
+ 
++\clearpage
+ \section*{Equation Family Map}
+ % BGS-VISUAL-P243 (D267)
+ \BGSVisualPlacement{P243}
+@@ -15716,11 +15723,11 @@
+ \renewcommand{\theequation}{RB.\arabic{equation}}
+ \renewcommand{\theHequation}{release.RB.\arabic{equation}}
+ 
+-\wherebox{Chapter 4 now derives the household baseline, dated asset payoffs,
+-bank funding, continuation value, promise constraint, portfolio wedge, and QE
+-capacity effect in causal order.  This concordance retains the complete
+-two-bank numerical spell check and every intermediate equation without asking
+-the continuous reader to learn the bank mechanism twice.}
++\wherebox{The two banks below have the same accounts but different limits on
++what depositors can recover. Returning to Chapter 4's mechanism through this
++comparison makes the financing constraint visible in numbers. The intermediate
++equations then show how the same constraint creates an excess-return wedge
++and why the identity of the asset seller matters for QE.}
+ 
+ \input{release_2026_10_21/source/sme_scene_bank}
+ 
+@@ -15731,21 +15738,34 @@
+ \renewcommand{\theequation}{RC.\arabic{equation}}
+ \renewcommand{\theHequation}{release.RC.\arabic{equation}}
+ 
+-\wherebox{The main route teaches duration once and then moves to vector and
+-source-specific objects.  This concordance retains the longer scalar
+-substitutions and the source New Keynesian example for readers who want to
+-check every intermediate step without interrupting that route.}
++\wherebox{One extra period at the lower bound changes today's solution
++because it changes tomorrow's expected conditions. The scalar calculations
++below make that dependence explicit, first by collecting coefficients and
++then by testing the proposed dates. The New Keynesian example returns to the
++same idea through household saving and firms' price choices.}
+ 
+ \section*{Arbitrary-Floor Scalar Substitutions}
+ \addcontentsline{toc}{section}{Arbitrary-Floor Scalar Substitutions}
+ 
+ \input{release_2026_10_21/source/lower_bound_scalar_duration_concordance}
+ 
++\Needspace{19\baselineskip}
+ \section*{OccBin Scalar And New Keynesian Source Example}
+ \addcontentsline{toc}{section}{OccBin Scalar And New Keynesian Source Example}
+ 
++The failed one-period candidate shows why imposing today's floor is only
++part of the calculation. Future policy changes expected demand, and expected
++demand changes today's solution. The first comparison recalls the two policy
++relations that must be combined with that forward-looking behavior.
+ \BGSVisualPlacement{P136}
++
++The proposed duration supplies a sequence of equations. Solving that sequence
++does not yet prove it is the applicable one: the resulting notional rates
++must put every date on the side of the floor that was assumed. This is the
++additional calculation represented in the next diagram.
+ \BGSVisualPlacement{P137}
++The source scalar model makes the feedback and the sign test explicit before
++we carry them into household consumption and firms' pricing decisions.
+ 
+ \input{release_2026_10_21/source/lower_bound_occbin_nk_concordance}
+ 

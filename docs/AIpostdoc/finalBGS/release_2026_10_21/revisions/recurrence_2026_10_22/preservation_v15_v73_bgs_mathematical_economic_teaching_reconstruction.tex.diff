@@ -1,0 +1,2685 @@
+--- v15/source/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v73/source/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -2073,9 +2073,11 @@
+ Here $U_t$ is lifetime utility evaluated at date $t$, $E_t$ averages over
+ future states using date-$t$ information, and $i$ counts how many periods ahead
+ a term lies.  The discount factor $0<\beta<1$ gives later utility less weight.
+-$C_t$ is consumption, $h$ measures consumption habit, $L_t$ is labor, $\chi$
+-sets the relative weight on labor effort, and $\varphi$ controls how rapidly
+-the marginal discomfort of labor rises.
++$C_t$ is consumption, $0\leq h<1$ measures consumption habit, $L_t\geq0$
++is labor, $\chi>0$ sets the relative weight on effort, and $\varphi\geq0$
++controls how rapidly its marginal discomfort rises. The logarithm requires
++$C_{t+i}-hC_{t+i-1}>0$ along the consumption path. We consider an interior
++choice with positive total marginal utility of current consumption.
+ \begin{equation}
+ U_t
+ =
+@@ -2090,8 +2092,7 @@
+ \paragraph{Annotation.}
+ The household chooses its own consumption path, so this is internal habit:
+ current consumption also changes next period's utility through its habit stock.
+-We require $C_t-hC_{t-1}>0$ and positive total marginal utility for the interior
+-conditions below. Smets--Wouters instead holds aggregate lagged consumption
++Smets--Wouters instead holds aggregate lagged consumption
+ fixed in each household's choice; that external-habit distinction changes the
+ consumption derivative. No financial friction has entered here.
+ 
+@@ -2117,6 +2118,11 @@
+ earnings; entrants receive startup funds from the household.
+ 
+ \paragraph{GK2013 eqs. (3)--(4): labor supply and safe Euler equation.}
++Write $u_{C,t}>0$ for the marginal value of current consumption, including its
++effect on next period's internal habit. It is the lifetime-utility derivative
++expressed in date-$t$ utility units; the full derivative is expanded below.
++The stochastic discount factor $\Lambda_{t,t+1}$ compares that value across
++dates. Labor income and saving must then satisfy
+ \begin{equation}
+ u_{C,t}W_t=\chi L_t^\varphi,
+ \qquad
+@@ -2259,6 +2265,16 @@
+ holdings are funded; the incentive constraint will tell us why the funding is
+ limited.
+ 
++Before writing those returns, keep the objects and their dates separate. The
++real price $Q_t>0$ buys one private capital claim at date $t$; $Z_{t+1}$ is its
++next-period rental payoff, $0\leq\delta\leq1$ is the depreciation rate, and
++$\xi_{t+1}>0$ is the capital-quality shock. The long bond has real price
++$q_t>0$ and pays one nominal coupon at the next date. The price level $P_t>0$
++measures currency units per consumption good, so a nominal unit received at
++$t+1$ buys $1/P_{t+1}$ goods. These are prices and
++quantities of positions chosen today, not the returns already realized on
++yesterday's positions.
++
+ \paragraph{GK2013 eq. (5): return on private securities.}
+ \begin{equation}
+ R^k_{t+1}
+@@ -2275,6 +2291,9 @@
+ determines $Z_t$ and $Q_t$ given the exogenous quality process.
+ 
+ \paragraph{GK2013 eq. (6): return on long-term government bonds.}
++GK2013's printed equation (6) uses $1/P_t$ for the next coupon. Following the
++payoff clock in Chapter 4, we use $1/P_{t+1}$ below: the coupon is converted
++into goods at its payment date. This is an explicit local timing correction.
+ \begin{equation}
+ R^b_{t+1}
+ =
+@@ -2287,9 +2306,9 @@
+ It pays one nominal unit at $t+1$, so the coupon buys $1/P_{t+1}$ goods when
+ it is received. Deflating it by $P_t$ would mix a date-$t$ goods conversion
+ with a date-$t+1$ payoff. This timing also agrees with the later nominal-price
+-identity $P_tq_t$ and the nominal-to-real return conversion. Private capital
+-claims use price $Q_t$; long bonds use price $q_t$. Confusing the two symbols
+-would therefore conflate assets with different prices and payoffs.
++identity $P_tq_t$ and the nominal-to-real return conversion. Private capital claims use price
++$Q_t$; long bonds use price $q_t$. Confusing the two symbols would therefore
++conflate assets with different prices and payoffs.
+ 
+ \subsection{GK2013 Section 2.2.1: The Bank's Maximization Problem}
+ 
+@@ -2322,6 +2341,9 @@
+ is price times quantity.
+ 
+ \paragraph{GK2013 eq. (7): individual bank balance sheet.}
++Let $n_t$ be the bank's net worth after inherited payoffs are received, and
++$d_t$ its deposits raised for the new portfolio. Both are measured in
++consumption goods. The two asset values must equal these two funding sources:
+ \begin{equation}
+ Q_t s_t+q_t b_t=n_t+d_t .
+ \label{eq:s08-gk-eq07-bank-balance}
+@@ -2348,6 +2370,13 @@
+ therefore reduce its net worth and asset capacity next period.
+ 
+ \paragraph{GK2013 eq. (9): banker value.}
++A banker continues for another period with probability $0\leq\sigma<1$ and
++returns wealth to the household upon exit. Survival is independent of asset
++returns conditional on aggregate information. The household discounts a payout
++$i$ periods ahead by
++$\Lambda_{t,t+i}=\prod_{j=1}^i\Lambda_{t+j-1,t+j}$. Assume expected absolute
++discounted exit payouts are summable and the discounted surviving continuation
++value vanishes at an infinite horizon. The value of operating the bank is then
+ \begin{equation}
+ V_t
+ =
+@@ -2357,12 +2386,8 @@
+ \end{equation}
+ 
+ \paragraph{Annotation.}
+-Here $0\leq\sigma<1$, survival is independent of asset returns conditional
+-on aggregate information, and
+-$\Lambda_{t,t+i}=\prod_{j=1}^i\Lambda_{t+j-1,t+j}$. We assume the expected
+-absolute discounted exit payouts are summable and the discounted surviving
+-continuation value vanishes at an infinite horizon. These conditions permit
+-the sum and recursive value to agree. The weights
++The summability and terminal conditions let this payout sum agree with the
++recursive value used below. The weights
+ $(1-\sigma)\sigma^{i-1}$ are exit probabilities. A continuing
+ banker keeps earnings inside the intermediary because extra net worth relaxes
+ future constraints; an exiting banker pays wealth back to the household.
+@@ -2384,6 +2409,10 @@
+ require its own payout and terminal conditions.
+ 
+ \paragraph{GK2013 eq. (10): incentive constraint.}
++A banker can divert a fraction $0<\theta\leq1$ of private claims. Government
++bonds are less divertible: their fraction is $\Delta\theta$, with
++$0\leq\Delta<1$. Depositors require the value lost by abandoning the bank to
++cover the value available from diversion:
+ \begin{equation}
+ V_t\geq \theta Q_t s_t+\Delta\theta q_t b_t,
+ \qquad 0\leq \Delta<1.
+@@ -2466,13 +2495,15 @@
+ The augmented discount factor in GK2013 eq. (11) is the asset-pricing version
+ of that envelope logic. The household SDF $\Lambda_{t,t+1}$ converts future
+ resources into date-$t$ household value. The extra factor $\Omega_{t+1}$
+-converts future resources into date-$t$ bank-franchise value, because future
+-bank net worth relaxes future balance-sheet constraints. Thus
++values one unit of bank net worth at date $t+1$, combining payout on exit
++with franchise value on continuation. The household SDF then discounts that
++next-date value to $t$. Their product, rather than $\Omega_{t+1}$ alone,
++therefore prices future bank resources today. Thus
+ $\widetilde{\Lambda}_{t,t+1}$ is not a second household preference. It is the
+ household SDF multiplied by the marginal continuation value of a unit of bank
+ net worth.
+ 
+-\subsubsection*{The bank's constrained choice before the five-line summary}
++\subsubsection*{The bank's constrained choice before the compact solution summary}
+ 
+ \paragraph{What is being chosen?}
+ At date $t$, the bank takes its net worth $n_t$, prices, and expected returns
+@@ -2491,7 +2522,8 @@
+ A binding incentive constraint may be weakly binding, with $\lambda_t=0$;
+ strictly positive shadow value is a further condition.
+ 
+-The optimized continuation value has only one bank-specific state, net worth.
++Assume the optimized continuation value is finite and differentiable for
++positive net worth. It has only one bank-specific state, net worth.
+ At fixed aggregate prices and states, scaling net worth and every feasible
+ position by $a>0$ scales both the objective and the incentive constraint.
+ Thus $V_t(an)=aV_t(n)$, and differentiability gives
+@@ -2562,7 +2594,7 @@
+ bank's private shadow value of capacity.
+ 
+ \medskip
+-\noindent\textbf{The five-line summary, now derived.}
++\noindent\textbf{The compact bank solution summary, now derived.}
+ \par\smallskip
+ \readerbox{
+ \begin{align*}
+@@ -2616,7 +2648,7 @@
+  \eta_t=E_t\Lambda_{t,t+1}\Omega_{t+1}R_{t+1}.
+ \]
+ With $\widetilde{\Lambda}_{t,t+1}=\Lambda_{t,t+1}\Omega_{t+1}$, this is
+-exactly the five-line value form above. The economic content is simple:
++exactly the compact bank value representation above. The economic content is simple:
+ after deposits are substituted out, an extra dollar of risky assets matters
+ only through its excess return over the safe deposit cost, while an extra
+ dollar of net worth matters through the safe return it saves the banker from
+@@ -2731,6 +2763,14 @@
+ source model.
+ 
+ \paragraph{One bad-return shock walkthrough.}
++The following sign chain is conditional. Hold the inherited portfolio and the
++current settlement convention fixed for the first net-worth movement; assume
++the bank constraint is binding or close enough to binding that a loss raises
++its shadow value; and hold fixed the other responses that could offset the
++capacity change. Household portfolio substitution, asset-supply changes, and
++general-equilibrium price movements can weaken or reverse later links, so the
++chain is a mechanism diagnostic rather than an unconditional equilibrium
++comparative static.
+ Consider a negative capital-quality or asset-return shock. First, a low
+ realized $R^k_t$ reduces $n_t$ in
+ equation~\eqref{eq:s08-gk-eq08-bank-net-worth}. Second, lower $n_t$ makes the
+@@ -2739,12 +2779,25 @@
+ multiplier $\lambda_t$ rises if banks still want to hold more assets than
+ depositors will finance. Fourth, equations~\eqref{eq:s08-gk-eq12-eq13-spreads}
+ say that higher $\lambda_t$ requires higher discounted excess returns on
+-bank-held assets. Fifth, higher required returns show up as lower current
+-asset prices, especially lower $Q_t$ for private capital claims. Sixth, lower
+-$Q_t$ depresses investment through the capital-producer FOC in section 3; the
+-remaining equilibrium conditions transmit that financial tightening to
+-output, inflation, and policy variables. This is the financial accelerator
+-channel that LSAPs try to lean against.
++bank-held assets. The fifth link, from the required spread to the current
++price $Q_t$, needs one further condition. Denote the next private-claim payoff
++by $X^k_{t+1}=[Z_{t+1}+(1-\delta)Q_{t+1}]\xi_{t+1}$. Substituting its return
++into the definition of $\nu^k_t$ gives
++\[
++\nu^k_t
++=\frac{E_t[\widetilde\Lambda_{t,t+1}X^k_{t+1}]}{Q_t}-\eta_t,
++\qquad
++Q_t=\frac{E_t[\widetilde\Lambda_{t,t+1}X^k_{t+1}]}{\nu^k_t+\eta_t}.
++\]
++Hold the positive discounted payoff in the numerator and the funding valuation
++$\eta_t$ fixed, with $\nu^k_t+\eta_t>0$. A higher required excess value then
++lowers $Q_t$. This conditional comparison isolates the financing effect from
++changes in future rents, resale prices and discounting. Sixth, a lower $Q_t$
++reduces the incentive to install capital through the capital-producer FOC in
++section 3. The remaining equilibrium conditions determine the responses of
++investment, output, inflation and policy. This is the financial accelerator
++channel that LSAPs try to lean against; its equilibrium size requires those
++other responses as well.
+ 
+ \subsubsection*{Bad-return sign table}
+ % BGS-VISUAL-P107 (D116)
+@@ -2946,9 +2999,11 @@
+ the individual value and leverage relations must now be summed without losing
+ the return timing or the startup funds of entering banks.
+ 
++\begin{samepage}
+ \subsection{GK2013 Section 2.2.3: Aggregation}
+ % BGS-VISUAL-P108 (D117)
+ \BGSVisualPlacement{P108}
++\end{samepage}
+ 
+ Aggregation carries the individual bank result into the market-level object
+ that QE can relax.  Common leverage capacity makes the individual constraint
+@@ -2969,6 +3024,10 @@
+ aggregate private-bank holdings.
+ 
+ \paragraph{GK2013 eq. (18): aggregate net worth.}
++Write $N_t$ for net worth summed across banks. For $N_{t-1}>0$, the inherited
++asset values divided by $N_{t-1}$ are leverage ratios. The surviving fraction
++$\sigma$ retains its earnings, and entering banks receive the household
++transfer $X$ already present in the household budget:
+ \begin{equation}
+ N_t
+ =
+@@ -2981,9 +3040,11 @@
+ \end{equation}
+ 
+ \paragraph{Annotation.}
+-Asset-return losses are magnified by leverage ratios. Lower $N_t$ tightens
+-equation~\eqref{eq:s08-gk-eq17-aggregate-bank-capacity}; tighter capacity
+-raises spreads; higher spreads depress capital values and investment.
++Asset-return losses are magnified by leverage ratios. At a given $\phi_t$,
++lower $N_t$ reduces the capacity in
++\eqref{eq:s08-gk-eq17-aggregate-bank-capacity}. The preceding bad-return
++walkthrough explains the additional conditions under which that reduction
++raises spreads and lowers capital prices and investment.
+ 
+ \paragraph{Source-compressed fill-in: aggregate net-worth law.}
+ Equation~\eqref{eq:s08-gk-eq18-aggregate-net-worth} is the individual
+@@ -3086,18 +3147,24 @@
+ 
+ \subsubsection*{Toy QE reallocation example}
+ \readerbox{
++For this illustrative accounting comparison, hold prices, net worth $N_t$ and
++leverage capacity $\phi_t$ fixed. The central bank buys from banks at those
++prices; banks use the proceeds to retire deposits. Assets and deposit debt
++therefore fall by the same amount, leaving bank equity unchanged.
++\par\smallskip
+ Suppose aggregate adjusted bank capacity is $\phi_tN_t=110$, $\Delta=0.5$,
+-and the private sector initially must hold private securities worth $80$ and
++and banks initially hold private securities worth $80$ and
+ long bonds worth $60$. At the pre-purchase prices, the adjusted private-bank load is
+ $80+0.5(60)=110$, so the constraint binds exactly. If the central bank buys $20$ of
+ private securities and households do not offset the purchase, the bank load
+ falls to $60+0.5(60)=90$, relaxing the constraint. If instead households
+ quickly buy fewer securities or bonds when spreads fall, the private-bank load
+-can move back toward the original $110$. In the model, high $\kappa$ makes
+-household holdings sluggish, so the central-bank purchase has more bite. Low
+-$\kappa$ makes households elastic arbitrageurs, so they undo more of the
+-balance-sheet reallocation.
+-
++can move back toward the original $110$. The next section introduces
++$\kappa>0$, the curvature of the cost of changing direct household holdings.
++High $\kappa$ makes those holdings less responsive to spreads, so more of the
++initial capacity relief remains. Low $\kappa$ makes households elastic
++arbitrageurs, so they undo more of the balance-sheet reallocation.
++\par\smallskip
+ The same-sized bond purchase has a smaller direct effect because $\Delta<1$.
+ If the central bank buys $20$ of long bonds instead, the adjusted bank load
+ falls from $80+0.5(60)=110$ to $80+0.5(40)=100$. The purchase relaxes the
+@@ -3138,8 +3205,9 @@
+ 
+ \paragraph{Why private-security purchases are mechanically stronger.}
+ Equation~\eqref{eq:s08-gk-eq21-purchase-effect} lets us compare two purchases
+-that have the same market value. Hold $N_t$, $\phi_t$, $S_t$, and $B_t$ fixed
+-for the moment. A marginal private-security purchase changes the right-hand
++that have the same market value. Hold prices $Q_t,q_t$, net worth $N_t$,
++leverage capacity $\phi_t$, total supplies $S_t,B_t$, and $\Delta$ fixed
++for this partial comparison, using the deposit-retirement settlement above. A marginal private-security purchase changes the right-hand
+ side by
+ \begin{equation}
+ \frac{\partial}{\partial (Q_tS^g_t)}
+@@ -3426,8 +3494,10 @@
+ % BGS-VISUAL-P111 (D120)
+ \BGSVisualPlacement{P111}
+ 
+-The model produces a one-period expected excess return on a long bond, while
+-empirical panels report yields rather than the symbol $\Psi_t$. A stream of
++The bank conditions determine a discounted expected excess return on a long
++bond, while empirical panels report yields. The realized return ratio $\Psi$
++introduced below is a third quantity: it separates the realized long-bond
++return from a frictionless comparison return. A stream of
+ coupon-like payoffs and resale prices can be represented by the single
+ yield-to-maturity that gives it the same present value. This translation adds
+ no bank friction. It asks what constant discount rate would price the same
+@@ -3443,10 +3513,12 @@
+ policy discussions often report yields. GK2013 uses both languages. The price
+ $P_tq_t$ is the present value of future coupons. The yield $i^n_{bt}$ is the
+ single constant rate that would produce that same present value if every
+-future coupon were discounted at that rate. Thus a lower required excess
+-return raises the price of the coupon stream and mechanically lowers its
+-constant-yield representation. Equations (26)--(28) provide this unit
+-conversion and no-arbitrage pricing relation. The QE mechanism remains the
++future coupon were discounted at that rate. A higher price of the same
++positive coupon stream corresponds to a lower yield. To connect that price
++change to financing relief, we must also specify which future returns and
++payoffs are held fixed. Equations (26)--(28) provide the source's pricing
++representation and yield conversion; the stochastic expectation convention
++is examined explicitly below. The QE mechanism remains the
+ balance-sheet wedge derived above.
+ 
+ \paragraph{GK2013 eq. (26): nominal price of the consol.}
+@@ -3491,8 +3563,11 @@
+ pricing in this chapter uses the expectation-of-reciprocal identity just derived.
+ 
+ \paragraph{GK2013 eq. (27): separating frictionless and excess-return parts.}
+-Define the frictionless nominal return $R^{bn*}_{t+j}$ and
+-$\Psi_{t+j}=R^{bn}_{t+j}/R^{bn*}_{t+j}$. Then
++Let $R^{bn*}_{t+j}>0$ be the comparison nominal return without the market
++friction, and define the realized-return ratio
++$\Psi_{t+j}=R^{bn}_{t+j}/R^{bn*}_{t+j}$. As in Chapter 4, this ratio differs
++from $\nu^b_t=E_t[\widetilde\Lambda_{t,t+1}(R^b_{t+1}-R_{t+1})]$ in the
++bank's portfolio condition. Factoring each realized return gives the source form
+ \begin{equation}
+ P_tq_t
+ =
+@@ -3527,42 +3602,41 @@
+ yield number.
+ 
+ \paragraph{Annotation.}
+-The yield can move because the expected frictionless nominal-rate path moves
+-or because the excess-return component $\Psi$ moves. LSAPs in GK2013 work by
+-compressing the excess-return component generated by limits to arbitrage.
+-That is a cleaner bridge to empirical yield evidence than saying simply that
+-the central bank ``lowers yields.''
++GK2013's first-order discussion separates movements in the expected
++frictionless nominal-return path from the financing component. Relieving
++limits to arbitrage can reduce that financing component. At the same time,
++stronger activity and inflation can raise expected future policy rates and
++offset part of the yield decline (GK2013, section 2.5, p.\ 27).
+ 
+ \paragraph{Price-yield interpretation.}
+-Hold fixed, as a thought experiment, the expected frictionless nominal-return
+-sequence $R^{bn*}_{t+j}$. Then the only moving part in
+-equation~\eqref{eq:s08-gk-eq27-consol-price-frictions} is the wedge
+-$\Psi_{t+j}$. If LSAPs relax constrained private balance sheets, the required
+-excess return on the long bond falls, so the relevant $\Psi$ terms fall
+-toward one. Lower required future returns make the denominator in the coupon
+-pricing expression smaller and the current consol price $P_tq_t$ higher. A
+-higher price for the same stream of unit coupons corresponds, by
+-equation~\eqref{eq:s08-gk-eq28-yield-to-maturity}, to a lower constant yield
+-$i^n_{bt}$. This is the precise sense in which QE can lower observed long
+-yields even if the expected frictionless short-rate path is not the moving
+-piece.
++Return to Chapter 4's conditional comparison. Consider two deterministic
++positive return paths with the same frictionless sequence $R^{bn*}_{t+j}$,
++the same unit coupons, and convergent coupon-price sums. Suppose financing
++relief weakly lowers each ratio $\Psi_{t+j}$, with a strict fall at least once.
++Every coupon denominator then weakly falls, at least one discounted coupon
++rises, and the consol price $P_tq_t$ rises. The equivalent yield falls because
++$i^n_{bt}=1/(P_tq_t)$. Certainty makes the two expectation conventions agree
++in this comparison.
++
++Under uncertainty, a lower discounted expected excess value $\nu^b_t$ alone
++does not order the realized-return ratios $\Psi_{t+j}$. Nor does holding the
++expected frictionless path fixed hold fixed its joint distribution with
++those ratios. The price ordering therefore requires the stated path
++comparison; it is not an automatic consequence of a lower bank spread.
+ 
+ \paragraph{Yield bridge in one line.}
+-Holding the frictionless return path or distribution fixed, and conditional
+-on the capacity and arbitrage assumptions above, the mechanism is
+-\begin{align*}
+-\text{LSAP relaxes bank capacity}
+-&\Longrightarrow
+-\text{required long-bond spread falls}
+-\Longrightarrow
+-\Psi \text{ moves toward }1,\\
+-&\Longrightarrow
+-\text{bond price rises}
+-\Longrightarrow
+-\text{constant yield falls}.
+-\end{align*}
+-The infinite sums define the price formally; this chain gives its economic
+-translation.
++For those two deterministic paths, the price-to-yield step is
++\[
++\begin{gathered}
++\text{same frictionless path and coupons; each }\Psi_{t+j}
++\text{ weakly lower, one strictly lower}\\
++\Longrightarrow\quad
++\text{consol price higher}\quad\Longrightarrow\quad
++\text{constant yield lower}.
++\end{gathered}
++\]
++The bank mechanism explains why financing relief can motivate this comparison.
++The additional path assumptions establish its sign.
+ 
+ \subsubsection*{Two-coupon arithmetic example}
+ \readerbox{
+@@ -3575,7 +3649,7 @@
+ +\frac{1}{(1.02\cdot1.04)^2}
+ \approx 1.831.
+ \]
+-If LSAPs compress the wedge to $\Psi=1.00$, the same toy price becomes
++If the comparison path has $\Psi=1.00$, the same toy price becomes
+ \[
+ \frac{1}{1.04}+\frac{1}{1.04^2}\approx 1.886.
+ \]
+@@ -3603,20 +3677,21 @@
+ movements.
+ 
+ \paragraph{Source-compressed fill-in: why $\Psi$ is the QE object.}
+-GK2013's eq. (27) keeps the decomposition inside the coupon-pricing product:
+-each future nominal return is written as the product
+-$\Psi_{t+j}R^{bn*}_{t+j}$. This source decomposition separates two objects.
+-The frictionless nominal return sequence $R^{bn*}_{t+j}$ carries the usual
+-expected short-rate component. The wedge $\Psi_{t+j}$ carries the excess
+-return created by limits to arbitrage. Equation (28) then asks which constant
+-yield $i^n_{bt}$ prices the same coupon stream. The statement that QE simply
+-``lowers long rates'' is therefore too broad. GK2013's narrower claim is that
+-LSAPs can lower yields when relieving balance-sheet limits compresses the
+-$\Psi$ component inside the source's pricing equation.
+-
++GK2013's eq. (27) factors each future nominal return as
++$\Psi_{t+j}R^{bn*}_{t+j}$. The factorization makes room for both financing
++relief and the response of frictionless rates. Its first-order interpretation
++connects bank limits to the financing component of the long yield; the exact
++realized-return ratio remains distinct from the bank's discounted expected
++excess value. Equation (28) translates the resulting coupon price into a yield.
++To infer a yield decline from an LSAP, we must establish that financing relief
++outweighs any offsetting rate response, rather than infer the sign from the
++purchase alone.
++
++\par\noindent\begin{minipage}{\linewidth}
+ \section{GK2013 Section 3: Production Sector, Government, And Equilibrium}
+ % BGS-VISUAL-P112 (D121)
+ \BGSVisualPlacement{P112}
++\end{minipage}\par
+ 
+ The financial mechanism is now complete but not yet a macroeconomic model.
+ It tells us why a constrained bank may require an excess return and how a
+@@ -3628,8 +3703,9 @@
+ market clearing makes every claimed position belong to someone.
+ 
+ The decisive link between finance and production is Tobin's $Q$, the market
+-value of another installed unit of capital. A lower required return raises
+-that value, which gives capital producers a reason to invest. BGS preserves
++value of another installed unit of capital. Under the fixed-payoff comparison
++above, a lower required return raises that value and gives capital producers
++a reason to invest. BGS preserves
+ this transmission from asset values to installation while embedding it in a
+ richer Smets--Wouters propagation system than GK2013's compact closure.
+ 
+@@ -3643,12 +3719,20 @@
+ \BGSVisualPlacement{P113}
+ 
+ \paragraph{GK2013 eq. (29): production.}
++Let $Y_t$ be intermediate output, $A_t>0$ total factor productivity, $K_t>0$
++capital services available after the quality shock, and $L_t>0$ labor. The
++capital elasticity $0<\alpha<1$ fixes capital's share in the Cobb--Douglas
++technology:
+ \begin{equation}
+ Y_t=A_tK_t^\alpha L_t^{1-\alpha}.
+ \label{eq:s08-gk-eq29-production}
+ \end{equation}
+ 
+ \paragraph{GK2013 eqs. (30)--(31): factor prices and capital payoff.}
++The competitive firm sells output at relative price $P^m_t>0$, measured in
++final goods. It pays wage $W_t$ per unit of labor and rental payoff $Z_t$ per
++unit of capital services. At an interior input choice, each payment equals
++the corresponding marginal product valued at $P^m_t$:
+ \begin{equation}
+ W_t=P^m_t(1-\alpha)\frac{Y_t}{L_t},
+ \qquad
+@@ -3657,6 +3741,9 @@
+ \end{equation}
+ 
+ \paragraph{GK2013 eq. (32): capital accumulation with quality shock.}
++Investment $I_t$ adds new capital at the end of $t$. Undepreciated old capital
++and this new investment both face quality shock $\xi_{t+1}$ before they
++supply services at $t+1$:
+ \begin{equation}
+ K_{t+1}=\xi_{t+1}\left[I_t+(1-\delta)K_t\right].
+ \label{eq:s08-gk-eq32-capital-accumulation}
+@@ -3716,6 +3803,12 @@
+ adjustment cost.
+ 
+ \paragraph{GK2013 eq. (33): capital producer objective.}
++For positive investment, $I_\tau/I_{\tau-1}$ measures its growth relative to
++inherited investment. The differentiable function $f$ adds an installation
++cost per unit, so producing $I_\tau$ costs
++$[1+f(I_\tau/I_{\tau-1})]I_\tau$ final goods. We consider an interior optimum
++with well-defined expected discounted marginal payoffs. Capital producers
++belong to households and use their discount factor, with $\Lambda_{t,t}=1$:
+ \begin{equation}
+ \max_{\{I_\tau\}_{\tau\geq t}}
+ E_t\sum_{\tau=t}^{\infty}
+@@ -3768,9 +3861,11 @@
+ negative expected term in GK2013 eq. (34). Thus eq. (34) is the source's
+ compact dynamic FOC for Tobin's $Q$, not an imposed investment equation.
+ 
++\par\noindent\begin{minipage}{\linewidth}
+ \subsection{GK2013 Section 3.1.3: Retail Firms}
+ % BGS-VISUAL-P115 (D124)
+ \BGSVisualPlacement{P115}
++\end{minipage}\par
+ 
+ \paragraph{Textbook bridge: CES demand and Calvo pricing.}
+ CES demand gives each retail firm market power: if a firm raises its relative
+@@ -3786,9 +3881,14 @@
+ that follow are GK2013's retail block.
+ 
+ \paragraph{GK2013 eqs. (35)--(37): CES aggregation and Calvo pricing.}
+-Here GK uses $\gamma$ for the probability that a price is not reset, and
+-$\epsilon$ for the elasticity of demand. This $\gamma$ is distinct from the
+-gross growth factor in Chapter 5. With that notation, the retail block is
++Retailer $f\in[0,1]$ supplies variety $Y_{f,t}$ at nominal price $P_{f,t}$;
++$Y_t$ is the final CES composite and $P_t$ its price index. Demand elasticity
++$\epsilon>1$ gives desired markup $\mu=\epsilon/(\epsilon-1)$. A retailer
++can reset to price $P^*_t$ with probability $1-\gamma$, where $0\leq\gamma<1$;
++otherwise its own nominal price remains fixed. This $\gamma$ is distinct from
++the gross growth factor in Chapter 5. Intermediate inputs cost $P^m_t$ per
++unit in final goods, so $P^m_t$ is also real retail marginal cost. With those
++conventions, the source retail block is
+ \begin{equation}
+ \begin{aligned}
+ Y_t
+@@ -3870,9 +3970,9 @@
+ =(1-\gamma)(P^*_t)^{1-\epsilon}
+ +\gamma P_{t-1}^{1-\epsilon}.
+ \]
+-The printed GK2013 eq. (37) has a minus sign before the nonresetter term.
+-The plus sign here is an explicit correction derived from the price-power
+-integral, which adds the two disjoint groups.
++GK2013, p.\ 31, equation (37), already prints a plus between these two
++groups. Raising its price-index expression to the power $1-\epsilon$ gives
++the relation above: the integral adds resetters and nonresetters.
+ 
+ A Calvo firm that can reset its price at $t$ chooses one price $P^*_t$ while
+ knowing that, with probability $\gamma^i$, the same reset price may still be in
+@@ -3920,6 +4020,14 @@
+ baseline, while LSAPs move the balance-sheet wedge around that baseline.
+ 
+ \paragraph{GK2013 eqs. (38)--(40): fiscal budget, Taylor rule, Fisher relation.}
++Government purchases $G$ are fixed, $\bar B$ is the fixed supply of long
++bonds, and $T_t$ is lump-sum tax revenue. Public intermediation costs
++$\tau_s,\tau_b\geq0$ apply per unit of inherited private-claim and bond value.
++In the monetary rule, $i_t$ is the net nominal policy rate and $i$ its steady
++value; $\pi_t$ is inflation, $Y^*_t>0$ the flexible-price output level, and
++$\varepsilon^i_t$ an exogenous policy shock. Coefficients $\kappa_\pi$ and
++$\kappa_y$ govern the responses to inflation and the log output gap; they are
++distinct from the household portfolio-cost parameter $\kappa$. The source writes
+ \begin{equation}
+ \begin{aligned}
+ G+(R^b_t-1)\bar B
+@@ -3993,6 +4101,8 @@
+ move the wedge between risky long returns and this safe-return baseline.
+ 
+ \paragraph{GK2013 eq. (41): LSAP purchase shares.}
++The purchase fractions $\varphi^s_t$ and $\varphi^b_t$ specify how much of each
++outstanding asset the central bank holds:
+ \begin{equation}
+ S^g_t=\varphi^s_tS_t,
+ \qquad
+@@ -4020,6 +4130,10 @@
+ partial-equilibrium asset-pricing story.
+ 
+ \paragraph{GK2013 eqs. (42)--(45): resource constraint and market clearing.}
++Write $\Phi_t$ for the final goods used in public intermediation. Adding those
++costs to consumption, installation costs and government purchases gives the
++resource relation; the remaining rows assign securities to their underlying
++capital, fix bond supply, and equate labor demand with household supply:
+ \begin{equation}
+ \begin{aligned}
+ Y_t
+@@ -4098,10 +4212,12 @@
+ equation therefore identifies the endogenous object that completes one part of
+ the system.
+ 
++\par\noindent\begin{minipage}{\linewidth}
+ \section*{The Derived GK Relations At A Glance}
+ % BGS-VISUAL-P103 (D112)
+ \BGSVisualPlacement{P103}
+ \addcontentsline{toc}{section}{The Derived GK Relations At A Glance}
++\end{minipage}\par
+ 
+ For reference, GK2013 is a portfolio-balance QE model inside a DSGE environment.
+ Central-bank purchases matter because private banks are balance-sheet constrained,
+@@ -4130,7 +4246,7 @@
+ $\phi_t,\Omega_t$ & adjusted leverage and marginal value of bank net worth & how net worth becomes asset demand capacity \\
+ $S^g_t,B^g_t$ & central-bank holdings of private securities and bonds & LSAP balance-sheet intervention \\
+ $S^h_t,B^h_t,\kappa$ & direct household holdings and transaction-cost curvature & whether households undo central-bank purchases \\
+-$\Psi_t,i^n_{bt}$ & excess-return wedge in long-bond pricing and yield to maturity & bridge from model spreads to observed long yields \\
++$\Psi_t,i^n_{bt}$ & realized long-bond return ratio and yield to maturity & bridge from coupon pricing to observed long yields \\
+ \bottomrule
+ \end{tabular}
+ \end{center}
+@@ -4525,6 +4641,7 @@
+ being absorbed immediately by nominal prices. The observable equations connect
+ the model to data.
+ 
++\par\noindent\begin{minipage}{\textwidth}
+ \paragraph{What BGS needs from SW.}
+ BGS does not need SW merely for realism. It needs SW because QE and liquidity
+ questions are empirical medium-scale questions. A bank spread that affects
+@@ -4553,6 +4670,7 @@
+ \bottomrule
+ \end{tabular}
+ \end{center}
++\end{minipage}\par
+ 
+ \paragraph{A warning about notation.}
+ The same symbol can mean different things across GK, SW, and BGS. In GK,
+@@ -4579,9 +4697,12 @@
+ wedge moves the rest of the economy. BGS then reconnects the carrier system to
+ direct household holdings, bank balance sheets, QE tools, and the lower bound.
+ 
++\par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \section{Primitive Problems Behind The SW Equations}
+ % BGS-VISUAL-P119 (D128)
+ \BGSVisualPlacement{P119}
++\end{minipage}\par
+ 
+ GK supplies a financial wedge: a change in the required return on capital
+ claims. A small model could map that wedge directly into one investment
+@@ -4615,9 +4736,12 @@
+ 
+ \subsection*{Final-good demand}
+ 
+-Final-good firms buy differentiated intermediate goods $Y_t(i)$ and sell the
+-composite final good $Y_t$ competitively. In a Kimball aggregator notation,
+-the constraint can be written
++Final-good firms buy differentiated intermediate goods $Y_t(i)$ at nominal
++prices $P_t(i)$ and sell the composite final good $Y_t$ competitively at
++price $P_t$. The Kimball function $G$ describes how the varieties combine;
++its curvature governs how demand for a variety responds to its relative
++price. The primitive disturbance $e^p_t$ shifts that demand curvature.
++With varieties indexed by $i\in[0,1]$, the aggregation constraint is
+ \begin{equation}
+ \int_0^1
+ G\left(\frac{Y_t(i)}{Y_t};e^p_t\right)\,di=1.
+@@ -4708,6 +4832,7 @@
+ real wage implied by cost minimization.
+ 
+ \par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \subsection*{Household problem and multipliers}
+ % BGS-VISUAL-P120 (D130)
+ \BGSVisualPlacement{P120}
+@@ -4716,7 +4841,10 @@
+ Household $j$ chooses its own $C_t(j)$, labor, bonds, investment, capital and
+ utilization, taking aggregate lagged consumption $\mathcal C_{t-1}$ as given.
+ SW external habit therefore differs from GK's own-consumption internal habit.
+-Its objective is
++The coefficient $h$ measures the strength of habit, $\sigma_c$ governs
++curvature with respect to consumption above habit, and $\sigma_l$ governs
++labor curvature in preferences. Future utility is discounted by
++$0<\beta<1$. The household's objective is
+ \begin{equation}
+ E_0\sum_{t=0}^{\infty}\beta^t
+ \frac{(C_t(j)-h\mathcal C_{t-1})^{1-\sigma_c}}{1-\sigma_c}
+@@ -4789,12 +4917,14 @@
+ \lambda_t\left[\frac{R^k_t}{P_t}-a'(Z_t)\right]&=0.
+ \label{eq:sw-foc-utilization-level}
+ \end{align}
+-The investment derivative has two dates.  With $x_t=I_t/I_{t-1}$ and
+-$G_t=V^i_t[1-S(x_t)]I_t$,
++The investment derivative has two dates. With $x_t=I_t/I_{t-1}$, write
++$\mathcal I_t=V^i_t[1-S(x_t)]I_t$ for the new capital installed by current
++investment. This quantity differs from the goods spent, $I_t$, whenever
++installation is inefficient. Its two relevant derivatives are
+ \begin{align}
+-\frac{\partial G_t}{\partial I_t}
++\frac{\partial\mathcal I_t}{\partial I_t}
+  &=V^i_t[1-S(x_t)-x_tS'(x_t)],\\
+-\frac{\partial G_{t+1}}{\partial I_t}
++\frac{\partial\mathcal I_{t+1}}{\partial I_t}
+  &=V^i_{t+1}x_{t+1}^{2}S'(x_{t+1}).
+ \end{align}
+ The first line is today's installation margin.  The second is the denominator
+@@ -4844,40 +4974,96 @@
+ % BGS-VISUAL-P127 (D137)
+ \BGSVisualPlacement{P127}
+ 
+-SW2007 starts from the aggregate resource constraint
++The household and firms must use the same goods account. Recall the
++distinction in Chapter 5: consumption and investment compete for current
++output, while investment adds productive capacity for a later date. SW2007
++equation (1) records current uses in log deviations. The weights $c_y$ and
++$i_y$ convert proportional consumption and investment changes into units of
++output; $z_y$ converts extra utilization into its resource cost. With
++$\varepsilon^g_t$ denoting the output-scaled government-spending disturbance,
++the resource constraint is
+ \begin{equation}
+ y_t=c_yc_t+i_yi_t+z_yz_t+\varepsilon^g_t.
+ \label{eq:sw-resource}
+ \end{equation}
+ Here $c_y=\bar C/\bar Y$ and $i_y=\bar I/\bar Y$ are steady spending
+ shares. Utilization has zero steady resource cost, so $z_y$ is instead a
+-marginal resource-cost coefficient. To derive all three, start in levels:
++marginal resource-cost coefficient. Let $\mathcal R^{k,*}$ be the steady
++real rental payment per unit of capital services. At normal utilization,
++the marginal resource cost equals that rental payment. Start in levels:
+ \[
+ Y_t=C_t+I_t+a(Z_t)K_{t-1}+G_t,\qquad a(1)=0,\quad a'(1)=\mathcal R^{k,*}.
+ \]
+ Adjustment inefficiency reduces the installed capital produced from investment;
+ it is already included in $I_t$ and is not a second use of goods here.
+-Define hats by $\hat X_t=\log[(X_t/\gamma^t)/\bar X]$ for
+-$X=Y,C,I,G$, $\hat z_t=\log Z_t$, and
+-$k_y=\bar K/(\gamma\bar Y)$, the inherited-capital/output ratio.
+-A first-order expansion gives
++First remove the common growth trend. Write $\widetilde X_t=X_t/\gamma^t$
++for output, consumption, investment, government spending and installed
++capital. Dividing the goods account by $\gamma^t$ gives
++\[
++\widetilde Y_t=\widetilde C_t+\widetilde I_t
+++a(Z_t)\frac{\widetilde K_{t-1}}{\gamma}+\widetilde G_t.
++\]
++The factor $1/\gamma$ appears because inherited capital was measured at
++date $t-1$, whereas current output is measured at date $t$. Utilization
++$Z_t$ is already stationary and has steady value one.
++
++Now measure a small movement relative to each positive detrended steady
++level. Define $\hat X_t=\log(\widetilde X_t/\bar X)$ for
++$X=Y,C,I,G,K$ and $\hat z_t=\log Z_t$. In particular,
++$\hat Y_t=y_t$, $\hat C_t=c_t$, $\hat I_t=i_t$,
++$\hat K_t=k_t$ and $\hat z_t=z_t$; hats make the conversion from levels
++visible. The government disturbance will be scaled by output below.
++For example, $\widetilde C_t=\bar C\exp(\hat C_t)$, so
++$\widetilde C_t-\bar C=\bar C\hat C_t+O(2)$. Here $O(2)$ collects
++products and higher powers of the small deviations. A log deviation near
++$0.01$ means a change of about one percent of that variable's own steady
++level, not one percent of output.
++
++Utilization expenditure needs the product rule because both service
++intensity and inherited capital can move. Around $Z=1$ it expands as
++\begin{align*}
++a(Z_t)\frac{\widetilde K_{t-1}}{\gamma}
++={}&a(1)\frac{\bar K}{\gamma}
+++a'(1)\frac{\bar K}{\gamma}\hat z_t
+++a(1)\frac{\bar K}{\gamma}\hat K_{t-1}+O(2)\\
++={}&a'(1)\frac{\bar K}{\gamma}\hat z_t+O(2).
++\end{align*}
++The two terms containing $a(1)$ vanish: operating at normal utilization
++uses no extra goods under this normalization. Changes in the capital stock
++therefore have no first-order utilization-cost effect at that point.
++Subtract the steady goods account
++$\bar Y=\bar C+\bar I+\bar G$ and retain the first-order terms:
+ \[
+ \bar Y\hat Y_t=\bar C\hat C_t+\bar I\hat I_t
+ +a'(1)\frac{\bar K}{\gamma}\hat z_t+\bar G\hat G_t.
+ \]
+-There is no first-order capital-stock term because its multiplier is $a(1)=0$.
+-Dividing by $\bar Y$, define $\varepsilon^g_t=(\bar G/\bar Y)\hat G_t$:
++Dividing by $\bar Y$ turns each change into a contribution relative to
++steady output. Define $k_y=\bar K/(\gamma\bar Y)$, the inherited-capital
++ratio, and $\varepsilon^g_t=(\bar G/\bar Y)\hat G_t$:
+ \[
+ \hat Y_t=c_y\hat C_t+i_y\hat I_t+z_y\hat z_t+\varepsilon^g_t.
+ \]
+-Thus hats and the chapter's lowercase variables are the same log deviations;
+-the government disturbance is output-scaled rather than the raw log of $G$.
+-The steady resource and capital laws imply
++Thus the hatted equation is \eqref{eq:sw-resource} in the chapter's
++lowercase notation. The government disturbance is output-scaled rather than
++the raw log of $G$. The steady capital law is
++$\bar I=[1-(1-\delta)/\gamma]\bar K$: investment replaces depreciation
++and supplies growth. Dividing this relation by $\bar Y$, and using the
++steady goods account and $a'(1)=\mathcal R^{k,*}$, gives
+ \begin{align}
+ c_y&=1-g_y-i_y,\qquad g_y=\bar G/\bar Y,\\
+ i_y&=(\gamma-1+\delta)k_y,\\
+ z_y&=\mathcal R^{k,*}k_y.
+ \end{align}
++For an illustrative goods account, take steady output $100$, consumption
++$60$, investment $20$ and government spending $20$, with normal utilization.
++A one-percent increase in consumption uses $0.6$ extra units of output; a
++one-percent increase in investment uses $0.2$. If government spending and
++utilization are unchanged, the first-order output movement is
++$0.6(0.01)+0.2(0.01)=0.008$, or about $0.8$ percent. The different
++weights simply translate percentages of different-sized spending categories
++into a common output unit. These are illustrative accounting values, not a
++calibration or a prediction of the response to a purchase.
++
+ The SW process is specified in these output-scaled units:
+ \begin{equation}
+ \varepsilon^g_t=\rho_g\varepsilon^g_{t-1}+\eta^g_t+\rho_{ga}\eta^a_t.
+@@ -4926,7 +5112,15 @@
+ lagged-consumption and labor terms below come from expanding this richer
+ marginal utility, not from replacing the household's saving tradeoff.
+ 
+-The SW consumption equation is
++For the coefficients, recall $H=h/\gamma$, with $0\leq H<1$ so that
++steady habit-adjusted consumption is positive. The preference parameter
++$\sigma_c>0$ governs consumption curvature. In the source's coefficient
++notation, $W^h_*L_*/C_*$ is the steady household labor-income/consumption
++ratio, with $W^h_*$ measured in real goods. It uses the household wage,
++before the union markup, rather than the higher wage charged to firms.
++The terms $r_t$ and $\pi_t$ remain gross-rate log deviations, so
++$r_t-E_t\pi_{t+1}+\varepsilon^b_t$ is the first-order ex ante real
++return including the premium. The SW consumption equation is
+ \begin{equation}
+ c_t=c_1c_{t-1}+(1-c_1)E_tc_{t+1}
+ +c_2(l_t-E_tl_{t+1})
+@@ -5014,8 +5208,9 @@
+ c_2=\frac{(\sigma_c-1)(W^h_*L_*/C_*)}{\sigma_c(1+H)},\qquad
+ c_3=\frac{1-H}{\sigma_c(1+H)}.
+ \]
+-This is the paper-closed derivation of the SW habit Euler row. The signs also
+-become transparent: a higher required real return lowers current consumption;
++This derives the SW habit Euler row from the household problem. Holding the
++lagged and expected consumption and labor terms fixed, a higher required
++real return lowers current consumption;
+ habit pulls current consumption toward lagged consumption; and the labor term
+ appears only because the SW period utility couples consumption and hours when
+ $\sigma_c\neq 1$.
+@@ -5122,10 +5317,17 @@
+ \[
+ c_t=E_tc_{t+1}-(r_t-E_t\pi_{t+1}+\varepsilon^b_t).
+ \]
+-If habit is present, a temporary financial or policy wedge changes current
+-consumption less sharply because current consumption is tied to the previous
+-habit stock. Thus SW propagation turns the GK/BGS financial disturbance into
+-a persistent demand response.  It still leaves the other large use of output
++With habit, the inherited consumption level also matters. For an
++illustration, set $H=1/2$ and $\sigma_c=1$. The coefficients become
++$c_1=1/3$, $1-c_1=2/3$, $c_2=0$ and $c_3=1/3$. Holding lagged and
++expected consumption fixed, an increase of $0.01$ in the real-return
++bracket contributes $-0.01/3$ to current log consumption, about a third of
++one percent. Without habit, at the same curvature and under the same fixed
++arguments, its contribution is $-0.01$. This compares the local saving
++margin; a full equilibrium response also changes expectations and labor.
++Habit transmits a current consumption movement into the following period's
++inherited standard, supplying a source of persistence. The household block
++still leaves the other large use of output
+ undetermined.  The same financial disturbance also changes the value of
+ installed capital, and that value rather than the consumption Euler equation
+ selects current investment.
+@@ -5135,7 +5337,13 @@
+ The consumption block has carried the safe-return movement into household
+ demand.  Investment responds through a different margin: the shadow value of
+ installed capital relative to the goods and adjustment costs required to build
+-it.  SW2007 writes that investment dynamic as
++it. Here $q_t$ is the log deviation of the installed-capital value $Q_t$,
++and $i_t$ is the detrended investment deviation. The adjustment function
++$S$ is locally flat at steady investment growth $\gamma$; its curvature
++$\varphi=S''(\gamma)>0$ measures the additional cost of changing that
++growth rate. The disturbance $\varepsilon^i_t$ is expressed in the units
++of the solved investment equation; its conversion from primitive investment
++efficiency is derived below. SW2007 writes that investment dynamic as
+ \begin{equation}
+ i_t=i_1i_{t-1}+(1-i_1)E_ti_{t+1}+i_2q_t+\varepsilon^i_t,
+ \label{eq:sw-investment}
+@@ -5212,7 +5420,14 @@
+ financial frictions move required returns and asset prices; lower $q_t$ then
+ lowers investment through \eqref{eq:sw-investment}.
+ 
+-The arbitrage equation for the value of installed capital is
++The investment equation takes the value of installed capital as given. To
++find that value, return to the dated payoff in Chapter 6: an installed unit
++pays rental income and can be resold after depreciation. In SW notation,
++$\mathcal R^k_t=R^k_t/P_t$ is the real rental payment per unit of services,
++and $r^k_t$ is its log deviation. This rental payment is one component of
++the total holding return used by banks. Its steady value
++$\mathcal R^{k,*}$ is abbreviated $R^{k,*}$ in the source coefficients.
++The capital-valuation condition is
+ \begin{equation}
+ q_t=q_1E_tq_{t+1}+(1-q_1)E_tr^k_{t+1}
+ -(r_t-E_t\pi_{t+1}+\varepsilon^b_t),
+@@ -5272,12 +5487,16 @@
+ \label{eq:sw-q-linear-weights}
+ \end{align}
+ This is \eqref{eq:sw-q}. The weight on resale value is $q_1$; the weight on
+-the rental payoff is $1-q_1$. The equation is therefore an asset-pricing
+-identity, not an independent law of motion for $q_t$.
+-
++the rental payoff is $1-q_1$. It is the household's capital-valuation
++optimality condition. Together with the other equilibrium conditions, it
++determines $q_t$ from expected payoffs and the required return.
++
++\par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \subsection*{The Investment-\(q\) Block As The Predecessor To BGS C.58--C.62}
+ % BGS-VISUAL-P130 (D140)
+ \BGSVisualPlacement{P130}
++\end{minipage}\par
+ 
+ The household's required return connects directly to the physical side of QE.
+ A capital claim is valuable because it buys a stream of rental payoffs and an
+@@ -5451,12 +5670,16 @@
+ k^s_t=k_{t-1}+z_t.
+ \label{eq:sw-capital-services}
+ \end{equation}
+-The utilization FOC gives
++The curvature of the utilization cost controls how strongly service intensity
++responds to the rental payment. SW summarizes it by
++$\psi=a''(1)/(a'(1)+a''(1))$. For positive marginal cost $a'(1)$ and
++positive finite curvature $a''(1)$, $0<\psi<1$. The utilization FOC gives
+ \begin{equation}
+ z_t=z_1r^k_t,\qquad z_1=\frac{1-\psi}{\psi}.
+ \label{eq:sw-utilization}
+ \end{equation}
+-When $\psi=1$, utilization is extremely costly to vary and $z_t$ is fixed.
++As $\psi\to1$, utilization becomes increasingly costly to vary and
++its response approaches zero.
+ When $\psi$ is small, utilization responds more strongly to the rental rate.
+ This makes the return on capital and production respond before the physical
+ capital stock has time to move.
+@@ -5569,14 +5792,21 @@
+ monetary intervention is deflationary.  The Calvo and Kimball terms below say
+ how slowly and how strategically the cost movement reaches inflation.
+ 
+-Cost minimization implies
++Let $mpl_t$ be the log deviation of the marginal product of labor and
++$w_t$ the log deviation of the real wage paid by firms. Cost minimization implies
+ \begin{equation}
+ \mu^p_t=mpl_t-w_t=\alpha(k^s_t-l_t)+\varepsilon^a_t-w_t.
+ \label{eq:sw-price-markup}
+ \end{equation}
+ The price markup is the gap between the marginal product of labor and the real
+-wage, equivalently the negative of real marginal cost. With Calvo price
+-stickiness and partial indexation, SW2007 obtains
++wage, equivalently the negative of real marginal cost. A firm keeps its old
++price with probability $\xi_p\in(0,1)$; surviving prices are indexed to
++past inflation with weight $\iota_p\in[0,1]$. The steady gross markup
++$\phi_p>1$ equals the gross-to-net output ratio under the source's
++zero-profit normalization. Kimball curvature $\varepsilon_p$ measures how
++demand elasticity changes with a firm's relative price. It is a fixed
++parameter, distinct from the dated markup disturbance $\varepsilon^p_t$.
++With these conventions, SW2007 obtains
+ \begin{equation}
+ \pi_t=\pi_1\pi_{t-1}+\pi_2E_t\pi_{t+1}
+ -\pi_3\mu^p_t+\varepsilon^p_t,
+@@ -5590,7 +5820,9 @@
+ \pi_3&=\frac{(1-\beta\gamma^{1-\sigma_c}\xi_p)(1-\xi_p)}
+ {(1+\beta\gamma^{1-\sigma_c}\iota_p)\xi_p((\phi_p-1)\varepsilon_p+1)}.
+ \end{align}
+-The markup disturbance is
++The disturbance has persistence $\rho_p$, innovation $\eta^p_t$ and
++moving-average coefficient $\mu_p$. This last coefficient differs from
++the actual price-markup deviation $\mu^p_t$. Its process is
+ \begin{equation}
+ \varepsilon^p_t=\rho_p\varepsilon^p_{t-1}+\eta^p_t-\mu_p\eta^p_{t-1}.
+ \end{equation}
+@@ -5624,7 +5856,10 @@
+ exogenous perturbation to the log elasticity, define
+ $u^p_t=-(\phi_p-1)e_{\eta,t}$.
+ To make its derivative explicit, temporarily write $m=MC^r$ and $r=p$.
+-At symmetry $r=1$ and $\bar m=1/\phi_p$. The total differential is
++At symmetry $r=1$ and $\bar m=1/\phi_p$. Here $\widehat m$ and
++$\widehat r$ denote small log deviations of real marginal cost and relative
++price from those steady values, so $dm=\bar m\widehat m$ and
++$dr=\widehat r$ to first order. The total differential is
+ \begin{align*}
+ \mathrm dF
+  &=(-1+\bar m)\,\mathrm d\eta
+@@ -5654,6 +5889,15 @@
+ Calvo derivation \cite{eichenbaumfisher2004}, eqs. (7), (9) and appendix
+ (35)–(37); the growth and indexation conversion here is written explicitly.
+ 
++Before collecting the reset equation, consider an illustrative surviving
++price. Suppose it initially equals the aggregate price, current inflation is
++$0.02$ above its steady log rate, indexation has weight $\iota_p=0.5$,
++and next period's inflation deviation is $0.03$. The contract's indexed
++price rises by $0.5(0.02)=0.01$ above its steady path, while the aggregate
++price rises by $0.03$. Its relative price therefore falls by $0.02$ in
++logs. A firm resetting today must allow for this possible future erosion
++as well as for future marginal costs.
++
+ Let $\tilde p_t=\log(P^*_t/P_t)$,
+ $d^p_t=\pi_t-\iota_p\pi_{t-1}$ and $b_p=b$.
+ A surviving contract's relative price falls when aggregate inflation exceeds
+@@ -5672,6 +5916,22 @@
+ \end{aligned}
+ \label{eq:sw-reset-price-recursion}
+ \end{equation}
++The second line follows by separating today's contribution from the future
++tail. The $s=0$ term is $(1-b_p\xi_p)A_p(mc_t+u^p_t)$.
++For every $s\geq1$, split the cumulative inflation adjustment into
++$d^p_{t+1}+\sum_{j=2}^s d^p_{t+j}$. The first adjustment appears in
++every future term, with total weight
++\[
++(1-b_p\xi_p)\sum_{s=1}^{\infty}(b_p\xi_p)^s=b_p\xi_p.
++\]
++In the remaining tail, factor out $b_p\xi_p$ and reindex $s-1$ as
++tomorrow's horizon. The resulting weighted sum is tomorrow's reset-price
++formula. Iterated expectation, $E_tE_{t+1}=E_t$, then turns this tail
++into $b_p\xi_p E_t\tilde p_{t+1}$. Thus the continuation term combines
++tomorrow's desired relative price with compensation for the first period's
++erosion, $d^p_{t+1}$. This is the same future-contract logic used in
++Chapter 1, now with indexed prices and Kimball demand.
++
+ Kimball curvature attenuates marginal-cost pass-through; it does not attenuate
+ the inflation compensation needed to keep a surviving nominal price aligned.
+ At symmetry the normalization $G(1;e)=1$ implies $G_e(1;e)=0$.
+@@ -5805,9 +6065,10 @@
+ \BGSVisualPlacement{P133}
+ 
+ The price block takes the real wage as part of marginal cost, so the wage can no
+-longer remain an unexplained input.  The household's marginal rate of
+-substitution, $mrs_t$, is the real wage that would compensate it at the margin
+-for supplying another unit of labor. Recall $H=h/\gamma$: yesterday's
++longer remain an unexplained input. The household's marginal rate of
++substitution is the real wage that would compensate it at the margin for
++supplying another unit of labor; $mrs_t$ denotes that compensating wage's
++log deviation. Recall $H=h/\gamma$: yesterday's
+ habit enters today's detrended consumption with this coefficient, rather than
+ $h$ alone. In the SW household problem, consumption and labor are nonseparable.
+ The ratio of marginal labor disutility to marginal consumption utility gives
+@@ -5823,8 +6084,13 @@
+ marginal disutility of labor, while habit-adjusted consumption changes the
+ value of the income earned from working.
+ 
+-With Calvo wage contracts and indexation, the real wage instead adjusts
+-gradually:
++Wage contracts survive without resetting with probability $\xi_w\in(0,1)$.
++They incorporate past inflation with indexation weight $\iota_w\in[0,1]$.
++The steady gross wage markup is $\phi_w>1$, and $\varepsilon_w$ is
++the Kimball curvature of demand for a differentiated labor type. As in the
++price block, this constant curvature differs from the dated disturbance
++$\varepsilon^w_t$. With Calvo wage contracts and indexation, the real wage
++adjusts gradually:
+ \begin{align}
+ w_t={}&w_1w_{t-1}+(1-w_1)(E_tw_{t+1}+E_t\pi_{t+1})
+ -w_2\pi_t+w_3\pi_{t-1}-w_4\mu^w_t+\varepsilon^w_t.
+@@ -5844,7 +6110,8 @@
+ \end{align}
+ Thus $\iota_w$ governs indexation, $\xi_w$ is the probability that a wage
+ cannot be reset, and the final denominator carries the Kimball curvature term.
+-The wage-markup disturbance follows
++With persistence $\rho_w$, innovation $\eta^w_t$ and moving-average
++coefficient $\mu_w$, the wage-markup disturbance follows
+ \begin{equation}
+ \varepsilon^w_t=\rho_w\varepsilon^w_{t-1}+\eta^w_t-\mu_w\eta^w_{t-1}.
+ \end{equation}
+@@ -5855,7 +6122,11 @@
+ The union buys homogeneous hours at the household wage $W^h_t$ and sells
+ its differentiated labor type at $W_t(i)$. It takes the household wage as
+ given; replacing this cost with a union-specific household labor-supply curve
+-would change the SW problem. Labor packers choose their aggregate and varieties:
++would change the SW problem. Labor packers combine differentiated hours
++$L_t(i)$, bought at nominal wages $W_t(i)$, into composite labor $L_t$
++sold at nominal wage $W_t$. The function $G_w$ describes the Kimball
++aggregation rule, and $e^w_t$ is its primitive exogenous disturbance.
++Packers choose aggregate labor and its varieties subject to that rule:
+ \begin{equation}
+ \int_0^1G_w\left(\frac{L_t(i)}{L_t};e^w_t\right)di=1,
+ \qquad\max W_tL_t-\int_0^1W_t(i)L_t(i)di.
+@@ -5933,8 +6204,9 @@
+ \end{equation}
+ After substitution, the date-$s$ bracket multiplied by real wage income is
+ $F_s=1-\eta_s+\eta_s W^h_{t+s}/[W^*_tX^w_{t,s}]$.
+-Its steady value vanishes because $W/W^h=\phi_w$. The same differentiation
+-used for prices gives
++Its steady value vanishes because $W/W^h=\phi_w$. Let $\hat r^w_{t,s}$
++denote the log deviation of the surviving date-$t$ contract's wage relative
++to the aggregate wage at $t+s$. The same differentiation used for prices gives
+ \[
+ dF_s=-(\bar\eta_w-1)
+ [D_w\hat r^w_{t,s}-(mrs_{t+s}-w_{t+s})-u^w_{t+s}],
+@@ -5945,7 +6217,15 @@
+ they vanish at first order rather than being divided out of an expectation.
+ The remaining steady real-income and SDF weights produce $(b\xi_w)^s$.
+ 
+-The contract clock supplies another indispensable term. With
++The earlier indexed-price example now acquires a wage-specific term. Keep its
++illustrative inflation deviations $0.02$ and $0.03$ and indexation weight
++$0.5$. A surviving wage loses $0.02$ in real log value relative to its
++steady path. If the aggregate real wage also rises by $0.01$ above its
++growth path, that contract loses $0.03$ relative to the aggregate wage.
++Both inflation and the changing real wage matter to a union choosing a wage
++that may remain in force.
++
++The contract clock supplies these two adjustments. With
+ $\tilde w_t=\log(W^*_t/W_t)$ and
+ $d^w_t=w_t-w_{t-1}+\pi_t-\iota_w\pi_{t-1}$,
+ the one-period relative-wage change is
+@@ -5970,8 +6250,11 @@
+ -(mrs_{t+s}-w_{t+s})-u^w_{t+s}\right].
+ \label{eq:sw-main-wage-reset-linear-zero-sum}
+ \end{equation}
+-For $|b_w\xi_w|<1$, isolating the reset wage and separating the first term
+-from the geometric tail yields
++For $|b_w\xi_w|<1$, isolate the reset wage and use the same tail
++calculation as in \eqref{eq:sw-reset-price-recursion}. Each future
++contract term contains the first adjustment $d^w_{t+1}$, whose weights
++sum to $b_w\xi_w$. Factoring out that weight from the remaining terms
++and applying iterated expectation recovers tomorrow's reset wage. Hence
+ \begin{equation}
+ \begin{aligned}
+ \tilde w_t&=(1-b_w\xi_w)\sum_{s\geq0}(b_w\xi_w)^sE_t
+@@ -6077,7 +6360,9 @@
+ notation. If $w_t>w^h_t$, the wage markup is high and
+ $w^h_t-w_t<0$, so the Phillips curve pushes wage adjustment downward.
+ 
+-The BGS denominator
++BGS writes the steady gross wage markup as $\lambda_w$; it corresponds
++to SW's $\phi_w$ used above. With $\epsilon_w$ denoting the labor-demand
++curvature parameter, the BGS denominator
+ \[
+ ((\lambda_w-1)\epsilon_w+1)
+ \]
+@@ -6119,9 +6404,12 @@
+ uses the divided Phillips coefficient as a regular formula at the second has
+ changed the wage-timing object.
+ 
++\par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \section{Policy Rule, Output Gap, And Observables}
+ % BGS-VISUAL-P134 (D144)
+ \BGSVisualPlacement{P134}
++\end{minipage}\par
+ 
+ The model now produces consumption, investment, output, marginal cost,
+ inflation, and wages.  Two final translations are needed before it can meet the
+@@ -6138,7 +6426,12 @@
+ notional rate wants to cross the bound, which future dates are actually in the
+ constrained regime?
+ 
+-The SW policy rule is
++Write $y^p_t$ for the log deviation of flexible-price, flexible-wage
++output in the absence of markup shocks. Then $y_t-y^p_t$ is the output
++gap. The smoothing coefficient $\rho$ preserves part of the previous
++rate; $r_\pi$, $r_Y$ and $r_{\Delta y}$ are the responses to inflation,
++the gap and the gap's change. The policy disturbance is $\varepsilon^r_t$,
++with persistence $\rho_R$ and innovation $\eta^r_t$. The SW rule is
+ \begin{equation}
+ r_t=\rho r_{t-1}+(1-\rho)\{r_\pi\pi_t+r_Y(y_t-y^p_t)\}
+ +r_{\Delta y}\{(y_t-y^p_t)-(y_{t-1}-y^p_{t-1})\}
+@@ -6152,14 +6445,29 @@
+ The coefficient $\rho$ gives the policy rate inertia.  Conditional on that
+ inertia, the central bank responds to inflation, the level of the output gap,
+ and the change in the output gap; $\varepsilon^r_t$ adds a persistent policy
+-disturbance.  Potential output $y^p_t$ is the flexible-price and flexible-wage
+-output level without markup shocks. BGS later replaces the unconstrained policy
++disturbance. Potential output $y^p_t$ is the log deviation of flexible-price,
++flexible-wage output without markup shocks. BGS later replaces the unconstrained policy
+ rate with a notional rate and imposes a lower bound, but
+ \eqref{eq:sw-policy} is the canonical SW starting point.
+ 
+-The source's measurement vector uses quarterly percentage units. Since this
+-chapter has used raw log deviations, its growth and inflation deviations must
+-be multiplied by 100. Define $\bar\gamma=100\log\gamma$,
++The data record growth in output, while $y_t$ records a level deviation
++from a growing path. To see the difference before collecting the observables,
++return to $Y_t=\gamma^t\bar Y\exp(y_t)$. Consecutive log levels satisfy
++\[
++100\log\frac{Y_t}{Y_{t-1}}
++=100\log\gamma+100(y_t-y_{t-1}).
++\]
++The steady level $\bar Y$ cancels and one period of trend growth remains.
++For illustration, if trend log growth is $0.5$ percent per quarter and
++the output deviation rises from $0.010$ to $0.012$, measured log growth
++is $0.5+100(0.012-0.010)=0.7$ percent. The level can stay above trend
++without continuing to add to growth: a constant positive $y_t$ gives
++growth equal to its trend rate.
++
++The same subtraction produces consumption, investment and real-wage growth.
++The source's measurement vector uses quarterly percentage units, so raw log
++deviations in these growth rates and in inflation are multiplied by 100.
++Define $\bar\gamma=100\log\gamma$,
+ $\bar\pi=100\log\bar\Pi$, and let $\bar l$ be the data's chosen mean
+ log-hours level in percent. For the observed quarterly net policy rate put
+ $\bar r=100(\bar R-1)$; then
+@@ -6306,10 +6614,15 @@
+ c_t=E_tc_{t+1}-(r_t-E_t\pi_{t+1}+\varepsilon^b_t),
+ \]
+ which is the textbook forward-looking Euler equation. If \(h>0\), current
+-consumption is partly anchored by lagged consumption. Thus a temporary spread
+-or policy shock has a more persistent consumption effect. This is why the SW
+-backbone matters for BGS: it turns a financial wedge into a persistent
+-macroeconomic response rather than a one-period jump.
++consumption is partly anchored by lagged consumption, and today's movement
++changes tomorrow's inherited habit. Recall the illustrative case
++\(H=h/\gamma=0.5\), \(\sigma_c=1\): lagged consumption has weight
++\(1/3\), expected future consumption has weight \(2/3\), and the
++real-return wedge has coefficient \(-1/3\). A current consumption
++movement therefore enters next period's demand equation through the lagged
++term. Habit supplies a persistence channel for the financial wedge; the
++duration and size of the equilibrium response also depend on expectations
++and the economy's other adjustment margins.
+ 
+ \subsection*{SW equations (3) and (4): investment and the value of capital}
+ % BGS-VISUAL-P123 (D133)
+@@ -6408,8 +6721,8 @@
+ that replaces \(k^s_t\) by \(k^p_t\) in the return equation has moved the
+ production timing.
+ 
+-The utilization limit cases also matter for BGS. If \(\psi=1\), then
+-\((1-\psi)/\psi=0\) and utilization does not amplify capital-return
++The utilization limit cases also matter for BGS. As \(\psi\to1\),
++\((1-\psi)/\psi\to0\) and utilization ceases to amplify capital-return
+ movements. If \(\psi\) is small, utilization reacts strongly to the rental
+ rate, so a financial shock can move current production even before installed
+ capital changes much. Thus variable utilization is one of the channels through
+@@ -6513,7 +6826,11 @@
+ \BGSVisualPlacement{P126}
+ 
+ The SW policy rule responds to inflation, the output gap, output-gap growth,
+-and an autoregressive monetary-policy shock. In schematic notation,
++and an autoregressive monetary-policy shock. For the BGS comparison, write
++the response coefficients as $\phi_\pi$, $\phi_y$ and
++$\phi_{\Delta y}$ in place of $r_\pi$, $r_Y$ and $r_{\Delta y}$,
++and let $\Delta$ denote the current-minus-previous-period change.
++In this notation,
+ \begin{equation}
+ r_t=\rho r_{t-1}
+ +(1-\rho)\{\phi_\pi\pi_t+\phi_y(y_t-y^p_t)\}
+@@ -6526,8 +6843,16 @@
+ the policy rule already requires a flexible-price/flexible-wage auxiliary
+ allocation.
+ 
+-BGS keeps the output-gap logic but changes the policy environment. It adds a
+-spread term and a lower-bound distinction:
++BGS keeps the output-gap logic but changes the policy environment. Put
++$y^{gap}_t=y_t-y^p_t$. The notional rate $r^s_t$ is what the rule requests;
++the actual rate $r^n_t$ respects the lower bound. The coefficient $\phi_s$
++measures the response to the expected capital--deposit spread. Here BGS's
++$r^k_{t+1}$ denotes the total holding-return deviation on capital, including
++resale value, rather than SW's rental-payment deviation. The expected real
++deposit-return deviation for $t$ to $t+1$ is
++$r^d_t=r^n_t-E_t\pi_{t+1}+v_{u,t}$, including the household premium
++$v_{u,t}$; $v_{r,t}$ is the policy disturbance. With gross nominal floor $R_{\min}$
++and steady gross rate $\bar R$, the rule and its constrained rate are
+ \begin{align}
+ r^s_t&=\rho r^s_{t-1}
+ +(1-\rho)\{\phi_\pi\pi_t+\phi_y y^{gap}_t
+@@ -6545,6 +6870,8 @@
+ flexible-output block, the spread helper, and the OBC/lower-bound logic are
+ not separable extras. They are all required to define the BGS policy row.
+ 
++\par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \subsection*{The SW-to-BGS receiving-row table}
+ 
+ The table maps each SW source row to its BGS receiving role:
+@@ -6572,6 +6899,8 @@
+ \end{tabular}
+ \end{center}
+ 
++\end{minipage}\par
++
+ \subsection*{Five SW-to-BGS coherence rules}
+ 
+ The SW backbone gives five immediate tests for later BGS candidates.
+@@ -6609,9 +6938,12 @@
+ long bonds, and the lower bound.
+ 
+ 
++\par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \section{SW-to-GK Interface}
+ % BGS-VISUAL-P135 (D145)
+ \BGSVisualPlacement{P135}
++\end{minipage}\par
+ 
+ The policy and measurement rows have completed the macro side of the handoff.
+ Three economic quantities now connect it to the GK/BGS financial block. First,
+@@ -6738,22 +7070,44 @@
+ make it possible to determine which dates can consistently belong to the bound
+ spell.
+ 
+-Let $X_t$ collect endogenous variables. In the reference regime, where the
+-constraint is slack, the linearized equilibrium conditions are
++Let $X_t\in\mathbb R^n$ collect endogenous variables in deviations from the
++reference steady state, and let $\epsilon_t\in\mathbb R^m$ contain the
++mean-zero innovations observed at date $t$. There are $n$ equilibrium
++equations. Thus $A,B,C$ are $n\times n$ coefficient matrices and $E$ is
++an $n\times m$ shock-loading matrix. The matrix $E$ and the conditional
++expectation operator $E_t$ have different jobs: $E\epsilon_t$ inserts
++today's shocks into the equations, whereas $E_tX_{t+1}$ is today's forecast
++of tomorrow's variables. In the reference regime, where the constraint is
++slack, the linearized equilibrium conditions are
+ \begin{equation}
+ AE_tX_{t+1}+BX_t+CX_{t-1}+E\epsilon_t=0.
+ \label{eq:occbin-m1}
+ \end{equation}
+-In the alternative regime, where the constraint binds, they are
++The alternative matrices have the same dimensions, and $D^n$ is an
++$n\times1$ constant vector. In the alternative regime, where the
++constraint binds, the equations are
+ \begin{equation}
+ A^nE_tX_{t+1}+B^nX_t+C^nX_{t-1}+D^n+E^n\epsilon_t=0.
+ \label{eq:occbin-m2}
+ \end{equation}
+ The constant vector $D^n$ appears because both regimes are linearized around
+-the same steady state, normally the reference-regime steady state. The
+-constraint functions $g$ and $h$ determine which regime applies. The two
+-regimes must be mutually exclusive and exhaustive: the model must know whether
+-the reference or alternative system is active.
++the same steady state, normally the reference-regime steady state. Recall
++Chapter 8's policy rule: the actual net rate is zero at the lower bound,
++although its ordinary steady-state value is $\bar i$. In deviation
++coordinates $\widetilde i_t=i^n_t-\bar i$, the binding row is therefore
++$\widetilde i_t+\bar i=0$. Its constant is $+\bar i$, one entry of
++$D^n$ when the row is written with coefficient $+1$ on the current rate.
++The nonzero intercept records the distance between the reference steady
++state and the floor.
++
++The equations alone do not say which regime is permissible. In Guerrieri
++and Iacoviello's Section 2.1, the scalar test
++$g(E_tX_{t+1},X_t,X_{t-1})\leq0$ identifies the reference regime, while
++$h(E_tX_{t+1},X_t,X_{t-1})>0$ identifies the alternative. These conditions
++are assumed mutually exclusive and exhaustive. Their signs are a source
++convention. Below we use $\chi_t$ for the notional rate's distance
++\emph{above} the floor, so positive $\chi_t$ means slack; it must not be
++identified silently with the source's $g$.
+ 
+ \ifdefined\bgsrenderpartiiisourcecompact
+ \else
+@@ -6841,7 +7195,13 @@
+ compact record of that changing continuation problem.
+ 
+ Given an initial state $X_0$ and a first-period innovation $\epsilon_1$, the
+-OccBin solution can be written as time-varying decision rules:
++OccBin solution can be written as time-varying decision rules. Here
++$P_t\in\mathbb R^{n\times n}$ propagates the inherited vector,
++$R_t\in\mathbb R^n$ is the intercept induced by the proposed regime path,
++and $Q_1\in\mathbb R^{n\times m}$ transmits the observed first-period
++innovation. We retain the source's $R_t$ for this vector intercept; the
++scalar gross interest rate used in the later sign example is a separate
++quantity. Conditional on the proposed sequence,
+ \begin{align}
+ X_t&=P_tX_{t-1}+R_t+Q_1\epsilon_1,\qquad t=1,\\
+ X_t&=P_tX_{t-1}+R_t,\qquad t\geq 2.
+@@ -6860,6 +7220,10 @@
+ X_t=PX_{t-1}+Q\epsilon_t.
+ \label{eq:occbin-reference-dr}
+ \end{equation}
++The stable reference coefficients have dimensions
++$P\in\mathbb R^{n\times n}$ and $Q\in\mathbb R^{n\times m}$.
++Along the conditional path there are no further innovations, so this
++terminal rule supplies $P_t=P$ and $R_t=0$ for $t\geq T$.
+ In the previous period, if the alternative regime is guessed to apply,
+ \eqref{eq:occbin-m2} and $X_T=PX_{T-1}$ imply
+ \begin{equation}
+@@ -6945,7 +7309,8 @@
+ D^n,&\sigma_t=2.
+ \end{cases}
+ \end{align}
+-Suppose that for date $t+1$ the rule is already known:
++For dates $t\geq2$ the conditional path has no new innovation. Suppose
++that for date $t+1$ the rule is already known:
+ \begin{equation}
+ X_{t+1}=P_{t+1}X_t+R_{t+1}.
+ \label{eq:occbin-known-next}
+@@ -6972,16 +7337,41 @@
+ therefore a finite-horizon backward induction conditional on a guessed regime
+ path, followed by a forward verification of that same path.
+ 
++Date one needs one additional term because $\epsilon_1$ is observed there.
++Use $E_{\sigma_1}=E$ in the reference regime and $E_{\sigma_1}=E^n$ in the
++alternative. Substituting $X_2=P_2X_1+R_2$ into the first-period equations
++gives
++\begin{align*}
++J_1&=A_{\sigma_1}P_2+B_{\sigma_1},\\
++J_1X_1&=-C_{\sigma_1}X_0-A_{\sigma_1}R_2-D_{\sigma_1}
++         -E_{\sigma_1}\epsilon_1.
++\end{align*}
++If $J_1$ is nonsingular, the first three terms on the right generate
++$P_1X_0+R_1$ by the same backward rule. The remaining term identifies
++\[
++Q_1=-J_1^{-1}E_{\sigma_1}.
++\]
++This is step 5 of the source algorithm, now obtained by the same
++substitution as the earlier dates. When every date is slack, $P_2=P$ and
++$Q_1=Q$: the piecewise calculation reduces to the ordinary linear shock
++response. For a binding episode, $Q_1$ also depends on the proposed future
++regimes through $P_2$. Changing the shock may change which sequence passes
++the inequalities, so this coefficient describes the fixed candidate
++sequence, not a globally constant response to shocks.
++
+ The verification step evaluates the slackness indicator. In a ZLB model with
+ notional gross policy rate $Z_t$ and actual gross rate $R_t=\max\{Z_t,1\}$,
+ the reference regime is valid at $t$ if $Z_t\geq 1$. The binding regime is
+ valid if $Z_t<1$. Equality is assigned to the reference regime by convention;
+ the constrained and reference rate coincide at that knife-edge. More
+-abstractly, with a constraint index
+-\[
+-\chi_t=g(E_tX_{t+1},X_t,X_{t-1}),
+-\]
+-the guessed path is accepted only if
++abstractly, write the locally normalized slackness indicator as
++\[
++\chi_t=\mathcal S(E_tX_{t+1},X_t,X_{t-1}),
++\]
++where $\mathcal S$ is nonnegative on the slack side. In this gross-rate
++example it is simply $Z_t-1$. The source tests could equivalently use
++$g=h=1-Z_t$ here; general source functions need not be identical. With
++the positive-slack convention, the guessed path is accepted only if
+ \begin{equation}
+ \sigma_t=1\Rightarrow \chi_t\geq 0,
+ \qquad
+@@ -7344,7 +7734,12 @@
+ description than this one pair.
+ 
+ \paragraph{The scalar feedback inside the vector notation.}
+-Begin with one forward-looking equation:
++Return to Chapter 8's scalar feedback. The variable $q_t$ summarizes the
++demand or price response, $a$ weights tomorrow's expected value, and the
++coefficient called $b$ here plays the role of the earlier inherited-state
++coefficient $\rho$. Write $\sigma>0$ for sensitivity to the actual rate
++$r^n_t$, $u_t$ for external forcing, and $\phi q_t$ for the notional rate.
++With lower bound $\bar r$, the same type of forward-looking equation is
+ \[
+ q_t=aE_tq_{t+1}+bq_{t-1}-\sigma r^n_t+u_t,
+ \qquad r^n_t=\max\{\bar r,\phi q_t\}.
+@@ -7357,8 +7752,18 @@
+ 
+ The full system combines four elements: an ordinary linear model, a scalar
+ expression for the notional constrained quantity, a maximum that substitutes
+-the bound when necessary, and an impact vector identifying which equation uses
+-the selected value. For one or more constraints,
++the bound when necessary, and a loading vector identifying how each equation
++uses the selected value. Let $z_t\in\mathbb R^{n_z}$ contain the model
++variables and $\epsilon_t\in\mathbb R^{n_e}$ the mean-zero innovations
++observed at date $t$. The coefficient matrices $A,B,C$ are
++$n_z\times n_z$, while $D$ is $n_z\times n_e$. There are $n_b$
++constraints. For constraint $j$, the rows $a_j,b_j,c_j$ each have $n_z$
++entries and $d_j$ has $n_e$ entries. They form a scalar notional quantity
++from future, current and lagged variables and today's innovation.
++Its lower bound is $\bar r_j$; the column $h_j\in\mathbb R^{n_z}$
++loads the selected value into the equilibrium equations. These loadings
++can include signs and magnitudes, rather than only selecting one row.
++With this notation, Boehl's equation (1) is
+ \begin{equation}
+ E_t\left[
+ Az_{t+1}+Bz_t+Cz_{t-1}+D\epsilon_t
+@@ -7367,18 +7772,11 @@
+ \right]=0.
+ \label{eq:boehl-generic}
+ \end{equation}
+-The variables $z_t$ are the model variables and $\epsilon_t$ are
+-mean-zero innovations observed at date $t$. Their dimension is $n_e$. Each
+-constraint has a scalar expression, a lower bound $\bar r_j$, and an impact
+-vector $h_j$ identifying the equations in which the selected value enters.
+-
+-If $z_t\in\mathbb R^{n_z}$ and there are $n_b$ constraints, then $h_j$ is an
+-$n_z\times1$ selector and $a_j,b_j,c_j$ are row vectors selecting the scalar
+-constrained expression. Thus $h_j\max\{\cdots\}$ is a vector correction to
+-the equilibrium equations, not a second state variable. This dimension check
+-also explains the Kronecker products in the slack
+-representation: they expand a scalar constraint expression into the
+-coordinates of the full equation vector.
++The maximum returns one number for each constraint. Multiplication by
++$h_j$ turns it into an $n_z\times1$ contribution to the equations, so
++every term in the bracket has the same dimension. In the scalar example,
++moving all terms to the left gives a rate loading $+\sigma$; the sign of
++a loading depends on how its equation is arranged.
+ 
+ For the BGS interest-rate constraint, the scalar expression inside the maximum
+ is the notional policy rate and $\bar r_j$ is its lower bound. The maximum
+@@ -7389,11 +7787,21 @@
+ scalar, compares it with the threshold, and inserts the selected rate into the
+ larger linear system.
+ 
+-Boehl folds shocks into an augmented variable vector,
+-$y_t=(z_t',\epsilon_{t+1}')'\in\mathbb R^{n_z+n_e}$. The current
+-innovation is therefore in $y_{t-1}$, while
+-$E_t\epsilon_{t+1}=0$ supplies $n_e$ additional rows. To make the change
+-of dimensions explicit, define
++Boehl next includes the innovations in the variable vector so that one
++system can carry both the inherited economic variables and today's shock.
++The timing is deliberate:
++\[
++y_{t-1}=\begin{bmatrix}z_{t-1}\\\epsilon_t\end{bmatrix},
++\qquad
++y_t=\begin{bmatrix}z_t\\\epsilon_{t+1}\end{bmatrix}
++\in\mathbb R^{n_z+n_e}.
++\]
++The lower part of $y_{t-1}$ is observed at date $t$ even though its label
++is $t-1$; it is a bookkeeping convention, not a claim that today's
++innovation was known yesterday. The lower part of $y_t$ is still unknown,
++with $E_t\epsilon_{t+1}=0$. These zero-mean conditions supply the
++$n_e$ additional equations. To make the change of dimensions explicit,
++define the augmented blocks (superscript $a$)
+ \begin{align*}
+ A^a&=\begin{bmatrix}A&0\\0&0\end{bmatrix},&
+ B^a&=\begin{bmatrix}B&0\\0&I_{n_e}\end{bmatrix},&
+@@ -7401,8 +7809,18 @@
+ h_j^a&=\begin{bmatrix}h_j\\0\end{bmatrix},&
+ a_j^a&=(a_j,0),& b_j^a&=(b_j,0),\quad c_j^a=(c_j,d_j).
+ \end{align*}
+-The top block reproduces the original equations and the bottom block imposes
+-the conditional mean of next period's innovation. In the next displays
++For example, ordinary block multiplication gives
++\[
++A^ay_{t+1}+B^ay_t+C^ay_{t-1}
++=\begin{bmatrix}
++Az_{t+1}+Bz_t+Cz_{t-1}+D\epsilon_t\\
++\epsilon_{t+1}
++\end{bmatrix}.
++\]
++Also $c_j^ay_{t-1}=c_jz_{t-1}+d_j\epsilon_t$, while the zero lower
++part of $h_j^a$ keeps the constraint out of the innovation equations.
++Taking $E_t$ therefore reproduces the original top rows and imposes
++$E_t\epsilon_{t+1}=0$ in the bottom rows. In the next displays
+ $A,B,C,h_j,a_j,b_j,c_j$ denote these augmented blocks. The system becomes
+ \begin{equation}
+ E_t\left[
+@@ -7412,8 +7830,13 @@
+ \right]=0.
+ \label{eq:boehl-augmented}
+ \end{equation}
+-For a path known to remain slack, replace every max term by its slack
+-expression:
++For a path known to remain slack, replace every max term by its notional
++expression. The future contribution is then
++$h_j(a_jy_{t+1})=(h_ja_j)y_{t+1}$. A column times a row forms a square
++outer-product matrix: its entry $(i,k)$ is $h_{j,i}a_{j,k}$, the loading
++of future variable $k$ in equation $i$ through this constraint. Boehl
++denotes the same product by $h_j\otimes a_j$. Collecting it with $A$,
++and doing the same for current and lagged terms, yields
+ \begin{equation}
+ E_t[\widehat A y_{t+1}+\widehat B y_t+\widehat C y_{t-1}]=0,
+ \label{eq:boehl-unconstrained}
+@@ -7505,8 +7928,14 @@
+ valid timing partition; static identities must first be eliminated or kept
+ in a compatible system of implicit equations.
+ 
+-A two-variable illustration shows the operation. Suppose an inherited state
+-$s_{t-1}$ and current control $c_t$ obey
++A two-variable illustration shows the operation. Let $\rho$ measure state
++persistence, $a$ the effect of today's control on the next state, $b\ne0$
++the coefficient on tomorrow's expected control, and $d$ the loading of the
++constrained rate. The notional rate is $\phi c_t$ and its floor is
++$\bar r$. These are illustrative coefficients for this timing example;
++in particular, $b$ now weights a future control rather than the lagged
++$q$ in the earlier scalar equation. Suppose the inherited state $s_{t-1}$
++and current control $c_t$ obey
+ \[
+ s_t=\rho s_{t-1}+a c_t,\qquad
+ c_t=bE_tc_{t+1}-d\max\{\phi c_t,\bar r\},\quad b\ne0.
+@@ -7519,8 +7948,15 @@
+  +\underbrace{\begin{bmatrix}0\\d\end{bmatrix}}_{h}
+    \max\{\underbrace{(0\ \phi)}_{m}x_t,\bar r\}.
+ \]
++Here $P$ is the coefficient matrix on next-period variables. Its role is
++different from Chapter 10's $P$, which was an already-solved decision rule.
+ This example has no future term inside the maximum, so its row $p$ is zero.
+-The general form allows both current and conditional future terms there:
++The general form allows both current and conditional future terms there.
++Let $n_s$ and $n_c$ denote the numbers of states and controls, and set
++$n_x=n_s+n_c$. Then $x_t$ has $n_x$ entries, $P,M$ are $n_x\times n_x$,
++$h_j$ is $n_x\times1$, and $p_j,m_j$ are $1\times n_x$ rows.
++Thus $p_jE_tx_{t+1}+m_jx_t$ is the scalar notional quantity whose bound
++must be tested:
+ \begin{equation}
+ P E_tx_{t+1}
+ =Mx_t+\sum_{j=1}^{n_b}h_j
+@@ -7559,7 +7995,17 @@
+ inverse of an equation block after this timing choice, not an inverse of the
+ whole economy without regard to which variables are predetermined.
+ 
+-For one constraint and invertible matrices, the system can be written as
++For the rest of the spell calculation there is one constraint. Following
++the source's single-constraint notation, label its rows and loading
++$p_0,m_0,h_0$ and write its bound as $\bar r$; the subscript $0$ is
++a constraint label, not a date or an additional constraint. Its two
++conditional equations are
++\[
++\widehat P E_tx_{t+1}=\widehat Mx_t\quad\hbox{when slack},\qquad
++P E_tx_{t+1}=Mx_t+h_0\bar r\quad\hbox{when binding}.
++\]
++If $\widehat P$ and $P$ are invertible, premultiplying these equations
++by their respective inverses gives
+ \begin{equation}
+ E_tx_{t+1}=
+ \begin{cases}
+@@ -7616,12 +8062,18 @@
+ \qquad\hbox{under an all-slack continuation}.
+ \label{eq:boehl-omega}
+ \end{equation}
++There are $n_c$ control equations and $n_s$ inherited states, so
++$\Omega\in\mathbb R^{n_c\times n_s}$. It converts each inherited state
++vector into the controls consistent with an ordinary stable continuation.
+ The symbol $\Omega$ has changed jobs at this point in the report. In the bank
+ chapters, $\Omega_t$ was the marginal value of future intermediary net worth.
+ Here it is a matrix mapping inherited states into ordinary-regime controls;
+ there is no economic connection between the two objects. Likewise, the $\Psi$
+-introduced next is a terminal-condition row matrix, not the long-bond
+-excess-return wedge denoted $\Psi_t$ in the yield chapter. Define
++introduced next is a terminal-condition block matrix, not the long-bond
++excess-return wedge denoted $\Psi_t$ in the yield chapter. Its $n_c$ rows
++each impose one control restriction; its $n_s+n_c$ columns correspond to
++the states followed by the controls. With $I$ the $n_c\times n_c$
++identity, define
+ \begin{equation}
+ \Psi=(-\Omega\quad I),
+ \end{equation}
+@@ -7637,8 +8089,15 @@
+ \end{equation}
+ The terminal rule requires the constraint to remain slack after $t+k$;
+ a slack date before a later binding episode does not suffice. If the
+-constraint binds for exactly $k$ periods, from $t$ through $t+k-1$, iterating
+-the constrained law forward gives
++constraint binds for exactly $k$ periods, from $t$ through $t+k-1$, the
++accumulated constant is
++$\left(\sum_{i=0}^{k-1}N^i\right)q_0\bar r$.
++Recall why a finite sum can be written with an inverse: multiplying it by
++$I-N$ cancels every intermediate power and leaves $I-N^k$. When $I-N$
++is nonsingular, this yields $(I-N)^{-1}(I-N^k)$; otherwise retain the
++finite sum in each of the following formulas. The identity here has
++dimension $n_x$, because $N$ propagates the full state--control vector.
++Using the inverse notation under that condition, forward iteration gives
+ \begin{equation}
+ E_t
+ \begin{bmatrix}
+@@ -7661,9 +8120,9 @@
+ \label{eq:boehl-fk}
+ \end{equation}
+ For fixed $k$, partition $\Psi N^k=[W_s\ W_c]$ and denote the
+-right side by $b_k$. If there are $n_s$ states and $n_u$ controls, then
+-$\Psi$ has $n_u$ rows, $W_s\in\mathbb R^{n_u\times n_s}$, and
+-$W_c\in\mathbb R^{n_u\times n_u}$. Unique conditional controls require
++right side by $b_k$. With $n_s$ states and $n_c$ controls,
++$\Psi$ has $n_c$ rows, $W_s\in\mathbb R^{n_c\times n_s}$, and
++$W_c\in\mathbb R^{n_c\times n_c}$. Unique conditional controls require
+ $W_c$ to be nonsingular, in which case
+ \[
+ c_t=W_c^{-1}(b_k-W_ss_{t-1}).
+@@ -7852,6 +8311,7 @@
+ algebra that must be repeated for each candidate.
+ 
+ \fi
++\noindent\begin{minipage}{\textwidth}
+ \section{Preprocessing When The Simple Inverse Is Not Available}
+ % BGS-VISUAL-P152 (D162)
+ \BGSVisualPlacement{P152}
+@@ -7864,6 +8324,7 @@
+ for next period's states and then for current controls.  The subscripts
+ ``11, 12, 21, 22'' below name those state/control blocks; they are not four new
+ economic sectors.
++\end{minipage}
+ 
+ A two-equation analogy fixes the purpose before the notation expands. Suppose
+ one row is a static accounting identity and the second moves a state forward.
+@@ -7949,6 +8410,10 @@
+ $P_{21},M_{21}\in\mathbb R^{n_c\times n_s}$, and
+ $P_{22}\in\mathbb R^{n_c\times n_c}$; the identity block is the
+ $n_c\times n_c$ identity. The hatted blocks have the same dimensions.
++The columns $h_{0,s}\in\mathbb R^{n_s}$ and
++$h_{0,c}\in\mathbb R^{n_c}$ below are the upper and lower portions of
++the binding loading $h_0$ after the same row transformation. They carry
++the constant effect of the bound into the state and control equations.
+ The identity requires a normalization after the rotation. If the independent
+ control rows have a nonsingular control coefficient $C$, premultiply those
+ rows by $C^{-1}$, including their left-hand coefficients and constant terms.
+@@ -8013,7 +8478,13 @@
+ c_t&=f(l,k,s_{t-1}),\\
+ s_t&=g(l,k,s_{t-1}).
+ \end{align}
+-For fixed $(l,k)$, both functions are affine in the inherited state:
++For fixed $(l,k)$, both functions are affine in the inherited state.
++The matrices $\widetilde f(l,k)\in\mathbb R^{n_c\times n_s}$ and
++$\widetilde g(l,k)\in\mathbb R^{n_s\times n_s}$ are their slopes.
++The columns $\bar f(l,k)\in\mathbb R^{n_c}$ and
++$\bar g(l,k)\in\mathbb R^{n_s}$ are loadings on the scalar bound,
++so the actual intercepts are these columns multiplied by $\bar r$.
++Thus
+ \begin{align}
+ f(l,k,s_{t-1})&=\widetilde f(l,k)s_{t-1}+\bar f(l,k)\bar r,\\
+ g(l,k,s_{t-1})&=\widetilde g(l,k)s_{t-1}+\bar g(l,k)\bar r.
+@@ -8031,6 +8502,22 @@
+ recursively, provided every displayed state block is nonsingular. If $l>0$, today is still
+ slack, and next period's control map is $f(l-1,k,\cdot)$. If $l=0$, today
+ binds, and the next control map is $f(0,k-1,\cdot)$.
++For example, the proposed spell $(1,2)$ counts down through
++\[
++\underbrace{(1,2)}_{\text{slack today}}
++\ \longrightarrow\
++\underbrace{(0,2)}_{\text{first binding date}}
++\ \longrightarrow\
++\underbrace{(0,1)}_{\text{last binding date}}
++\ \longrightarrow\
++\underbrace{(0,0)}_{\text{ordinary continuation}}.
++\]
++The state changes at every arrow: $g(1,2,s_{t-1})$ produces $s_t$,
++which becomes the inherited argument of $f(0,2,s_t)$ and $g(0,2,s_t)$.
++We compute the coefficients backward from $(0,0)$ but evaluate the economic
++path forward from the given initial state. Counting down the spell never
++means holding that state fixed.
++
+ For the binding case, abbreviate the next map's coefficients by
+ $F=\widetilde f(0,k-1)$ and $b=\bar f(0,k-1)$, so that
+ $E_tc_{t+1}=Fs_t+b\bar r$ on the assumed path. The upper block row becomes
+@@ -8045,6 +8532,26 @@
+ c_t=(P_{21}+P_{22}F)s_t-M_{21}s_{t-1}
+        +(P_{22}b-h_{0,c})\bar r.
+ \]
++The two equations also explain why storing slopes and bound loadings is
++enough. Write $K=P_{11}+P_{12}F$, an $n_s\times n_s$ matrix, and assume
++it is nonsingular. Comparing the upper equation with the affine form gives
++\[
++\widetilde g(0,k)=K^{-1}M_{11},\qquad
++\bar g(0,k)=K^{-1}(h_{0,s}-P_{12}b).
++\]
++Substitute $s_t=\widetilde g(0,k)s_{t-1}+\bar g(0,k)\bar r$ in the
++lower equation and collect the coefficient on the inherited state and the
++coefficient on the bound separately:
++\begin{align*}
++\widetilde f(0,k)
++ &=(P_{21}+P_{22}F)\widetilde g(0,k)-M_{21},\\
++\bar f(0,k)
++ &=(P_{21}+P_{22}F)\bar g(0,k)+P_{22}b-h_{0,c}.
++\end{align*}
++The $F$ and $b$ used in this substitution are a next-control slope matrix
++and a bound-loading column, respectively; $b$ here is not the scalar
++coefficient of the earlier two-variable example. The subtraction of
++$h_{0,c}$ follows from solving the lower row for today's control.
+ For a slack current date, the same substitution uses hatted coefficients,
+ no current binding constant, and the next map $(l-1,k)$. Restoring the
+ arguments gives the two cases
+@@ -8126,6 +8633,7 @@
+ which the economic binding/slack inequalities decide whether that duration is
+ an equilibrium. It does not replace those inequalities.
+ 
++\noindent\begin{minipage}{\textwidth}
+ \section{Equilibrium Selection And Failure Cases}
+ % BGS-VISUAL-P153 (D163)
+ \BGSVisualPlacement{P153}
+@@ -8136,6 +8644,7 @@
+ algorithm chooses the pair with the lowest transition time $l$. Economically,
+ that means the earliest-starting lower-bound episode is selected among
+ multiple consistent paths.
++\end{minipage}
+ 
+ This matters for BGS because a large estimated model can fail for several
+ different reasons:
+@@ -8534,12 +9043,15 @@
+ the observations already seen. Multiplying those conditional densities gives
+ the likelihood; taking logs turns the product into a sum. With
+ $y=(y_1,\ldots,y_T)$ and structural parameters $\vartheta$,
++the notation below suppresses the fixed equation system, observation units,
++initialization and supplied regime-path convention made explicit in Chapter 17:
+ \[
+ L(y\mid\vartheta)=\prod_{t=1}^T p(y_t\mid y_{1:t-1},\vartheta),\qquad
+ \ell(y\mid\vartheta)=\sum_{t=1}^T\log p(y_t\mid y_{1:t-1},\vartheta).
+ \]
+ The prior $p(\vartheta)$ weights parameter values before the sample is used;
+-write $\pi(\vartheta)=\log p(\vartheta)$. Bayes' rule multiplies the
++write $\pi(\vartheta)=\log p(\vartheta)$. Here $\pi(\vartheta)$ means log
++prior density, not the inflation variable. Bayes' rule multiplies the
+ likelihood by the prior. In structural coordinates its log kernel is therefore
+ \[
+ \mathcal K(\vartheta)=\ell(y\mid\vartheta)+\pi(\vartheta).
+@@ -8571,6 +9083,7 @@
+ completed; equality of the likelihood and posterior functions over a parameter
+ region has not been established.
+ 
++\Needspace{26\baselineskip}
+ \section{Why Setting One Liquidity Coefficient To Zero Does Not Remove Liquidity}
+ % BGS-VISUAL-P073 (D080)
+ \BGSVisualPlacement{P073}
+@@ -8692,6 +9205,21 @@
+ still be wrong everywhere around it. For example, if leverage is
+ $\phi(\vartheta)=\eta(\vartheta)/[\lambda-\nu_k(\vartheta)]$, both
+ $\eta$ and $\nu_k$ must be recomputed before $\phi$ is used.
++This is the compact bank-capacity ratio: $\eta$ values internal net worth,
++$\lambda$ is the diversion weight, and $\nu_k$ is the marginal value of the
++capital claim. The positive difference $\lambda-\nu_k$ measures the remaining
++incentive constraint per unit of assets. The parameter vector $\vartheta$
++determines these values; a derived constant is constant across dates at a given
++steady state, not necessarily across parameter proposals.
++
++For a purely illustrative calculation, hold $\lambda=.5$ and $\eta=.4$.
++If an admissible parameter change moves the derived $\nu_k$ from $.3$ to
++$.34$, the ratio moves from $.4/(.5-.3)=2$ to $.4/(.5-.34)=2.5$.
++A program that leaves $\nu_k$ at $.3$ still reports 2. Both programs can
++agree exactly at the starting point while assigning different capacity to
++nearby parameter values. This example explains the check; it is not a measured
++error in the historical BGS bridge. If $\lambda$ itself is varied, its current
++value must of course enter the denominator as well.
+ 
+ The concrete remedy is to evaluate derived steady-state formulas after the
+ parameter transform and before forming each model or observation matrix.
+@@ -8705,28 +9233,47 @@
+ 
+ \subsection{Distinguish incorrect curvature from weak identification}
+ 
+-Let $f$ be the log posterior in the declared coordinates. At an interior
+-stationary point that is a strict local maximum with nonsingular curvature,
+-the precision $P=-\nabla^2 f$ is positive definite and its inverse supplies a
+-local Gaussian covariance approximation. A wrong objective sign, a nonstationary
+-candidate, inaccurate differences, an active parameter boundary or a flat
+-direction can each invalidate that construction. The problematic local
+-directions included government-spending persistence and liquidity; this
+-observation alone does not select one cause.
+-
+-The role of curvature is easier to see in one dimension. Suppose the log
+-posterior is exactly Gaussian,
++The covariance question asks how much the posterior falls when a parameter
++moves away from its mode. Start with one parameter, denoted $\theta$ only in
++this illustration, and an exactly Gaussian log posterior:
+ \[
+ f(\theta)=c-\frac{a}{2}(\theta-m)^2,\qquad a>0.
+ \]
+-Its negative second derivative is the precision $a$, so its variance is
+-$1/a$. At $a=100$ the standard deviation is $0.1$; at $a=1$ it is $1$.
++Here $m$ is the mean and mode, $c$ is constant in $\theta$, and $a$ sets the
++curvature. Direct differentiation gives $f'(\theta)=-a(\theta-m)$ and
++$f''(\theta)=-a$. The slope is zero at $m$ and the negative second derivative
++is the precision $a$, so the variance is $1/a$. At $a=100$ the standard
++deviation is $0.1$; at $a=1$ it is $1$.
+ Sharper curvature means a narrower distribution in the same parameter units.
+ At zero curvature there is no finite inverse-curvature variance, and
+ negative precision cannot describe a Gaussian mode. This exact example
+ explains the calculation; the BGS use below is a local Gaussian approximation
+ to a computed posterior, whose validity still depends on the mode, objective,
+ coordinates and numerical derivatives.
++
++The vector version follows by replacing the squared displacement with a
++quadratic form. Let $f$ now be the log posterior in the declared parameter
++coordinates, $\vartheta_0$ an interior stationary point, and
++$d=\vartheta-\vartheta_0$ the displacement vector. The gradient collects the
++first derivatives and the Hessian $H=\nabla^2 f(\vartheta_0)$ the second
++derivatives. Since $\nabla f(\vartheta_0)=0$, the second-order expansion is
++\[
++f(\vartheta_0+d)\simeq f(\vartheta_0)+\tfrac12 d'Hd
++                    =f(\vartheta_0)-\tfrac12 d'Pd,\qquad P=-H.
++\]
++At a strict local maximum with nonsingular curvature, $P$ is positive
++definite. This has the form of a Gaussian log density with covariance
++$P^{-1}$. For a unit eigenvector $v$ satisfying $Pv=\lambda_v v$, a movement
++$d=sv$ lowers the quadratic log density by $\lambda_vs^2/2$. A small positive
++$\lambda_v$ therefore describes a wide parameter combination, while a
++negative one describes an upward direction rather than a nondegenerate mode.
++This $\lambda_v$ is a curvature eigenvalue, not a bank diversion coefficient.
++
++A wrong objective sign, a nonstationary candidate, inaccurate differences,
++an active parameter boundary or a flat direction can each invalidate the
++inverse-curvature construction. The problematic local directions included
++government-spending persistence and liquidity; this observation alone does
++not select one cause.
+ 
+ First check the objective sign and gradient, then recompute derivatives with
+ consistent parameter updates and more than one differencing scale. Check
+@@ -8748,8 +9295,17 @@
+ $T'=\rho(1-\rho)$, $T''=\rho(1-\rho)(1-2\rho)$ and
+ $g''=-2\rho(1-\rho)$. Even at a stationary point of $f_\vartheta$,
+ this last term is generally nonzero.
+-
+-In several dimensions, the gradient is
++These derivatives follow from the same probability-width correction used
++above: $g=\log\rho+\log(1-\rho)$, so
++$g'=\rho'/\rho-\rho'/(1-\rho)=1-2\rho$ and
++$g''=-2\rho'=-2\rho(1-\rho)$. At $z=0$ this curvature is $-1/2$.
++It does not disappear merely because the structural-coordinate objective has
++zero slope. Reusing only its Hessian and a scale factor would omit this term.
++
++In several dimensions, let $p$ denote the number of parameters; $J$ and
++each Hessian are $p\times p$ matrices, and each gradient is a $p$-component
++column. The derivatives of $f_\vartheta$ are evaluated at $T(z)$; the map and
++log-Jacobian derivatives are evaluated at $z$. The gradient is
+ $\nabla_z f_z=J'\nabla_\vartheta f_\vartheta+\nabla_z g$.
+ Differentiating both the gradient and the varying Jacobian gives the full
+ chain rule, with $g(z)=\log|\det J(z)|$:
+@@ -8765,13 +9321,24 @@
+ $f_z$. A proposal covariance instead obeys the local approximation
+ $\Sigma_\vartheta\simeq J\Sigma_zJ'$. Confusing that approximation with an
+ exact density-Hessian transformation can manufacture a covariance discrepancy.
++For a local width illustration at $z=0$, the logistic derivative is $J=1/4$.
++A small proposal with standard deviation $0.1$ in $z$ therefore has approximate
++standard deviation $0.025$ in $\rho$, since its mapped variance is
++$(1/4)^2(0.1)^2=0.000625$. This describes the linearized movement of proposed
++draws near that point. It is not the inverse Hessian of the transformed
++posterior, nor an exact description of a broad nonlinear transformation.
+ 
+ If a positive-definite proposal is needed for exploration, a documented ridge
+ or eigenvalue floor can supply one. That adjustment changes the proposal, not
+ the underlying posterior, provided the acceptance calculation still uses the
+ original target correctly. Flooring the innovation covariance \emph{inside the
+ likelihood} is different: where active, it changes the evaluated likelihood
+-and must be reported as such. Neither operation establishes identification.
++and must be reported as such. Chapter 17's variance-floor example showed why:
++changing a forecast variance changes both the squared prediction-error weight
++and the density's normalization. Changing the width used to propose a new
++parameter instead changes where the algorithm tries to move; a correct
++acceptance calculation still evaluates the declared target there.
++Neither operation establishes identification.
+ Existing finite proposal and short-chain results remain diagnostics; a stable
+ variant posterior and its uncertainty require further evidence.
+ 
+@@ -8986,6 +9553,7 @@
+ source YAML or the public data. That is why the code evidence can be audited
+ later.
+ 
++\Needspace{28\baselineskip}
+ \section{The Limited-B16 Implementation Substrate}
+ % BGS-VISUAL-P205 (D215)
+ \BGSVisualPlacement{P205}
+@@ -9001,6 +9569,17 @@
+ then carries the same comparison discipline to the current active-lambda
+ source-led restricted surface.
+ 
++Recall the identity of this particular comparison: it uses 45 estimated
++parameters, eleven observed series and 186 loaded data rows. The direct
++liquidity coefficient is fixed at $\lambda_{cbl}=0.149$; the liquidity
++state, its observation and the historical YAML shadow-value formula remain.
++Thus fixed liquidity intensity does not mean an absent liquidity block.
++The \emph{raw parameter point} is expressed in economic parameter coordinates,
++before any unrestricted sampler transformation. Its inherited filename says
++mode; that name alone does not prove that the point maximizes the current
++candidate's posterior. Here its role is to supply the same named parameter
++values to both programs.
++
+ The running experiment is deliberately small. Freeze one candidate, one data
+ matrix, one ordering of parameters, and one point in parameter space. Ask each
+ program for the log likelihood and prior contribution. If the likelihoods
+@@ -9047,7 +9626,23 @@
+ level of the log likelihood is not an appropriate relative-error denominator:
+ it depends on density units and normalizing constants.
+ 
+-For a reproducibility-minded reader, the exact equality being checked is not
++The accounting uses the log-density convention from Chapter~20. Write
++$\ell_D$ for the Dynare log likelihood, $\pi_D$ for its log prior and
++$\mathcal K_D=\ell_D+\pi_D$ for the log posterior kernel. The symbol $\pi_D$
++here is a prior contribution, not inflation. The saved console labels its
++number as the initial log posterior or likelihood; the preserved prior table
++identifies the nonzero prior contribution in this comparison. Therefore
++\[
++\ell_D=\mathcal K_D-\pi_D
++      =-993.8438-(-40.9992138930474)
++      =-952.8445861069526.
++\]
++An optimizer that instead reports the negative log kernel must first have its
++sign reversed. Subtracting a log prior from a negative optimization objective
++would not recover the log likelihood. This sign check precedes any judgment
++about the size of a discrepancy.
++
++For a reproducibility-minded reader, the numerical comparison is not
+ mysterious. At the declared point, pydsge reports likelihood
+ \[
+ -952.7910998947327,
+@@ -9065,6 +9660,17 @@
+ bridge. Those are the facts a student should reproduce first. A posterior
+ chain, a counterfactual replay, or a lower-bound diagnostic should not be run
+ until this same-surface accounting is understood.
++
++The execution record limits what that arithmetic certifies. The saved
++\code{d139a_m} run printed the finite initial log kernel, then exited with
++process return code $-11$ and did not produce its expected results MAT file.
++The prior contribution was recovered from the retained prior-definition file.
++The evidence therefore includes an extracted objective and its decomposition,
++not a normally completed estimation run. D275 later recovered the same
++restricted comparison in the intended environment. The separate
++\code{d139a_b} test at the backend-best point still lacked a usable finite
++Dynare objective. Neither fact should disappear when the successful
++matched-point arithmetic is reported.
+ 
+ The historical D136 screen continued two 64-walker, 45-parameter chains
+ from 12,288 to 16,384 iterations using seeds 13221 and 13222. Both began near
+@@ -9072,6 +9678,15 @@
+ independent replications. Acceptance was about $0.1845$--$0.1860$, the minimum
+ $N/(50\tau)$ ratios were $1.1242$ and $1.2742$, and the largest median spread
+ among 27 watched parameters was $0.0697$ pooled standard deviations.
++
++Here $N$ is the number of stored iterations per walker, rather than the
++number of walkers times the number of iterations. In the final continuation
++it is 16,384. If a diagnostic reports $N/(50\tau)=1$, it is saying that this
++time length is fifty estimated autocorrelation times under that diagnostic's
++convention. It is not saying that the run contains fifty independent
++replications. The factor 50 is an inherited screen, not a convergence theorem.
++The acceptance fraction records how often proposals were accepted; it does
++not measure how much of a long posterior ridge was visited.
+ 
+ Here $\tau$ is the run's rough estimator: sum same-walker autocorrelations
+ until the first nonpositive or nonfinite lag, with a floor of one. All stored
+@@ -9083,6 +9698,7 @@
+ pass from certifying convergence or reliable posterior moments. It also says
+ nothing about the distinct active-liquidity candidate or full BGS posterior.
+ 
++\Needspace{28\baselineskip}
+ \section{How The YAML Becomes A Dynare MOD File}
+ \label{sec:release-dynare-translation}
+ % BGS-VISUAL-P206 (D216)
+@@ -9098,7 +9714,7 @@
+ 
+ The YAML model contains equations, parameters, shock processes, observables,
+ calibration formulas, and prior information in a pydsge-oriented format. A
+-Dynare `.mod` file needs a different layout:
++Dynare `.mod` file needs a different layout.
+ 
+ Translation should be imagined row by row. A household Euler equation must
+ preserve which variables are dated $t$, expected at $t+1$, or inherited from
+@@ -9135,6 +9751,33 @@
+ GDP-scaled quantity. That question requires the unit conversion as well as
+ the process law.
+ 
++The process equation still leaves the size of its random innovation to be
++specified. The YAML's shock entry maps \code{e_cbl} to \code{sig_cbl};
++the copied MOD file's shock block, lines704--705, contains
++\begin{verbatim}
++var e_cbl;
++stderr sig_cbl;
++\end{verbatim}
++Here \code{sig_cbl} is a standard deviation. If
++$e^{cbl}_t=\sigma_{cbl}u_t$ with $\operatorname{Var}(u_t)=1$, then
++$\operatorname{Var}(e^{cbl}_t)=\sigma_{cbl}^2$. A scale inserted both in
++this declaration and again before the innovation in the equation would be
++applied twice. For an explicitly illustrative scale $\sigma_{cbl}=0.2$,
++the intended innovation variance is $0.04$. Multiplying the already scaled
++innovation by another $0.2$ would give variance $0.0016$. These are teaching
++values, not the historical B16 calibration. The repeated scale lesson from
++Chapter~20 now tells us which two lines of a translation must be read together.
++
++Observation noise is a different random quantity. The copied MOD file also
++assigns \code{CBL} a measurement-error standard deviation at lines724--725,
++separately from the structural innovation \code{e_cbl}. Its observation row
++specifies the measured mean; the measurement-error declaration supplies
++uncertainty around that mean. In the earlier filter notation, structural
++innovations enter $GQG'$ in state prediction, whereas measurement errors enter
++$R$ in $S=HPH'+R$. Thus identical written observation means do not suffice
++for identical prediction densities. The noise variances and their coordinates
++must agree as well.
++
+ The complete file must also supply the declarations and statistical choices:
+ \begin{enumerate}
+ \item declare endogenous variables, exogenous shocks, parameters, and observed
+@@ -9157,6 +9800,7 @@
+ corresponding first observation and observation count. The raw mode vector was
+ kept aligned across the two software stacks for the comparison point.
+ 
++\Needspace{27\baselineskip}
+ \section{Observable And Data Mapping}
+ % BGS-VISUAL-P207 (D217)
+ \BGSVisualPlacement{P207}
+@@ -9175,12 +9819,17 @@
+ \item The observable names must match. Dynare's \code{varobs} declaration has
+ to correspond to the observable definitions in the YAML model. The restricted
+ same-surface comparison used eleven matched observables.
+-\item The data columns must match. Both programs must read the same economic
+-series in the same order. A copied working data file was used for the
++\item The data columns must match by economic series and date. Both programs
++must associate each observation with the corresponding measurement equation;
++an explicit name mapping can reconcile different storage orders. A copied
++working data file was used for the
+ cross-software comparison so that the source data were not edited.
+ \item The date window must match. One off-by-one quarter changes the
+ likelihood. In the passed comparison, the pydsge-loaded window contained 186
+-observations, and Dynare was given the corresponding sample window.
++observations, and Dynare was given the corresponding sample window through
++\code{first_obs=2, nobs=186}. These are the historical copied file's settings,
++not universal sample options. The initial state distribution must be matched
++separately; selecting the same first observation does not select that distribution.
+ \item The measurement covariance convention must match or be explicitly
+ accounted for. Otherwise the likelihood scale can differ even when the state
+ equations are the same.
+@@ -9193,6 +9842,32 @@
+ them, a difference between pydsge and Dynare could simply be a different
+ sample, a different observable, or a permuted parameter vector.
+ 
++A small example makes the ordering issue visible. Suppose one program stores
++the parameter vector as $\vartheta_A=(\rho_{cbl},\sigma_{cbl})'$ and the
++other as $\vartheta_B=(\sigma_{cbl},\rho_{cbl})'$. The numbers must follow
++the names. For illustrative values $\rho_{cbl}=0.8$ and
++$\sigma_{cbl}=0.2$, the second vector is $(0.2,0.8)'$, not $(0.8,0.2)'$.
++Copying positions without names would change both persistence and shock size.
++With the permutation matrix
++\[
++P=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
++\vartheta_B=P\vartheta_A,
++\]
++a parameter covariance must move with both of its indices:
++\[
++\Sigma_B=P\Sigma_A P',\qquad
++\Sigma_A=\begin{pmatrix}0.01&0.002\\0.002&0.04\end{pmatrix}
++\quad\Longrightarrow\quad
++\Sigma_B=\begin{pmatrix}0.04&0.002\\0.002&0.01\end{pmatrix}.
++\]
++Both matrices describe the same illustrative uncertainty in different orders.
++Here $P$ only reorders coordinates; it is not the filter state covariance
++also denoted by $P$ in Chapter~20. Observable reordering needs the same care:
++reorder the data vector, predicted observation and both indices of the
++measurement covariance together. Merely relabelling a column leaves a
++different statistical calculation.
++
++\Needspace{27\baselineskip}
+ \section{A Fresh-Student Dynare Reproduction Walkthrough}
+ % BGS-VISUAL-P208 (D218)
+ \BGSVisualPlacement{P208}
+@@ -9228,8 +9903,12 @@
+ the same-surface script was launched from an environment that did not contain
+ \code{pydsge}; that run stopped with \code{ModuleNotFoundError: No module
+ named 'pydsge'}. This is not a new scientific result and it does not overturn
+-the preserved objective-accounting table. It is a reproducibility warning: a
+-future one-command harness should run in the pydsge-capable BGS environment,
++the preserved objective-accounting table. D275 preserved that wrong-environment
++record and repeated the comparison in the historical \code{bgs-pydsge-py38}
++environment, recovering the restricted matched-point accounting. The finite
++initial objective and the abnormal Dynare exit remain separate facts. It is a
++reproducibility warning: a future one-command harness should run in the
++pydsge-capable BGS environment,
+ or should fail early with a clear environment check before any scientific
+ claim is made.
+ 
+@@ -9261,6 +9940,7 @@
+ same page as the reproduction checklist; otherwise a successful rerun can
+ easily be overread.
+ 
++\Needspace{27\baselineskip}
+ \section{What The MOD File Means Economically}
+ % BGS-VISUAL-P209 (D219)
+ \BGSVisualPlacement{P209}
+@@ -9292,6 +9972,7 @@
+ helper definition, a measurement equation, a prior, or a deliberately
+ documented candidate restriction.
+ 
++\Needspace{30\baselineskip}
+ \section{Mode Files, Covariance, And Short MCMC}
+ % BGS-VISUAL-P210 (D220)
+ \BGSVisualPlacement{P210}
+@@ -9299,6 +9980,24 @@
+ Dynare estimation often depends on a mode file and a covariance matrix. In the
+ BGS debugging chain, the phrase ``mode file exists'' was not enough. The mode
+ had to have finite parameter values and a usable covariance.
++
++The file's parameter names, order and coordinate system determine what its
++numbers mean. A covariance accompanying those numbers must use that same
++order and system, as the two-parameter example just showed. This is
++\emph{parameter} covariance: it controls uncertainty or proposal movement
++across parameter values. It differs from the shock covariance $Q$ and
++measurement covariance $R$ used by the filter to describe randomness at a
++fixed parameter value. A correct shock matrix cannot repair a wrongly ordered
++parameter proposal.
++
++Recall the curvature argument in Chapter~19. Near an interior stationary
++point, if the negative log posterior has positive-definite Hessian $H$, its
++local Gaussian covariance is $H^{-1}$. A matrix chosen to generate proposals
++can have another scale and shape. Either way, positive definiteness permits
++the required factorization; it does not establish that the starting point is
++a mode or that distant parts of the posterior have been explored. A saved
++point therefore needs its objective, gradient and parameter interpretation
++checked separately from whether its proposal can be sampled.
+ 
+ A local mode is a stationary local density maximizer in declared coordinates;
+ a candidate location may not be a mode. A covariance can be a local proposal shape; a
+@@ -9321,6 +10020,7 @@
+ whether local numerical mechanics can proceed; it does not by itself tell us
+ that the posterior distribution has been explored.
+ 
++\Needspace{13\baselineskip}
+ \section{What Has Not Been Implemented In Dynare}
+ \label{sec:release-dynare-limits}
+ 
+@@ -9349,14 +10049,19 @@
+ \wherebox{The mathematical reconstruction has produced a finite list of candidate
+ interpretations; exhaustiveness is not established. The numerical task is now to ask one question at a time: does the
+ declared implementation match across software, is its posterior interpretable,
+-do public author objects reproduce the published outputs, and do the official
+-lower-bound paths pass the stronger structural test?}
+-
++do public author objects reproduce the published outputs, and do the tested
++local lower-bound reconstructions pass the stronger structural test?}
++
++\Needspace{33\baselineskip}
+ \section*{Five Distinct Computational Checks}
+ % BGS-VISUAL-P212 (D222)
+ \BGSVisualPlacement{P212}
+ 
+-The numerical record is easiest to read when each check keeps its own verb.
++Recall the distinction made in Chapters 20 and 24. A program can evaluate a
++likelihood at a supplied parameter vector before a sampler has explored the
++posterior. Likewise, a saved counterfactual can reproduce a figure before its
++regime path has been checked independently. The table keeps these questions
++separate so that a positive answer to one cannot silently answer another.
+ 
+ \begin{center}
+ \begin{tabular}{p{0.22\textwidth}p{0.31\textwidth}p{0.35\textwidth}}
+@@ -9381,28 +10086,53 @@
+ \end{tabular}
+ \end{center}
+ 
+-These checks answer different scientific questions. The checks point in different
+-directions in the current evidence, and that difference determines the
+-committee conclusion reached after the diagnosis.
++The findings therefore need not all have the same sign. The two programs can
++agree at a tested point, stored output can reproduce a headline, and a short
++chain can still fail to explore the posterior. The following comparisons
++explain why those results coexist in the BGS evidence.
+ 
+ \section*{The Declared Restricted Surface And Cross-Software Result}
+ % BGS-VISUAL-RECALL-D223
+ \typeout{BGS-VISUAL-RECALL-RENDER:D223}
+ \BGSVisualRecall{P205}{}{The positive result belongs to the declared restricted surface at tested points.}
+ 
+-The current report uses the \emph{active-lambda source-led} candidate model.
+-It keeps the source-led interpretation of central-bank liquidity, restores a
+-positive direct liquidity coefficient, and sets out the remaining liquidity
+-contract explicitly. The older D246 source-led and limited-B16 surfaces are
+-predecessor evidence; results on those surfaces do not transfer automatically
+-to the current one.
+-
+-The current multipoint bridge evaluates the active-lambda surface in pydsge and
++The later numerical comparisons use the historical \emph{active-lambda
++source-led} candidate selected in D283. This name describes a particular
++46-parameter reconstruction. It retains the direct liquidity term
++\(\lambda_{CBL}L_t^q\) in the incentive constraint and estimates its positive
++coefficient under the restored source gamma prior. It sets the additional
++historical \code{NU_CBL} shadow-value propagation to zero. That restriction
++must not be confused with deriving a zero shadow value from the corrected
++source equations.
++
++Recall the contrast with Chapter 24's limited-B16 example. B16 fixes the
++direct coefficient at \(0.149\), estimates 45 parameters, and keeps the
++historical YAML shadow-value helper. The older D246 source-led and limited-B16
++surfaces are predecessor evidence; their results do not transfer automatically
++to the active-lambda comparison. Neither historical implementation silently
++incorporates all the equation repairs in Chapters 18--19. Stating which
++liquidity terms are present is therefore part of stating the numerical result.
++
++The D285 multipoint bridge evaluates the active-lambda surface in pydsge and
+ Dynare at four declared points: the mode, two posterior-diagnostic points, and a
+-pooled coordinate median. All four pass the inherited likelihood-residual
++pooled coordinate median. All four pass the inherited one-log-unit likelihood-residual
+ tolerance; the worst absolute residual is about $0.326$ log units. This is
+ bounded but real implementation evidence. It makes a one-software accident a
+ less plausible explanation of the restricted result.
++
++The calculation repeats the accounting lesson in Chapter 24. At each named
++parameter point \(\vartheta_j\), subtract the log prior from each program's
++log posterior kernel, then compare the resulting log likelihoods for the
++same data \(y\) and declared model \(M\):
++\[
++\Delta_j=\ell_{P}(\vartheta_j;y,M)-\ell_{D}(\vartheta_j;y,M),
++\qquad |\Delta_j|\leq1.
++\]
++The subscripts name pydsge and Dynare. The bound is the historical diagnostic
++screen, not a theorem about acceptable likelihood error. The inherited mode
++label identifies one supplied point; the two posterior-diagnostic points and
++coordinate-wise median supply three others. Four passing evaluations do not
++establish equality throughout parameter space.
+ 
+ In plain terms, four probes at meaningfully different locations give closely
+ matching likelihood readings in the two programs. That weakens the
+@@ -9411,29 +10141,72 @@
+ admissible reconstruction,'' because both programs were deliberately given
+ that same surface.
+ 
+-It does not settle the
+-five-object liquidity specification or establish the surface as final full BGS.
+-
++It does not settle the five-object liquidity specification or establish the
++surface as final full BGS. Recall the five linked choices: the direct
++incentive coefficient, the continuation shadow value, retained earnings,
++liquidity persistence, and measurement. Their parameter supports and prior
++distributions must also be declared. The level and units of liquidity must
++make those relations consistent. Agreement between two programs cannot choose
++between economically different specifications given to both of them.
++
++\Needspace{16\baselineskip}
+ \section*{Posterior Evidence: A Live Ridge, Not A Clean Peak}
+ 
+ The captured author sampler is strong enough to reproduce the printed baseline
+ tables and to support bounded diagnostic summaries. Its stored structure is
+-$4500\times199\times54$, whereas the appendix describes 5,000 samples and 200
+-chains. The author-style integrated-autocorrelation diagnostic is small under
++$4500\times199\times54$: 4,500 stored iterations, 199 walkers in the sampling
++ensemble, and 54 parameter coordinates. A walker contributes a sequence of
++draws; this array size does not count independent posterior observations. The
++appendix instead describes 5,000 samples and 200 chains. The author-style integrated-autocorrelation diagnostic is small under
+ its stated convention, but conservative split-chain diagnostics are adverse;
+-the largest reported split statistic is about $13.22$. The sampler therefore
++the largest reported split statistic is about $13.22$. Splitting the stored
++sequences asks whether their parts explore comparable distributions. A value
++far above one indicates much greater between-part than within-part variation
++under that diagnostic; it is not an economic coefficient. The sampler therefore
+ supports table reproduction and diagnostic interpretation, not
+ publication-grade evidence of convergence.
+ 
+-The active-lambda synthetic and posterior work identifies the economically
+-important weak direction. Along the monitored ridge, banker continuation
+-$\theta$ rises while the investment- and monetary-policy-shock scales fall.
++The next evidence concerns the separate 46-parameter active-lambda
++reconstruction, not that captured 54-parameter author sampler. Its synthetic
++profiles and posterior diagnostics identify an economically important local
++weak direction. Along the monitored ridge, banker survival probability
++$\theta$ rises while the investment- and monetary-policy-shock standard
++deviations, $\sigma_i$ and $\sigma_r$, fall. Survival is the probability that
++a banker remains in business next period. It is distinct from the persistence
++coefficient of a shock process.
++
++\Needspace{18\baselineskip}
++To interpret the reported ridge numbers, recall the coordinate used in
++Chapter 21. Let $(\theta_0,\sigma_{i,0},\sigma_{r,0})$ be the supplied
++active-lambda reference point. D384 selects the approximately unit direction
++$u\simeq(0.404,-0.532,-0.744)'$ in \emph{fractional} parameter changes;
++D386 projects each draw onto it:
++\[
++\zeta=u'\begin{pmatrix}
++\theta/\theta_0-1\\
++\sigma_i/\sigma_{i,0}-1\\
++\sigma_r/\sigma_{r,0}-1
++\end{pmatrix}.
++\]
++Positive $\zeta$ points toward greater survival and smaller shock scales.
++Negative $\zeta$ points the other way; it is not a negative survival
++probability. A displacement of $0.1u$ is an illustrative increase of about
++$4.04\%$ in survival together with decreases of about $5.32\%$ and
++$7.44\%$ in the two scales, relative to their reference values. This example
++explains the coordinate, not a new estimate or a full-equilibrium response.
++
+ Short inherited chains move along this direction without collapsing. More
+ decisively, chains deliberately started at negative, central, and positive
+ ridge locations remain separated: their final ridge medians are approximately
+ $-0.099$, $-0.004$, and $0.099$, about $8.28$ pooled standard deviations apart,
+ while their best posterior values remain comparable. The corresponding rough
+-ridge split diagnostic is about $3.82$.
++ridge split diagnostic is about $3.82$. The separation divides the largest
++minus the smallest final-half median by the root-mean-square of the three
++runs' ridge-coordinate standard deviations. Thus $8.28$ describes how far
++apart the runs remain relative to their own movement; it is not a confidence
++level. The split statistic compares dispersion between and within split
++groups. The earlier $13.22$ belongs to the author-sampler analysis, not to
++these local ridge-start runs.
+ 
+ The 92-walker, 16-step ridge-start runs failed to mix under the tested
+ protocol. That is an exploration result, not by itself proof of global
+@@ -9441,14 +10214,19 @@
+ direction; longer, better-designed chains remain necessary to assess the mass
+ and reach of the posterior ridge.
+ 
+-Why does this matter for the economic interpretation? Along the ridge, stronger persistence of banker
+-continuation can be offset by smaller investment- and policy-shock variances
+-without a decisive loss of fit. Those alternatives attribute the observed
+-history differently: one gives more work to financial amplification, the
+-other to exogenous disturbances. A counterfactual decomposition can move even
+-when the likelihood scarcely does. The ridge limits how confidently the model
+-can assign the headline path to the bank and policy mechanism.
+-
++Why does this matter for the economic interpretation? Recall the bank
++valuation equations: survival weights future continuation value. Raising that
++probability changes how the bank carries value forward, while changing a
++shock standard deviation changes the size of primitive disturbances. Along
++the inspected direction, these changes can compensate in fit. The associated
++variances are the squares of the scales, as in Chapter 24. Different parameter
++combinations can consequently assign different roles to financial propagation
++and exogenous disturbances. That creates uncertainty about a counterfactual
++decomposition even when fit changes little. The short runs do not themselves
++measure that counterfactual uncertainty or prove global non-identification;
++they show why a single local peak is insufficient for the interpretation.
++
++\Needspace{27\baselineskip}
+ \section*{Synthetic Checks: Two Invalid Experimental Definitions And The Correct Result}
+ % BGS-VISUAL-P213 (D224)
+ \BGSVisualPlacement{P213}
+@@ -9461,13 +10239,19 @@
+ vector declaring full $\sigma_j$. Both were wrong relative to the intended
+ known-truth experiment.
+ 
+-These failures are stated directly because their meaning is direct. The
+-generator and evaluator did not use the same shock-scale object, so the early
+-comparison was wrong relative to its claimed known truth. Once the
+-data-generating definition is repaired, the remaining ridge becomes more
+-informative: it survives after the
+-implementation mismatch is removed and therefore points to identification
+-rather than a mere coding discrepancy.
++The generator and evaluator therefore did not use the same probability law.
++The scale error has the same squared effect on variance as the example in
++Chapter 24. If $u_j$ has unit variance, the generated innovation and declared
++innovation have variances
++\[
++\operatorname{Var}(0.15\sigma_j u_j)=0.0225\sigma_j^2,
++\qquad \operatorname{Var}(\sigma_j u_j)=\sigma_j^2.
++\]
++Even with identical transition equations, the filter predicts different
++uncertainty through $GQG'$. It then assigns different densities to the same
++observations. Correcting the lookup and scale definitions removes these
++specific mismatches; it does not by itself prove that the parameters can be
++recovered from a finite sample.
+ 
+ After repairing the shock map, measurement-covariance definition, and declared
+ shock scale, pydsge and Dynare evaluate the same active-lambda generated-data
+@@ -9475,17 +10259,35 @@
+ nonzero paths, the worst residual is about $3.83\times10^{-11}$. This is strong
+ same-object implementation parity. It is not clean known-truth recovery: the
+ same $\theta$--shock-variance ridge persists across bounded profiles, longer
+-samples, and limited holdout tests. The valid current conclusion is therefore
++samples, and limited holdout tests. A known generating vector tells us where
++the simulated data came from; it does not force that vector to maximize the
++likelihood of every finite realization. Recovery concerns how estimation
++behaves over those realizations. The later profiles vary survival and shock
++scales, and the holdout exercise chooses a point on the first half of a
++simulated path before scoring it on the second half. Their repeated local
++ridge pattern motivates a weak-identification diagnosis for the inspected
++candidate, while the bounded samples, grids and holdout design limit that
++inference. Evaluating the same likelihood in two programs answers an earlier
++implementation question. The valid current conclusion is therefore
+ ``likelihood parity with a ridge/identification unresolved issue,'' not either ``the
+ synthetic test failed catastrophically'' or ``synthetic validation passed.''
+ 
++\Needspace{24\baselineskip}
+ \section*{Author Output Reproduces The Headline Path}
+ % BGS-VISUAL-RECALL-D225
+ \typeout{BGS-VISUAL-RECALL-RENDER:D225}
+ \BGSVisualRecall{P058}{}{Author-output replay is positive evidence at its own object level.}
+ 
+ The public author-output construction reproduces the three memorable
+-counterfactual magnitudes:
++counterfactual magnitudes. Recall their direction from Chapter 20: take the
++baseline path minus the final path with the cumulative liquidity and
++asset-purchase shocks removed. Average that difference across the 2,000
++draws at each date in 2004Q4--2019Q4, then take the minimum over dates for
++inflation and consumption and the maximum for investment. This order matters:
++an average of draw-specific extrema would combine different dates and answer
++a different question. Inflation is annualized by multiplying its quarterly
++percentage-point difference by four; investment and consumption are reported
++in percent. With those definitions, the replay gives:
+ 
+ \begin{center}
+ \begin{tabular}{lrr}
+@@ -9521,13 +10323,28 @@
+ the last standard non-periodic prefix, period 101, but the full 185-period
+ periodic-cycle path differs materially. Its largest headline error relative to
+ the pydsge path scale is about $2.11$, against a five-percent diagnostic rule.
++Here $2.11$ is a dimensionless discrepancy divided by the pydsge path scale;
++it is about $211\%$ of that scale, compared with the rule $0.05$. The pydsge
++path is the comparator, not an independently known true solution. Matching
++its first 101 periods cannot bound disagreement over the full 185 periods.
++Nor would passing a path-distance screen establish exact regime consistency.
++
++Recall the lower-bound lesson. With notional rate $i_t^*$ and floor $\bar i$,
++a binding date requires the actual rate to equal $\bar i$ and the notional
++rate to lie below it; a slack date requires the actual and notional rates to
++coincide at or above the floor. Equality is assigned to slack in that
++expository convention. Historical tests retain their own equality and
++numerical-tolerance rules. At an exit-to-slack failure, the proposed spell
++ends while the notional rate still calls for binding. Finite output does not
++repair that wrong-sign margin, and the remaining model equations and terminal
++conditions must also hold.
+ 
+ The failed sign test blocks exact acceptance of the tested local
+ reconstructions. It does not transfer that verdict to the D140 author output.
+ In B16 the selected headline-style extrema lie near its failed dates, so the
+ regime problem directly affects interpretation of that regeneration.
+ 
+-The fresh headline-style quantities do not provide an approximation-error
++The local B16 headline-style quantities do not provide an approximation-error
+ rescue. Their selected extrema occur on or within one quarter of lower-bound
+ failure dates, and no same-object quantitative error bound shows that the
+ fallback is harmless there. Exact structural effect-size validation is
+@@ -9542,8 +10359,8 @@
+ 
+ \section*{Numerical Findings And Their Scope}
+ 
+-The numerical evidence supports a restricted reconstruction with unusually
+-clear boundaries. Cross-software likelihood parity is positive on the declared
++The numerical evidence supports specific results on the declared restricted
++reconstructions. Cross-software likelihood parity is positive on the declared
+ surface. Captured author output reproduces the headline quantities. Posterior
+ and synthetic work expose local ridge geometry and incomplete exploration. Exact structural OBC
+ effect sizes are not established. These findings are compatible because they
+@@ -9566,6 +10383,7 @@
+ both can be positive results without becoming independent structural
+ replication.}
+ 
++\Needspace{29\baselineskip}
+ \section*{The Dossier In One View}
+ % BGS-VISUAL-P216 (D228)
+ \BGSVisualPlacement{P216}
+@@ -9607,18 +10425,54 @@
+ \section*{Exact Table Reproduction And Its Posterior Boundary}
+ 
+ The captured author-listed sampler is a $445{,}401{,}808$-byte HDF object whose
+-exact summary route reproduces the printed central tables. The
+-portfolio-adjustment-cost row remains a useful reader warning: its printed posterior mean
+-lies outside the reported interval.
++summary route reproduces the printed central tables. Here reproduction means
++retaining the same recorded draws, applying the sampler-summary calculation,
++and comparing each reported statistic after rounding to the paper's three
++decimal places. All 35 compared rows of the main tables and all 19 rows of
++Appendix Table D.1 pass that comparison. It is a check of how the published
++numbers were obtained from the captured sample; it is not a fresh estimation
++using independently generated draws.
+ 
+ This reproduces the stored-summary route at printed precision and rules
+ out a new local transcription error in those reproduced rows. The inspected
+ \code{mcmc_summary} helper reports a shortest empirical 90\% interval on the
+ pooled retained draws, despite column names \code{hpd_5} and \code{hpd_95}.
+-Those endpoints need not be the fifth and ninety-fifth percentiles. A mean
+-outside that interval can occur for an asymmetric or multimodal sample, but
+-the summary alone does not identify its cause or rule out errors in the
+-original summary procedure. It also does not establish adequate mixing.
++Those endpoints need not be the fifth and ninety-fifth percentiles. An
++equal-tail interval fixes the probability excluded from each tail; a shortest
++interval lets those two tail probabilities differ to reduce its width.
++
++To see the calculation, sort the $N$ retained values of one parameter as
++$x_{(1)}\leq\cdots\leq x_{(N)}$. The inspected helper sets
++$k=\lfloor0.9N\rfloor$, compares the widths of consecutive windows, and returns
++\[
++ j_* = \operatorname*{arg\,min}_{1\leq j\leq N-k}
++       \bigl(x_{(j+k)}-x_{(j)}\bigr),
++ \qquad [x_{(j_*)},x_{(j_*+k)}].
++\]
++Thus the chosen endpoints enclose $k+1$ ordered values under this convention,
++approximately 90\% of the sample, rather than exactly $k$ values. Pooling the
++draws supplies the values for this calculation; it does not make dependent
++draws independent. The inspected helper files were captured from the
++historical environment, but their original runtime hashes were not recorded.
++They explain the available summary implementation without establishing byte
++identity with every dependency used in the original run.
++
++\Needspace{15\baselineskip}
++A mean can lie outside a shortest interval. Consider a teaching distribution
++with probability $0.9$ spread uniformly over $[0,1]$ and probability $0.1$
++spread uniformly over $[100,101]$. Its shortest interval containing 90\% of
++the probability is $[0,1]$, whereas its mean is
++\[
++ 0.9\,\frac{0+1}{2}+0.1\,\frac{100+101}{2}=10.5.
++\]
++The remote tenth of the distribution pulls the mean well beyond the interval
++containing the other nine tenths. This constructed distribution explains the
++possibility; it is not a diagnosis of the portfolio-adjustment-cost parameter
++in the captured sampler. For that parameter the printed mean is $0.572$ and
++the printed interval is $[0.027,0.152]$. An asymmetric or multimodal sample
++could produce such a relationship, but those three numbers alone neither
++identify its cause nor rule out an error in the original summary procedure.
++They also cannot establish adequate mixing.
+ 
+ Exact table reproduction does not remove the convergence boundary. The captured
+ backend contains 4,500 iterations and 199 chains rather than the 5,000 and 200
+@@ -9635,6 +10489,27 @@
+ author plotting semantics. Figures 2--3 recreate the six-panel counterfactual
+ objects and the headline quantities from public stored output. Figures 4--5
+ reach the published author-style draw counts through the captured sampler.
++
++These graphs answer different economic questions. Figure 1 describes the
++recorded balance-sheet quantities. Figures 2--3 ask how the saved baseline
++paths differ from paths with the purchase policies removed: the comparison is
++baseline minus policy removal, using the averaging and date conventions
++explained in the preceding chapter. Figures 4--5 instead trace the response
++to a specified shock for each sampled parameter vector. A parameter vector
++sets the propagation of the shock, so changing that vector changes the entire
++response path even when the shock experiment is held fixed.
++
++The uncertainty displays need the same care. At each horizon, the median
++response and the 2.5th and 97.5th percentiles are computed across parameter
++draws. These are pointwise 95\% bands: the range concerns the response at that
++particular horizon. They do not say that 95\% of complete response paths remain
++inside the band at every horizon. Figure 4 uses 2,000 prior and 2,000 posterior
++draws for linear responses over 40 quarters. Figure 5 uses 2,000 posterior
++draws for nonlinear responses over 30 quarters; its dashed response at a
++single mean parameter vector is a separate calculation, not another
++uncertainty band. Section~\ref{sec:release-irf-conventions} gives the shock
++normalization, retained-draw selection and annualization conventions needed
++to reproduce these calculations.
+ 
+ For scientific reading, the important comparison is the economic shape and
+ underlying coordinates, not the font or line thickness. Figures 2--3 carry the
+@@ -9652,11 +10527,12 @@
+ chapter: a graph can be reproducible as an author-output object while its path
+ is not independently validated as an exact structural OBC solution.
+ 
+-The later figure section provides the side-by-side comparison sheets,
+-the regenerated full-page graphs, trace dossiers, and every bounded appendix
+-mechanism figure. In the main path, the table above is the comparison key: it
+-prevents eleven consecutive figure pages from asking captions to carry the
+-entire evidentiary hierarchy.
++The later figure section provides side-by-side comparisons, regenerated
++full-page graphs, sampler traces and the bounded appendix mechanism figures.
++Read those pictures with the distinction just established: a matching
++published curve can show successful recovery of saved output, while an
++independent economic calculation still has to reproduce its coordinates and
++satisfy its equilibrium conditions.
+ 
+ \section*{Best-Available Appendix I--L Reconstructions}
+ % BGS-VISUAL-RECALL-D229
+@@ -9668,38 +10544,74 @@
+ ranked, falsifiable reconstructions.
+ 
+ \begin{description}
+-\item[Appendix I: endogenous QE.] A finite source-root-projected candidate
+-exists, together with linear no-QE and decomposition proxies. The recoverable
+-likelihood continues to favor a capital-purchase shock scale above the printed
+-Table I.3 interval. This is a source-surface tension, not a paper-error proof.
++\item[Appendix I: endogenous QE.] A finite candidate exists after the roots
++governing the bond- and capital-purchase dynamics are reset near their
++published values. These roots determine how a purchase disturbance persists
++or decays over time. Resetting them brings the local purchase processes closer
++to the source before the remaining parameters are refined; it does not recover
++an unobserved author estimation. Linear no-QE and decomposition approximations
++are also available. In the inspected local profile, the likelihood continues
++to rise at capital-purchase shock scales above the printed Table I.3 interval.
++The local calculation and the published interval therefore remain in tension.
++The local result is not proof that the paper is wrong, because a different
++shock-unit convention or an unrecovered same-variant estimation could matter.
+ The conclusion would be reconsidered if either the same-variant
+ posterior/output object became available or an official shock-unit
+ transformation and figure route resolved the discrepancy.
+ 
+ \item[Appendix J: pre-crisis sample.] Two endpoints are source-backed. The
+-2008Q2 endpoint follows the table captions and has the stronger table-style
+-local objective; 2008Q3 follows the prose and is the cleaner covariance-frontier
+-candidate. The report retains both rather than inventing endpoint authority.
+-A same-endpoint posterior/output object would decide the issue.
++2008Q2 endpoint follows the table captions; 2008Q3 follows the prose. Adding
++2008Q3 changes the observations used to fit the model, so their objective
++values cannot rank fit on a common sample. After bounded refinements, the
++2008Q3 candidate passes the inspected local curvature and proposal checks;
++the 2008Q2 candidate still admits a material improvement from a trial move.
++Curvature describes how the objective bends near the candidate, while a
++proposal check asks whether nearby trial parameters improve it. Neither test
++determines the endpoint intended by the authors, proves that the candidate is
++the true mode, or supplies a validated full covariance matrix or posterior.
++Both endpoint interpretations therefore remain. A same-endpoint author
++posterior/output object, with an explicit observation window, would resolve
++the intended comparison.
+ 
+ \item[Appendix K: extended sample.] The mechanics object is runnable, but its
+-posterior geometry is ridge-like and weakly identified. Linear official-mask
+-proxies are available; nonlinear same-object figures are not. A reviewed
+-ridge-aware posterior-functional protocol tied to Tables K.6--K.7 and Figures
+-K.13--K.15, or the same-variant author objects, would reopen the claim.
++inspected local parameter profiles contain a ridge: several combinations
++change the objective little over the explored region. This is evidence of
++weak local discrimination, not a demonstration of global non-identification.
++Linear approximations using the official regime mask are available; nonlinear
++figures for the same published calculation are not. Recall why an economic
++response can be more informative than one parameter at a time. Two parameter
++combinations can differ substantially while producing similar output or
++inflation responses, or they can fit similarly while implying different
++policy effects. A posterior functional is such a response or economic summary
++evaluated across the posterior parameter draws. A reviewed method that explores
++the ridge and checks these functionals against Tables K.6--K.7 and Figures
++K.13--K.15 would reopen the question. It would require adequate posterior
++exploration, not merely a second local optimum. Recovering the same-variant
++author objects would provide another way to make the comparison.
+ 
+ \item[Appendix L: borrowing households.] A finite ranked approximation exists,
+ but four relations remain under-specified in the public sources: the private-loan stock or
+ balance-sheet scale, patient/borrower aggregation in observables, the debt
+-stabilizer, and the BAA/private-loan measurement and covariance route. Linear
+-proxies are finite; nonlinear paths and posterior readiness fail. Source
++stabilizer, and the BAA/private-loan measurement and covariance route. Each
++omission changes a necessary part of the calculation. The loan scale determines
++how a household liability enters the intermediary's balance sheet. Aggregation
++determines how patient and borrowing households jointly produce the measured
++quantity. The debt stabilizer determines how borrowing returns toward a
++sustainable path. The measurement and covariance relations determine how the
++BAA spread and private-loan variables are compared with data and how their
++unexplained movements are attributed to shocks or measurement error. Finite
++linear approximations show that selected local calculations can be made; they
++do not supply these missing relations or establish nonlinear paths and a
++usable posterior. Those latter checks fail in the inspected reconstruction. Source
+ evidence defining those relations plus a same-variant posterior/output route
+ would overturn the unresolved issue.
+ \end{description}
+ 
+-These reconstructions are more informative than a flat list and more
+-honest than relabeling baseline objects as appendix replications. They say what
+-the reader can learn now and what new evidence would change the conclusion.
++The four conclusions concern different obstacles: purchase-shock units in
++Appendix I, the observation window in J, local parameter discrimination and
++economic-response stability in K, and incompletely specified household and
++measurement relations in L. Each requires its own evidence. A successful
++baseline calculation cannot resolve all four at once.
+ 
+ \section*{Published-Object Findings And Their Scope}
+ 

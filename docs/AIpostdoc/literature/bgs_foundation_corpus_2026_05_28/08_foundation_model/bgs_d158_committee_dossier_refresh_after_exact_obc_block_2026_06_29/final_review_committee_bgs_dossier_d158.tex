@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+
+\title{Review-Committee BGS Replication, Code, Derivation, And Verdict Dossier\\
+\large D158 Refresh After Exact OBC Counterfactual Validation Block}
+\author{AI Postdoc Reconstruction Lane}
+\date{2026-06-29}
+
+\begin{document}
+\maketitle
+
+\section*{Executive Verdict}
+
+The review-committee verdict should be deliberately split by claim class.
+
+First, the public author-output path reproduces the headline LSAP
+counterfactual magnitudes reported in the paper as stored author-code outputs.
+D140 loaded the public author metadata and stored result dictionary, followed
+the author \texttt{counterfactuals.py} sequence without running a new posterior,
+and obtained:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+target & paper claim & D140 author-output result \\
+\midrule
+annual inflation & about $-0.9$ & $-0.89652922667113$ \\
+investment & nearly $+8$ & $7.944702638945252$ \\
+consumption & about $-1.2$ & $-1.1551950065782763$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This first claim is deliberately narrow. It means the public author-output
+runtime path and stored result objects can be reproduced. It does not by
+itself validate the reported counterfactual effect sizes as exact structural
+occasionally binding constraint outcomes.
+
+Second, the leading independent package-local B16 reconstruction has a
+pydsge-Dynare same-surface likelihood bridge with limits. D139A matched the B16
+raw/mode surface in pydsge and Dynare, with a likelihood residual of
+\texttt{0.05348621221992289} and a remaining objective gap explained mainly by
+the known prior-normalization/accounting residual.
+
+Third, D153--D157 reopened the official cumulative-mask counterfactual path and
+found a material limitation. The B16 official masked pydsge paths are finite
+under author-style simulation, but pydsge reports OBC flag code 1 at affected
+dates. D157 tested a stronger bounded regime search up to \((l,k)=(6,64)\) and
+still found flagged official masked rows. D157 also found no accepted BGS
+Dynare/OccBin counterfactual comparator. Therefore, the official cumulative
+counterfactual effect sizes remain author-code approximation outputs rather
+than validated exact structural OBC counterfactual effects.
+
+Fourth, the B16 candidate is the lead package-local code/report endpoint with
+strong-tau diagnostic support, but this is still not unique BGS truth. D137/D138
+certify only the strong-tau-with-limits endpoint, not active \texttt{lamb\_cbl},
+full Section 5/full-54 truth, independent Dynare counterfactuals, or posterior
+economic interpretation.
+
+\textbf{Final scientific verdict.} The paper's public author-output headline
+counterfactual is reproducible as an author-output/runtime result. Our
+independent B16 pydsge-Dynare reconstruction is internally bridged on a
+restricted/same-surface likelihood endpoint. The official cumulative-mask
+counterfactual effect sizes are not validated as exact structural OBC effects
+under the current reconstruction, because exact regime validation remains
+blocked. The full unique BGS model remains unresolved because active
+CBL/full-54/independent counterfactual claim classes are not certified. The
+evidence does not justify accusing the published paper of a wrong headline LSAP
+counterfactual.
+
+\section*{What Was Actually Replicated}
+
+\subsection*{Author-Output Headline Counterfactual}
+
+D140 followed the author-code core:
+
+\begin{verbatim}
+load bgs_final0_meta.npz
+-> mod0.load_estim()
+-> load bgs_final0_res.npz
+-> simulate baseline
+-> switch off e_cbl
+-> switch off e_qe_b
+-> switch off e_qe_k
+-> compute all-LSAP effects as sim0 - sim4
+\end{verbatim}
+
+The stored public result dictionary contains \texttt{2000} draws:
+
+\begin{verbatim}
+pars=(2000,66), init=(2000,85), resid=(2000,87,11), flags=(2000,)
+\end{verbatim}
+
+The tested path used:
+
+\begin{verbatim}
+/home/chakwong/miniconda3/envs/bgs-pydsge-py38/bin/python
+\end{verbatim}
+
+The D140 full runtime completed in \texttt{409.692544} seconds. Baseline,
+no-CBL-no-QE-bond, and no-CBL-no-QE-bond-no-QE-capital paths had zero
+simulation flags. Two intermediate masks had \texttt{8/2000} flags. D153--D157
+then asked the stricter question: are the official cumulative masked paths
+valid exact OBC regime paths? The answer is no under the current evidence.
+The D140 match should therefore be read as author-output reproduction, not as
+an independent structural validation of the counterfactual effect sizes.
+
+\subsection*{Pydsge-Dynare Same-Surface Bridge}
+
+D139A answered a different question: can the leading package-local B16 surface
+be represented consistently in pydsge and Dynare?
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+component & value \\
+\midrule
+pydsge raw \texttt{lprob} & $-992.0206707582074$ \\
+pydsge likelihood & $-952.7910998947327$ \\
+pydsge prior & $-39.22957086347467$ \\
+Dynare objective & $-993.8438$ \\
+Dynare implied likelihood & $-952.8445861069526$ \\
+likelihood residual & $0.05348621221992289$ \\
+prior-normalization residual & $1.7696430295727268$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is good evidence for cross-implementation consistency on that surface. It
+is not evidence that B16 is the unique BGS model or that Dynare independently
+replicates the author-output counterfactual.
+
+\subsection*{Official-Mask OBC Counterfactual Validation}
+
+The lower-bound part of the model is an occasionally binding constraint
+problem. In such a model, a simulated path is not fully described by the state
+variables alone. The expected binding and relaxation spell is part of the
+solution. The solver must either find a regime sequence that satisfies the
+binding and relaxation inequalities, or the resulting path must be labeled as
+an approximation.
+
+D153 inspected the official cumulative masks used in the author-style
+counterfactual sequence. Across the tested B16 draws, the official masked paths
+were finite, but there were pydsge OBC flag events. All were flag code
+\texttt{1}. In the pydsge source, this means the solver did not find an exact
+\((l,k)\) regime pair and used an approximation fallback. It is not the harder
+flag code \texttt{2}, where no solution is found and the maximum horizon is
+hit. But flag code \texttt{1} is still a structural warning for effect-size
+claims.
+
+D155 then tested whether replacing the fallback by the closest candidate
+regime is harmless. It was not harmless. The largest forced-regime all-state
+delta was \texttt{645.7162202379069}, and the largest plotted-variable delta in
+the earlier D155 diagnostic was about \texttt{102.26} for investment in one
+ranked draw and mask.
+
+D157 ran a stricter bounded check. It increased the regime-search horizon to
+\((l,k)=(6,64)\), scanned local comparator assets, and compared source-default
+and stronger-horizon paths. The result was:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+D157 diagnostic & result \\
+\midrule
+accepted BGS Dynare/OccBin counterfactual comparator found & no \\
+official masked rows still flagged at \((l,k)=(6,64)\) & 16 \\
+maximum source-vs-stronger plotted-variable delta & 99.46808934573954 \\
+D155 maximum forced-regime all-state delta & 645.7162202379069 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The conclusion is narrow but important. We can reproduce the author-code
+counterfactual runtime path, but the official cumulative counterfactual effect
+sizes remain approximation outputs rather than validated structural OBC
+counterfactual effects. A committee report should not cite those effect sizes
+as independently validated model evidence unless a future exact OBC comparator
+or source-backed solver repair succeeds.
+
+\section*{Derivation, Typo, And Ambiguity Record}
+
+The reconstruction first built the source-led baseline:
+
+\begin{verbatim}
+GK2013 bank/QE foundation
+-> Smets-Wouters/Pfeifer macro backbone
+-> ZLB/OBC method layer
+-> BGS delta and ambiguity map
+\end{verbatim}
+
+The durable derivation and ambiguity record is part of the dossier:
+
+\begin{longtable}{p{0.34\textwidth}p{0.56\textwidth}}
+\toprule
+evidence & role \\
+\midrule
+baseline/delta atlas & source-led baseline and BGS delta atlas; source file is \texttt{bgs\_source\_math\_baseline\_delta\_atlas.md} plus PDF \\
+typo/ambiguity ledger & active typo/ambiguity ledger; source file is \texttt{bgs\_typo\_ambiguity\_branch\_ledger\_2026\_06\_09.md} \\
+node derivations & source-grounded derivations for live branch nodes; PDF is \texttt{master\_node\_derivations.pdf} \\
+CBL derivation note & CBL zero/effect derivation note; source file is \texttt{d83\_cbl\_derivation\_note.md} \\
+\bottomrule
+\end{longtable}
+
+The most important unresolved ambiguity classes are:
+
+\begin{longtable}{p{0.25\textwidth}p{0.33\textwidth}p{0.32\textwidth}}
+\toprule
+issue & status & consequence \\
+\midrule
+line 64/C.75 deposit-rate sign & unresolved conflict between printed equation and YAML/Euler reading & retain branch quarantine; no paper-error claim \\
+line 68/C.77 new-bank asset base & source-favored bank-held branch, YAML comparator retained & source-favored planning only \\
+SW/Pfeifer/BGS capital law coefficient & source-favored with executable comparator warning & keep branch warning visible \\
+CBL active/liquidity convention & unresolved executable/model-design issue & active \texttt{lamb\_cbl} not repaired \\
+OBC/ZLB method layer & static/source hook separated from runtime validation & no method overclaim \\
+\bottomrule
+\end{longtable}
+
+\section*{Code Modification Record}
+
+No original source YAML, data, or model file was edited as part of the final
+D139A/D140 evidence.
+
+All executable or diagnostic changes are package-local:
+
+\begin{longtable}{p{0.18\textwidth}p{0.34\textwidth}p{0.38\textwidth}}
+\toprule
+package & modification class & purpose \\
+\midrule
+D139A & package-local B16 YAML/data/mode copies and Dynare replay \texttt{.mod} files & same-surface pydsge-Dynare accounting \\
+D139A & generated mapping/accounting tables & document observable, parameter, prior, and objective bridge \\
+D140 & downloaded public author \texttt{meta} and \texttt{res} outputs into package & source-faithful author counterfactual runtime \\
+D140 & in-process compatibility shims & historical pydsge/grgrlib import compatibility \\
+D141 & report/index/validation files & committee-readable synthesis before the exact-OBC refresh \\
+D153--D157 & package-local official-mask OBC diagnostics & flag localization, source-method audit, closest-regime materiality check, and exact-validation block \\
+D158 & refreshed committee dossier & separates author-output reproduction from structural OBC effect-size validation \\
+\bottomrule
+\end{longtable}
+
+The final code index is:
+
+\begin{verbatim}
+docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/
+bgs_d141_final_review_committee_dossier_2026_06_28/
+final_code_reproducibility_index_d141.md
+\end{verbatim}
+
+\section*{Final Claim Taxonomy}
+
+\begin{longtable}{p{0.58\textwidth}p{0.32\textwidth}}
+\toprule
+claim & verdict \\
+\midrule
+BGS public author-output headline LSAP counterfactual & reproduced as author-output/runtime result with limits \\
+D139A pydsge-Dynare B16 raw/mode likelihood bridge & passed with limits \\
+D153--D157 exact OBC validation of official cumulative-mask effect sizes & blocked; approximation-only structural status \\
+D137/D138 strong-tau B16 endpoint & passed with limits \\
+detailed derivation/typo/ambiguity record & documented, unresolved nodes retained \\
+active \texttt{lamb\_cbl} repair & not certified \\
+full Section 5/full-54 BGS truth & not certified \\
+independent Dynare/OccBin replication of author-output counterfactual effect sizes & not certified \\
+posterior moments/economic interpretation for final BGS & not certified \\
+unique corrected BGS model & not certified \\
+justified accusation that published headline counterfactual is wrong & no \\
+\bottomrule
+\end{longtable}
+
+\section*{Scientific Verdict}
+
+The fairest scientific reading is that the published headline counterfactual is
+reproducible from the public author outputs, while the same numbers are not
+validated by our independent reconstruction as exact structural OBC
+counterfactual effect sizes. Our independent reconstruction remains a carefully
+documented partial reconstruction with explicit unresolved branches.
+
+The paper remains difficult to reconstruct because the text/code record has
+real ambiguities and because active-CBL/full-54 claim classes were not
+independently certified. D140 materially changes the endpoint because the
+headline LSAP numbers can be reproduced from public author outputs. D157 also
+changes the endpoint because those numbers should not be promoted to exact
+structural OBC validation under the current reconstruction. The correct final
+report is therefore not a paper-error report. It is a high-detail
+replication-and-limits dossier whose counterfactual section must carry an
+approximation-only label.
+
+\section*{Remaining Work If A Stronger Claim Is Required}
+
+A stronger project would need a separately authorized phase that proves or
+blocks:
+
+\begin{enumerate}
+\item independent Dynare/OccBin counterfactual replication of the author-output headline path;
+\item exact OBC regime validation for the official cumulative masks, or a
+source-backed solver repair that removes the D153--D157 flag problem;
+\item active \texttt{lamb\_cbl} model-design resolution;
+\item full-54/full Section 5 model restoration;
+\item posterior economic moments and interpretation under the chosen final model;
+\item a source-faithful answer to each live ambiguity branch, especially line 64.
+\end{enumerate}
+
+Those are future stronger-claim gates. They are not prerequisites for the D141
+committee verdict above.
+
+\section*{Required Nonclaims}
+
+\begin{verbatim}
+No source YAML/data/model edit.
+No unique corrected BGS model.
+No active lamb_cbl repair.
+No full Section 5 BGS truth.
+No full 54-parameter BGS truth.
+No independent Dynare/OccBin counterfactual replication.
+No exact structural OBC validation of official cumulative-mask effect sizes.
+No posterior moment or economic interpretation claim.
+No claim that every BGS modeling choice is correct.
+No justified published-paper error accusation.
+\end{verbatim}
+
+\end{document}

@@ -1,0 +1,61 @@
+CHAPTER 9. REPRESENT THE SAME SPELL EFFICIENTLY
+155
+terminal solution; it is not the long-bond yield wedge. The repeated letters follow their respective
+source traditions, but the objects are unrelated.
+9.1
+Translate the intuitive spell into source coordinates
+The preceding derivation used (l, k) to make the spell’s start and duration visible. We now translate
+that intuitive path into the coordinates required by the source algorithm. Let l be the number of
+periods before the lower bound begins and k its duration. The pair (l, k) records the same path
+already tested above:
+j < l
+: slack before the spell,
+l ≤j < l + k
+: binding during the spell,
+j ≥l + k
+: slack after the spell.
+This representation covers one contiguous binding spell followed by an all-slack tail. General OccBin
+paths may contain several separated spells; one pair (l, k) does not encode those paths. Future
+unknown innovations are set to zero in the conditional calculation, and the ordinary reference system
+is assumed to have a unique stable solution. The pair remains a candidate, not a fact. The point of
+restating its dates here is to bind each source coordinate to the already-established sign test, not to
+derive duration again.
+For example, (l, k) = (1, 2) means four distinct statements:
+date offset j
+0
+1
+2
+3
+candidate regime
+slack
+binding
+binding
+slack again.
+The pair stores the proposed start and duration, not the entire economic path. The source algorithm
+therefore needs one additional object that the intuitive matrix sum did not name explicitly: a timing
+partition between inherited states and controls chosen now. The affine maps below recover the path
+from that partition; the final inequalities still decide whether the compact label was truthful.
+Separate inherited states st−1 from controls ct chosen at date t:
+xt =
+"
+st−1
+ct
+#
+.
+(9.1)
+The partition is timing bookkeeping. Capital stocks and shock states are known when the period
+opens; consumption, prices, and other forward-looking controls adjust now. It lets the solver ask for
+current controls as a function of the inherited state and proposed spell.
+For one lower-bound constraint, the conditional transition can be represented schematically as
+Etxt+1 =
+( bNxt,
+slack,
+Nxt + q0¯r,
+binding,
+(9.2)
+with a separate inequality deciding which line is legitimate. The matrices contain the household,
+firm, bank, and policy equations already derived. They are not new economic sectors.
+9.2
+Recover the source duration map from the derived sum
+where do the initial-state term and the geometric forcing sum in the long formula come
+from?

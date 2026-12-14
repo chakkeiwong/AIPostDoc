@@ -1,0 +1,3 @@
+# Senior PI Readout D211
+
+D211 rejects promotion of the current limited B16 bridge to selected final BGS candidate. The current surface is real and useful: D204 maps code artifacts and D210 passes a deterministic accepted-amplitude limited-B16 preflight. But final candidate promotion is vetoed by the nonfinal code-surface label, absent posterior validation, open OBC/effect-size structural validation, open synthetic posterior/equivalent validation, and dirty Dynare automation. The right next work is either a limited-B16 bridge report with explicit nonclaims or targeted closure of those remaining gates.

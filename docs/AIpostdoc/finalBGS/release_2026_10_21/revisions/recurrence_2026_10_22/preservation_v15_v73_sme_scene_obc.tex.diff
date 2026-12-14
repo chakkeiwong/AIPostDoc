@@ -1,0 +1,99 @@
+--- v15/source/sme_scene_obc.tex
++++ v73/source/sme_scene_obc.tex
+@@ -53,7 +53,12 @@
+ 
+ \section*{The household makes the future regime matter today}
+ 
+-Use the familiar log-linear demand condition
++Recall Chapter 1's saving tradeoff: expected consumption tomorrow and the
++real return determine how costly it is to consume today. To isolate the
++lower-bound mechanism, use the small New Keynesian version without SW's
++habit and labor terms. Let $x_t$ be its output gap and let $\sigma>0$
++be the consumption-curvature coefficient, so $1/\sigma$ measures demand's
++local sensitivity to the real-rate gap. The demand condition is
+ \begin{equation}
+ x_t=E_tx_{t+1}-\frac{1}{\sigma}
+ \left(i^n_t-\bar i-E_t\pi_{t+1}-\widetilde r^*_t\right),
+@@ -68,7 +73,10 @@
+ raises current demand. Expected future demand enters because the household is
+ choosing a path, not a single isolated purchase.
+ 
+-Prices add a second forward-looking relation:
++Chapter 1's price-setting argument supplies the second forward-looking
++relation. In this small model marginal cost is proportional to the output
++gap. The slope $\kappa>0$ combines that proportionality with the price
++adjustment coefficient; $0<\beta<1$ is the household discount factor:
+ \begin{equation}
+ \pi_t=\beta E_t\pi_{t+1}+\kappa x_t,
+ \qquad \kappa>0.
+@@ -76,7 +84,9 @@
+ \end{equation}
+ Weak demand lowers current marginal cost and inflation. Expected future
+ inflation also matters because a price chosen today may remain in force.
+-Finally let the notional policy rule be
++Finally let $\phi_\pi$ and $\phi_x$ be policy responses to inflation
++and the output gap, and let $v_t$ be the policy disturbance. The notional
++rule is
+ \begin{equation}
+ i^s_t=\bar i+\phi_\pi\pi_t+\phi_xx_t+v_t.
+ \label{eq:sme-obc-notional-rule}
+@@ -92,7 +102,10 @@
+ \section*{A scalar episode that can be solved on paper}
+ 
+ A scalar model isolates the expectational logic of the full New Keynesian
+-system.  Let $q_t$ be a composite forward-looking variable satisfying
++system. Let $q_t$ be a composite demand or price variable, with $a$
++measuring its dependence on tomorrow, $\rho$ its inherited-state loading,
++and $u_t$ an external forcing term. This illustrative $q_t$ does not carry
++SW's installed-capital interpretation. It satisfies
+ \begin{equation}
+ q_t=aE_tq_{t+1}+\rho q_{t-1}-\gamma i^n_t+u_t,
+ \qquad 0<a<1,
+@@ -101,20 +114,33 @@
+ For this separate scalar teaching model set its reference-rate intercept to
+ zero and let $i^s_t=\phi q_t$, with $\gamma>0$ the rate-sensitivity
+ coefficient (unrelated to SW trend growth).  When the floor binds,
+-$i^n_t=0$.  Once the floor is over, suppose the ordinary continuation is
++$i^n_t=0$. Once the floor is over, write the ordinary continuation with
++slope $s_1$ and intercept $s_0$:
+ \begin{equation}
+ E_tq_{t+1}=s_1q_t+s_0.
+ \label{eq:sme-obc-terminal-rule}
+ \end{equation}
+ This must be a solution of the ordinary slack equation, not arbitrary
+-terminal data. For constant future forcing $\bar u$, substitution of
+-$q_{t+1}=s_1q_t+s_0$ into
+-$(1+\gamma\phi)q_{t+1}=a q_{t+2}+\rho q_t+\bar u$ requires
++terminal data. For constant future forcing $\bar u$, the slack equation
++one date ahead is
++\[
++(1+\gamma\phi)q_{t+1}=a q_{t+2}+\rho q_t+\bar u.
++\]
++Apply the continuation rule twice:
++$q_{t+1}=s_1q_t+s_0$ and
++$q_{t+2}=s_1(s_1q_t+s_0)+s_0$. Substitution gives
++\[
++(1+\gamma\phi)(s_1q_t+s_0)
++=(as_1^2+\rho)q_t+a(s_1+1)s_0+\bar u.
++\]
++The rule must work for every inherited $q_t$ in this slack continuation,
++so match its coefficient and the constant separately. Rearranging gives
+ \[
+ a s_1^2-(1+\gamma\phi)s_1+\rho=0,\qquad
+ s_0[1+\gamma\phi-a(1+s_1)]=\bar u.
+ \]
+-Select its stable root and later verify that the resulting tail remains slack.
++Select the root with $|s_1|<1$ and solve the second relation for $s_0$;
++then verify that the resulting tail remains slack.
+ It is an ordinary continuation, not a third regime.
+ 
+ First guess that the floor binds today only. Substitute the continuation rule
+@@ -168,7 +194,7 @@
+ $u_{t+j}=\bar u=0.075$ for every $j\geq1$. The two continuation identities
+ hold: $0.5(0.1)^2-2.05(0.1)+0.2=0$ and
+ $0.05[2.05-0.5(1.1)]=0.075$. The other slope root is 4 and is unstable. Here $\phi$ is the
+-response of the notional policy rate to the asset-price state; the financial
++response of the notional policy rate to the scalar variable $q_t$; the financial
+ chapter uses $\phi_t$ for the adjusted bank-leverage coefficient, a different
+ object. The one-period formula gives
+ \begin{equation}

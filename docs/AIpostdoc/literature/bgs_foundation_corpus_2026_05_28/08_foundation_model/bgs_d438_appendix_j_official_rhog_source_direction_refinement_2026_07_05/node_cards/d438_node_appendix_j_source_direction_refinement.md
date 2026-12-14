@@ -1,0 +1,15 @@
+# D438 Node: Appendix J Source-Direction Refinement
+
+Node type: `bounded_source_direction_refinement`
+
+Verdict: `appendix_j_source_direction_quieted_diagnostic_only`
+
+Evidence:
+
+- trace: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_rhog_source_direction_refinement_2026_07_05/run/d438_appendix_j_refinement_trace.tsv`
+- final cloud: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_rhog_source_direction_refinement_2026_07_05/run/d438_appendix_j_final_cloud.tsv`
+- endpoint summary: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_rhog_source_direction_refinement_2026_07_05/run/d438_appendix_j_endpoint_summary.tsv`
+- route matrix: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_rhog_source_direction_refinement_2026_07_05/run/d438_appendix_j_route_matrix.tsv`
+- result JSON: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_rhog_source_direction_refinement_2026_07_05/run/d438_appendix_j_source_direction_refinement_result.json`
+
+Boundary: no posterior/MCMC/table/figure replication claim.

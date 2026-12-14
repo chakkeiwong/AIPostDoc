@@ -1,0 +1,5 @@
+# D336 Node 001: Full-Path OBC Semantic Boundary
+
+Verdict: `D336_FULL_PATH_EXACT_OBC_ROUTE_BLOCKED_PREFIX_ALIGNMENT_ACCEPTED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d336_full_path_obc_semantic_boundary_audit_2026_07_02/run/d336_full_path_obc_semantic_boundary_audit_result.json`.

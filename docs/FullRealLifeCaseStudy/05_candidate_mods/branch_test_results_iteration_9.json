@@ -1,0 +1,50 @@
+{
+  "schema_version": "bgs_branch_test_results.iteration9.v1",
+  "created_at": "2026-05-16T01:51:04+08:00",
+  "status": "completed_diagnostic_only",
+  "branches": [
+    {
+      "branch_id": "bgs-branch-iter09-obc-max",
+      "status": "unsupported_literal_max_fail_closed",
+      "candidate_world": "literal max expression r=max(x_bar,rn)",
+      "diagnostics": {
+        "analyze_model_source": "ok; source parser records max expression as source text",
+        "inspect_timing": "ok; rn is classified as a state from rn(-1)",
+        "analyze_translation_gaps": "partial; max(...) is an unsupported function call",
+        "evaluate_residuals": "partial; max(...) residual is unsupported expression node Call"
+      },
+      "interpretation": "Current DynareMCP preserves literal max as an explicit unsupported translation gap. This is good fail-closed behavior but not OBC runtime validation."
+    },
+    {
+      "branch_id": "bgs-branch-iter09-obc-product",
+      "status": "arithmetic_complementarity_artifact_incomplete_without_inequalities",
+      "candidate_world": "product-zero equality comp_gap=(r-x_bar)*(r-rn), comp_gap=0",
+      "diagnostics": {
+        "analyze_model_source": "ok; three equations and three endogenous variables",
+        "inspect_timing": "ok; rn is classified as a state from rn(-1)",
+        "analyze_translation_gaps": "ok; all arithmetic equations translatable",
+        "evaluate_residuals_interior": "ok; zero residuals at r=rn=1, x_bar=0",
+        "evaluate_residuals_constrained": "ok; zero residuals at r=x_bar=0, rn=-1"
+      },
+      "interpretation": "Product-zero equality is translatable and useful as a diagnostic artifact, but it does not by itself encode inequalities r>=x_bar and r>=rn. It can admit economically invalid roots unless paired with explicit inequality metadata."
+    },
+    {
+      "branch_id": "bgs-branch-iter09-obc-placeholder",
+      "status": "placeholder_hides_constrained_regime_without_runtime",
+      "candidate_world": "source placeholder r=rn",
+      "diagnostics": {
+        "analyze_model_source": "ok; two equations and two endogenous variables",
+        "inspect_timing": "ok; rn is classified as a state from rn(-1)",
+        "analyze_translation_gaps": "ok; all equations translatable",
+        "evaluate_residuals_interior": "ok; zero residuals at r=rn=1",
+        "evaluate_residuals_constrained": "ok diagnostic failure; residual 1.0 at r=0, rn=-1"
+      },
+      "interpretation": "The source placeholder is a valid model-file witness for pydsge-style OBC syntax, but as a standalone Dynare-style equation it hides the constrained regime. It must be tagged as an OBC runtime placeholder, not treated as an ordinary unconstrained equality."
+    }
+  ],
+  "decision": {
+    "obc_semantics": "better_discriminated",
+    "runtime_readiness": "still_unvalidated",
+    "dynare_readiness": "not_promoted"
+  }
+}

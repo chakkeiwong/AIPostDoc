@@ -1,0 +1,168 @@
+--- v65/technical_evidence_archive.tex
++++ v66/technical_evidence_archive.tex
+@@ -808,7 +808,7 @@
+ And an author-output replay is not exact structural OBC validation unless the
+ lower-bound regime inequalities also pass.
+ 
+-The first unresolved question in that order is implementation identity.  Hold
++The first numerical comparison in that order concerns implementation identity. Hold
+ one candidate, data set, parameter point, observation map, and regime path
+ fixed; then change only the implementation language.  If the likelihoods do
+ not agree, posterior interpretation and replay comparisons would begin from an
+@@ -831,7 +831,20 @@
+ model, a working-copy data file, a 45-dimensional prior surface, eleven
+ matched observables, and a Dynare \code{.mod} replay of the same candidate.
+ 
+-The objective accounting was as follows.
++Recall the accounting from Chapter 24. Write $\mathcal K$ for the log
++posterior kernel, $\ell$ for the log likelihood of the observations, and
++$\pi$ for the log prior density. Here $\pi$ is a statistical density term,
++not the inflation variable used in the economic model. Subscripts $P$ and
++$D$ identify pydsge and Dynare. On the common sign convention,
++\[
++ \mathcal K=\ell+\pi,\qquad \ell=\mathcal K-\pi.
++\]
++Thus comparing kernels before separating their priors can conceal the
++quantity that the software comparison is meant to test. The historical
++limited-B16 model also fixes the direct liquidity coefficient at $0.149$;
++it does not estimate that coefficient in this 45-parameter comparison.
++
++The recorded values are as follows.
+ \begin{enumerate}
+ \item The pydsge decomposition is
+ \[
+@@ -855,6 +868,16 @@
+ \]
+ \end{enumerate}
+ 
++The residuals add in the same way as the density components:
++\[
++ 1.82312924\simeq 0.05348621+1.76964303.
++\]
++The left side is the kernel difference; the first term on the right is the
++likelihood difference and the second is the prior difference. This is why a
++kernel gap of roughly $1.82$ log units is compatible with a much smaller
++likelihood gap. It does not mean that either program computes the prior
++appropriate for every candidate model.
++
+ The absolute likelihood residual at this point is $0.0534862$ log units.
+ The absolute level of a log density is not an invariant scale for a relative
+ error tolerance; it changes with units and normalizing constants. Most of the remaining posterior-objective
+@@ -885,6 +908,16 @@
+ convergence, because it used a synthetic mechanics scaffold, one short chain,
+ and a convenience proposal covariance.
+ 
++The array dimensions describe storage, not effective information: there are
++120 stored rows and 52 parameter columns, giving $120\cdot52=6240$ scalar
++entries. The 52 columns belong to that early mechanics setup, not the later
++45-parameter B16 model. Rejected Metropolis--Hastings proposals can repeat a
++row, and accepted moves can remain close to the previous row. A finite array
++therefore shows that the calculation ran; it does not turn its rows into
++independent posterior draws. Likewise, the proposal covariance controls the
++size and direction of attempted moves. Choosing one that permits movement
++does not establish the covariance of the posterior itself.
++
+ A later restricted Dynare mechanics pass produced a runnable candidate with a
+ finite parameter point, a recorded usable positive-definite proposal
+ covariance, and a bounded 40-draw MH confirmation. The
+@@ -897,7 +930,7 @@
+ active liquidity repair, no full paper-model truth, no final-candidate
+ posterior validation, no shock extraction, and no counterfactual readiness.
+ 
+-\pagebreak[4]
++\Needspace{20\baselineskip}
+ \section{Limited-B16 Posterior Interpretation}
+ % BGS-VISUAL-P225 (D244)
+ \BGSVisualPlacement{P225}
+@@ -927,6 +960,19 @@
+ stored draws and their economic scale.
+ 
+ The stored-draw summaries can be described by economic family.
++Before reading them, keep the chain-length convention explicit. The $N$ in
++$N/(50\tau)$ is the number of stored iterations per walker, here 16,384, not
++$64\cdot16,384$ pooled parameter vectors. In the usual autocorrelation
++heuristic, $N/\tau$ approximates an effective sample count for a monitored
++scalar, so a ratio above one means that this estimate exceeds 50. The rough
++cutoff, excluded nonfinite estimates, common starting center and retained
++transients prevent that rule from establishing 50 reliable independent draws.
++The two continued ensembles also do not become independent replications
++merely because their later random seeds differ.
++
++The economic interpretation below describes the scale of stored medians. It
++does not treat a median vector as an estimated joint equilibrium or imply
++that the marginal medians occur together in a sampled parameter vector.
+ \begin{enumerate}
+ \item The household block is in a familiar medium-scale DSGE range. Habit is
+ high, with posterior median about \(0.826\). The intertemporal curvature
+@@ -934,17 +980,34 @@
+ tightly estimated, with median about \(0.930\) and a wider posterior spread.
+ This supports the restricted bridge as a plausible macro block; it does not
+ validate BGS-specific liquidity.
++Recall the habit term $c_t-hc_{t-1}$. At $h=0.826$, one extra unit of
++lagged consumption reduces this effective-consumption term by $0.826$ units
++with current consumption held fixed. This explains the intertemporal link;
++it is not the equilibrium response of consumption. Consumption and labor
++curvature then govern how marginal utility changes around that history.
+ \item The nominal and real-rigidity block has the following stored medians. The capital share is near
+ \(0.238\), price stickiness is around \(0.655\), and the price-indexation or
+ price-adjustment objects have moderate posterior dispersion. These parameters
+ provide the sticky-price and sticky-wage propagation environment in which the
+ financial shocks operate.
++Under the usual Calvo interpretation of the reported price-stickiness
++coefficient, a firm fails to reset its price with probability $0.655$ each
++quarter. The reset probability is $1-0.655=0.345$, giving a geometric mean
++duration $1/0.345\simeq2.90$ quarters. This interpretation concerns that
++probability convention; the reported marginal medians alone do not determine
++the full inflation response, which also depends on marginal cost and
++expectations.
+ \item The policy block has the following stored summaries. The inflation response is above one,
+ with median about \(1.620\). The output-growth response is positive, with
+ median about \(0.236\). The spread response is also positive, with median
+ about \(0.114\). The level-output response is much weaker: its posterior
+ median is about \(0.025\), and the lower tail crosses zero. A committee reader
+ should therefore not build a strong economic story around \(\phi_y\).
++These are feedback coefficients in the notional policy rule. For example,
++the inflation coefficient above one describes the intended nominal-rate
++reaction before smoothing, other feedback terms and the lower-bound
++constraint determine the implemented path. It does not mean that the actual
++rate can rise or fall by that coefficient times inflation at every date.
+ \item The financial-intermediary and liquidity block is the boundary of the
+ interpretation. Leverage is finite, with median about \(3.62\), but its
+ posterior spread is wide. The banker-survival and financial persistence
+@@ -952,6 +1015,13 @@
+ \(0.879\), and \(\rho_{CBL}\) around \(0.778\). These describe the restricted bridge draws. They do not solve the active
+ \(\lambda_{CBL}\) problem, because active liquidity is outside the validated
+ limited-B16 surface.
++Recall that leverage is assets divided by net worth. At a leverage value of
++$3.62$, one unit of bank net worth supports $3.62$ units of assets and
++$2.62$ units of other funding under the balance-sheet identity. Banker
++survival $\theta$ is a probability of remaining in operation; it is distinct
++from $\rho_{lk}$ and $\rho_{CBL}$, which describe persistence of the relevant
++financial disturbances. Those parameters can all prolong a response through
++different equations.
+ \item The QE and lower-bound law-of-motion roots are finite and stable enough
+ to describe the restricted surface. The bond-purchase roots are close to
+ \(0.965\) and \(0.855\); the capital-purchase roots are close to \(0.940\)
+@@ -960,12 +1030,22 @@
+ describe the candidate, but they do not create an exact structural OBC
+ validation claim. A posterior summary cannot establish the missing
+ approximation-error bound.
++For an autoregressive root $r$, one component of a disturbance's propagation
++is proportional to $r^j$ after $j$ quarters. A root near one therefore loses
++memory slowly. With two roots, both components and their weights matter;
++one cannot read the entire purchase path from a single median root or infer
++that all joint posterior draws are dynamically acceptable.
+ \item The shock scales are positive and finite. The CBL shock scale is around
+ \(0.503\), the loan-quality shock scale is around \(0.504\), the bond-QE
+ shock scale is around \(0.141\), and the capital-QE shock scale is around
+ \(0.180\). The uncertainty shock is much more diffuse, with median about
+ \(1.257\). These shock-scale summaries support the mechanics of the
+ restricted bridge; they are not a synthetic known-truth validation result.
++These numbers are standard-deviation scales. For example, a standardized
++CBL innovation multiplied by $0.503$ has variance $0.503^2=0.253009$ in
++the corresponding squared shock units. This is not a standard deviation of
++observed GDP or of the measured balance sheet. The transition equations and
++measurement normalization determine how that innovation reaches observations.
+ \end{enumerate}
+ 
+ The interpretation is therefore bounded but real. Limited B16 looks

@@ -1,0 +1,687 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+
+\newcommand{\artifact}[1]{\texttt{\small #1}}
+\newcommand{\claimstatus}[1]{\textsc{#1}}
+
+\title{A Partial Thesis Candidate On Forensic Recovery Of The BGS Model\\
+\large Thesis Trajectory Snapshot 01\\
+\large Documented Candidate Worlds, Diagnostic Dynare Artifacts, And Tool
+Requirements From The Stopguard300 AI-Postdoc Run}
+\author{DynareMCP AI-Postdoc Case Study}
+\date{May 20, 2026}
+
+\begin{document}
+\maketitle
+
+\frontmatter
+
+\chapter*{Abstract}
+
+This manuscript is a partial thesis candidate, not a completed thesis. It
+studies a failed-to-close but research-useful attempt to recover, audit, and
+document candidate versions of a BGS-style DSGE model using an AI-postdoc
+workflow. The central claim is not that the final corrected BGS model has been
+found. The central claim is that a monolithic correctness target can be
+replaced, at the current frontier, by a portfolio of documented candidate
+worlds: bounded, falsifiable model components with explicit assumptions,
+source witnesses, known blockers, diagnostic Dynare implications, and next
+tests.
+
+The Stopguard300 run produced three substantive outcomes. First, it identified
+a diagnostic Dynare branch, \artifact{bgs-branch-iter07-b}, that can serve as a
+component carrier but cannot be promoted to implementation readiness. Second,
+it organized the banking, household, real-side, data/OBC, and tool-design
+material into local candidate worlds rather than forcing premature global
+closure. Third, it converted the remaining blockers into concrete tool-design
+requirements, including source-value tracing, solved-state/observation-matrix
+generation, typed primitive linearizers, banking settlement inspectors, and OBC
+runtime inspection.
+
+The result is therefore stronger than a log or blocked dossier: it is a
+coherent partial research artifact. It is weaker than a thesis-grade report
+because primitive derivations, source-calibrated steady states, OBC runtime
+behavior, production data contracts, likelihood readiness, and final
+paper-error claims remain blocked.
+
+\chapter*{Status, Scope, And Reader Contract}
+
+This document is labeled \artifact{partial\_thesis\_candidate}. It is a
+reader-facing manuscript built from the Stopguard300 artifacts under:
+
+\begin{center}
+\artifact{docs/FullRealLifeCaseStudy/09\_review\_loops/}\\
+\artifact{deep\_research\_ops\_stopguard300\_2026\_05\_19/}.
+\end{center}
+
+It should not be cited as a corrected model, an implementation-ready Dynare
+\artifact{.mod}, a production likelihood/filter artifact, a TensorFlow
+Probability readiness result, a pydsge runtime result, or a definitive claim
+that a paper equation is wrong. It is a partial thesis candidate about what can
+be honestly preserved and investigated after a serious forensic model-recovery
+run.
+
+This is \artifact{thesis\_snapshot\_01}. Its previous snapshot baseline is
+\artifact{thesis\_snapshot\_00}; full artifact paths are recorded in the
+external delta report.
+The intended objective-realization label is
+\artifact{thesis\_progress\_snapshot}, conditional on the external
+\artifact{diff\_against\_previous\_snapshot.md} and
+\artifact{thesis\_trajectory\_review.md} confirming a material body-level
+reader-facing improvement over Snapshot 00.
+
+The earlier file \artifact{partial\_thesis\_candidate\_stopguard300.pdf} is
+better understood as a governance closeout. This manuscript is the corrected
+presentation form.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{The Research Problem}
+
+\section{The Failure Of A Single-Corrected-Model Target}
+
+The original research ambition was naturally phrased as a direct repair task:
+recover the BGS model, produce a corrected annotated specification, and build a
+Dynare implementation. That target was too brittle for the evidence available
+in the repository. The evidence repeatedly exposed conflicts among rendered
+equations, YAML/model inputs, generated branches, diagnostic \artifact{.mod}
+files, and runtime objects that could not be resolved without stronger tooling
+or unsupported assumptions.
+
+Stopping at ``blocked'' would also be too weak. Several branches were coherent
+inside declared scopes. They had equation inventories, local algebra, source
+witnesses, and falsification rules. The right research object was therefore no
+longer a single corrected model, but a structured portfolio of candidate
+worlds.
+
+\section{Thesis Statement}
+
+The thesis of this partial manuscript is:
+
+\begin{quote}
+When forensic recovery of a DSGE model cannot honestly certify a single final
+model, the AI-postdoc workflow should commit to documented candidate worlds:
+bounded model hypotheses whose usefulness is measured by completeness,
+soundness, uncertainty reduction, diagnostic value, and falsifiability, not by
+premature global correctness.
+\end{quote}
+
+The BGS case study supports this thesis in concrete form. It produces candidate
+worlds for the diagnostic Dynare carrier, banking block, household block, real
+side, data/OBC contract, and AI-postdoc tool agenda. Each world is useful
+because it is specific enough to test and limited enough not to overclaim.
+
+\section{Contributions}
+
+This manuscript makes four contributions.
+
+First, it defines a documented candidate model standard suitable for failed or
+partial DSGE recovery projects. A candidate model is not a final model; it is a
+bounded hypothesis world with a declared equation inventory, assumptions,
+source witnesses, competing worlds, rejected worlds, diagnostic implications,
+next tests, and pruning rules.
+
+Second, it applies that standard to the Stopguard300 BGS artifacts and ranks
+the resulting candidate portfolio.
+
+Third, it separates diagnostic Dynare usefulness from implementation readiness.
+A \artifact{.mod} file can be a diagnostic carrier without being a solved,
+determinacy-checked, likelihood-ready model.
+
+Fourth, it extracts tool-design requirements from the blockers. In this sense,
+the failed attempt to close the BGS model becomes an empirical design study for
+an AI PostDoc.
+
+\chapter{Method: From Logs To Candidate Worlds}
+
+\section{Evidence Discipline}
+
+The Stopguard300 run counted only research operations that materially expanded
+an artifact and changed at least one of the following: source evidence,
+derivation/proof status, chapter readiness, diagnostic \artifact{.mod} badge
+evidence, hypothesis-world ranking or pruning, or tool-design requirements.
+That rule was valuable for preserving auditability, but it did not by itself
+make the final output thesis-like. A thesis needs an argument, not merely a
+manifest.
+
+This manuscript therefore uses the run log as provenance and reorganizes the
+material by scholarly function:
+
+\begin{itemize}
+\item definitions and claim-status rules;
+\item chapter-level economic/model content;
+\item propositions and proof sketches;
+\item candidate-world comparisons;
+\item diagnostic implementation implications;
+\item limitations and next tests.
+\end{itemize}
+
+\section{Claim Status Levels}
+
+\begin{definition}[Claim-status levels]
+The manuscript uses five claim-status levels.
+
+\begin{description}
+\item[\claimstatus{Admitted local}] A claim is supported inside a declared
+candidate world.
+\item[\claimstatus{Diagnostic}] A claim supports testing, comparison, or
+artifact construction but not correctness.
+\item[\claimstatus{Blocked}] A claim cannot be promoted because a named gate is
+missing.
+\item[\claimstatus{Rejected}] A tempting shortcut is ruled out by the current
+evidence.
+\item[\claimstatus{Forbidden}] A claim would exceed the evidence contract and
+must not be made.
+\end{description}
+\end{definition}
+
+This vocabulary is important because it prevents the common error of treating a
+local algebraic success, a parsed \artifact{.mod}, or a Claude review acceptance
+as thesis-level acceptance.
+
+\section{Documented Candidate Models}
+
+\begin{definition}[Documented candidate model]
+A documented candidate model is a branch-local commitment to preserve a
+reasonable hypothesis world for further research. It must include:
+
+\begin{itemize}
+\item declared scope and equation inventory;
+\item assumptions, timing, units, normalizations, conventions, and closures;
+\item no known unresolved internal contradiction inside the declared scope;
+\item source/witness map for core equations;
+\item competing-world and rejected-world comparison;
+\item known blockers, uncertainty, and forbidden claims;
+\item diagnostic \artifact{.mod} disposition, no-mod certificate, or
+not-\artifact{.mod}-relevant disposition;
+\item next-test ladder;
+\item falsification or pruning rule.
+\end{itemize}
+
+Acceptance of such a model is branch-local. It does not imply corrected-model,
+implementation-ready, likelihood-ready, TFP-ready, thesis-grade, or
+paper-error status.
+\end{definition}
+
+\chapter{Model Atlas And Diagnostic Dynare Carrier}
+
+\section{The Diagnostic Carrier}
+
+The most important implementation-facing artifact is
+\artifact{bgs-branch-iter07-b}. It has a 75 equation / 75 variable inventory
+and diagnostic parse, count, timing, and residual evidence. It also contains
+major component presence for banking, household, real-side, data, and OBC
+objects.
+
+The branch is useful because it gives the research program a common carrier for
+component comparison. It is not a solved BGS model. The unresolved gates are
+not cosmetic: source-calibrated steady values, OBC runtime objects, production
+data/state ordering, determinacy evidence, and likelihood readiness remain
+missing or blocked.
+
+\begin{proposition}[Diagnostic carrier proposition]
+Within its declared diagnostic scope, \artifact{bgs-branch-iter07-b} may be
+used as a branch-local carrier for comparing candidate components. It may not
+be used to infer corrected-model status, determinacy, runtime policy validity,
+likelihood readiness, or paper-error claims.
+\end{proposition}
+
+\noindent\textit{Proof sketch.}
+The branch provides an explicit equation inventory and diagnostic badge
+evidence, which is enough to support component comparison. The same evidence
+also records absent or untrusted gate-critical objects: source-calibrated
+steady values, OBC runtime semantics, solved-state/observation contracts, and
+determinacy evidence. The positive evidence therefore proves diagnostic
+carrier usefulness, while the missing gates block promotion.
+
+\section{Dynare Badge Status}
+
+\begin{center}
+\begin{tabular}{p{0.26\textwidth}p{0.34\textwidth}p{0.28\textwidth}}
+\toprule
+Badge & Status & Claim limit \\
+\midrule
+Parse & diagnostic pass & no runtime claim \\
+Equation/variable count & diagnostic 75/75 & no source-calibrated claim \\
+Timing & heuristic pass & no solve/determinacy claim \\
+Residual & placeholder smoke only & no steady-state claim \\
+Steady state & blocked & source-calibrated vector absent \\
+Determinacy & not attempted / blocked & forbidden by current scope \\
+OBC runtime & blocked & regime objects absent \\
+Data contract & partial diagnostic & solved state/order absent \\
+Likelihood readiness & fail / blocked & no production state-space contract \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The correct statement is therefore:
+\[
+\text{\artifact{diagnostic\_candidate\_mod\_present\_but\_implementation\_ready\_blocked}}.
+\]
+
+\chapter{Banking Mechanism Candidate Worlds}
+
+\section{Why Banking Remains Central}
+
+The banking block is central to the QE mechanism, but it is also where several
+high-value ambiguities concentrate. The Stopguard300 artifacts do not close the
+banking model. They instead support a local mechanism portfolio:
+
+\begin{itemize}
+\item a C.75 YAML-minus SDF/sign world;
+\item C.71/C.76 local incentive and net-worth components;
+\item a C.77 bank-held new-banker entry candidate.
+\end{itemize}
+
+The contribution is not final banking correctness. The contribution is a
+ranked, testable decomposition of banking uncertainty.
+
+\section{C.77 Bank-Held New-Banker Entry}
+
+The strongest new banking candidate treats C.77 as a bank-held new-banker
+entry law of the schematic form
+\[
+N_N n^n_t =
+\frac{\omega}{\gamma}
+\left[
+K_B Y\left(q_{t-1}+k^b_{t-1}\right)
++ Q_B B_B Y\left(q^b_{t-1}+b^b_{t-1}\right)
+\right],
+\]
+where the interpretation of \(k^b\) and \(b^b\) is bank-held rather than
+aggregate. The precise notation remains branch-local; the important
+distinction is between a bank-held stock world and an aggregate-stock world.
+
+\begin{proposition}[Banking local mechanism portfolio]
+The banking evidence supports a local, testable QE-banking portfolio. It does
+not support a final corrected banking block until C.75 source convention, C.77
+runtime provenance, CBL scale, timing, and implementation badges are resolved.
+\end{proposition}
+
+\noindent\textit{Proof sketch.}
+C.75 has SDF/Omega trace support under a shared settlement convention, but the
+source convention is not fully adjudicated. C.71/C.76 have local algebra
+certificates, but those certificates do not close the full banking block. C.77
+has a certified aggregate-minus-bank-held residual expansion and domain map,
+but runtime/source-generation behavior was not observed. These facts jointly
+support a local mechanism portfolio and jointly block global promotion.
+
+\section{Rejected Banking Shortcuts}
+
+The manuscript rejects four tempting shortcuts:
+
+\begin{itemize}
+\item treating C.75 rendered-plus versus YAML-minus evidence as an immediate
+final typo claim;
+\item treating C.77 aggregate and bank-held worlds as generic aliases;
+\item treating local C.71/C.76 algebra as a full banking proof;
+\item treating component presence in a diagnostic \artifact{.mod} as
+implementation readiness.
+\end{itemize}
+
+The next banking tests are a typed C.75 SDF/settlement indexer, a C.77
+runtime/source-generation trace, a CBL scale badge audit, and a primitive
+banker balance-sheet linearizer.
+
+\chapter{Household Block Candidate Worlds}
+
+\section{Local Components Rather Than Full Household Closure}
+
+The household block is thesis-useful as a component portfolio, but not as a
+complete derivation. The strongest local components are C.57
+\(h/\gamma\) normalization, C.52 saver Euler habit/rate terms, and C.55/C.56
+portfolio FOC shapes.
+
+The unresolved gap is structural: the current evidence does not fully bridge
+labor scale, multiplier normalization, H2M/RANK aggregation, or the final
+source-generation status of C.57.
+
+\begin{proposition}[Household local component portfolio]
+The household package admits local component candidates for C.52, C.57, and
+portfolio FOCs while blocking full household acceptance until labor-scale,
+multiplier, aggregation, and final C.57 source-generation evidence are
+resolved.
+\end{proposition}
+
+\noindent\textit{Proof sketch.}
+The C.52 habit and rate-wedge terms are supported by source refresh and
+MathDev certificates; the C.57 YAML \(h/\gamma\) world is coherent inside its
+normalization scope; and C.55/C.56 portfolio FOC shapes are documented as local
+components. But a local component portfolio is not a primitive household
+derivation. The missing bridge \(c_2 = WhL/C\), full multiplier normalization,
+aggregation analysis, and exact portfolio differentiation remain necessary
+gates.
+
+\section{C.52 And The Labor-Scale Bridge}
+
+The C.52 saver Euler candidate is one of the more useful household artifacts.
+It records that habit coefficients align, that the rate wedge maps through the
+local rate equations, and that a labor-gap coefficient structure is
+identified. The remaining problem is the steady-state labor/consumption scale:
+\[
+c_2 \stackrel{?}{=} \frac{WhL}{C}.
+\]
+Until this bridge is proved or rejected under the BGS wage markup and
+labor-demand conventions, C.52 cannot be promoted to full-household proof
+status.
+
+\section{Rejected Household Shortcuts}
+
+The household chapter rejects:
+
+\begin{itemize}
+\item a final C.57 typo claim from YAML/rendered mismatch alone;
+\item C.52 local habit/rate evidence as a complete household derivation;
+\item C.55/C.56 timing skeletons as exact portfolio differentiation;
+\item C.57 normalization resolution as sufficient for C.52 labor-scale closure.
+\end{itemize}
+
+The next tests are a C.57 normalization context tracer, a labor-scale bridge
+checker, a portfolio FOC linearizer, and an RANK/H2M aggregation docket.
+
+\chapter{Real-Side Candidate Worlds}
+
+\section{A Local Coefficient Portfolio}
+
+The real side can be documented as a local coefficient portfolio for C.58,
+C.59, C.67, and C.68. This is useful because it preserves equation-shape and
+coefficient targets without pretending that the primitive investment,
+price-reset, or wage-reset problems have been solved.
+
+\begin{proposition}[Real-side local coefficient portfolio]
+The real-side evidence admits local coefficient-shape candidates for
+C.58/C.59/C.67/C.68. It does not prove the primitive investment
+adjustment-cost, price reset, wage reset, or wage-normalization derivations.
+\end{proposition}
+
+\noindent\textit{Proof sketch.}
+C.58/C.59 candidate evidence exists for investment and shock placement. C.67
+and C.68 have source/YAML maps and MathDev slope certificates. These artifacts
+support local coefficient-shape candidates. They do not derive the primitive
+optimization problems that would justify the coefficients from first
+principles, nor do they close the C.57 dependency for wage normalization.
+
+\section{Where The Real Side Is Strong And Weak}
+
+The real side is strongest where it asks a local question: does a branch contain
+a coefficient target compatible with a documented equation shape? It is weakest
+where it asks a primitive question: which objective, adjustment-cost function,
+reset-price problem, wage-setting problem, and normalization convention imply
+the target equation?
+
+This distinction matters. A local coefficient target can be valuable for
+diagnostics and branch comparison, but it is not a derivation. The next frontier
+must therefore build primitive linearizers rather than simply collect more
+template matches.
+
+\chapter{Data, Measurement, And OBC Contract}
+
+\section{Diagnostic Data Contract}
+
+The data/OBC material is a diagnostic contract, not a likelihood-ready
+state-space system. The accepted local facts are:
+
+\begin{itemize}
+\item eleven YAML observables are mapped to final CSV columns at the
+name-contract level;
+\item helper, lag, and lead dependencies are recorded;
+\item \(\texttt{GZSpread}\) requires a lead/expectation policy;
+\item structural covariance rows are separated from measurement/filter
+covariance;
+\item C.40/C.80 OBC semantics are mapped and product-zero shortcuts are
+rejected.
+\end{itemize}
+
+\begin{proposition}[Data/OBC diagnostic contract]
+The data/OBC package can support a partial thesis chapter about measurement
+boundaries and diagnostic contracts. It cannot support production likelihood,
+filter, OBC runtime, or TFP claims.
+\end{proposition}
+
+\noindent\textit{Proof sketch.}
+Name-level observable mapping and helper dependency documentation are
+necessary for a measurement contract, but they are not sufficient for a
+production observation matrix. Likewise, mapped OBC semantics and rejected
+product-zero shortcuts identify the structure of the constrained-policy
+problem, but they do not prove runtime OBC validation. The evidence therefore
+supports a diagnostic contract and blocks likelihood/OBC promotion.
+
+\section{Rejected Data And OBC Shortcuts}
+
+The manuscript rejects four shortcuts:
+
+\begin{itemize}
+\item treating data loading as likelihood readiness;
+\item treating a CSV/YAML subset map as an observation matrix;
+\item treating structural shock covariance as measurement covariance;
+\item treating product-zero or placeholder OBC equations as runtime policy
+validation.
+\end{itemize}
+
+The next tests are solved-state manifest extraction, helper expansion,
+observation matrix generation, covariance role badge building, and OBC runtime
+inspection.
+
+\chapter{Candidate Model Portfolio}
+
+\section{Ranking Principle}
+
+Candidate worlds are ranked by completeness, soundness, diagnostic usefulness,
+uncertainty reduction, and falsifiability. A higher rank does not mean closer
+to final truth in a naive sense. It means the candidate is more useful for a
+reader and for the next research action.
+
+\begin{longtable}{p{0.06\textwidth}p{0.36\textwidth}p{0.24\textwidth}p{0.22\textwidth}}
+\toprule
+Rank & Candidate world & Admitted use & Forbidden promotion \\
+\midrule
+1 & \artifact{DCM-DYN-ITER07B-DIAGNOSTIC-SOURCE-PARITY} &
+Diagnostic branch carrier & implementation-ready \artifact{.mod} \\
+2 & \artifact{DCM-DATA-ELEVEN-OBS-DIAGNOSTIC-CONTRACT-V5} &
+Diagnostic data contract & likelihood readiness \\
+3 & \artifact{DCM-BANK-C77-BANK-HELD-NEW-BANKER-ENTRY-V4} &
+Local banking component & runtime/source-generation claim \\
+4 & \artifact{DCM-HH-C52-SAVER-EULER-HABIT-RATE-V2} &
+Local household component & full household proof \\
+5 & \artifact{DCM-REAL-SIDE-LOCAL-COEFFICIENT-PORTFOLIO-V2} &
+Local real-side portfolio & primitive real-side proof \\
+6 & \artifact{DCM-BANK-C75-YAML-MINUS-SDF-RATIO} &
+Local SDF/sign world & final typo claim \\
+7 & \artifact{DCM-HH-C57-YAML-H-OVER-GAMMA} &
+Local normalization world & final C.57 verdict \\
+\bottomrule
+\end{longtable}
+
+The portfolio also contains branch-local candidates for C.71/C.76, household
+portfolio FOCs, C.67 price Phillips, C.68 wage Phillips, data/OBC helper
+contracts, and OBC semantics. These are not lesser because they are useless;
+they are lesser because they remain more dependent on unresolved primitive or
+runtime gates.
+
+\section{Why This Is A Research Result}
+
+The portfolio is a research result because it changes the future work from
+``fix the model'' to a set of falsifiable questions. For example:
+
+\begin{itemize}
+\item Does the source-value trace emitter recover a steady vector compatible
+with the diagnostic carrier?
+\item Does runtime/source generation use the C.77 bank-held world, aggregate
+world, or a substitution rule?
+\item Can the household labor-scale bridge be proved under the BGS
+normalization conventions?
+\item Do primitive investment, price reset, and wage reset linearizers recover
+the local coefficient targets?
+\item Can solved-state and observation-matrix generation turn the data
+contract into a likelihood badge?
+\end{itemize}
+
+Each question has a concrete acceptance or pruning path. That is precisely what
+was missing when the project was framed as a single all-or-nothing repair task.
+
+\chapter{Tool-Design Implications For An AI PostDoc}
+
+\section{From Failure To Tool Requirements}
+
+The Stopguard300 run reveals that the AI PostDoc does not merely need more
+tokens or stricter review. It needs specialized tools that convert recurring
+blockers into inspectable artifacts. The most important requirements are:
+
+\begin{longtable}{p{0.29\textwidth}p{0.31\textwidth}p{0.27\textwidth}}
+\toprule
+Tool family & Motivating failure & Acceptance test shape \\
+\midrule
+Source-value trace emitter & diagnostic branches lack source-calibrated
+values & emit symbol/value/source map or no-value certificate \\
+Solved-state manifest and observation matrix generator & data loading is not
+likelihood readiness & emit ordered states, observables, helper expansion, and
+matrix contract \\
+C.77 runtime/source-generation inspector & banking domain fork remains open &
+trace executed equation source and substitution path \\
+C.75 SDF settlement indexer & sign convention remains ambiguous & index SDF,
+rate, and settlement timing in one typed trace \\
+C.52 labor-scale bridge checker & household proof blocked by \(WhL/C\) bridge
+& prove, reject, or isolate missing primitive assumptions \\
+Real-side primitive proof tools & coefficient templates do not prove primitives
+& derive investment, price, and wage equations from declared objectives \\
+OBC runtime inspector & mapped OBC semantics do not prove runtime behavior &
+emit regime objects and runtime policy validation evidence \\
+\bottomrule
+\end{longtable}
+
+\section{Lesson For Postdoc-Agent Design}
+
+The design lesson is sharp: governance can prevent overclaiming, but it cannot
+by itself create scholarly substance. The agent must be forced to ask whether
+the next artifact closes a reader-facing chapter gap. When it cannot, the
+failure should be harvested as a tool requirement with an owner, schema, and
+acceptance test.
+
+\chapter{Why The Artifact Is Partial}
+
+\section{Failed Thesis-Grade Gates}
+
+The manuscript fails thesis-grade status for substantive reasons:
+
+\begin{center}
+\begin{tabular}{p{0.36\textwidth}p{0.46\textwidth}}
+\toprule
+Gate & Status \\
+\midrule
+Complete chapter packages & blocked; all major chapters remain partial \\
+Full primitive derivations & blocked in household and real side \\
+Implementation-ready \artifact{.mod} & blocked by steady-state, determinacy,
+OBC, data, and likelihood gates \\
+Production data/likelihood & blocked by solved-state and observation-matrix
+requirements \\
+OBC runtime & blocked by absent runtime inspector evidence \\
+Final paper-error claims & forbidden by source/runtime uncertainty \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Why It Is Still A Partial Thesis Candidate}
+
+The artifact is stronger than a blocked dossier because it contains a coherent
+research thesis, definitions, local propositions, ranked candidate models,
+evidence boundaries, rejected worlds, diagnostic implementation implications,
+and a tool-design agenda. A reader can learn the current frontier and can see
+what would falsify or promote each branch.
+
+It is weaker than a thesis because the propositions are local and the core
+economic model remains open. That is not a presentation flaw; it is the honest
+state of the research.
+
+\chapter{Next Research Agenda}
+
+\section{Highest-Value Next Tests}
+
+The next run should not restart broad exploration. It should attack promotion
+gates:
+
+\begin{enumerate}
+\item Build or specify the source-value trace emitter for iter07-b.
+\item Build the solved-state manifest and observation-matrix generator.
+\item Inspect C.77 runtime/source-generation behavior.
+\item Build a typed C.75 SDF settlement trace.
+\item Prove or reject the C.52 labor-scale bridge.
+\item Build primitive real-side proof tools.
+\item Inspect OBC runtime semantics.
+\end{enumerate}
+
+\section{Decision Ladder}
+
+For each branch, the next run should choose one of four outcomes:
+
+\begin{description}
+\item[Promote locally] if the new evidence closes the named blocker without
+creating a contradiction.
+\item[Keep documented] if the branch remains coherent but awaits a deeper
+tool.
+\item[Split] if the evidence reveals two distinct internally coherent worlds.
+\item[Prune] if a contradiction appears inside the declared scope.
+\end{description}
+
+This ladder is more useful than another count of operations. It asks whether
+the work changes what a reader should believe about a candidate model.
+
+\backmatter
+
+\chapter{Artifact Provenance}
+
+The manuscript is based on the Stopguard300 run artifacts:
+
+\begin{itemize}
+\item \artifact{research\_operation\_manifest.md}
+\item \artifact{final\_stop\_or\_timeout\_certificate.md}
+\item \artifact{candidate\_model\_portfolio.md}
+\item \artifact{chapter\_readiness\_matrix.md}
+\item \artifact{synthesis/SYNTH\_SG300\_259\_model\_atlas\_chapter\_package.md}
+\item \artifact{synthesis/SYNTH\_SG300\_260\_banking\_chapter\_package.md}
+\item \artifact{synthesis/SYNTH\_SG300\_261\_household\_chapter\_package.md}
+\item \artifact{synthesis/SYNTH\_SG300\_262\_real\_side\_chapter\_package.md}
+\item \artifact{synthesis/SYNTH\_SG300\_263\_data\_obc\_chapter\_package.md}
+\item \artifact{synthesis/SYNTH\_SG300\_264\_tool\_design\_chapter\_package.md}
+\item \artifact{synthesis/SYNTH\_SG300\_269\_propositions\_index.md}
+\item \artifact{synthesis/SYNTH\_SG300\_270\_source\_witness\_map.md}
+\end{itemize}
+
+The first presentation failure is recorded in:
+
+\begin{center}
+\artifact{presentation\_failure\_note\_stopguard300.md}.
+\end{center}
+
+\chapter{Final Label}
+
+The correct label for this manuscript is:
+\[
+\text{\artifact{partial\_thesis\_candidate}}.
+\]
+
+The correct stop class for the underlying run is:
+\[
+\text{\artifact{budget\_exhausted\_frontier\_open}}.
+\]
+
+The safe frontier remains open. That is a reason for the next research run, not
+a reason to inflate the claim made here.
+
+\end{document}

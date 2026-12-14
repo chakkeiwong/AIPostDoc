@@ -1,0 +1,866 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage{longtable,booktabs}
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\author{}
+\date{}
+
+\begin{document}
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\hypertarget{bgs-source-math-baseline-and-delta-atlas}{%
+\section{BGS Source-Math Baseline And Delta
+Atlas}\label{bgs-source-math-baseline-and-delta-atlas}}
+
+Date: 2026-06-14
+
+\hypertarget{short-answer}{%
+\subsection{Short Answer}\label{short-answer}}
+
+Yes, this expands the original GK2013 writing. It does not replace it.
+
+The original foundation remains GK2013: the constrained-bank mechanism,
+bank net worth, the incentive constraint, spreads, and central-bank
+asset purchases. This report adds the two missing surrounding layers
+that are needed before BGS debugging makes sense:
+
+\begin{verbatim}
+GK2013 bank/QE foundation
+-> SW/Pfeifer medium-scale macro backbone
+-> ZLB/OBC method layer
+-> BGS delta and ambiguity map
+\end{verbatim}
+
+The main conclusion is simple:
+
+\begin{verbatim}
+BGS is best read as a source-led expansion of GK2013 through SW macro equations and ZLB/OBC
+solution machinery, but the paper/code record still does not identify one final model.
+\end{verbatim}
+
+The best current debugging target remains the leading finite-family
+member:
+
+\begin{verbatim}
+cand_l64a_l68a_eq8a
+\end{verbatim}
+
+But that is only a disciplined starting point for a separate debug
+contract. It is not a final BGS model and this PDF does not authorize
+runtime debugging.
+
+\hypertarget{why-this-report-exists}{%
+\subsection{Why This Report Exists}\label{why-this-report-exists}}
+
+The previous finite-family report was honest but still too internal. It
+explained that we have eight surviving BGS candidates, but it did not
+teach the model stack enough for a reader to see where those candidates
+came from.
+
+This report works backward from the final research endpoint. Before
+debugging a candidate model, we need a mathematical baseline:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  What part comes from GK2013?
+\item
+  What part comes from Smets-Wouters / Pfeifer?
+\item
+  What part is the ZLB/OBC method layer?
+\item
+  What exactly does BGS add?
+\item
+  Where does the paper or code become ambiguous?
+\end{enumerate}
+
+The discipline is source-led. Mathematical order, equation families, and
+definitions are copied or closely reproduced from the source witnesses
+with attribution. Long prose is not copied.
+
+\hypertarget{layer-1-gk2013-remains-the-foundation}{%
+\subsection{Layer 1: GK2013 Remains The
+Foundation}\label{layer-1-gk2013-remains-the-foundation}}
+
+GK2013 supplies the economic mechanism we care about. In the accepted
+study-copy layer, the key objects are:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+mechanism\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+source role\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+bank balance sheet\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+risky asset and bond holdings financed by net worth and deposits\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+incentive constraint\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+bankers cannot be trusted with unlimited outside funds\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+banker SDF / value of net worth\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+bank balance-sheet scarcity changes asset pricing\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+excess returns and spreads\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+risky assets and long bonds earn spreads when the constraint binds\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+central-bank purchases\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+LSAP/QE can relax private intermediation constraints\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+direct household holdings\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+households can hold assets directly but with friction/costs\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+That is why GK2013 remains the base. BGS does not give us a cleaner
+first foundation. BGS gives us a larger target model that embeds a
+GK-style banking and QE channel inside an empirical medium-scale DSGE.
+
+For the current package, the GK layer is inherited from the existing
+accepted study-copy and substrate. The new work is not to redo GK2013,
+but to connect it to SW and ZLB/OBC before reading BGS.
+
+\hypertarget{layer-2-swpfeifer-supplies-the-macro-backbone}{%
+\subsection{Layer 2: SW/Pfeifer Supplies The Macro
+Backbone}\label{layer-2-swpfeifer-supplies-the-macro-backbone}}
+
+BGS is not only a bank/QE model. It needs a full medium-scale DSGE macro
+chassis. That chassis is closest to Smets-Wouters, with Pfeifer's Dynare
+\texttt{.mod} file as a concrete executable predecessor witness.
+
+The important equation order in the Pfeifer witness is:
+
+\begin{verbatim}
+parameter/composite coefficients
+-> flexible-price/flexible-wage economy
+-> sticky price-wage economy
+-> policy/shocks
+-> measurement equations
+\end{verbatim}
+
+The sticky macro block contains the familiar SW family:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+SW/Pfeifer family\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+source anchor\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+BGS echo\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+marginal cost\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 254-255\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 15\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+utilization\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 256-257\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 17\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+capital services\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 260-261\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 21\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+investment Euler\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 262-263\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 23\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+capital value / return\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 264-268\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 25\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+habit consumption Euler\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 269-273\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML lines 27-32, with household split\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+resource constraint\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 274-275\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 37\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+production\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 276-277\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 39\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+price Phillips curve\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 278-280\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 41\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+wage Phillips curve\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 281-289\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 43\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Taylor rule\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 290-295\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 139\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+capital law\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 312-313\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML line 45\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+observables\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pfeifer \texttt{.mod} lines 315-329\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+BGS YAML lines 146-157\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+This is the first major expansion beyond the original GK2013 writing.
+GK2013 tells us why QE can matter through constrained intermediaries.
+SW/Pfeifer tells us where consumption, investment, utilization,
+inflation, wages, output gaps, and observables live in the empirical
+macro model.
+
+\hypertarget{what-bgs-adds-to-sw}{%
+\subsection{What BGS Adds To SW}\label{what-bgs-adds-to-sw}}
+
+BGS does not merely paste SW equations. It changes the macro backbone in
+several places:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+SW baseline\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+BGS delta\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+representative household habit Euler\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Ricardian and hand-to-mouth household split\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+ordinary capital-return relation\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+capital return must feed the bank asset-pricing block\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Taylor rule\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+notional rate responds also to a credit spread\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+no banks\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+bank balance sheet, incentive constraint, net worth, SDF, shadow
+values\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+no QE\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+private-asset QE, government-bond QE, and central-bank liquidity\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+seven macro observables\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Fed balance-sheet and spread observables\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+ordinary linear solution\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+ZLB/OBC nonlinear method layer\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The copy-consistency lesson is that a BGS derivation should not begin
+from candidate labels. It should begin from the SW equation order and
+then mark where BGS changes the equation.
+
+\hypertarget{layer-3-zlbobc-is-a-method-layer}{%
+\subsection{Layer 3: ZLB/OBC Is A Method
+Layer}\label{layer-3-zlbobc-is-a-method-layer}}
+
+The ZLB/OBC layer answers a different question. It does not tell us the
+bank/QE economics. It tells us how a model with a binding policy-rate
+constraint has to be solved or estimated.
+
+The BGS YAML witness separates two policy-rate objects:
+
+\begin{verbatim}
+rn = notional policy rule
+r  = actual constrained policy rate
+\end{verbatim}
+
+The notional rule is a Taylor-type rule with inflation, output gap,
+output-gap growth, and spread terms. The static YAML witness declares:
+
+\begin{verbatim}
+constrained: [r]
+\end{verbatim}
+
+and the constraint block links \texttt{r} and \texttt{rn}. This is only
+a static hook. It is not a proof that any local candidate solves the ZLB
+correctly.
+
+The relevant method sources are:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+source\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+role\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Guerrieri-Iacoviello 2015\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+OccBin, two regimes, bind/relax logic\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Dynare OccBin example\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+static syntax witness for bind/relax equations and constraints\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Boehl-Strobel 2020\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+closed-form ZLB spell representation and nonlinear inference
+lineage\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Boehl 2021\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+efficient closed-form OBC solution method\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+For this report, the important rule is:
+
+\begin{verbatim}
+economic constraint != solution method != empirical validation
+\end{verbatim}
+
+Any later debug plan must keep those three objects separate.
+
+\hypertarget{bgs-delta-atlas}{%
+\subsection{BGS Delta Atlas}\label{bgs-delta-atlas}}
+
+The atlas below is the compact reader-facing version of the full sidecar
+\texttt{bgs\_delta\_ambiguity\_atlas.md}.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+BGS object\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+baseline source\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+BGS source/static witness\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+current status\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+composition\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+GK2013 + SW\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+BGS lines 208-233 and Appendix C\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+accepted as organizing frame\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+nonfinancial macro block\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+SW/Pfeifer\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+YAML lines 14-48 and 79-107\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+usable as source-led macro layer\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+household split\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+SW habit Euler\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+YAML lines 27-32\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+BGS delta; needs derivation expansion before final prose\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+direct asset holdings\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+GK direct holdings\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+YAML lines 33-35\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+important for line 68\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+bank block\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+GK bank/QE\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+YAML lines 50-68\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+central BGS extension\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+CBL liquidity\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+no GK primitive\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+YAML lines 56, 133, 155\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+unresolved convention/extension gap\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+QE stocks and observables\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+GK LSAPs + SW observables\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+YAML lines 131-136, 154-156\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+measurement contract still needed\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+notional/actual policy rate\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+SW Taylor rule + OBC methods\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+YAML lines 138-144\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+static witness only; no runtime claim\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+shock block\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+SW shocks\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+YAML lines 122-141\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+source content map; no posterior claim\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{the-main-ambiguities}{%
+\subsection{The Main Ambiguities}\label{the-main-ambiguities}}
+
+\hypertarget{line-64-banker-sdf-value-recursion}{%
+\subsubsection{Line 64: Banker SDF / Value
+Recursion}\label{line-64-banker-sdf-value-recursion}}
+
+The line-64 issue is the largest source ambiguity.
+
+The YAML witness supports a negative lagged deposit-rate term:
+
+\begin{verbatim}
+omeg*OM = -rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu)
+\end{verbatim}
+
+The printed/PDF witness for BGS C.75 supports a conflicting
+positive-sign reading. Local TeX or author-source evidence has not
+resolved the conflict.
+
+Current status:
+
+\begin{verbatim}
+L64-A: code/Euler negative-lag branch, leading no-run hypothesis
+L64-B: printed positive-lag stress branch, retained
+L64-C: unresolved source/timing hazard, not an executable ninth candidate
+\end{verbatim}
+
+The atlas does not choose a final branch.
+
+\hypertarget{line-68-new-bankers-asset-base}{%
+\subsubsection{Line 68: New Bankers' Asset
+Base}\label{line-68-new-bankers-asset-base}}
+
+The second major ambiguity is whether new bankers enter with bank-held
+assets or total assets.
+
+The source-static BGS context points toward bank-held capital and bonds:
+
+\begin{verbatim}
+Kb, Bb
+\end{verbatim}
+
+The YAML line uses total stocks:
+
+\begin{verbatim}
+k(-1), b(-1)
+\end{verbatim}
+
+This matters because BGS separately tracks household holdings, bank
+holdings, and QE/central-bank holdings. If total \texttt{k,b} are used
+where bank-held \texttt{kb,bb} are intended, the entrant net-worth
+equation changes economically.
+
+Current status:
+
+\begin{verbatim}
+L68-A: bank-held Kb/Bb branch, source-static favored
+L68-B: total k/b YAML comparator, retained
+\end{verbatim}
+
+\hypertarget{eq8-capital-law-factor}{%
+\subsubsection{EQ8: Capital Law Factor}\label{eq8-capital-law-factor}}
+
+The capital-law branch is inherited from the SW/BGS comparison.
+
+BGS target-side source/YAML includes the investment-shock factor:
+
+\begin{verbatim}
+(1+betabar*gamma)*k_1*gamma^2*phiss*eps_i
+\end{verbatim}
+
+The SW/Pfeifer executable predecessor omits that factor:
+
+\begin{verbatim}
+k_1*gamma^2*phiss*eps_i
+\end{verbatim}
+
+Current status:
+
+\begin{verbatim}
+EQ8-A: BGS source/YAML factor branch, favored for BGS target planning
+EQ8-B: SW/Pfeifer no-factor comparator, retained
+\end{verbatim}
+
+This is not a claim that the SW code is wrong. It is a branch warning
+for BGS reconstruction.
+
+\hypertarget{cbl-central-bank-liquidity}{%
+\subsubsection{CBL: Central-Bank
+Liquidity}\label{cbl-central-bank-liquidity}}
+
+CBL is a BGS-specific extension, not a GK2013 primitive. It appears in
+the bank equation, the shock/process block, aggregate QE, and the
+observable list.
+
+This is enough to say CBL must be preserved in the model map. It is not
+enough to certify the right executable unit convention. Before runtime
+debugging, a later contract must state whether CBL is a level, ratio,
+GDP-scaled object, or another normalized policy wedge.
+
+\hypertarget{obczlb}{%
+\subsubsection{OBC/ZLB}\label{obczlb}}
+
+The BGS model has a notional policy rate and an actual constrained rate.
+The YAML static witness declares \texttt{r} as constrained, but this
+does not by itself specify a complete bind/relax semantics or certify
+the nonlinear solution method.
+
+Before runtime debugging, a later contract must say what is being
+tested:
+
+\begin{verbatim}
+syntax of constrained variable
+economic interpretation of actual vs notional rate
+solver-specific OBC/ZLB behavior
+\end{verbatim}
+
+\hypertarget{qeyaml-authority}{%
+\subsubsection{QE/YAML Authority}\label{qeyaml-authority}}
+
+The YAML is a strong witness. It is not an oracle.
+
+It is especially useful for:
+
+\begin{verbatim}
+variable list
+equation order
+static target equations
+observable names
+calibration objects
+\end{verbatim}
+
+But it cannot by itself settle:
+
+\begin{verbatim}
+printed paper conflicts
+source typos
+economic branch truth
+measurement validation
+posterior or empirical claims
+\end{verbatim}
+
+\hypertarget{why-the-leading-candidate-leads}{%
+\subsection{Why The Leading Candidate
+Leads}\label{why-the-leading-candidate-leads}}
+
+The leading candidate is:
+
+\begin{verbatim}
+cand_l64a_l68a_eq8a
+\end{verbatim}
+
+In human language:
+
+\begin{verbatim}
+Line 64: use the code/Euler negative-lag branch.
+Line 68: use the source-static bank-held asset branch.
+EQ8: use the BGS source/YAML factor branch.
+\end{verbatim}
+
+That candidate leads because each component has the strongest current
+planning support. But the support is not truth. It is the best
+source-led starting point for a later debug contract.
+
+The retained alternatives are not clutter. They are protection against
+debugging the wrong model.
+
+\hypertarget{what-this-means-for-the-next-debug-contract}{%
+\subsection{What This Means For The Next Debug
+Contract}\label{what-this-means-for-the-next-debug-contract}}
+
+A real debug contract should not begin with:
+
+\begin{verbatim}
+run the BGS model and see what happens
+\end{verbatim}
+
+It should begin with a written contract:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+object\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+pre-run question\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+line 64\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+What would make the negative-lag branch fail, and what would make the
+printed branch revive?\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+line 68\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+What diagnostic distinguishes bank-held from total asset base?\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+EQ8\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+What source/runtime evidence would justify keeping or dropping the
+factor?\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+CBL\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+What units and timing convention are being tested?\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+OBC/ZLB\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Is the run testing syntax, economic constraint, or solver method?\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+QE observables\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+What measurement contract maps model variables to data?\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Until those questions are written, debugging risks becoming a long
+search through our own guesses.
+
+\hypertarget{reader-facing-bottom-line}{%
+\subsection{Reader-Facing Bottom Line}\label{reader-facing-bottom-line}}
+
+This package gives us a better baseline than the finite-family report
+alone.
+
+The mathematical story is now:
+
+\begin{verbatim}
+GK2013 explains the constrained-bank QE mechanism.
+SW/Pfeifer supplies the medium-scale macro model in which that mechanism is embedded.
+ZLB/OBC sources explain why the policy-rate constraint is a method layer, not a normal Taylor rule.
+BGS adds household splits, a richer bank/QE/liquidity block, QE observables, and source/code
+ambiguities.
+\end{verbatim}
+
+The honest current state is:
+
+\begin{verbatim}
+ready for a reader to inspect the baseline/delta map;
+not ready to claim a final BGS model;
+not authorized for runtime debugging inside this package.
+\end{verbatim}
+
+\hypertarget{sidecar-artifacts}{%
+\subsection{Sidecar Artifacts}\label{sidecar-artifacts}}
+
+The detailed audit artifacts are:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+artifact\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+role\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{sw\_pfeifer\_baseline\_layer.md}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+detailed SW/Pfeifer equation-order layer\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{zlb\_obc\_baseline\_layer.md}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+detailed ZLB/OBC method layer\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{bgs\_delta\_ambiguity\_atlas.md}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+full delta/ambiguity table\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{notation\_consistency\_matrix.md}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+symbol collision and unified language matrix\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{pre\_debug\_decision\_table.md}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+current decision table\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{non-claims}{%
+\subsection{Non-Claims}\label{non-claims}}
+
+This PDF does not claim:
+
+\begin{verbatim}
+final BGS model
+singleton corrected BGS model
+branch truth
+BGS correctness
+simulation validity
+empirical replication
+executable readiness
+runtime readiness
+debugging authorization
+thesis progress
+product capability
+funding readiness
+\end{verbatim}
+
+\end{document}

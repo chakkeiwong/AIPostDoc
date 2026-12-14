@@ -1,0 +1,351 @@
+--- v38/source
++++ v41/source
+@@ -1714,8 +1714,9 @@
+ 
+ The bank constraint is now attached to level quantities. Policy must next
+ specify which rate is traded, how purchases change holder identities, and how
+-those structural quantities reach the data. This section makes those three
+-interfaces explicit before the linear rows compress them.
++those quantities are recorded in the data. A rate rule governs a price of
++borrowing; a purchase changes a portfolio; a measurement equation states the
++units in which either is observed.
+ 
+ The private economy is now defined. Policy enters through three instruments
+ that should not be blended. The conventional rule chooses a notional short
+@@ -1724,7 +1725,39 @@
+ directly to banks and relaxes their capacity surface. Measurement equations
+ then translate each structural quantity into the scale recorded in data.
+ 
+-BGS writes the notional policy rule as
++Start with the rates. $R^s_t$ is the gross nominal rate that the policy rule
++would choose without a lower bound; $R^n_t$ is the actual gross nominal rate,
++and the unsubscripted $R^n$ is their common steady reference. Thus a gross
++rate of $1.01$ means one unit borrowed is repaid as $1.01$ units over the
++model period. Inflation is the gross price change $\Pi_t=P_t/P_{t-1}$,
++with reference $\Pi$. Potential output $Y^*_t$ is the flexible-price
++benchmark used to form the output gap $Y_t/Y^*_t$. The policy rule responds
++to this gap and its growth, not to output alone.
++
++The coefficient $\rho$ smooths the notional rate across dates. The feedback
++coefficients $\phi_\pi$, $\phi_y$ and $\phi_{\Delta y}$ describe responses
++to inflation, the output gap and gap growth. The expected capital return
++$E_tR^k_{t+1}$ relative to the contracted deposit return $R^d_t$ supplies the
++credit-spread term. With positive $\phi_s$, a larger spread lowers the
++notional rate, holding the other inputs fixed. The negative exponent below
++therefore represents an easing response to more expensive risky funding.
++
++One source convention needs care before taking logarithms. C.39 writes
++$\Delta(Y_t/Y^*_t)$ for growth of the output gap. In a multiplicative rule
++this must be a gross growth factor with steady value one. Writing
++$H_t=Y_t/Y^*_t$, the local interpretation used here is $H_t/H_{t-1}$;
++its logarithm is $\log H_t-\log H_{t-1}$. A literal arithmetic difference
++$H_t-H_{t-1}$ would have zero steady value and could not be logged in this
++rule. The source's notation is retained in the display, with this growth
++interpretation made explicit.
++
++Finally, $v_{r,t}$ in the level rule is a positive multiplicative policy
++factor with steady value one. The linear equations reuse that symbol for
++its log disturbance. To keep the two roles distinct while deriving them,
++call the level factor $V_{r,t}$ temporarily and write
++$V_{r,t}=\exp(\upsilon_{r,t})$. Taking logs adds $\upsilon_{r,t}$;
++it does not add the level factor $V_{r,t}$ itself. BGS writes the notional
++policy rule as
+ \begin{align}
+ \frac{R^s_t}{R^n}
+ =\left(\frac{R^s_{t-1}}{R^n}\right)^{\rho}
+@@ -1742,7 +1775,17 @@
+ R^n_t=\max\{\bar R,R^s_t\}.
+ \label{eq:bgs-zlb-level}
+ \end{equation}
+-In deviation coordinates the consistent form is
++Both rates must use the same reference before the lower bound can be
++translated. Define
++\[
++ r^n_t=\log(R^n_t/R^n),\qquad
++ r^s_t=\log(R^s_t/R^n),\qquad
++ \underline r=\log(\bar R/R^n).
++\]
++The logarithm is increasing on positive gross rates. Consequently
++$\log(\max\{\bar R,R^s_t\}/R^n)
++=\max\{\log(\bar R/R^n),\log(R^s_t/R^n)\}$ exactly.
++In these log-deviation coordinates the consistent form is
+ \begin{equation}
+ r^n_t=\max\{\underline r,r^s_t\}.
+ \label{eq:bgs-zlb-linear}
+@@ -1752,6 +1795,13 @@
+ of the lower bound and the notional rate. When the lower bound binds, policy
+ shocks affect the economy through the expected notional-rate path and the
+ expected spell duration rather than through the current actual rate.
++For an illustrative one-period calculation, let $R^n=1.01$, the gross
++floor be $\bar R=1.001$, and the rule prescribe $R^s_t=0.998$.
++The actual rate is $1.001$. Its deviation is
++$\log(1.001/1.01)$, while the notional deviation is
++$\log(0.998/1.01)$, which is smaller. The floor is therefore not zero
++in deviation coordinates merely because it is close to one in gross units.
++These are teaching values, not the BGS calibration.
+ 
+ \paragraph{BGS spell index.}
+ The BGS max row becomes an OccBin/Boehl constraint once the notional rate is
+@@ -1761,8 +1811,11 @@
+ r^s_t=m_xx_t+m_{-1}x_{t-1}+m_EE_tx_{t+1}+v_{r,t},
+ \label{eq:bgs-notional-rate-selector}
+ \end{equation}
+-where $x_t$ collects the BGS state and control variables. The lower-bound
+-constraint in net log-deviation notation is
++where $x_t$ collects the BGS state and control variables and the row
++vectors $m_x$, $m_{-1}$ and $m_E$ collect their policy-rule coefficients.
++This is the same scalar policy decision expressed through the full model's
++current, lagged and expected future quantities. The lower-bound constraint
++in log-deviation notation is
+ \begin{equation}
+ r^s_t\geq\underline r
+ \qquad\hbox{slack},\qquad
+@@ -1775,14 +1828,23 @@
+ \chi_t=m_EE_tx_{t+1}+m_xx_t+m_{-1}x_{t-1}+v_{r,t}-\underline r.
+ \label{eq:bgs-boehl-selector}
+ \end{equation}
+-A candidate immediate spell of length $k$ is valid only if
++Thus $\chi_t=r^s_t-\underline r$ measures how far the rule's rate lies
++above the floor. Its sign tests the candidate path, even when the actual
++rate has already been set equal to the floor. The superscript $(l,k)$ below
++means that the candidate path first reaches the bound after $l$ periods and
++stays there for $k$ periods. A candidate immediate spell of length $k$ is
++valid only if
+ \begin{equation}
+ \chi_{t+j}^{(0,k)}<0\quad 0\leq j<k,
+ \qquad
+ \chi_{t+k}^{(0,k)}\geq0.
+ \label{eq:bgs-immediate-spell-check}
+ \end{equation}
+-With transition time $l$, the check becomes
++For example, an illustrative candidate selector path
++$(-0.003,-0.001,0.002)$ at dates $t,t+1,t+2$ passes the sign test for
++an immediate two-period spell: the first two choices lie below the floor,
++and the third permits exit. These numbers test a supplied path; they do
++not construct an equilibrium path. With transition time $l$, the check becomes
+ \begin{align}
+ \chi_{t+j}^{(l,k)}&\geq0,
+ &&0\leq j<l,\\
+@@ -1799,7 +1861,12 @@
+ Taylor-rule state. That is why a forward-guidance shock can matter at the
+ lower bound even though the current actual policy rate is fixed.
+ 
+-Emergency liquidity follows
++The quantity instruments use a different scale. Recall that $L^q_t$ is
++real bank funding and $L^{q,N}_t=P_tL^q_t$ is the corresponding nominal
++amount. Dividing by real or nominal GDP therefore gives the same share.
++The persistence coefficient $\rho_{cbl}$ carries the previous share into
++the current period, while $\epsilon_{CBL,t}$ is the new innovation in
++those same share units. Emergency liquidity follows
+ \begin{equation}
+ \widetilde L_t=\rho_{cbl}\widetilde L_{t-1}+\epsilon_{CBL,t},
+ \qquad
+@@ -1819,14 +1886,35 @@
+ +\epsilon_{QEB,t}.
+ \label{eq:bgs-qe-processes}
+ \end{align}
++The two purchase processes retain two lagged positions; their innovations
++are the newly arriving disturbances, not additional lagged states. The tildes
++refer to GDP-scaled central-bank positions in the measurement equations.
++Although the source calls these processes logarithmic, a position with zero
++steady value cannot have a log deviation. The linear purchase quantities
++used here are additive deviations. In particular, define
++\[
++ x_{k,t}=\frac{K_{cb,t}-K_{cb}}{K},\qquad
++ x_{b,t}=\frac{B_{cb,t}-B_{cb}}{B},
++\]
++where $K$ and $B$ are positive steady total stocks and $K_{cb}$ and $B_{cb}$
++are their central-bank components. These are changes from the steady
++position, not necessarily purchases during the current period. At zero
++steady central-bank holdings, they simply scale the current positions.
+ The observable scaling is
+ \begin{align}
+ \widetilde K_{cb,t}&=x_{k,t}QK/(4Y),\\
+ \widetilde B_{cb,t}&=x_{b,t}Q^bB/(4Y).
+ \label{eq:bgs-qe-observables}
+ \end{align}
+-The factor $4Y$ is a quarterly-to-annual GDP scaling convention. This is a
+-measurement convention, not a new arbitrage condition.
++The factor $4Y$ converts a quarterly output flow into annual GDP at the
++steady quarterly pace. For example, with a teaching position of 20 capital
++claims, a price $Q=1$ and quarterly output $Y=100$, the position is
++$20/(4\cdot100)=0.05$, or five percent of annual GDP. Its share of one
++quarter's output would instead be $0.20$. The factor four changes the
++reported unit, not the number of claims held or the bank's incentive
++constraint. Because the steady central-bank position is zero, first-order
++price and output movements multiply a zero position; this is why steady
++$Q$, $Q^b$ and $Y$ suffice in these local measurement equations.
+ 
+ \paragraph{Source-order map for C.39--C.43.}
+ BGS places the notional policy rule before liquidity and QE because the
+@@ -1850,10 +1938,24 @@
+ asset-market identities and the quantities held by banks, households, and the
+ central bank.
+ 
+-To see the log-linear policy row, take logs of
+-\eqref{eq:bgs-shadow-rule} around the steady state. With lower-case letters
+-denoting log deviations and the spread response normalized around
+-$R^k/R^d$, the notional rule has the form
++To see the log-linear policy row, return to the gross factors in
++\eqref{eq:bgs-shadow-rule}. The logarithm turns products into sums and
++exponents into coefficients. The output-gap and growth terms become
++\[
++ \log(Y_t/Y^*_t)=y_t-y^*_t,\qquad
++ \log(H_t/H_{t-1})=\Delta(y_t-y^*_t),
++\]
++where the second $\Delta$ now denotes a first difference of log gaps.
++For the spread, expand around deterministic positive returns $R^k$ and
++$R^d$. Writing $R^k_{t+1}=R^k\exp(r^k_{t+1})$ gives
++\[
++ \log\!\left(\frac{E_tR^k_{t+1}/R^d_t}{R^k/R^d}\right)
++ =\log E_t\exp(r^k_{t+1})-r^d_t
++ \simeq E_tr^k_{t+1}-r^d_t.
++\]
++The last step is first-order: it does not assert that a logarithm commutes
++with an expectation exactly. Using the source's $v_{r,t}$ now for the
++additive log disturbance $\upsilon_{r,t}$, the notional rule has the form
+ \begin{align}
+ r^s_t
+ ={}&\rho r^s_{t-1}
+@@ -1891,6 +1993,7 @@
+ exogenous liquidity path, while \eqref{eq:bgs-linear-incentive-foc} explains
+ how that path relaxes the intermediary constraint.
+ 
++\clearpage
+ \subsection{Fiscal Policy, Resource Use, And Asset Clearing: C.44--C.51}
+ % BGS-VISUAL-P175 (D185)
+ \BGSVisualPlacement{P175}
+@@ -1902,7 +2005,9 @@
+ central-bank holdings. These rows are easy to treat as background accounting,
+ but they are not optional.
+ 
+-Government spending is exogenous in levels:
++Here $G$ is steady government purchases and $g_t=\log(G_t/G)$ is their
++proportional disturbance; $\epsilon^g_t$ is its innovation. Government
++spending is exogenous in levels:
+ \begin{equation}
+ G_t=G\exp(g_t),
+ \label{eq:bgs-c44-government-spending-level}
+@@ -1919,7 +2024,10 @@
+ intertemporal account open: debt issued to finance spending must be paired with
+ a fiscal response rather than silently absorbed by the banking or QE block.
+ 
+-Taxes provide that response to inherited debt:
++Taxes enter the following rule as goods amounts. The reference $T$ is
++steady tax revenue, $B$ is steady public debt, and $\kappa_\tau$ measures
++the extra tax revenue per extra unit of inherited debt. Taxes provide that
++response to inherited debt:
+ \begin{equation}
+ T_t=T+\kappa_\tau(B_{t-1}-B).
+ \label{eq:bgs-c46-tax-rule-level}
+@@ -1930,6 +2038,10 @@
+ therefore not be silently reused as the long-bond price coefficient unless the
+ source/code notation has explicitly identified the two objects.
+ 
++Recall the dated asset return: acquire the claim at $t-1$, then receive
++its payoff and remaining value at $t$. Let $\xi$ be the current coupon
++or payoff per claim and $\kappa_b$ the continuation weight on its remaining
++value. Both are distinct from the tax-response coefficient $\kappa_\tau$.
+ The long-bond return is
+ \begin{equation}
+ R^b_t=\frac{\xi+\kappa_bQ^b_t}{Q^b_{t-1}}.
+@@ -1941,6 +2053,13 @@
+ duration structure. BGS uses a long-bond object because central-bank
+ purchases of longer-duration assets can affect bond returns and spreads.
+ 
++For an illustrative check, a previous price of one, coupon $0.02$,
++continuation weight $0.98$ and current price $1.01$ give a payoff
++$0.02+0.98(1.01)=1.0098$, hence a gross return of $1.0098$.
++Setting the continuation weight to zero removes the resale term and leaves
++a one-period payoff. This arithmetic explains the dates and units; it is
++not a calibration or a calculated QE response.
++
+ The government flow budget is
+ \begin{equation}
+ G_t+R^b_tQ^b_{t-1}B_{t-1}=Q^b_tB_t+T_t.
+@@ -1954,8 +2073,30 @@
+ =Q^b_tB_t+T+\kappa_\tau(B_{t-1}-B).
+ \label{eq:bgs-c48-tax-substituted}
+ \end{equation}
+-The coherent first-order fiscal row follows from this budget identity after
+-balanced-growth scaling. Printed C.78 contains a multiplication asterisk before
++The dated return can also be substituted before any approximation:
++\[
++ R^b_tQ^b_{t-1}B_{t-1}
++ =(\xi+\kappa_bQ^b_t)B_{t-1}.
++\]
++The acquisition price cancels from the payoff because it has already
++converted the rate of return into an amount due. Thus the government's
++current payment depends on inherited claims and their coupon and remaining
++value, not on a second multiplication by the old acquisition price.
++
++Now express inherited debt in current-period detrended goods units as
++$B/\gamma$. A first-order change of the budget and tax rule then gives
++\[
++ Q^bB(q^b_t+b_t)
++ =Gg_t+\frac{R^bQ^bB}{\gamma}
++       (r^b_t+q^b_{t-1}+b_{t-1})
++       -\kappa_\tau\frac{B}{\gamma}b_{t-1}.
++\]
++On the left, bond price and issued quantity both change current issuance
++revenue. On the right, spending changes the funding need; the three inherited
++payoff movements come from the product of return, acquisition price and
++quantity; higher taxes reduce the amount that must be financed. This is the
++coherent first-order fiscal row under the chapter's balanced-growth
++convention. Later C.78 writes the same accounting relation in source order. Printed C.78 contains a multiplication asterisk before
+ $Gg_t$; the level budget instead requires the additive term $+Gg_t$, with tax
+ feedback $-\kappa_\tau(B/\gamma)b_{t-1}$. It should not be interpreted
+ as a monetary-policy rule or a QE demand equation.
+@@ -1970,7 +2111,16 @@
+ services in production, but it also consumes goods through $a(U_t)K_{t-1}$.
+ Assume $a(U)=0$ at the steady reference. Then the differential of
+ $a(U_t)K_{t-1}$ contains $a'(U)UKu_t/\gamma$; the inherited-capital
+-movement is multiplied by zero. Linearizing gives the absorption row
++movement is multiplied by zero. In current-period detrended units the
++product rule is explicitly
++\[
++ d[a(U_t)K_{t-1}]
++ =a'(U)\frac{UK}{\gamma}u_t
++  +a(U)\frac{K}{\gamma}k_{t-1}
++ =a'(U)\frac{UK}{\gamma}u_t.
++\]
++Consequently $Yy_t=Cc_t+Ii_t+Gg_t+a'(U)UKu_t/\gamma$.
++Dividing every term by steady output $Y$ gives the absorption row
+ \begin{equation}
+ y_t=\frac{C}{Y}c_t+\frac{I}{Y}i_t+\frac{G}{Y}g_t
+ +\frac{a'(U)UK}{\gamma Y}u_t,
+@@ -1990,7 +2140,17 @@
+ B_t&=B_{b,t}+B_{h,t}+B_{cb,t}.
+ \label{eq:bgs-c50-c51-asset-clearing-source-order}
+ \end{align}
+-This is the level source of the purchase residuals
++Take the first-order change of the capital identity before solving for
++the central-bank position:
++\[
++ Kk_t=K_bk_{b,t}+K_hk_{h,t}+\Delta K_{cb,t},\qquad
++ \Delta K_{cb,t}=K_{cb,t}-K_{cb}.
++\]
++Dividing by $K$ and recalling $x_{k,t}=\Delta K_{cb,t}/K$ yields the
++capital purchase residual. The bond identity follows by the same operation.
++Here $\Delta K_{cb,t}$ denotes a deviation from steady holdings, not a
++time difference; the explicit definition keeps it separate from gap growth
++in the policy rule. This is the level source of the purchase residuals
+ \begin{align}
+ x_{k,t}&=k_t-\frac{K_b}{K}k_{b,t}-\frac{K_h}{K}k_{h,t},\\
+ x_{b,t}&=b_t-\frac{B_b}{B}b_{b,t}-\frac{B_h}{B}b_{h,t}.
+@@ -2027,6 +2187,7 @@
+ All later linear rows involving fiscal feedback, long-bond returns, QE
+ purchases, and entrant banker net worth depend on this accounting structure.
+ 
++\clearpage
+ \section{BGS Household And Direct Holdings}
+ 
+ \readerbox{\textbf{Inherited notation before the linear rows.} The preceding
+@@ -2104,6 +2265,7 @@
+ and central-bank purchases are less potent. When $\kappa$ is high, households
+ do not arbitrage away the bank balance-sheet channel as strongly.
+ 
++\clearpage
+ \section{BGS Linearized Nonfinancial Block: What It Inherits From SW}
+ % BGS-VISUAL-P176 (D186)
+ \BGSVisualPlacement{P176}

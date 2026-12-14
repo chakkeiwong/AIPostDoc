@@ -1,0 +1,265 @@
+--- v15/source/visual_master_catalog.tex
++++ v73/source/visual_master_catalog.tex
+@@ -346,8 +346,7 @@
+ % P024 / D029 / bond_yield_bridge
+ \expandafter\def\csname bgsvisual@P024\endcsname{%
+   \BGSVisualQuestion{how does a required-return wedge change a coupon bond's price and reported yield?}%
+-  \BGSVisualFlow{cash-flow payoff}{required return}{bond price}{reported yield}{The expected excess return determines the bond's price; its cash flows and price
+-then determine the reported yield.}%
++  \BGSVisualFlow{cash-flow payoff}{required return}{bond price}{reported yield}{Given the cash flows and a deterministic path of required returns, discounting determines the bond price. Its cash flows and price then determine the reported yield.}%
+ }
+ 
+ % P025 / D030 / three_sign_propagation
+@@ -539,7 +538,7 @@
+ 
+ % P056 / D063 / experiment_cards
+ \expandafter\def\csname bgsvisual@P056\endcsname{%
+-  \BGSVisualQuestion{Which of these four procedures answers the question at hand, and which ones answer different questions?}%
++  \BGSVisualQuestion{What does each historical computation establish about the economic result?}%
+   \BGSVisualCards{input object}{calculation}{diagnostic}{bounded conclusion}{Likelihood parity compares implementations, replay inspects stored output, posterior exploration varies parameters, and regime validation tests structural inequalities.}%
+ }
+ 
+@@ -842,37 +841,49 @@
+ % P106 / D115 / bank_value_recursion
+ \expandafter\def\csname bgsvisual@P106\endcsname{%
+   \BGSVisualQuestion{how do augmented discounting, the multiplier, asset shadow values, adjusted leverage, and marginal net-worth value follow from the choice?}%
+-  \BGSVisualCycle{portfolio today}{payoffs tomorrow}{bank net worth}{continuation value}{the five-line source solution is a chain, not five independent definitions.}%
++  \BGSVisualCycle{fund an extra asset}{earn its excess payoff}{value extra net worth}{price scarce capacity}{the compact bank solution connects the portfolio margin to the marginal value of net worth.}%
+ }
+ 
+ % P107 / D116 / bad_return_steps
+ \expandafter\def\csname bgsvisual@P107\endcsname{%
+   \BGSVisualQuestion{What changes first, and how does that change reach economic response?}%
+-  \BGSVisualFlow{level payoff}{net-worth return}{linear sign}{economic response}{a bad return propagates through scarce bank capacity.}%
++  \BGSVisualFlow{lower asset payoff}{lower bank net worth}{scarcer bank capacity}{higher required spread}{with inherited positions fixed, losses reduce net worth; the later spread response requires the binding-capacity conditions in the text.}%
+ }
+ 
+ % P108 / D117 / entrant_base
+ \expandafter\def\csname bgsvisual@P108\endcsname{%
+   \BGSVisualQuestion{how do individual banker balance sheets, survival, entrant transfers, and asset holdings become aggregate bank net worth?}%
+-  \BGSVisualCompare{bank-held asset base}{economy-wide base}{same holder swap}{different persistence}{turnover and the entrant asset base determine persistence.}%
++  \begin{center}
++  \begin{tikzpicture}[>=Latex]
++  \node[bgsflow,text width=3.0cm] (earnings)
++    {Surviving banks\\Retained earnings from inherited positions};
++  \node[right=3mm of earnings,font=\large] (plus) {$+$};
++  \node[bgsflow,text width=2.6cm,right=3mm of plus] (entry)
++    {Entering banks\\Household transfer $X$};
++  \node[bgsemphasis,text width=2.5cm,right=12mm of entry] (total)
++    {Aggregate bank net worth\\$N_t$};
++  \draw[bgsarrow] (entry)--(total);
++  \end{tikzpicture}
++  \end{center}
++  \BGSVisualAfter{Surviving banks retain their share of realized earnings; new banks add the transfer $X$. Their sum funds the sector's next portfolio.}%
+ }
+ 
+ % P109 / D118 / qe_balance_swap
+ \expandafter\def\csname bgsvisual@P109\endcsname{%
+   \BGSVisualQuestion{how does a central-bank purchase change private adjusted capacity through market clearing?}%
+-  \BGSVisualCompare{bank holds long asset}{central bank holds it}{total asset unchanged}{private capacity released}{purchases remove differently weighted assets from constrained banks while total supply still clears.}%
++  \BGSVisualCompare{Before the purchase}{bank holds long assets financed partly by deposits}{After the purchase}{central bank holds the purchased assets; selling bank retires deposits}{at fixed prices, the transfer leaves total asset supply and bank equity unchanged while reducing the selling bank\textquotesingle s weighted asset load.}%
+ }
+ 
+ % P110 / D119 / household_absorption
+ \expandafter\def\csname bgsvisual@P110\endcsname{%
+   \BGSVisualQuestion{when do households undo the bank-capacity effect of QE?}%
+-  \BGSVisualCompare{easy direct absorption}{costly direct absorption}{bank holdings}{spread response}{QE potency requires incomplete non-bank arbitrage as well as constrained banks.}%
++  \BGSVisualCompare{Households readily adjust}{lower spreads induce offsetting household sales}{Household adjustment is costly}{more of the initial bank-capacity relief remains}{QE potency requires incomplete non-bank arbitrage as well as constrained banks.}%
+ }
+ 
+ % P111 / D120 / bond_yield_bridge
+ \expandafter\def\csname bgsvisual@P111\endcsname{%
+   \BGSVisualQuestion{how do coupon payments, continuation value, price, one-period return, and yield to maturity differ?}%
+-  \BGSVisualFlow{cash-flow payoff}{required return}{bond price}{reported yield}{return and yield summarize the same cash-flow price in different ways.}%
++  \BGSVisualFlow{coupon stream}{pricing relation}{bond price today}{constant yield}{the yield summarizes today\textquotesingle s price of all coupons. A one-period holding return also depends on the next resale price.}%
+ }
+ 
+ % P112 / D121 / macro_closure
+@@ -884,19 +895,19 @@
+ % P113 / D122 / factor_payments
+ \expandafter\def\csname bgsvisual@P113\endcsname{%
+   \BGSVisualQuestion{how do capital services and labor produce the rental payoff priced by banks?}%
+-  \BGSVisualFlow{labor + capital services}{production}{factor payments}{marginal product}{the capital claim's payoff comes from productive services.}%
++  \BGSVisualFlow{labor + capital services}{production}{marginal product}{rental payoff}{the capital claim's payoff comes from productive services.}%
+ }
+ 
+ % P114 / D123 / capital_clock
+ \expandafter\def\csname bgsvisual@P114\endcsname{%
+-  \BGSVisualQuestion{how does q turn current investment into future installed capital?}%
++  \BGSVisualQuestion{how does $Q$ connect the value of capital to current investment?}%
+   \BGSVisualTimeline{investment at t}{installation}{capital at t+1}{services and payoff}{valuation affects installation before it affects productive services.}%
+ }
+ 
+ % P115 / D124 / price_vintages
+ \expandafter\def\csname bgsvisual@P115\endcsname{%
+   \BGSVisualQuestion{how do staggered reset prices aggregate into inflation?}%
+-  \BGSVisualTimeline{old price cohorts}{firms resetting now}{expected future resets}{aggregate inflation}{current marginal cost affects the aggregate price gradually.}%
++  \BGSVisualCompare{Resetters: fraction $1-\gamma$}{choose the common price $P^*_t$}{Nonresetters: fraction $\gamma$}{keep their own previous prices}{the price index combines both groups. Expected future costs affect the price chosen by today\textquotesingle s resetters.}%
+ }
+ 
+ % P116 / D125 / source_mapping
+@@ -968,7 +979,7 @@
+ % P127 / D137 / resource_allocation
+ \expandafter\def\csname bgsvisual@P127\endcsname{%
+   \BGSVisualQuestion{where can an extra unit of current output go, and which uses consume resources rather than produce them?}%
+-  \BGSVisualCards{consumption}{investment}{government use}{utilization and adjustment costs}{investment can crowd out current consumption unless current output or other absorption changes.}%
++  \BGSVisualCards{consumption}{investment and installation}{government use}{extra utilization costs}{investment can crowd out current consumption unless current output or other absorption changes.}%
+ }
+ 
+ % P128 / D138 / habit_timeline
+@@ -1177,8 +1188,8 @@
+ 
+ % P162 / D172 / household_composition
+ \expandafter\def\csname bgsvisual@P162\endcsname{%
+-  \BGSVisualQuestion{Why are two household types aggregated, and how does their composition enter utility and consumption?}%
+-  \BGSVisualFlow{two household types}{aggregation weights}{marginal utility}{asset pricing}{Aggregation weights determine which household margin prices assets.}%
++  \BGSVisualQuestion{Why do workers and bankers within a household share one consumption valuation?}%
++  \BGSVisualFlow{workers and bankers}{shared consumption}{marginal utility}{asset pricing}{Insurance within each household gives its members a common consumption stream despite their different occupations.}%
+ }
+ 
+ % P163 / D173 / budget_flow
+@@ -1471,14 +1482,20 @@
+ 
+ % P211 / D221 / evidence_map
+ \expandafter\def\csname bgsvisual@P211\endcsname{%
+-  \BGSVisualQuestion{What does the posterior diagnostic add beyond the already-tested numerical mechanics?}%
+-  \BGSVisualCards{mechanics}{same-surface comparison}{replay}{exact regime test}{The numerical checks are target-specific and do not form one promotion score.}%
++  \BGSVisualQuestion{Which question does each of the five numerical checks answer?}%
++  \begin{center}\begin{tikzpicture}[node distance=4mm]
++  \node[bgsflow,text width=1.9cm] (a) {mechanics};
++  \node[bgsflow,text width=1.9cm,right=of a] (b) {same-model\\likelihood};
++  \node[bgsflow,text width=1.9cm,right=of b] (c) {posterior\\exploration};
++  \node[bgsflow,text width=1.9cm,right=of c] (d) {author-output\\replay};
++  \node[bgsemphasis,text width=1.9cm,right=of d] (e) {exact regime\\test};
++  \end{tikzpicture}\end{center}
++  \BGSVisualAfter{Agreement of likelihoods, exploration of parameters, reproduction of saved output, and regime consistency require different evidence.}%
+ }
+ 
+ % P212 / D222 / evidence_map
+ \expandafter\def\csname bgsvisual@P212\endcsname{%
+-  \BGSVisualQuestion{Which target remains open after posterior, replay, and exactness checks are separated?}%
+-  \BGSVisualCards{mechanics}{same-surface comparison}{replay}{exact regime test}{Each calculation establishes one target-specific fact.}%
++  \noindent The five checks in the opening diagram are unpacked below: what is calculated, what that calculation supports, and which stronger inference still needs evidence.\par
+ }
+ 
+ % P213 / D224 / generated_truth
+@@ -1496,73 +1513,78 @@
+ % P215 / D227 / evidence_map
+ \expandafter\def\csname bgsvisual@P215\endcsname{%
+   \BGSVisualQuestion{What kind of reproduction does this published-object comparison actually support?}%
+-  \BGSVisualCards{mechanics}{same-surface comparison}{replay}{exact regime test}{Exact table matches, author-path replays, visual reproductions, and best-available reconstructions are distinct.}%
++  \BGSVisualCards{tables}{counterfactual paths}{impulse responses}{appendix variants}{Matching a summary table, replaying a saved path, and independently estimating a model require different calculations.}%
+ }
+ 
+ % P216 / D228 / evidence_map
+ \expandafter\def\csname bgsvisual@P216\endcsname{%
+-  \BGSVisualQuestion{Which published objects are exact table matches, author-path replays, visual recreations, best-available reconstructions, or still without same-object evidence?}%
+-  \BGSVisualCards{mechanics}{same-surface comparison}{replay}{exact regime test}{The dossier contains several kinds of reproduction.}%
++  \noindent The table identifies the calculation behind each published result. Its last column states what still requires an independent estimation, a regime-consistent path, or the corresponding appendix model.\par
+ }
+ 
+ % P217 / D234 / evidence_lineage
+ \expandafter\def\csname bgsvisual@P217\endcsname{%
+-  \BGSVisualQuestion{Which alternatives branch from declared model surface, and where do their consequences separate?}%
+-  \BGSVisualTree{declared candidate model}{calculation}{evidence}{permitted conclusion}{historical computations become interpretable only when attached to the exact model and target they evaluated.}%
++  \BGSVisualQuestion{Which parts of the economic explanation must a numerical comparison preserve?}%
++  \BGSVisualCards{bank constraint}{shock processes}{observations}{policy path}{Financing, propagation, measurement and the lower bound must refer to the same specified economy.}%
+ }
+ 
+ % P218 / D235 / evidence_lineage
+ \expandafter\def\csname bgsvisual@P218\endcsname{%
+-  \BGSVisualQuestion{which numerical result belongs to the early restricted, intermediate source-led, active-liquidity restricted, or full-BGS target?}%
+-  \BGSVisualTree{declared candidate model}{calculation}{evidence}{permitted conclusion}{Model identity must precede interpretation of every historical result.}%
++  \BGSVisualQuestion{Which historical model produced the reported calculation?}%
++  \BGSVisualCards{limited-B16}{source-led}{active-lambda}{full-54 target}{These specifications differ in equations and active parameters; a numerical result stays attached to the model that produced it.}%
+ }
+ 
+ % P219 / D236 / posterior_ridge
+ \expandafter\def\csname bgsvisual@P219\endcsname{%
+-  \BGSVisualQuestion{which parameter combinations share the work of fitting the data and how does that change across synthetic and actual samples?}%
+-  \BGSVisualPosterior{mechanism parameter}{shock scale}{same likelihood ridge}{candidate that generated it}{Similar fit can be achieved by economically different allocations.}%
++  \BGSVisualQuestion{How can banker survival and shock size share the explanation of the data?}%
++  \BGSVisualPosterior{banker survival}{shock scales}{similar objective}{inspected local region}{A schematic ridge shows weak local discrimination; its shape is not a fitted contour or a proof of global non-identification.}%
+ }
+ 
+ % P220 / D237 / regime_margin
+ \expandafter\def\csname bgsvisual@P220\endcsname{%
+-  \BGSVisualQuestion{which alternative explanations for the failed exactness test have been removed?}%
+-  \BGSVisualTimeline{official mask failure}{wider search}{matched inputs}{prefix then full-path divergence}{The remaining failure is a full-path exactness problem, not an unmapped input or missing tool.}%
++  \BGSVisualQuestion{What remains after the tested inputs and timing have been matched?}%
++  \BGSVisualTimeline{local mask failure}{wider spell search}{matched inputs}{prefix agreement; full-path divergence}{The tests concern local reconstructed paths. The stored author-output path requires its own equilibrium test.}%
+ }
+ 
+ % P221 / D239 / scientific_statement_cards
+ \expandafter\def\csname bgsvisual@P221\endcsname{%
+-  \BGSVisualQuestion{How do the six statements differ by target and evidence?}%
+-  \BGSVisualCards{target}{computed object}{evidence}{conclusion}{None of the statements can substitute for another.}%
++  \noindent The six questions in the opening diagram distinguish a successful numerical operation from the economic result it is intended to establish.\par
+ }
+ 
+ % P222 / D240 / experiment_cards
+ \expandafter\def\csname bgsvisual@P222\endcsname{%
+-  \BGSVisualQuestion{Which result changes the committee's claim boundary, and why?}%
+-  \BGSVisualCards{input object}{calculation}{diagnostic}{bounded conclusion}{Mechanics, posterior, replay, exactness, and replication results must remain attached to their targets.}%
++  \BGSVisualQuestion{What does each numerical calculation establish about the model?}%
++  \begin{center}\begin{tikzpicture}[node distance=4mm]
++  \node[bgsflow,text width=3.1cm] (a) {finite execution};
++  \node[bgsflow,text width=3.1cm,right=of a] (b) {matched likelihoods};
++  \node[bgsflow,text width=3.1cm,right=of b] (c) {posterior exploration};
++  \node[bgsflow,text width=3.1cm,below=of a] (d) {author-output replay};
++  \node[bgsflow,text width=3.1cm,right=of d] (e) {regime consistency};
++  \node[bgsemphasis,text width=3.1cm,right=of e] (f) {independent replication};
++  \end{tikzpicture}\end{center}
++  \BGSVisualAfter{Each calculation answers one of these six questions for its recorded model and inputs.}%
+ }
+ 
+ % P223 / D241 / experiment_cards
+ \expandafter\def\csname bgsvisual@P223\endcsname{%
+-  \BGSVisualQuestion{What evidence is still needed before the remaining reconstruction can be promoted?}%
+-  \BGSVisualCards{input object}{calculation}{diagnostic}{bounded conclusion}{Each question has a distinct input and conclusion.}%
++  \noindent The following list states both the positive historical result and the stronger comparison that remains unresolved.\par
+ }
+ 
+ % P224 / D243 / mcmc_landscape
+ \expandafter\def\csname bgsvisual@P224\endcsname{%
+   \BGSVisualQuestion{Why do finite chains and plausible acceptance not establish posterior convergence?}%
+-  \BGSVisualPosterior{local mode}{short chain}{posterior ridge}{unexplored mass}{Mechanics evidence shows execution and movement, not exploration of the target distribution.}%
++  \BGSVisualPosterior{starting region}{short chain}{posterior ridge}{unexplored mass}{This schematic contrasts local movement with exploration of the distribution; it is not an estimated posterior contour.}%
+ }
+ 
+ % P225 / D244 / restricted_surface
+ \expandafter\def\csname bgsvisual@P225\endcsname{%
+-  \BGSVisualQuestion{Which economic parameter families are interpretable on the limited surface and which full-BGS mechanisms remain outside it?}%
+-  \BGSVisualLayer{household and rigidity}{policy}{finance and liquidity}{QE/OBC and shocks}{The posterior is interpretable for a named restricted economy only.}%
++  \BGSVisualQuestion{What do the stored B16 medians mean in the household, pricing, policy and bank equations?}%
++  \BGSVisualCards{household behavior}{price adjustment}{policy feedback}{bank financing}{Interpret each coefficient in its own equation before asking whether the stored draws reliably estimate it.}%
+ }
+ 
+ % P226 / D245 / generated_truth
+ \expandafter\def\csname bgsvisual@P226\endcsname{%
+-  \BGSVisualQuestion{How did the synthetic program evolve from different likelihood objects through corrected covariance, shock naming, amplitude, and held-out tests?}%
+-  \BGSVisualTree{generator and truth}{covariance repair}{shock name and scale}{held-out inference}{Successive repairs changed the experimental object; results cannot be pooled as one recovery test.}%
++  \BGSVisualQuestion{What must agree before generated data can test parameter recovery?}%
++  \BGSVisualTree{specified model}{generated shocks}{recorded observations}{evaluated likelihood}{Check shock names and scales, measurement covariance and the declared generating vector before interpreting recovery.}%
+ }
+ 
+ % P227 / D247 / regime_margin
+@@ -1598,7 +1620,7 @@
+ % P232 / D253 / appendix_cards
+ \expandafter\def\csname bgsvisual@P232\endcsname{%
+   \BGSVisualQuestion{Why does this appendix have a different same-object boundary from the other appendices?}%
+-  \BGSVisualCards{Appendix I: QE rule}{Appendix J: sample}{Appendix K: posterior}{Appendix L: economy}{Appendix triage is model-specific, not a single availability status.}%
++  \BGSVisualCards{Appendix I: QE rule}{Appendix J: pre-crisis}{Appendix K: extended sample}{Appendix L: borrowers}{Appendix triage is model-specific, not a single availability status.}%
+ }
+ 
+ % P233 / D254 / regime_margin
+@@ -1639,8 +1661,7 @@
+ 
+ % P239 / D263 / question_evidence
+ \expandafter\def\csname bgsvisual@P239\endcsname{%
+-  \BGSVisualQuestion{which research questions have direct evidence and which remain open?}%
+-  \BGSVisualLayer{scientific question}{matching object}{available evidence}{open remainder}{Answerability depends on a matching object.}%
++  \noindent The historical names below distinguish model changes from new calculations on an unchanged model.\par
+ }
+ 
+ % P240 / D264 / belief_updates

@@ -1,0 +1,331 @@
+{
+  "schema_version": "bgs_branch_test_results.v1",
+  "created_at": "2026-05-15T20:29:29+08:00",
+  "iteration": 3,
+  "policy": "Diagnostic branches are test instruments, not corrected models. Review debt does not block exploration but blocks public correction/implementation claims.",
+  "scope": {
+    "writes_only_under": "/tmp/dynaremcp_bgs_real_test",
+    "repo_modified": false,
+    "external_downloads": false,
+    "external_code_execution": false,
+    "pydsge_run": false,
+    "dynare_run": false,
+    "tfp_run": false
+  },
+  "new_evidence": [
+    {
+      "problem_id": "bgs-problem-0006",
+      "evidence": "Primitive derivation from Lambda_t/Lambda_{t-1} * R^d_t = 1 gives a negative lagged rd term under standard log deviations.",
+      "interpretation": "YAML-minus C.75 is the dominant derived sign world.",
+      "claim_limit": "Does not prove paper typo, code correctness, full banking closure, Dynare readiness, or TFP readiness."
+    },
+    {
+      "problem_id": "bgs-problem-0006",
+      "evidence": "Paper-plus sign differs from primitive-derived expression by 2*OM*rd.",
+      "interpretation": "Paper-plus branch is demoted to review debt pending visual/notation review.",
+      "claim_limit": "Cannot be discarded entirely until the exact printed sign and notation are reviewed."
+    }
+  ],
+  "branches": [
+    {
+      "branch_id": "bgs-branch-iter03-a",
+      "iteration": 3,
+      "status": "diagnostic_branch_dominant_for_c75_c77_primitives",
+      "salvage_hypothesis": "Use primitive/YAML-minus C.75 and paper-bank-held C.77 as the dominant banking sub-block candidate.",
+      "assumption_nodes": [
+        "assump-c75-001",
+        "assump-c76-004",
+        "assump-c77-001"
+      ],
+      "assumptions": [
+        "Diagnostic branch only.",
+        "C.75 uses the negative lagged rd sign derived from the SDF-return identity.",
+        "C.76 uses page-image theta/gamma.",
+        "C.77 uses bank-held kb/bb asset deviations.",
+        "C.72/C.73 include witness-preserving betabar*OM multiplier; placeholder betabar=1.0 is diagnostic only."
+      ],
+      "included_equations": [
+        "C.69-C.77 banking diagnostic sub-block"
+      ],
+      "excluded_equations": [
+        "full household/firms/policy/shock system",
+        "OBC runtime",
+        "data semantics",
+        "TFP likelihood"
+      ],
+      "closures": [
+        "No full model closure added. Placeholder parameters only support source diagnostics."
+      ],
+      "diagnostic_artifacts": [
+        {
+          "kind": "diagnostic_candidate_mod",
+          "path": "05_dynare_model/branches/bgs-branch-iter03-a/diagnostic_candidate_mod.mod",
+          "status": "generated_diagnostic_only"
+        },
+        {
+          "kind": "branch_report",
+          "path": "05_dynare_model/branches/bgs-branch-iter03-a/branch_report.md",
+          "status": "written"
+        }
+      ],
+      "problem_choices": [
+        {
+          "problem_id": "bgs-problem-0006",
+          "chosen_world": "dominant_primitive_sdf_yaml_minus_sign_world",
+          "rationale": "Primitive derivation gives negative rd term; YAML line 64 matches."
+        },
+        {
+          "problem_id": "bgs-problem-0002",
+          "chosen_world": "visual_page_c76_theta_over_gamma_yaml_line_66_subblock",
+          "rationale": "Prior rendered page and residual tests support C.76 old-banker sub-block."
+        },
+        {
+          "problem_id": "bgs-problem-0008",
+          "chosen_world": "dominant_paper_bank_held_entry_world",
+          "rationale": "C.77 primitive and market-clearing tests favor bank-held assets."
+        }
+      ],
+      "tests": [
+        {
+          "id": "B6-T1",
+          "type": "primitive_derivation",
+          "result": "pass",
+          "evidence": "C.75 negative rd term follows from log-linearizing Lambda_t/Lambda_{t-1} * R^d_t = 1."
+        },
+        {
+          "id": "B6-T2",
+          "type": "dynaremcp_source_parse",
+          "result": "pass",
+          "evidence": "analyze-model-source and extract-symbol-table returned ok."
+        },
+        {
+          "id": "B6-T3",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "Forward-looking variables omeg, rb, rk; states bb, cbl, kb, n, q, qb, rd."
+        },
+        {
+          "id": "B6-T4",
+          "type": "bounded_residual_smoke",
+          "result": "pass_diagnostic_only",
+          "evidence": "evaluate-residuals at explicit zero placeholders returned max_abs_residual 0.0."
+        },
+        {
+          "id": "bgs-branch-iter03-a-AUDIT-C72-C73-001",
+          "type": "witness_fidelity_audit",
+          "result": "fixed_and_rerun_ok",
+          "evidence": "C.72/C.73 now include betabar*OM matching paper/YAML witnesses; source/timing/residual diagnostics reran successfully."
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 5,
+        "witness_consistency": 5,
+        "diagnostic_success": 3,
+        "closure_without_invention": 1,
+        "economic_plausibility": 5,
+        "minimal_assumptions": 4,
+        "tfp_portability": 1
+      },
+      "loop_back_actions": [
+        "Use as dominant banking diagnostic branch in the next reconstruction iteration.",
+        "Do not promote to full model."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter03-b",
+      "iteration": 3,
+      "status": "diagnostic_branch_survived_as_yaml_shortcut_world",
+      "salvage_hypothesis": "Use primitive/YAML-minus C.75 while preserving YAML aggregate C.77 as a special-case or shortcut branch.",
+      "assumption_nodes": [
+        "assump-c75-001",
+        "assump-c76-004",
+        "assump-c77-002"
+      ],
+      "assumptions": [
+        "Diagnostic branch only.",
+        "C.75 uses primitive/YAML-minus sign.",
+        "C.77 uses YAML aggregate k/b literally.",
+        "C.72/C.73 include witness-preserving betabar*OM multiplier; placeholder betabar=1.0 is diagnostic only."
+      ],
+      "included_equations": [
+        "C.69-C.77 banking diagnostic sub-block with YAML aggregate C.77"
+      ],
+      "excluded_equations": [
+        "full model closure",
+        "OBC runtime",
+        "data semantics",
+        "TFP likelihood"
+      ],
+      "closures": [
+        "No full model closure added."
+      ],
+      "diagnostic_artifacts": [
+        {
+          "kind": "diagnostic_candidate_mod",
+          "path": "05_dynare_model/branches/bgs-branch-iter03-b/diagnostic_candidate_mod.mod",
+          "status": "generated_diagnostic_only"
+        },
+        {
+          "kind": "branch_report",
+          "path": "05_dynare_model/branches/bgs-branch-iter03-b/branch_report.md",
+          "status": "written"
+        }
+      ],
+      "problem_choices": [
+        {
+          "problem_id": "bgs-problem-0006",
+          "chosen_world": "dominant_primitive_sdf_yaml_minus_sign_world",
+          "rationale": "Primitive derivation gives negative rd term."
+        },
+        {
+          "problem_id": "bgs-problem-0008",
+          "chosen_world": "yaml_implementation_shortcut_candidate",
+          "rationale": "YAML line 68 uses aggregate k/b but market-clearing tests restrict generic validity."
+        }
+      ],
+      "tests": [
+        {
+          "id": "B7-T1",
+          "type": "dynaremcp_source_parse",
+          "result": "pass",
+          "evidence": "analyze-model-source and extract-symbol-table returned ok with k/b declared."
+        },
+        {
+          "id": "B7-T2",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "State footprint includes additional k and b variables."
+        },
+        {
+          "id": "B7-T3",
+          "type": "bounded_residual_smoke",
+          "result": "pass_diagnostic_only",
+          "evidence": "evaluate-residuals at explicit zero placeholders returned max_abs_residual 0.0."
+        },
+        {
+          "id": "bgs-branch-iter03-b-AUDIT-C72-C73-001",
+          "type": "witness_fidelity_audit",
+          "result": "fixed_and_rerun_ok",
+          "evidence": "C.72/C.73 now include betabar*OM matching paper/YAML witnesses; source/timing/residual diagnostics reran successfully."
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 3,
+        "witness_consistency": 5,
+        "diagnostic_success": 3,
+        "closure_without_invention": 1,
+        "economic_plausibility": 2,
+        "minimal_assumptions": 2,
+        "tfp_portability": 1
+      },
+      "loop_back_actions": [
+        "Keep as YAML shortcut branch requiring source/runtime explanation."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter03-c",
+      "iteration": 3,
+      "status": "diagnostic_branch_survived_as_review_debt_only",
+      "salvage_hypothesis": "Preserve the paper-extracted C.75 plus sign as a review-debt branch.",
+      "assumption_nodes": [
+        "assump-c75-002",
+        "assump-c76-004",
+        "assump-c77-001"
+      ],
+      "assumptions": [
+        "Diagnostic branch only.",
+        "C.75 uses paper-extracted plus sign.",
+        "C.77 uses bank-held kb/bb.",
+        "C.72/C.73 include witness-preserving betabar*OM multiplier; placeholder betabar=1.0 is diagnostic only."
+      ],
+      "included_equations": [
+        "C.69-C.77 banking diagnostic sub-block with paper-plus C.75"
+      ],
+      "excluded_equations": [
+        "full model closure",
+        "OBC runtime",
+        "data semantics",
+        "TFP likelihood"
+      ],
+      "closures": [
+        "No full model closure added."
+      ],
+      "diagnostic_artifacts": [
+        {
+          "kind": "diagnostic_candidate_mod",
+          "path": "05_dynare_model/branches/bgs-branch-iter03-c/diagnostic_candidate_mod.mod",
+          "status": "generated_diagnostic_only"
+        },
+        {
+          "kind": "branch_report",
+          "path": "05_dynare_model/branches/bgs-branch-iter03-c/branch_report.md",
+          "status": "written"
+        }
+      ],
+      "problem_choices": [
+        {
+          "problem_id": "bgs-problem-0006",
+          "chosen_world": "paper_extracted_plus_sign_review_debt_world",
+          "rationale": "Preserve paper/extraction witness until visual/notation review."
+        }
+      ],
+      "tests": [
+        {
+          "id": "B8-T1",
+          "type": "symbolic_residual",
+          "result": "fails_against_primitive_by_2_OM_rd",
+          "evidence": "Paper-plus expression minus primitive-derived expression equals 2*OM*rd."
+        },
+        {
+          "id": "B8-T2",
+          "type": "dynaremcp_source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "Source diagnostics parse but do not resolve sign correctness."
+        },
+        {
+          "id": "B8-T3",
+          "type": "bounded_residual_smoke",
+          "result": "pass_diagnostic_only",
+          "evidence": "Zero-placeholder residuals are zero because the branch is internally arithmetic at zero."
+        },
+        {
+          "id": "bgs-branch-iter03-c-AUDIT-C72-C73-001",
+          "type": "witness_fidelity_audit",
+          "result": "fixed_and_rerun_ok",
+          "evidence": "C.72/C.73 now include betabar*OM matching paper/YAML witnesses; source/timing/residual diagnostics reran successfully."
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 2,
+        "witness_consistency": 3,
+        "diagnostic_success": 3,
+        "closure_without_invention": 1,
+        "economic_plausibility": 2,
+        "minimal_assumptions": 2,
+        "tfp_portability": 1
+      },
+      "loop_back_actions": [
+        "Do not use as dominant branch unless visual/notation review overturns primitive derivation.",
+        "Keep as ResearchAssistant crop-review regression case."
+      ]
+    }
+  ],
+  "summary": {
+    "branches_considered": 3,
+    "branches_survived": 3,
+    "branches_pruned": 0,
+    "branches_blocked": 0,
+    "diagnostic_mods_generated": 3,
+    "dominant_branch": "bgs-branch-iter03-a",
+    "iteration_decision": "loop_back_to_phase4_full_banking_block_reconstruction_with_c75_dominant_yaml_minus"
+  },
+  "audit_corrections": [
+    {
+      "timestamp": "2026-05-15T20:29:29+08:00",
+      "issue": "Iteration-3 diagnostic branch files originally omitted the paper/YAML betabar*OM multiplier in C.72/C.73.",
+      "fix": "Added betabar parameter, set placeholder betabar=1.0, and changed C.72/C.73 to betabar*OM*((...)).",
+      "verification": "Reran analyze-model-source, inspect-timing, and evaluate-residuals on iter03-a/b/c; all returned status ok at diagnostic_only support level.",
+      "claim_limit": "This fixes diagnostic witness fidelity only; it does not prove model closure or implementation readiness."
+    }
+  ]
+}

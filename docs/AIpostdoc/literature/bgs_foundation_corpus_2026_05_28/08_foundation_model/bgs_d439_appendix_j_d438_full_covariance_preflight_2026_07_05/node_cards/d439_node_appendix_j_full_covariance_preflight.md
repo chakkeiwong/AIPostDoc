@@ -1,0 +1,15 @@
+# D439 Node: Appendix J Full-Covariance Preflight
+
+Node type: `full_covariance_preflight`
+
+Verdict: `appendix_j_d438_full_covariance_blocked`
+
+Evidence:
+
+- summary: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_d438_full_covariance_preflight_2026_07_05/run/d439_appendix_j_endpoint_summary.tsv`
+- full Hessian: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_d438_full_covariance_preflight_2026_07_05/run/d439_appendix_j_full_hessian.tsv`
+- full proposal cloud: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_d438_full_covariance_preflight_2026_07_05/run/d439_appendix_j_full_svd_proposal_cloud.tsv`
+- route matrix: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_d438_full_covariance_preflight_2026_07_05/run/d439_appendix_j_route_matrix.tsv`
+- result JSON: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d439_appendix_j_d438_full_covariance_preflight_2026_07_05/run/d439_appendix_j_full_covariance_preflight_result.json`
+
+Boundary: no posterior/MCMC/table/figure replication claim.

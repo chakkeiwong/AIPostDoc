@@ -1,0 +1,250 @@
+\part{What the classical literature had already learned}
+
+The household's Euler equation left us with an unknown policy inside a
+conditional expectation. The classical literature did not attack this one
+problem in a single way. It successively changed the object being approximated,
+the domain on which equations were enforced, the numerical treatment of
+expectations, and the algebra performed before approximation. Reading the
+methods in that order makes their cumulative contribution clearer than a list
+of algorithms.
+
+\section{Parameterized expectations: approximate the forecast the decision needs}
+
+The first temptation is to approximate the policy $g$ in
+\eqref{eq:survey-euler} directly. Den Haan and Marcet's parameterized-
+expectations method instead asks which unknown forecast makes today's decision
+possible \citep{denhaan1990pea}. Define
+\begin{equation}
+  H(w,y)
+  \equiv
+  \E\!\left[u'\!\left(g(w',y')\right)\mid w,y\right].       \label{eq:pea-target}
+\end{equation}
+Given an approximation $H_\alpha$, the current Euler equation can often be
+inverted to obtain consumption:
+\begin{equation}
+  g_\alpha(w,y)
+  = (u')^{-1}\!\left(\beta R H_\alpha(w,y)\right),           \label{eq:pea-policy}
+\end{equation}
+subject to feasibility and any regime condition. The resulting policy generates
+a simulated path. Along that path, realized future marginal utility provides a
+noisy observation of the conditional expectation in \eqref{eq:pea-target}.
+Regressing those realizations on the current state updates $\alpha$. The
+procedure repeats until the expectation function used to generate the path
+agrees with the expectation estimated from the path.
+
+This is more than a regression trick. It identifies a low-dimensional economic
+object that may be smoother than the policy or value function. It also begins a
+lasting simulation tradition: solve accurately where the economy spends time,
+instead of covering a large rectangle uniformly.
+
+The same feature creates its main dangers. The functional form is chosen by the
+researcher; the state path depends on the current approximation; the regression
+may be ill-conditioned; and realized future quantities contain integration
+noise. The original 1990 paper discusses choosing the complexity of the
+expectation function, but its full text was not publicly accessible in this
+campaign. Detailed algorithmic statements here are therefore anchored in the
+stable record and in the technically inspected later implementations
+\citep{judd2011stable,valaitis2023projection}.
+
+\subsection{Neural networks entered this tradition before 2021}
+
+It would be historically wrong to say that Maliar, Maliar, and Winant first
+introduced neural networks into dynamic economic solution. Duffy and McNelis
+used a neural network within a parameterized-expectations algorithm for the
+stochastic growth model and compared optimization strategies two decades
+earlier \citep{duffy2001neuralpea}. The full article was not openly available
+in the present campaign, so it is a historical boundary rather than a source of
+detailed performance claims. Its existence nevertheless disciplines the
+novelty statement: the 2021 contribution must be located in the general
+residual-learning and AiO construction, not in neural function approximation by
+itself.
+
+\begin{takeaway}
+Parameterized expectations contributed an economic choice of approximation
+target and a simulation-based fixed point. Neural networks can replace its
+regression family, but doing so does not remove integration noise, endogenous
+state coverage, or the need for an independent convergence test.
+\end{takeaway}
+
+\section{Projection: make the residual and domain explicit}
+
+Parameterized expectations chooses a forecast that makes today's decision
+easy, but the simulated path then determines where that forecast is fitted.
+Projection asks the next question: what changes if the researcher declares the
+residual, approximation space, and solution domain before solving?
+
+Projection starts from a functional equation
+\begin{equation}
+  \mathcal H(g)(s)=0                                             \label{eq:projection-operator}
+\end{equation}
+and a finite approximation
+\begin{equation}
+  g_K(s;a)=\sum_{k=1}^{K}a_k\phi_k(s).                           \label{eq:projection-basis}
+\end{equation}
+Substitution produces a residual
+$R(s;a)=\mathcal H(g_K)(s)$. Collocation selects coefficients so that
+$R(s_j;a)=0$ at chosen nodes. Galerkin and least-squares projection instead
+make weighted residual moments small. Judd's foundational treatment made this
+framework central to aggregate growth models \citep{judd1992projection}.
+
+Projection exposes what a neural loss can conceal. The basis, domain, nodes,
+integration rule, and residual norm are declared. Approximation can be refined
+systematically. But a tensor grid with $m$ nodes in each of $d$ state
+dimensions has $m^d$ points. The framework is transparent precisely where it is
+expensive.
+
+The full Judd (1992) article was subscriber-only in the checked indexes. This
+survey therefore uses it as the historical source of the projection framework
+and relies on the inspected Smolyak implementation below for detailed claims
+about sparse construction, domains, iteration, and numerical evidence.
+
+\section{Simulation, stable regression, and accurate integration}
+
+An explicit projection domain is transparent but becomes expensive as its
+dimension grows. Simulation removes the full grid, yet it introduces a new
+dependence between the current policy, the states observed, and the regression
+used to update that policy. Judd, Maliar, and Maliar study that dependence
+rather than treating simulation as a costless substitute for a grid.
+
+Judd, Maliar, and Maliar (2011) ask how far a projection-like procedure can be
+taken without a prespecified grid \citep{judd2011stable}. Their generalized
+stochastic simulation algorithms repeatedly:
+
+\begin{enumerate}
+  \item simulate states with the current decision rule;
+  \item evaluate the model's Euler implications at those states;
+  \item fit updated approximation coefficients using numerically stable
+        regression; and
+  \item damp or otherwise stabilize the coefficient update before resimulating.
+\end{enumerate}
+
+The paper's central lesson is modular. A failure attributed to ``the
+approximation'' may actually be caused by an ill-conditioned regression or an
+inaccurate expectation. High-order monomials can be nearly collinear on a
+compact simulated cloud. Least-squares methods based on normal equations can
+magnify that conditioning problem. The paper studies more stable fitting and
+regularization procedures rather than assuming that a richer polynomial is
+automatically better.
+
+Integration receives equally careful attention. Suppose an Euler implication
+requires $E[h(s,\varepsilon')\mid s]$. One Monte Carlo draw is unbiased for the
+conditional mean, but has high variance. When the resulting noisy targets are
+used repeatedly in fitting and evaluation, that variance can dominate the
+reported policy error. The paper finds that more accurate deterministic
+integration can materially reduce fresh Euler errors in its growth-model
+experiments. This finding directly anticipates the motivation for AiO, but it
+does not imply that deterministic quadrature remains cheap when the shock
+dimension is large.
+
+Accuracy is evaluated on fresh simulated states using unit-free Euler errors,
+not by reprinting the regression objective. That separation between fitting and
+testing is one of the most important classical standards inherited by the
+neural literature.
+
+\begin{boundary}
+The 2011 evidence does not compare a polynomial simulation algorithm with a
+2021 neural AiO solver on the same model and compute budget. It establishes
+that regression stability and integration accuracy can dominate solution error,
+and that fresh Euler evaluation is essential. Those are component findings,
+not a cross-paper ranking.
+\end{boundary}
+
+\section{Sparse grids, anisotropy, and an adaptive domain}
+
+Simulation concentrates on relevant states, but it offers no explicit
+enclosure on which approximation error can be inspected. Sparse-grid work
+therefore combines the two ideas: use simulation to learn the geometry of the
+state cloud, then solve on a declared sparse domain around it.
+
+Judd, Maliar, Maliar, and Valero (2014) retain an explicit projection domain
+while attacking the tensor grid \citep{judd2014smolyak}. Smolyak interpolation
+combines lower-dimensional tensor products so that the number of nodes grows
+far more slowly than $m^d$. Their implementation adds three refinements.
+
+First, it removes repeated basis evaluations from the conventional Smolyak
+formula. This matters because interpolation is called at every node, shock, and
+iteration. Second, an anisotropic construction gives different approximation
+levels to different dimensions. A household's own asset may matter more than
+another household's asset; equal grid refinement wastes that structure. Third,
+the domain is fitted to simulated data. A principal-component rotation places
+a compact parallelotope around the high-probability state cloud before mapping
+it to the standard Smolyak cube.
+
+The adaptive domain reveals an important distinction from pure simulation
+methods. Simulation identifies the relevant region, but projection then solves
+on an explicit enclosure of that region with accurate integration. The
+procedure typically solves, simulates, rebuilds the domain, and solves again.
+It is therefore possible to inspect the boundary and refine the grid rather
+than train only on the states already visited.
+
+In the paper's representative-agent and multi-country growth experiments,
+anisotropy and domain adaptation reduce maximum unit-free Euler errors by
+factors of roughly five to ten in the simpler cases and by more in selected
+higher-dimensional comparisons. A ten-country, twenty-state example is
+reported at about 45 minutes at the lower approximation level, while a much
+more accurate level is correspondingly expensive. These numbers demonstrate
+the tradeoff inside that implementation; they are not directly comparable with
+neural papers using other models and hardware.
+
+The apparent cure also has a limit. A domain learned from the current policy's
+path can omit rare states or a constraint surface that the current policy
+avoids. The explicit enclosure makes that omission visible, but does not make
+it impossible. This is why later adaptive neural sampling should be understood
+as an extension of a classical domain question, not as an invention without a
+past.
+
+\section{Value functions and endogenous grids: different ways to remove a bottleneck}
+
+The preceding methods mostly changed representation, sampling, regression, or
+integration. A different route is to change the economic equation or eliminate
+a numerical inversion before selecting any approximating family.
+
+The Bellman equation for the running household is
+\begin{equation}
+ V(w,y)=\max_{0\le c\le w}
+ \left\{u(c)+\beta\E[V(R(w-c)+e^y,y')\mid y]\right\}.        \label{eq:classical-bellman}
+\end{equation}
+Value-function iteration approximates $V$, solves the maximization at each
+state, and applies the Bellman operator repeatedly. Its contraction properties
+are attractive, but repeated maximization and interpolation can be expensive.
+Policy iteration and time iteration instead update decisions or first-order
+conditions. Carroll's endogenous-grid method removes a root-finding step in a
+class of consumption-saving models by choosing next-period assets as nodes and
+recovering current states from the Euler equation \citep{carroll2006egm}.
+
+These methods matter to the neural survey for two reasons. First, the object
+being approximated changes the numerical problem. A value method gains a
+global optimality structure but may need expensive maximization; an Euler
+method is direct but must handle corners; a parameterized-expectations method
+learns a forecast; a residual network may learn several objects at once.
+Second, economic algebra can eliminate numerical work before a universal
+approximator is introduced. A neural solver that ignores an available exact
+transformation can spend capacity rediscovering it.
+
+\section{What was known before the Maliar paper}
+
+By 2021, the literature had already established six ideas:
+
+\begin{enumerate}
+  \item the approximated object should be chosen economically, not mechanically;
+  \item residual projection provides a common language for function solutions;
+  \item simulation can focus computation on relevant states but makes coverage
+        depend on the current policy;
+  \item integration and numerical conditioning can dominate approximation error;
+  \item sparse, anisotropic, and adaptive domains can exploit structure; and
+  \item neural networks had already appeared inside parameterized-expectations
+        algorithms.
+\end{enumerate}
+
+What remained difficult was combining flexible approximation, cheap
+high-dimensional integration, constraints, and large state vectors in a single
+trainable formulation. The Maliar paper enters at that unresolved junction.
+Its contribution should be judged by which of these bottlenecks it removes and
+which it merely inherits in a new form.
+
+Before turning to Maliar et al., however, one additional tradition deserves a
+full treatment. Perturbation makes almost the opposite bargain from a generic
+neural network: it extracts a coherent local policy directly from derivatives
+of the equilibrium equations. Understanding both the information in that
+local policy and the limits of its domain will later prevent us from calling a
+neural correction ``global'' merely because its function class is flexible.

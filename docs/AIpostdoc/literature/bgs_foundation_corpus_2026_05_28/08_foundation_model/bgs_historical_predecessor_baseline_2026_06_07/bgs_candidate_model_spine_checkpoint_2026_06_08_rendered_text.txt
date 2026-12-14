@@ -1,0 +1,182 @@
+BGS Candidate Model Spine Checkpoint
+AI Postdoc Reconstruction Lane
+
+2026-06-08
+
+Checkpoint Verdict
+Verdict:
+
+CHECKPOINT_NOT_READY_FOR_MODEL_FILE.
+
+This checkpoint is a PI-readable diagnostic. It is not a thesis chapter, not a nal PDF, not a
+corrected BGS model, and not evidence that a Dynare or pydsge model runs.
+The current candidate spine is now clearer than the previous status memo. It combines:
+ the SW2007/Pfeifer macro backbone;
+ the GK2011/GK2013 bank and QE mechanism;
+ the BGS liquidity, QE observable, shock, and OBC target deltas.
+
+The spine selects the source-favored branch for SW equation (8) and for BGS/YAML line 68,
+carries line 64 as unresolved, and now has a source-static derivation for household direct holdings
+and asset-market clearing.
+The next real blocker is no longer household holdings. It is the remaining named equation-block
+package:
+line 64 policy + liquidity scaling + method/runtime boundary.
+What Changed In This Block
+
+The plan was patched so that:
+MS00C3I → one PI-readable checkpoint PDF → one common-sense persona read.
+
+The patch explicitly preserves the no-runtime and no-nal-PDF boundary.
+The new derivation block is:
+MS00C3I_HOUSEHOLD_DIRECT_HOLDINGS_AND_MARKET_CLEARING.
+
+It maps GK2013 direct household holdings and BGS Appendix C.2/C.50-C.56/C.82-C.85 to the
+local YAML rows for household holdings and market clearing.
+1
+
+Candidate Spine In One Sentence
+
+The best current candidate is a BGS-CW-A-style source-faithful static spine: a SW2007 mediumscale macro backbone, a GK2011/GK2013 two-asset constrained-bank/QE mechanism, BGS-specic
+liquidity and QE observable extensions, a source-favored capital-law coecient, a source-favored
+bank-held entrant-net-worth row, and an explicitly unresolved banker-SDF timing row.
+Main Branch Decisions
+Issue
+
+Current choice
+
+Reason and consequence
+
+SW equation (8) / Include the source/YAML- BGS Appendix C.59 and YAML
+BGS capital law
+favored (1 + β̄γ) factor.
+line 45 include the factor.
+Pfeifer's SW2007 code remains
+the executable macro witness but
+is not treated as a BGS correction
+oracle.
+BGS/YAML line 68 Use bank-held kb,t−1 , bb,t−1 in BGS C.25/C.77 refer to bankingentrant net worth
+the source-faithful branch; retain sector holdings. YAML lines 76YAML total kt−1 , bt−1 as com- 77 explicitly separate total assets
+parator.
+from bank and household holdings.
+d
+BGS/YAML line 64 Carry YAML rt−1
+as plausible Adjacent timing rows make it
+banker SDF
+but uncertied.
+plausible, but BGS C.75 is extraction/layout hazardous. This remains a model-le blocker.
+Household direct hold- Mark rows 34-35 and 76-77 as GK2013 equations (23)-(25) and
+ings and clearing
+source-static speciable.
+BGS C.2/C.50-C.56 support
+the direct-holdings and marketclearing structure.
+Runtime
+validation remains absent.
+Direct Household Holdings
+
+BGS lets households save in deposits, capital claims, and long government bonds. The capital and
+bond positions are costly to adjust away from steady-state household capacities. This is the BGS
+target version of the GK2013 direct-household-holdings extension.
+The BGS linearized household holding conditions are represented in the local YAML by:
+line 34: pac*KH*kh = (RK/R)*(rk(+1)-rd)
+line 35: pac*BH*bh = (RB/R)*(rb(+1)-rd)
+
+The source-static reading is:
+κKh kh,t =
+
+
+Rk  k
+rt+1 − rtd ,
+R
+
+κBh bh,t =
+
+2
+
+
+Rb  b
+rt+1 − rtd .
+R
+
+This is not merely notation. It is the reason household arbitrage can dampen QE. If households
+can absorb assets elastically, central-bank purchases are oset more strongly. If household direct
+holdings are inelastic, bank balance-sheet constraints dominate the transmission.
+Market Clearing And QE Quantities
+
+BGS Appendix C.4 gives the asset market identities:
+Kt = Kb,t + Kh,t + Kcb,t ,
+
+Bt = Bb,t + Bh,t + Bcb,t .
+
+The corresponding YAML rows are:
+line 76: k = KH/K*kh + KB/K*kb + eps_qe_k
+line 77: b = BH/B*bh + BB/B*bb + eps_qe_b
+
+Thus k and b are total asset stocks, while kb , bb and kh , bh are holder-specic positions. This is
+why line 68 remains important: a row using total k, b cannot automatically be read as a row using
+bank-held kb , bb .
+BGS C.82-C.85 then connect central-bank purchase residuals to GDP-scaled observables. The
+YAML witness is:
+line 131: eps_qe_b_GDP = QB*B_Y/4*eps_qe_b
+line 132: eps_qe_k_GDP = K_Y/4*eps_qe_k
+line 154: CB_Bonds_10Y = eps_qe_b_GDP
+line 156: CB_Loans = eps_qe_k_GDP
+
+This is a static measurement map, not evidence of empirical t.
+Reader-Facing Model Status
+Block
+
+SW macro backbone
+GK bank/QE graft
+Direct household holdings
+Line 64 banker SDF
+Liquidity cbl scaling
+
+Current status
+
+Accepted as the closest executable macro witness, not
+run here.
+Accepted as the bank/QE
+mechanism spine.
+Local pass in this checkpoint.
+Unresolved no-runtime certicate.
+Static-only partial mapping.
+
+3
+
+PI interpretation
+
+Good baseline choice, but not a
+BGS executable model.
+Good predecessor foundation for
+BGS's nancial block.
+This block can be planned row-byrow later.
+Still blocks a clean model-le plan.
+Needs focused source/scaling note
+before row planning.
+
+ZLB/OBC method layer
+
+Deferred.
+
+Do not debug pydsge until economic rows are xed.
+
+What We Should Do Next
+
+The next two-to-three-hour block should not broaden the artifact tree. It should produce a compact
+row-level model-planning table for the source-static candidate spine, with unresolved ags left visible. It should include row id, source equation, YAML witness, state/control timing, branch status,
+and runtime status. It should explicitly mark line 64 and liquidity scaling as unresolved instead of
+trying to solve them by runtime debugging.
+Non-Claims
+
+NO_SINGLETON_BGS_MODEL
+NO_CORRECTED_BGS_MODEL
+NO_EXECUTABLE_BGS_MOD
+NO_DYNARE_RUNTIME_VALIDATION
+NO_PYDSGE_RUNTIME_VALIDATION
+NO_EMPIRICAL_REPLICATION
+NO_THESIS_PROGRESS_OR_FINAL_PDF_CLAIM
+NO_YAML_EDIT_AUTHORIZED
+
+4
+
+

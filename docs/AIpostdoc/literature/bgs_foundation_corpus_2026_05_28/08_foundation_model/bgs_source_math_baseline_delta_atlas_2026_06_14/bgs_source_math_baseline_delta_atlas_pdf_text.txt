@@ -1,0 +1,627 @@
+Contents
+BGS Source-Math Baseline And Delta Atlas
+
+1
+
+Short Answer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+1
+
+Why This Report Exists . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+2
+
+Layer 1: GK2013 Remains The Foundation . . . . . . . . . . . . . . .
+
+2
+
+Layer 2: SW/Pfeifer Supplies The Macro Backbone . . . . . . . . . . .
+
+3
+
+What BGS Adds To SW . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+4
+
+Layer 3: ZLB/OBC Is A Method Layer . . . . . . . . . . . . . . . . .
+
+5
+
+BGS Delta Atlas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+6
+
+The Main Ambiguities . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+7
+
+Line 64: Banker SDF / Value Recursion . . . . . . . . . . . . . .
+
+7
+
+Line 68: New Bankers’ Asset Base . . . . . . . . . . . . . . . . .
+
+7
+
+EQ8: Capital Law Factor . . . . . . . . . . . . . . . . . . . . . .
+
+8
+
+CBL: Central-Bank Liquidity . . . . . . . . . . . . . . . . . . . .
+
+8
+
+OBC/ZLB . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+9
+
+QE/YAML Authority . . . . . . . . . . . . . . . . . . . . . . . .
+
+9
+
+Why The Leading Candidate Leads
+
+. . . . . . . . . . . . . . . . . . .
+
+9
+
+What This Means For The Next Debug Contract . . . . . . . . . . . .
+
+10
+
+Reader-Facing Bottom Line . . . . . . . . . . . . . . . . . . . . . . . .
+
+10
+
+Sidecar Artifacts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+11
+
+Non-Claims . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+11
+
+BGS Source-Math Baseline And Delta Atlas
+Date: 2026-06-14
+
+Short Answer
+Yes, this expands the original GK2013 writing. It does not replace it.
+The original foundation remains GK2013: the constrained-bank mechanism,
+bank net worth, the incentive constraint, spreads, and central-bank asset purchases. This report adds the two missing surrounding layers that are needed
+before BGS debugging makes sense:
+1
+
+GK2013 bank/QE foundation
+-> SW/Pfeifer medium-scale macro backbone
+-> ZLB/OBC method layer
+-> BGS delta and ambiguity map
+The main conclusion is simple:
+BGS is best read as a source-led expansion of GK2013 through SW macro equations and ZLB/OBC
+solution machinery, but the paper/code record still does not identify one final model.
+The best current debugging target remains the leading finite-family member:
+cand_l64a_l68a_eq8a
+But that is only a disciplined starting point for a separate debug contract. It is
+not a final BGS model and this PDF does not authorize runtime debugging.
+
+Why This Report Exists
+The previous finite-family report was honest but still too internal. It explained
+that we have eight surviving BGS candidates, but it did not teach the model
+stack enough for a reader to see where those candidates came from.
+This report works backward from the final research endpoint. Before debugging
+a candidate model, we need a mathematical baseline:
+1. What part comes from GK2013?
+2. What part comes from Smets-Wouters / Pfeifer?
+3. What part is the ZLB/OBC method layer?
+4. What exactly does BGS add?
+5. Where does the paper or code become ambiguous?
+The discipline is source-led. Mathematical order, equation families, and definitions are copied or closely reproduced from the source witnesses with attribution.
+Long prose is not copied.
+
+Layer 1: GK2013 Remains The Foundation
+GK2013 supplies the economic mechanism we care about. In the accepted studycopy layer, the key objects are:
+
+2
+
+mechanism
+
+source role
+
+bank balance sheet
+
+risky asset and bond holdings
+financed by net worth and deposits
+bankers cannot be trusted with
+unlimited outside funds
+bank balance-sheet scarcity changes
+asset pricing
+risky assets and long bonds earn
+spreads when the constraint binds
+LSAP/QE can relax private
+intermediation constraints
+households can hold assets directly
+but with friction/costs
+
+incentive constraint
+banker SDF / value of net worth
+excess returns and spreads
+central-bank purchases
+direct household holdings
+
+That is why GK2013 remains the base. BGS does not give us a cleaner first
+foundation. BGS gives us a larger target model that embeds a GK-style banking
+and QE channel inside an empirical medium-scale DSGE.
+For the current package, the GK layer is inherited from the existing accepted
+study-copy and substrate. The new work is not to redo GK2013, but to connect
+it to SW and ZLB/OBC before reading BGS.
+
+Layer 2: SW/Pfeifer Supplies The Macro Backbone
+BGS is not only a bank/QE model. It needs a full medium-scale DSGE macro
+chassis. That chassis is closest to Smets-Wouters, with Pfeifer’s Dynare .mod
+file as a concrete executable predecessor witness.
+The important equation order in the Pfeifer witness is:
+parameter/composite coefficients
+-> flexible-price/flexible-wage economy
+-> sticky price-wage economy
+-> policy/shocks
+-> measurement equations
+The sticky macro block contains the familiar SW family:
+SW/Pfeifer family
+
+source anchor
+
+BGS echo
+
+marginal cost
+
+Pfeifer .mod lines
+254-255
+Pfeifer .mod lines
+256-257
+
+BGS YAML line 15
+
+utilization
+
+3
+
+BGS YAML line 17
+
+SW/Pfeifer family
+
+source anchor
+
+BGS echo
+
+capital services
+
+Pfeifer .mod lines
+260-261
+Pfeifer .mod lines
+262-263
+Pfeifer .mod lines
+264-268
+Pfeifer .mod lines
+269-273
+Pfeifer .mod lines
+274-275
+Pfeifer .mod lines
+276-277
+Pfeifer .mod lines
+278-280
+Pfeifer .mod lines
+281-289
+Pfeifer .mod lines
+290-295
+Pfeifer .mod lines
+312-313
+Pfeifer .mod lines
+315-329
+
+BGS YAML line 21
+
+investment Euler
+capital value / return
+habit consumption
+Euler
+resource constraint
+production
+price Phillips curve
+wage Phillips curve
+Taylor rule
+capital law
+observables
+
+BGS YAML line 23
+BGS YAML line 25
+BGS YAML lines 27-32,
+with household split
+BGS YAML line 37
+BGS YAML line 39
+BGS YAML line 41
+BGS YAML line 43
+BGS YAML line 139
+BGS YAML line 45
+BGS YAML lines
+146-157
+
+This is the first major expansion beyond the original GK2013 writing. GK2013
+tells us why QE can matter through constrained intermediaries. SW/Pfeifer
+tells us where consumption, investment, utilization, inflation, wages, output
+gaps, and observables live in the empirical macro model.
+
+What BGS Adds To SW
+BGS does not merely paste SW equations. It changes the macro backbone in
+several places:
+SW baseline
+
+BGS delta
+
+representative household habit Euler
+
+Ricardian and hand-to-mouth
+household split
+capital return must feed the bank
+asset-pricing block
+notional rate responds also to a
+credit spread
+
+ordinary capital-return relation
+Taylor rule
+
+4
+
+SW baseline
+
+BGS delta
+
+no banks
+
+bank balance sheet, incentive
+constraint, net worth, SDF, shadow
+values
+private-asset QE, government-bond
+QE, and central-bank liquidity
+Fed balance-sheet and spread
+observables
+ZLB/OBC nonlinear method layer
+
+no QE
+seven macro observables
+ordinary linear solution
+
+The copy-consistency lesson is that a BGS derivation should not begin from
+candidate labels. It should begin from the SW equation order and then mark
+where BGS changes the equation.
+
+Layer 3: ZLB/OBC Is A Method Layer
+The ZLB/OBC layer answers a different question. It does not tell us the
+bank/QE economics. It tells us how a model with a binding policy-rate constraint has to be solved or estimated.
+The BGS YAML witness separates two policy-rate objects:
+rn = notional policy rule
+r = actual constrained policy rate
+The notional rule is a Taylor-type rule with inflation, output gap, output-gap
+growth, and spread terms. The static YAML witness declares:
+constrained: [r]
+and the constraint block links r and rn. This is only a static hook. It is not a
+proof that any local candidate solves the ZLB correctly.
+The relevant method sources are:
+source
+
+role
+
+Guerrieri-Iacoviello 2015
+
+OccBin, two regimes, bind/relax
+logic
+static syntax witness for bind/relax
+equations and constraints
+closed-form ZLB spell representation
+and nonlinear inference lineage
+
+Dynare OccBin example
+Boehl-Strobel 2020
+
+5
+
+source
+
+role
+
+Boehl 2021
+
+eﬀicient closed-form OBC solution
+method
+
+For this report, the important rule is:
+economic constraint != solution method != empirical validation
+Any later debug plan must keep those three objects separate.
+
+BGS Delta Atlas
+The atlas below is the compact reader-facing version of the full sidecar
+bgs_delta_ambiguity_atlas.md.
+BGS
+source/static
+witness
+
+BGS object
+
+baseline source
+
+composition
+
+GK2013 + SW
+
+nonfinancial
+macro block
+
+SW/Pfeifer
+
+household split
+
+SW habit Euler
+
+YAML lines
+27-32
+
+direct asset
+holdings
+bank block
+
+GK direct
+holdings
+GK bank/QE
+
+CBL liquidity
+
+no GK primitive
+
+YAML lines
+33-35
+YAML lines
+50-68
+YAML lines 56,
+133, 155
+
+QE stocks and
+observables
+
+GK LSAPs +
+SW observables
+
+notional/actual
+policy rate
+
+SW Taylor rule + YAML lines
+OBC methods
+138-144
+
+BGS lines
+208-233 and
+Appendix C
+YAML lines
+14-48 and 79-107
+
+YAML lines
+131-136, 154-156
+
+6
+
+current status
+accepted as
+organizing frame
+usable as
+source-led macro
+layer
+BGS delta; needs
+derivation
+expansion before
+final prose
+important for
+line 68
+central BGS
+extension
+unresolved
+convention/extension
+gap
+measurement
+contract still
+needed
+static witness
+only; no runtime
+claim
+
+BGS object
+
+baseline source
+
+shock block
+
+SW shocks
+
+BGS
+source/static
+witness
+YAML lines
+122-141
+
+current status
+source content
+map; no
+posterior claim
+
+The Main Ambiguities
+Line 64: Banker SDF / Value Recursion
+The line-64 issue is the largest source ambiguity.
+The YAML witness supports a negative lagged deposit-rate term:
+omeg*OM = -rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu)
+The printed/PDF witness for BGS C.75 supports a conflicting positive-sign
+reading. Local TeX or author-source evidence has not resolved the conflict.
+Current status:
+L64-A: code/Euler negative-lag branch, leading no-run hypothesis
+L64-B: printed positive-lag stress branch, retained
+L64-C: unresolved source/timing hazard, not an executable ninth candidate
+The atlas does not choose a final branch.
+Line 68: New Bankers’ Asset Base
+The second major ambiguity is whether new bankers enter with bank-held assets
+or total assets.
+The source-static BGS context points toward bank-held capital and bonds:
+Kb, Bb
+The YAML line uses total stocks:
+k(-1), b(-1)
+
+7
+
+This matters because BGS separately tracks household holdings, bank holdings,
+and QE/central-bank holdings. If total k,b are used where bank-held kb,bb are
+intended, the entrant net-worth equation changes economically.
+Current status:
+L68-A: bank-held Kb/Bb branch, source-static favored
+L68-B: total k/b YAML comparator, retained
+EQ8: Capital Law Factor
+The capital-law branch is inherited from the SW/BGS comparison.
+BGS target-side source/YAML includes the investment-shock factor:
+(1+betabar*gamma)*k_1*gamma^2*phiss*eps_i
+The SW/Pfeifer executable predecessor omits that factor:
+k_1*gamma^2*phiss*eps_i
+Current status:
+EQ8-A: BGS source/YAML factor branch, favored for BGS target planning
+EQ8-B: SW/Pfeifer no-factor comparator, retained
+This is not a claim that the SW code is wrong. It is a branch warning for BGS
+reconstruction.
+CBL: Central-Bank Liquidity
+CBL is a BGS-specific extension, not a GK2013 primitive. It appears in the
+bank equation, the shock/process block, aggregate QE, and the observable list.
+This is enough to say CBL must be preserved in the model map. It is not enough
+to certify the right executable unit convention. Before runtime debugging, a
+later contract must state whether CBL is a level, ratio, GDP-scaled object, or
+another normalized policy wedge.
+
+8
+
+OBC/ZLB
+The BGS model has a notional policy rate and an actual constrained rate. The
+YAML static witness declares r as constrained, but this does not by itself specify
+a complete bind/relax semantics or certify the nonlinear solution method.
+Before runtime debugging, a later contract must say what is being tested:
+syntax of constrained variable
+economic interpretation of actual vs notional rate
+solver-specific OBC/ZLB behavior
+QE/YAML Authority
+The YAML is a strong witness. It is not an oracle.
+It is especially useful for:
+variable list
+equation order
+static target equations
+observable names
+calibration objects
+But it cannot by itself settle:
+printed paper conflicts
+source typos
+economic branch truth
+measurement validation
+posterior or empirical claims
+
+Why The Leading Candidate Leads
+The leading candidate is:
+cand_l64a_l68a_eq8a
+In human language:
+Line 64: use the code/Euler negative-lag branch.
+Line 68: use the source-static bank-held asset branch.
+EQ8: use the BGS source/YAML factor branch.
+9
+
+That candidate leads because each component has the strongest current planning support. But the support is not truth. It is the best source-led starting
+point for a later debug contract.
+The retained alternatives are not clutter. They are protection against debugging
+the wrong model.
+
+What This Means For The Next Debug Contract
+A real debug contract should not begin with:
+run the BGS model and see what happens
+It should begin with a written contract:
+object
+
+pre-run question
+
+line 64
+
+What would make the negative-lag
+branch fail, and what would make
+the printed branch revive?
+What diagnostic distinguishes
+bank-held from total asset base?
+What source/runtime evidence
+would justify keeping or dropping
+the factor?
+What units and timing convention
+are being tested?
+Is the run testing syntax, economic
+constraint, or solver method?
+What measurement contract maps
+model variables to data?
+
+line 68
+EQ8
+
+CBL
+OBC/ZLB
+QE observables
+
+Until those questions are written, debugging risks becoming a long search
+through our own guesses.
+
+Reader-Facing Bottom Line
+This package gives us a better baseline than the finite-family report alone.
+The mathematical story is now:
+
+GK2013 explains the constrained-bank QE mechanism.
+SW/Pfeifer supplies the medium-scale macro model in which that mechanism is embedded.
+ZLB/OBC sources explain why the policy-rate constraint is a method layer, not a normal Taylo
+10
+
+BGS adds household splits, a richer bank/QE/liquidity block, QE observables, and source/code
+ambiguities.
+The honest current state is:
+ready for a reader to inspect the baseline/delta map;
+not ready to claim a final BGS model;
+not authorized for runtime debugging inside this package.
+
+Sidecar Artifacts
+The detailed audit artifacts are:
+artifact
+
+role
+
+sw_pfeifer_baseline_layer.md
+
+detailed SW/Pfeifer equation-order
+layer
+detailed ZLB/OBC method layer
+full delta/ambiguity table
+symbol collision and unified
+language matrix
+current decision table
+
+zlb_obc_baseline_layer.md
+bgs_delta_ambiguity_atlas.md
+notation_consistency_matrix.md
+pre_debug_decision_table.md
+
+Non-Claims
+This PDF does not claim:
+final BGS model
+singleton corrected BGS model
+branch truth
+BGS correctness
+simulation validity
+empirical replication
+executable readiness
+runtime readiness
+debugging authorization
+thesis progress
+product capability
+funding readiness
+
+11
+
+

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ai_postdoc_execution_persistence.v1",
+  "fixture_id": "valid_budget_exhausted_frontier_open_stop",
+  "expected_verdict": "accepted",
+  "task_class": "ai_postdoc_overnight_execution",
+  "serious_task": true,
+  "objective": "Execute frontier batches until the declared overnight budget is exhausted.",
+  "quality_standard": "When budget is exhausted and frontier remains open, stop with an explicit frontier-open label and next action.",
+  "budget_contract": {
+    "mode": "overnight",
+    "declared": true,
+    "budget_unit": "wall_time_hours",
+    "budget_limit": 8,
+    "budget_consumed": 8,
+    "budget_remaining": 0,
+    "checkpoint_interval": "30 minutes",
+    "continue_on_failed_gate_with_known_repair": true
+  },
+  "frontier_queue": [
+    {
+      "id": "F1",
+      "description": "Continue corpus ledger rows in the next run.",
+      "status": "pending",
+      "safe_to_execute": true,
+      "requires_permission": false,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": true,
+      "next_action": "Resume the next artifact-inspection batch.",
+      "batch_hint": "25 artifacts"
+    }
+  ],
+  "stop_certificate": {
+    "stop_reason": "budget_exhausted_frontier_open",
+    "status_label": "budget_exhausted_frontier_open",
+    "completed_work": ["Declared 8-hour budget consumed", "Checkpoint artifact written"],
+    "active_frontier_summary": "Safe frontier remains open for the next run.",
+    "alternatives_checked": ["continue next batch", "write frontier-preserving stop"],
+    "why_no_safe_frontier_remains_or_budget_exhausted": "Budget remaining is zero; frontier is preserved for next run.",
+    "minimal_unblocker_or_next_action": "Start a new budgeted run and resume the next batch.",
+    "false_progress_risk_if_stopped_wrongly": "Without the frontier-open label, the stop could be mistaken for task completion.",
+    "non_claims": ["no task completion claim", "frontier remains open"]
+  }
+}

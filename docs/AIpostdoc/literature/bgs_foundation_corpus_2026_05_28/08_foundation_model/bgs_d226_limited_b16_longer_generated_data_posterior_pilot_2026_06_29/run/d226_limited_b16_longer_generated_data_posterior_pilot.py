@@ -1,0 +1,463 @@
+#!/usr/bin/env python3
+"""D226 longer generated-data posterior pilot for limited B16."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import importlib.util
+import json
+import math
+import os
+import platform
+import sys
+import time
+import traceback
+from pathlib import Path
+from typing import Any
+
+import h5py
+import numpy as np
+
+
+ROOT = Path(__file__).resolve().parents[7]
+BASE = ROOT / "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model"
+PKG = Path(__file__).resolve().parents[1]
+RUN = PKG / "run"
+OUTPUT = RUN / "output"
+NODE_DIR = PKG / "node_cards"
+
+D110 = BASE / "bgs_d110_d107_confirmatory_longer_protocol_2026_06_26"
+D139A = BASE / "bgs_d139a_pydsge_dynare_same_surface_replication_gate_2026_06_28"
+D183 = BASE / "bgs_d183_intermediate_amplitude_recovery_and_dynare_parity_2026_06_29"
+D196 = BASE / "bgs_d196_measurement_error_consistent_corrected_synthetic_recovery_2026_06_29"
+D198 = BASE / "bgs_d198_scale_consistent_synthetic_truth_repair_2026_06_29"
+D213 = BASE / "bgs_d213_clean_dynare_selected_point_harness_2026_06_29"
+D225 = BASE / "bgs_d225_limited_b16_multi_sample_generated_data_posterior_ladder_2026_06_29"
+
+D110_RUNNER = D110 / "run/d110_d107_confirmatory_longer_protocol.py"
+D139A_SCRIPT = D139A / "run/d139a_same_surface_replication_gate.py"
+D183_SCRIPT = D183 / "run/d183_intermediate_amplitude_recovery_and_dynare_parity.py"
+D196_RECOVERY = D196 / "run/d196_recovery_summary.tsv"
+D198_RESULT = D198 / "run/d198_scale_consistent_synthetic_truth_repair_result.json"
+D213_MATRIX = D213 / "run/d213_clean_dynare_selected_point_matrix.tsv"
+D225_SAMPLE_SUMMARY = D225 / "run/d225_sample_mechanics_summary.tsv"
+D225_RESULT = D225 / "run/d225_multi_sample_generated_data_posterior_ladder_result.json"
+
+RESULT_JSON = RUN / "d226_longer_generated_data_posterior_pilot_result.json"
+SAMPLE_TSV = RUN / "d226_sample_continuation_summary.tsv"
+WATCHED_TSV = RUN / "d226_watched_parameter_truth_diagnostics.tsv"
+FEASIBILITY_TSV = RUN / "d226_feasibility_matrix.tsv"
+PHASE_RESULT = PKG / "d226_phase_result.md"
+GAP_LEDGER = PKG / "d226_gap_ledger_update.md"
+SENIOR_READOUT = PKG / "senior_pi_readout_d226.md"
+NODE_CARD = NODE_DIR / "d226_node_001_longer_generated_data_posterior_pilot.md"
+
+EXPECTED_NDIM = 45
+N_WALKERS = 64
+N_STEPS = 32
+WATCHED_PARAMS = [
+    "phi_pi",
+    "sig_i",
+    "sig_r",
+    "sig_z",
+    "sig_cbl",
+    "rho_cbl",
+    "phi_y",
+    "LEV",
+    "pac",
+    "theta",
+    "rootb1",
+    "rootb2",
+    "rootk1",
+    "rootk2",
+]
+
+
+def rel(path: Path | None) -> str:
+    if path is None:
+        return "none"
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def json_default(obj: Any) -> Any:
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, np.floating):
+        return float(obj)
+    if isinstance(obj, np.bool_):
+        return bool(obj)
+    if isinstance(obj, np.ndarray):
+        return obj.tolist()
+    return str(obj)
+
+
+def read_tsv(path: Path) -> list[dict[str, str]]:
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def write_tsv(path: Path, rows: list[dict[str, Any]], fields: list[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, delimiter="\t", fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_module(path: Path, name: str):
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"could not load {name} from {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def scaled_truth_vector(raw_full: np.ndarray, names: list[str], scale: float, shock_sigmas: list[str]) -> np.ndarray:
+    out = raw_full.copy()
+    for name in shock_sigmas:
+        if name in names:
+            idx = names.index(name)
+            out[idx] = max(float(raw_full[idx]) * scale, 1e-8)
+    return out
+
+
+def sample_by_seed(rows: list[dict[str, str]]) -> dict[int, dict[str, str]]:
+    return {int(row["seed"]): row for row in rows}
+
+
+def load_last_coords(path: Path) -> np.ndarray:
+    with h5py.File(path, "r") as handle:
+        chain = np.asarray(handle["mcmc/chain"])
+    if chain.shape[-1] != EXPECTED_NDIM or chain.shape[1] != N_WALKERS:
+        raise RuntimeError(f"unexpected D225 backend chain shape {chain.shape} at {path}")
+    return np.asarray(chain[-1, :, :], dtype=float)
+
+
+def run_continuation(wrapper: Any, starts: np.ndarray, seed: int) -> dict[str, Any]:
+    import emcee
+    import emcwrap as ew
+
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    backend_path = OUTPUT / f"d226_seed{seed}_{N_WALKERS}w{N_STEPS}_from_d225.h5"
+    if backend_path.exists():
+        backend_path.unlink()
+    backend = emcee.backends.HDFBackend(str(backend_path))
+    backend.reset(N_WALKERS, EXPECTED_NDIM)
+    moves = ew.DIMEMove(aimh_prob=0.1, live_dangerously=True)
+    sampler = emcee.EnsembleSampler(N_WALKERS, EXPECTED_NDIM, wrapper.target, moves=moves, backend=backend)
+    started = time.time()
+    sampler.run_mcmc(starts, N_STEPS, progress=False, skip_initial_state_check=True)
+    seconds = time.time() - started
+    with h5py.File(backend_path, "r") as handle:
+        coord_chain = np.asarray(handle["mcmc/chain"])
+        log_prob = np.asarray(handle["mcmc/log_prob"])
+        accepted = np.asarray(handle["mcmc/accepted"])
+    accepted_moves = int(np.sum(accepted))
+    proposal_denominator = max((int(log_prob.shape[0]) - 1) * int(log_prob.shape[1]), 1)
+    return {
+        "backend_path": rel(backend_path),
+        "seconds": round(seconds, 6),
+        "coord_chain": coord_chain,
+        "chain_shape": list(coord_chain.shape),
+        "finite_log_prob_count": int(np.isfinite(log_prob).sum()),
+        "log_prob_count": int(log_prob.size),
+        "all_log_prob_finite": bool(np.isfinite(log_prob).all()),
+        "accepted_moves": accepted_moves,
+        "proposal_denominator": proposal_denominator,
+        "acceptance_fraction": float(accepted_moves / proposal_denominator),
+        "initial_best_target": float(np.nanmax(log_prob[0, :])),
+        "final_best_target": float(np.nanmax(log_prob[-1, :])),
+        "best_target": float(np.nanmax(log_prob)),
+    }
+
+
+def watched_rows(seed: int, nobs: int, names: list[str], raw_truth: np.ndarray, raw_chain: np.ndarray) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    flat = raw_chain.reshape(-1, raw_chain.shape[-1])
+    for name in WATCHED_PARAMS:
+        if name not in names:
+            continue
+        idx = names.index(name)
+        vals = flat[:, idx]
+        sd = float(np.nanstd(vals))
+        median = float(np.nanmedian(vals))
+        truth = float(raw_truth[idx])
+        rows.append(
+            {
+                "seed": seed,
+                "nobs": nobs,
+                "parameter": name,
+                "truth_value": truth,
+                "pilot_median": median,
+                "pilot_mean": float(np.nanmean(vals)),
+                "pilot_sd": sd,
+                "pilot_min": float(np.nanmin(vals)),
+                "pilot_max": float(np.nanmax(vals)),
+                "median_minus_truth": median - truth,
+                "median_minus_truth_sd_units": (median - truth) / sd if sd > 0 and math.isfinite(sd) else math.nan,
+            }
+        )
+    return rows
+
+
+def write_text_artifacts(result: dict[str, Any]) -> None:
+    verdict = result.get("verdict", "UNKNOWN")
+    explanation = result.get("verdict_explanation", "")
+    PHASE_RESULT.write_text(
+        "# D226 Phase Result: Longer Generated-Data Posterior Pilot\n\n"
+        f"Verdict: `{verdict}`\n\n"
+        f"{explanation}\n\n"
+        "D226 is a bounded continuation pilot. It does not claim posterior convergence, publication-grade synthetic validation, final BGS truth, or committee readiness.\n",
+        encoding="utf-8",
+    )
+    GAP_LEDGER.write_text(
+        "# D226 Gap Ledger Update\n\n"
+        f"Independent synthetic-data/known-truth blocker remains `{result.get('committee_validation_status', 'open')}`.\n\n"
+        f"D226 verdict: `{verdict}`.\n",
+        encoding="utf-8",
+    )
+    SENIOR_READOUT.write_text(
+        "# Senior PI Readout D226\n\n"
+        f"D226 verdict: `{verdict}`.\n\n{explanation}\n",
+        encoding="utf-8",
+    )
+    NODE_CARD.write_text(
+        "# D226 Node 001: Longer Generated-Data Posterior Pilot\n\n"
+        "Hypothesis: the D225 generated-data posterior mechanics route can be continued from accepted final walker positions on all three samples.\n\n"
+        f"Verdict: `{verdict}`.\n\nEvidence: `{rel(RESULT_JSON)}`.\n",
+        encoding="utf-8",
+    )
+
+
+def main() -> int:
+    started = time.time()
+    os.environ.setdefault("MPLCONFIGDIR", str(RUN / "mplconfig"))
+    Path(os.environ["MPLCONFIGDIR"]).mkdir(parents=True, exist_ok=True)
+    RUN.mkdir(parents=True, exist_ok=True)
+    NODE_DIR.mkdir(parents=True, exist_ok=True)
+    sample_rows_out: list[dict[str, Any]] = []
+    watched_out: list[dict[str, Any]] = []
+    feasibility_rows: list[dict[str, Any]] = []
+    result: dict[str, Any] = {
+        "phase": "D226",
+        "objective": "longer generated-data posterior pilot for limited B16",
+        "python_executable": sys.executable,
+        "python_prefix": sys.prefix,
+        "python_version": sys.version.replace("\n", " "),
+        "platform": platform.platform(),
+        "nonclaims": [
+            "no_posterior_convergence",
+            "no_publication_grade_synthetic_validation",
+            "no_final_bgs_truth",
+            "no_committee_submission_readiness",
+            "no_source_yaml_data_model_edit",
+        ],
+    }
+    try:
+        required = [D110_RUNNER, D139A_SCRIPT, D183_SCRIPT, D196_RECOVERY, D198_RESULT, D213_MATRIX, D225_SAMPLE_SUMMARY, D225_RESULT]
+        missing = [path for path in required if not path.exists()]
+        if missing:
+            result["verdict"] = "D226_INPUT_EVIDENCE_INCONSISTENT_OR_MISSING"
+            result["missing"] = [rel(path) for path in missing]
+            result["verdict_explanation"] = "Required D226 input artifacts are missing."
+            return 1
+        d225_result = load_json(D225_RESULT)
+        d198_result = load_json(D198_RESULT)
+        d213_rows = read_tsv(D213_MATRIX)
+        d213_pass = bool(d213_rows) and all(row.get("classification") == "clean_replay_pass" for row in d213_rows)
+        upstream_pass = (
+            d225_result.get("all_samples_mechanics_pass") is True
+            and d225_result.get("acceptance_accounting_repaired") is True
+            and d198_result.get("parity_pass") is True
+            and d213_pass
+        )
+        feasibility_rows.append(
+            {
+                "check": "upstream_d198_d213_d225_contract",
+                "status": "PASS" if upstream_pass else "FAIL",
+                "evidence": f"D225 pass={d225_result.get('all_samples_mechanics_pass')}; acceptance_repaired={d225_result.get('acceptance_accounting_repaired')}; D213 pass={d213_pass}",
+                "claim_boundary": "pilot readiness only",
+            }
+        )
+        if not upstream_pass:
+            result["verdict"] = "D226_INPUT_EVIDENCE_INCONSISTENT_OR_MISSING"
+            result["verdict_explanation"] = "Upstream D198/D213/D225 contract is not in the accepted state."
+            return 1
+
+        d139a = load_module(D139A_SCRIPT, "d226_d139a")
+        d183 = load_module(D183_SCRIPT, "d226_d183")
+        d110 = load_module(D110_RUNNER, "d226_d110")
+        d91 = load_module(d139a.D91_RUNNER, "d226_d91_shims")
+        d91.COMPAT_ROWS = []
+        d91.install_numba_cache_shim()
+        d91.install_compat_shims()
+        d91.install_pydsge_symbol_shim()
+        from emcwrap.tools import get_prior as get_emc_prior
+
+        d225_samples = sample_by_seed(read_tsv(D225_SAMPLE_SUMMARY))
+        shock_sigmas = sorted(set(d139a.SHOCK_NAME_MAP.values()))
+        for sample in read_tsv(D196_RECOVERY):
+            seed = int(sample["seed"])
+            nobs = int(sample["nobs"])
+            scale = float(sample["scale"])
+            d225_row = d225_samples.get(seed)
+            if d225_row is None:
+                raise RuntimeError(f"missing D225 sample row for seed {seed}")
+            prior_backend = ROOT / d225_row["backend_path"]
+            starts = load_last_coords(prior_backend)
+            npz_path = ROOT / sample["npz_path"]
+            mod, _loaded, names, raw_full = d183.setup_model_for_sample(d139a, npz_path)
+            raw_scale = scaled_truth_vector(raw_full, names, scale, shock_sigmas)
+            _frozen, _log_prior, bptrans, _initv, _bounds = get_emc_prior(mod.prior, verbose=False)
+            wrapper = d110.DualSortedRootWrapper(mod=mod, bptrans=bptrans, prior_names=names, prior_specs=mod.prior)
+            target_truth = float(wrapper.target(wrapper.raw_to_coord(raw_scale)))
+            continuation = run_continuation(wrapper, starts, seed)
+            raw_chain, _series = wrapper.raw_chain_from_coord_chain(continuation.pop("coord_chain"))
+            pilot_pass = (
+                continuation["chain_shape"] == [N_STEPS, N_WALKERS, EXPECTED_NDIM]
+                and continuation["all_log_prob_finite"] is True
+                and 0.0 <= float(continuation["acceptance_fraction"]) <= 1.0
+                and math.isfinite(target_truth)
+            )
+            sample_rows_out.append(
+                {
+                    "seed": seed,
+                    "nobs": nobs,
+                    "scale": scale,
+                    "target_truth": target_truth,
+                    "pilot_pass": pilot_pass,
+                    "best_minus_truth_target": continuation["best_target"] - target_truth,
+                    **continuation,
+                }
+            )
+            watched_out.extend(watched_rows(seed, nobs, names, raw_scale, raw_chain))
+            try:
+                if hasattr(mod, "pool"):
+                    mod.pool.close()
+            except Exception:
+                pass
+
+        all_pass = bool(sample_rows_out) and all(row["pilot_pass"] for row in sample_rows_out)
+        mean_accept = float(np.mean([float(row["acceptance_fraction"]) for row in sample_rows_out])) if sample_rows_out else math.nan
+        worst_best_minus_truth = max(float(row["best_minus_truth_target"]) for row in sample_rows_out) if sample_rows_out else math.nan
+        watched_abs_sd_units = [
+            abs(float(row["median_minus_truth_sd_units"]))
+            for row in watched_out
+            if math.isfinite(float(row["median_minus_truth_sd_units"]))
+        ]
+        max_watched_abs_sd_units = max(watched_abs_sd_units) if watched_abs_sd_units else math.nan
+        if all_pass:
+            verdict = "D226_LONGER_GENERATED_DATA_POSTERIOR_PILOT_PASS_VALIDATION_OPEN"
+            explanation = (
+                "All three D225 accepted sample backends can be continued for 32 additional steps from their final walkers with finite log probabilities and corrected acceptance fractions. "
+                "D226 therefore supports generated-data posterior pilot readiness, while leaving committee validation open because this remains a short continuation pilot rather than convergence or known-truth recovery evidence."
+            )
+            exit_code = 0
+        else:
+            verdict = "D226_LONGER_GENERATED_DATA_POSTERIOR_PILOT_BLOCKED"
+            explanation = "At least one generated-data continuation failed finite-chain, target, or acceptance-accounting gates."
+            exit_code = 1
+        result.update(
+            {
+                "verdict": verdict,
+                "committee_validation_status": "independent_synthetic_known_truth_validation_still_open",
+                "verdict_explanation": explanation,
+                "sample_count": len(sample_rows_out),
+                "all_samples_pilot_pass": all_pass,
+                "mean_acceptance_fraction": mean_accept,
+                "worst_best_minus_truth_target": worst_best_minus_truth,
+                "max_watched_abs_median_minus_truth_sd_units": max_watched_abs_sd_units,
+                "artifacts": {
+                    "sample_summary": rel(SAMPLE_TSV),
+                    "watched_parameter_diagnostics": rel(WATCHED_TSV),
+                    "feasibility_matrix": rel(FEASIBILITY_TSV),
+                    "phase_result": rel(PHASE_RESULT),
+                    "gap_ledger": rel(GAP_LEDGER),
+                    "senior_pi_readout": rel(SENIOR_READOUT),
+                    "node_card": rel(NODE_CARD),
+                },
+                "hashes": {
+                    "d196_recovery_sha256": sha256(D196_RECOVERY),
+                    "d198_result_sha256": sha256(D198_RESULT),
+                    "d213_matrix_sha256": sha256(D213_MATRIX),
+                    "d225_sample_summary_sha256": sha256(D225_SAMPLE_SUMMARY),
+                    "d225_result_sha256": sha256(D225_RESULT),
+                },
+            }
+        )
+        return exit_code
+    except Exception as exc:  # noqa: BLE001
+        result["verdict"] = "D226_LONGER_GENERATED_DATA_POSTERIOR_PILOT_BLOCKED"
+        result["committee_validation_status"] = "independent_synthetic_known_truth_validation_still_open"
+        result["verdict_explanation"] = f"{type(exc).__name__}: {exc}"
+        result["traceback_tail"] = traceback.format_exc().splitlines()[-80:]
+        return 1
+    finally:
+        write_tsv(
+            SAMPLE_TSV,
+            sample_rows_out,
+            [
+                "seed",
+                "nobs",
+                "scale",
+                "target_truth",
+                "pilot_pass",
+                "best_minus_truth_target",
+                "backend_path",
+                "seconds",
+                "chain_shape",
+                "finite_log_prob_count",
+                "log_prob_count",
+                "all_log_prob_finite",
+                "accepted_moves",
+                "proposal_denominator",
+                "acceptance_fraction",
+                "initial_best_target",
+                "final_best_target",
+                "best_target",
+            ],
+        )
+        write_tsv(
+            WATCHED_TSV,
+            watched_out,
+            [
+                "seed",
+                "nobs",
+                "parameter",
+                "truth_value",
+                "pilot_median",
+                "pilot_mean",
+                "pilot_sd",
+                "pilot_min",
+                "pilot_max",
+                "median_minus_truth",
+                "median_minus_truth_sd_units",
+            ],
+        )
+        write_tsv(FEASIBILITY_TSV, feasibility_rows, ["check", "status", "evidence", "claim_boundary"])
+        result["wall_seconds"] = round(time.time() - started, 6)
+        RESULT_JSON.write_text(json.dumps(result, indent=2, sort_keys=True, default=json_default) + "\n", encoding="utf-8")
+        write_text_artifacts(result)
+        print(json.dumps(result, indent=2, sort_keys=True, default=json_default))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

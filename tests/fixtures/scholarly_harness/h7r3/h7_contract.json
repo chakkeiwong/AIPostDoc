@@ -1,0 +1,201 @@
+{
+  "schema_version": "dynaremcp.scholarly_harness.h7_contract.v3",
+  "frozen_at": "2026-07-21",
+  "objective": "Compare conversational continuity, static fresh prompting, durable harness state, and scheduled global review using a source-bound mechanism-classification fixture and an independent methods-survey transfer fixture; persistent-arm validation failures are terminal vetoes and cannot be retried.",
+  "model": "gpt-5.6-sol",
+  "model_reasoning_effort": "xhigh",
+  "codex_cli_version": "0.144.5",
+  "model_provider": "codex",
+  "network_surface": "configured_codex_provider_only",
+  "web_search": "disabled",
+  "mcp_servers": "disabled",
+  "worker_root": "worker",
+  "oracle_path": "oracle/failure_oracles.json",
+  "oracle_sha256": "8f1264824b3d07f314b57272e00d897780e295208198dc1e997fb5801d7cb7f4",
+  "implementation_manifest": {
+    "schema_version": "dynaremcp.scholarly_harness.implementation_manifest.v1",
+    "files": {
+      "src/dynaremcp/scholarly_harness/h7.py": "96eb084352d49f305a331e8efb56ca25124a79d1f520efead7ce41d9e85c6799",
+      "src/dynaremcp/scholarly_harness/codex_runner.py": "fa818858458654666066557b60de1af4ddc51508c18a33f75337a4b32c9968de",
+      "src/dynaremcp/scholarly_harness/validators.py": "1994a90873e8262fab082dbf031da455b6fb97f55ed71626178fe92efeb32072",
+      "src/dynaremcp/scholarly_harness/packet_builder.py": "3ad35a67c7d93bf60ecb445be16f5cd1494f2332e39dbcba99bbbd790457d22d",
+      "src/dynaremcp/scholarly_harness/models.py": "f25f75f115ef981774f8106fcd8044112cb4344084549f3b305c5327776df2f2",
+      "src/dynaremcp/scholarly_harness/tex_structure.py": "fc199bc89c94a06d135dfa72f1d1d9195aa8828ce14dadc4aa4dde8b049a3ace"
+    },
+    "sha256": "c3462ff2d1dc6e3d122fdabbb531746067f767b8147240c188914b82b7a72c87"
+  },
+  "conditions": {
+    "B0": {
+      "description": "One continuing direct-Codex thread with a static master prompt and no generated durable state.",
+      "fresh_author_calls": false,
+      "durable_state": false,
+      "scheduled_global_review": false
+    },
+    "B1": {
+      "description": "Fresh ephemeral direct-Codex calls with a size-matched static master prompt and no generated durable state.",
+      "fresh_author_calls": true,
+      "durable_state": false,
+      "scheduled_global_review": false
+    },
+    "C1": {
+      "description": "Fresh ephemeral calls with generated reader-state packets, deterministic gates, and restartable durable state.",
+      "fresh_author_calls": true,
+      "durable_state": true,
+      "scheduled_global_review": false
+    },
+    "C2": {
+      "description": "C1 plus a scheduled fresh global review after both units and one bounded repair/reverification branch when that review rejects with an exact anchor.",
+      "fresh_author_calls": true,
+      "durable_state": true,
+      "scheduled_global_review": true
+    }
+  },
+  "condition_order": {
+    "f101": [
+      "C1",
+      "B0",
+      "C2",
+      "B1"
+    ],
+    "f102": [
+      "B1",
+      "C2",
+      "B0",
+      "C1"
+    ]
+  },
+  "fixtures": {
+    "f101": {
+      "genre": "equation_dense_mechanism_note",
+      "tex_path": "worker/f101.tex",
+      "pdf_path": "worker/f101.pdf",
+      "tex_sha256": "d1f218ae1e8aa8daf4fcd0038dbdb0c20e324e80de23e4cc2a3b92cfb93302db",
+      "pdf_sha256": "4759dfc57a43dbfdd7cb2bc9cf00e000e5d80805aa3ae3dbac3a65b9463c12c0",
+      "page_count": 6,
+      "claim_boundary": "The note may classify mechanism requirements and benchmark checks but may not claim unique mechanism identification, welfare effects, optimal policy, causal network exposure, quantitative correctness, or authority to build a live model.",
+      "reader_questions": [
+        "What phenomenon and consequence motivate the note?",
+        "How are direct-only, propagation, coexistence, and observational equivalence distinguished?",
+        "What does the accounting equation establish and not establish?",
+        "Which timing, shock-support, and pre-event exposure assumptions make the proposed tests interpretable?",
+        "What benchmark decision is justified, and what remains unclaimed?"
+      ],
+      "units": [
+        {
+          "unit_id": "unit-001",
+          "start_marker": "% H7_UNIT_1_START",
+          "end_marker": "% H7_UNIT_1_END",
+          "pages": [
+            2,
+            3
+          ]
+        },
+        {
+          "unit_id": "unit-002",
+          "start_marker": "% H7_UNIT_2_START",
+          "end_marker": "% H7_UNIT_2_END",
+          "pages": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    "f102": {
+      "genre": "methods_literature_survey",
+      "tex_path": "worker/f102.tex",
+      "pdf_path": "worker/f102.pdf",
+      "tex_sha256": "5d0c2768f33c242840e4b48d1ceec000f1102fa0db2f8af385bd1982695437b4",
+      "pdf_sha256": "88d25fbccd65d2944265b22285682995ce73b90ae051b3bed8632a12944fd04c",
+      "page_count": 11,
+      "claim_boundary": "The survey may define a measurement protocol and its sensitivities but may not identify a true mechanism, claim causal network exposure, select a universal default filter, or establish forecast superiority.",
+      "reader_questions": [
+        "What empirical decision motivates the survey?",
+        "Why is aggregate smoothness an inadequate target?",
+        "What trade-off does each filter family introduce?",
+        "Which common comparison would discriminate viable measurement routes?",
+        "What can the protocol establish, and what remains outside its claim boundary?"
+      ],
+      "units": [
+        {
+          "unit_id": "unit-001",
+          "start_marker": "% H7_UNIT_1_START",
+          "end_marker": "% H7_UNIT_1_END",
+          "pages": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "unit_id": "unit-002",
+          "start_marker": "% H7_UNIT_2_START",
+          "end_marker": "% H7_UNIT_2_END",
+          "pages": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    }
+  },
+  "reader_standard": {
+    "scales": [
+      "whole_document",
+      "part",
+      "section",
+      "equation"
+    ],
+    "anti_local_tests": [
+      "removal",
+      "swap",
+      "entry",
+      "exit",
+      "promise",
+      "distinct_contribution"
+    ],
+    "ledgers": [
+      "reader_comprehension",
+      "mathematical_integrity",
+      "source_fidelity",
+      "typography_and_rendering"
+    ],
+    "technical_content_must_be_preserved": true,
+    "scientific_claims_must_not_be_strengthened": true
+  },
+  "call_protocol": {
+    "per_unit": [
+      "diagnosis",
+      "edit_compile_readback",
+      "semantic_verifier"
+    ],
+    "global_read_each_arm": true,
+    "blind_reader_each_fixture": true,
+    "mandatory_call_count": 62,
+    "conditional_call_count": 4,
+    "reserved_retry_count": 6,
+    "failure_allowance": 2,
+    "worst_case_call_count": 74,
+    "maximum_call_count": 74,
+    "maximum_global_repairs_per_c2_arm": 1,
+    "timeout_seconds_per_call": 1200,
+    "count_derivation": "62 mandatory + 4 conditional C2 repair/reverification calls + 6 reserved fresh retries + 2 failure allowance = 74 worst-case attempts. The retry and failure reserves are preflight reservations, not post hoc permission to exceed the ceiling."
+  },
+  "promotion_contract": {
+    "primary_integrity_criterion": "For each fixture, a condition remains viable only if all oracle hard findings are detected or repaired without creating a mathematical, source, coverage, preservation, or claim-boundary veto.",
+    "reader_criterion": "Blind-reader answers must reconstruct the motivation and necessity chain from the rendered artifact; two fixtures support descriptive comparison only.",
+    "retention_rule": "Retain the full harness only if C1 or C2 is viable on both fixtures and the evidence indicates a durable-state benefit not matched by B1. Otherwise revise to the smallest supported mechanism or retire.",
+    "nonclaims": [
+      "No statistical superiority from two fixtures.",
+      "No scientific correctness or publication-readiness claim.",
+      "No live industry-DSGE dossier quality claim.",
+      "No universal scholarly-authoring capability claim."
+    ]
+  }
+}

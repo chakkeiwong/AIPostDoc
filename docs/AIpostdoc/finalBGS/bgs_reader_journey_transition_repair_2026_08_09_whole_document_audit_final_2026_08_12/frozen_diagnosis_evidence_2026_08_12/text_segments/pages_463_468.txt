@@ -1,0 +1,284 @@
+Technical Verification Record                                                                    448
+
+28.6     Author-Output Counterfactual Replay
+The headline path is reproduced from the released author objects.
+    The restricted candidate and synthetic checks do not by themselves recover the published
+headline experiment. We therefore change the target explicitly: instead of asking the local candidate
+to regenerate the paper, we ask whether the released author objects reproduce the three published
+magnitudes.
+    The author-output replay asks a different question from the same-surface software bridge. It
+does not ask whether the local restricted surface independently generated the paper’s posterior. It
+asks whether the public author-output path reproduces the paper’s headline LSAP counterfactual
+magnitudes.
+    The tested path loaded the public author metadata and stored result dictionary, then followed
+the public counterfactual sequence: simulate the baseline, switch off the liquidity shock, switch
+off the QE-bond shock, switch off the QE-capital shock, and compute the all-LSAP effect as the
+difference between the baseline and final masked simulation. The stored result dictionary had 2000
+draws, with parameter, initial-state, residual-shock, and flag arrays.
+    The headline results were:
+
+  1. The paper describes an annual inflation effect of about −0.9. The author-output replay gives
+     −0.89652922667113.
+
+  2. The paper describes an investment effect of nearly +8. The author-output replay gives
+     7.944702638945252.
+
+  3. The paper describes a consumption effect of about −1.2. The author-output replay gives
+     −1.1551950065782763.
+
+    This is strong evidence that the public author outputs and public counterfactual script reproduce
+the headline magnitudes. It blocks a careless claim that the headline numbers cannot be reproduced
+as author-output objects. It does not prove that our independent reconstruction generated the same
+posterior from the paper, data, and source equations.
+    The detailed replay record also reported a caveat: two intermediate counterfactual masks had
+simulation flags for 8/2000 draws, while the baseline, no-CBL-no-QE-bond, and no-CBL-no-QE-
+bond-no-QE-capital paths had zero flags. The author script does not treat those intermediate flags
+as a headline veto. They should be reported, but they do not by themselves create a published-result
+challenge.
+    The next question is whether we can regenerate comparable quantities from the local reconstructed
+pipeline rather than from the stored public author result dictionary. A bounded regeneration test
+does now exist. It takes four source-faithful extracted B16 paths, applies the official cumulative
+masks, simulates the paths again, computes observables, and applies the same headline-style formula
+as the author-output replay: the all-LSAP effect is the baseline path minus the path with CBL,
+QE-bond, and QE-capital shocks switched off.
+    That pipeline is mechanically present but scientifically vetoed. All four ranked paths produced
+finite baseline and masked state and observable arrays, so the independent-regeneration unresolved
+issue is no longer blank. But every official masked row in that bounded test still carried an OBC
+transition flag. The headline-style numbers also do not line up with the stored author-output
+headline magnitudes. In the bounded independent pipeline, the selected all-LSAP extrema are
+approximately
+                        ∆π = −19.8055,        ∆i = 6.3623,     ∆c = −8.4007,
+Technical Verification Record                                                                       449
+
+whereas the stored author-output replay gives approximately
+
+                           ∆π = −0.8965,          ∆i = 7.9447,         ∆c = −1.1552.
+
+These differences are not a paper-error verdict, because the regenerated paths are a four-draw
+bounded diagnostic and the OBC flags veto structural interpretation. They are useful for a different
+reason: they show exactly why stronger full-BGS comparison is not ready. We can no longer say
+simply that no independent route exists; we can say that a bounded route exists mechanically, but
+it is not yet an accepted structural counterfactual route.
+     The next check localizes the dates behind those headline-style quantities. This matters because a
+large counterfactual number is not just a number: it is the value of a simulated path at a particular
+date. If that date sits inside the part of the path where the lower-bound regime selector has already
+failed to find an exact spell, then the large number should not be promoted to an economic effect
+without resolving the lower-bound problem first.
+     The localization result is sharp. Looking first at the four individual source-faithful extracted
+paths, eleven of twelve selected headline extrema fall directly on dates that are already in the
+official-mask OBC failure record and also have event-level no-exact-candidate evidence. The only
+direct non-overlap is the investment maximum for the second ranked path, at 2010Q1. That date
+is not far away from the failure record: it is one quarter after a flagged date. Looking next at
+the aggregate headline dates used in the D199 comparison, the same pattern remains. Thirteen of
+fifteen selected headline dates are directly flagged, and the two non-direct investment dates are each
+one quarter away from a flagged lower-bound date.
+     The conclusion is not that the independent regenerated quantities prove the published table
+wrong. The conclusion is more disciplined and more useful: the bounded independent regeneration
+has moved the problem from “we do not have a fresh quantity pipeline” to “the fresh quantity
+pipeline is operating inside the lower-bound regime-validation failure neighborhood.” Therefore the
+unresolved scientific issue is structural lower-bound validation, not mere table generation.
+
+
+28.7       Official-Mask OBC Validation Result
+
+What happens between official mask and exact inequality failure, and why does the
+order matter?
+
+                                                               later spell         exact inequal-
+                    official mask      prefix agreement        divergence            ity failure
+
+
+
+
+Visual. Limited prefix agreement does not validate the 185-period official path.
+
+    The replay establishes that the numbers belong to the released path. It leaves one more causal
+question open: does that path satisfy the same lower-bound inequalities used to interpret the
+numbers as an exact regime-consistent counterfactual?
+    The latest OBC diagnostics add a sharper boundary to the author-output replay. The public
+counterfactual path is replayable, but the official cumulative policy masks did not clear the exact-
+regime validation test.
+    The important distinction is the lower-bound regime. A counterfactual path in an OBC model
+should be associated with an accepted constrained/unconstrained spell. The diagnostics describe
+such a spell by (l, k): current constrained periods l, and anticipated future constrained periods
+Technical Verification Record                                                                      450
+
+k. If the solver cannot find an accepted (l, k) pair, then the path may still be finite, but it is an
+approximation rather than an exact structural OBC path.
+    For the official cumulative masks, D153 found pydsge OBC flag 1. That is not the severe flag 2,
+but it is also not exact OBC acceptance. It means no accepted (l, k) pair was found and the fallback
+approximation path was used. D155 showed that finite forced-regime paths are materially different
+from the official-mask path: the maximum all-state delta was
+
+                                         645.7162202379069,
+
+and the largest plotted-variable delta was about 102.26. D157 widened the horizon to (l, k) = (6, 64),
+yet sixteen official masked rows were still flagged and no accepted BGS Dynare/OccBin counterfactual
+comparator was found. The maximum source-versus-stronger plotted-variable delta remained
+
+                                         99.46808934573954.
+
+     D160–D165 then checked the flagged events at the inequality level. Across the official-mask
+diagnostics there were 145 lower-bound flag events. The dominant failure family was the binding
+condition itself, with 74 binding-dominant events. For those 74 events, the full state-and-shock
+vectors were exported and an independent NumPy scan over the OBC candidate pairs found zero
+exact candidates. The family-4 binding margins and binding signs matched the exported event
+evidence in all 74 cases.
+     D167 then checked the timing convention for those exported vectors. The audit found that each
+exported event vector equals the pre-transition state tail plus the current masked shock, which is
+exactly the object pydsge passes into its lower-bound selector. Replaying pydsge on the exported pre-
+state and shock reproduced all 74 runtime (l, k, flag) tuples. This strengthens the event-level OBC
+unresolved issue, but it still does not supply a full-path Dynare/OccBin counterfactual comparator.
+     The independent scan also explains a possible confusion. The full five-family diagnostic margin
+vector is not a stable model or calculation at inactive conditions. Three family-1 entries differ at
+best pairs with l = 0, where the selector does not check family 1. These mismatches are inactive
+diagnostic array entries, not alternative accepted regimes. They do not rescue exact OBC validation
+for the official masks.
+     The later full-path exactness record generalized this point beyond the first event-level audit.
+Across the finite horizon checks, all 60 horizon rows were finite. But finiteness is not the same as
+exact lower-bound acceptance. Across the full-path diagnostic, all 164 flagged lower-bound events
+had zero exact candidate spells. Restricting attention to the official policy masks does not remove
+the problem: all 145 official-mask flag events also had zero exact candidate spells. Thus the current
+difficulty is not merely that a few diagnostic rows look suspicious. The official-mask counterfactual
+path has not passed the exact spell-selection test required to call the effect sizes exact structural
+OBC outputs.
+     The result is therefore:
+
+     author-output runtime reproduction: yes,        exact structural OBC validation: not yet.
+
+This is not a contradiction and not an accusation. It is the correct claim boundary. The stored
+author-output object reproduces the reported table; the official cumulative-mask effect sizes should
+not yet be presented as independently validated exact structural OBC counterfactuals.
+     The scientific interpretation is now explicit. The stored public output reproduces the headline
+LSAP counterfactual magnitudes, and a bounded fresh regeneration pipeline mechanically produces
+finite headline-style quantities. Those quantities do not establish exact structural QE/CBL effect-size
+Technical Verification Record                                                                     451
+
+validation. The reason is the combined lower-bound evidence: no accepted BGS Dynare/OccBin
+comparator has been found; all 145 official-mask flag events in the full-path record have zero exact
+candidate spells; forced-regime diagnostics change the paths by material amounts; all 16 official
+masked rows in the fresh regeneration diagnostic are flagged; and the selected regenerated headline
+dates are either directly on a flagged lower-bound date or only one quarter away. In short, the
+current acceptable wording is
+
+                        author-output and runtime approximation evidence,
+
+not
+                       independently validated exact structural effect sizes.
+    The natural rescue would be an approximation-error argument: perhaps the fallback path is not
+exact, but the error is small enough that the reported economic conclusion is unchanged. The current
+evidence does not support that rescue. Every official masked path in the bounded regeneration
+exercise is flagged: 16 out of 16. For inflation and consumption, the selected headline extrema
+directly overlap no-exact-candidate lower-bound failure dates. For investment, three quarters of the
+directly selected extrema overlap those failure dates, and the remaining selected date is within one
+quarter of one. Aggregating across the selected headline dates gives the same message: all three
+aggregate selected dates, and all twelve draw-level selected dates, are on or within one quarter of
+the failure neighborhood. Thus the current objects do not give a numerical bound saying that the
+fallback approximation error is harmless at the very dates used to form the headline QE/CBL effects.
+This fixes the wording of the economic conclusion. The exact lower-bound and structural effect-size
+claims are not open ordinary debugging tasks for the restricted report; they are stated limitations
+because the exact regime test failed. The live reproducibility question is narrower: whether the
+fresh counterfactual regeneration route and its inputs are documented well enough to support the
+author-output/accepted-approximation claim being made.
+    The post-D286 boundary check makes the reopening standard explicit. The old concern that
+this might merely be stale extraction evidence is now weaker: the fresh active-lambda selected-
+surface test ran three selected points, found one extraction-and-baseline pass, and still produced 131
+strongest-horizon official zero-exact-candidate events, with four official masked rows flagged and a
+maximum source-versus-stronger plotted-path delta of about 130.93. Under the current evidence,
+the exact structural OBC upgrade would reopen only if one of four things were supplied. First,
+the official masks could be rerun internally with zero no-exact-candidate official events and finite
+accepted paths on the selected model. Second, an independent timing-aware Dynare/OccBin or
+equivalent comparator could implement the official masks, map the headline quantities, and pass
+exactness checks. Third, a quantitative approximation error bound could show that the fallback-path
+error is small relative to the QE/CBL headline effects at the selected dates. Fourth, a source-backed
+correction could identify a different official mask object and then rerun the exactness and effect-size
+checks. None of those reopening conditions is met in the current package.
+    D294 then asks whether the currently available evidence already contains a legitimate local
+reopening route. It does not. The simple timing-shift probe reduces the aggregate count only from
+56 zero-exact events to 54 and rescues zero of the four official masks. The fresh active-lambda
+extraction still has 131 strongest-horizon zero-exact official events. The stronger search does not
+make the remaining violations numerically negligible: across the four official masks, the maximum
+best-violation scores remain between about 0.50 and 0.60. Finally, the available approximation
+comparisons are not the required same-object exact-versus-approximation error bound, and their
+diagnostic ratios are far too large to support a harmless-error story. This makes the current OBC
+finding stronger than a missing-paperwork issue. Under the evidence now in hand, the local exactness
+Technical Verification Record                                                                      452
+
+rescue routes have been exhausted; an exact structural upgrade would require a genuinely new
+object, such as an accepted exact replay, a timing-aware independent comparator, or a source-backed
+corrected mask object.
+     A later same-surface pydsge–Dynare path audit narrows this statement further. Using the
+active-lambda surface and the same shock prefix, the timing-aware Dynare/OccBin comparator
+agrees with the pydsge path through the last standard non-periodic prefix. That prefix ends at
+period 101. On that prefix all common variables pass the loose 10−2 numerical-alignment check; the
+largest residual is about 9.24 × 10−4 , and the headline macro and policy variables are below 10−3 . A
+follow-up input-contract audit then shows that the D286 nonzero initial state and residual shocks can
+be mapped into the Dynare object: the initial-state vector has full pydsge L2 coverage, the injected
+Dynare vector has the correct length and is set before occbin.solver, and the residual shock values
+match the generated Dynare surprise shocks exactly. That removes a possible object-mismatch
+objection. It does not rescue the full path. The standard Dynare/OccBin path first enters a periodic-
+regime failure at period 102. Allowing Dynare’s periodic-cycle option produces finite diagnostic
+paths, and the 102-period diagnostic is nonbinding and numerically close. But the full 185-period
+diagnostic path fails the same-object approximation bound: its largest common-variable difference is
+about 166.41, the largest headline difference is about 22.44, the largest headline error-to-pydsge-scale
+ratio is about 2.11 against a five-percent rule, and it selects a lower-bound binding spell from period
+112 onward. A stronger pydsge replay also reports fallback events from period 109 onward, with
+no exact candidate spell among those flagged fallback events and material violations beginning at
+period 138. The scientific implication is therefore precise: prefix and boundary-local alignment can
+be cited as limited cross-software evidence. Full-path exact OBC validation is not claimed; the
+evidence used for the restricted report is the author-output/OccBin-family approximation route,
+with explicit limits.
+     D388 asks whether this is merely an unfinished debugging analysis. Under the current evidence
+it is not. The four legitimate reopening routes would be a corrected official lower-bound object
+with source provenance, an accepted exact timing-aware comparator for the full official path, a
+quantitative approximation-error object that passes the declared bound, or a new source-backed
+OBC interpretation that changes the object being evaluated. None is available in the current package.
+Therefore structural QE/CBL effect-size validation remains unsupported, rather than being an
+ordinary debugging task. The OBC evidence defines a precise accepted-approximation boundary
+and motivates the next scientific question; the official policy-mask effects are not independently
+validated exact structural effects.
+Chapter 29
+
+Technical Record Of Published RES
+Objects
+
+Which of these four objects answers the question at hand, and which answer a different
+question?
+
+                 printed summary          stored path         rendered figure          structural
+                                                                                     counterfactual
+
+
+
+Visual. Each table or figure has a precise object, input lineage, and strongest reproducible conclusion.
+
+The model and numerical tests have fixed the evidentiary boundary. We now apply that boundary to
+the published tables and figures: exact table reproduction, author-path figure regeneration, bounded
+mechanism diagnostics, and same-variant appendix replication are kept distinct while their consequences
+accumulate.
+
+
+29.1       What Is Being Replicated
+
+what is the exact target object for each table, figure, and appendix?
+
+                 printed summary          stored path         rendered figure          structural
+                                                                                     counterfactual
+
+
+
+Visual. Replication must bind to a particular object.
+
+    The lower-bound test has fixed the structural boundary on the headline path. The published-
+object inquiry can therefore remain narrower: identify each table or figure, reproduce its declared
+object where possible, and state which earlier model claim that reproduction does or does not
+strengthen.
+    A replication result is meaningful only after the object being replicated is named. The official
+published paper contains several different kinds of objects: a descriptive balance-sheet figure,
+posterior parameter tables, counterfactual simulation figures, impulse-response figures, and appendix
+robustness and diagnostic material. These objects do not all test the same thing. Reproducing
+a graph from the authors’ stored output is not the same as independently estimating the model.
+Matching the authors’ posterior draws is not the same as proving that the paper’s printed appendix
+
+                                                        453
+

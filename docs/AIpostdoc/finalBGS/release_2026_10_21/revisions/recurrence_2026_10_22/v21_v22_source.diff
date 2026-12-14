@@ -1,0 +1,510 @@
+--- v21/bgs_mathematical_economic_teaching_reconstruction.tex
++++ working/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -4905,12 +4905,14 @@
+ \lambda_t\left[\frac{R^k_t}{P_t}-a'(Z_t)\right]&=0.
+ \label{eq:sw-foc-utilization-level}
+ \end{align}
+-The investment derivative has two dates.  With $x_t=I_t/I_{t-1}$ and
+-$G_t=V^i_t[1-S(x_t)]I_t$,
++The investment derivative has two dates. With $x_t=I_t/I_{t-1}$, write
++$\mathcal I_t=V^i_t[1-S(x_t)]I_t$ for the new capital installed by current
++investment. This quantity differs from the goods spent, $I_t$, whenever
++installation is inefficient. Its two relevant derivatives are
+ \begin{align}
+-\frac{\partial G_t}{\partial I_t}
++\frac{\partial\mathcal I_t}{\partial I_t}
+  &=V^i_t[1-S(x_t)-x_tS'(x_t)],\\
+-\frac{\partial G_{t+1}}{\partial I_t}
++\frac{\partial\mathcal I_{t+1}}{\partial I_t}
+  &=V^i_{t+1}x_{t+1}^{2}S'(x_{t+1}).
+ \end{align}
+ The first line is today's installation margin.  The second is the denominator
+@@ -4960,7 +4962,14 @@
+ % BGS-VISUAL-P127 (D137)
+ \BGSVisualPlacement{P127}
+ 
+-SW2007 starts from the aggregate resource constraint
++The household and firms must use the same goods account. Recall the
++distinction in Chapter 5: consumption and investment compete for current
++output, while investment adds productive capacity for a later date. SW2007
++equation (1) records current uses in log deviations. The weights $c_y$ and
++$i_y$ convert proportional consumption and investment changes into units of
++output; $z_y$ converts extra utilization into its resource cost. With
++$\varepsilon^g_t$ denoting the output-scaled government-spending disturbance,
++the resource constraint is
+ \begin{equation}
+ y_t=c_yc_t+i_yi_t+z_yz_t+\varepsilon^g_t.
+ \label{eq:sw-resource}
+@@ -4973,27 +4982,72 @@
+ \]
+ Adjustment inefficiency reduces the installed capital produced from investment;
+ it is already included in $I_t$ and is not a second use of goods here.
+-Define hats by $\hat X_t=\log[(X_t/\gamma^t)/\bar X]$ for
+-$X=Y,C,I,G$, $\hat z_t=\log Z_t$, and
+-$k_y=\bar K/(\gamma\bar Y)$, the inherited-capital/output ratio.
+-A first-order expansion gives
++First remove the common growth trend. Write $\widetilde X_t=X_t/\gamma^t$
++for output, consumption, investment, government spending and installed
++capital. Dividing the goods account by $\gamma^t$ gives
++\[
++\widetilde Y_t=\widetilde C_t+\widetilde I_t
+++a(Z_t)\frac{\widetilde K_{t-1}}{\gamma}+\widetilde G_t.
++\]
++The factor $1/\gamma$ appears because inherited capital was measured at
++date $t-1$, whereas current output is measured at date $t$. Utilization
++$Z_t$ is already stationary and has steady value one.
++
++Now measure a small movement relative to each positive detrended steady
++level. Define $\hat X_t=\log(\widetilde X_t/\bar X)$ for
++$X=Y,C,I,G,K$ and $\hat z_t=\log Z_t$. These are the same deviations
++called $x_t$ and $z_t$ earlier; hats make the conversion from levels visible.
++For example, $\widetilde C_t=\bar C\exp(\hat C_t)$, so
++$\widetilde C_t-\bar C=\bar C\hat C_t+O(2)$. Here $O(2)$ collects
++products and higher powers of the small deviations. A log deviation near
++$0.01$ means a change of about one percent of that variable's own steady
++level, not one percent of output.
++
++Utilization expenditure needs the product rule because both service
++intensity and inherited capital can move. Around $Z=1$ it expands as
++\begin{align*}
++a(Z_t)\frac{\widetilde K_{t-1}}{\gamma}
++={}&a(1)\frac{\bar K}{\gamma}
+++a'(1)\frac{\bar K}{\gamma}\hat z_t
+++a(1)\frac{\bar K}{\gamma}\hat K_{t-1}+O(2)\\
++={}&a'(1)\frac{\bar K}{\gamma}\hat z_t+O(2).
++\end{align*}
++The two terms containing $a(1)$ vanish: operating at normal utilization
++uses no extra goods under this normalization. Changes in the capital stock
++therefore have no first-order utilization-cost effect at that point.
++Subtract the steady goods account
++$\bar Y=\bar C+\bar I+\bar G$ and retain the first-order terms:
+ \[
+ \bar Y\hat Y_t=\bar C\hat C_t+\bar I\hat I_t
+ +a'(1)\frac{\bar K}{\gamma}\hat z_t+\bar G\hat G_t.
+ \]
+-There is no first-order capital-stock term because its multiplier is $a(1)=0$.
+-Dividing by $\bar Y$, define $\varepsilon^g_t=(\bar G/\bar Y)\hat G_t$:
++Dividing by $\bar Y$ turns each change into a contribution relative to
++steady output. Define $k_y=\bar K/(\gamma\bar Y)$, the inherited-capital
++ratio, and $\varepsilon^g_t=(\bar G/\bar Y)\hat G_t$:
+ \[
+ \hat Y_t=c_y\hat C_t+i_y\hat I_t+z_y\hat z_t+\varepsilon^g_t.
+ \]
+-Thus hats and the chapter's lowercase variables are the same log deviations;
+-the government disturbance is output-scaled rather than the raw log of $G$.
+-The steady resource and capital laws imply
++Thus the hatted equation is \eqref{eq:sw-resource} in the chapter's
++lowercase notation. The government disturbance is output-scaled rather than
++the raw log of $G$. The steady capital law is
++$\bar I=[1-(1-\delta)/\gamma]\bar K$: investment replaces depreciation
++and supplies growth. Dividing this relation by $\bar Y$, and using the
++steady goods account and $a'(1)=\mathcal R^{k,*}$, gives
+ \begin{align}
+ c_y&=1-g_y-i_y,\qquad g_y=\bar G/\bar Y,\\
+ i_y&=(\gamma-1+\delta)k_y,\\
+ z_y&=\mathcal R^{k,*}k_y.
+ \end{align}
++For an illustrative goods account, take steady output $100$, consumption
++$60$, investment $20$ and government spending $20$, with normal utilization.
++A one-percent increase in consumption uses $0.6$ extra units of output; a
++one-percent increase in investment uses $0.2$. If government spending and
++utilization are unchanged, the first-order output movement is
++$0.6(0.01)+0.2(0.01)=0.008$, or about $0.8$ percent. The different
++weights simply translate percentages of different-sized spending categories
++into a common output unit. These are illustrative accounting values, not a
++calibration or a prediction of the response to a purchase.
++
+ The SW process is specified in these output-scaled units:
+ \begin{equation}
+ \varepsilon^g_t=\rho_g\varepsilon^g_{t-1}+\eta^g_t+\rho_{ga}\eta^a_t.
+@@ -5042,7 +5096,15 @@
+ lagged-consumption and labor terms below come from expanding this richer
+ marginal utility, not from replacing the household's saving tradeoff.
+ 
+-The SW consumption equation is
++For the coefficients, recall $H=h/\gamma$, with $0\leq H<1$ so that
++steady habit-adjusted consumption is positive. The preference parameter
++$\sigma_c>0$ governs consumption curvature. In the source's coefficient
++notation, $W^h_*L_*/C_*$ is the steady household labor-income/consumption
++ratio, with $W^h_*$ measured in real goods. It uses the household wage,
++before the union markup, rather than the higher wage charged to firms.
++The terms $r_t$ and $\pi_t$ remain gross-rate log deviations, so
++$r_t-E_t\pi_{t+1}+\varepsilon^b_t$ is the first-order ex ante real
++return including the premium. The SW consumption equation is
+ \begin{equation}
+ c_t=c_1c_{t-1}+(1-c_1)E_tc_{t+1}
+ +c_2(l_t-E_tl_{t+1})
+@@ -5130,8 +5192,9 @@
+ c_2=\frac{(\sigma_c-1)(W^h_*L_*/C_*)}{\sigma_c(1+H)},\qquad
+ c_3=\frac{1-H}{\sigma_c(1+H)}.
+ \]
+-This is the paper-closed derivation of the SW habit Euler row. The signs also
+-become transparent: a higher required real return lowers current consumption;
++This derives the SW habit Euler row from the household problem. Holding the
++lagged and expected consumption and labor terms fixed, a higher required
++real return lowers current consumption;
+ habit pulls current consumption toward lagged consumption; and the labor term
+ appears only because the SW period utility couples consumption and hours when
+ $\sigma_c\neq 1$.
+@@ -5238,10 +5301,17 @@
+ \[
+ c_t=E_tc_{t+1}-(r_t-E_t\pi_{t+1}+\varepsilon^b_t).
+ \]
+-If habit is present, a temporary financial or policy wedge changes current
+-consumption less sharply because current consumption is tied to the previous
+-habit stock. Thus SW propagation turns the GK/BGS financial disturbance into
+-a persistent demand response.  It still leaves the other large use of output
++With habit, the inherited consumption level also matters. For an
++illustration, set $H=1/2$ and $\sigma_c=1$. The coefficients become
++$c_1=1/3$, $1-c_1=2/3$, $c_2=0$ and $c_3=1/3$. Holding lagged and
++expected consumption fixed, an increase of $0.01$ in the real-return
++bracket contributes $-0.01/3$ to current log consumption, about a third of
++one percent. Without habit, at the same curvature and under the same fixed
++arguments, its contribution is $-0.01$. This compares the local saving
++margin; a full equilibrium response also changes expectations and labor.
++Habit transmits a current consumption movement into the following period's
++inherited standard, supplying a source of persistence. The household block
++still leaves the other large use of output
+ undetermined.  The same financial disturbance also changes the value of
+ installed capital, and that value rather than the consumption Euler equation
+ selects current investment.
+@@ -5251,7 +5321,13 @@
+ The consumption block has carried the safe-return movement into household
+ demand.  Investment responds through a different margin: the shadow value of
+ installed capital relative to the goods and adjustment costs required to build
+-it.  SW2007 writes that investment dynamic as
++it. Here $q_t$ is the log deviation of the installed-capital value $Q_t$,
++and $i_t$ is the detrended investment deviation. The adjustment function
++$S$ is locally flat at steady investment growth $\gamma$; its curvature
++$\varphi=S''(\gamma)>0$ measures the additional cost of changing that
++growth rate. The disturbance $\varepsilon^i_t$ is expressed in the units
++of the solved investment equation; its conversion from primitive investment
++efficiency is derived below. SW2007 writes that investment dynamic as
+ \begin{equation}
+ i_t=i_1i_{t-1}+(1-i_1)E_ti_{t+1}+i_2q_t+\varepsilon^i_t,
+ \label{eq:sw-investment}
+@@ -5328,7 +5404,14 @@
+ financial frictions move required returns and asset prices; lower $q_t$ then
+ lowers investment through \eqref{eq:sw-investment}.
+ 
+-The arbitrage equation for the value of installed capital is
++The investment equation takes the value of installed capital as given. To
++find that value, return to the dated payoff in Chapter 6: an installed unit
++pays rental income and can be resold after depreciation. In SW notation,
++$\mathcal R^k_t=R^k_t/P_t$ is the real rental payment per unit of services,
++and $r^k_t$ is its log deviation. This rental payment is one component of
++the total holding return used by banks. Its steady value
++$\mathcal R^{k,*}$ is abbreviated $R^{k,*}$ in the source coefficients.
++The capital-valuation condition is
+ \begin{equation}
+ q_t=q_1E_tq_{t+1}+(1-q_1)E_tr^k_{t+1}
+ -(r_t-E_t\pi_{t+1}+\varepsilon^b_t),
+@@ -5388,8 +5471,9 @@
+ \label{eq:sw-q-linear-weights}
+ \end{align}
+ This is \eqref{eq:sw-q}. The weight on resale value is $q_1$; the weight on
+-the rental payoff is $1-q_1$. The equation is therefore an asset-pricing
+-identity, not an independent law of motion for $q_t$.
++the rental payoff is $1-q_1$. It is the household's capital-valuation
++optimality condition. Together with the other equilibrium conditions, it
++determines $q_t$ from expected payoffs and the required return.
+ 
+ \subsection*{The Investment-\(q\) Block As The Predecessor To BGS C.58--C.62}
+ % BGS-VISUAL-P130 (D140)
+@@ -5567,12 +5651,16 @@
+ k^s_t=k_{t-1}+z_t.
+ \label{eq:sw-capital-services}
+ \end{equation}
+-The utilization FOC gives
++The curvature of the utilization cost controls how strongly service intensity
++responds to the rental payment. SW summarizes it by
++$\psi=a''(1)/(a'(1)+a''(1))$. For positive marginal cost $a'(1)$ and
++positive finite curvature $a''(1)$, $0<\psi<1$. The utilization FOC gives
+ \begin{equation}
+ z_t=z_1r^k_t,\qquad z_1=\frac{1-\psi}{\psi}.
+ \label{eq:sw-utilization}
+ \end{equation}
+-When $\psi=1$, utilization is extremely costly to vary and $z_t$ is fixed.
++As $\psi\to1$, utilization becomes increasingly costly to vary and
++its response approaches zero.
+ When $\psi$ is small, utilization responds more strongly to the rental rate.
+ This makes the return on capital and production respond before the physical
+ capital stock has time to move.
+@@ -5685,14 +5773,21 @@
+ monetary intervention is deflationary.  The Calvo and Kimball terms below say
+ how slowly and how strategically the cost movement reaches inflation.
+ 
+-Cost minimization implies
++Let $mpl_t$ be the log deviation of the marginal product of labor and
++$w_t$ the log deviation of the real wage paid by firms. Cost minimization implies
+ \begin{equation}
+ \mu^p_t=mpl_t-w_t=\alpha(k^s_t-l_t)+\varepsilon^a_t-w_t.
+ \label{eq:sw-price-markup}
+ \end{equation}
+ The price markup is the gap between the marginal product of labor and the real
+-wage, equivalently the negative of real marginal cost. With Calvo price
+-stickiness and partial indexation, SW2007 obtains
++wage, equivalently the negative of real marginal cost. A firm keeps its old
++price with probability $\xi_p\in(0,1)$; surviving prices are indexed to
++past inflation with weight $\iota_p\in[0,1]$. The steady gross markup
++$\phi_p>1$ equals the gross-to-net output ratio under the source's
++zero-profit normalization. Kimball curvature $\varepsilon_p$ measures how
++demand elasticity changes with a firm's relative price. It is a fixed
++parameter, distinct from the dated markup disturbance $\varepsilon^p_t$.
++With these conventions, SW2007 obtains
+ \begin{equation}
+ \pi_t=\pi_1\pi_{t-1}+\pi_2E_t\pi_{t+1}
+ -\pi_3\mu^p_t+\varepsilon^p_t,
+@@ -5706,7 +5801,9 @@
+ \pi_3&=\frac{(1-\beta\gamma^{1-\sigma_c}\xi_p)(1-\xi_p)}
+ {(1+\beta\gamma^{1-\sigma_c}\iota_p)\xi_p((\phi_p-1)\varepsilon_p+1)}.
+ \end{align}
+-The markup disturbance is
++The disturbance has persistence $\rho_p$, innovation $\eta^p_t$ and
++moving-average coefficient $\mu_p$. This last coefficient differs from
++the actual price-markup deviation $\mu^p_t$. Its process is
+ \begin{equation}
+ \varepsilon^p_t=\rho_p\varepsilon^p_{t-1}+\eta^p_t-\mu_p\eta^p_{t-1}.
+ \end{equation}
+@@ -5740,7 +5837,10 @@
+ exogenous perturbation to the log elasticity, define
+ $u^p_t=-(\phi_p-1)e_{\eta,t}$.
+ To make its derivative explicit, temporarily write $m=MC^r$ and $r=p$.
+-At symmetry $r=1$ and $\bar m=1/\phi_p$. The total differential is
++At symmetry $r=1$ and $\bar m=1/\phi_p$. Here $\widehat m$ and
++$\widehat r$ denote small log deviations of real marginal cost and relative
++price from those steady values, so $dm=\bar m\widehat m$ and
++$dr=\widehat r$ to first order. The total differential is
+ \begin{align*}
+ \mathrm dF
+  &=(-1+\bar m)\,\mathrm d\eta
+@@ -5769,6 +5869,15 @@
+ price FOC. Its reset-response logic also appears in Eichenbaum and Fisher's
+ Calvo derivation \cite{eichenbaumfisher2004}, eqs. (7), (9) and appendix
+ (35)–(37); the growth and indexation conversion here is written explicitly.
++
++Before collecting the reset equation, consider an illustrative surviving
++price. Suppose it initially equals the aggregate price, current inflation is
++$0.02$ above its steady log rate, indexation has weight $\iota_p=0.5$,
++and next period's inflation deviation is $0.03$. The contract's indexed
++price rises by $0.5(0.02)=0.01$ above its steady path, while the aggregate
++price rises by $0.03$. Its relative price therefore falls by $0.02$ in
++logs. A firm resetting today must allow for this possible future erosion
++as well as for future marginal costs.
+ 
+ Let $\tilde p_t=\log(P^*_t/P_t)$,
+ $d^p_t=\pi_t-\iota_p\pi_{t-1}$ and $b_p=b$.
+@@ -5921,9 +6030,10 @@
+ \BGSVisualPlacement{P133}
+ 
+ The price block takes the real wage as part of marginal cost, so the wage can no
+-longer remain an unexplained input.  The household's marginal rate of
+-substitution, $mrs_t$, is the real wage that would compensate it at the margin
+-for supplying another unit of labor. Recall $H=h/\gamma$: yesterday's
++longer remain an unexplained input. The household's marginal rate of
++substitution is the real wage that would compensate it at the margin for
++supplying another unit of labor; $mrs_t$ denotes that compensating wage's
++log deviation. Recall $H=h/\gamma$: yesterday's
+ habit enters today's detrended consumption with this coefficient, rather than
+ $h$ alone. In the SW household problem, consumption and labor are nonseparable.
+ The ratio of marginal labor disutility to marginal consumption utility gives
+@@ -5939,8 +6049,13 @@
+ marginal disutility of labor, while habit-adjusted consumption changes the
+ value of the income earned from working.
+ 
+-With Calvo wage contracts and indexation, the real wage instead adjusts
+-gradually:
++Wage contracts survive without resetting with probability $\xi_w\in(0,1)$.
++They incorporate past inflation with indexation weight $\iota_w\in[0,1]$.
++The steady gross wage markup is $\phi_w>1$, and $\varepsilon_w$ is
++the Kimball curvature of demand for a differentiated labor type. As in the
++price block, this constant curvature differs from the dated disturbance
++$\varepsilon^w_t$. With Calvo wage contracts and indexation, the real wage
++adjusts gradually:
+ \begin{align}
+ w_t={}&w_1w_{t-1}+(1-w_1)(E_tw_{t+1}+E_t\pi_{t+1})
+ -w_2\pi_t+w_3\pi_{t-1}-w_4\mu^w_t+\varepsilon^w_t.
+@@ -5960,7 +6075,8 @@
+ \end{align}
+ Thus $\iota_w$ governs indexation, $\xi_w$ is the probability that a wage
+ cannot be reset, and the final denominator carries the Kimball curvature term.
+-The wage-markup disturbance follows
++With persistence $\rho_w$, innovation $\eta^w_t$ and moving-average
++coefficient $\mu_w$, the wage-markup disturbance follows
+ \begin{equation}
+ \varepsilon^w_t=\rho_w\varepsilon^w_{t-1}+\eta^w_t-\mu_w\eta^w_{t-1}.
+ \end{equation}
+@@ -5971,7 +6087,11 @@
+ The union buys homogeneous hours at the household wage $W^h_t$ and sells
+ its differentiated labor type at $W_t(i)$. It takes the household wage as
+ given; replacing this cost with a union-specific household labor-supply curve
+-would change the SW problem. Labor packers choose their aggregate and varieties:
++would change the SW problem. Labor packers combine differentiated hours
++$L_t(i)$, bought at nominal wages $W_t(i)$, into composite labor $L_t$
++sold at nominal wage $W_t$. The function $G_w$ describes the Kimball
++aggregation rule, and $e^w_t$ is its primitive exogenous disturbance.
++Packers choose aggregate labor and its varieties subject to that rule:
+ \begin{equation}
+ \int_0^1G_w\left(\frac{L_t(i)}{L_t};e^w_t\right)di=1,
+ \qquad\max W_tL_t-\int_0^1W_t(i)L_t(i)di.
+@@ -6049,8 +6169,9 @@
+ \end{equation}
+ After substitution, the date-$s$ bracket multiplied by real wage income is
+ $F_s=1-\eta_s+\eta_s W^h_{t+s}/[W^*_tX^w_{t,s}]$.
+-Its steady value vanishes because $W/W^h=\phi_w$. The same differentiation
+-used for prices gives
++Its steady value vanishes because $W/W^h=\phi_w$. Let $\hat r^w_{t,s}$
++denote the log deviation of the surviving date-$t$ contract's wage relative
++to the aggregate wage at $t+s$. The same differentiation used for prices gives
+ \[
+ dF_s=-(\bar\eta_w-1)
+ [D_w\hat r^w_{t,s}-(mrs_{t+s}-w_{t+s})-u^w_{t+s}],
+@@ -6061,7 +6182,15 @@
+ they vanish at first order rather than being divided out of an expectation.
+ The remaining steady real-income and SDF weights produce $(b\xi_w)^s$.
+ 
+-The contract clock supplies another indispensable term. With
++The earlier indexed-price example now acquires a wage-specific term. Keep its
++illustrative inflation deviations $0.02$ and $0.03$ and indexation weight
++$0.5$. A surviving wage loses $0.02$ in real log value relative to its
++steady path. If the aggregate real wage also rises by $0.01$ above its
++growth path, that contract loses $0.03$ relative to the aggregate wage.
++Both inflation and the changing real wage matter to a union choosing a wage
++that may remain in force.
++
++The contract clock supplies these two adjustments. With
+ $\tilde w_t=\log(W^*_t/W_t)$ and
+ $d^w_t=w_t-w_{t-1}+\pi_t-\iota_w\pi_{t-1}$,
+ the one-period relative-wage change is
+@@ -6254,7 +6383,12 @@
+ notional rate wants to cross the bound, which future dates are actually in the
+ constrained regime?
+ 
+-The SW policy rule is
++Write $y^p_t$ for the log deviation of flexible-price, flexible-wage
++output in the absence of markup shocks. Then $y_t-y^p_t$ is the output
++gap. The smoothing coefficient $\rho$ preserves part of the previous
++rate; $r_\pi$, $r_Y$ and $r_{\Delta y}$ are the responses to inflation,
++the gap and the gap's change. The policy disturbance is $\varepsilon^r_t$,
++with persistence $\rho_R$ and innovation $\eta^r_t$. The SW rule is
+ \begin{equation}
+ r_t=\rho r_{t-1}+(1-\rho)\{r_\pi\pi_t+r_Y(y_t-y^p_t)\}
+ +r_{\Delta y}\{(y_t-y^p_t)-(y_{t-1}-y^p_{t-1})\}
+@@ -6268,14 +6402,29 @@
+ The coefficient $\rho$ gives the policy rate inertia.  Conditional on that
+ inertia, the central bank responds to inflation, the level of the output gap,
+ and the change in the output gap; $\varepsilon^r_t$ adds a persistent policy
+-disturbance.  Potential output $y^p_t$ is the flexible-price and flexible-wage
+-output level without markup shocks. BGS later replaces the unconstrained policy
++disturbance. Potential output $y^p_t$ is the log deviation of flexible-price,
++flexible-wage output without markup shocks. BGS later replaces the unconstrained policy
+ rate with a notional rate and imposes a lower bound, but
+ \eqref{eq:sw-policy} is the canonical SW starting point.
+ 
+-The source's measurement vector uses quarterly percentage units. Since this
+-chapter has used raw log deviations, its growth and inflation deviations must
+-be multiplied by 100. Define $\bar\gamma=100\log\gamma$,
++The data record growth in output, while $y_t$ records a level deviation
++from a growing path. To see the difference before collecting the observables,
++return to $Y_t=\gamma^t\bar Y\exp(y_t)$. Consecutive log levels satisfy
++\[
++100\log\frac{Y_t}{Y_{t-1}}
++=100\log\gamma+100(y_t-y_{t-1}).
++\]
++The steady level $\bar Y$ cancels and one period of trend growth remains.
++For illustration, if trend log growth is $0.5$ percent per quarter and
++the output deviation rises from $0.010$ to $0.012$, measured log growth
++is $0.5+100(0.012-0.010)=0.7$ percent. The level can stay above trend
++without continuing to add to growth: a constant positive $y_t$ gives
++growth equal to its trend rate.
++
++The same subtraction produces consumption, investment and real-wage growth.
++The source's measurement vector uses quarterly percentage units, so raw log
++deviations in these growth rates and in inflation are multiplied by 100.
++Define $\bar\gamma=100\log\gamma$,
+ $\bar\pi=100\log\bar\Pi$, and let $\bar l$ be the data's chosen mean
+ log-hours level in percent. For the observed quarterly net policy rate put
+ $\bar r=100(\bar R-1)$; then
+@@ -6524,8 +6673,8 @@
+ that replaces \(k^s_t\) by \(k^p_t\) in the return equation has moved the
+ production timing.
+ 
+-The utilization limit cases also matter for BGS. If \(\psi=1\), then
+-\((1-\psi)/\psi=0\) and utilization does not amplify capital-return
++The utilization limit cases also matter for BGS. As \(\psi\to1\),
++\((1-\psi)/\psi\to0\) and utilization ceases to amplify capital-return
+ movements. If \(\psi\) is small, utilization reacts strongly to the rental
+ rate, so a financial shock can move current production even before installed
+ capital changes much. Thus variable utilization is one of the channels through
+@@ -6629,7 +6778,11 @@
+ \BGSVisualPlacement{P126}
+ 
+ The SW policy rule responds to inflation, the output gap, output-gap growth,
+-and an autoregressive monetary-policy shock. In schematic notation,
++and an autoregressive monetary-policy shock. For the BGS comparison, write
++the response coefficients as $\phi_\pi$, $\phi_y$ and
++$\phi_{\Delta y}$ in place of $r_\pi$, $r_Y$ and $r_{\Delta y}$,
++and let $\Delta$ denote the current-minus-previous-period change.
++In this notation,
+ \begin{equation}
+ r_t=\rho r_{t-1}
+ +(1-\rho)\{\phi_\pi\pi_t+\phi_y(y_t-y^p_t)\}
+@@ -6642,8 +6795,16 @@
+ the policy rule already requires a flexible-price/flexible-wage auxiliary
+ allocation.
+ 
+-BGS keeps the output-gap logic but changes the policy environment. It adds a
+-spread term and a lower-bound distinction:
++BGS keeps the output-gap logic but changes the policy environment. Put
++$y^{gap}_t=y_t-y^p_t$. The notional rate $r^s_t$ is what the rule requests;
++the actual rate $r^n_t$ respects the lower bound. The coefficient $\phi_s$
++measures the response to the expected capital--deposit spread. Here BGS's
++$r^k_{t+1}$ denotes the total holding-return deviation on capital, including
++resale value, rather than SW's rental-payment deviation. The expected real
++deposit-return deviation for $t$ to $t+1$ is
++$r^d_t=r^n_t-E_t\pi_{t+1}+v_{u,t}$, including the household premium
++$v_{u,t}$; $v_{r,t}$ is the policy disturbance. With gross nominal floor $R_{\min}$
++and steady gross rate $\bar R$, the rule and its constrained rate are
+ \begin{align}
+ r^s_t&=\rho r^s_{t-1}
+ +(1-\rho)\{\phi_\pi\pi_t+\phi_y y^{gap}_t
+@@ -6661,6 +6822,7 @@
+ flexible-output block, the spread helper, and the OBC/lower-bound logic are
+ not separable extras. They are all required to define the BGS policy row.
+ 
++\par\noindent\begin{minipage}{\textwidth}
+ \subsection*{The SW-to-BGS receiving-row table}
+ 
+ The table maps each SW source row to its BGS receiving role:
+@@ -6688,6 +6850,8 @@
+ \end{tabular}
+ \end{center}
+ 
++\end{minipage}\par
++
+ \subsection*{Five SW-to-BGS coherence rules}
+ 
+ The SW backbone gives five immediate tests for later BGS candidates.
+@@ -6725,9 +6889,11 @@
+ long bonds, and the lower bound.
+ 
+ 
++\par\noindent\begin{minipage}{\textwidth}
+ \section{SW-to-GK Interface}
+ % BGS-VISUAL-P135 (D145)
+ \BGSVisualPlacement{P135}
++\end{minipage}\par
+ 
+ The policy and measurement rows have completed the macro side of the handoff.
+ Three economic quantities now connect it to the GK/BGS financial block. First,
+--- v21/visual_master_catalog.tex
++++ working/visual_master_catalog.tex
+@@ -979,7 +979,7 @@
+ % P127 / D137 / resource_allocation
+ \expandafter\def\csname bgsvisual@P127\endcsname{%
+   \BGSVisualQuestion{where can an extra unit of current output go, and which uses consume resources rather than produce them?}%
+-  \BGSVisualCards{consumption}{investment}{government use}{utilization and adjustment costs}{investment can crowd out current consumption unless current output or other absorption changes.}%
++  \BGSVisualCards{consumption}{investment and installation}{government use}{extra utilization costs}{investment can crowd out current consumption unless current output or other absorption changes.}%
+ }
+ 
+ % P128 / D138 / habit_timeline

@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\title{A Reader-Facing Foundation For The BGS Benchmark}
+\author{DynareMCP AI-PostDoc Benchmark Lane}
+\date{May 27, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Why This Foundation Starts With The Baseline}
+
+The BGS benchmark is difficult because it mixes a lower-bound monetary policy problem with
+medium-scale real frictions, banking, and quantitative easing. A reader cannot judge those
+extensions until the simpler policy spine is clear. The benchmark therefore starts from the
+Guerrieri--Iacoviello occasionally binding constraint model and its companion New Keynesian
+example code, which provide a small but inspectable baseline for a notional policy rate, a lower
+bound, and a two-regime solution logic.
+
+This document is not a corrected BGS model and it is not a local execution report. The OccBin,
+Dynare, and pydsge witnesses used in the benchmark are cited sources or local specifications, not
+runs performed here. The purpose is narrower: to teach the baseline mechanisms that later BGS
+extensions must map to, and to keep unresolved extension gaps visible.
+
+\section{Intertemporal Demand}
+
+The household side of the baseline links consumption demand to the expected real return. In the
+paper notation of Guerrieri and Iacoviello's Section 5.1 model, marginal utility today equals
+discounted expected marginal utility tomorrow times the gross nominal return divided by next
+period inflation:
+\begin{equation}
+  u_{c,t}
+  =
+  \beta\,\mathbb{E}_t
+  \left[
+    u_{c,t+1}\frac{R_t}{\Pi_{t+1}}
+  \right].
+  \label{eq:baseline-euler}
+\end{equation}
+The companion \texttt{dnk.mod} file represents the same mechanism in log/exponential code form:
+\begin{equation}
+  \exp(uc_t)
+  =
+  \beta\exp\{r_t-\Delta p_{t+1}+uc_{t+1}\}.
+  \label{eq:baseline-euler-code-form}
+\end{equation}
+Equation~\eqref{eq:baseline-euler} is the economic object; equation
+\eqref{eq:baseline-euler-code-form} is a code-form witness. The benchmark must not jump from this
+representative-household Euler condition to the BGS habit and household-splitting block. Those are
+extensions and remain unsafe to present as solved baseline mathematics until the habit and growth
+normalization derivations are closed.
+
+\section{Inflation And Price Setting}
+
+The baseline price-setting block gives the model its nominal rigidity. In the inspected OccBin
+equation file and companion code, inflation is related to expected inflation and a markup or price
+distortion object:
+\begin{equation}
+  \log \Pi_t-\iota_p \log \Pi_{t-1}
+  =
+  \beta\left(\mathbb{E}_t\log \Pi_{t+1}-\iota_p\log \Pi_t\right)
+  -\epsilon_p\log\left(\frac{X_{p,t}}{X_p}\right)
+  +u_{p,t}.
+  \label{eq:baseline-phillips}
+\end{equation}
+The code witness omits an explicit price-shock term in the inspected baseline implementation, so
+the exposition should treat the shock term as part of the source-level expression rather than as a
+verified code feature. Economically, this equation says that nominal rigidity creates a channel
+from real distortions into inflation dynamics. That channel is what later makes financial and QE
+extensions meaningful, but the financial block is not part of the baseline price-setting proof.
+
+\section{The Notional Policy Rule}
+
+The lower-bound problem starts with a notional rate: the policy rate the central bank would like to
+set before the constraint binds. In the paper-level baseline this object is a Taylor-type rule:
+\begin{equation}
+  Z_t
+  =
+  R\left(\frac{\Pi_t}{\Pi}\right)^{\phi_\pi}
+   \left(\frac{Y_t}{Y}\right)^{\phi_y}.
+  \label{eq:baseline-notional-rule}
+\end{equation}
+The companion code uses a smoothed log version of this rule. The difference matters. A reader
+should learn equation~\eqref{eq:baseline-notional-rule} as the conceptual notional-rate object and
+then read the smoothed code expression as an implementation variant, not as an identical printed
+equation.
+
+\section{The Lower Bound And Two Regimes}
+
+The actual policy rate is the notional rate when the lower bound is slack. In gross-rate notation:
+\begin{equation}
+  R_t = Z_t.
+  \label{eq:baseline-slack-rate}
+\end{equation}
+When the lower bound binds, the gross paper representation and the log/net code representation use
+different units. The paper writes the lower-bound idea as
+\begin{equation}
+  R_t = \max\{Z_t,1\},
+  \label{eq:baseline-gross-bound}
+\end{equation}
+while the constrained companion file fixes the log/net policy rate at zero:
+\begin{equation}
+  r_t=0.
+  \label{eq:baseline-binding-code-rate}
+\end{equation}
+The model is therefore not just a Taylor rule with a decoration. It is a regime-switching problem:
+one regime uses the reference policy equation and the other uses the binding-rate equation. The
+OccBin driver supplies explicit switch and relax conditions for moving between those regimes. That
+regime discipline is the baseline idea BGS must inherit before QE reactions at the lower bound can
+be interpreted.
+
+\section{Real-Side Accounting}
+
+The baseline model also contains real-side accounting and production conditions. The inspected
+resource row is richer than the textbook identity \(Y=C+I+G\): it includes consumption, capital,
+labor income, capital returns, taxes, debt, and bond-return terms. For exposition, the safe claim is
+that the baseline has an accounting block tying household choices, production, and fiscal/bond
+objects together. A simplified national-accounting equation would be a new transformation, not a
+direct source equation.
+
+The production side supplies output and factor-price conditions. It is safe to teach these as the
+baseline real-side closure of the New Keynesian model. It is not safe to treat them as a proof of
+BGS bank-held capital, central-bank asset purchases, or intermediary incentive constraints.
+
+\section{Where The BGS Extensions Fit}
+
+With the baseline in place, the BGS benchmark can be read as an ordered set of extensions rather
+than a pile of equations. Sims--Wu style QE rules provide a comparison class for asset-purchase
+policy at the lower bound. Smets--Wouters style equations provide medium-scale real and nominal
+frictions. The BGS paper then adds project-specific liquidity, QE, and banking mechanisms.
+
+Three gaps remain especially important. First, the habit and growth-normalization route from BGS
+utility to its linearized consumption equation is not closed here. Second, the banking block has
+source and YAML witnesses, but the primitive derivation of the incentive and balance-sheet system
+remains open. Third, none of the cited code witnesses has been run in this benchmark step. These
+are not cosmetic caveats. They define what a later exposition or Snapshot 08 may not claim.
+
+\section{Reader Contract For The Next Step}
+
+The next step may use this exposition only as a candidate human-readable foundation. It still must
+pass scholarly exposition review and the reader-facing exposition gate. Snapshot 08 remains
+blocked until the full benchmark sequence reaches an authorization gate and that gate says
+authorized.
+
+\begin{thebibliography}{9}
+\bibitem{guerrieri-iacoviello-occbin}
+Luca Guerrieri and Matteo Iacoviello.
+\newblock OccBin: A toolkit for solving dynamic models with occasionally binding constraints
+easily.
+\newblock \emph{Journal of Monetary Economics}, 70:22--38, 2015.
+
+\bibitem{sims-wu-toolkit}
+Eric Sims and Jing Cynthia Wu.
+\newblock Evaluating central banks' tool kit: Past, present, and future.
+\newblock Technical source used here only as a QE/ZLB extension comparator.
+
+\bibitem{smets-wouters-2007}
+Frank Smets and Raf Wouters.
+\newblock Shocks and frictions in US business cycles.
+\newblock \emph{American Economic Review}, 97(3):586--606, 2007.
+\end{thebibliography}
+
+\end{document}

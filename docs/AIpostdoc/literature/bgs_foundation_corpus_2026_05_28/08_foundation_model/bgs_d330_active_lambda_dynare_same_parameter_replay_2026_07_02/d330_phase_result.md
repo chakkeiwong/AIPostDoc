@@ -1,0 +1,16 @@
+# D330 Phase Result: Active-Lambda Dynare Same-Parameter Replay
+
+Verdict: `D330_SAME_SURFACE_REPLAY_RUNTIME_BLOCKED`
+
+D330 patched the Dynare parameter surface but bounded Dynare/OccBin runtime did not produce finite usable branches.
+
+Primitive patch: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d330_active_lambda_dynare_same_parameter_replay_2026_07_02/run/d330_primitive_assignment_patch.tsv`.
+Run summary: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d330_active_lambda_dynare_same_parameter_replay_2026_07_02/run/d330_occbin_run_summary.tsv`.
+Primitive comparison: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d330_active_lambda_dynare_same_parameter_replay_2026_07_02/run/d330_primitive_parameter_comparison.tsv`.
+Derived comparison: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d330_active_lambda_dynare_same_parameter_replay_2026_07_02/run/d330_derived_bank_constant_comparison.tsv`.
+Bank coefficients: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d330_active_lambda_dynare_same_parameter_replay_2026_07_02/run/d330_bank_structural_coefficient_comparison.tsv`.
+Row replay: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d330_active_lambda_dynare_same_parameter_replay_2026_07_02/run/d330_row_coefficient_alignment.tsv`.
+Top row differences: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d330_active_lambda_dynare_same_parameter_replay_2026_07_02/run/d330_top_coefficient_differences.tsv`.
+Classification: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d330_active_lambda_dynare_same_parameter_replay_2026_07_02/run/d330_classification.tsv`.
+
+Nonclaims: no final BGS replication, no exact OBC validation, no paper-error claim, no posterior/convergence claim, and no structural QE/CBL effect-size validation.

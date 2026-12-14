@@ -1,0 +1,5 @@
+# D328 Node 001: Solution State Partition
+
+Verdict: `D328_STATE_PARTITION_NOT_SUFFICIENT_NEXT_SOLUTION_MATRIX_COMPARISON`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d328_solution_state_partition_semantics_2026_07_02/run/d328_solution_state_partition_semantics_result.json`.

@@ -1,0 +1,181 @@
+\textbf{A change in convention can change the economy.} The paper, its
+derivations, and the code must determine which quantities and transition laws
+the model contains. The comparisons below hold the twenty-unit purchase
+constant and change one convention at a time. Some alternatives are ruled out
+by source equations; others expose a source--code conflict. Each convention first
+changes a particular equation; tracing that change through the remaining model
+reveals whether the competing readings describe the same economy.
+
+\subsection{The capital clock}
+
+Suppose a machine costs one unit to install at the end of quarter $t$ and
+depreciates by five percent per quarter. If inherited end-of-last-quarter
+capital is $K_{t-1}=100$ and investment is $I_t=5$, with unit efficiency and
+no installation costs, then
+\begin{equation}
+K_t=0.95K_{t-1}+I_t=0.95(100)+5=100.
+\label{eq:sme-bgs-candidate-capital-clock}
+\end{equation}
+The machine installed today belongs to end-of-period $K_t$, not to the capital stock
+that produced during the already-started quarter. A source or code convention
+that lets $I_t$ produce in $Y_t$ first changes the production function and the
+capital return. This is not a cosmetic index choice: the bank receives a rental
+payoff one period too early.
+
+The limiting cases confirm the timing. If $I_t=0$, the stock falls to 95. If
+$\delta=0$, the inherited stock survives unchanged. These results provide the
+same timing check needed for production BGS appendix equation (C.7), the capital payoff BGS appendix equation (C.8),
+accumulation BGS appendix equation (C.11), and the resulting bank net-worth equations.
+
+\subsection{How future bank net worth is discounted}
+
+Consider one extra unit of bank net worth tomorrow. In this illustration,
+$\sigma$ is the banker's survival probability, the role played by $\theta$
+in the BGS notation above. The banker exits with probability $1-\sigma$;
+if it survives, the unit supports future assets. Its value is
+\begin{equation}
+\Omega_{t+1}=(1-\sigma)+\sigma
+\frac{\partial V_{t+1}}{\partial N_{t+1}}.
+\label{eq:sme-bgs-candidate-omega}
+\end{equation}
+Here $V_{t+1}$ is optimized value; proportionality to net worth additionally
+requires a finite optimum, net worth as the sole individual state, and
+size-homogeneous constraints at given prices. This $\Omega$ contains only
+the exit and continuation components; the household discount factor still
+multiplies it. Omitting the continuation derivative, or taking it with respect to a different
+state, changes the current bank shadow value even when all reported parameters
+are unchanged. That difference enters the bank's excess-return condition before
+it reaches the observation equation. Both conventions can produce a finite
+likelihood because each likelihood evaluates a different candidate economy.
+
+The distinction has both an economic and an algebraic check. If bank capacity
+is slack and the continuation derivative carries no capacity value, that term
+cannot create a positive spread by itself. If capacity binds, one additional
+unit of internal funds may be worth more than one unit paid directly to the
+household. The source derivation and the code's state transition must therefore
+agree on whether $\Omega$ combines the exit payoff with this continuation value
+and on which net-worth state the derivative is taken.
+
+\subsection{What an entering bank inherits}
+
+Suppose total valued assets are 170 and an entrant is capitalized at ten
+percent. If the base is total assets, entrant net worth is 17. If the base is
+bank-held assets of 100, entrant net worth is 10. Both calculations can be
+described as ``ten percent capitalization.'' They imply different persistence
+of bank net worth and therefore different capacity in the next purchase.
+
+\begin{equation}
+N^{\rm total}=0.10(170)=17,
+\qquad
+N^{\rm bank}=0.10(100)=10.
+\label{eq:sme-bgs-candidate-entrant-base}
+\end{equation}
+The printed bank-held base also has a date. BGS appendix equation (C.25) uses bank-held assets
+valued at $t-1$, with no deposit-return factor. Its BGS appendix equation (C.77) linearization preserves
+that base and introduces $1/\gamma$ when lagged assets are detrended. The
+historical YAML instead combines bank-held steady weights with total-quantity
+deviations, a distinct hybrid. The detailed source chapter separates the
+source law, this historical hybrid, and the pure total-asset comparator. The
+first downstream receiver is bank capacity. A later posterior or impulse
+response can show the consequences of a declared law; it cannot replace the
+source comparison that identifies which law was used.
+
+\subsection{Where an investment shock enters}
+
+An innovation earns the name investment shock only after its economic effect
+is specified. In one deliberately separate illustration, let $\bar I$ be
+reference investment and let $\kappa$ measure how its deviation raises the
+capital-goods price. A price-unit disturbance $\eta^Q_t$ enters that condition:
+\begin{equation}
+Q_t-1-\kappa(I_t-\bar I)=\eta^Q_t.
+\label{eq:sme-bgs-candidate-investment-shock}
+\end{equation}
+In another, a disturbance $\eta^K_t$ measured in units of capital enters
+accumulation directly:
+\begin{equation}
+K_t=(1-\delta)K_{t-1}+I_t+\eta^K_t.
+\label{eq:sme-bgs-candidate-shock-receiver}
+\end{equation}
+The shared name conceals different physical mechanisms. The first innovation
+changes the cost of installing a machine; the second creates capital. The
+equation in which the shock first appears therefore distinguishes the two
+illustrations. Neither is a complete derivation of the BGS efficiency shock.
+A multiplicative efficiency primitive in
+$K_t=(1-\delta)K_{t-1}+e^{v^i_t}[1-S(I_t/I_{t-1})]I_t$
+affects both accumulation and the installation first-order condition. Its
+coefficient changes when the latter is divided to solve for investment.
+The same primitive must therefore be traced through both equations; the
+printed BGS appendix equations (C.58) and (C.59) scaling discrepancy cannot be settled by choosing one
+receiver and ignoring the other.
+
+\subsection{The long bond's payoff and units}
+
+A long bond priced at $q_t$ cannot be interpreted until its coupon and resale
+units are declared. Here $q_t$ is a price in current goods. If the bond pays
+one nominal unit at $t+1$, that coupon buys
+$1/P_{t+1}$ units of goods when received. A simple perpetuity-like real return
+is therefore
+\begin{equation}
+R^b_{t+1}=\frac{1/P_{t+1}+q_{t+1}}{q_t}.
+\label{eq:sme-bgs-candidate-bond-return}
+\end{equation}
+This example isolates a nominal coupon's conversion into goods. BGS instead
+specifies a real coupon and a decaying claim. Here $\kappa$ is the fraction of
+the bond claim remaining after payment, a different coefficient from the
+investment-price slope in the preceding illustration. This gives the return
+$(1+\kappa q_{t+1})/q_t$ in its real-price convention. Its unit coupon and
+decay factor must be carried together when comparing that equation with code.
+Scaling the coupon by annualized output, or treating $q$ as a yield rather than
+a price, changes both the bank-return equation and the bond-pricing equation.
+The units expose the mismatch without requiring posterior evidence: a gross
+return is dimensionless, so its coupon and price must first be expressed in
+compatible real units.
+
+\subsection{A zero stock and its observation}
+
+Let $L_t$ be liquidity in real goods, with nominal counterpart $L^{nom}_t=P_tL_t$,
+and let $Y_t$ be real quarterly output. Suppose steady-state liquidity is zero,
+$\bar L=0$. Then
+$\log L_t-\log\bar L$ is undefined. The level deviation $L_t-\bar L$ is well
+defined, and a GDP-scaled observation $100L_t/Y_t$ may also be defined, but
+they represent different quantities:
+\begin{equation}
+\bar L=0\quad\Longrightarrow\quad
+\log L_t-\log\bar L\ \text{is undefined},
+\qquad
+\widetilde L_t=100\frac{L_t}{Y_t}\ \text{may be defined}.
+\label{eq:sme-bgs-candidate-zero-liquidity}
+\end{equation}
+The same share is $100L^{nom}_t/(P_tY_t)$; scaling by annualized GDP instead
+divides it by four. The declared transformation enters both the state transition and the
+measurement equation. A filtered series with nonzero values cannot make an
+undefined log deviation into a valid structural state.
+
+\subsection{What distinguishes a supported interpretation}
+
+An explicit convention in an author equation, a complete executable model, or
+a derivation that propagates the convention through every affected equation can
+establish one interpretation. A likelihood comparison can show that two
+candidate economies imply different data distributions, but without source
+support it cannot identify which convention the author intended. A replay can
+reproduce a table conditional on one candidate; reproduction does not make that
+candidate unique.
+
+The detailed Appendix C derivations can now be organized by their economic
+content. A return equation must declare its payoff, units, and date. A net-worth
+equation must declare the asset base it scales. A liquidity equation must say
+whether the quantity is a level, deviation, or observation. A regime equation
+must satisfy its notional-rate inequalities on the path it generates. These
+questions matter more than the ninety-six row numbers because they identify
+what each equation determines and where its result enters next.
+
+These six checks identify where competing equations first change an economy.
+They are not six independent binary switches defining an automatically
+admissible family. Each proposed combination must satisfy its own derivations,
+timing, units and closure. Surviving specifications can be compared by source
+and code support, with genuine unresolved conflicts stated explicitly. Convenience cannot
+turn one candidate's numerical results into results from a unique BGS economy.
+
+These comparisons show why source equations, code, and a complete derivation
+must be read together. The source references below identify the relations
+that each interpretation must satisfy.

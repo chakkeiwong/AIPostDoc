@@ -1,0 +1,3245 @@
+Annotated Study Copy Of The GertlerKaradi QE Mechanism
+Foundation Notes For The BGS Benchmark
+
+BGS Foundation Study Note
+
+June 6, 2026
+
+Preface
+BGS is dicult because it is not just one mechanism.
+
+It combines monetary policy at a lower
+
+bound, central-bank asset purchases, banking frictions, medium-scale macro propagation, balancesheet observables, and nonlinear estimation methods. A reader cannot evaluate such a model if the
+draft begins with local code rows or a pile of equations. The draft needs an economic spine.
+This note starts with the closest spine for the BGS quantitative-easing question: Gertler and
+Karadi [1].
+
+In that model, banks nance long assets with deposits and net worth.
+
+Depositors
+
+limit bank leverage because bankers can divert assets. When the constraint binds, risky assets earn
+excess returns over the safe return. Central-bank purchases matter because the central bank can
+absorb assets without facing the same private incentive constraint. The strength of QE depends on
+which asset the central bank buys and how much households can undo the purchase through direct
+arbitrage.
+BGS should be read as an extension of this logic rather than a replacement for it. It adds a
+richer SmetsWouters macro block, a notional and constrained policy-rate structure, exogenous and
+lower-bound-responsive QE quantities, central-bank liquidity objects, observed balance-sheet series,
+shock processes, and estimation machinery. Those layers are mentioned only after the foundation
+mechanism is in place, because the rst job is to understand the constrained banking channel itself.
+
+i
+
+Contents
+1
+
+Annotated Study Copy Of GertlerKaradi (2013)
+1.1
+
+2
+
+How To Read This Chapter
+
+1
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+1
+
+A First-Year Reader Map Before The Equations . . . . . . . . . . . . . . . . . . . . . . . .
+
+1
+
+A Math Reader's Economic Dictionary . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+3
+
+1.2
+
+GK2013 Section 2.1: Households
+
+1.3
+
+GK2013 Section 2.2: Banks
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+5
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+7
+
+1.3.1
+
+GK2013 Section 2.2.1: The Bank's Maximization Problem . . . . . . . . . . .
+
+8
+
+1.3.2
+
+GK2013 Section 2.2.2: Solution . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+9
+
+1.3.3
+
+GK2013 Section 2.2.3: Aggregation . . . . . . . . . . . . . . . . . . . . . . . .
+
+15
+
+1.4
+
+GK2013 Section 2.3: Central Bank Asset Purchases . . . . . . . . . . . . . . . . . . .
+
+16
+
+1.5
+
+GK2013 Section 2.4: Direct Household Securities Holdings . . . . . . . . . . . . . . .
+
+17
+
+1.6
+
+GK2013 Section 2.5: Long-Term Bond Yields
+
+. . . . . . . . . . . . . . . . . . . . . .
+
+19
+
+1.7
+
+GK2013 Section 3: Production Sector, Government, And Equilibrium . . . . . . . . .
+
+22
+
+1.7.1
+
+GK2013 Section 3.1.1: Intermediate Goods Producers
+
+22
+
+1.7.2
+
+GK2013 Section 3.1.2: Capital Goods Producers
+
+. . . . . . . . . . . . . . . .
+
+23
+
+1.7.3
+
+GK2013 Section 3.1.3: Retail Firms
+
+. . . . . . . . . . . . . . . . . . . . . . .
+
+24
+
+1.7.4
+
+GK2013 Section 3.2: Government Policy . . . . . . . . . . . . . . . . . . . . .
+
+26
+
+1.7.5
+
+GK2013 Section 3.3: Resource Constraint And Equilibrium
+
+. . . . . . . . . . . . .
+
+. . . . . . . . . .
+
+27
+
+1.8
+
+Source Question-Answer Coverage Check . . . . . . . . . . . . . . . . . . . . . . . . .
+
+28
+
+1.9
+
+Hando To BGS
+
+30
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+BGS Hando And Open Frontiers
+
+31
+
+2.1
+
+What BGS Adds After The Foundation
+
+. . . . . . . . . . . . . . . . . . . . . . . . .
+
+2.2
+
+Derivation Frontiers
+
+31
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+31
+
+2.3
+
+Executable And Empirical Frontiers
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+32
+
+2.4
+
+A Sensible Research Proposal From This Foundation . . . . . . . . . . . . . . . . . .
+
+32
+
+ii
+
+Chapter 1
+
+Annotated Study Copy Of
+GertlerKaradi (2013)
+1.1 How To Read This Chapter
+This chapter is deliberately written as a study copy of Gertler and Karadi [1]. The point is not
+to invent a new foundation model or to paraphrase the paper's prose. The point is to borrow the
+paper's equation order, notation, and section rhythm, then annotate the compressed steps that a
+junior researcher has to understand before using the model as a BGS benchmark.
+The source order controls the chapter: GK2013 section 2.1 on households, section 2.2 on banks,
+section 2.3 on central-bank asset purchases, section 2.4 on direct household securities holdings,
+section 2.5 on long-term bond yields, and section 3 on the production sector, government, and
+equilibrium. BGS enters only after this sequence, as an extension target.
+
+A First-Year Reader Map Before The Equations
+Before the equation-by-equation study copy begins, it helps to know what the chapter is trying
+to make intelligible.
+
+GK2013 is a portfolio-balance QE model inside a DSGE environment.
+
+Its
+
+distinctive mechanism is not that the central bank buys assets in a vacuum. The mechanism is that
+private banks are balance-sheet constrained, private households do not perfectly arbitrage all long
+securities, and the central bank can change who has to hold the long assets.
+
+Recurring notation.
+
+1
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Symbol
+
+Reader meaning
+
+Where it rst matters
+
+Ct , Lt , uC,t
+Λt,t+1
+
+consumption, labor, and marginal utility
+household stochastic discount factor
+
+Rt+1
+
+safe gross real return
+
+Qt , st , St
+
+private capital-claim price, individual
+holdings, aggregate supply
+long government-bond price, individual
+holdings, aggregate supply
+individual and aggregate bank net
+worth, deposits
+banker continuation value and
+incentive-constraint multiplier
+divertibility of private assets and
+relative divertibility of bonds
+
+household FOCs, eqs. (1)(4)
+safe Euler equation and all asset
+pricing
+baseline return in bank and
+household spread equations
+bank balance sheet and
+private-security returns
+bond return, bond purchases, and
+yield mapping
+balance-sheet capacity and
+nancial accelerator
+source of positive excess returns
+
+qt , bt , Bt
+nt , Nt , dt
+Vt , λt
+θ, ∆
+
+ϕt , Ωt
+Stg , Btg
+Sth , Bth , κ
+Ψt , inbt
+
+Mechanism map.
+
+adjusted leverage and marginal value of
+bank net worth
+central-bank holdings of private
+securities and bonds
+direct household holdings and
+transaction-cost elasticity
+excess-return wedge in long-bond pricing
+and yield to maturity
+
+2
+
+why bond spreads are scaled
+versions of private-security
+spreads
+how net worth becomes asset
+demand capacity
+LSAP balance-sheet intervention
+whether households undo
+central-bank purchases
+bridge from model spreads to
+observed long yields
+
+The chapter has six moving parts. First, the household prices the safe return
+
+with Λt,t+1 . Second, banks use deposits and net worth to hold private securities and long bonds.
+Third, depositors impose an incentive constraint because bankers can divert assets. Fourth, when
+that constraint binds, private securities and bonds must pay discounted excess returns. Fifth, LSAPs
+matter because central-bank purchases reduce the long assets that constrained private banks must
+carry, unless households undo the purchase through direct holdings. Sixth, the production, pricing,
+policy, and equilibrium equations turn those spread movements into investment, output, ination,
+and yield movements.
+
+Equation dependency map.
+
+Reader question
+
+Source equations
+
+Dependency
+
+What prices the safe asset?
+Where do bank spreads come
+from?
+Why can QE be non-neutral?
+
+(1)(4)
+(7)(16)
+
+When does household
+arbitrage undo QE?
+How do model spreads reach
+observed yields?
+How does this become a
+DSGE model?
+
+(23)(25)
+
+household marginal utility gives Λ and R
+balance sheet plus incentive constraint
+imply spread FOCs and leverage
+bank capacity plus central-bank holdings
+changes private constrained holdings
+direct holdings respond to excess returns
+through κ
+long-bond pricing separates frictionless
+returns from Ψ
+production, capital adjustment, Calvo
+pricing, policy, and clearing close the
+economy
+
+(17)(22)
+
+(26)(28)
+(29)(45)
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Assumed rst-year toolkit and bridge modules.
+
+3
+
+GK2013 is self-contained for a macro-
+
+nance reader who already knows the standard toolkit; it is not self-contained for a math-trained
+rst-year reader who has not yet learned that toolkit. This chapter therefore uses GK2013 as the
+source sequence and inserts bridge modules only where the paper compresses a standard macro or
+nance derivation.
+
+Bridge ID
+
+Toolkit result
+
+Reader-facing answer in this chapter
+
+TB1
+
+SDF/Euler pricing
+
+TB2
+
+Recursive value/envelope
+logic
+Multipliers and nancial
+accelerator logic
+Direct arbitrage and
+long-yield pricing
+Tobin's Q and New
+Keynesian closure
+
+why marginal rates of substitution price safe and
+risky payos
+why future bank net worth multiplies the
+household SDF
+why a binding incentive constraint becomes a
+spread wedge
+when households undo LSAPs and how wedges
+become yields
+how nancial spreads reach investment, pricing,
+policy, and clearing
+
+TB3
+TB4
+TB5
+
+The detailed mapping from these bridge IDs to GK2013 equations and sidecar questions is kept
+in the bridge package; the main text uses the short IDs so a reader can track the learning path
+without reading an audit ledger.
+
+The bridge modules do not certify every later BGS derivation.
+
+They install a rst layer of textbook and predecessor-paper scaolding on top of the GK2013 study
+copy. Full rst-year self-contained status would still require a clean bridge-source inspection record
+and a separate BGS extension derivation package.
+With this map, the reader should not try to memorize the whole system at once.
+
+The rst
+
+pass should follow one causal chain: bad asset returns reduce bank net worth; lower net worth
+tightens the incentive constraint; tighter constraints raise excess returns and depress asset prices;
+central-bank purchases can relax the private balance-sheet burden; household arbitrage and asset
+type determine how much of that intervention survives; the DSGE closure translates the spread
+movement into macro quantities.
+
+A Math Reader's Economic Dictionary
+This subsection is for a reader who is comfortable with optimization, expectations, constraints, and
+dynamic notation, but has not yet internalized macroeconomic shorthand. The chapter uses a small
+number of economic objects again and again. It is safer to name them before the algebra starts.
+
+Who is in the model?
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Object
+
+What it does
+
+Why it matters for QE
+
+Household
+
+Chooses consumption, labor,
+deposits, and possibly direct
+holdings of long securities.
+
+Bank
+
+Uses deposits plus its own net worth
+to hold private securities and long
+government bonds.
+Are the household funds lent to
+banks as deposits. In the model
+they require the banker not to want
+to divert assets.
+Buys private securities or long
+bonds by issuing safe liabilities.
+
+Provides the stochastic discount
+factor and can undo central-bank
+purchases if direct arbitrage is
+cheap.
+Is balance-sheet constrained, so its
+limited net worth can make long
+assets earn excess returns.
+Their discipline creates the incentive
+constraint that limits bank leverage.
+
+Depositors
+
+Central bank
+
+Production side
+
+Turns capital, labor, prices, policy,
+and market clearing into output and
+investment dynamics.
+
+A minimal balance-sheet picture.
+
+4
+
+Can hold assets without the private
+banker diversion constraint, so
+purchases can move constrained
+private balance sheets.
+Translates nancial spreads into real
+macroeconomic quantities.
+
+At date t, an individual bank's left-hand side is the market
+
+value of the assets it holds:
+
+Qt st
+|{z}
+
++
+
+private capital claims
+
+qt bt
+|{z}
+
+.
+
+long government bonds
+
+Its right-hand side is the funding used to buy those assets:
+
+nt
+|{z}
+
++
+
+bank net worth
+
+dt
+|{z}
+
+.
+
+deposits borrowed from households
+
+Thus the bank balance sheet is not mysterious notation; it is the accounting statement
+
+Qt st + qt bt = nt + dt .
+Net worth is the bank's own stake after past gains and losses. Deposits are borrowed funds. Leverage
+means that the bank holds more assets than its own net worth by using deposits. The agency friction
+limits this leverage because depositors will not lend without a promise-compatible banker.
+
+What is a gross return?
+
+The chapter writes returns as gross returns. A gross return of 1.03
+
+means a net return of three percent.
+
+The safe gross real return Rt+1 is the return on the short
+
+k
+
+safe claim between t and t + 1 after adjusting for the price level. The private-security return Rt+1
+
+b
+
+and long-bond return Rt+1 are risky or spread-bearing returns over the same interval. When the
+text says an asset earns an excess return, it means its discounted return is above the safe-return
+benchmark used by the household or bank.
+
+What is a stochastic discount factor?
+
+For this chapter, a stochastic discount factor is the
+
+exchange rate between resources today and resources tomorrow in states of the world. The household
+SDF Λt,t+1 is high in future states where marginal utility is high, so payos in those states are
+valuable. The safe Euler equation Et Λt,t+1 Rt+1 = 1 says that the price of the safe payo is consistent
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+5
+
+e t,t+1 =
+with the household's willingness to substitute consumption across time. The bank later uses Λ
+Λt,t+1 Ωt+1 because one more unit of future bank net worth is especially valuable when it relaxes a
+binding bank constraint.
+
+Timing convention for the rst pass.
+
+The model is written in recursive notation. A reader
+
+can keep the following mental timeline:
+end of t − 1
+at t
+during t
+at t + 1
+
+: bank enters t with asset positions and deposits already chosen,
+: Rtk , Rtb , Rt are realized and determine current net worth nt ,
+: households, banks, and the central bank choose new positions and prices,
+: returns on those date-t positions are realized.
+
+The timing is why equation (8) uses last period's positions to compute current net worth, while
+equations (12)(13) price expected returns from t to t + 1.
+
+Reader contract for the rest of Chapter 1.
+
+By the end of the chapter, a good math reader
+
+should be able to answer four questions without opening GK2013: what object prices the safe asset,
+why a bank's incentive constraint creates a spread, how central-bank purchases move the private
+constrained balance sheet, and when household arbitrage neutralizes that purchase. The production
+and policy closure should then be read as the environment that carries this nancial mechanism
+into macro variables, not as a second competing QE mechanism.
+
+1.2 GK2013 Section 2.1: Households
+GK2013 begins conventionally. A representative household consumes, supplies labor, saves through
+short safe claims, and contains worker and banker members.
+
+The household side matters here
+
+because it gives the safe stochastic discount factor against which bank spreads are measured.
+
+GK2013 eq. (1): household objective.
+
+Ut = Et
+
+X
+i≥0
+
+Annotation.
+
+β
+
+i
+
+
+
+
+χ
+1+φ
+log(Ct+i − hCt+i−1 ) −
+L
+.
+1 + φ t+i
+
+(1.1)
+
+The habit term is kept because it is already in GK2013 and later aligns more
+
+naturally with medium-scale BGS/SmetsWouters habits. Nothing nancial has happened yet; this
+is the source of marginal utility.
+
+GK2013 eq. (2): household budget.
+h
+Ct = Wt Lt + Πt − X + Tt + Rt Dt−1
+− Dth .
+
+Annotation.
+
+The transfer X seeds newly entering bankers.
+
+(1.2)
+
+That small-looking term matters
+
+later because aggregate bank net worth is not simply old bankers' retained earnings; entrants receive
+startup funds from the household.
+
+GK2013 eqs. (3)(4): labor supply and safe Euler equation.
+
+uC,t Wt = χLφ
+t,
+
+Et Λt,t+1 Rt+1 = 1,
+
+Λt,t+1 = β
+
+uC,t+1
+.
+uC,t
+
+(1.3)
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Annotation.
+
+6
+
+The safe return is priced by the household SDF. The banking block below does
+
+not create a second household; it adds a constrained intermediary whose asset pricing uses this
+household SDF multiplied by the value of future bank net worth.
+
+Textbook bridge: why an SDF prices payos.
+
+A rst macro or asset-pricing course teaches
+
+the same idea in a slightly dierent language. If a household gives up one unit of consumption at
+date t, the utility cost is uC,t .
+
+If the household receives a random payo Xt+1 next period, the
+
+utility benet is βEt uC,t+1 Xt+1 . A price pt for that payo is acceptable at the margin when the
+utility cost of paying pt today equals the discounted utility benet:
+
+uC,t pt = βEt uC,t+1 Xt+1 .
+Dividing by uC,t gives the pricing formula
+
+pt = Et [Λt,t+1 Xt+1 ] ,
+
+Λt,t+1 = β
+
+uC,t+1
+.
+uC,t
+
+The safe Euler equation is the special case where the price is one and the payo is the safe gross
+return Rt+1 . The bank spread equations later use the same pricing language: a risky asset must
+have a larger payo when it uses scarce intermediary capacity, so its discounted payo can exceed
+the safe-payo benchmark. This bridge is textbook SDF logic attached to GK2013 eqs. (3)(4),
+not a replacement for the source household block.
+
+The local textbook-source anchor is Ireland's
+
+Euler-equation note [3]: its exhaustible-resource example derives an Euler dierence equation from
+rst-order conditions and interprets it as equating the marginal rate of intertemporal substitution to
+an intertemporal price; its Ramsey section then states the standard Euler equation and transversality
+condition from utility and production primitives. Those anchors justify the learning bridge here,
+while GK2013 still controls the actual household equations.
+
+Source-compressed ll-in: household FOCs.
+
+GK2013 compresses the household optimization
+
+because it is standard. A source-led way to unpack the hidden steps is to attach a date-t multiplier
+
+µt to the budget constraint, written as resources minus uses:
+
+
+X 
+χ
+1+φ
+t
+h
+h
+L = E0
+β log(Ct − hCt−1 ) −
+L
++ µt Wt Lt + Πt − X + Tt + Rt Dt−1 − Dt − Ct .
+1+φ t
+t≥0
+
+This display is a source-compressed ll-in for the rst-order conditions in GK2013 eqs.
+
+(3)(4),
+
+not a new household model. With habits, the exact marginal utility object can include the eect
+of current consumption on next period's habit term. GK2013 writes the FOCs using uC,t as the
+relevant marginal utility of current consumption, so the consumption FOC is simply
+
+µt = uC,t .
+If the habit term is treated literally in the full sequence, Ct enters both the current utility term and
+next period's habit stock. The marginal utility object is therefore the derivative of lifetime utility
+with respect to current consumption, not merely the derivative of the current logarithm:
+
+uC,t =
+
+1
+1
+− βhEt
+.
+Ct − hCt−1
+Ct+1 − hCt
+
+Many source presentations suppress this expression and write uC,t for the whole marginal-utility
+object. That is the convention used in GK2013 eqs. (3)(4). Under this convention, the consumption
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+7
+
+FOC is still µt = uC,t ; the habit complication is inside the denition of uC,t rather than in the labor
+or deposit FOCs. The labor FOC dierentiates the Lagrangian with respect to Lt :
+
+−χLφ
+t + µt Wt = 0.
+Substituting µt = uC,t gives the source labor condition,
+
+uC,t Wt = χLφ
+t.
+h
+
+The deposit FOC uses the fact that one more unit of Dt costs one unit of date-t resources and pays
+
+Rt+1 units of date-(t + 1) resources:
+−β t µt + β t+1 Et µt+1 Rt+1 = 0.
+Cancel β
+
+t and substitute µ
+
+t = uC,t :
+
+uC,t = βEt uC,t+1 Rt+1 .
+Divide by uC,t :
+
+
+Et
+
+
+uC,t+1
+Rt+1 = 1.
+β
+uC,t
+
+This identies the household stochastic discount factor as
+
+Λt,t+1 = β
+
+uC,t+1
+,
+uC,t
+
+and gives the safe Euler equation
+
+Et Λt,t+1 Rt+1 = 1.
+Thus the answer to the rst-year question where do the household FOCs come from?
+
+is local:
+
+they come from the budget multiplier equaling marginal utility, the labor derivative, and the deposit
+intertemporal derivative.
+
+1.3 GK2013 Section 2.2: Banks
+GK2013 then gives banks two long assets:
+
+claims on private capital and long-term government
+
+bonds. The paper's QE mechanism needs both, because asset purchases are not all equivalent once
+the agency friction treats the two assets dierently.
+
+GK2013 eq. (5): return on private securities.
+k
+Rt+1
+=
+
+Annotation.
+
+Zt+1 + (1 − δ)Qt+1
+ξt+1 .
+Qt
+
+(1.4)
+
+This is the payo on a claim to capital: operating payo Zt+1 plus the value of
+
+undepreciated capital, all scaled by the capital-quality shock.
+
+The return is not an exogenous
+
+premium; section 3 closes Zt , Qt , and ξt .
+
+GK2013 eq. (6): return on long-term government bonds.
+b
+Rt+1
+=
+
+1/Pt + qt+1
+.
+qt
+
+(1.5)
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Annotation.
+
+8
+
+The bond is a perpetuity-like long government security with price qt . Private capital
+
+claims use price Qt ; long bonds use price qt . Keeping that distinction visible prevents a common
+copy-note mistake.
+
+1.3.1
+
+GK2013 Section 2.2.1: The Bank's Maximization Problem
+
+Notation and units legend for the bank block
+
+Qt , qt
+st , bt
+St , Bt
+Superscripts p, h, g
+R versus i
+
+prices of one unit of a private capital claim and one unit of a
+long government bond.
+individual-bank quantities of those claims; market values are
+Qt st and qt bt .
+aggregate supplies or aggregate quantities of the same claims.
+holdings by private banks, households, and the central
+bank/government sector.
+R is a gross return between dates; i is a yield or interest-rate
+representation.
+
+For a units check, if qt = 0.95 and bt = 100, the bank holds 100 long bonds with market value
+
+qt bt = 95. The quantity is bt ; the balance-sheet value is price times quantity.
+GK2013 eq. (7): individual bank balance sheet.
+
+Qt st + qt bt = nt + dt .
+Annotation.
+
+(1.6)
+
+Lowercase positions are individual-bank positions. The bank nances private secu-
+
+rities st and long bonds bt with net worth nt and deposits dt .
+
+GK2013 eq. (8): individual bank net worth.
+
+nt = Rtk Qt−1 st−1 + Rtb qt−1 bt−1 − Rt dt−1 .
+Annotation.
+
+(1.7)
+
+The timing is the nancial accelerator in miniature. Bad realized returns reduce
+
+current net worth, and current net worth will limit next-period asset capacity.
+
+GK2013 eq. (9): banker value.
+
+Vt = Et
+
+X
+
+(1 − σ)σ i−1 Λt,t+i nt+i .
+
+(1.8)
+
+i≥1
+
+Annotation.
+
+The weights (1 − σ)σ
+
+i−1 are exit probabilities. A continuing banker keeps earnings
+
+inside the intermediary because extra net worth relaxes future constraints; an exiting banker pays
+wealth back to the household.
+
+Source-compressed ll-in: survival weights in banker value.
+
+The banker survives from t
+
+i−1 and exits at t + i with probability 1 − σ . Conditional on
+through t + i − 1 with probability σ
+that exit date, the banker pays terminal net worth nt+i back to the household, and the household
+values that payo with Λt,t+i . Therefore the expected contribution of the t + i possible exit date is
+
+(1 − σ)σ i−1 Λt,t+i nt+i .
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Summing over i ≥ 1 gives equation (1.8).
+
+The nite horizon is not decorative.
+
+9
+
+If bankers never
+
+exited, they could eventually retain enough earnings to self-nance assets and the incentive constraint would stop being a persistent aggregate friction. Exit and entry keep bank net worth scarce
+in steady state.
+
+GK2013 eq. (10): incentive constraint.
+
+Vt ≥ θQt st + ∆θqt bt ,
+Annotation.
+
+0 ≤ ∆ < 1.
+
+(1.9)
+
+Depositors lend only if the banker would lose at least as much continuation value
+
+as could be diverted from assets. Private securities are scaled by θ ; government bonds are scaled by
+
+∆θ, so the friction is weaker for bonds.
+Plain-English diversion story.
+
+The banker is not assumed to steal deposits directly.
+
+The
+
+model's shortcut is that, after raising deposits and buying assets, the banker can divert a fraction of
+the assets under management and leave depositors with losses. The right-hand side of equation (1.9)
+is therefore the temptation value from walking away with divertible assets:
+
+θQt st
+| {z }
+
+divertible part of private claims
+
++
+
+∆θq b
+| {zt }t
+
+.
+
+divertible part of long bonds
+
+The left-hand side, Vt , is the franchise value the banker loses by doing that. Depositors lend only
+when the banker prefers preserving the franchise to diverting assets. The parameter θ measures how
+easy private claims are to divert. The factor ∆ < 1 says that government bonds are less useful for
+diversion, for example because they are easier to verify, seize, or pledge than private claims. The
+inequality is thus a borrowing limit in disguise: it denes how many pledgeable assets the banker
+can carry for a given franchise value.
+
+Bank-block timing table.
+
+Moment
+
+Bank-block object
+
+Start of t
+Return realization at t
+
+The bank enters with last period's positions st−1 , bt−1 , dt−1 .
+Rtk , Rtb , and Rt determine current net worth nt through
+equation (1.7).
+Given nt , prices, and the incentive constraint, the bank chooses
+new holdings st , bt and deposits dt .
+b
+k
+, Rt+1
+, Rt+1 must satisfy the spread FOCs
+Expected returns Rt+1
+if the bank constraint binds.
+
+Portfolio choice during t
+Pricing from t to t + 1
+
+1.3.2
+
+GK2013 Section 2.2.2: Solution
+
+The solution block answers the rst hard question in the chapter: how does a diversion constraint
+become an asset-pricing wedge? The reader should carry three objects through this subsection.
+
+Ω
+
+says that future bank net worth is valuable, λ says how tightly the incentive constraint binds, and
+
+ϕ converts one unit of net worth into adjusted asset capacity. Equations (11)(16) are therefore not
+miscellaneous bank algebra; they are the source's route from limited pledgeability to positive excess
+returns.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Textbook bridge: dynamic programming, envelope logic, and banker net worth.
+
+10
+
+GK2013
+
+does not pause to teach recursive notation. The implicit rst-year macro idea is that the bank's
+current net worth nt is a state variable: given prices and returns, it summarizes how much internal
+funding the banker has before choosing new positions. The value Vt is the continuation value of
+operating the intermediary from that state. In a recursive problem, the envelope derivative ∂Vt /∂nt
+asks how much more value the banker would have if the state variable were one unit larger, after
+future choices are reoptimized. That derivative is why net worth is not just an accounting number.
+One more unit of bank net worth can support more assets when the incentive constraint binds, so its
+marginal value can exceed one. The source anchor for this envelope step is Ireland's KuhnTucker
+and envelope-theorem note [4]: the KKT rows state feasibility, nonnegative multipliers, and complementary slackness, while the envelope rows explain why the derivative of a maximum-value function
+can be calculated without dierentiating the reoptimized choice path. The bank application is a
+GK2013 specialization of that rst-year optimization logic, not an independent textbook model.
+The augmented discount factor in GK2013 eq. (11) is the asset-pricing version of that envelope
+logic. The household SDF Λt,t+1 converts future resources into date-t household value. The extra
+factor Ωt+1 converts future resources into date-t bank-franchise value, because future bank net worth
+
+e t,t+1 is not a second household preference. It is the
+relaxes future balance-sheet constraints. Thus Λ
+household SDF multiplied by the marginal continuation value of a unit of bank net worth.
+
+Bank optimization in ve lines
+
+Value: Vt = νtk Qt st + νtb qt bt + ηt nt ,
+Balance sheet:
+
+Qt st + qt bt = nt + dt ,
+
+Incentive constraint:
+
+Vt ≥ θQt st + ∆θqt bt ,
+k
+e t,t+1 (Rt+1
+Spread values: νtk = Et Λ
+− Rt+1 ),
+b
+e t,t+1 (Rt+1
+νtb = Et Λ
+− Rt+1 ),
+
+Binding-constraint FOCs: (1 + λt )νtk − λt θ = 0,
+
+(1 + λt )νtb − λt ∆θ = 0.
+k
+
+Here νt is the marginal franchise value of one more dollar of private security holdings, measured
+
+b
+
+as a discounted excess payo. νt is the same object for long bonds. ηt is the marginal value of one
+more dollar of current bank net worth after the balance sheet is substituted into future value. Ωt+1
+is the reason future bank net worth can be worth more inside the bank than as ordinary household
+consumption: it relaxes future balance-sheet constraints when those constraints bind.
+
+Source-math derivation package: value decomposition.
+
+The package-generated question
+
+here is: where did the linear value expression come from? Start from next period net worth,
+
+k
+b
+nt+1 = Rt+1
+Qt st + Rt+1
+qt bt − Rt+1 dt .
+Use the balance sheet dt = Qt st + qt bt − nt to remove deposits:
+
+k
+b
+nt+1 = (Rt+1
+− Rt+1 )Qt st + (Rt+1
+− Rt+1 )qt bt + Rt+1 nt .
+If a future unit of bank net worth is valued at Ωt+1 inside the bank, discounting this expression by
+the household SDF gives the current marginal values
+
+k
+νtk = Et Λt,t+1 Ωt+1 (Rt+1
+− Rt+1 ),
+
+b
+νtb = Et Λt,t+1 Ωt+1 (Rt+1
+− Rt+1 ),
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+11
+
+and
+
+ηt = Et Λt,t+1 Ωt+1 Rt+1 .
+e t,t+1 = Λt,t+1 Ωt+1 , this is exactly the ve-line value form above. The economic content is
+With Λ
+simple: after deposits are substituted out, an extra dollar of risky assets matters only through its
+excess return over the safe deposit cost, while an extra dollar of net worth matters through the safe
+return it saves the banker from owing to depositors.
+
+GK2013 eq. (11): augmented bank discount factor.
+
+e t,t+1 = Λt,t+1 Ωt+1 .
+Λ
+Annotation.
+
+(1.10)
+
+The tilde is essential. The household SDF prices the safe return; the bank uses an
+
+augmented SDF because future net worth is valuable when it expands a constrained balance sheet.
+
+GK2013 eqs. (12)(13): expected excess returns on bank assets.
+k
+e t,t+1 (Rt+1
+Et Λ
+− Rt+1 ) =
+
+Annotation.
+
+λt
+θ,
+1 + λt
+
+e t,t+1 (Rb − Rt+1 ) = ∆
+Et Λ
+t+1
+
+λt
+θ.
+1 + λt
+
+(1.11)
+
+The multiplier λt measures the tightness of the incentive constraint. When λt = 0,
+
+the discounted excess returns vanish. When the constraint binds, private securities and long bonds
+carry positive excess returns, but the bond spread is weaker by the factor ∆.
+
+GK2013's excess
+
+return means the discounted return relative to the frictionless-market valuation, not just the usual
+risk premium language from frictionless nance.
+
+Three bank-solution objects in plain words.
+
+The objects Ωt , λt , and ϕt answer three dierent
+
+questions.
+
+Object
+
+Plain question
+
+Reader meaning
+
+Ωt
+
+How valuable is one more unit of
+bank net worth tomorrow?
+How tight is today's incentive
+constraint?
+
+High Ωt means retained bank resources are
+useful because they relax future constraints.
+Positive λt means the bank would like to
+expand its balance sheet but depositor
+discipline prevents it.
+This is the leverage capacity that maps
+scarce net worth into asset demand.
+
+λt
+
+ϕt
+
+How many adjusted assets can
+one unit of net worth support?
+
+The augmented SDF appears because the bank does not value a future payo only as household
+consumption. It also values the payo as future internal funds. When future internal funds relax
+a binding constraint, one more unit of payo is worth more inside the bank than as a frictionless
+household payo. That is the economic reason for multiplying Λt,t+1 by Ωt+1 .
+
+One-unit asset logic behind the spread.
+
+Imagine increasing the bank's private-security posi-
+
+tion by one current dollar while holding net worth xed. The asset has an expected payo advantage
+
+k
+
+e t,t+1 (R
+over the safe claim only if Et Λ
+t+1 − Rt+1 ) is positive. But the same extra dollar of private
+securities also tightens the diversion constraint by θ . When the constraint binds, the bank internalizes that extra tightness through the multiplier λt . The marginal optimality condition therefore
+balances two objects: the marginal excess payo from holding the asset and the marginal shadow
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+12
+
+cost of making the incentive constraint harder to satisfy. This is why λt enters asset pricing. Without the binding constraint, there is no shadow cost and the excess-return wedge disappears. With
+the binding constraint, the asset must promise enough extra discounted return to compensate for
+using scarce pledgeable balance-sheet capacity. A one-dollar long-bond purchase repeats the same
+logic, except it tightens the diversion constraint only by ∆θ , so its required spread is smaller.
+
+Textbook bridge: multipliers as wedges.
+
+In ordinary constrained optimization, a Lagrange
+
+multiplier is the value of relaxing a constraint by one unit.
+
+In the bank problem, relaxing the
+
+incentive constraint by one unit lets the banker carry a little more divertible assets without losing
+depositor funding. When the constraint is slack, the multiplier is zero and the bank prices risky
+payos using the augmented SDF without a pledgeability charge. When the constraint binds, the
+multiplier is positive: an extra dollar of private securities consumes θ units of scarce pledgeable
+capacity, and an extra dollar of long bonds consumes
+
+∆θ units.
+
+The required excess return is
+
+therefore the ordinary payo value plus compensation for using scarce borrowing capacity. That
+is the textbook shadow-price interpretation behind GK2013 eqs.
+
+(12)(13).
+
+This is also where
+
+the KKT source anchor matters most: complementary slackness separates the slack case from the
+binding case, and the nonnegative multiplier gives the wedge its sign. The chapter therefore uses
+Ireland [4] only for multiplier discipline; the economic content of diversion, pledgeability, and the
+bond haircut remains GK2013's.
+
+Predecessor bridge: nancial accelerator logic.
+
+This net-worth mechanism is the bridge to
+
+nancial-accelerator papers such as BernankeGertlerGilchrist and to the earlier GertlerKaradi
+unconventional-policy model.
+
+The common idea is that intermediary or borrower net worth is a
+
+state variable that changes external nance premia.
+
+Bad asset returns reduce net worth; lower
+
+net worth tightens borrowing or incentive constraints; tighter constraints raise required spreads;
+higher spreads lower asset prices and investment; lower investment feeds back into future net worth
+and output. GK2013 adds the LSAP portfolio-composition experiment to that predecessor logic:
+once bank capacity is scarce, the identity of the holder of long assets matters. This paragraph is a
+predecessor-paper bridge, not an additional equation in the source model.
+
+One bad-return shock walkthrough.
+
+A useful mental experiment is a negative capital-quality
+
+k
+
+or asset-return shock. First, a low realized Rt reduces nt in equation (1.7). Second, lower nt makes
+
+p
+p
+the aggregate capacity constraint Qt St + ∆qt Bt ≤ ϕt Nt harder to satisfy. Third, the multiplier λt
+
+rises if banks still want to hold more assets than depositors will nance. Fourth, equations (1.11) say
+that higher λt requires higher discounted excess returns on bank-held assets. Fifth, higher required
+returns show up as lower current asset prices, especially lower Qt for private capital claims. Sixth,
+lower Qt depresses investment through the capital-producer FOC in section 3, and the DSGE closure
+carries that nancial tightening into output, ination, and policy variables. This is the nancial
+accelerator channel that LSAPs try to lean against.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+13
+
+Bad-return sign table
+
+Step
+
+Sign
+
+Mechanism
+
+Capital return
+Bank net worth
+Constraint
+tightness
+Required spread
+
+Rtk ↓
+Nt ↓
+λt ↑
+
+realized asset payo is worse
+losses hit levered bank balance sheets
+scarce net worth makes capacity bind harder
+
+Rk − R ↑
+
+Capital-claim
+price
+Investment and
+output
+
+Qt ↓
+
+assets must compensate for scarce
+pledgeable capacity
+higher required return lowers current asset
+price
+lower Qt discourages capital creation and
+propagates through the DSGE closure
+
+It , Yt ↓
+
+Rtk ↓ is the realized return that lowers current net worth.
+k
+e
+The expression Et Λt,t+1 (Rt+1 − Rt+1 ) ↑ is the higher required spread on new date-t positions after
+The timing switch is intentional.
+
+capacity has tightened.
+
+Source-compressed ll-in: bank spread FOCs.
+
+GK2013 states the solution rather than print-
+
+ing the full Lagrangian. A compact way to see the source algebra is to write the discounted excess
+value of one unit of private securities and one unit of bonds as
+
+k
+e t,t+1 (Rt+1
+νtk = Et Λ
+− Rt+1 ),
+
+b
+e t,t+1 (Rt+1
+νtb = Et Λ
+− Rt+1 ).
+
+After substituting the balance sheet into future net worth, the banker's value has the source form
+
+Vt = νtk Qt st + νtb qt bt + ηt nt ,
+
+e t,t+1 Rt+1 .
+ηt = Et Λ
+
+The incentive constraint is Vt ≥ θQt st + ∆θqt bt . If λt is the multiplier on that constraint, the source
+FOC for a private-security position has the schematic form
+
+(1 + λt )νtk − λt θ = 0,
+and the bond FOC repeats the same step with ∆θ :
+
+(1 + λt )νtb − λt ∆θ = 0.
+Solving these two displayed FOCs gives GK2013 eqs. (12)(13). This is why the denominator is
+
+1 + λt , and why the bond spread is exactly the ∆-scaled version of the private-security spread. The
+ll-in is only the source-compressed algebra behind the printed solution; it is not a new banking
+model.
+
+GK2013 eqs. (14)(15): adjusted leverage.
+
+(
+= ϕt nt , λt > 0,
+Qt st + ∆qt bt
+< ϕt nt , λt = 0,
+Annotation.
+
+ϕt =
+
+This is not a balance-sheet identity.
+
+e t,t+1 Rt+1
+Et Λ
+.
+e t,t+1 (Rk − Rt+1 )
+θ − Et Λ
+
+(1.12)
+
+t+1
+
+It is the incentive constraint rewritten as a
+
+maximum adjusted asset position per unit of net worth. The government bond is weighted by ∆
+because its divertibility is lower.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+14
+
+What adjusted leverage is capping.
+
+The capped object is not total assets Qt st + qt bt .
+
+It
+
+is adjusted assets, Qt st + ∆qt bt , where each asset is weighted by its usefulness for diversion.
+
+A
+
+dollar of private securities counts fully in this adjusted measure, while a dollar of long government
+bonds counts only by ∆. That is why the same dollar of net worth can support dierent portfolios
+depending on asset composition.
+
+QE works through exactly this object: central-bank purchases
+
+remove some assets from the private constrained portfolio, reducing the adjusted asset load that
+bank net worth must support.
+
+Tiny numerical leverage example.
+
+Suppose, only to make the units tangible, that nt = 10,
+
+ϕt = 4, and ∆ = 0.5. Then the binding adjusted-capacity equation is
+Qt st + 0.5qt bt = 40.
+If the bank held only private capital claims, adjusted capacity would allow Qt st = 40. If it held
+only long government bonds, the same adjusted capacity would allow 0.5qt bt = 40, or qt bt = 80,
+because bonds count only half as much against the diversion-weighted constraint. A portfolio with
+
+Qt st = 20 and qt bt = 40 also exactly uses capacity, since 20 + 0.5(40) = 40. The numbers are not a
+calibration. They just show why asset composition matters for the same amount of bank net worth.
+
+Source-compressed ll-in: adjusted leverage.
+
+The transition from the incentive constraint
+
+to ϕt is the main algebraic compression in the bank block. Using the notation from the previous
+
+b
+
+k
+
+ll-in, the source FOCs imply νt = ∆νt . Then the linear value expression can be written as
+
+Vt = νtk (Qt st + ∆qt bt ) + ηt nt .
+When the incentive constraint binds, substitute this value into
+
+Vt = θ(Qt st + ∆qt bt )
+and collect the adjusted asset measure:
+
+(θ − νtk )(Qt st + ∆qt bt ) = ηt nt .
+Therefore
+
+Qt st + ∆qt bt =
+
+e t,t+1 Rt+1
+Et Λ
+ηt
+n
+=
+n.
+t
+e t,t+1 (Rk − Rt+1 ) t
+θ − νtk
+θ − Et Λ
+t+1
+
+This is GK2013 eqs. (14)(15). The source case statement is crucial: equality is a binding-regime
+result, while the slack case is a strict inequality.
+
+GK2013 eq. (16): marginal value of net worth.
+
+Ωt+1 = 1 − σ + σ
+Annotation.
+
+∂Vt+1
+,
+∂nt+1
+
+h
+i
+∂Vt
+k
+e t,t+1 (Rt+1
+= Et Λ
+− Rt+1 )ϕt + Rt+1 .
+∂nt
+
+(1.13)
+
+An exiting banker values one more unit of net worth at one because it is paid out.
+
+A continuing banker values it more when it allows a larger asset base. That is why the augmented
+discount factor appears in the spread equations.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Source-compressed ll-in: why Ω has exit and continuation parts.
+
+15
+
+At t+1, one additional
+
+unit of bank net worth faces two possible uses. With probability 1−σ , the banker exits and transfers
+that unit to the household, so its marginal value is one. With probability σ , the banker continues
+and the same unit stays inside the intermediary, where its marginal value is ∂Vt+1 /∂nt+1 . Taking
+the probability-weighted average gives
+
+Ωt+1 = (1 − σ) · 1 + σ
+
+∂Vt+1
+.
+∂nt+1
+
+The second display in equation (1.13) follows from the same value decomposition used above. One
+more unit of current net worth lets the bank expand adjusted assets by ϕt when the constraint
+
+k
+
+binds. The extra asset base earns the excess-return term (Rt+1 − Rt+1 )ϕt , and the original unit of
+net worth also earns the safe return Rt+1 . Discounting those payos with the augmented bank SDF
+gives
+
+h
+i
+∂Vt
+e t,t+1 (Rk − Rt+1 )ϕt + Rt+1 .
+= Et Λ
+t+1
+∂nt
+Thus Ω is not a free preference shifter. It is the survival-weighted marginal value of bank net worth
+implied by the source's banker turnover structure.
+
+1.3.3
+
+GK2013 Section 2.2.3: Aggregation
+
+GK2013 eq. (17): aggregate bank capacity.
+
+Qt Stp + ∆qt Btp ≤ ϕt Nt .
+Annotation.
+
+(1.14)
+
+Because ϕt is common across banks, the individual adjusted portfolio restriction
+
+sums to a sector-wide capacity constraint. Uppercase positions are aggregate private-bank holdings.
+
+GK2013 eq. (18): aggregate net worth.
+
+
+
+p
+p
+Qt−1 St−1
+qt−1 Bt−1
+k
+b
++ (Rt − Rt )
++ Rt Nt−1 + X.
+Nt = σ (Rt − Rt )
+Nt−1
+Nt−1
+Annotation.
+
+Asset-return losses are magnied by leverage ratios.
+
+Lower
+
+(1.15)
+
+Nt tightens equa-
+
+tion (1.14); tighter capacity raises spreads; higher spreads depress capital values and investment.
+
+Source-compressed ll-in:
+
+aggregate net-worth law.
+
+Equation (1.15) is the individual
+
+retained-earnings law summed across surviving bankers plus transfers to new bankers. Start from
+aggregate private-bank assets at t − 1:
+
+p
+p
+Qt−1 St−1
+in private securities and qt−1 Bt−1 in long bonds.
+
+The source writes aggregate net worth growth relative to last period's bank capital, so multiply and
+divide each risky asset payo by Nt−1 . The private-security contribution is
+
+p
+Qt−1 St−1
+k
+Nt−1 ,
+(Rt − Rt )
+Nt−1
+and the long-bond contribution is
+
+(Rtb − Rt )
+
+p
+qt−1 Bt−1
+Nt−1 .
+Nt−1
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+16
+
+The remaining bank net worth earns the safe return term Rt Nt−1 . Only the fraction σ of bankers
+survives and carries retained earnings forward, so the bracket is multiplied by σ .
+
+New bankers
+
+receive startup funds X , which is added after the surviving-bank term:
+
+
+
+p
+p
+Qt−1 St−1
+qt−1 Bt−1
+k
+b
+Nt = σ (Rt − Rt )
++ (Rt − Rt )
++ Rt Nt−1 + X.
+Nt−1
+Nt−1
+This derivation is why leverage ratios appear inside the net-worth law: return surprises matter more
+when last period's asset positions are large relative to bank equity.
+
+1.4 GK2013 Section 2.3: Central Bank Asset Purchases
+GK2013 now introduces LSAPs. The central bank purchases private securities and long-term government bonds by issuing short safe liabilities. Its special feature is not superior investment skill;
+it is that the private banker diversion constraint does not bind the public balance sheet in this
+benchmark. For a rst pass, read this section as a balance-sheet substitution exercise: take the aggregate bank capacity constraint, replace private-bank holdings by total supply minus central-bank
+holdings, and ask whether the private constraint still limits asset demand. That is why the purchase
+equations come immediately after bank net worth and capacity.
+
+GK2013 eq. (19): central-bank balance sheet.
+
+Qt Stg + qt Btg = Dtg .
+
+(1.16)
+
+GK2013 eq. (20): asset-market identities before household holdings.
+
+St = Stp + Stg ,
+Annotation.
+
+p
+
+Substitute St
+
+Bt = Btp + Btg .
+
+= St − Stg and Btp = Bt − Btg into equation (1.14).
+
+(1.17)
+
+The private
+
+banking system must then carry only the assets not held by the central bank:
+
+Qt (St − Stg ) + ∆qt (Bt − Btg ) ≤ ϕt Nt .
+
+(1.18)
+
+GK2013 eq. (21): purchase-eect inequality.
+
+Qt St ≤ ϕt Nt + Qt Stg + ∆(qt Btg − qt Bt ).
+Annotation.
+
+(1.19)
+
+This is the source equation to stare at. If the bank constraint is slack, asset pur-
+
+chases merely displace private intermediation. If it binds, central bank purchases raise total demand
+for private securities, bid up Qt , and push down the excess return on capital. Bond purchases help
+less than direct private-security purchases because the bond term is scaled by ∆.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+17
+
+Toy QE reallocation example
+
+Suppose aggregate adjusted bank capacity is ϕt Nt = 100, ∆ = 0.5, and the private sector initially
+must hold private securities worth 80 and long bonds worth 60. The adjusted private-bank load is
+80 + 0.5(60) = 110, so the constraint is tight. If the central bank buys 20 of private securities and
+households do not oset the purchase, the bank load falls to 60 + 0.5(60) = 90, relaxing the constraint.
+If instead households quickly buy fewer securities or bonds when spreads fall, the private-bank load
+can move back toward the original 110. In the model, high κ makes household holdings sluggish, so
+the central-bank purchase has more bite. Low κ makes households elastic arbitrageurs, so they undo
+more of the balance-sheet reallocation.
+The same-sized bond purchase has a smaller direct eect because ∆ < 1. If the central bank buys 20
+of long bonds instead, the adjusted bank load falls from 80 + 0.5(60) = 110 to 80 + 0.5(40) = 100.
+The purchase relaxes the constraint, but only by 10 adjusted units rather than 20. That arithmetic is
+the simple asset-composition lesson behind the ∆ scaling.
+GK2013 eq. (22): relative excess returns.
+
+e t,t+1 (Rb − Rt+1 ) = ∆Et Λ
+e t,t+1 (Rk − Rt+1 ).
+Et Λ
+t+1
+t+1
+Annotation.
+
+(1.20)
+
+Equation (1.20) is just equations (1.11) combined. It is still worth displaying be-
+
+cause it gives the visible asset-composition prediction:
+
+government-bond yields move less than
+
+private-security yields under the same balance-sheet pressure when ∆ < 1.
+
+Source-compressed ll-in: purchase inequality substitution.
+
+The purchase inequality is
+
+p
+
+p
+
+obtained by a literal source substitution. Start from aggregate bank capacity, Qt St +∆qt Bt
+
+p
+
+Replace private-bank holdings with the market identities St
+
+= St − Stg and Btp = Bt − Btg :
+
+≤ ϕt Nt .
+
+Qt St − Qt Stg + ∆qt Bt − ∆qt Btg ≤ ϕt Nt .
+Move the central-bank terms and the aggregate bond-supply term to the right:
+
+Qt St ≤ ϕt Nt + Qt Stg + ∆(qt Btg − qt Bt ).
+This is GK2013 eq.
+
+(21).
+
+The displayed algebra is local ll-in only for the paper's compressed
+
+substitution; it is not a new model.
+
+1.5 GK2013 Section 2.4: Direct Household Securities Holdings
+GK2013 next relaxes the assumption that only banks hold long securities.
+
+Households can hold
+
+private securities and long bonds directly, but they face convex transaction costs around capacity
+levels S
+
+h and B h .
+
+Source budget extension before GK2013 eq. (23).
+
+i
+h
+i
+h
+κ
+κ
+Ct + Dth + Qt Sth + (Sth − S h )2 + qt Bth + (Bth − B h )2
+2
+2
+h
+k h
+h
+.
+= Wt Lt + Πt + Tt + Rt Dt−1 + Rt St−1 + Rtb Bt−1
+Annotation.
+
+(1.21)
+
+This source budget extension is easy to misread in the PDF because the transaction-
+
+cost terms are compact. The point is simple: household arbitrage is not frictionless once holdings
+move above the costless capacity levels.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+18
+
+GK2013 eq. (23): household demands for securities.
+
+Sth = S h +
+Annotation.
+
+k
+Et Λt,t+1 (Rt+1
+− Rt+1 )
+,
+κ
+
+Bth = B h +
+
+b
+Et Λt,t+1 (Rt+1
+− Rt+1 )
+.
+κ
+
+(1.22)
+
+Household holdings rise with expected discounted excess returns and fall with
+
+transaction-cost curvature. As κ gets small, households oset LSAPs more elastically. As κ becomes
+large, household holdings become closer to xed capacity levels.
+
+Source-compressed ll-in: household security-demand FOCs.
+
+GK2013 again skips the ele-
+
+h
+
+mentary FOC. For private securities, the household pays the current marginal cost Qt [1+κ(St −S
+
+h )]
+
+k
+
+for an additional unit of holdings and receives the discounted expected payo priced by Et Λt,t+1 Rt+1 .
+The safe deposit alternative costs Qt in current goods and earns the safe return, so subtracting the
+safe Euler leaves the excess-return term. In rst-year notation, divide the private-security FOC by
+the current price Qt :
+
+k
+1 + κ(Sth − S h ) = Et Λt,t+1 Rt+1
+.
+The safe Euler equation says 1 = Et Λt,t+1 Rt+1 . Subtracting it gives
+
+k
+κ(Sth − S h ) = Et Λt,t+1 (Rt+1
+− Rt+1 ),
+and division by
+
+κ gives the rst part of GK2013 eq.
+
+(23).
+
+The bond FOC repeats the same
+
+cancellation after dividing by the current bond price qt :
+
+b
+κ(Bth − B h ) = Et Λt,t+1 (Rt+1
+− Rt+1 ).
+This is why κ is an arbitrage-elasticity parameter rather than an arbitrary demand shifter: lower
+transaction costs make households more willing to absorb excess-return dierences directly.
+
+Tiny κ comparison.
+
+Suppose the discounted excess return on private securities is 0.02. If κ =
+100, equation (1.22) adds only 0.02/100 = 0.0002 units above household capacity. If κ = 1, the
+same excess return adds 0.02 units. The lower-κ household is the more elastic arbitrageur, so it
+osets more of the central-bank reallocation.
+
+GK2013 eq. (24): market clearing with household holdings.
+
+St = Stp + Sth + Stg ,
+
+Bt = Btp + Bth + Btg .
+
+(1.23)
+
+Who holds each long asset after QE?
+
+Asset
+
+Banks
+
+Households
+
+Central bank
+
+Total supply
+
+Private securities
+Long government
+bonds
+
+Stp
+Btp
+
+Sth
+Bth
+
+Stg
+Btg
+
+St
+Bt
+
+Equation (1.23) says that total supply is split across those three holders.
+
+The bank constraint
+
+applies only to the bank columns, not to the household or central-bank columns. That is why the
+
+p
+
+p
+
+next equation substitutes out St and Bt .
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+19
+
+GK2013 eq. (25): bank constraint net of household holdings.
+
+Qt (St − Sth ) ≤ ϕt Nt + Qt Stg + ∆qt Btg − ∆qt (Bt − Bth ).
+Annotation.
+
+(1.24)
+
+QE potency is now conditional on two limits to arbitrage. Banks must be balance-
+
+sheet constrained, and households must not undo the purchase through near-frictionless portfolio
+shifts.
+
+Source-compressed ll-in: netting out household holdings.
+
+Start again from the aggregate
+
+private-bank capacity constraint:
+
+Qt Stp + ∆qt Btp ≤ ϕt Nt .
+With direct household holdings and central-bank holdings, market clearing is
+
+Stp = St − Sth − Stg ,
+
+Btp = Bt − Bth − Btg .
+
+Substitute these two expressions into the bank capacity constraint:
+
+Qt (St − Sth − Stg ) + ∆qt (Bt − Bth − Btg ) ≤ ϕt Nt .
+Move the central-bank holdings and the adjusted aggregate bond term to the right:
+
+Qt (St − Sth ) ≤ ϕt Nt + Qt Stg + ∆qt Btg − ∆qt (Bt − Bth ).
+This is equation (1.24).
+
+The private banking system is constrained by the assets left after both
+
+h
+
+h
+
+households and the central bank have taken their positions. Household holdings St , Bt weaken QE
+because they are another non-bank holder that can absorb assets when spreads are attractive.
+
+Source-compressed ll-in: household-arbitrage limiting cases.
+
+Equation (1.22) makes the
+
+limiting cases transparent. If transaction costs become very large, household holdings remain near
+their capacity levels:
+
+κ→∞
+
+=⇒
+
+Sth → S h ,
+
+Bth → B h .
+
+Then the active arbitrageurs are mainly the banks, so a binding bank constraint makes asset purchases more potent. If transaction costs become small, the same demand equation implies that even
+tiny excess returns induce large household portfolio shifts:
+
+κ→0
+
+=⇒
+
+k
+Et Λt,t+1 (Rt+1
+− Rt+1 ) → 0,
+
+b
+Et Λt,t+1 (Rt+1
+− Rt+1 ) → 0.
+
+In that limit, households undo the purchase through direct arbitrage and LSAPs become neutral.
+This is the source's qualitative conclusion in mathematical form: both bank balance-sheet limits
+and household participation limits are needed for QE to move returns.
+
+1.6 GK2013 Section 2.5: Long-Term Bond Yields
+The paper then connects model excess returns to the observed object discussed in LSAP evidence:
+long-term yields. This section was missing from the earlier Chapter 1 reconstruction, which made
+the PDF look less like a study copy of GK2013. The transition matters because the model's primitive
+nancial object is an expected excess return, while the empirical LSAP discussion is usually about
+long yields. The yield equations do not introduce a new QE mechanism. They tell the reader how
+the already-derived wedge shows up inside the price of a long coupon stream.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+20
+
+Textbook bridge: bond prices and yields are two units for the same object.
+
+Asset-
+
+pricing notation usually starts from prices, while empirical monetary policy discussions often report
+yields. GK2013 uses both languages. The price Pt qt is the present value of future coupons. The
+
+n
+
+yield ibt is the single constant rate that would produce that same present value if every future
+coupon were discounted at that rate. Thus a lower required excess return raises the price of the
+coupon stream and mechanically lowers its constant-yield representation. The bridge module here
+is only a unit conversion and no-arbitrage pricing explanation attached to GK2013 eqs. (26)(28);
+the QE mechanism remains the balance-sheet wedge derived above.
+
+bn
+
+GK2013 eq. (26): nominal price of the consol.
+
+b
+
+Let Rt+1+i ≡ Rt+1+i Pt+1+i /Pt+i be the ex
+
+post nominal return on the long bond. GK2013 writes the nominal price as a discounted coupon
+stream:
+
+P t qt =
+
+∞
+X
+i=1
+
+1
+Qi
+
+bn
+j=1 Rt+j
+
+Et
+
+.
+
+(1.25)
+
+Source-compressed ll-in: why the consol price is a coupon stream.
+
+For a one-period
+
+bn
+bn
+nominal discount factor 1/Rt+1 , a one-dollar coupon paid at t + 1 is worth 1/Rt+1 at t. A coupon
+bn
+bn
+paid two periods ahead is discounted by the product of the two nominal returns, 1/(Rt+1 Rt+2 ). A
+Qi
+bn
+coupon paid i periods ahead is therefore discounted by the product
+j=1 Rt+j . A consol pays one
+nominal dollar every period forever, so summing all coupon values gives the source object
+
+∞
+X
+
+P t qt =
+
+"
+
+1
+
+Et Qi
+
+bn
+j=1 Rt+j
+
+i=1
+
+#
+.
+
+GK2013 writes the expectation compactly inside the pricing expression in equation (1.25); the rstyear point is the same: the nominal bond price is the present value of a unit coupon stream. When
+returns are non-random and constant at R, the expression collapses to
+
+∞
+X
+
+R−i =
+
+i=1
+
+1
+,
+R−1
+
+which is the familiar consol-price formula.
+
+GK2013 eq. (27): separating frictionless and excess-return parts.
+
+Dene the frictionless
+
+bn∗
+bn∗
+bn
+nominal return Rt+j and Ψt+j = Rt+j /Rt+j . Then
+
+P t qt =
+
+∞
+X
+i=1
+
+1
+Et
+
+Qi
+
+bn∗
+j=1 Ψt+j Rt+j
+
+.
+
+(1.26)
+
+GK2013 eq. (28): yield to maturity.
+∞
+X
+s=1
+
+∞
+
+X
+1
+1
+=
+.
+Qi
+n
+s
+bn∗
+(1 + ibt )
+Et j=1 Ψt+j Rt+j
+i=1
+
+(1.27)
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Source-compressed ll-in:
+
+why this denes the yield.
+
+21
+
+The yield to maturity is not an
+
+additional equilibrium condition. It is a change of units: replace the entire expected future return
+
+n
+
+sequence by the single constant net nominal rate ibt that prices the same coupon stream. If a consol
+
+n
+
+with unit coupons were discounted forever at a constant gross rate 1 + ibt , its price would be
+
+∞
+X
+(1 + inbt )−s .
+s=1
+GK2013 sets this constant-yield price equal to the model-implied price from equation (1.26). Solving
+
+n
+
+that equality for ibt reports the model's long-bond price as the yield object used in empirical LSAP
+discussions. The same price can therefore be described either as a sequence of future frictionless
+rates and wedges, or as one constant yield number.
+
+Annotation.
+
+The yield can move because the expected frictionless nominal-rate path moves or
+
+because the excess-return component Ψ moves. LSAPs in GK2013 work by compressing the excessreturn component generated by limits to arbitrage.
+
+That is a cleaner bridge to empirical yield
+
+evidence than saying simply that the central bank lowers yields.
+
+Price-yield interpretation for the math reader.
+
+Hold xed, as a thought experiment, the
+
+bn∗
+
+expected frictionless nominal-return sequence Rt+j . Then the only moving part in equation (1.26)
+is the wedge Ψt+j . If LSAPs relax constrained private balance sheets, the required excess return on
+the long bond falls, so the relevant Ψ terms fall toward one. Lower required future returns make
+the denominator in the coupon pricing expression smaller and the current consol price Pt qt higher.
+A higher price for the same stream of unit coupons corresponds, by equation (1.27), to a lower
+
+n
+
+constant yield ibt . This is the precise sense in which QE can lower observed long yields even if the
+expected frictionless short-rate path is not the moving piece.
+
+Yield bridge in one line.
+
+For the rst pass, compress the whole section to this chain:
+
+LSAP relaxes bank capacity =⇒ required long-bond spread falls =⇒ Ψ moves toward 1,
+
+=⇒ bond price rises =⇒ constant yield falls.
+The innite sums are the formal price denition; this chain is the economic translation.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+22
+
+Two-coupon arithmetic example
+
+Replace the innite consol by a two-coupon toy bond only to see the sign. Hold the frictionless gross
+nominal return xed at Rbn∗ = 1.04 in both periods. If the excess-return wedge is Ψ = 1.02, the toy
+price of two unit coupons is approximately
+
+1
+1
+≈ 1.831.
++
+1.02 · 1.04 (1.02 · 1.04)2
+If LSAPs compress the wedge to Ψ = 1.00, the same toy price becomes
+
+1
+1
+≈ 1.887.
++
+1.04 1.042
+The coupon stream has not changed. The expected frictionless path has not changed. The price rises
+because the required excess-return wedge falls; the constant-yield equivalent therefore falls.
+For the same two-coupon toy bond, the constant yield y solves P = 1/(1 + y) + 1/(1 + y)2 . The price
+1.831 implies y ≈ 0.061, while the price 1.887 implies y ≈ 0.040. This is the numerical version of
+the arrow chain: compressing the wedge raises price and lowers the yield, even though the frictionless
+return path was held xed.
+Source-compressed ll-in: long-yield pricing decomposition.
+
+The source derivation is a
+
+pricing decomposition. Equation (26) prices the consol as the expected discounted value of its unit
+coupons using the nominal bond-return sequence. Equation (27) then factors each nominal return
+
+bn∗
+
+into a frictionless component Rt+j and an excess-return wedge Ψt+j .
+
+Equation (28) denes the
+
+n
+constant yield ibt that gives the same price. The point is not a new no-arbitrage theorem; it is
+the paper's bridge from the model object, excess returns, to the empirical object, long yields. A
+later BGS chapter should use this distinction when mapping QE eects into observed bond-rate
+movements.
+
+Source-compressed ll-in: why Ψ is the QE object.
+
+GK2013's eq. (27) keeps the decom-
+
+position inside the coupon-pricing product: each future nominal return is written as the product
+
+bn∗ . That is the source-led way to separate the two objects. The frictionless nominal return
+Ψt+j Rt+j
+bn∗
+sequence Rt+j carries the usual expected short-rate component. The wedge Ψt+j carries the exn
+cess return created by limits to arbitrage. Equation (28) then asks which constant yield ibt prices
+the same coupon stream.
+
+A reader should therefore not collapse the mechanism into the vague
+
+statement that QE lowers long rates.
+
+The model's narrower claim is that LSAPs matter when
+
+balance-sheet limits compress the Ψ component inside the source's own pricing equation.
+
+1.7 GK2013 Section 3: Production Sector, Government, And Equilibrium
+The banking mechanism becomes a DSGE model only after the real side, price setting, policy rules,
+resource constraint, and market clearing are added. This section keeps the GK2013 closure in source
+order.
+
+1.7.1
+
+GK2013 Section 3.1.1: Intermediate Goods Producers
+
+GK2013 eq. (29): production.
+
+Yt = At Ktα L1−α
+.
+t
+
+(1.28)
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+23
+
+GK2013 eqs. (30)(31): factor prices and capital payo.
+
+Wt = Ptm (1 − α)
+
+Yt
+,
+Lt
+
+Zt = Ptm α
+
+Yt
+.
+Kt
+
+(1.29)
+
+GK2013 eq. (32): capital accumulation with quality shock.
+
+Kt+1 = ξt+1 [It + (1 − δ)Kt ] .
+Annotation.
+
+(1.30)
+
+These equations close the payo in GK2013 eq. (5). The private security is a claim
+
+on capital, so bank spreads feed into investment and output through Qt and the capital payo.
+
+Source-compressed ll-in: production payo link.
+
+The competitive intermediate producer
+
+chooses labor and capital services to maximize real operating surplus measured at the relative
+
+m
+
+wholesale price Pt :
+
+max Ptm At Ktα L1−α
+− Wt Lt − Zt Kt .
+t
+
+Kt ,Lt
+The labor derivative is
+
+Ptm (1 − α)At Ktα L−α
+t − Wt = 0.
+α 1−α , this becomes
+
+Since Yt = At Kt Lt
+
+Wt = Ptm (1 − α)
+
+Yt
+.
+Lt
+
+The capital-services derivative is
+
+Ptm αAt Ktα−1 L1−α
+− Zt = 0,
+t
+or
+
+Zt = Ptm α
+
+Yt
+.
+Kt
+
+Thus the CobbDouglas marginal products give GK2013 eqs. (30)(31) directly. The quality shock
+in eq. (32) is then the source's device for making the realized return on capital state contingent.
+Combining eqs. (31)(32) with the resale value of undepreciated capital gives the payo in eq. (5),
+
+[Zt+1 + (1 − δ)Qt+1 ]ξt+1 , so the nancial block is tied to a real production claim rather than to an
+exogenous risky asset.
+
+1.7.2
+
+GK2013 Section 3.1.2: Capital Goods Producers
+
+Textbook bridge: Tobin's Q and investment adjustment costs.
+
+The capital-producer block
+
+is a Tobin-Q bridge between nancial prices and real investment. In a frictionless one-good model,
+one unit of consumption goods would become one unit of installed capital at marginal cost one,
+so the relative price of installed capital would be one.
+
+Adjustment costs break that one-for-one
+
+conversion. Installing more capital quickly is costly today and also changes tomorrow's adjustmentcost denominator, so the marginal value of installed capital, Qt , becomes a forward-looking object.
+GK2013 eq. (34) is therefore not an arbitrary investment rule: it is the FOC saying that the market
+value of one more unit of installed capital equals the current marginal installation cost minus the
+discounted benet of easing next period's adjustment cost.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+24
+
+GK2013 eq. (33): capital producer objective.
+
+max Et
+
+{Iτ }τ ≥t
+
+∞
+X
+
+
+
+
+ 
+Iτ
+Λt,τ Qτ Iτ − 1 + f
+Iτ .
+I
+τ
+−1
+τ =t
+
+(1.31)
+
+GK2013 eq. (34): investment price.
+
+
+Qt = 1 + f
+Annotation.
+
+It
+It−1
+
+
++
+
+It
+It−1
+
+f
+
+′
+
+
+
+It
+It−1
+
+
+
+
+− Et Λt,t+1
+
+It+1
+It
+
+2
+f
+
+′
+
+
+
+It+1
+It
+
+
+.
+
+(1.32)
+
+The price Qt is not a free asset-price wedge. It is the marginal value of new capital
+
+after adjustment costs. That is why a banking spread can aect real investment.
+
+Source-compressed ll-in: capital-producer FOC.
+
+GK2013 obtains eq. (34) from the capital
+
+producer's investment FOC. Let xt = It /It−1 . The current adjustment-cost object is [1 + f (xt )]It ,
+so dierentiating with respect to It gives
+
+∂
+([1 + f (xt )]It ) = 1 + f (xt ) + xt f ′ (xt ).
+∂It
+That is the source of the rst two cost terms in eq. (34). The one easy term to miss is the forward
+term. Next period's ratio is xt+1 = It+1 /It , so current investment appears in the denominator of
+next period's adjustment cost. Holding It+1 xed for the FOC,
+
+∂
+([1 + f (xt+1 )]It+1 ) = −
+∂It
+
+
+
+It+1
+It
+
+2
+
+f′
+
+
+
+It+1
+It
+
+
+.
+
+Because the objective subtracts adjustment costs, this derivative enters the FOC with the opposite
+sign and then moves to the right-hand side as the negative expected term in GK2013 eq. (34). Thus
+eq. (34) is the source's compact dynamic FOC for Tobin's Q, not an imposed investment equation.
+
+1.7.3
+
+GK2013 Section 3.1.3: Retail Firms
+
+Textbook bridge: what the CES/Calvo module is doing.
+
+The CES/Calvo block is a stan-
+
+dard New Keynesian bridge module. CES demand gives each retail rm market power: if a rm
+raises its relative price, its demand falls with elasticity ϵ.
+
+Calvo pricing then prevents all rms
+
+from resetting prices every period. Because some prices are stuck, a Taylor-rule movement in the
+nominal safe rate changes real demand and marginal cost before all relative prices adjust.
+
+This
+
+nominal rigidity is not the QE mechanism, but it is what lets the safe-rate and spread blocks move
+real output and ination inside the DSGE closure. The local New Keynesian textbook anchor is
+Galí [5], chapter 3: the chapter introduces dierentiated goods, the CES consumption index and
+price index, the Calvo reset probability, the New Keynesian Phillips curve, the dynamic IS equation,
+and the Taylor-rule closure. In this study copy, that source supports the reader bridge only. The
+displayed equations below remain the GK2013 retail block.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+25
+
+GK2013 eqs. (35)(37): CES aggregation and Calvo pricing.
+
+Z 1
+Yt =
+0
+
+X
+
+i
+
+
+
+γ Λt,t+i
+
+i≥0
+
+(ϵ−1)/ϵ
+Yf,t
+df
+
+ϵ/(ϵ−1)
+,
+
+
+Pt∗
+m
+− µPt+i Yf,t+i = 0,
+Pt+i
+
+(1.33)
+
+1−ϵ
+Pt1−ϵ = (1 − γ)(Pt∗ )1−ϵ + γPt−1
+,
+
+Annotation.
+
+µ=
+
+1
+.
+1 − 1/ϵ
+
+This is the minimal New Keynesian closure. It gives monetary policy real eects
+
+without turning the chapter into a SmetsWouters derivation.
+
+Source-compressed ll-in: Calvo pricing role.
+
+The retail block is not the distinctive nancial
+
+friction, but it is what makes the policy rule matter for real allocations. The CES aggregator implies
+that each retailer faces a downward-sloping demand curve with elasticity ϵ. The associated demand
+curve is
+
+
+Yf,t =
+
+Pf,t
+Pt
+
+−ϵ
+Yt .
+
+m
+
+With exible prices and real marginal cost Pt , the static monopoly pricing condition would set
+price equal to a markup over marginal cost:
+
+Pf,t
+= µPtm ,
+Pt
+
+µ=
+
+1
+ϵ
+=
+.
+ϵ−1
+1 − 1/ϵ
+
+This explains the source markup term in eqs. (35)(37).
+
+Source-compressed ll-in: CES demand and the price index.
+dierentiated retail inputs {Yf,t }f ∈[0,1] to minimize expenditure
+
+R1
+
+The nal-goods rm chooses
+
+0 Pf,t Yf,t df subject to the CES
+
+aggregator
+
+Z 1
+Yt =
+0
+
+(ϵ−1)/ϵ
+Yf,t
+df
+
+ϵ/(ϵ−1)
+.
+
+The Lagrange multiplier on one more unit of nal output is the aggregate price level Pt .
+
+The
+
+rst-order condition for variety f implies
+
+
+Pf,t = Pt
+
+Yf,t
+Yt
+
+−1/ϵ
+,
+
+which rearranges to the demand curve
+
+
+Yf,t =
+
+Pf,t
+Pt
+
+−ϵ
+Yt .
+
+Substituting this demand system back into minimum expenditure gives the dual CES price index
+
+Pt1−ϵ =
+
+Z 1
+0
+
+1−ϵ
+Pf,t
+df.
+∗
+
+Under Calvo pricing, a fraction 1 − γ of rms set the common reset price Pt , while the remaining
+fraction γ keep Pt−1 . The integral therefore becomes
+
+1−ϵ
+Pt1−ϵ = (1 − γ)(Pt∗ )1−ϵ + γPt−1
+.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+26
+
+This is the source's price-index law. The plus sign before the γ term matters: it is an average of
+resetter and non-resetter price powers.
+
+∗
+
+A Calvo rm that can reset its price at t chooses one price Pt while knowing that, with proba-
+
+i
+bility γ , the same reset price may still be in place at t + i. Its reset price therefore trades o future
+discounted markup errors across all states in which the price survives. The source FOC writes that
+weighted average markup error as
+
+X
+
+i
+
+γ Λt,t+i
+
+i≥0
+
+
+
+
+Pt∗
+m
+− µPt+i Yf,t+i = 0.
+Pt+i
+
+The term Yf,t+i weights periods in which the reset price applies to more demand; γ
+
+i weights the
+
+probability that the old price is still stuck; and Λt,t+i discounts the future payo.
+The price-index law follows from the CES price aggregator. A fraction 1 − γ of rms reset to
+
+Pt∗ and a fraction γ keep last period's price, so
+1−ϵ
+Pt1−ϵ = (1 − γ)(Pt∗ )1−ϵ + γPt−1
+.
+This is enough to make monetary policy real in the chapter's closure: a Taylor-rule movement in
+the nominal safe rate changes real demand and marginal costs because many prices cannot jump
+immediately. The QE channel is still the bank balance-sheet spread channel; Calvo pricing is the
+nominal rigidity that lets the safe-rate block aect real allocations around it.
+
+1.7.4
+
+GK2013 Section 3.2: Government Policy
+
+At this point the nancial mechanism has been embedded in production and price setting.
+
+The
+
+remaining closure question is what pins down the safe-rate path and the public balance sheet. The
+policy block should therefore be read as a separation device: conventional monetary policy moves
+the safe-rate baseline, while LSAPs move the balance-sheet wedge around that baseline.
+
+GK2013 eqs. (38)(40): scal budget, Taylor rule, Fisher relation.
+g
+g
+,
++ (Rtb − Rt − τb )qt−1 Bt−1
+G + (Rtb − 1)B̄ = Tt + (Rtk − Rt − τs )Qt−1 St−1
+
+it = i + κπ πt + κy (log Yt − log Yt∗ ) + εit ,
+Pt+1
+1 + it = Rt+1
+.
+Pt
+Annotation.
+
+(1.34)
+
+The rst line records the scal and central-bank accounting costs of intermediation.
+
+The Taylor and Fisher equations dene the conventional policy baseline before crisis LSAPs are
+added.
+
+Source-compressed ll-in: policy closure roles.
+
+The three policy equations play dierent
+
+jobs. The consolidated budget constraint assigns the scal cost or revenue from central-bank intermediation: the central bank earns risky asset returns, pays the safe rate on liabilities, and pays
+resource costs τs or τb for holding assets. The Taylor rule sets the normal-times nominal policy rate
+from ination, the output gap, and a policy shock. The Fisher relation then maps that nominal
+policy instrument into the real safe return that appears in the household Euler equation and in
+the bank spread equations. Read together with GK2013 eqs. (3)(4), the policy block says that
+conventional policy moves the safe-rate baseline, while LSAPs move the private balance-sheet wedge
+around that baseline. Keeping those roles separate is the source-controlled way to avoid confusing
+QE with an ordinary Taylor-rule shock.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Source-compressed ll-in: Fisher mapping.
+
+27
+
+The nominal gross return 1 + it is paid in dollars
+
+between t and t + 1. The real gross return Rt+1 is the same payo measured in date-(t + 1) goods
+relative to date-t goods. If the price level moves from Pt to Pt+1 , one nominal dollar tomorrow buys
+1/Pt+1 goods tomorrow, while one nominal dollar today buys 1/Pt goods today. Thus the nominal
+payo must be divided by gross ination:
+
+Rt+1 =
+
+1 + it
+.
+Pt+1 /Pt
+
+Equivalently,
+
+1 + it = Rt+1
+
+Pt+1
+.
+Pt
+
+This is the displayed Fisher relation. It is the cross-block link that lets the Taylor rule determine
+the safe real return used in Et Λt,t+1 Rt+1 = 1 and in the bank spread equations. LSAPs then move
+the wedge between risky long returns and this safe-return baseline.
+
+GK2013 eq. (41): LSAP purchase shares.
+
+Stg = φst St ,
+Annotation.
+
+Btg = φbt Bt .
+
+(1.35)
+
+The source extract is visually ambiguous about the second purchase-share sym-
+
+bol. The study copy keeps distinct private-security and bond purchase shares because the policy
+experiment requires that distinction.
+
+1.7.5
+
+GK2013 Section 3.3: Resource Constraint And Equilibrium
+
+Textbook bridge: what closure means in a DSGE model.
+
+For a math reader, the closure
+
+block can be read as a system-completeness condition. After the household, bank, rm, and policy
+optimality conditions are written down, every endogenous price, quantity, and holder must still be
+pinned down by an accounting identity, market-clearing condition, or policy rule.
+
+Goods-market
+
+closure says where output goes. Asset-market closure says who holds private securities and government bonds. Labor-market closure says the household's labor supply equals rms' labor demand.
+Policy closure says which safe nominal and real returns are used as the benchmark for spreads. Only
+after those conditions are imposed is the nancial wedge a general equilibrium object rather than a
+partial-equilibrium asset-pricing story.
+
+GK2013 eqs. (42)(45): resource constraint and market clearing.
+
+
+
+
+It
+Yt = Ct + 1 + f
+It + G + Φt ,
+It−1
+g
+g
+Φt = τs Qt−1 St−1
++ τb qt−1 Bt−1
+,
+St = It + (1 − δ)Kt ,
+Yt
+1
+(1 − α) uC,t = m χLφ
+t.
+Lt
+Pt
+Annotation.
+
+Bt = B̄,
+
+(1.36)
+
+The closure equations turn the banking spread channel into a full DSGE mechanism.
+
+The source model now links bank net worth, asset prices, investment, output, ination, scal costs,
+labor allocation, and policy.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Source-compressed ll-in: equilibrium closure map.
+
+28
+
+The nal closure block is easier to
+
+read as accounting plus three market closures. Goods-market accounting says output is absorbed
+by consumption, investment including adjustment costs, government consumption, and central-bank
+intermediation costs, exactly as in GK2013 eq. (42). The private-security supply condition in eq.
+(43) ties securities to investment and undepreciated capital, so a rise in the bank spread that lowers
+
+Qt and investment also feeds into the supply of capital claims. Government-bond supply is xed
+in eq. (44), making the LSAP bond experiment a portfolio-composition experiment rather than a
+debt-supply policy. Finally, eq. (45) combines household labor supply with intermediate-rm labor
+demand. These closure equations are not the QE mechanism by themselves; they are the DSGE
+environment that lets the bank balance-sheet mechanism move investment, output, ination, and
+policy variables together.
+
+Equilibrium closure as answerability table
+
+Goods market
+Private-security market
+Government-bond market
+Labor market
+Financial block
+Policy block
+
+Given Ct , It , G, and intermediation costs Φt , the resource
+constraint pins down feasible absorption of Yt .
+St = It + (1 − δ)Kt ties the supply of private capital
+claims to new investment and undepreciated capital.
+Bt = B̄ xes total bond supply, so LSAP bond purchases
+reallocate who holds bonds rather than changing the debt
+stock.
+The nal equation combines household labor supply
+uC,t Wt = χLφ
+t with rm labor demand
+Wt = Ptm (1 − α)Yt /Lt .
+Bank capacity, net worth, and spread equations determine
+which asset returns and prices are consistent with
+constrained intermediation.
+The Taylor and Fisher equations pin down the safe-rate
+baseline around which bank spreads and LSAP wedges are
+measured.
+
+Read this as a system closure rather than as a new mechanism. The household block supplies
+consumption, labor supply, and the safe SDF. The production and capital-producer blocks connect
+
+Qt to investment and capital payos. The bank block determines whether risky assets require excess
+returns over the safe baseline. The policy block pins down that safe baseline and the central bank
+portfolio shares. The market-clearing equations then make all claims consistent: goods produced
+are used, private capital claims equal the capital created, government bonds are held by somebody,
+and labor supplied equals labor demanded. In that sense, the model is closed when no equation
+is left asking for an outside price, quantity, or holder to absorb the nancial shock. This is still a
+compact closure explanation, but it is no longer only a map: it states what each closing equation
+pins down.
+
+1.8 Source Question-Answer Coverage Check
+This section makes the stronger self-contained standard explicit. A math-strong rst-year reader
+should be able to ask a reasonable derivation question about a displayed equation or source transition
+and nd the answer inside this chapter. If the answer requires opening GK2013, a sidecar, or the
+agent's private notes, the chapter is not self-contained at that point.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+Preemptive source-math derivation package result.
+
+29
+
+The latest repair did not wait for a
+
+new human complaint. It generated a source-math derivation package from the GK2013 equation
+sequence, then asked which derivation questions follow mechanically from the displayed source
+equations.
+
+The package forced this draft to expand four places that were still too compressed:
+
+the banker value/decomposition block, the survival and entry logic behind Ωt and Nt , the consol
+price-to-yield mapping, and the CES/Calvo pricing derivation. The package verdict is deliberately
+conservative:
+PASS for this GK2013 mechanism repair round, but not a pass for all BGS derivations.
+The reason is simple.
+
+This chapter now explains the GK2013 benchmark mechanism more au-
+
+tonomously, but it still treats BGS liquidity, lower-bound, observable, estimation, steady-state, and
+log-linearization equations as open frontiers rather than solved derivations.
+
+Textbook-bridge derivation package result.
+
+The current repair adds a second package layer:
+
+GK2013 source sequence + textbook bridge modules + predecessor-paper bridge modules.
+The bridge package asks which standard rst-year tools GK2013 assumes rather than derives. It
+maps those tools to household SDF/Euler logic, recursive banker value and envelope notation,
+multipliers as borrowing-limit shadow prices, nancial-accelerator predecessor logic, transaction-cost
+arbitrage, consol pricing and yields, Tobin's Q, CES/Calvo pricing, and New Keynesian closure.
+The package verdict is deliberately narrower than a nal close:
+PASS for a rst textbook-bridge layer, but not a full rst-year self-contained close.
+Several textbook sources remain source-family placeholders rather than locally integrated textbook
+citations in the chapter body. A follow-up local textbook-corpus pass found usable candidate anchors
+for the SDF/Euler, KKT/envelope, and CES/Calvo/New Keynesian bridge rows, and this PDF
+integrates the rst three citations.
+
+The stronger source-closure claim still requires page-image
+
+verication for the full anchor set, while the BGS-specic habit, lower-bound, liquidity, observable,
+steady-state, log-linearization, executable, and estimation derivations remain open frontiers.
+
+Compact answerability map for the reader.
+
+The full bridge question bank lives in the sidecar
+
+package. In the chapter body, the useful reader test is shorter: can the reader locate the ve families
+of answers that make the mechanism learnable?
+
+ID
+
+Question family
+
+Reader-facing answer anchor
+
+TB1
+
+Where do household FOCs, the safe
+Euler equation, and the SDF come
+from?
+Why does bank net worth have
+recursive value, and why does Ωt
+appear?
+How does the incentive constraint
+become spreads and adjusted
+leverage?
+Why do LSAPs matter, when can
+households undo them, and how do
+yields move?
+How do production, Qt , Calvo pricing,
+policy, and clearing make this a DSGE
+model?
+
+Household section: SDF bridge and
+source-compressed household FOC ll-in.
+
+TB2
+TB3
+TB4
+TB5
+
+Bank solution:
+dynamic-programming/envelope bridge
+and value-decomposition ll-in.
+Bank solution: multiplier-as-wedge bridge,
+one-unit asset logic, and adjusted-leverage
+derivation.
+Central-bank, direct-holding, and
+long-yield sections: substitution, κ limits,
+and coupon/yield bridge.
+Production and closure sections: marginal
+products, Tobin-Q bridge, CES/Calvo
+bridge, Fisher mapping, and closure map.
+
+CHAPTER 1. ANNOTATED STUDY COPY OF GERTLERKARADI (2013)
+
+30
+
+All ve answer families are present for the GK2013 bridge layer. The stronger claim all rst-year
+and BGS derivations are self-contained remains blocked by unresolved textbook-source inspection
+and by the separate BGS extension package.
+
+Adversarial Q&A repair result.
+
+A rendered-document questioner asked 24 rst-year derivation
+
+questions across the household, bank, LSAP, direct-holding, yield, production, capital-producer,
+pricing, policy, and equilibrium blocks. The answer-nder pass blocked six rows: habit marginal
+utility, production marginal products, Calvo reset-price logic, price-index/real-eects logic, Fisher
+real/nominal mapping, and equilibrium closure suciency. This draft expands those six locations
+in the chapter body. The intended standard is not that page count itself proves quality; it is that
+a blocked derivation question normally produces more reader-facing mathematics, substitution,
+timing, or economic explanation until the answer can be found in the chapter.
+
+Source-math package repair result.
+
+The package-generated question bank then added nine
+
+further obligations from the equation sequence rather than from a human prompt: banker survival
+weights, bank value decomposition, Ωt , aggregate net worth, consol pricing, constant-yield equivalence, CES demand, Calvo reset-price logic, and the CES price-index law. This draft patches those
+obligations in the chapter body. The package still blocks the stronger sentence the document is
+self-contained for all derivations, because BGS-specic extension derivations are only introduced
+as a later frontier.
+
+1.9 Hando To BGS
+BGS should be read as an extension of this source model, not as a substitute for it. The GK2013
+study copy supplies the constrained-bank QE spine: household SDF, bank net worth, incentive constraint, spread FOCs, central-bank purchases, direct household holdings, long-yield interpretation,
+and minimal DSGE closure. BGS can then add SmetsWouters-style propagation, a lower-bound
+policy environment, central-bank liquidity and balance-sheet observables, richer shock processes,
+and estimation machinery.
+
+Lesson 1.1 (The foundation claim). QE matters in this benchmark only under limits to arbitrage:
+
+scarce bank net worth, an incentive constraint, and incomplete household portfolio adjustment make
+central-bank purchases non-neutral. BGS has to extend that mechanism rather than bypass it.
+
+Chapter 2
+
+BGS Hando And Open Frontiers
+2.1 What BGS Adds After The Foundation
+BGS builds a larger empirical environment around the constrained-bank QE mechanism.
+
+The
+
+foundation supplies bank net worth, leverage limits, asset spreads, central-bank purchases, and
+limited household arbitrage.
+
+Smets and Wouters [2] supply a medium-scale macro vocabulary:
+
+habits, adjustment costs, wage and price rigidities, and richer shock propagation. BGS then adds
+central-bank balance-sheet variables, QE quantity rules, liquidity objects, observed Federal Reserve
+balance-sheet series, and a lower-bound policy environment.
+Those layers should not be collapsed.
+constrained-bank mechanism.
+
+A nancial claim must still be checked against the
+
+A macro-propagation claim must say what comes from Smets
+
+Wouters-style structure and what is specic to BGS. A lower-bound or empirical claim must be
+treated as an executable and statistical frontier until the model is actually loaded, solved, ltered,
+and estimated.
+
+2.2 Derivation Frontiers
+The SmetsWouters-style household block is mapped but not fully rederived in this draft.
+
+In
+
+particular, the route from BGS utility and growth normalization to its linearized consumption
+equation remains a scientic obligation. The draft therefore does not present a BGS habit Euler
+equation as a solved consequence of the primitives.
+This is not a cosmetic caveat.
+
+If the habit and growth transformation is wrong, the macro
+
+propagation layer attached to the nancial mechanism changes. A future derivation package should
+start from the BGS utility expression, state the scaling and timing assumptions, derive the marginal
+utility terms, and only then compare the result with the printed and coded consumption equations.
+The BGS banking block has paper and implementation witnesses, including balance-sheet, leverage, net-worth, and spread objects. That is enough for a map, not enough for a complete primitive
+derivation. A future banking package must specify timing, domains, diversion technology, household
+ownership, survival and entry assumptions, and the relation between the GertlerKaradi constraint
+and the BGS linearized block.
+Until that package exists, BGS banking equations should be treated as extension targets anchored by the foundation, not as fully reconstructed equilibrium conditions.
+
+31
+
+CHAPTER 2. BGS HANDOFF AND OPEN FRONTIERS
+
+32
+
+2.3 Executable And Empirical Frontiers
+The BGS implementation uses lower-bound solution and empirical inference machinery.
+
+Those
+
+methods are central to the paper's quantitative claims. They are not part of this reconstruction.
+The right rst executable check would be a small model-loading and static-equation diagnostic,
+followed by a minimal deterministic or ltering smoke test. A likelihood or posterior exercise should
+come only after those earlier checks pass.
+
+2.4 A Sensible Research Proposal From This Foundation
+The natural BGS research proposal after this foundation draft is now clear: use the constrainedbank QE model as the economic spine, then ask whether the BGS medium-scale and lower-bound
+extensions preserve, weaken, or overturn the foundation's portfolio-balance channel. The proposal
+has three work packages:
+1. Derive the BGS household and banking blocks in the same notation as the foundation, explicitly separating what is inherited from GertlerKaradi, what is imported from SmetsWouters,
+and what is project-specic.
+2. Build a minimal executable diagnostic path that checks the static BGS implementation sources
+before any posterior or long likelihood work.
+3. Revisit the BGS empirical claim about QE, ination, investment, and marginal costs only
+after the derivation and executable checks are clean.
+This proposal is deliberately modest. It does not promise a replicated posterior or a nal thesis
+result. It says what a junior PI should do next if the goal is to make the BGS benchmark scientically
+credible.
+
+Bibliography
+[1] Mark Gertler and Peter Karadi. QE 1 vs. 2 vs. 3...: A framework for analyzing large-scale asset
+purchases as a monetary policy tool.
+
+International Journal of Central Banking, 9(S1):553, 2013.
+
+[2] Frank Smets and Raf Wouters. Shocks and frictions in US business cycles: A Bayesian DSGE
+approach.
+
+American Economic Review, 97(3):586606, 2007.
+
+[3] Peter Ireland. Euler equations and transversality conditions. ECON 772001 Math for Economists
+lecture notes, Boston College, 2024.
+[4] Peter Ireland. The KuhnTucker and envelope theorems. ECON 772001 Math for Economists
+lecture notes, Boston College, 2024.
+
+Monetary Policy, Ination, and the Business Cycle: An Introduction to the New
+Keynesian Framework and Its Applications. Second edition. Princeton University Press, 2015.
+
+[5] Jordi Galí.
+
+[6] Luca Guerrieri and Matteo Iacoviello.
+occasionally binding constraints easily.
+
+OccBin:
+
+A toolkit for solving dynamic models with
+
+Journal of Monetary Economics, 70:2238, 2015.
+
+[7] Eric Sims and Jing Cynthia Wu. Evaluating central banks' tool kit: Past, present, and future.
+
+Journal of Monetary Economics, 118:135160, 2021.
+
+[8] BGS project source xture.
+
+BGS paper, local model source, and project replication notes
+
+inspected for this foundation reconstruction.
+
+33
+
+

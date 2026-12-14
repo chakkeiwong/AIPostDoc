@@ -1,0 +1,305 @@
+Technical Verification Record                                                                      442
+
+describe the corrected low-amplitude checks and their narrower limits:
+
+  1. bounded mechanics tests show that selected candidate files can execute;
+
+  2. same-surface accounting shows pydsge and Dynare likelihoods agree closely at a declared
+     restricted raw-mode point;
+
+  3. synthetic same-object checks showed that pydsge and Dynare agreed closely on zero-shock
+     and bounded nonzero-shock synthetic paths when the measurement covariance is held fixed
+     across both programs;
+
+  4. the original deterministic preflight found nearby parameter points with higher likelihoods than
+     the declared reference, despite cross-software agreement; the generating-definition errors later
+     prevented a recovery or identification conclusion from that comparison;
+
+  5. longer synthetic samples still gave nearby points with higher objectives than the then-declared
+     reference; this historical calculation did not test local dominance of the actual data-generating
+     vector;
+
+  6. the longer synthetic samples also pass fixed-R pydsge–Dynare likelihood parity to about
+     4.1 × 10−5 log units, with a Dynare teardown warning after objective extraction;
+
+  7. per-observation normalization showed that the larger longer-sample total gap mostly scaled
+     with sample length; the pattern described objective differences under the old declaration and
+     did not establish a recovery failure;
+
+  8. those early nonzero synthetic paths established finite execution at their realized shock scales;
+     the unrepaired generator prevented treating them as samples from the intended known
+     data-generating process;
+
+  9. an intermediate-amplitude 0.15-scale ladder found three finite synthetic paths after higher
+     scales crashed, and those paths also pass fixed-R pydsge–Dynare likelihood parity to about
+     4.3 × 10−5 log units;
+
+ 10. the same nominal 0.15-scale paths gave higher objectives at nearby points than at the declared
+     reference; a valid recovery interpretation first required repairing the generator and matching
+     the declared truth to its scales;
+
+ 11. a Dynare replay of the local-best points from those original 0.15-scale samples confirmed the
+     same likelihood-difference signs in both programs, without validating the old reference as the
+     generating parameter;
+
+ 12. before the generator bug was found, the recovery-geometry classifier found that the recorded
+     objective differences were likelihood dominated, persistent per observation, and present in
+     both non-shock and shock-scale directions; the subsequent generator audit withdrew their
+     interpretation as evidence about identification;
+
+ 13. the same pre-correction identification profile showed endpoint pressure in most active directions,
+     especially the shock standard deviations and the policy response to inflation, so those local-best
+     points did not exhaust the tested objective directions under the old declaration;
+Technical Verification Record                                                                       443
+
+ 14. a naive 0.15 × estimated sigma repair was tested and failed, but a later source-code inspection
+     found the real generator bug: shock names such as e_i were not mapped to parameter names
+     such as sig_i, so the generator fell back to unit shock standard deviations before applying the
+     amplitude scale;
+
+ 15. the old intermediate-amplitude recovery crisis is therefore reclassified as a misdeclared synthetic-
+     DGP exercise and cannot be used as publication-grade evidence against the intended candidate
+     surface;
+
+ 16. after the first repair corrected the shock-to-parameter map and regenerated the samples,
+     nearby points exceeded the still-misdeclared reference likelihood by about sixteen log units on
+     each of three samples; the smaller gap did not yet measure recovery from the correct truth
+     vector;
+
+ 17. Dynare confirmed those likelihood differences with same-object residuals below 4.4 × 10−5 log
+     units; this supported the cross-software calculation while the declared-truth error remained;
+
+ 18. longer samples after the first repair gave a mean per-observation gap of about 0.08657, almost
+     identical to the shorter samples, and Dynare again confirmed the signs; these still used the
+     misdeclared reference;
+
+ 19. adding fixed-R measurement-error draws reduces the mean per-observation gap against that
+     reference to about 0.07935, or 0.917 of the structural-only longer-sample gap; Dynare confirmed
+     the same signs with worst residual about 4.9 × 10−5 . The later truth-vector correction also
+     supersedes the recovery interpretation of this comparison;
+
+ 20. a wider profile then shows that the D196 local-best point did not exhaust the tested objective
+     direction: moving ϕπ up and the active shock standard deviations down to the edge of
+     the tested grid raises the mean per-observation gap to about 0.54673, again with Dynare
+     selected-point parity;
+
+ 21. that profile identifies a second validation-contract error: the synthetic residuals were generated
+     with standard deviations 0.15 × σj , but the likelihood comparisons declared the truth with
+     full σj ;
+
+ 22. when the declared truth is repaired to use 0.15 × σj , the scale-consistent truth beats the
+     full-sigma reference by about 9.06329 posterior-objective units per observation, and neither
+     the D196 local-best point nor the D197 endpoint point beats it on any of the three tested
+     samples;
+
+ 23. a generated-data posterior route now runs beyond mechanics: after the 32-step pilot, a 96-step
+     medium continuation on all three accepted-amplitude samples has finite log probabilities, mean
+     corrected acceptance about 0.401, and inclusion of the known truth in 41 of 42 watched sample-
+     parameter rows. These are equal-tailed intervals from the 5th to the 95th percentile, with
+     nominal probability 90%. The rows are correlated and their inclusion counts are descriptive;
+     they do not establish calibrated coverage;
+
+ 24. the remaining watched miss is pac for seed 19601, where the pilot median is below the known
+     truth by about 2.48 pilot standard deviations, so the next validation protocol must say how
+     persistent truth-coverage misses are judged;
+Technical Verification Record                                                                       444
+
+ 25. the best medium-diagnostic target still rises above the scale-consistent truth by up to about
+     15.3 target units, so the synthetic unresolved issue remains a posterior-validation and recovery-
+     criterion problem, not a mere runtime or likelihood-parity problem;
+
+ 26. a longer 256-step continuation remains finite on all three accepted-amplitude samples, with
+     mean corrected acceptance about 0.340, with known-truth inclusion in 38 of 42 rows and the
+     uncovered rows now include pac, rootk1, ϕπ , and θ;
+
+ 27. the persistent pac miss and the largest best-minus-truth target gap of about 18.9 target units
+     require interpretation under a declared recovery/convergence standard. A posterior maximum
+     need not equal the generating parameter, and an individual 90% interval can miss it;
+
+ 28. author-output replay shows the public stored counterfactual path reproduces the headline
+     numbers;
+
+ 29. a future publication-grade synthetic-data recovery chapter remains necessary before the
+     unresolved scientific issue can be closed.
+This is not a weakness of wording. It is scientific honesty. A synthetic-data claim requires known-
+truth recovery or an accepted equivalent validation, not merely successful likelihood evaluation on
+generated data.
+     The reader-facing synthetic interpretation is now explicit. On the tested paths, pydsge and
+Dynare evaluate the same synthetic likelihood objects to numerical tolerance. D198 repaired
+the low-amplitude shock-scale contract, and the scale-consistent truth beats both the previous
+full-sigma reference and the prior recovery points on the three tested samples. This does not
+establish publication-grade known-truth recovery for the selected BGS candidate. The accepted
+synthetic paths are 0.15σj stability paths after correction. In the earlier, unrepaired generator’s
+amplitude ladder, all tested nominal factors at 0.2 and above failed, while three nominal 0.15 paths
+were finite. Those historical failures do not determine the corrected generator’s full-amplitude
+behavior. Thus the synthetic evidence is a strong code-bridge and scale-contract result, not yet a
+full synthetic-validation result.
+     At that stage, a closure audit identified seven completed parts of the accepted-amplitude analysis:
+the package-local pydsge surface exists, the accepted shock scale is declared, the fixed measurement-
+covariance contract is explicit, the scale-consistent truth vector beats the earlier misdeclared recovery
+points, the selected pydsge–Dynare likelihood replays agree tightly, the lower-level Dynare route
+now cleanly replays all twelve D198 selected points, and the limitations are stated. Three parts were
+still missing for full-BGS validation. First, the evaluated code was a restricted B16 bridge; it did
+not implement the selected final active-liquidity candidate. Second, the recovery criterion needed to
+specify more than a local preflight rule: it needed declared tolerances, target objects, sample ladder,
+seeds, and veto diagnostics tied to the selected final candidate. Third, no posterior or accepted
+equivalent known-truth validation had been run for that selected final candidate. Closing that gap
+required either a bounded publication-grade accepted-amplitude recovery protocol or a carefully
+defended infeasibility result with substitute evidence.
+     The later empirical-posterior repair does not close this synthetic unresolved issue by transfer.
+That is a target-class issue, not a bookkeeping issue. The limited-B16 chains passed their historical
+screen, subject to the rough autocorrelation and common-start limitations stated above. That
+evidence does not certify posterior moments. But a known-truth validation asks a different question:
+after generating data from a known vector, does the estimation or accepted-equivalent validation
+procedure recover the generated object under a declared tolerance? The existing low-amplitude
+synthetic evidence passes the truth-semantics row, the selected-point pydsge–Dynare replay row,
+Technical Verification Record                                                                      445
+
+and the empirical posterior-interpretation row. At this point in the sequence, a generated-data
+posterior run and an accepted recovery criterion were still missing. The following runs supplied
+the former for restricted B16; they did not establish recovery for the selected final active-liquidity
+candidate.
+     We then asked a more operational question: is a generated-data posterior route even mechanically
+runnable on the accepted-amplitude limited-B16 synthetic data? The answer is yes, but only as a
+preflight. On the first accepted-amplitude synthetic sample, with seed 19601 and 372 observations,
+the scale-consistent truth vector replays finitely in pydsge. It maps into the same transformed-
+coordinate system used by the limited-B16 posterior work, constructs 64 finite starts around the
+generated-data truth, and completes a tiny 64-walker, 16-step DIME mechanics check with finite
+log probabilities. The corresponding clean Dynare bridge remains intact: all twelve selected Dynare
+rows still pass, and the worst pydsge–Dynare likelihood residual is about 1.10 × 10−4 . This is a useful
+update because it removes a basic runtime-feasibility concern. It is not a validation result. A tiny
+single-sample mechanics check does not show posterior convergence, recovery of the known vector,
+or publication-grade synthetic validation. The remaining synthetic unresolved issue is therefore now
+sharper: run a reviewed generated-data posterior or accepted-equivalent validation ladder across the
+declared synthetic sample set, and later across whatever surface is promoted as the final candidate.
+     The subsequent interval counts use equal-tailed fifth–ninety-fifth percentile pilot intervals,
+nominally 90%, not 95%. Thus 38/42 ≃ 90.5% is not automatically poor coverage, and 41/42 is not
+intrinsically better. The 42 rows share three generated datasets and correlated parameters; they are
+not 42 independent coverage replications. Nor must truth maximize a finite-sample posterior. The
+reported split and drift diagnostics below are separate evidence about exploration, while interval
+counts and best-minus- truth values are descriptive pending a calibrated recovery protocol.
+     The first multi-sample version of that mechanics ladder now also runs. It uses the three current
+accepted-amplitude samples: two 372-observation samples and one 744-observation sample, all
+generated at shock scale 0.15. For each sample, the scale-consistent truth vector replays finitely,
+maps into the transformed posterior coordinates, constructs 64 finite starts, and completes a
+tiny 64-walker, 16-step DIME mechanics check with finite log probabilities. The corrected mean
+acceptance fraction in these tiny mechanics runs is about 0.424. This is materially stronger than
+the one-sample preflight: the posterior route works across the current synthetic sample ladder. It is
+still not a full validation result. Sixteen steps is a mechanics check, not a posterior distribution;
+three synthetic samples are a preflight ladder, not a publication-grade recovery design; and the
+limited-B16 surface is still a declared restricted model rather than the final BGS model. The
+remaining synthetic validation question is therefore no longer "can the route run?" It is "does a
+reviewed generated-data posterior or accepted-equivalent validation protocol, with real chain length,
+declared recovery criteria, and final-candidate scope, pass?"
+     A first continuation pilot also runs. Starting from the final walker positions of the three tiny
+mechanics runs, each synthetic sample can be continued for 32 more steps with 64 walkers. All three
+continuation backends have finite log probabilities. The corrected acceptance fractions are about
+0.417, 0.417, and 0.356, with mean about 0.397. The watched parameters also do not immediately
+move far from the known truth in this short pilot: the largest watched median-minus-truth distance
+is about 0.90 pilot standard deviations. This is a good sign for protocol readiness. It is not a
+recovery theorem. The best target value in the short continuation rises above the known-truth target
+by as much as about 10.5 target units, so a real validation protocol must state how posterior target
+improvements away from the known vector should be interpreted. The responsible conclusion is that
+the route is now ready for a reviewed generated-data posterior or accepted-equivalent validation
+protocol, not that the synthetic validation unresolved issue is closed.
+     The next medium diagnostic extends the same three generated-data posterior chains from the
+Technical Verification Record                                                                       446
+
+continuation pilot for 96 additional steps. All three runs again have finite log probabilities. Their
+corrected acceptance fractions are about 0.399, 0.407, and 0.397, with mean about 0.401. This is the
+first point where the diagnostic is no longer merely asking whether the route can start; it can also
+ask whether the known truth remains inside the sampled pilot cloud for economically important
+parameters. Across 42 watched sample-parameter rows, the known truth lies inside the nominal
+90% pilot interval in 41 rows. The one miss is pac in the seed-19601 sample: the pilot median is
+below the known truth by about 2.48 pilot standard deviations. This is not a convergence failure by
+itself, because the run is still a bounded diagnostic, not a full posterior protocol. It is nevertheless
+exactly the kind of warning that a full validation chapter must not hide. The best posterior target
+in the medium diagnostic remains above the scale-consistent truth by as much as about 15.3 target
+units. Thus the synthetic unresolved issue has moved from runtime feasibility to validation protocol:
+chain length, convergence or accepted-equivalent diagnostics, truth-coverage criteria, interpretation
+of best-target improvements away from truth, and the pac row all need declared decision rules.
+     A longer continuation reinforces that conclusion. Starting from the medium diagnostic, all
+three accepted-amplitude generated-data chains can be extended for 256 more steps with finite
+log probabilities. The corrected acceptance fractions are about 0.340, 0.342, and 0.339, with mean
+about 0.340. That is useful runtime evidence. The known truth lies inside the nominal 90% pilot
+interval for 38 of the 42 watched sample-parameter rows, compared with 41 of 42 in the medium
+diagnostic. These are correlated interval-inclusion counts from three samples, not a statistically
+supported ranking of recovery quality. The original pac miss for seed 19601 persists, with the pilot
+median below truth by about 2.25 pilot standard deviations. Three additional watched rows are
+outside their pilot intervals: rootk1 for seed 19601, ϕπ for seed 19602, and θ for seed 19603. The best
+posterior target also moves further above the scale-consistent truth, with the worst best-minus-truth
+gap about 18.9 target units. This is still not a proof that limited B16 is wrong. It is a clear warning
+that a stronger full-BGS comparison cannot treat finite generated-data chains as validation. It
+needs a declared recovery or posterior-validation standard that says how these watched-parameter
+misses and target improvements are to be judged.
+     A saved-chain audit makes the same warning more concrete. The longer-run backends are
+readable and finite, so the diagnostic itself is usable. But the saved chains still fail the checks one
+would want before making a known-truth validation claim. Four of the 42 watched sample-parameter
+rows have the known truth outside the nominal 90% interval. Three watched split-chain rows have
+an R̂ above 1.1. Twelve watched rows have early-half to late-half median drift larger than one
+half of a within-chain standard deviation. The worst chain-quality row is rootb2 for seed 19603,
+where split-chain R̂ is about 1.299 and the early–late median drift is about 1.13 within-chain
+standard deviations. This does not show that the limited-B16 model is false. It shows that the
+saved generated-data chains are still moving enough that they cannot serve as full-BGS recovery
+evidence. A validation chapter would need declared recovery thresholds, convergence thresholds,
+accepted-amplitude or full-amplitude scope, cross-software recovery evidence beyond selected-point
+likelihood replay, and a final-candidate surface decision.
+     The next longer continuation strengthens the warning rather than curing it. Each of the three
+generated-data chains was continued for another 512 steps with 64 walkers from the longer-run
+endpoints. All three continuations are finite, with corrected acceptance fractions about 0.308, 0.293,
+and 0.291. This is useful runtime evidence: the limited-B16 generated-data posterior route can
+run for a larger bounded budget. But the stored-draw interval counts change, while exploration
+diagnostics remain adverse. The known truth is now inside the watched nominal 90% intervals
+for 36 of 42 rows. The six misses are rootk1 for seed 19601, ϕπ and rootk2 for seed 19602, and θ,
+rootb2, and rootk2 for seed 19603. Seven watched rows have split-chain R̂ > 1.1, twelve watched
+rows have early–late median drift above one half of a within-chain standard deviation, and the
+Technical Verification Record                                                                      447
+
+worst best-minus-truth target gap rises to about 29.6. The worst split-chain row is LEV for seed
+19601, with R̂ ≈ 1.501 and early–late drift about 1.506 within-chain standard deviations. Thus the
+unresolved issue is no longer whether the synthetic posterior route can run. It is whether a repaired
+recovery/convergence protocol can make the generated-data truth a successful target, or whether
+the project needs an explicit infeasibility or substitute-evidence result.
+    The historical protocol diagnosis recorded increasing best-found objectives and changing interval
+counts. Those observations cannot decide whether a longer chain would help: maximization over
+more visited states naturally raises the best-found value. The best-minus-truth target gap increases
+for all three generated-data samples as the ladder moves from the 96-step medium diagnostic to the
+256-step continuation and then to the 512-step extension. For seed 19601, the gap rises from about
+15.3 to 18.9 and then to 29.6. For seed 19602, it rises from about 2.38 to 5.30 and then to 11.45.
+For seed 19603, it rises from about 10.5 to 14.4 and then to 18.9. The descriptive watched inclusion
+counts also change: 41 of 42 rows in the medium diagnostic, 38 of 42 after the longer continuation,
+and 36 of 42 after the extended continuation.
+    This diagnosis separates two kinds of warning that a scientific report should not collapse. Some
+rows are still chain-quality warnings: in the extended continuation, seven watched rows have split-
+chain R̂ > 1.1, and twelve watched rows have material early–late drift. Those rows call for a better
+convergence protocol before they can be read as posterior evidence. But four extended-continuation
+truth misses have no corresponding local R̂ or drift warning under this screen: ϕπ for seed 19602,
+rootb2 and rootk2 for seed 19603, and θ for seed 19603. Individual misses are compatible with
+nominal 90% intervals even in a well-identified model. The absence of these local warnings also does
+not establish convergence. Repeated-data calibration and fuller exploration checks are needed before
+attributing the misses to finite-sample geometry, prior influence, weak identification, or model error.
+    The prior and boundary audit gives one reason this is a real validation protocol problem. Several
+watched truths sit in difficult directions: the policy-response coefficient ϕy , the banker-survival
+parameter θ, and the financial roots rootb1, rootk1, and rootk2 are more than two declared prior-
+scale units from their prior centers, while several shock standard deviations, pac, and root parameters
+are close to unit-interval or positivity boundaries. This audit is not a formal proof that the prior is
+wrong. It is a warning that the synthetic-validation protocol must say how recovery is judged for
+root and persistence directions. The unresolved scientific issue is therefore now explicit: either write
+and pass a reviewed recovery/convergence protocol for the limited-B16 model with its cross-software
+scope stated, or explain precisely which validation result is unavailable. Longer runs may form part
+of that protocol; these descriptive interval counts and objective gaps do not establish their futility.
+    This is why synthetic-data validation is now listed as a separate unresolved scientific issue beside
+the five older unresolved issues. The project no longer lacks merely a runtime smoke test. It has
+finite generated-data chains, same-object pydsge–Dynare likelihood parity at selected points, and a
+clear warning that the longer continuations retain exploration concerns; their interval counts and
+increasing best-found objectives are not independent validity tests. A stronger version must either
+pass a reviewed recovery/convergence protocol or explain why a different validation standard is
+scientifically acceptable. Until that exists, finite chains and close selected-point likelihood matches
+are evidence about code consistency, not known-truth validation.
+    We also localized the Dynare teardown warning. A package-local test copied one scale-consistent
+synthetic replay and tried several nearby Dynare command variants. Each variant reproduced the
+same initial objective value,
+                                                5902.2236,
+but each returned before normal Octave control reached a marker placed after the Dynare call.
+That showed that the selected-point objective was stable, but that the full Dynare estimation(...)
+

@@ -1,0 +1,505 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{lesson}{Lesson}[chapter]
+
+\newcommand{\claimstatus}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\fileid}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\sourceref}[1]{\par\noindent\textbf{Visible source reference.} #1\par}
+\newcommand{\eqmetadata}[1]{\par\noindent\textbf{Equation metadata.}\par
+\begingroup\footnotesize\ttfamily\raggedright\detokenize{#1}\par\endgroup}
+
+\title{The BGS Quantitative-Easing Project As A Foundation-Plus-Extension Macro-Finance Thesis\\
+\large Thesis Snapshot 07 v2}
+\author{DynareMCP AI-PostDoc Pilot}
+\date{May 25, 2026}
+
+\begin{document}
+\maketitle
+
+\frontmatter
+
+\chapter*{Status, Non-Claims, And Reader Contract}
+
+This document is a \texttt{partial\_thesis\_candidate}. It is not a
+\texttt{thesis\_grade\_candidate}, not a corrected BGS paper, not a validated
+Dynare or pydsge implementation, and not a likelihood or posterior-ready model.
+
+Snapshot 06 was quantitatively richer than earlier drafts, but it still began
+from the research corpus. Its chapters taught the reader how many artifacts had
+been triaged before teaching the closest standard model. Snapshot 07 v2 changes
+the order of explanation. It starts from the accepted foundation package:
+
+\begin{center}
+\fileid{docs/AIpostdoc/foundations/bgs_foundation_v2_2026_05_25/}
+\end{center}
+
+The accepted primary foundation is \texttt{PF-001}: the
+Guerrieri--Iacoviello OccBin New Keynesian zero-lower-bound model and its
+companion \texttt{model\_dnk} code witnesses \cite{guerrieri2015occbin}. Sims
+and Wu \cite{simswu2021qe}, Smets and Wouters \cite{smetswouters2007shocks},
+and the BGS paper/YAML witnesses are used as extension sources, not as a
+composite baseline.
+
+The reader contract is simple. First, learn the canonical New Keynesian
+lower-bound spine. Then read BGS as a sequence of deviations from that spine:
+policy-rate extensions, QE balance-sheet quantities, banking constraints,
+habit and medium-scale frictions, data/OBC semantics, and diagnostic code
+boundaries. A BGS equation whose derivation remains pending or blocked is not
+presented as solved merely because a previous artifact carried it.
+
+\chapter*{Executive Academic Summary}
+
+The BGS project studies a quantitative-easing mechanism in which financial
+intermediaries transmit central-bank asset purchases to spreads, policy rates,
+and real activity. The mechanism is macro-financial, but the thesis must not
+begin with BGS-specific packets. A reader needs a baseline object: a monetary
+DSGE model in which a notional policy rule and an actual policy rate separate
+when a lower bound binds.
+
+This snapshot therefore takes a standard New Keynesian ZLB/OBC model as the
+first mathematical object. The household Euler condition explains how the
+policy rate enters intertemporal demand. The Phillips curve explains nominal
+rigidity. The notional Taylor rule defines the desired policy rate. The
+OccBin lower-bound regime separates the slack case from the binding case. Only
+after those objects are in place does BGS enter the manuscript.
+
+The BGS contribution is then read as a set of candidate extensions:
+
+\begin{itemize}
+\item a richer notional policy rule with output-gap growth and spread terms;
+\item exogenous and endogenous QE rules that move central-bank balance-sheet
+quantities around a ZLB state;
+\item a banking block with balance-sheet, incentive, net-worth, and liquidity
+objects;
+\item medium-scale household and real-side frictions inherited from
+Smets--Wouters-style structure;
+\item data and OBC implementation witnesses that are useful but not sufficient
+for likelihood or posterior readiness.
+\end{itemize}
+
+The resulting thesis claim is intentionally bounded. Snapshot 07 v2 is
+materially better than Snapshot 06 because it gives the reader a model spine
+before presenting the forensic frontier. It still leaves the hardest BGS
+derivations open: habit/growth normalization, banking primitive closure,
+endogenous QE algebra, local executable runtime, and likelihood readiness.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Canonical Foundation: The NK/ZLB/OBC Spine}
+
+\section{Why The Thesis Starts Here}
+
+BGS is not a small New Keynesian ZLB model. That is precisely why the thesis
+must start with one. Without a canonical baseline, QE, banking, data, and
+diagnostic branches become a pile of local evidence. With the baseline, the
+reader can ask a disciplined question: what does BGS add to a standard
+monetary DSGE lower-bound spine, and which additions are established,
+extension-level, or blocked?
+
+The accepted foundation package selected \texttt{PF-001}, the
+Guerrieri--Iacoviello OccBin New Keynesian ZLB model, because it supplies the
+closest teachable baseline with both paper-side equations and companion Dynare
+code witnesses. The foundation package did not run Dynare and did not copy the
+external code into the repository; it inspected and cited exact code blocks.
+That no-run boundary is preserved here.
+
+\section{Intertemporal Demand}
+
+\sourceref{SRC-001/SRC-002, SEQ-002, Guerrieri--Iacoviello Section 5.1 and companion \texttt{dnk.mod} equation 2 \cite{guerrieri2015occbin}.}
+\eqmetadata{foundation_equation_id=FEQ-NK-002; source_id=SRC-001,SRC-002; source_equation_id=SEQ-002; notation_ids=NOT-001,NOT-004,NOT-005,NOT-006; derivation_obligation_id=DER-002; derivation_status=complete; code_alignment_id=CB-001; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+u_{c,t}=\beta E_t\!\left[u_{c,t+1}\frac{R_t}{\Pi_{t+1}}\right].
+\label{eq:s07-feq-nk-002}
+\end{equation}
+
+Equation \eqref{eq:s07-feq-nk-002} is the first economic object in the
+snapshot. It says that the policy rate matters because it enters the expected
+real return faced by households. BGS will later add habit, household types, and
+portfolio objects, but those additions must preserve or explicitly transform
+this intertemporal logic. If they cannot be traced back to a source-equation
+row and a derivation obligation, they remain extension gaps.
+
+\section{Nominal Rigidity}
+
+\sourceref{SRC-002, SEQ-003, OccBin companion \texttt{Equations.tex} tag (8) and \texttt{dnk.mod} equation 8.}
+\eqmetadata{foundation_equation_id=FEQ-NK-003; source_id=SRC-002; source_equation_id=SEQ-003; notation_ids=NOT-007,NOT-008,NOT-009,NOT-010; derivation_obligation_id=DER-003; derivation_status=complete; code_alignment_id=CB-002; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+\log \Pi_t-\iota_p\log \Pi_{t-1}
+=\beta\!\left(E_t\log \Pi_{t+1}-\iota_p\log \Pi_t\right)
+-\varepsilon_p\log\!\left(\frac{X_{p,t}}{X_p}\right)+u_{p,t}.
+\label{eq:s07-feq-nk-003}
+\end{equation}
+
+The Phillips curve gives the monetary block a nominal transmission channel.
+Snapshot 06 discussed price and wage coefficient worlds late in the manuscript.
+Here those worlds are downstream of a canonical price-setting equation. BGS
+price and wage equations can strengthen the thesis only when their source
+locations, slope conventions, and timing are tied back to this nominal-rigidity
+role.
+
+\section{Notional Policy And The Lower Bound}
+
+\sourceref{SRC-001/SRC-002, SEQ-004, Guerrieri--Iacoviello Eq. (18), companion \texttt{Equations.tex} tag (10), and \texttt{dnk.mod} equation 10.}
+\eqmetadata{foundation_equation_id=FEQ-NK-004; source_id=SRC-001,SRC-002; source_equation_id=SEQ-004; notation_ids=NOT-005,NOT-007,NOT-011,NOT-012,NOT-013; derivation_obligation_id=DER-004; derivation_status=complete; code_alignment_id=CB-003; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+Z_t=R\left(\frac{\Pi_t}{\Pi}\right)^{\phi_\pi}
+\left(\frac{Y_t}{Y}\right)^{\phi_y}.
+\label{eq:s07-feq-nk-004}
+\end{equation}
+
+The object \(Z_t\) is a desired or notional policy rate. It is not the actual
+rate when the lower bound binds. This distinction is the main mathematical
+bridge from the foundation to BGS, because the BGS YAML and paper witnesses
+also distinguish constrained and notional rate objects.
+
+\sourceref{SRC-001/SRC-002, SEQ-005, slack-regime discussion and companion code equality \texttt{r=rnot}.}
+\eqmetadata{foundation_equation_id=FEQ-NK-005; source_id=SRC-001,SRC-002; source_equation_id=SEQ-005; notation_ids=NOT-005,NOT-012; derivation_obligation_id=DER-005; derivation_status=complete; code_alignment_id=CB-004; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+R_t=Z_t.
+\label{eq:s07-feq-nk-005}
+\end{equation}
+
+\sourceref{SRC-001/SRC-002, SEQ-006, Guerrieri--Iacoviello Eq. (19) and companion constrained code \texttt{r=0}.}
+\eqmetadata{foundation_equation_id=FEQ-NK-006; source_id=SRC-001,SRC-002; source_equation_id=SEQ-006; notation_ids=NOT-005,NOT-012,NOT-014; derivation_obligation_id=DER-006; derivation_status=complete; code_alignment_id=CB-005; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+R_t=\max\{Z_t,1\}.
+\label{eq:s07-feq-nk-006}
+\end{equation}
+
+The conversion between gross lower bound \(1\) and code-side net/log lower
+bound \(0\) is not cosmetic. It is the difference between an interpretable
+policy constraint and an implementation string whose economic units are
+unclear.
+
+\section{Occasionally Binding Regimes}
+
+\sourceref{SRC-001/SRC-002, SEQ-007, Guerrieri--Iacoviello Sections 2 and 5 plus \texttt{runsim\_dnk.m} constraint strings.}
+\eqmetadata{foundation_equation_id=FEQ-NK-007; source_id=SRC-001,SRC-002; source_equation_id=SEQ-007; notation_ids=NOT-005,NOT-012,NOT-014,NOT-015; derivation_obligation_id=DER-007; derivation_status=complete; code_alignment_id=CB-006; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+\begin{cases}
+M_1:\ r_t=rnot_t,\\
+M_2:\ r_t=0.
+\end{cases}
+\label{eq:s07-feq-nk-007}
+\end{equation}
+
+Equation \eqref{eq:s07-feq-nk-007} is a regime statement, not a decorative
+rewrite of the Taylor rule. This is why BGS lower-bound evidence cannot be
+certified by merely finding a source string such as \texttt{r = rn}. The
+thesis must ask which regime is active, what inequality triggers the regime,
+and how the model returns to the slack regime.
+
+\section{Real-Side Closure}
+
+\sourceref{SRC-002, SEQ-008, OccBin companion \texttt{Equations.tex} tag (1) and \texttt{dnk.mod} equation 1.}
+\eqmetadata{foundation_equation_id=FEQ-NK-008; source_id=SRC-002; source_equation_id=SEQ-008; notation_ids=NOT-016,NOT-017,NOT-018,NOT-019; derivation_obligation_id=DER-008; derivation_status=complete; code_alignment_id=CB-007; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+c_t+k_t=w_t n_t+\left(RR_t z_t+1-\delta\right)k_{t-1}
+\left(1-\frac{1}{X_t}\right)Y_t-\tau_tY-b_tY+R_{t-1}b_{t-1}Y.
+\label{eq:s07-feq-nk-008}
+\end{equation}
+
+\sourceref{SRC-002, SEQ-009, OccBin companion \texttt{Equations.tex} tags (5)--(7) and \texttt{dnk.mod} equations 5--7.}
+\eqmetadata{foundation_equation_id=FEQ-NK-009; source_id=SRC-002; source_equation_id=SEQ-009; notation_ids=NOT-011,NOT-018,NOT-020,NOT-021; derivation_obligation_id=DER-009; derivation_status=complete; code_alignment_id=CB-008; code_alignment_status=mapped_to_external_code_cited_not_run}
+\begin{equation}
+Y_t=A_t n_t^{1-\alpha}\left(z_t k_{t-1}\right)^\alpha.
+\label{eq:s07-feq-nk-009}
+\end{equation}
+
+The baseline is deliberately small relative to BGS. Its value is that it fixes
+the first layer of timing, notation, and policy semantics. Medium-scale real
+frictions, banking, and QE quantities can now be presented as additions to a
+known object rather than as disconnected artifact packets.
+
+\chapter{BGS As Extensions Of The Foundation}
+
+\section{Extension Logic}
+
+The extension rule for this snapshot is strict. A BGS claim must map to one of
+the following:
+
+\begin{longtable}{p{0.28\textwidth}p{0.56\textwidth}}
+\toprule
+Anchor & Meaning \\
+\midrule
+foundation equation & direct extension of FEQ-NK-002 through FEQ-NK-009 \\
+source equation & source row SEQ-010 through SEQ-024 in the accepted substrate \\
+code block & inspected external or project code block CB-001 through CB-012 \\
+observation contract & data/OBC claim that defines observables or constraints without likelihood promotion \\
+extension gap & named unresolved derivation or code-alignment blocker \\
+\bottomrule
+\end{longtable}
+
+This rule supersedes the Snapshot 06 habit of making artifact disposition a
+chapter-level method. Disposition remains useful in the audits, but the thesis
+body now asks what each artifact teaches about the foundation-plus-extension
+model.
+
+\section{Policy Rule Extension}
+
+\sourceref{SRC-005, SEQ-020, BGS Appendix C.4 Eqs. (C.39)--(C.40) and YAML policy/constraint witnesses.}
+\eqmetadata{foundation_equation_id=FEQ-BGS-002; source_id=SRC-005; source_equation_id=SEQ-020; notation_ids=NOT-005,NOT-007,NOT-011,NOT-012,NOT-014,NOT-037; derivation_obligation_id=DER-020; derivation_status=complete_for_source_to_foundation_mapping; code_alignment_id=CB-009,CB-010; code_alignment_status=project_witness_cited_not_run}
+\begin{equation}
+R^n_t
+=\mathcal{T}\!\left(\pi_t,y_t,\Delta y_t,spread_t; \rho,\phi_\pi,\phi_y,\phi_{\Delta y},\phi_s\right),
+\qquad
+R_t=\max\{\bar R,R^n_t\}.
+\label{eq:s07-feq-bgs-002}
+\end{equation}
+
+Equation \eqref{eq:s07-feq-bgs-002} is not a newly derived BGS policy theorem.
+It is a source-grounded extension witness. Relative to
+\eqref{eq:s07-feq-nk-004}--\eqref{eq:s07-feq-nk-007}, BGS adds output-gap
+growth and spread feedback to the notional rule and uses project-specific
+constraint machinery. After the targeted derivation-closure review, the thesis
+claim is therefore:
+\claimstatus{mapped\_extension\_source\_mapping\_complete}. The still-forbidden
+claim is runtime semantics: the paper-side max rule and pydsge constraint
+witness have not been validated by running pydsge.
+
+\section{QE Quantity Rules}
+
+\sourceref{SRC-005/SRC-003, SEQ-022 and SEQ-023, BGS Appendix C.4/C.42--C.43 and Appendix I, with Sims--Wu QE rules as extension comparator \cite{simswu2021qe}.}
+\eqmetadata{foundation_equation_id=FEQ-BGS-004-005; source_id=SRC-005,SRC-003; source_equation_id=SEQ-022,SEQ-023; notation_ids=NOT-005,NOT-012,NOT-025,NOT-026,NOT-028,NOT-029; derivation_obligation_id=DER-022,DER-023; derivation_status=complete_for_source_to_code_mapping_and_source_to_foundation_mapping_with_code_caveat; code_alignment_id=CB-012; code_alignment_status=project_witness_cited_not_run}
+\begin{equation}
+\begin{aligned}
+\widetilde K_{cb,t} &= \rho_{k1}\widetilde K_{cb,t-1}
+   +\rho_{k2}\widetilde K_{cb,t-2}+\varepsilon^{qe,k}_t,\\
+\widetilde B_{cb,t} &= \rho_{b1}\widetilde B_{cb,t-1}
+   +\rho_{b2}\widetilde B_{cb,t-2}+\varepsilon^{qe,b}_t.
+\end{aligned}
+\label{eq:s07-feq-bgs-004}
+\end{equation}
+
+The QE equations are balance-sheet quantity rules. They are not replacements
+for the ZLB constraint. Their foundation anchor is the regime state in
+\eqref{eq:s07-feq-nk-007}: QE matters because the conventional policy rate is
+constrained or near-constrained. The Sims--Wu source provides an extension
+comparator in which central-bank holdings respond at the ZLB; BGS changes the
+state variables and uses project-specific AR structures. After the targeted
+derivation-closure review, the status is
+\claimstatus{mapped\_extension\_source\_mapping\_complete\_with\_code\_caveat}:
+the source/YAML mapping is closed, while runtime, posterior, and exact
+coefficient-normalization validation are not certified.
+
+\section{Banking Block As A Missing Primitive Layer}
+
+\sourceref{SRC-005, SEQ-024, BGS main text Eq. (3) and Appendix C banking witnesses C.22--C.31.}
+\eqmetadata{foundation_equation_id=FEQ-BGS-006; source_id=SRC-005; source_equation_id=SEQ-024; notation_ids=NOT-024,NOT-026,NOT-040,NOT-041,NOT-042; derivation_obligation_id=DER-024; derivation_status=blocked; code_alignment_id=CODE-003; code_alignment_status=project_witness_cited_not_run}
+\begin{equation}
+Q_tK^b_t+Q^b_tB^b_t=N_t+D_t+L^q_t.
+\label{eq:s07-feq-bgs-006}
+\end{equation}
+
+Equation \eqref{eq:s07-feq-bgs-006} gives the balance-sheet domain in which
+BGS banking can affect QE transmission. It is displayed because it is a source
+witness with a resolved substrate row, not because the full banking block has
+been derived. The open derivation is large: one must show how the incentive
+constraint, banker value functions, net-worth law, asset-return timing, and
+liquidity injection terms produce the local C.71/C.75/C.76/C.77 worlds without
+silently merging household-held, bank-held, aggregate, and central-bank asset
+domains.
+
+\begin{proposition}[Banking extension status]
+The BGS banking block is thesis-useful as a mapped extension frontier, but it
+is not yet a solved foundation or a corrected implementation.
+\end{proposition}
+
+\begin{proof}
+The accepted substrate maps the banking object to SEQ-024 and to project code
+witness CODE-003. It also marks DER-024 as blocked pending primitive, page,
+timing, and global-domain derivations. Therefore the object may organize the
+macro-finance question, but it cannot be promoted to a complete model block.
+\end{proof}
+
+\chapter{Households, Real Side, And Nominal Extensions}
+
+\section{Household Habit As A Transformation Of The Euler Spine}
+
+\sourceref{SRC-004/SRC-005, SEQ-016 and SEQ-019, Smets--Wouters habit Euler and BGS utility/C.52 witnesses \cite{smetswouters2007shocks}.}
+\eqmetadata{foundation_equation_id=FEQ-SW-BGS-HH; source_id=SRC-004,SRC-005; source_equation_id=SEQ-016,SEQ-019; notation_ids=NOT-001,NOT-004,NOT-005,NOT-007,NOT-031,NOT-036; derivation_obligation_id=DER-016,DER-019; derivation_status=blocked; code_alignment_id=CODE-003; code_alignment_status=project_witness_cited_not_run}
+\begin{equation}
+c_t=c_1c_{t-1}+(1-c_1)E_tc_{t+1}
+c_2(l_t-E_tl_{t+1})-c_3(r_t-E_t\pi_{t+1}+\varepsilon^b_t).
+\label{eq:s07-feq-habit-extension}
+\end{equation}
+
+The habit equation belongs after the baseline Euler equation, not before it.
+Its role is to explain how medium-scale DSGE structure transforms the
+intertemporal margin. The BGS corpus contains local evidence around C.52, C.56,
+and C.57, but the foundation ledger blocks full habit/growth-normalized
+closure. This chapter therefore treats the household block as
+\claimstatus{blocked\_extension\_with\_local\_components}: useful for
+organizing evidence, not ready for final model promotion.
+
+\section{Real-Side And Nominal Coefficient Worlds}
+
+Snapshot 06 had useful local results around C.58, C.67, and C.68. Snapshot 07
+v2 reinterprets them through the foundation. C.58 belongs to the capital and
+investment extension of \eqref{eq:s07-feq-nk-008} and
+\eqref{eq:s07-feq-nk-009}. C.67 and C.68 belong to the nominal rigidity family
+anchored by \eqref{eq:s07-feq-nk-003}. The local coefficient worlds can appear
+in a thesis only when they answer one of three questions:
+
+\begin{enumerate}
+\item Which source equation are they transforming?
+\item Which symbol and timing convention do they inherit?
+\item Which primitive derivation or code witness remains missing?
+\end{enumerate}
+
+\begin{lesson}[Coefficient recognition is not primitive proof]
+A price, wage, or investment coefficient that resembles a standard DSGE
+template is evidence for a candidate world. It is not a primitive derivation
+until the source equation, timing convention, and dropped terms are explicitly
+recorded.
+\end{lesson}
+
+\chapter{Data, OBC Semantics, And Executable Boundaries}
+
+\section{What The Foundation Certifies}
+
+The accepted foundation package certifies equation-level source-to-LaTeX-to-code
+alignment for the narrow PF-001 baseline. It does not certify local execution,
+Dynare solution, pydsge behavior, likelihood readiness, posterior readiness, or
+BGS correctness. The code status is \texttt{cited\_not\_run}.
+
+\section{What The BGS Witnesses Add}
+
+The BGS YAML is a project witness. It names constrained variables, policy
+objects, QE shocks, banking quantities, observables, and model equations. It is
+not a canonical source and not a runtime proof. A final-data CSV can show an
+observation witness, but it cannot supply the missing state-space contract:
+state order, observable mapping, covariance roles, missing-data semantics, and
+solved transition/measurement equations.
+
+\begin{proposition}[Likelihood non-readiness survives the rewrite]
+Snapshot 07 v2 improves the thesis exposition but does not make the BGS project
+likelihood-ready.
+\end{proposition}
+
+\begin{proof}
+Likelihood readiness requires a solved state-space model, observation matrix,
+shock/covariance contract, data transformations, and validated runtime
+behavior. The accepted foundation package explicitly did not run pydsge,
+Dynare, posterior, HMC, MCMC, or long likelihood jobs. The BGS YAML and final
+data witnesses therefore remain evidence for later work, not likelihood
+certification.
+\end{proof}
+
+\chapter{Research Corpus Reinterpreted As Extension Evidence}
+
+\section{What Snapshot 06 Got Right}
+
+Snapshot 06 was not useless. It processed a large corpus, integrated many local
+findings, and preserved negative results. Its best scientific material
+survives here:
+
+\begin{longtable}{p{0.22\textwidth}p{0.34\textwidth}p{0.28\textwidth}}
+\toprule
+Snapshot 06 area & Useful substance preserved & New Snapshot 07 v2 role \\
+\midrule
+Banking & C.71/C.75/C.76/C.77 local mechanism and negative alias results & mapped to SEQ-024 and DER-024 blocked banking extension \\
+Household & C.52/C.56/C.57 local evidence and growth-normalization blockers & mapped to FEQ-NK-002 plus SW/BGS habit rows \\
+Real side & C.58/C.67/C.68 coefficient worlds & mapped to foundation resource, production, and Phillips blocks \\
+Data/OBC & max semantics, source placeholders, final-data witness, likelihood blockers & mapped to FEQ-NK-006/007 and observation-contract gap \\
+Dynare/mod & diagnostic branch badges and no-promotion discipline & retained as diagnostic evidence, not implementation readiness \\
+Tool design & MCP capabilities tied to blockers & moved out of main model exposition and into repair agenda \\
+\bottomrule
+\end{longtable}
+
+\section{What Snapshot 06 Got Wrong}
+
+Snapshot 06 let process structure dominate model exposition. The reader met
+pass counts, disposition protocols, and research-packet categories before
+meeting a canonical model. That is why it still felt like a logbook despite
+quantitative improvement. Snapshot 07 v2 keeps the valid local evidence but
+demotes the process narrative. Governance appears in audits; the thesis body
+teaches the model.
+
+\section{Claim Registry}
+
+\begin{longtable}{p{0.20\textwidth}p{0.30\textwidth}p{0.30\textwidth}}
+\toprule
+Claim & Snapshot 07 v2 status & Reason \\
+\midrule
+PF-001 NK/ZLB/OBC baseline is the mathematical spine & \claimstatus{accepted\_foundation} & Claude accepted the Stage 3 foundation package; 8 displayed foundation equations have full linkage. \\
+BGS policy rule extends the notional-rate/lower-bound spine & \claimstatus{source\_mapping\_complete} & SEQ-020 maps to FEQ-NK-004--007 and CB-009/CB-010; no runtime semantics certified. \\
+BGS QE rules are balance-sheet quantity extensions & \claimstatus{source\_mapping\_complete\_with\_code\_caveat} & SEQ-022/023 map to Sims--Wu comparator and BGS YAML witness; no runtime/posterior claim. \\
+BGS banking block is solved & \claimstatus{blocked\_from\_final} & DER-024 remains blocked. \\
+BGS habit/growth normalization is solved & \claimstatus{blocked\_from\_final} & DER-016 and DER-019 remain blocked. \\
+BGS likelihood/posterior work is ready & \claimstatus{rejected\_world} & No solved state-space/runtime validation. \\
+\bottomrule
+\end{longtable}
+
+\chapter{What Remains To Finish The Master Program}
+
+\section{Near Frontier}
+
+The next safe scientific frontier is no longer broad artifact disposition. It
+is a set of targeted derivation and alignment child tasks:
+
+\begin{enumerate}
+\item do not rerun the now-closed source-level policy/OBC and QE mapping work;
+future work there is runtime semantics and coefficient-normalization validation,
+not source mapping;
+\item rebuild the BGS banking primitive derivation for SEQ-024 and DER-024;
+\item resolve the habit/growth-normalization ambiguity for SEQ-016/019;
+\item only after those derivations pass, attempt an executable model-alignment
+frontier under the repository's no-long-run constraints.
+\end{enumerate}
+
+\section{Final Snapshot Label}
+
+The strongest honest label for this artifact is:
+
+\begin{center}
+\texttt{partial\_thesis\_candidate\_foundation\_plus\_extension\_rewrite}
+\end{center}
+
+It is a real improvement over Snapshot 06 because the first mathematical
+exposition is now canonical and source-grounded. It is still partial because
+the central BGS banking, QE, and habit derivations remain unfinished.
+
+\backmatter
+
+\begin{thebibliography}{9}
+
+\bibitem{guerrieri2015occbin}
+Luca Guerrieri and Matteo Iacoviello.
+\newblock OccBin: A toolkit for solving dynamic models with occasionally binding constraints easily.
+\newblock \emph{Journal of Monetary Economics}, 70, 2015.
+
+\bibitem{simswu2021qe}
+Eric R. Sims and Jing Cynthia Wu.
+\newblock Evaluating central banks' tool kit: Past, present, and future.
+\newblock \emph{Journal of Monetary Economics}, 118, 2021.
+
+\bibitem{smetswouters2007shocks}
+Frank Smets and Raf Wouters.
+\newblock Shocks and frictions in US business cycles: A Bayesian DSGE approach.
+\newblock \emph{American Economic Review}, 97(3), 2007.
+
+\bibitem{bgs}
+Gregor Boehl, Georges Goy, and Felix Strobel.
+\newblock Quantitative easing and banking-sector transmission.
+\newblock BGS paper and project source witnesses inspected in
+\fileid{docs/FullRealLifeCaseStudy/00_sources/}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,57 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+170
+Iterating once gives xt+2 = N2xt + (I + N)q0¯r; iterating k times gives
+Etxt+k = Nkxt +
+ k−1
+X
+i=0
+Ni
+!
+q0¯r = Nkxt + (I −N)−1(I −Nk)q0¯r.
+(11.15)
+The inverse expression requires I −N to be nonsingular. The finite sum remains valid when that
+inverse is unavailable and should then be used in the terminal solve. Boehl’s terminal condition
+says that at the first date of the all-slack continuation the controls must lie on the unconstrained
+solution manifold, c = Ωs, equivalently Ψ[s c]′ = 0. Applying Ψ to (11.15) and solving the resulting
+linear equation for the unknown current control vector ct gives (11.14). Thus the duration guess k
+turns the nonlinear occasionally binding problem into one linear solve plus inequality checks.
+If the constraint is expected to bind only after l periods, the economy first evolves under bN and
+then under N. The solution becomes
+f(l, k, st−1) = ct :
+ΨNk bNl
+"
+st−1
+ct
+#
+= −Ψ(I −N)−1(I −Nk)q0¯r.
+(11.16)
+The expected future vector can be written as a function
+Etxt+j | (l, k) = Fj(l, k, st−1),
+(11.17)
+where Fj applies the slack transition for the first l periods, the constrained transition for the next
+k, and the stable all-slack continuation afterward. It adds the geometric-sum forcing during the
+constrained portion. The control coefficient in ΨNk bNl must pass the same rank test as Wc above.
+In words, l tells us how many periods the notional Taylor-rule economy runs before the lower bound
+binds, and k tells us how long the bound is expected to bind once it starts. The pair (l, k) is not
+assumed correct. It is a candidate spell that must pass the inequalities in the next section.
+11.5
+Equilibrium Spell Conditions
+what must hold before, during, and after a candidate spell?
+slack before
+binding spell
+first slack date
+exit inequality
+Visual. duration is selected by inequalities across the whole episode.
+Closed form does not make a candidate automatically correct. Equations for a proposed (l, k)
+generate only a conditional trajectory. That trajectory is an equilibrium spell only if its scalar
+constraint index lies on the correct side of the bound before, during, and after the proposed interval.
+OccBin applies the same forward verification; here the path comes from stored affine maps.
+In the non-transition case, a duration k∗is part of a rational expectations equilibrium when
+the constraint binds immediately, remains binding for exactly k∗periods, and is slack thereafter.
+Equivalently,
+p0Et[xt+j+1 | k∗] + m0xt+j | k∗< ¯r,
+0 ≤j < k∗,
+(11.18)
+p0Et[xt+j+1 | k∗] + m0xt+j | k∗≥¯r,
+j ≥k∗.
+(11.19)

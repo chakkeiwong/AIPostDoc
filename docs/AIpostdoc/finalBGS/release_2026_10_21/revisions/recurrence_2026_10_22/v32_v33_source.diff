@@ -1,0 +1,367 @@
+--- v32/chapter_7_source_led_archive.tex
++++ v33/chapter_7_source_led_archive.tex
+@@ -110,7 +110,20 @@
+ financial intermediaries, accumulate net worth while they remain in the
+ banking sector, and return wealth to the household when they exit. Perfect
+ within-household insurance makes the consumption stream common across member
+-types. The household objective is
++types. Thus workers and bankers are members of the same household, rather
++than two consumption groups whose marginal utilities must be averaged.
++Their different occupations matter for income and bank net worth; insurance
++gives the household a common consumption valuation.
++
++In Appendix C.1, $i$ indexes a household, $C_{i,t}$ is its consumption and
++$L_{i,t}$ its hours worked. The habit reference is last period's aggregate
++consumption $C_{t-1}$. The household takes that reference as given: habit is
++external. The discount factor is $\beta\in(0,1)$, $h\geq0$ measures habit,
++$\sigma_c>0$ controls consumption curvature, and $\sigma_l\geq0$ governs
++the labor exponent. We require positive consumption above habit,
++$C_{i,t}-hC_{t-1}>0$. The displayed power form uses $\sigma_c\ne1$;
++the logarithmic limit requires its usual additive normalization. With $E_0$
++denoting expectation conditional on date-zero information, the objective is
+ \begin{equation}
+ E_0\sum_{t=0}^{\infty}\beta^t
+ \frac{(C_{i,t}-hC_{t-1})^{1-\sigma_c}}{1-\sigma_c}
+@@ -121,7 +134,10 @@
+ \end{equation}
+ The exponential labor term is the SW preference specification. It is a compact
+ way to generate the labor term in the consumption Euler equation after the
+-growth-normalized marginal utility is log-linearized. For notation, define
++growth-normalized marginal utility is log-linearized. Differentiate the
++individual choice first, holding the external habit reference fixed, and then
++impose the symmetric allocation $C_{i,t}=C_t$, $L_{i,t}=L_t$. For notation,
++define
+ \begin{equation}
+ X_t\equiv C_t-hC_{t-1},
+ \qquad
+@@ -131,22 +147,47 @@
+ \right].
+ \label{eq:bgs-c1-habit-labor-defs}
+ \end{equation}
+-Then the marginal utility of consumption is
++Write $U_t=X_t^{1-\sigma_c}\mathcal E_t/(1-\sigma_c)$ for period
++utility at that allocation. An extra unit of individual consumption raises
++its surplus over habit by one. The power derivative is
++$(1-\sigma_c)X_t^{-\sigma_c}$, cancelling the denominator in utility.
++The marginal utility of consumption is therefore
+ \begin{equation}
+ U_{C,t}
+ =X_t^{-\sigma_c}\mathcal E_t .
+ \label{eq:bgs-c1-muc}
+ \end{equation}
+-The labor derivative carries the disutility sign:
++There is no additional derivative through next period's aggregate habit:
++an individual household treats that aggregate as outside its control. This
++is why the multiplier used below is current marginal utility. With internal
++habit, that derivative would instead include the effect of today's own
++consumption on tomorrow's utility.
++
++For labor, the exponential contributes a chain-rule factor. In particular,
++\[
++\frac{\partial\mathcal E_t}{\partial L_t}
++=\mathcal E_t(\sigma_c-1)L_t^{\sigma_l},
++\qquad
++\frac{\partial U_t}{\partial L_t}
++=\frac{X_t^{1-\sigma_c}}{1-\sigma_c}
++ \mathcal E_t(\sigma_c-1)L_t^{\sigma_l}.
++\]
++The ratio $(\sigma_c-1)/(1-\sigma_c)=-1$ supplies the disutility sign:
+ \begin{equation}
+ \frac{\partial U_t}{\partial L_t}
+ =-X_t^{1-\sigma_c}\mathcal E_t L_t^{\sigma_l}.
+ \label{eq:bgs-c1-labor-derivative-intermediate}
+ \end{equation}
+-Because the source writes utility with the SW exponential transformation, the
+-labor first-order condition simplifies after dividing by marginal utility and
+-using the sign convention for labor disutility. The efficient wage object that
+-appears later is
++One additional unit of labor must earn enough goods to compensate for this
++utility loss. Dividing its magnitude by the marginal utility of goods gives
++\[
++-\frac{U_{L,t}}{U_{C,t}}
++=\frac{X_t^{1-\sigma_c}\mathcal E_tL_t^{\sigma_l}}
++ {X_t^{-\sigma_c}\mathcal E_t}
++=X_tL_t^{\sigma_l}.
++\]
++Both the exponential and all but one power of surplus consumption cancel.
++The efficient wage that appears later is therefore
+ \begin{equation}
+ W^h_t=X_tL_t^{\sigma_l}
+ =(C_t-hC_{t-1})L_t^{\sigma_l}.
+@@ -161,9 +202,32 @@
+ 
+ The household saves in bank deposits, direct capital claims, and direct
+ government bonds. Deposits are one-period claims. Capital claims and
+-government bonds are long-lived assets priced by $Q_t$ and $Q^b_t$. Direct
+-household holdings are costly when they move away from their reference
+-levels. A compact real budget constraint is
++government bonds are long-lived assets priced by $Q_t$ and $Q^b_t$, in goods
++per claim. The quantities $K_{h,t}$ and $B_{h,t}$ are the claims chosen now;
++$\bar K_h$ and $\bar B_h$ are the reference holdings for the portfolio costs.
++Appendix C.1 describes those costs for holdings above the reference levels.
++The derivatives below concern that smooth, active-cost region, with
++$\kappa>0$ measuring cost curvature.
++
++The deposit notation needs a translation from Chapter~13. There $D_t$ counted
++the goods supplied to the bank at date $t$. In the printed C.2 budget below,
++$D_t$ instead enters as the promised real payoff, purchased for $D_t/R^d_t$
++goods. If we denote the current funding amount by $F^d_t$, then
++\[
++F^d_t=\frac{D_t}{R^d_t},\qquad D_t=R^d_tF^d_t,
++\qquad D_{t-1}=R^d_{t-1}F^d_{t-1}.
++\]
++The same deposit can therefore be recorded by its purchase cost or by its
++maturity value. As an illustrative calculation, a promise to pay $102$ goods
++next period costs $100$ goods when the gross contracted return is $1.02$.
++Here $R^d_t$ is indexed by the contracting date, and $D_{t-1}$ is the
++previously contracted payoff received today. This translation applies to C.2;
++the symbol $D_t$ cannot be transferred unchanged into a bank balance sheet
++that measures current funding.
++
++The remaining income terms are the real wage $W_t$ times hours $L_t$, the
++payoffs on previously held assets, lump-sum taxes $T_t$, and profits
++transferred to the household. A compact real budget constraint is
+ \begin{align}
+ C_t+\frac{D_t}{R^d_t}
+ &+Q_t\left[
+@@ -179,11 +243,12 @@
+  -T_t+\Pi_t .
+ \label{eq:bgs-c2-budget-source-order}
+ \end{align}
+-In this budget equation, $\Pi_t$ denotes profits transferred to the household.
+-The price-setting and asset-return equations below reuse the source symbol
+-$\Pi_t$ for gross inflation, $P_t/P_{t-1}$; we restate that meaning when it
+-first enters. The profit transfer in this budget is a quantity of goods,
+-whereas gross inflation is a price ratio.
++In this budget equation, our transcription uses $\Pi_t$ for profits
++transferred to the household; the printed source uses a distinct stylized
++profit symbol. The price-setting and asset-return equations below use
++$\Pi_t$ for gross inflation, $P_t/P_{t-1}$, which we restate when it first
++enters. The profit transfer here is a quantity of goods, whereas gross
++inflation is a price ratio.
+ 
+ Let $\Lambda_t$ be the multiplier on the real budget constraint. The deposit
+ choice compares the current cost of an end-of-period deposit with its next
+@@ -195,14 +260,26 @@
+ =\beta E_t\Lambda_{t+1}.
+ \label{eq:bgs-deposit-foc-level-expanded}
+ \end{equation}
+-Equivalently,
++For an interior consumption choice, $\Lambda_t=U_{C,t}>0$. Multiplying
++the deposit condition by $R^d_t/\Lambda_t$ is legitimate because these
++date-$t$ quantities are known when the choice is made. Equivalently,
+ \begin{equation}
+ 1=\beta E_t\frac{\Lambda_{t+1}}{\Lambda_t}R^d_t.
+ \label{eq:bgs-deposit-euler-generic}
+ \end{equation}
+-Substituting the marginal utility expression
+-\eqref{eq:bgs-c1-muc} into \eqref{eq:bgs-deposit-euler-generic} gives the
+-source Euler equation
++The ratio of next period's to today's marginal utility separates into a
++habit-surplus term and a labor term:
++\[
++\frac{\Lambda_{t+1}}{\Lambda_t}
++=\left(\frac{X_{t+1}}{X_t}\right)^{-\sigma_c}
++ \frac{\mathcal E_{t+1}}{\mathcal E_t},
++\qquad
++\frac{\mathcal E_{t+1}}{\mathcal E_t}
++=\exp\!\left[\frac{\sigma_c-1}{1+\sigma_l}
++ (L_{t+1}^{1+\sigma_l}-L_t^{1+\sigma_l})\right].
++\]
++Substitution into \eqref{eq:bgs-deposit-euler-generic}, with
++$X_{t+1}=C_{t+1}-hC_t$, gives the source Euler equation C.3:
+ \begin{equation}
+ 1=\beta E_t\left[
+ \exp\left(
+@@ -214,11 +291,15 @@
+ \right].
+ \label{eq:bgs-c3-euler-expanded}
+ \end{equation}
+-This display is the first place where BGS departs from a one-line Euler
+-equation. The intertemporal price is not just consumption growth; it also
+-contains the SW labor exponent. That term is the ancestor of
+-$(l_t-E_tl_{t+1})$ in the linearized consumption row.
+-
++The intertemporal price depends on consumption above habit and on the SW
++labor term. With no habit and unchanged labor between the two dates, it
++reduces to the familiar consumption-growth marginal-utility ratio. With
++habit, low consumption relative to the inherited reference makes current
++goods especially valuable. Changes in labor also change the valuation of
++consumption; this is the origin of $(l_t-E_tl_{t+1})$ in the later linearized
++consumption row.
++
++\pagebreak[4]
+ \subsection{Labor Supply And The Efficient Wage}
+ % BGS-VISUAL-P164 (D174)
+ \BGSVisualPlacement{P164}
+@@ -230,7 +311,39 @@
+ W^h_t=(C_t-hC_{t-1})L_t^{\sigma_l}.
+ \label{eq:bgs-c4-labor-foc-expanded}
+ \end{equation}
+-Taking logs around the balanced-growth steady state gives
++The household wage is measured in goods per hour, so it grows with the goods
++trend even when labor hours are stationary. Before taking log deviations,
++remove that trend from consumption and the wage. The deterministic goods
++trend is $\gamma^t$, where $\gamma>0$ is its gross growth factor. Define
++$\widetilde C_t=C_t/\gamma^t$ and
++$\widetilde W^h_t=W^h_t/\gamma^t$. Then the level relation becomes
++\[
++\widetilde W^h_t
++=\left(\widetilde C_t-\frac{h}{\gamma}\widetilde C_{t-1}\right)
++ L_t^{\sigma_l},
++\qquad
++\frac{hC_{t-1}}{\gamma^t}
++=\frac{h}{\gamma}\frac{C_{t-1}}{\gamma^{t-1}}.
++\]
++Yesterday's consumption is divided by today's trend, which is $\gamma$
++times yesterday's trend. That is the reason for $h/\gamma$ rather than
++$h\gamma$.
++
++Let $\widetilde C$ and $L$ be the positive stationary steady-state values.
++Define $c_t=\log(\widetilde C_t/\widetilde C)$,
++$l_t=\log(L_t/L)$ and
++$w^h_t=\log(\widetilde W^h_t/\widetilde W^h)$.
++With $h/\gamma<1$, the steady habit surplus is positive. The first-order
++change of its logarithm is
++\[
++d\log\!\left(\widetilde C_t-\frac{h}{\gamma}
++ \widetilde C_{t-1}\right)
++=\frac{\widetilde C\,dc_t-(h/\gamma)\widetilde C\,dc_{t-1}}
++ {\widetilde C(1-h/\gamma)}
++=\frac{dc_t-(h/\gamma)dc_{t-1}}{1-h/\gamma}.
++\]
++Adding the log change $\sigma_l l_t$ from labor gives the first-order
++wage relation, written with equality in the linear approximation:
+ \begin{equation}
+ w^h_t
+ =
+@@ -242,8 +355,15 @@
+ \end{equation}
+ This is the source-derived version of C.57: the printed row uses $h\gamma$,
+ whereas dividing the lagged consumption level by the current trend gives
+-$h/\gamma$ as shown here. The derivation is short but it
+-is important. In the wage Phillips curve the driving gap is $w^h_t-w_t$.
++$h/\gamma$ as shown here. As a simple check, $h=0$ gives
++$w^h_t=c_t+\sigma_l l_t$, and $\gamma=1$ restores the stationary habit
++weight $h$. For an illustrative $h/\gamma=0.6$, a one-percent rise in
++current consumption with lagged consumption and labor fixed raises the
++efficient wage by approximately $1/(1-0.6)=2.5$ percent. The amplification
++comes from measuring the extra consumption against the smaller habit surplus.
++
++The actual wage's detrended log deviation is $w_t$. In the wage Phillips
++curve the driving gap is $w^h_t-w_t$.
+ Since $w^h_t$ is the household's marginal-rate-of-substitution wage, the
+ source wage markup is
+ \begin{equation}
+@@ -260,9 +380,18 @@
+ % BGS-VISUAL-P165 (D175)
+ \BGSVisualPlacement{P165}
+ 
+-The household's direct capital-claim FOC comes from differentiating
+-\eqref{eq:bgs-c2-budget-source-order} with respect to $K_{h,t}$. The marginal
+-current cost is
++The deposit comparison also prices direct household holdings. For the
++twenty-claim purchase in Chapter~13, the seller matters partly because a
++household absorbing more claims faces a rising marginal portfolio cost.
++At a given market price, differentiating the date-$t$ goods cost gives
++\[
++\frac{\partial}{\partial K_{h,t}}
++ Q_t\left[K_{h,t}+\frac{\kappa}{2}(K_{h,t}-\bar K_h)^2\right]
++=Q_t[1+\kappa(K_{h,t}-\bar K_h)].
++\]
++The first term buys the claim; the second is the extra portfolio cost. Both
++use today's price, which the individual household takes as given. Multiplying
++by the value of goods, the marginal current utility cost is
+ \begin{equation}
+ \Lambda_tQ_t\left[1+\kappa(K_{h,t}-\bar K_h)\right].
+ \label{eq:bgs-direct-capital-current-cost}
+@@ -272,8 +401,19 @@
+ \beta E_t\Lambda_{t+1}R^k_{t+1}Q_t,
+ \label{eq:bgs-direct-capital-future-payoff}
+ \end{equation}
+-where the payoff is expressed per unit of the current claim. Equating the two
+-and dividing by the deposit FOC gives
++where one claim bought for $Q_t$ pays $R^k_{t+1}Q_t$ goods next period.
++The price $Q_t>0$ is known at the choice date and cancels from the two sides
++of the optimality condition. Using the deposit condition then gives
++\[
++\begin{aligned}
++\Lambda_t[1+\kappa(K_{h,t}-\bar K_h)]
++ &=\beta E_t[\Lambda_{t+1}R^k_{t+1}],\\
++\beta R^d_t E_t\Lambda_{t+1}
++ [1+\kappa(K_{h,t}-\bar K_h)]
++ &=\beta E_t[\Lambda_{t+1}R^k_{t+1}].
++\end{aligned}
++\]
++Dividing by the positive $\beta E_t\Lambda_{t+1}$ yields
+ \begin{equation}
+ \frac{E_t[\Lambda_{t+1}R^k_{t+1}]}{E_t\Lambda_{t+1}}
+ =R^d_t[1+\kappa(K_{h,t}-\bar K_h)].
+@@ -285,8 +425,17 @@
+ =R^d_t[1+\kappa(B_{h,t}-\bar B_h)].
+ \label{eq:bgs-c6-direct-bond-foc-expanded}
+ \end{equation}
+-The left side equals $E_tR^j_{t+1}+
++The stochastic marginal value cannot be cancelled inside the expectation.
++For either asset $j\in\{k,b\}$, the covariance identity gives
++\[
++E_t[\Lambda_{t+1}R^j_{t+1}]
++=(E_t\Lambda_{t+1})(E_tR^j_{t+1})
++ +\operatorname{Cov}_t(\Lambda_{t+1},R^j_{t+1}).
++\]
++Thus the left side equals $E_tR^j_{t+1}+
+ \operatorname{Cov}_t(\Lambda_{t+1},R^j_{t+1})/E_t\Lambda_{t+1}$.
++An asset that pays more when consumption is especially valuable receives a
++larger marginal-utility-weighted return than its ordinary mean alone suggests.
+ Published C.5--C.6 suppress that covariance. Their ordinary expected-return
+ form is valid to first order about a deterministic steady state, where the
+ covariance is second order, rather than as an exact cancellation at levels.
+@@ -298,10 +447,22 @@
+ purchases change the asset mix held by constrained intermediaries.
+ 
+ Linearizing \eqref{eq:bgs-c5-direct-capital-foc-expanded} around a steady
+-state with actual holding $K_h$ and cost target $\bar K_h$ gives
++state with actual holding $K_h>0$ and cost target $\bar K_h$ gives
+ $R^k=R[1+\kappa(K_h-\bar K_h)]$. The target need not equal the actual
+ steady holding: positive steady spreads require a positive marginal cost.
+-The first-order equation is
++Here $R$ is the steady deposit gross return and $R^k$ the steady capital
++gross return. The lower-case variables are proportional log deviations:
++$r^d_t=\log(R^d_t/R)$, $r^k_{t+1}=\log(R^k_{t+1}/R^k)$ and
++$k_{h,t}=\log(K_{h,t}/K_h)$. Around the deterministic steady state the
++covariance is second order, so expand the ordinary-return condition as
++\[
++R^k(1+E_tr^k_{t+1})
++\simeq R(1+r^d_t)
++ \left[1+\kappa(K_h-\bar K_h)+\kappa K_hk_{h,t}\right].
++\]
++Subtract the steady relation and discard products of two deviations. The
++coefficient on $r^d_t$ is $R[1+\kappa(K_h-\bar K_h)]=R^k$;
++the coefficient on the holdings deviation is $R\kappa K_h$. Hence
+ \begin{align}
+ R^kE_tr^k_{t+1}
+ &=R^k r^d_t+R\kappa K_h k_{h,t},\\
+@@ -311,7 +472,9 @@
+ \end{align}
+ The source's compact C.55 suppresses the expectation symbol in the displayed
+ return term, but the economic object is the expected return at the household
+-choice date. The bond row is
++choice date. For bonds, define $b_{h,t}=\log(B_{h,t}/B_h)$ and
++$r^b_{t+1}=\log(R^b_{t+1}/R^b)$ around positive steady holdings and return.
++The same steps give
+ \begin{equation}
+ \kappa B_hb_{h,t}
+ =\frac{R^b}{R}(E_tr^b_{t+1}-r^d_t).
+--- v32/visual_master_catalog.tex
++++ v33/visual_master_catalog.tex
+@@ -1188,8 +1188,8 @@
+ 
+ % P162 / D172 / household_composition
+ \expandafter\def\csname bgsvisual@P162\endcsname{%
+-  \BGSVisualQuestion{Why are two household types aggregated, and how does their composition enter utility and consumption?}%
+-  \BGSVisualFlow{two household types}{aggregation weights}{marginal utility}{asset pricing}{Aggregation weights determine which household margin prices assets.}%
++  \BGSVisualQuestion{Why do workers and bankers within a household share one consumption valuation?}%
++  \BGSVisualFlow{workers and bankers}{shared consumption}{marginal utility}{asset pricing}{Insurance within each household gives its members a common consumption stream despite their different occupations.}%
+ }
+ 
+ % P163 / D173 / budget_flow

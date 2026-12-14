@@ -1,0 +1,348 @@
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                                       268
+
+The shock moves the policy purchase process. Asset clearing then determines which holder’s capital
+claims adjust in equilibrium. The same logic applies to government bonds:
+                                                                                        Bb        Bh
+                          ϵQEB
+                           t
+                                  ecb,t ←→ xb,t Qb B/(4Y ) ←→ bt −
+                               −→ B                                                        bb,t −    bh,t .              (14.368)
+                                                                                        B         B
+These chains prevent a common mistake: treating a QE shock as if it directly appeared in the
+bank FOC. QE changes bank conditions by changing asset holdings and market-clearing quantities.
+Liquidity changes bank conditions directly through the balance sheet and the incentive constraint.
+That is the structural distinction between purchase tools and liquidity support.
+
+Liquidity process and zero steady state.                           The liquidity state in C.96 is written as
+                                                     e t = ρcbl L
+                                                     L          e t−1 + ϵCBL .                                           (14.369)
+                                                                         t
+
+The process is for the measured, GDP-scaled object. The bank equations use the level liquidity
+quantity Lqt , whose steady state is zero. The first-order bridge is
+
+                                      Lqt = P Y L
+                                                et        to first order around Lq = 0.                                  (14.370)
+
+There is no log-deviation step in this bridge. If Lq = 0, the expression log Lqt − log Lq is undefined.
+The correct local object is the level deviation Lqt − Lq = Lqt . Hence liquidity has a legitimate AR(1)
+measurement process and a legitimate level bank-channel entry, but the two must be connected by
+units rather than by a log-linear identity.
+    This observation also explains why the active liquidity coefficient is a model-design boundary.
+The process Le t can be observed and persistent even if the incentive-relaxation coefficient λcbl is at
+or near a boundary. The shock process identifies a path of liquidity support. The bank equations
+identify the marginal effect of that support on funding and incentive constraints. These are not the
+same identification problem.
+
+Innovation covariance and ordering.                         The independence statement can be written as
+                                                                                                              
+                      E(ϵt ϵ′t ) = diag σu2 , σz2 , σg2 , σr2 , σi2 , σp2 , σw
+                                                                             2    2
+                                                                               , σλk    2
+                                                                                     , σQEK    2
+                                                                                            , σQEB    2
+                                                                                                   , σCBL ,              (14.371)
+
+where
+                                 ϵt = (ϵut , ϵzt , ϵgt , ϵrt , ϵit , ϵpt , ϵw    λk QEK QEB CBL ′
+                                                                            t , ϵt , ϵt , ϵt , ϵt ).
+The diagonal covariance is part of the statistical model. It says that comovement across observables
+must be explained by the structural propagation system and by correlated endogenous states, not
+by contemporaneously correlated structural innovations. Changing this assumption would produce
+a different likelihood object. It may be a defensible robustness experiment, but it is not the printed
+BGS shock block.
+
+The minimal state vector implied by the shock rows. A compact exogenous-state vector
+that respects C.86–C.96 is
+                                                                                                                   ′
+        sxt = vu,t , zt , gt , vr,t , vi,t , vp,t , mpt , vw,t , mw
+                                                                  t , vλk,t , Kcb,t , Kcb,t−1 , Bcb,t , Bcb,t−1 , Lt .
+                                                                              f       f         e       e         e      (14.372)
+
+This vector has fifteen coordinates for eleven structural innovations because the markup shocks
+carry one lagged innovation each and the two QE purchase tools carry one lagged policy state each.
+The exact implementation state vector may be arranged differently, but it must preserve these
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                                  269
+
+memory requirements. Collapsing the vector to eleven contemporaneous shock names would lose
+the ARMA and AR(2) dynamics.
+   The receiving-equation map is therefore part of the model definition:
+
+                    sxt −→ {ct , it , kt , yt , πt , wt , rts , rtn , kb,t , bb,t , nt , K
+                                                                                         fcb,t , B       e t }.
+                                                                                                 ecb,t , L
+
+The arrow is not decorative. It is the bridge from stochastic processes to equilibrium restrictions
+and observables. Once the bridge is fixed, numerical work can ask whether a candidate likelihood,
+posterior, or counterfactual is well behaved. Before the bridge is fixed, numerical work is testing an
+underspecified object.
+     The printed Appendix C shock rows do not by themselves define the entire state-space system.
+After C.96 the source explicitly points outside the appendix for flexible-price/flexible-wage equations,
+excess premia, leverage, the balance-sheet observable, the notional nominal interest rate, data
+observables, and the steady state. Thus C.86–C.96 should be read as the printed stochastic-driver
+list, not as a complete executable model file. The boundary is
+
+    {printed Appendix C rows C.22–C.96}                     ⊂      {full BGS/YAML equation system}.                 (14.373)
+
+This is why the printed appendix alone cannot determine an executable model. The next step
+is to compare these rows with the YAML implementation before writing a ‘.mod‘ file: otherwise
+the flex-price allocation, observables, and steady-state definitions would be guessed rather than
+reconstructed.
+
+What the full YAML witness adds after C.96. The stored BGS YAML witness has the
+same sticky-model rows that Appendix C mostly prints or implies, but it also supplies equation
+families that the printed appendix only names after C.96. These families should be read as a
+full-system witness, not as a replacement for the source-led derivation. The most important addition
+is the flexible-price/flexible-wage block. In the YAML this block repeats the real-side household,
+utilization, investment, capital-return, production, and capital-law rows for frictionless variables
+(cf , if , q f , k f , y f , wf , ℓf , rrf ) and then defines
+
+                                                      ytgap = yt − ytf .                                            (14.374)
+
+Thus the output gap in the notional policy rule is not a free primitive. It is a difference between the
+sticky economy and a parallel efficient allocation. A candidate system copied from C.22–C.96 but
+missing the flex block would not have the same policy-rule object as the BGS YAML witness.
+    The YAML also adds helper definitions that are measurement-facing but still mathematically
+consequential. In source notation these include the capital loan spread, the bond spread, the
+capital-minus-bond excess return, leverage, growth rates, and aggregate QE:
+
+                      t = rt+1 − rt ,
+                excessK                                                                                             (14.375)
+                           k      d
+
+                excessBt = rt+1 − rt ,                                                                              (14.376)
+                            b      d
+
+               excessKB
+                     t   = rt+1
+                            k      b
+                                − rt+1 ,                                                                            (14.377)
+     LEV NY (levt + nt ) = KB,Y (qt + kb,t ) + Q             B
+                                                                 BB,Y (qtb + bb,t ),                                (14.378)
+                      dyt = yt − yt−1 ,                                                         dct = ct − ct−1 ,   (14.379)
+                      dit = it − it−1 ,                                                        dwt = wt − wt−1 ,    (14.380)
+                       t = Bcb,t + Kcb,t + cblt .
+                     qeall                                                                                          (14.381)
+                           e       f
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                      270
+
+These rows do not introduce new household or bank optimality conditions. They define objects that
+later appear in observables, spreads, leverage reports, and policy diagnostics. They also explain why
+an Appendix-C-only reconstruction can look mathematically plausible while still failing to represent
+the empirical system.
+    The constrained-rate row in the YAML is another example where the witness is implementation-
+facing:
+                                rt = rtn inside the constraint block.                         (14.382)
+This row must be read together with the printed lower-bound equation and the OccBin/Boehl
+occasionally-binding-constraint logic. The equality is not a standalone proof that the lower-bound
+solution is correct. It records the model equation that is active in the unconstrained regime and
+that the OBC machinery constrains when the lower bound binds.
+    Finally, the YAML supplies observables and steady-state formulas. The observable equations
+map growth helpers, rates, QE quantities, liquidity, and the GZ spread into data:
+                                                                                    Π
+                                                                                           
+ GDPt = trend + dyt ,             Invt = trend + dit ,           F F Rt =                − 1 100 + rt , (14.383)
+                                                                                  βγ −σc
+ CBLt = cblt ,             CBLoanst = K
+                                      fcb,t ,             GZSpreadt = mean_spread + excessKB
+                                                                                          t .
+                                                                                          (14.384)
+The steady-state formulas define the normalizing constants behind the linear rows: R, RB , RK , QB ,
+KB /Y , BB /Y , N/Y , D/Y , ω, Ω, νN , νB , νK , λK , µ, and the liquidity shadow value νCBL . These
+formulas are extremely useful source witnesses for the bank discount-factor term, the new-bank
+capitalization base, liquidity scaling, and spread measurement. They are not, by themselves, a
+proof that one interpretation is the unique corrected BGS model. The warranted conclusion is
+narrower: any reconstructed model must specify the sticky block, flex-price block, helper definitions,
+lower-bound inequalities, observables, and steady-state normalizations together before its numerical
+results can be interpreted. Omitting one of these pieces changes the object being estimated rather
+than merely leaving out a programming detail.
+
+14.13.3      Why The Post-C.96 Rows Are Not Optional
+
+What changes first, and how does that change reach C.94–C.96 policy tools?
+
+                 C.86–C.89             C.90 invest-           C.91–C.93                C.94–C.96
+                macro shocks           ment shock          financial shocks            policy tools
+
+
+Visual. The shock laws do not close the reported model by themselves.
+
+    The sentence after C.96 is easy to underestimate. It says that additional equations define
+the flexible-price/flexible-wage allocation, premia, leverage, balance-sheet aggregates, the notional
+nominal rate, observables, and the steady state. Those rows are not merely conveniences for
+estimation software. They define objects that already appear in the printed appendix. The most
+important example is the output gap in the notional policy rule. The printed rule contains Yt /Yt∗ .
+Without the flex-price/flex-wage system, Yt∗ has no model-defined value.
+    The full-system relation can be written as a dependency diagram:
+          sticky SW/BGS block      −→ yt , πt , rtk , rtb , Nt −→  observables and premia
+                      ↓
+        flex-price/flex-wage block −→           ytf            −→      ytgap = yt − ytf
+                                                 ↓
+                                                rts            −→ OBC spell and actual rate.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                271
+
+The sticky block alone can produce output, inflation, returns, and bank net worth. It cannot
+produce the source policy-rule output gap unless the parallel flexible allocation is also defined. A
+candidate model that deletes the flex block therefore changes the policy rule, even if every printed
+sticky-economy equation is copied correctly.
+
+Flex allocation. The flex system is not a second economy with different preferences or technology.
+It is the same real-side model with nominal rigidities removed. In schematic notation the sticky rows
+
+                                          ct , it , qt , ktp , kts , ut , yt , wt , rtk
+
+have flex counterparts
+                                    cft , ift , qtf , ktp,f , kts,f , uft , ytf , wtf , rtk,f .
+The flex block keeps the household Euler, investment, utilization, production, resource, and capital-
+return logic, but replaces sticky price and wage distortions with the flexible allocation. The output
+gap is then
+                                            ytgap = yt − ytf .                               (14.385)
+This is the object that enters the notional Taylor rule. It is not the same as output growth, not the
+same as a demeaned output observable, and not the same as the difference between output and a
+deterministic trend.
+
+Premia and spreads. The helper rows for excess premia translate primitive returns into objects
+used in policy, observables, and reports:
+
+                                             sprtK = Et rt+1
+                                                         k
+                                                             − rtd ,                              (14.386)
+                                             sprtB = Et rt+1
+                                                         b
+                                                             − rtd ,                              (14.387)
+                                          sprtKB = Et rt+1
+                                                       k         b
+                                                           − Et rt+1 .                            (14.388)
+
+These definitions are not new asset-pricing FOCs. They are names for return differences already
+produced by household direct-holding equations and bank shadow-value equations. The policy rule
+uses the capital spread. The GZ observable uses a spread object. Bank shadow values use the
+same primitive return movements. Therefore a candidate model must keep one consistent return
+convention across the spread helpers, C.55–C.56, C.72–C.73, and C.79.
+
+Leverage.     The leverage helper translates bank-held asset values and net worth into a reported
+ratio:
+                    LEV NY (levt + nt ) = KB,Y (qt + kb,t ) + QB BB,Y (qtb + bb,t ).              (14.389)
+This is the linearized version of
+                                                           Qt Kb,t + Qbt Bb,t
+                                            LEVt =
+                                                                  Nt
+after scaling by output shares. It is a report and observable helper, but it is also a diagnostic of
+the bank block. If the new-bank asset-base branch uses total assets while the leverage helper uses
+bank-held assets, the model must say so explicitly. Otherwise the same word “assets” will refer to
+two different stocks in two adjacent pieces of the financial system.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                 272
+
+Balance-sheet aggregate.          The central-bank balance-sheet helper combines unconventional policy
+tools:
+                                          t = Kcb,t + Bcb,t + cblt .
+                                        qeall                                                   (14.390)
+                                              f       e
+
+This row is a measurement aggregation. It does not mean that capital purchases, bond purchases,
+and liquidity loans have the same structural role. Capital and bond purchases enter through asset
+clearing. Liquidity enters the bank balance sheet and incentive constraint. They can be added for an
+observable balance-sheet series only after their structural channels have already been distinguished.
+
+Observables.       The observable equations translate model variables into data units:
+
+        GDPt = trend + ∆yt ,                           Invt = trend + ∆it ,   W aget = trend + ∆wt ,
+                                                                                                (14.391)
+                         Π
+                                
+        F F Rt =              − 1 100 + rtn ,                                                   (14.392)
+                       βγ −σc
+        CBLt = cblt ,                           CBLoanst = K
+                                                           fcb,t ,                              (14.393)
+  GZSpreadt = mean_spread + sprtKB .                                                            (14.394)
+
+The trend and steady-state mean terms are not harmless cosmetics. They fix the level at which
+growth-rate and rate observables are compared with data. The F F Rt equation also tells us that
+the observed policy rate is the actual constrained rate plus a steady-state annualized component,
+not the notional shadow rate. A lower-bound reconstruction that maps data to rts rather than rtn
+would be estimating a different observed policy instrument.
+
+Steady-state normalizations. Finally, the steady state is not an afterthought. It supplies the
+constants that make the linear rows meaningful:
+
+               R, RB , RK , QB , KB /Y, BB /Y, N/Y, D/Y, Ω, νK , νB , νN , µ, λK .
+
+Every coefficient in the linear financial block is a statement about these normalizations. For example,
+the capital and bond shadow-value rows use the steady-state spreads Rk − Rd and Rb − Rd . The
+leverage helper uses the bank-asset and net-worth ratios KB,Y , BB,Y , and NY . The new-bank
+capitalization row uses Kb and Bb as bank-held steady-state asset bases. If a candidate imports a
+different steady state while keeping the same printed coefficients, it is no longer the same linearized
+model.
+
+A practical reader test. The post-C.96 material passes a simple reader test. If the reader sees
+the symbol ytgap , levt , sprtKB , GZSpreadt , F F Rt , or qeall
+                                                             t in a model file, the printed C.22–C.96
+rows alone are not enough to define it. The candidate must also provide the helper, observable, flex,
+and steady-state rows. Conversely, if a candidate report claims to have implemented BGS from
+Appendix C but has no flex block, no observable mapping, and no steady-state normalization, it
+has implemented a printed-equation subset rather than the empirical BGS model.
+
+14.13.4    Full-System Rows As Mathematical Commitments
+Full-system closure derivation. The preceding section established that the flex allocation, helpers,
+observables, OBC surface, and steady-state normalizations are part of the mathematical model. The
+rows below retain the exact dependency and alignment detail and show how that closure feeds the
+endogenous QE extension.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                               273
+
+    The rows after C.96 are easy to relegate to implementation detail because they are not printed
+in Appendix C. That would be a mistake. They define objects already used by the printed paper:
+the output gap in the policy rule, the excess-return objects used in policy and observables, leverage,
+growth rates, the central-bank balance-sheet series, and the constants that make the linearization
+meaningful. A source-faithful reconstruction should therefore read the post-C.96 material as
+mathematical commitments, not as optional software decoration.
+
+The flexible allocation is a model-defined counterfactual. The notional policy rule uses
+the output gap. In the notation of this chapter, that gap is
+
+                                                  ytgap = yt − ytf .
+
+The flexible-output object ytf is not a deterministic trend and not a statistical filter. It is the output
+level generated by the same real-side economy when nominal price and wage distortions are removed.
+The flex block therefore needs counterparts to the sticky real-side equations. A compact source-led
+version is
+
+                                          zt = wtf + α(ltf − kts,f ),                            (14.395)
+                                      mpktf = wtf + ltf − kts,f ,                                (14.396)
+                                       kts,f = kt−1
+                                                f
+                                                    + uft ,                                      (14.397)
+                                         ytf = Φp {αkts,f + (1 − α)ltf + zt }.                   (14.398)
+
+These rows mirror the sticky marginal-cost, marginal-product, effective capital, and production
+rows, but the flex marginal-cost condition pins the real allocation without sticky price dispersion.
+The flex investment and return rows are
+                                      1         βγ                    1
+                           ift =         if +        Et ift+1 +                 q f + vi,t ,     (14.399)
+                                   1 + βγ t−1 1 + βγ            (1 + βγ)γ 2 S ′′ t
+                   RK rtk,f = M C M P K(ytf − kts,f ) + (1 − δ)qtf − RK qt−1
+                                                                         f
+                                                                             .                   (14.400)
+
+The exact coefficient on vi,t follows the same branch convention as the sticky C.59 row. This is a
+coherence requirement: the flexible allocation used to compute ytgap must use the same investment-
+shock units as the sticky allocation. Otherwise the policy rule would compare two economies driven
+by differently normalized shocks.
+   The flex household side also mirrors the sticky household side:
+
+                          h/γ f              1                (σc − 1)c2 f
+                   cft =         ct−1 +           Et cft+1 +                        f
+                                                                          (lt − Et lt+1 )
+                        1 + h/γ          1 + h/γ             σc (1 + h/γ)
+                            1 − h/γ
+                        −               (rr,f + vu,t ),                                          (14.401)
+                          σc (1 + h/γ) t
+                           1             h
+                                              
+                  wtf =            cft − cft−1 + σl ltf .                                        (14.402)
+                        1 − h/γ          γ
+
+The flex block is therefore not a new theory. It is the same SW/BGS real mechanism evaluated
+without sticky price and wage markups. Its purpose in the BGS system is to define the policy-rule
+object yt − ytf . A candidate that substitutes output growth ∆yt , demeaned output, or a trend gap
+for ytgap has changed the policy rule.
+

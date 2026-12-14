@@ -1,0 +1,120 @@
+{
+  "schema_version": "audit_replicate_mission_defect_backlog.v1",
+  "lane_id": "audit_replicate_controller",
+  "governing_milestone_id": "arc_milestone_17_scientific_contract_and_failure_repair",
+  "status": "complete_with_commit_pending",
+  "updated_at": "2026-07-16",
+  "source_audit": "Codex read-only mission audit completed 2026-07-16",
+  "closure_rule": "A defect closes only when its behavior is implemented, a focused regression test proves the previous counterexample is rejected or handled correctly, the full Audit-Replicate suite passes, and the final re-audit finds no equivalent mission-level gap.",
+  "defects": [
+    {
+      "defect_id": "arc17_gap_01_outcome_declared_not_derived",
+      "severity": "critical",
+      "status": "closed",
+      "dependency_ids": [],
+      "problem": "Manifest recipes predeclare completion_outcome and the controller copies it into the final scientific verdict without deriving it from validation, ranking, same-object evidence, or blocker evidence.",
+      "required_closure": "The controller derives the terminal outcome from controller-evaluated outcome rules and rejects recipes whose declared expectations conflict with the derived result.",
+      "required_tests": ["identical evidence cannot close under multiple incompatible outcomes", "exact replication requires explicit same-object evidence rules", "blocked and no-defensible outcomes require blocker evidence"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["src/dynaremcp/audit/recipe.py", "src/dynaremcp/audit/adapters/manifest.py", "tests/test_audit_manifest_recipe.py", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    },
+    {
+      "defect_id": "arc17_gap_02_blocked_repair_and_blocker_close_missing",
+      "severity": "critical",
+      "status": "closed",
+      "dependency_ids": ["arc17_gap_01_outcome_declared_not_derived"],
+      "problem": "A failed veto stops before reconstruction/report/close, and resume reuses the same received result instead of executing a repair or terminal blocker route.",
+      "required_closure": "Fixable failures produce a linked fresh repair attempt; terminal failures continue through best reconstruction, blocker certificate, reader report, and close.",
+      "required_tests": ["failed veto can spawn and complete a linked repair attempt", "terminal validation failure closes with blocker and reconstruction evidence", "runtime error and timeout preserve failure evidence and close honestly"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["src/dynaremcp/audit/service.py", "src/dynaremcp/audit/adapters/manifest.py", "tests/test_audit_manifest_recipe.py", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    },
+    {
+      "defect_id": "arc17_gap_03_no_run_route_unwirable",
+      "severity": "high",
+      "status": "closed",
+      "dependency_ids": ["arc17_gap_01_outcome_declared_not_derived"],
+      "problem": "No-run receipts are written outside the validation/ranking document root and cannot legally supply later-stage documents.",
+      "required_closure": "A no-run recipe can close through blocker validation, candidate ranking, best reconstruction, report, and final package without pretending runtime execution occurred.",
+      "required_tests": ["successful no-run close", "no-run cannot produce exact or partial replication"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["src/dynaremcp/audit/adapters/manifest.py", "tests/test_audit_manifest_recipe.py", "docs/AIpostdoc/audit_replicate_controller/final_product_usage.md", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    },
+    {
+      "defect_id": "arc17_gap_04_scientific_progression_is_prepackaged",
+      "severity": "high",
+      "status": "closed",
+      "dependency_ids": ["arc17_gap_01_outcome_declared_not_derived"],
+      "problem": "Foundation and candidate stages verify hashes but do not require or validate the mission's equation, notation, assumption, code/data, alignment, same-object, or readback obligations.",
+      "required_closure": "The recipe contract exposes typed gate evidence for all mandatory mission gates, and the controller validates coverage rather than treating arbitrary files as substantive scientific progression.",
+      "required_tests": ["missing mandatory gate evidence fails closed", "not-applicable gates require precise certificates"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["src/dynaremcp/audit/recipe.py", "tests/test_audit_manifest_recipe.py", "docs/AIpostdoc/audit_replicate_controller/unseen_paper_pilots/hodrick_prescott_1981/audit_recipe.json", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    },
+    {
+      "defect_id": "arc17_gap_05_evidence_contract_not_enforced",
+      "severity": "high",
+      "status": "closed",
+      "dependency_ids": ["arc17_gap_01_outcome_declared_not_derived"],
+      "problem": "Primary criterion, veto names, explanatory diagnostics, and artifact roles are documentary strings with no binding to checks, rules, or produced artifacts.",
+      "required_closure": "Every contract field is cross-referenced to typed checks, outcome rules, and required artifacts; close fails when coverage is missing or inconsistent.",
+      "required_tests": ["unknown veto binding rejected", "missing artifact role rejected", "primary criterion status is computed"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["src/dynaremcp/audit/recipe.py", "src/dynaremcp/audit/reporting.py", "tests/test_audit_manifest_recipe.py", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    },
+    {
+      "defect_id": "arc17_gap_06_git_reproducibility_missing",
+      "severity": "high",
+      "status": "pending_commit_authority",
+      "dependency_ids": ["arc17_gap_01_outcome_declared_not_derived", "arc17_gap_02_blocked_repair_and_blocker_close_missing", "arc17_gap_03_no_run_route_unwirable", "arc17_gap_04_scientific_progression_is_prepackaged", "arc17_gap_05_evidence_contract_not_enforced", "arc17_gap_07_mission_gate_spine_not_implemented", "arc17_gap_08_final_report_and_provenance_tamper_accepted", "arc17_gap_09_code_package_not_self_contained", "arc17_gap_10_mission_counterexamples_untested"],
+      "problem": "The generic core, tests, usage guide, pilot evidence, and completion program are untracked, so the recorded commit cannot reconstruct the reviewed product.",
+      "required_closure": "All intended product files are tracked and a clean checkout or extracted committed package passes the supported workflow.",
+      "required_tests": ["git inventory contains the complete product", "clean-checkout or committed-package replay passes"],
+      "authority_note": "Implementation may prepare a commit-ready tree, but commit/push requires separate explicit user authority."
+    },
+    {
+      "defect_id": "arc17_gap_07_mission_gate_spine_not_implemented",
+      "severity": "medium",
+      "status": "closed",
+      "dependency_ids": ["arc17_gap_04_scientific_progression_is_prepackaged", "arc17_gap_05_evidence_contract_not_enforced"],
+      "problem": "The nine implementation stages do not explicitly cover or validate the thirteen mission-control gates.",
+      "required_closure": "Each mission gate maps to a controller stage and typed evidence obligation, with applicable, not-applicable, blocked, and accepted states represented explicitly.",
+      "required_tests": ["thirteen-gate coverage receipt is complete", "reviewer readback cannot be silently omitted"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["src/dynaremcp/audit/recipe.py", "src/dynaremcp/audit/adapters/manifest.py", "tests/test_audit_manifest_recipe.py", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    },
+    {
+      "defect_id": "arc17_gap_08_final_report_and_provenance_tamper_accepted",
+      "severity": "medium",
+      "status": "closed",
+      "dependency_ids": ["arc17_gap_02_blocked_repair_and_blocker_close_missing"],
+      "problem": "Final run reports, close records, and manifest provenance are outside validated integrity bindings.",
+      "required_closure": "Manifest provenance is hash-bound and final reports/close records are ledgered artifacts or deterministically regenerated and hash-validated.",
+      "required_tests": ["manifest tamper rejected", "run report tamper rejected", "close record tamper rejected"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["src/dynaremcp/audit/store.py", "src/dynaremcp/audit/reporting.py", "tests/test_audit_manifest_recipe.py", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    },
+    {
+      "defect_id": "arc17_gap_09_code_package_not_self_contained",
+      "severity": "medium",
+      "status": "closed",
+      "dependency_ids": ["arc17_gap_07_mission_gate_spine_not_implemented", "arc17_gap_08_final_report_and_provenance_tamper_accepted"],
+      "problem": "The code package is only a hash list of files already in the input corpus and has no self-contained replay contract.",
+      "required_closure": "The final package contains copied code, a replay manifest, environment contract, declared entry point, and a package validation result.",
+      "required_tests": ["package files are copied and hash-bound", "packaged deterministic fixture replays from the package root"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["src/dynaremcp/audit/adapters/manifest.py", "src/dynaremcp/audit/recipe.py", "tests/test_audit_manifest_recipe.py", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    },
+    {
+      "defect_id": "arc17_gap_10_mission_counterexamples_untested",
+      "severity": "medium",
+      "status": "closed",
+      "dependency_ids": ["arc17_gap_01_outcome_declared_not_derived", "arc17_gap_02_blocked_repair_and_blocker_close_missing", "arc17_gap_03_no_run_route_unwirable", "arc17_gap_05_evidence_contract_not_enforced", "arc17_gap_08_final_report_and_provenance_tamper_accepted", "arc17_gap_09_code_package_not_self_contained"],
+      "problem": "The green suite accepts declared outcomes and blocked endpoints but lacks the mission-critical counterexamples found by the audit.",
+      "required_closure": "Focused regression tests cover every defect and the full lane suite remains green.",
+      "required_tests": ["all tests named by arc17_gap_01 through arc17_gap_09", "full tests/test_audit*.py pass"],
+      "closed_at": "2026-07-16",
+      "closure_artifacts": ["tests/test_audit_manifest_recipe.py", "tests/test_audit_adapters_and_restart.py", "tests/test_audit_replicate_mission_control.py", "docs/plans/audit_replicate_milestone17_scientific_contract_repair_2026_07_16_result.md"]
+    }
+  ]
+}

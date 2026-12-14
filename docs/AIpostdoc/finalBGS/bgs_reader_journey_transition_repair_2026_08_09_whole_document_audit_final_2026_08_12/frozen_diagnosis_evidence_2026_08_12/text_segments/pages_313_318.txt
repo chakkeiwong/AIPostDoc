@@ -1,0 +1,368 @@
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                                298
+
+    Economic issue           Two readings                        What changes economically
+    Banker SDF row           Does the deposit-return term        Changes the value of future bank net
+                             enter with the standard             worth and therefore asset shadow
+                             discounting sign or with the        values.
+                             printed positive sign?
+    New-bank entry row       Do entrants receive a fraction of   Changes entrant net worth and
+                             bank-held assets or total assets?   whether household/central-bank
+                                                                 holdings affect new-bank
+                                                                 capitalization.
+    Investment-shock         Does the BGS investment shock       Changes how strongly
+    capital law              include the extra source/YAML       investment-efficiency shocks move
+                             scaling factor?                     future productive capital and capital
+                                                                 returns.
+    Capital-return row       Is the return paid on effective     Changes rtk , the household
+                             capital services bought at the      direct-holding row, and the bank
+                             previous price?                     capital-shadow row.
+    Long-bond row            Is the coefficient a bond-price     Changes rtb , fiscal accounting, bond
+                             coefficient with the level return   shadow values, and measured
+                             sign, or the printed ambiguous      capital-minus-bond spread.
+                             coefficient/sign?
+    Liquidity units          Is liquidity a level support        Changes the bank incentive row,
+                             object with zero steady state, or   old-bank net worth, liquidity process,
+                             is a scaled observable inserted     and liquidity shadow value.
+                             directly?
+
+    This table is a reader-facing map of the live economic issues. The detailed equations below give
+the mathematical consequences. An interpretation should be kept only when both the plain-language
+economic story and the equation-level propagation are coherent.
+
+Deposit-rate timing issue. The banker SDF equation (14.248) uses the deposit return as part
+of the intermediary discounting object. The old-bank net-worth law (14.254) uses the return on
+deposits raised in the previous period. A candidate interpretation must therefore state whether its
+linearized SDF row prices deposits with rtd or rt−1
+                                                d . The timing is not a cosmetic label; it changes
+
+which state is predetermined when computing current bank value.
+
+New-bankers asset-base issue. Equation (14.253) says new bankers start with a fraction of
+last period’s bank-held capital and bank-held bonds:
+
+                              Kb (qt−1 + kb,t−1 ) + Qb Bb (qt−1
+                                                            b
+                                                                + bb,t−1 ).
+
+An alternative interpretation using total K and B changes the economic story: new bankers would
+be endowed from the entire private and public asset stock, not only from the banking sector’s
+previous holdings. That is a different entry-capital mechanism.
+
+Liquidity scaling issue. Because the steady-state liquidity injection is zero, Lqt appears as an
+absolute deviation in (14.244) and (14.254). The scaled observable Le t = Lq /(Pt Yt ) is an empirical
+                                                                           t
+                                              q
+measurement object. A candidate that logs Lt or treats L  e t as the primitive bank balance-sheet
+stock changes the mathematical domain of the model.
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                             299
+
+QE measurement issue. Equations (14.304) distinguish central-bank purchases xk,t , xb,t from
+scaled observables K       ecb,t . A candidate interpretation may differ on data scaling or annualization
+                   fcb,t , B
+conventions, but it should not move the observable scaling back into the asset-pricing FOCs.
+
+Lower-bound issue. The lower-bound interpretation must specify three objects: the notional
+rate rts , the actual constrained rate rtn , and the spell-selection logic used to evaluate max{0, rts }. A
+candidate that keeps only rtn = max{0, rts } but has no regime or spell logic has not yet implemented
+the economic lower-bound model described by OccBin and Boehl.
+
+
+16.11        Coherence Tests For Economic Interpretations
+
+What must remain consistent across each candidate?
+
+                                                                                      services
+                  investment at t         installation        capital at t+1         and payoff
+
+
+
+
+Visual. A candidate survives only if its branch choice propagates through all receivers.
+
+   The consequences are now stated in economic terms. These tests ask whether each candidate
+preserves dates, units, identities, and the receiver chain before any code comparison is allowed to
+rank it.
+   A candidate interpretation is not a single equation edited in isolation. It is a local interpretation
+plus all of the equations that must move with that interpretation. These tests are not additional
+assumptions. They are consequences of the source rows already derived.
+
+Intermediary discount-factor consistency. The paper’s intermediary discount-factor row says
+that the bank’s value of future net worth depends on a deposit-return term and on the continuation
+value of bank net worth. In the paper’s Appendix C numbering, this is the row called C.75. The
+consistency question is the sign and date of the first term:
+
+                                ΩΩ
+                                 b t = ΩM
+                                        ct + M θ ((1 + µ)νn νbn,t + νn µµ
+                                                                        bt ) .
+
+Once the sign and date of M
+                          ct are chosen, the same dated SDF object must be used wherever Ω
+                                                                                         b t+1
+enters the shadow-value system:
+                                              h                                      i
+                            νk νbk,t = βΩEt (Rk − Rd )Ω
+                                                      b t+1 + Rk r k − Rd r d ,
+                                                                  t+1      t                        (16.9)
+                                              h                                     i
+                             νb νbb,t = βΩEt (Rb − Rd )Ω
+                                                       b t+1 + Rb r b − Rd r d ,
+                                                                   t+1      t                      (16.10)
+                               νbn,t = Et Ω
+                                          b t+1 + r d .
+                                                   t                                               (16.11)
+
+A candidate fails this test if the discount-factor row uses a lagged deposit-rate convention but the
+asset-valuation equations are evaluated as if the bank used a current deposit-rate convention, or
+vice versa. The failure changes the state vector: a lagged funding object is predetermined, while a
+current funding object is solved jointly with current equilibrium conditions.
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                       300
+
+New-bank capitalization consistency. The paper says that newly entering bankers receive
+startup funds proportional to last period’s bank-held capital and bond positions. In Appendix C
+this is the new-bank row C.77. If the paper’s bank-held reading is chosen, entrant net worth is
+                                  ωh                                             i
+                      Nn nn,t =      Kb (qt−1 + kb,t−1 ) + Qb Bb (qt−1
+                                                                   b
+                                                                       + bb,t−1 ) .
+                                  γ
+Then aggregate net worth must add this object to the surviving-bank component:
+
+                                       N nt = Ne ne,t + Nn nn,t .                             (16.12)
+
+The same asset-stock convention must also be compatible with leverage and market clearing. If new
+bankers are seeded from bank-held assets, the leverage helper
+
+                    LEV NY (levt + nt ) = KB,Y (qt + kb,t ) + QB BB,Y (qtb + bb,t )
+
+is naturally aligned. If a total-asset branch is chosen instead, the model must explain why new
+bankers inherit movements in household and central-bank holdings while leverage still reports only
+bank-held assets, or else revise the helper consistently.
+
+Investment, physical capital, and capital-return consistency. The paper’s capital accumu-
+lation row and capital-return row must describe the same physical capital object. In Appendix C
+numbering these are C.59 and C.62. The investment-shock coefficient in the capital law and the
+timing in the capital-return equation are connected by the installed-capital stock. Write the capital
+law as
+                                   1−δ p             1−δ
+                                                         
+                               p
+                              kt =      kt−1 + 1 −          it + χi vi,t ,                    (16.13)
+                                     γ                 γ
+where the source branch sets
+                                             1−δ
+                                                 
+                                   χi = 1 −         (1 + β)γ 2 S ′′ .
+                                               γ
+The capital-return row prices a claim bought at the previous price:
+
+                     Rk rtk = M C ∗ M P K(mct + yt − kts ) + (1 − δ)qt − Rk qt−1 .            (16.14)
+
+The propagation chain is
+                               vi,t −→ ktp −→ kt+1
+                                               s       k
+                                                   −→ rt+1 −→ νk,t .
+A candidate cannot use the source-normalized investment shock in the capital law and then use a
+return equation that assumes a different shock normalization or a different effective-capital timing.
+
+Long government-bond return consistency. The paper defines a long government-bond return
+using the inherited purchase price and current continuation value of the bond. In Appendix C
+numbering, the linearized return row is C.79. That return is connected to both fiscal accounting
+and bank valuation. The level return identity is
+
+                                                    ξ + κb Qbt
+                                            Rtb =              ,
+                                                      Qbt−1
+
+which linearizes to a relation between rtb , qt−1
+                                              b , and q b . The same long-bond return must enter C.73
+                                                       t
+and the fiscal budget row. This test prevents a coefficient-name mistake. The fiscal row contains a
+tax-feedback coefficient. The long-bond return row contains a bond-price coefficient. If both are
+printed with similar symbols, a candidate must still keep their economic roles separate.
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                            301
+
+Liquidity consistency. Liquidity appears in the bank balance sheet, the incentive constraint,
+the old-bank retained-earnings law, and the measured liquidity process:
+
+                                            Qt Kb,t + Qbt Bb,t = Nt + Dt + Lqt ,                   (16.15)
+                       Vt − λk,t Qt Kb,t − λb Qbt Bb,t + λL Lqt ≥ 0,                               (16.16)
+                                                           e t = ρcbl L
+                                                           L          e t−1 + ϵCBL .               (16.17)
+                                                                               t
+
+The bridge is Lqt ≃ P Y L   e t around the zero steady-state liquidity stock. The bank equations use
+  q
+Lt as an absolute deviation. The measurement and shock rows may use L        e t . A candidate fails this
+                 q
+test if it logs Lt , uses the GDP-scaled observable directly in the incentive constraint without unit
+conversion, or treats λcbl as identified by a pure measurement equation.
+
+System-level branch test. The active ambiguities can be summarized as a candidate-system
+operator:
+                          M = M (s75 , τ75 , a77 , χi , s79 , uL ) ,              (16.18)
+where s75 records the sign of the deposit-return term in the bank discount factor, τ75 records the
+date of that deposit-return term, a77 records whether new bankers are capitalized from bank-held
+or total asset positions, χi records the investment-shock coefficient in the capital law, s79 records
+the long-bond payoff convention, and uL records the liquidity unit convention. The candidate is
+admissible only if the bank-discount-factor, new-bank-capitalization, capital-accumulation, long-
+bond, liquidity, and lower-bound coherence tests all pass. Numerical success on a candidate that
+fails one of these tests is at best a property of a different model.
+
+
+16.12      Issue Consequences Written As Equations
+The coherence rules give qualitative exclusions. The equations below show the same exclusions
+algebraically, making the changed coefficient, payoff, or state visible before implementation evidence
+enters.
+    This subsection turns the main paper issues into equation-level consequences. It still does not
+choose a singleton corrected model. Its purpose is narrower: if a future reconstruction adopts one
+reading of an ambiguous paper equation, the reader should know which economic object changes
+and why.
+
+The bank’s discount factor and the deposit-return term. The paper’s intermediary discount-
+factor row states that the bank’s current franchise-value discount factor contains a deposit-return
+term plus a continuation-value term:
+
+     standard log-discounting reading:     ΩΩ
+                                            b t = −Ωr d + M θ ((1 + µ)νn νbn,t + νn µµ
+                                                     t−1                             bt )          (16.19)
+      printed positive-deposit reading:    ΩΩ
+                                            b t = +Ωr d + M θ ((1 + µ)νn νbn,t + νn µµ
+                                                     t−1                             bt )          (16.20)
+       unresolved sign/timing boundary:       ΩΩ
+                                               b t = sΩ Ωr d + M θ ((1 + µ)νn νbn,t + νn µµ
+                                                            τ                             bt ) ,   (16.21)
+                                                      sΩ ∈ {−1, +1},        τ ∈ {t, t − 1}.
+
+The first line is the log-discounting reading favored by the current equation comparison, but the
+inspected sources do not establish it as the unique correction. The second line is the paper’s printed
+positive-deposit reading. The third line records the unresolved sign and timing directly. This
+qualification matters because the economic consequence is not merely a coefficient sign. Choosing a
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                          302
+
+lagged deposit return makes the funding object predetermined in the current bank discount-factor
+row. Choosing a current deposit return makes it a current equilibrium object. Flipping the sign
+changes whether higher deposit funding costs raise or lower the bank’s current valuation of future
+net worth. That valuation then enters the bank’s capital-asset and bond-asset valuation equations.
+
+The asset base used to capitalize new bankers. The paper states that new bankers begin
+with a fraction of last period’s bank-held capital claims and bank-held government bonds. In the
+notation of this chapter, the source reading is
+                                    ωh                                             i
+                       Nn nn,t =       Kb (qt−1 + kb,t−1 ) + Qb Bb (qt−1
+                                                                     b
+                                                                         + bb,t−1 ) .            (16.22)
+                                    γ
+An executable comparator can instead use total economy-wide assets:
+                                      ωh                                     i
+                         Nn nn,t =       K(qt−1 + kt−1 ) + Qb B(qt−1
+                                                                 b
+                                                                     + bt−1 ) .                  (16.23)
+                                      γ
+The difference is structural. The first equation says entrant banker net worth is seeded from the
+banking sector’s own previous asset holdings. The second equation says entrant net worth is seeded
+from total economy-wide capital and bond stocks. The second reading therefore lets household
+and central-bank portfolio composition enter new-bank capital even when bank-held quantities are
+unchanged. That reading must remain a clearly marked comparator rather than being silently
+absorbed into the paper’s bank-held row.
+
+The long government-bond payoff convention. The paper defines the level return on the
+long bond as
+                                       ξ + κb Qbt
+                                 Rtb =            .                            (16.24)
+                                         Qbt−1
+Linearizing this level equation gives
+
+                       Rb rtb = κb qtb − Rb qt−1
+                                             b
+                                                 ,        or      Rb (rtb + qt−1
+                                                                             b
+                                                                                 ) = κb qtb .    (16.25)
+
+Here qtb is a proportional price deviation. The Qb multiplying its level change cancels against the
+Qb in the acquisition price when the level identity is divided through. The source-level timing is
+therefore clear: qt−1
+                  b   is the price paid for the inherited bond and qtb is the current continuation price.
+The source problem is that the printed linear return row displays a negative left-hand side and a
+coefficient name that collides with fiscal tax feedback, whereas the code witness uses a positive
+current-price coefficient. The human-readable issue is simple: the bond payoff coefficient must be a
+bond-pricing coefficient, not a fiscal feedback coefficient. A source-preserving representation is
+
+                           s79 Rb (rtb + qt−1
+                                          b
+                                              ) = κbprice qtb ,     s79 ∈ {−1, +1}.              (16.26)
+
+The level derivation favors the positive sign with a bond-price coefficient, but the printed row
+remains a source boundary until the rendered paper and code naming convention are reconciled.
+A reconstruction that accidentally uses the tax-feedback coefficient as the bond-price coefficient
+changes the bond excess return in C.73 and the fiscal accounting row in C.78.
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                        303
+
+Liquidity level, log, and measurement boundary. The liquidity branch is not a choice
+between two economic mechanisms. It is a domain and measurement guard. BGS uses the level
+object Lqt in the bank balance sheet and bank net-worth equations, while the policy process and
+data mapping use the GDP-scaled object
+
+                                                et =    Lqt
+                                                L            .
+                                                       Pt Yt
+Because the steady-state liquidity stock is zero, the bank block cannot use a log deviation of Lqt .
+The first-order bank object is the absolute deviation
+
+                                    Lqt − Lq = Lqt      when       Lq = 0.                     (16.27)
+
+The process row can still be written for the measured policy tool:
+        e t = ρcbl L
+        L          e t−1 + ϵCBL ,
+                            t          Lqt ≈ P Y L
+                                                 et    to first order around zero liquidity.   (16.28)
+
+Thus the bank equations should carry Lqt in level units, while the data and shock-process rows carry
+e t or the corresponding code measurement variable. A candidate that logs the zero-steady-state
+L
+liquidity stock, or substitutes a GDP-scaled observable directly into the bank FOC, changes the
+units and the mathematical domain of the model.
+
+C.79 and liquidity propagation diagnostics. C.79 and the liquidity rows are different bound-
+aries, but they create a similar debugging problem: a local convention can look harmless until it is
+propagated into measurement and bank-value equations. Let two long-bond branches imply returns
+rtb,A and rtb,B , and define
+                                         ∆rtb ≡ rtb,A − rtb,B .                            (16.29)
+Holding the SDF and deposit return fixed to isolate the long-bond channel, C.73 implies
+
+                                         νb ∆νbb,t = βΩRb Et ∆rt+1
+                                                               b
+                                                                   .                           (16.30)
+
+The observed GZ-style spread helper changes by
+
+                                         ∆excessKB
+                                                t  = −∆Et rt+1
+                                                           b
+                                                               ,                               (16.31)
+
+because excessKB
+              t  = Et rt+1
+                       k         b . The fiscal row changes through the inherited-bond payoff:
+                           − Et rt+1
+
+                                                      Rb Qb B b
+                                            ∆Ft =            ∆rt                               (16.32)
+                                                         γ
+
+before any induced movement in qtb , bt , or taxes is considered. These three equations make the C.79
+diagnostic operational. A candidate cannot change the long-bond sign or coefficient in only the
+fiscal row; the same return convention must also move the bond shadow value and the measured
+capital-minus-bond spread.
+    For liquidity, define a unit-conversion residual
+
+                                          ∆Lt ≡ Lq,cand
+                                                 t      − PY L
+                                                             et.                               (16.33)
+
+Unit consistency requires ∆Lt = 0 to first order around zero liquidity. If a specification inserts L
+                                                                                                   et
+directly into the bank block, then
+                                       ∆Lt = (1 − P Y )L
+                                                       et,                                    (16.34)
+

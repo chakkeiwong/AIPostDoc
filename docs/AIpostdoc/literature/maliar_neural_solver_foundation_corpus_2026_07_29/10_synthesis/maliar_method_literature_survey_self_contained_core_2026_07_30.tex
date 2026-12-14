@@ -1,0 +1,627 @@
+\section{The economic problem before the neural method}
+\label{sec:puzzle}
+
+The word ``solver'' can make the object of interest sound like a piece of
+software. It is first an economic object: a rule telling an agent what to do in
+every state that may matter. Maliar, Maliar, and Winant introduce their method
+through a household who repeatedly divides cash between consumption today and
+saving for tomorrow. We will keep this household in view until every part of
+the method has acquired a concrete meaning.
+
+\subsection{One household, one recurring decision}
+
+At date $t$, the household observes income state $y_t$ and cash-on-hand $w_t$.
+It chooses consumption $c_t$. Whatever it does not consume becomes saving,
+$w_t-c_t$, earns gross return $R$, and is supplemented by income. Following
+the source's equation (21) exactly, current indexed income $\exp(y_t)$ enters
+next cash-on-hand; the innovation then moves income to $y_{t+1}$. The source
+model is
+\begin{align}
+ \max_{\{c_t,w_{t+1}\}_{t\geq 0}}
+   &\quad \E_0\!\left[\sum_{t=0}^{\infty}\beta^t u(c_t)\right],
+   \label{eq:household-objective}\\
+ w_{t+1}
+   &=R(w_t-c_t)+\exp(y_t),
+   \label{eq:household-budget}\\
+ y_{t+1}
+   &=\rho y_t+\sigma\epsilon_{t+1},
+   \qquad \epsilon_{t+1}\sim\mathcal N(0,1),
+   \label{eq:income-law}\\
+ 0<c_t&\leq w_t.
+   \label{eq:borrowing-limit}
+\end{align}
+The discount factor satisfies $0<\beta<1$, $|\rho|<1$, and $\sigma>0$.
+Utility is increasing and concave. In the paper's numerical illustration,
+$u(c)=(c^{1-\gamma}-1)/(1-\gamma)$, $\gamma=2$, $\beta=0.9$, and
+$R=1.04$ \citep[Section~4.1]{maliar2021deep}. The upper bound in
+\eqref{eq:borrowing-limit} is a zero-borrowing limit: consumption cannot exceed
+cash-on-hand.
+
+The timing is easier to remember as a loop:
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+ node distance=6mm and 10mm,
+ every node/.style={font=\small,align=center},
+ state/.style={rounded corners,draw=navy,fill=navy!7,text width=29mm,minimum height=13mm},
+ choice/.style={rounded corners,draw=rust,fill=rust!7,text width=29mm,minimum height=13mm},
+ next/.style={rounded corners,draw=teal,fill=teal!7,text width=29mm,minimum height=13mm},
+ arr/.style={-{Latex[length=2mm]},thick,draw=graytext}
+]
+\node[state] (state) {observe\\$(y_t,w_t)$};
+\node[choice,right=of state] (consume) {choose\\$c_t\leq w_t$};
+\node[next,right=of consume] (save) {form next cash\\$R(w_t-c_t)+e^{y_t}$};
+\node[state,right=of save] (shock) {draw\\$\epsilon_{t+1}$};
+\node[next,below=of save] (future) {arrive at\\$(y_{t+1},w_{t+1})$};
+\draw[arr] (state) -- (consume);
+\draw[arr] (consume) -- (save);
+\draw[arr] (save) -- (shock);
+\draw[arr] (shock) |- (future);
+\draw[arr] (future) -| (state);
+\end{tikzpicture}
+\caption{The household's recurring decision. A policy must map every current
+state into consumption before tomorrow's innovation is known.}
+\label{fig:household-timing}
+\end{figure}
+
+A stationary policy is a function $c=g(y,w)$. Knowing only one optimal number,
+say consumption when $w=1$, is not a solution because tomorrow's income and
+cash change. The solver must construct the whole function. This is where the
+dimensional problem begins: in a richer economy the state may contain hundreds
+or thousands of individual variables, yet the decision rule must still be
+evaluated repeatedly.
+
+\subsection{Why the borrowing limit creates a kink}
+
+Suppose first that saving is strictly positive. Giving up one unit of
+consumption today costs $u'(c_t)$ units of current marginal utility. It creates
+$R$ units of cash tomorrow, worth expected marginal utility
+$\beta R\E_t[u'(c_{t+1})]$. At an interior optimum these two effects balance:
+\begin{equation}
+ u'(c_t)=\beta R\E_t[u'(c_{t+1})].
+ \label{eq:interior-euler}
+\end{equation}
+If the household would like to borrow, however, it reaches $c_t=w_t$ and cannot
+raise current consumption further. Then current marginal utility can exceed
+the discounted expected return to saving. Define saving slack and the Euler
+gap by
+\begin{equation}
+ A_t\equiv w_t-c_t,
+ \qquad
+ H_t\equiv u'(c_t)-\beta R\E_t[u'(c_{t+1})].
+ \label{eq:slack-gap}
+\end{equation}
+The two regimes are summarized by the Kuhn--Tucker conditions
+\begin{equation}
+ A_t\geq0,
+ \qquad H_t\geq0,
+ \qquad A_tH_t=0.
+ \label{eq:household-complementarity}
+\end{equation}
+When the household saves, $A_t>0$ forces $H_t=0$ and recovers the Euler
+equality. When the borrowing limit binds, $A_t=0$ permits $H_t>0$. The switch
+between those cases is the kink the approximating function must learn.
+
+For numerical work the paper divides by positive quantities. Let
+\begin{equation}
+ a_t\equiv1-\frac{c_t}{w_t},
+ \qquad
+ q_t\equiv\frac{\beta R\E_t[u'(c_{t+1})]}{u'(c_t)}.
+ \label{eq:normalized-slack-return}
+\end{equation}
+Then the normalized Euler gap is $1-q_t$. The exact
+Fischer--Burmeister zero relation, in the source's sign convention, is
+\begin{equation}
+ \Psi_{\mathrm{FB}}(a_t,1-q_t)
+ =a_t+(1-q_t)-\sqrt{a_t^2+(1-q_t)^2}=0.
+ \label{eq:household-fb}
+\end{equation}
+This one equation is equivalent to $a_t\geq0$, $1-q_t\geq0$, and
+$a_t(1-q_t)=0$. It does not erase the two regimes; it encodes their disjunction
+as a zero condition.
+
+The paper calls the exact expression in \eqref{eq:household-fb}
+differentiable. That statement is wrong at the origin: the Euclidean norm is
+not classically differentiable there. The function is differentiable away from
+the origin and semismooth. This qualification matters later when we distinguish
+exact complementarity from a genuinely smooth modification of it.
+
+\subsection{The same decision seen through a value function}
+
+There is another way to state the household problem. Let $V(y,w)$ be the
+maximum expected lifetime utility starting from state $(y,w)$. It obeys
+\begin{equation}
+ V(y,w)=\max_{0<c\leq w}
+ \left\{u(c)+\beta\E\!\left[V(y',w')\mid y,w\right]\right\},
+ \label{eq:household-bellman}
+\end{equation}
+with $(y',w')$ determined by \eqref{eq:household-budget}--
+\eqref{eq:income-law}. Equation~\eqref{eq:household-bellman} says that the value
+today equals current utility plus the discounted value of the optimally chosen
+future. The Euler equation describes the marginal tradeoff; the Bellman
+equation describes the entire continuation value. The lifetime objective,
+Euler condition, and Bellman equation therefore characterize the same economic
+decision under their usual assumptions, but they do not create the same finite
+training problem.
+
+\begin{takeaway}
+The target is a state-contingent consumption rule with a genuine regime switch.
+A neural network is only a possible representation of that rule. Before asking
+whether training converged, one must ask which economic characterization was
+turned into the training objective.
+\end{takeaway}
+
+\section{Three routes from the household problem to a learning objective}
+\label{sec:method}
+
+Maliar, Maliar, and Winant's unifying contribution is to make three classical
+solution routes look like expectations of computable random quantities. That
+form is what stochastic-gradient software can optimize. We now construct the
+routes one at a time on the household above.
+The comparison is postponed until all three have been derived, because a
+compact table is useful only after ``lifetime,'' ``Euler,'' and ``Bellman''
+refer to numerical questions the reader has already seen.
+
+\subsection{Route one: choose the policy by lifetime reward}
+
+Let $g_\theta(y,w)$ be a candidate consumption rule represented by parameters
+$\theta$. Choose an initial state from a distribution over the region where
+accuracy is wanted, draw a shock path, simulate
+\eqref{eq:household-budget}--\eqref{eq:income-law} forward, and evaluate
+\begin{equation}
+ J_T(\theta)=
+ \E_{(y_0,w_0),\epsilon_{1:T}}
+ \!\left[\sum_{t=0}^{T}\beta^t
+ u\!\left(g_\theta(y_t,w_t)\right)\right].
+ \label{eq:lifetime-route}
+\end{equation}
+Training maximizes $J_T$. Randomizing the initial condition prevents the
+network from becoming accurate only near one starting point. Drawing the
+initial state and the entire shock path as one composite random object is the
+lifetime-reward version of the paper's All-in-One (AiO) operator: linearity of
+expectation lets the two sources of randomness be merged directly.
+
+This route has an appealing economic interpretation: reward the policy for
+what the household ultimately values. It also has two burdens. Computation uses
+a finite horizon $T$, so it truncates the infinite problem. And an early
+consumption decision affects utility many periods later, making the gradient a
+long credit-assignment path. A high value of $J_T$ is therefore meaningful only
+relative to the chosen initial-state distribution, horizon, and optimization
+budget.
+
+\subsection{Route two: make the optimality conditions hold}
+
+The Euler route does not wait for an entire lifetime to judge a decision. At a
+current state $s=(y,w)$, it asks whether the one-step marginal condition is
+correct after averaging over tomorrow's shock. This creates a nested problem:
+the future shock must first be averaged at each state, and only then may the
+state-specific residual be squared. For a generic equation, write a
+one-shock quantity as $f(s,\epsilon;\theta)$ and define its conditional
+residual
+\begin{equation}
+ r(s;\theta)
+ \equiv
+ \E_{\epsilon}\!\left[f(s,\epsilon;\theta)\mid s\right].
+ \label{eq:conditional-residual}
+\end{equation}
+The intended population loss over a chosen state distribution $\mu$ is
+\begin{equation}
+ \mathcal L(\theta)
+ =\E_{s\sim\mu}\!\left[r(s;\theta)^2\right].
+ \label{eq:population-loss}
+\end{equation}
+In the household, $f$ can be the realized normalized marginal return minus an
+auxiliary conditional expectation. In a multi-equation model, there is one
+$f_j$ for each first-order, equilibrium, transition, or market-clearing
+condition, with explicit weights when they cannot be normalized comparably.
+
+The difficulty in \eqref{eq:population-loss} is nesting. For each state, one
+must integrate tomorrow's shock to obtain $r$; then one squares $r$ and averages
+over states. Squaring a one-draw realization does not solve this problem,
+because generally
+\begin{equation}
+ \E[f(s,\epsilon;\theta)^2\mid s]
+ \neq
+ \left(\E[f(s,\epsilon;\theta)\mid s]\right)^2.
+ \label{eq:mean-square-not-square-mean}
+\end{equation}
+The left side includes conditional variance. Optimizing it changes the target.
+
+\subsubsection*{Why two shock draws repair the target}
+
+At the same state $s$, draw $\epsilon_1$ and $\epsilon_2$ independently from
+the same conditional law. Write $f_i=f(s,\epsilon_i;\theta)$. Then
+\begin{align}
+ \E[f_1f_2\mid s]
+ &=\E[f_1\mid s]\E[f_2\mid s] \\
+ &=r(s;\theta)^2.
+ \label{eq:aio-identity}
+\end{align}
+The first equality uses conditional independence; the second uses identical
+conditional laws. Substitution into \eqref{eq:population-loss} yields
+\begin{equation}
+ \mathcal L(\theta)
+ =\E_{s,\epsilon_1,\epsilon_2}
+ \!\left[f(s,\epsilon_1;\theta)f(s,\epsilon_2;\theta)\right].
+ \label{eq:aio-loss}
+\end{equation}
+This is the mathematical center of Euler AiO. One update needs one current
+state and two future-shock vectors, regardless of how many components each
+shock vector contains.
+
+A numerical example makes the distinction visible. Suppose at a fixed state
+$f$ equals $-1$ or $3$ with equal probability. Its conditional mean is $1$, so
+the desired squared mean is $1$. Reusing one draw gives
+$\E[f^2]=(1+9)/2=5$. Two independent draws give
+$\E[f_1f_2]=1$. The independent product can equal $-3$ in a particular draw;
+finite-sample negativity is compatible with the correct nonnegative population
+target. Conversely, the always-nonnegative one-draw square targets the wrong
+quantity.
+
+The identity requires more than the word ``independent.'' Both draws must be
+conditionally independent given the same current state, follow the same law,
+use the same parameter vector, and have finite required moments. The conditional
+expectation must also enter linearly before squaring. AiO is not permission to
+push independent draws through an arbitrary nonlinear transform.
+
+\subsubsection*{How the constrained household uses the identity}
+
+The borrowing constraint makes the construction subtler than a single Euler
+equation. The two-draw identity is linear in the one-shock residual, whereas
+the Fischer--Burmeister relation is nonlinear. The expectation therefore
+cannot simply be pushed through the complementarity function. The source
+introduces a positive network output for the normalized
+expected marginal-return ratio. To keep its economic role clear, denote it by
+$q_\theta(s)$, although the source denotes this auxiliary function by $h$:
+\begin{equation}
+ q_\theta(s)\approx
+ \frac{\beta R\E[u'(c_\theta(s'))\mid s]}{u'(c_\theta(s))}.
+ \label{eq:q-target}
+\end{equation}
+For a realized future shock define
+\begin{equation}
+ d(s,\epsilon;\theta)
+ \equiv
+ \frac{\beta R u'(c_\theta(s'))}{u'(c_\theta(s))}
+ -q_\theta(s).
+ \label{eq:q-regression-residual}
+\end{equation}
+Its conditional mean is zero exactly when $q_\theta$ equals the expectation in
+\eqref{eq:q-target}. The paper's constrained Euler objective can therefore be
+written transparently as
+\begin{equation}
+ \mathcal L_E(\theta)
+ =\E_{s,\epsilon_1,\epsilon_2}
+ \!\left[
+   \Psi_{\mathrm{FB}}\!\left(1-\frac{c_\theta(s)}{w},
+                              1-q_\theta(s)\right)^2
+   +v_q d(s,\epsilon_1;\theta)d(s,\epsilon_2;\theta)
+ \right].
+ \label{eq:constrained-euler-aio}
+\end{equation}
+The first term enforces complementarity. The second uses AiO to square the
+conditional mean of the auxiliary regression residual without moving the
+expectation through the nonlinear FB expression. This separation is essential:
+the method does not justify replacing both FB arguments by arbitrary two-draw
+products.
+
+\subsection{Route three: learn value and policy together}
+
+The Euler route asks whether the marginal tradeoff is correct. It does not ask
+the network to reconstruct the entire value of arriving in a state. The
+Bellman route adds that object and must then keep value, policy, and the
+maximizing condition mutually consistent. It represents both $V_\theta(s)$ and
+the policy. Given a
+realized future shock, define the Bellman residual
+\begin{equation}
+ b(s,\epsilon;\theta)
+ =V_\theta(s)-u(c_\theta(s))-\beta V_\theta(s').
+ \label{eq:bellman-realized-residual}
+\end{equation}
+The maximizing choice in \eqref{eq:household-bellman} must also satisfy its
+first-order or complementarity conditions. The source handles this by using a
+positive auxiliary network, now targeting a normalized expected derivative of
+future value. Here a source-level correction is necessary. Because
+\eqref{eq:household-budget} gives $\partial w'/\partial c=-R$, differentiating
+the Bellman right-hand side with respect to current consumption gives
+$u'(c)-\beta R\E[V_w(s')\mid s]$. The economically correct target is therefore
+\begin{equation}
+ q^V_\theta(s)\approx
+ \frac{\beta R\E[V_{\theta,w}(s')\mid s]}{u'(c_\theta(s))}.
+ \label{eq:value-derivative-target}
+\end{equation}
+Maliar et al.'s Section~4.1 prose and equations (31)--(32) omit $R$ from this
+ratio. Relative to their stated transition, that displayed quantity is wrong
+unless $R=1$ or $V_w$ has been redefined to absorb $R$; neither qualification
+is stated, and their calibration uses $R=1.04$. The available companion
+notebook implements only the Euler route, so it does not reveal whether the
+Bellman omission was confined to the article or also entered separate source
+code. Equation~\eqref{eq:value-derivative-target} follows the household
+derivation rather than silently reproducing the omission.
+
+Let $d^V$ be the realized ratio minus $q^V_\theta$. The resulting source
+construction, after this correction, has the schematic target structure
+\begin{equation}
+ \mathcal L_B(\theta)=\E\!\left[
+ b(s,\epsilon_1;\theta)b(s,\epsilon_2;\theta)
+ +v\Psi_{\mathrm{FB}}\!\left(1-\frac{c_\theta(s)}{w},1-q^V_\theta(s)\right)^2
+ +v_q d^V_1d^V_2
+ \right].
+ \label{eq:bellman-aio-objective}
+\end{equation}
+Thus the value equation, maximizing policy, and conditional derivative target
+are trained together. This is not ordinary supervised regression on known
+values: neither the correct $V$ nor the correct policy is supplied as a label.
+The weights $v$ and $v_q$ matter because a Bellman residual, a normalized
+complementarity residual, and a derivative residual do not naturally share a
+scale.
+
+Only now is a comparison compact enough to help rather than conceal:
+
+\begin{table}[ht]
+\centering
+\caption{Three numerical questions asked of the same household after each has
+been derived.}
+\label{tab:three-routes}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}YYY@{}}
+\toprule
+Route & Question asked during training & Functions represented & Characteristic error \\
+\midrule
+Lifetime reward & Does this policy produce high discounted utility on simulated lives? & Policy & Finite horizon and long credit assignment \\
+Euler & Does the marginal condition, including its binding regime, hold state by state? & Policy and auxiliary expectation & Conditional integration, regime encoding, equation scaling \\
+Bellman & Are value, continuation value, and the maximizing policy mutually consistent? & Value, policy, and auxiliary derivative expectation & Coupled fixed point, derivative target, and loss weights \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The routes characterize the same optimum only in the population problem under
+the appropriate economic assumptions. Their finite horizons, stochastic
+estimators, parameterizations, and optimization failures differ. Agreement
+among them in one experiment is evidence, not a mathematical identity among
+their trained networks.
+
+\section{From economic equations to a trainable machine}
+\label{sec:algorithm}
+
+The preceding equations define what should be optimized. Three additional
+choices determine how the paper attempts the optimization: the function family,
+the distribution of artificial data, and the stochastic update.
+
+\subsection{What the neural network outputs}
+
+In the consumption-saving experiment, a feed-forward network $\eta_\vartheta$
+takes $(y,w)$ as input. The output transformations encode elementary economic
+restrictions:
+\begin{align}
+ \frac{c_\theta(y,w)}{w}
+ &=\operatorname{sigmoid}\!\left(\zeta_0+
+     \eta_\vartheta(y,w)\right),
+ \label{eq:policy-output}\\
+ q_\theta(y,w)
+ &=\exp\!\left(\zeta_0+\eta_\vartheta(y,w)\right),
+ \label{eq:positive-output}\\
+ V_\theta(y,w)
+ &=\zeta_0+\eta_\vartheta(y,w).
+ \label{eq:value-output}
+\end{align}
+The sigmoid ensures $0<c/w<1$; the exponential ensures a positive auxiliary
+ratio; the value function is unrestricted. These transformations remove some
+violations by construction, but they do not establish Euler accuracy or the
+correct binding region.
+
+The paper uses two hidden layers and automatic differentiation. A network is
+not essential to the AiO algebra: polynomials, splines, or another differentiable
+family could replace it. The network matters because its parameter count can be
+controlled without a tensor-product basis and its hidden layers may learn
+nonlinear summaries of large inputs.
+
+\subsection{Where the training observations come from}
+
+No observed household data label the correct policy. The algorithm creates
+artificial observations by drawing states and shocks from the model. In small
+problems, states can be drawn from a prescribed domain. In large problems, the
+current policy simulates the next states, concentrating computation on the
+ergodic region the economy visits.
+
+For one batch $\{\omega_i\}_{i=1}^n$, where $\omega_i$ contains the state and
+all shock draws required by the chosen route, let $\xi(\omega_i;\theta)$ denote
+the stochastic objective contribution. The update is
+\begin{equation}
+ \theta_{k+1}=\theta_k-\lambda_k
+ \frac{1}{n}\sum_{i=1}^{n}\nabla_\theta
+ \xi(\omega_i;\theta_k).
+ \label{eq:sgd-update}
+\end{equation}
+The source uses ADAM, a stochastic-gradient variant. A small batch makes an
+update cheap; it also makes the gradient noisy. Repeated random draws are meant
+to average that noise over training. This intuition does not prove convergence
+of the nonconvex neural optimization, a limitation the source explicitly
+acknowledges.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+ node distance=6mm and 7mm,
+ every node/.style={font=\small,align=center},
+ box/.style={rounded corners,draw=navy,fill=navy!6,text width=28mm,minimum height=15mm},
+ test/.style={rounded corners,draw=teal,fill=teal!7,text width=31mm,minimum height=15mm},
+ arr/.style={-{Latex[length=2mm]},thick,draw=graytext}
+]
+\node[box] (theta) {current\\parameters $\theta_k$};
+\node[box,right=of theta] (policy) {policy/value\\network};
+\node[box,right=of policy] (draw) {draw or simulate\\states and shocks};
+\node[box,below=of draw] (loss) {evaluate one of the\\three objectives};
+\node[box,left=of loss] (grad) {differentiate and\\update $\theta$};
+\node[test,left=of grad] (test) {separate fresh-state,\\strong-integration test};
+\draw[arr] (theta) -- (policy);
+\draw[arr] (policy) -- (draw);
+\draw[arr] (draw) -- (loss);
+\draw[arr] (loss) -- (grad);
+\draw[arr] (grad) -- (theta);
+\draw[arr,dashed] (policy) -- (test);
+\end{tikzpicture}
+\caption{Training is a feedback loop. Independent evaluation leaves the loop:
+it uses the constructed functions but not the same noisy objective to certify
+them.}
+\label{fig:training-loop}
+\end{figure}
+
+\subsection{How the household notation generalizes}
+
+The paper begins formally from a broader Markov class. Let $m$ be exogenous
+state, $s$ endogenous state, and $x$ the current choice. The next state obeys
+\begin{equation}
+ m'=M(m,\epsilon),
+ \qquad
+ s'=S(m,s,x,m'),
+ \qquad
+ x\in X(m,s),
+ \label{eq:general-markov-model}
+\end{equation}
+and the agent maximizes expected discounted reward $r(m,s,x)$. The household
+maps into this notation with income as $m$, cash-on-hand as $s$, consumption as
+$x$, and utility as $r$. Lifetime rewards, Euler or equilibrium equations, and
+Bellman equations for a larger model can all be converted into expectations of
+stochastic objective contributions. This is what makes the framework unified:
+it is an interface between economic equations and stochastic optimization, not
+a claim that every model has the same economics.
+
+AiO addresses the shock dimension most sharply. If a model has $N$ shocks and
+a deterministic rule uses $p$ nodes per shock, a tensor product requires
+$p^N$ combinations at each state. Euler AiO draws two complete $N$-dimensional
+shock vectors instead. The estimate in one update is crude but targets the
+right squared conditional mean under the stated conditions. That cost reduction
+is why the identity matters beyond the one-household example.
+
+\begin{takeaway}
+The method combines three separate economies of computation: a flexible
+function avoids a tensor-product approximation basis; simulated states avoid
+filling an irrelevant high-dimensional rectangle; and AiO avoids tensor-product
+integration over shocks. Each economy creates a corresponding validation
+obligation.
+\end{takeaway}
+
+\section{What the source experiments establish}
+\label{sec:evidence}
+
+The equations explain the method, but they do not tell us whether it works in
+practice. The source provides two demonstrations: the constrained household
+we have followed and a large heterogeneous-agent economy. Their results should
+be read as feasibility evidence with model-specific diagnostics.
+
+\subsection{The one-household experiment}
+
+For the plotted illustration, the paper simplifies income to a temporary shock,
+draws wealth uniformly from $[0.1,4]$, and compares networks with two hidden
+layers ranging from $8\times8$ to $64\times64$ neurons. It trains for 50,000
+epochs with batches of 64 states. It then evaluates 8,192 fresh random points
+using a ten-node Gauss--Hermite rule rather than the training integration
+\citep[Sections~4.1--4.7]{maliar2021deep}.
+
+The lifetime-reward route reaches reported unit-free Euler residuals of about
+$10^{-2.75}$, or $0.18\%$, for the largest network. The Euler route is reported
+as slightly more accurate under the same indirect test. The Bellman route has
+higher Euler residuals, around $10^{-2}$ for the $64\times64$ network. The
+three policies and their simulated wealth paths are visually close, including
+near the borrowing kink.
+
+Those comparisons teach two things. First, the three source characterizations
+can be trained to similar policies in this example. Second, the objective used
+for training and the equation used for testing need not be the same: the paper
+checks lifetime-trained and Bellman-trained policies with fresh Euler residuals.
+The results do not identify an exact solution, prove convergence, or show that
+the same architecture and optimizer are suitable for another economy.
+
+\subsection{Why the Krusell--Smith experiment is harder}
+
+The second demonstration has $N$ heterogeneous households. Each household has
+productivity $y_t^i$ and cash-on-hand $w_t^i$; an aggregate productivity shock
+$z_t$ determines equilibrium wages and returns through a production economy
+\citep{krusell1998income}. A household's policy depends on its own state, the
+aggregate shock, and the cross-sectional distribution
+\begin{equation}
+ \mathcal D_t=\{(y_t^i,w_t^i)\}_{i=1}^{N}.
+ \label{eq:distribution-state}
+\end{equation}
+With $N=1{,}000$, feeding the raw distribution and aggregate shock produces a
+$2N+1=2{,}001$ dimensional state. Each household also faces an idiosyncratic
+innovation, so naive tensor-product integration grows exponentially in $N$.
+
+The paper uses one common network because households share fundamentals,
+simulates the panel forward, trains every tenth period to reduce serial
+dependence, and applies AiO to two complete vectors of individual and aggregate
+shocks. It reports Euler residuals generally below $10^{-3}$ and visually
+similar policies across the three routes. The exercise is important because it
+shows that the mechanics remain executable with thousands of state inputs; it
+does not establish that every one of those inputs is used well.
+
+The source then compares the raw distribution with hand-chosen moments. A few
+moments make cases with as many as 10,000 agents computationally tractable, but
+the one-moment policy is shifted relative to the raw-distribution reference.
+Adding second and third moments does not remove the shift, whereas adding hidden
+units moves the policy closer in the reported comparison. The source interprets
+this as evidence that hidden layers can learn a more useful reduced
+representation than ad hoc moments. It is suggestive, not a proof that a generic
+dense network discovers the sufficient statistic or respects permutation
+symmetry.
+
+\subsection{The evidence boundary exposed by later solvers}
+
+The source itself leaves neural convergence, optimizer choice, Monte Carlo
+efficiency, and comparison with simpler approximation families open. Later
+neural solvers make those choices more visible. Deep Equilibrium Nets trains
+recursive equilibrium functions on repeatedly simulated episodes
+\citep{azinovic2022deqn}. Kase, Melosi, and Rottner add structural parameters
+as state inputs and refresh the solution domain through simulation
+\citep{kase2022estimating}. Neural parameterized expectations offer a different
+route to multicollinear expectation states \citep{valaitis2023projection}.
+These works are comparators, not replications of the AiO objective.
+
+The meaningful object of comparison is therefore not ``neural versus
+non-neural.'' It is the full combination of economic target, expectation
+estimator, state distribution, constraint representation, function class,
+optimizer, and independent accuracy test. A small training loss answers only
+the optimization question created by that combination.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  every node/.style={font=\small,align=center},
+  root/.style={rounded corners,draw=navy,fill=navy!8,minimum width=34mm,minimum height=10mm},
+  risk/.style={rounded corners,draw=rust,fill=rust!7,text width=31mm,minimum height=18mm},
+  cure/.style={rounded corners,draw=teal,fill=teal!7,text width=31mm,minimum height=18mm},
+  arr/.style={-{Latex[length=2mm]},thick,draw=graytext}
+]
+\node[root] (loss) {small stochastic\\training loss};
+\node[risk,below left=of loss,xshift=-34mm] (int) {wrong or noisy\\integration object};
+\node[risk,below left=of loss,xshift=1mm] (state) {self-confirming or thin\\state coverage};
+\node[risk,below right=of loss,xshift=-1mm] (con) {identity, sign, or\\regime failure};
+\node[risk,below right=of loss,xshift=34mm] (eval) {in-sample objective\\mistaken for accuracy};
+\draw[arr] (loss) -- (int);
+\draw[arr] (loss) -- (state);
+\draw[arr] (loss) -- (con);
+\draw[arr] (loss) -- (eval);
+\node[cure,below=of int] (intc) {AiO/bc-MC identity\\and accurate test integration};
+\node[cure,below=of state] (statec) {simulation refresh plus\\exploration and boundaries};
+\node[cure,below=of con] (conc) {structural identities plus\\derived complementarity};
+\node[cure,below=of eval] (evalc) {fresh residual, policy,\\and regime checks};
+\draw[arr] (int) -- (intc);
+\draw[arr] (state) -- (statec);
+\draw[arr] (con) -- (conc);
+\draw[arr] (eval) -- (evalc);
+\end{tikzpicture}
+}
+\caption{What remains uncertain after the source experiments. The next four
+sections follow these failure mechanisms rather than proceeding paper by
+paper.}
+\label{fig:failure-map}
+\end{figure}
+
+The rest of the survey asks how the surrounding literature repairs each branch
+of \cref{fig:failure-map}. A source belongs in the main argument only if it
+clarifies the target, a failure mechanism, a repair, or an independent
+evaluation standard. Sharing words such as ``neural,'' ``dynamic,'' or ``Monte
+Carlo'' is not enough.

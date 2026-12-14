@@ -1,0 +1,154 @@
+--- docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v22/source/bgs_mathematical_economic_teaching_reconstruction.tex
++++ docs/AIpostdoc/finalBGS/release_2026_10_21/source/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -4641,6 +4641,7 @@
+ being absorbed immediately by nominal prices. The observable equations connect
+ the model to data.
+ 
++\par\noindent\begin{minipage}{\textwidth}
+ \paragraph{What BGS needs from SW.}
+ BGS does not need SW merely for realism. It needs SW because QE and liquidity
+ questions are empirical medium-scale questions. A bank spread that affects
+@@ -4669,6 +4670,7 @@
+ \bottomrule
+ \end{tabular}
+ \end{center}
++\end{minipage}\par
+ 
+ \paragraph{A warning about notation.}
+ The same symbol can mean different things across GK, SW, and BGS. In GK,
+@@ -4731,9 +4733,12 @@
+ 
+ \subsection*{Final-good demand}
+ 
+-Final-good firms buy differentiated intermediate goods $Y_t(i)$ and sell the
+-composite final good $Y_t$ competitively. In a Kimball aggregator notation,
+-the constraint can be written
++Final-good firms buy differentiated intermediate goods $Y_t(i)$ at nominal
++prices $P_t(i)$ and sell the composite final good $Y_t$ competitively at
++price $P_t$. The Kimball function $G$ describes how the varieties combine;
++its curvature governs how demand for a variety responds to its relative
++price. The primitive disturbance $e^p_t$ shifts that demand curvature.
++With varieties indexed by $i\in[0,1]$, the aggregation constraint is
+ \begin{equation}
+ \int_0^1
+ G\left(\frac{Y_t(i)}{Y_t};e^p_t\right)\,di=1.
+@@ -4832,7 +4837,10 @@
+ Household $j$ chooses its own $C_t(j)$, labor, bonds, investment, capital and
+ utilization, taking aggregate lagged consumption $\mathcal C_{t-1}$ as given.
+ SW external habit therefore differs from GK's own-consumption internal habit.
+-Its objective is
++The coefficient $h$ measures the strength of habit, $\sigma_c$ governs
++curvature with respect to consumption above habit, and $\sigma_l$ governs
++labor curvature in preferences. Future utility is discounted by
++$0<\beta<1$. The household's objective is
+ \begin{equation}
+ E_0\sum_{t=0}^{\infty}\beta^t
+ \frac{(C_t(j)-h\mathcal C_{t-1})^{1-\sigma_c}}{1-\sigma_c}
+@@ -4976,7 +4984,9 @@
+ \end{equation}
+ Here $c_y=\bar C/\bar Y$ and $i_y=\bar I/\bar Y$ are steady spending
+ shares. Utilization has zero steady resource cost, so $z_y$ is instead a
+-marginal resource-cost coefficient. To derive all three, start in levels:
++marginal resource-cost coefficient. Let $\mathcal R^{k,*}$ be the steady
++real rental payment per unit of capital services. At normal utilization,
++the marginal resource cost equals that rental payment. Start in levels:
+ \[
+ Y_t=C_t+I_t+a(Z_t)K_{t-1}+G_t,\qquad a(1)=0,\quad a'(1)=\mathcal R^{k,*}.
+ \]
+@@ -4995,8 +5005,10 @@
+ 
+ Now measure a small movement relative to each positive detrended steady
+ level. Define $\hat X_t=\log(\widetilde X_t/\bar X)$ for
+-$X=Y,C,I,G,K$ and $\hat z_t=\log Z_t$. These are the same deviations
+-called $x_t$ and $z_t$ earlier; hats make the conversion from levels visible.
++$X=Y,C,I,G,K$ and $\hat z_t=\log Z_t$. In particular,
++$\hat Y_t=y_t$, $\hat C_t=c_t$, $\hat I_t=i_t$,
++$\hat K_t=k_t$ and $\hat z_t=z_t$; hats make the conversion from levels
++visible. The government disturbance will be scaled by output below.
+ For example, $\widetilde C_t=\bar C\exp(\hat C_t)$, so
+ $\widetilde C_t-\bar C=\bar C\hat C_t+O(2)$. Here $O(2)$ collects
+ products and higher powers of the small deviations. A log deviation near
+@@ -5897,6 +5909,22 @@
+ \end{aligned}
+ \label{eq:sw-reset-price-recursion}
+ \end{equation}
++The second line follows by separating today's contribution from the future
++tail. The $s=0$ term is $(1-b_p\xi_p)A_p(mc_t+u^p_t)$.
++For every $s\geq1$, split the cumulative inflation adjustment into
++$d^p_{t+1}+\sum_{j=2}^s d^p_{t+j}$. The first adjustment appears in
++every future term, with total weight
++\[
++(1-b_p\xi_p)\sum_{s=1}^{\infty}(b_p\xi_p)^s=b_p\xi_p.
++\]
++In the remaining tail, factor out $b_p\xi_p$ and reindex $s-1$ as
++tomorrow's horizon. The resulting weighted sum is tomorrow's reset-price
++formula. Iterated expectation, $E_tE_{t+1}=E_t$, then turns this tail
++into $b_p\xi_p E_t\tilde p_{t+1}$. Thus the continuation term combines
++tomorrow's desired relative price with compensation for the first period's
++erosion, $d^p_{t+1}$. This is the same future-contract logic used in
++Chapter 1, now with indexed prices and Kimball demand.
++
+ Kimball curvature attenuates marginal-cost pass-through; it does not attenuate
+ the inflation compensation needed to keep a surviving nominal price aligned.
+ At symmetry the normalization $G(1;e)=1$ implies $G_e(1;e)=0$.
+@@ -6215,8 +6243,11 @@
+ -(mrs_{t+s}-w_{t+s})-u^w_{t+s}\right].
+ \label{eq:sw-main-wage-reset-linear-zero-sum}
+ \end{equation}
+-For $|b_w\xi_w|<1$, isolating the reset wage and separating the first term
+-from the geometric tail yields
++For $|b_w\xi_w|<1$, isolate the reset wage and use the same tail
++calculation as in \eqref{eq:sw-reset-price-recursion}. Each future
++contract term contains the first adjustment $d^w_{t+1}$, whose weights
++sum to $b_w\xi_w$. Factoring out that weight from the remaining terms
++and applying iterated expectation recovers tomorrow's reset wage. Hence
+ \begin{equation}
+ \begin{aligned}
+ \tilde w_t&=(1-b_w\xi_w)\sum_{s\geq0}(b_w\xi_w)^sE_t
+@@ -6322,7 +6353,9 @@
+ notation. If $w_t>w^h_t$, the wage markup is high and
+ $w^h_t-w_t<0$, so the Phillips curve pushes wage adjustment downward.
+ 
+-The BGS denominator
++BGS writes the steady gross wage markup as $\lambda_w$; it corresponds
++to SW's $\phi_w$ used above. With $\epsilon_w$ denoting the labor-demand
++curvature parameter, the BGS denominator
+ \[
+ ((\lambda_w-1)\epsilon_w+1)
+ \]
+@@ -6571,10 +6604,15 @@
+ c_t=E_tc_{t+1}-(r_t-E_t\pi_{t+1}+\varepsilon^b_t),
+ \]
+ which is the textbook forward-looking Euler equation. If \(h>0\), current
+-consumption is partly anchored by lagged consumption. Thus a temporary spread
+-or policy shock has a more persistent consumption effect. This is why the SW
+-backbone matters for BGS: it turns a financial wedge into a persistent
+-macroeconomic response rather than a one-period jump.
++consumption is partly anchored by lagged consumption, and today's movement
++changes tomorrow's inherited habit. Recall the illustrative case
++\(H=h/\gamma=0.5\), \(\sigma_c=1\): lagged consumption has weight
++\(1/3\), expected future consumption has weight \(2/3\), and the
++real-return wedge has coefficient \(-1/3\). A current consumption
++movement therefore enters next period's demand equation through the lagged
++term. Habit supplies a persistence channel for the financial wedge; the
++duration and size of the equilibrium response also depend on expectations
++and the economy's other adjustment margins.
+ 
+ \subsection*{SW equations (3) and (4): investment and the value of capital}
+ % BGS-VISUAL-P123 (D133)
+@@ -6823,6 +6861,7 @@
+ not separable extras. They are all required to define the BGS policy row.
+ 
+ \par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \subsection*{The SW-to-BGS receiving-row table}
+ 
+ The table maps each SW source row to its BGS receiving role:
+@@ -6890,6 +6929,7 @@
+ 
+ 
+ \par\noindent\begin{minipage}{\textwidth}
++\vspace{1.2\baselineskip}
+ \section{SW-to-GK Interface}
+ % BGS-VISUAL-P135 (D145)
+ \BGSVisualPlacement{P135}

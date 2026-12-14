@@ -1,0 +1,809 @@
+\ifdefined\bgsrendercandidatebranches
+\chapter{Which BGS Model Do The Public Materials Define?}
+% BGS-VISUAL-P049 (D055)
+\BGSVisualPlacement{P049}
+
+Most BGS relations are fixed by the printed source: households discount
+payoffs, firms determine production and capital returns, banks face a diversion
+constraint, and monetary policy is subject to a lower bound. Several inspected
+equations also fix capital timing, investment-shock placement, entrant assets,
+and the notional-versus-feasible rate split. The remaining uncertainty is
+concentrated in source--code equivalence and unit questions that change a dated
+payoff, valuation coefficient, or measured quantity.
+
+Each remaining conflict is evaluated by the same sequence:
+
+\begin{enumerate}
+\item write the printed-source equation, the recovered-code form, and any
+      explicit conjectural alternative, then test algebraic equivalence;
+\item name the first economic object that changes;
+\item propagate that difference to the next economic quantity it changes;
+\item reject any reading that violates timing, units, accounting, or the
+source's level equation; and
+\item state which computation can compare the consequences of coherent
+      survivors and what source meaning or mathematical equivalence it cannot
+      determine.
+\end{enumerate}
+
+The point is not to manufacture alternatives.  It is to stop an unannounced
+choice in a model file from becoming the paper's meaning by default.  The
+previous foundation chapters supplied the receivers that make this comparison
+possible; the candidate chapter now asks which disputed rows can coexist in
+one closed economy.  That is why the experiments below wait until after the
+branch analysis rather than using likelihoods to decide what a symbol meant.
+
+The branches are not equally open.  A printed level relation can rule out a
+linearized substitute relative to the stated target; a code form can remain a
+useful comparator without becoming the source-selected model; and a genuinely
+missing closure must stay unresolved until its receiver is supplied.  The
+experiments below inherit those classifications instead of flattening them into
+a score.
+
+\input{release_2026_10_21/source/sme_scene_branches}
+
+\section{Branch One: How Does A Bank Discount Future Net Worth?}
+% BGS-VISUAL-P050 (D056)
+\BGSVisualPlacement{P050}
+
+The running purchase first changes what the bank expects its internal funds to
+be worth tomorrow.  That continuation value is the first branch because it
+prices both risky assets before the balance sheet or measurement system can
+respond.  Source C.34 combines household intertemporal valuation with the value
+of net worth inside a continuing bank. Let $\Lambda_t$ denote the household's
+marginal value of date-$t$ resources, $\theta$ banker survival, $\mu_t$ the
+multiplier on the bank incentive constraint, and $\nu_{n,t}$ the marginal
+continuation value of bank net worth. Then
+\begin{equation}
+\Omega_t=M_tH_t,
+\qquad
+M_t\equiv\frac{\Lambda_t}{\Lambda_{t-1}},
+\qquad
+H_t\equiv(1-\theta)+\theta(1+\mu_t)\nu_{n,t}.
+\label{eq:reader-branch-sdf-level-product}
+\end{equation}
+The symbol $\theta$ here is the BGS survival probability, not the divertible
+asset fraction used in the earlier auxiliary bank problem. The ratio $M_t$
+prices household resources across dates. The bracket $H_t$ combines exit,
+survival, the constraint multiplier, and the marginal value of internal bank
+funds. Keeping the two factors separate localizes the C.75 dispute to the
+translation of $M_t$ into a dated deposit-return deviation; it does not alter
+the economic role of the continuation bracket.
+
+For any positive $X_t$, let $\widehat X_t$ denote its first-order
+proportional deviation and $X$ its steady-state value. Thus
+$\Omega\widehat\Omega_t$ is the first-order level change in the bank discount
+factor. Linearizing \eqref{eq:reader-branch-sdf-level-product} gives
+\begin{equation}
+\Omega\widehat\Omega_t
+=\Omega\widehat M_t
++M\theta\left((1+\mu)\nu_n\widehat\nu_{n,t}
++\nu_n\mu\widehat\mu_t\right).
+\label{eq:reader-branch-sdf-product}
+\end{equation}
+The factor $M$ in the second term follows from
+$d\Omega=H\,dM+M\,dH$, with
+$dH=\theta[(1+\mu)\nu_n\widehat\nu_{n,t}
++\nu_n\mu\widehat\mu_t]$. Because $\Omega=MH$, the first contribution is
+$\Omega\widehat M_t$ and the second is $M\,dH$. Omitting $M$ would impose
+$M=1$, which the steady-state deposit-pricing relation does not establish.
+
+The first term is the household intertemporal-valuation movement. The deposit
+Euler fixes its conditional expectation, not every realized value:
+\[
+1=\beta R^d_{t-1}E_{t-1}M_t,\qquad
+\widehat M_t=-r^d_{t-1}+\eta^M_t,\quad E_{t-1}\eta^M_t=0.
+\]
+Therefore the level-derived first-order row and literal printed C.75 are
+\begin{align}
+\Omega\widehat\Omega_t
+&=-\Omega r^d_{t-1}+\Omega\eta^M_t
++M\theta\nu_n\left[(1+\mu)\widehat\nu_{n,t}+\mu\widehat\mu_t\right],
+\label{eq:reader-branch-sdf-standard}\\
+\Omega\widehat\Omega_t
+&=+\Omega r^d_{t-1}
++\theta\nu_n\left[(1+\mu)\widehat\nu_{n,t}+\mu\widehat\mu_t\right].
+\label{eq:reader-branch-sdf-printed}
+\end{align}
+The printed row has both the opposite rate sign and no steady $M$ in its
+continuation term. The reciprocal identity
+$\log[1/R^d_t]=-\log R^d_t$ explains the negative sign, but stochastic
+Euler pricing adds the innovation $\eta^M_t$. Setting it to zero is a
+deterministic local diagnostic, not an implication of the conditional Euler.
+Under the stated level target the printed positive sign is wrong; retaining
+it documents the source discrepancy rather than another coherent pricing law.
+
+The first downstream quantities are the bank shadow values. Let $\nu_k$
+and $\nu_b$ denote the steady-state marginal values of bank-held capital claims
+and long bonds, $\beta$ the household discount factor, and $R^k$, $R^b$, and
+$R^d$ their steady-state gross returns. Source C.72--C.73 implies, holding its
+other terms fixed,
+\begin{align}
+\frac{\partial(\nu_k\widehat\nu_{k,t})}
+{\partial E_t\widehat\Omega_{t+1}}
+&=\beta\Omega(R^k-R^d),\\
+\frac{\partial(\nu_b\widehat\nu_{b,t})}
+{\partial E_t\widehat\Omega_{t+1}}
+&=\beta\Omega(R^b-R^d).
+\label{eq:reader-branch-sdf-receivers}
+\end{align}
+Changing the rate contribution to $\widehat\Omega_t$ changes both risky-asset
+valuations. Its date is fixed by the information set: $\Omega_t$ contains the
+lagged deposit return, while $E_t\Omega_{t+1}$ uses the current one. These
+are consistent dates under the same Euler law, not two independently selectable
+conventions. Historical YAML uses a negative lagged term with its own
+stationary normalization; the corrected stochastic source row is unevaluated.
+
+For a sign-only diagnostic hold the continuation terms fixed, set
+$\eta^M_t=0$ and $\Omega=1$. A
+dimensionless proportional deposit-return deviation of $0.02$ contributes
+$+0.02$ in the printed C.75 row and $-0.02$ under the level-pricing implication.
+The resulting $0.04$ difference in $\widehat\Omega_t$ changes the next-period
+bank discount factor, both risky-asset shadow values, and ultimately required
+spreads. This is a local sign diagnostic, not a parameter calibration or a
+percentage-point claim.
+
+The discriminating test derives the household multiplier ratio from the
+level deposit-pricing condition and then carries its sign and date through
+C.72--C.76 without changing other equations. A likelihood comparison can
+describe the numerical consequences of two declared complete systems. It
+cannot establish source intent or validate a system whose linear row
+contradicts its own level pricing condition.  Resolving this discounting row
+would determine how surviving banks value future funds.  It would not determine
+how much net worth enters through newly created banks, whose startup transfer
+depends on a separate asset base.
+
+\section{Branch Two: What Does A New Bank Inherit?}
+% BGS-VISUAL-P051 (D057)
+\BGSVisualPlacement{P051}
+
+The next component of aggregate bank net worth comes from entrants rather than
+survivors.  Surviving banks retain earnings, while new banks receive startup net
+worth. Let $N_n^A$ and $N_n^B$ be the respective steady startup wealth under
+the printed bank-held law and the full-total comparator; $n^A_{n,t}$ and
+$n^B_{n,t}$ are proportional to their own references. The transfer rate $\omega$ is the
+fraction of the previous period's declared asset value assigned to entrants,
+and gross trend $\gamma$ converts that lagged value into stationary date-$t$
+units. In C.25 and C.77, $K_b$ and $B_b$ are capital claims and long bonds held
+by banks. The comparator's $K$ and $B$ instead include household and
+central-bank holdings.
+
+Lower-case $q$ and $k$ denote local deviations of the capital-claim price
+and quantity; $q^b$ and $b$ denote the corresponding long-bond deviations. A
+subscript $b$ restricts a quantity to bank holdings. The steady-state bond
+price $Q^b$ converts bond quantity into value, while the steady-state
+capital-claim price is normalized to one in this linear equation. Source C.77
+is
+\begin{equation}
+N_n^A n^A_{n,t}
+=\frac{\omega}{\gamma}
+\left[K_b(q_{t-1}+k_{b,t-1})
++Q^bB_b(q^b_{t-1}+b_{b,t-1})\right].
+\label{eq:reader-branch-entrant-bank-assets}
+\end{equation}
+A total-economy comparator is
+\begin{equation}
+N_n^B n^B_{n,t}
+=\frac{\omega}{\gamma}
+\left[K(q_{t-1}+k_{t-1})
++Q^bB(q^b_{t-1}+b_{t-1})\right].
+\label{eq:reader-branch-entrant-total-assets}
+\end{equation}
+Equation~\eqref{eq:reader-branch-entrant-total-assets} changes the entrant
+asset base. The historical YAML specifies a third law, with bank-held steady
+weights but total-quantity deviations:
+\begin{equation}
+N_n^H n^H_{n,t}=\frac{\omega}{\gamma}
+\left[K_b(q_{t-1}+k_{t-1})+Q^bB_b(q^b_{t-1}+b_{t-1})\right].
+\label{eq:reader-branch-entrant-historical-hybrid}
+\end{equation}
+This hybrid is neither the C.77 derivative nor the full-total derivative.
+The equations compare absolute first-order wealth changes; their steady levels
+must not be silently equated. A different transfer base also requires a
+specified financing counterpart and its own steady-state accounting.
+
+Market clearing decomposes total assets into bank, household, and
+central-bank holdings. Subtracting
+\eqref{eq:reader-branch-entrant-bank-assets} from
+\eqref{eq:reader-branch-entrant-total-assets} gives
+\begin{align}
+N_n^B n^B_{n,t}-N_n^A n^A_{n,t}
+&=\frac{\omega}{\gamma}
+\left[Kk_{t-1}-K_bk_{b,t-1}+(K-K_b)q_{t-1}\right] \nonumber\\
+&\quad+\frac{\omega Q^b}{\gamma}
+\left[Bb_{t-1}-B_bb_{b,t-1}+(B-B_b)q^b_{t-1}\right].
+\label{eq:reader-branch-entrant-difference}
+\end{align}
+The total-asset comparator capitalizes entrants with portfolios held outside
+banks, although the entrants do not inherit those portfolios. At fixed prices
+and quantities, transferring an asset from a bank to the central bank leaves
+total assets unchanged and reduces bank-held assets. If households rather than
+banks sell, the bank-held base does not fall on impact. Thus the comparator and
+source C.77 respond differently to a bank-to-central-bank ownership transfer;
+they are different capitalization laws.
+
+The ownership difference is visible in normalized units.  Suppose bank-held
+capital and bond values sum to $100$, households hold another $50$, and the
+central bank holds $20$.  If $\omega/\gamma=0.1$, source C.77 gives entrant
+net worth of $10$.  The total-asset comparator instead gives $17$ because it
+also capitalizes entrants with the $70$ held outside banks.  That extra $7$ is
+not a better estimate of the same object.  It comes from a different asset
+base.  Now let the central bank buy $20$ from banks at fixed prices.  The
+bank-held base falls from $100$ to $80$, while total assets remain $170$.
+Entrant net worth therefore falls from $10$ to $8$ under C.77 and remains $17$
+under the comparator.  Prices and aggregate quantities may subsequently move,
+but this ownership-transfer contrast arises before the new bank chooses a
+portfolio.
+
+This holder swap is an implementation test, not a test of what C.77 says.
+Source C.77 makes the entrant transfer proportional to assets held by banks.
+Move an asset from a bank to the central bank while holding its price fixed.
+If entrant net worth falls by $\omega/\gamma$ times the transferred value,
+the code implements C.77.  If entrant net worth remains unchanged, the code could implement either the
+full-total comparator or the historical hybrid. Their coefficients must be
+inspected to distinguish those two laws.  This test fixes which existing
+assets seed future bank capacity, but it says nothing about how a current
+investment-efficiency disturbance changes the productive capital stock carried
+by those banks.  That propagation coefficient is the next independent branch.
+
+\section{Branch Three: How Strongly Does The Investment Shock Build Capital?}
+% BGS-VISUAL-P052 (D058)
+\BGSVisualPlacement{P052}
+
+With the bank's inherited funds now separated from the economy-wide asset
+stock, the next question concerns the capital claim itself: how much installed
+capital does a given written investment disturbance create?  Official C.59 and
+the supplied YAML agree on the coefficient multiplying the investment-specific
+disturbance $v_{i,t}$.  Let $k_t$ and $i_t$ denote
+local deviations of installed capital and investment, $\delta$ the
+depreciation rate, $\gamma$ the gross balanced-growth factor, and
+$S''$ the steady-state curvature of the investment adjustment-cost function.
+Define the stationary discount composite
+$b_i\equiv\beta\gamma^{1-\sigma_c}$, which equals
+$\texttt{betabar}\,\gamma$ in the YAML.  A larger $S''$ makes a change in
+the investment rate more costly.  The units of $v_{i,t}$ are decisive: the
+symbol may denote the primitive investment-efficiency disturbance before the
+investment first-order condition is transformed or a disturbance already
+expressed in capital-law units.  Using $b_i$ for the composite printed as
+$\bar\beta$ in C.58--C.59, the source/YAML law is
+\begin{align}
+k^A_t={}&\frac{1-\delta}{\gamma}k_{t-1}
++\left(1-\frac{1-\delta}{\gamma}\right)i_t
+\nonumber\\
+&+\left(1-\frac{1-\delta}{\gamma}\right)
+(1+b_i)\gamma^2S''v_{i,t},
+\label{eq:reader-branch-investment-bgs}
+\end{align}
+whereas the retained Smets--Wouters-style comparator omits the factor
+$(1+b_i)$:
+\begin{align}
+k^B_t={}&\frac{1-\delta}{\gamma}k_{t-1}
++\left(1-\frac{1-\delta}{\gamma}\right)i_t
+\nonumber\\
+&+\left(1-\frac{1-\delta}{\gamma}\right)
+\gamma^2S''v_{i,t}.
+\label{eq:reader-branch-investment-sw}
+\end{align}
+For the same written innovation, subtraction gives
+\begin{equation}
+k^A_t-k^B_t
+=\left(1-\frac{1-\delta}{\gamma}\right)
+b_i\gamma^2S''v_{i,t}.
+\label{eq:reader-branch-investment-difference}
+\end{equation}
+The timing of capital accumulation is unchanged; the disturbance scale is not.
+The difference changes productive capital, rental rates, the capital payoff,
+Tobin's $q$, and the bank's capital shadow value.  The BGS target is the
+coefficient printed in C.59 and implemented algebraically in the YAML.  The
+coefficient without $(1+b_i)$ remains a different comparator, not a coequal
+source-supported BGS law.
+
+The physical consequence can be seen without solving the full model.  Take
+$b_i=0.99$, $\gamma=1$, $\delta=0.025$, $S''=1$, and an illustrative
+innovation $v_{i,t}=0.10$.  The capital-law loading outside the disturbance
+scale is $1-(1-\delta)/\gamma=0.025$.  Source C.59 therefore contributes
+$0.025(1+0.99)(0.10)=0.004975$ to installed capital, while the retained
+comparator contributes $0.0025$.  Their difference is $0.002475$.  This is a
+unit check, not a calibration: the factor changes a productive stock and then
+propagates to the capital payoff and bank valuation.
+
+The unit map is $\widehat v^{lev}_{i,t}=(1+b_i)\gamma^2S''v_{i,t}$.
+After division, the investment FOC has coefficient $+1$ on $v_{i,t}$; the
+capital law retains $(1+b_i)\gamma^2S''$. Both rows must be transformed
+together. The same written innovation with different loadings is a conditional
+coefficient comparison; matching shock variances may change its empirical
+interpretation.
+
+The remaining unit question concerns $v_{i,t}$ itself.  If it denotes the
+primitive installation-efficiency innovation, the transformation associated
+with the divided investment equation must enter the capital law exactly once.
+If $v_{i,t}$ already denotes the transformed disturbance, applying that
+conversion again double-scales the shock.  Official C.59 and the supplied YAML
+select the coefficient for the BGS target.  A generated-data check with a known
+one-unit innovation can show which coefficient an implementation applies; it
+cannot determine source intent or make the no-factor comparator another
+source-supported BGS law.  Fixing the capital-law loading determines one risky
+payoff received by the bank.  A portfolio comparison still requires the payoff
+on the other long asset, the government bond, to use one coherent coupon,
+continuation-price, and acquisition-price convention.
+
+\section{Boundary Four: What Does The Long Bond Pay?}
+% BGS-VISUAL-P053 (D059)
+\BGSVisualPlacement{P053}
+
+The second payoff can now be defined beside the capital claim.  Source C.47
+defines the long-bond payoff.  A bond bought at
+$Q^b_{t-1}$ pays the fixed coupon $\xi$ and leaves the continuation claim
+$\kappa_bQ^b_t$:
+\begin{equation}
+R^b_t=\frac{\xi+\kappa_bQ^b_t}{Q^b_{t-1}}.
+\label{eq:reader-branch-bond-level}
+\end{equation}
+Here $\xi$ is not the time-varying capital-quality shock $\xi_t$ used in the
+earlier capital-return equation, and $\kappa_b$ is the long bond's
+continuation or maturity-decay coefficient.  Write
+$R^b_t=R^b(1+r^b_t)$ and $Q^b_t=Q^b(1+q^b_t)$.  Multiplying C.47 by the lagged
+acquisition price gives
+\[
+R^bQ^b(1+r^b_t)(1+q^b_{t-1})
+=\xi+\kappa_bQ^b(1+q^b_t).
+\]
+The steady-state terms obey $R^bQ^b=\xi+\kappa_bQ^b$.  Subtract them,
+discard products of two deviations, and divide by $Q^b$:
+\begin{equation}
+R^b(r^b_t+q^b_{t-1})=\kappa_bq^b_t.
+\label{eq:reader-branch-bond-linear}
+\end{equation}
+The lagged acquisition price enters through the denominator, while the current
+continuation price enters positively through the numerator.  The steady-state
+price $Q^b$ cancels because $q^b_t$ is a proportional price deviation; retaining
+$Q^b$ on the right would mix a level change with a proportional change.
+Printed C.79 instead places a minus sign before $R^b(r^b_t+q^b_{t-1})$ and uses
+$\kappa_\tau$, the tax-feedback coefficient from C.46 and C.78.  Both are
+wrong relative to the C.47 payoff.  The supplied YAML uses the positive form
+and its bond-maturity parameter $\texttt{mat}$, which is algebraically
+consistent with $\kappa_b$.
+
+The C.47 return also enters bank valuation and measurement.  Holding other
+terms fixed, a return difference $\Delta r^b_t$ changes the bond shadow value
+and the measured capital-minus-bond spread:
+\begin{align}
+\nu_b\Delta\widehat\nu_{b,t}
+&=\beta\Omega R^bE_t\Delta r^b_{t+1},\\
+\Delta spr^{KB}_t&=-\Delta E_tr^b_{t+1}.
+\label{eq:reader-branch-bond-receivers}
+\end{align}
+A positive bond-return movement raises the bond shadow value and lowers the
+capital-minus-bond spread.  The fiscal return, bank shadow value, and measured
+spread must therefore use the same payoff convention.
+
+For a numerical sign check, normalize $Q^b_{t-1}=1$, set $\xi=0.04$,
+$\kappa_b=0.96$, and let $Q^b_t$ rise from $1$ to $1.01$.  The gross payoff
+rises from $1.0000$ to $1.0096$; it does not fall.  A linear row that assigns a
+negative effect to the current continuation price is therefore wrong relative
+to this level payoff.  The discriminating test is to perturb $Q^b_t$ in the
+level equation and verify that the fiscal, bank-shadow, and measured-spread
+downstream equations all inherit the same return movement.  Once both risky
+payoffs are dated consistently, the remaining balance-sheet question is how a
+policy instrument other than an asset purchase enters bank capacity.  Emergency
+liquidity exposes that question because its normal stock is zero and therefore
+cannot use the log-deviation convention of the positive asset stocks.
+
+\section{Boundary Five: A Zero Stock Cannot Be Logged}
+% BGS-VISUAL-P054 (D060)
+\BGSVisualPlacement{P054}
+
+The long-bond branch fixed a payoff measured relative to a positive acquisition
+price.  Liquidity requires a different local coordinate.  Source C.71 makes an
+explicit exception to the appendix's general log-deviation convention:
+emergency liquidity has a zero steady-state level, so $L^q_t$ is an absolute
+deviation:
+\begin{equation}
+L^q_t-L^q=L^q_t\qquad\hbox{when }L^q=0.
+\label{eq:reader-branch-liquidity-level}
+\end{equation}
+A log deviation from $L^q=0$ is undefined.  The observed policy series instead
+reports liquidity relative to nominal GDP:
+\begin{equation}
+\widetilde L^{share}_t=\frac{L^{q,N}_t}{P_tY_t}=\frac{L^q_t}{Y_t},
+\qquad L^q_t\approx Y\widetilde L^{share}_t
+\quad\hbox{to first order}.
+\label{eq:reader-branch-liquidity-measurement}
+\end{equation}
+Here $L^{q,N}_t=P_tL^q_t$: the numerator of the nominal-GDP share is
+nominal, while unadorned $L^q_t$ in the bank equations is real. All quantities
+are stationary. Around zero liquidity, movements in the positive denominator
+multiply a first-order liquidity change and vanish to first order. A local
+additive stationary process is used; a literal log AR(1) is undefined at zero.  They are not competing economic branches.
+
+A percentage-point observation adds another conversion:
+$\widetilde L^{pp}_t=100\widetilde L^{share}_t$.  Suppose an implementation
+inserts the observed share directly into the level bank constraint.  Its unit
+residual is
+\begin{equation}
+\Delta L_t=L^{q,cand}_t-Y\widetilde L^{share}_t.
+\label{eq:reader-branch-liquidity-residual}
+\end{equation}
+The residual compares quantities in level units; using the share or
+percentage-point value without conversion is dimensionally wrong.
+
+At steady state, $\nu_L$ is the continuation value of one more level unit of
+liquidity, and $\lambda_L$ is the amount by which that unit directly relaxes
+the bank's incentive constraint.  The current capacity error is therefore
+\begin{equation}
+\Delta\mathcal C^L_t=(\nu_L+\lambda_L)\Delta L_t.
+\end{equation}
+For retained earnings, $R$ is the gross safe funding return replaced by
+liquidity and $R^L$ is the gross repayment rate on central-bank liquidity, so
+$R-R^L$ is the surviving bank's funding-cost saving.  Source C.76 and the
+supplied YAML place the entire lagged return bracket under $\theta/\gamma$: the
+survival probability multiplies it, while the gross trend factor converts the
+lagged level into stationary date-$t$ units by division.  Hence
+\begin{equation}
+\Delta\mathcal N^L_t=\frac{\theta}{\gamma}(R-R^L)\Delta L_{t-1}.
+\label{eq:reader-branch-liquidity-receivers}
+\end{equation}
+Inserting a GDP share into the level equations is a units failure, not another
+valid candidate.  It changes current bank capacity and next-period net worth.
+The previously stated $\gamma\theta$ coefficient is itself wrong relative to
+C.76 and the YAML; the source coefficient is $\theta/\gamma$.
+
+Active liquidity has a deeper coupling, but the printed source and the supplied YAML do not encode the same steady-state fixed point.  In source C.38, holding steady-state objects fixed gives
+\begin{equation}
+\nu_L^{src}
+=\beta\Omega(R-R^L)
++\beta\theta M\rho_{cbl}
+\left[(1+\mu)\nu_L^{src}+\mu\lambda_L\right].
+\label{eq:reader-branch-liquidity-fixed-point}
+\end{equation}
+Here $\beta$ is the source discount factor, $M=\Lambda_{t+1}/\Lambda_t$
+is its steady marginal-value ratio, $\theta$ is banker survival, $\rho_{cbl}$ is liquidity persistence, $\mu$ is the steady-state incentive multiplier, and $\Omega(R-R^L)$ is the contemporaneous funding-spread payoff.  Solving gives
+\begin{equation}
+\nu_L^{src}
+=\frac{\beta\Omega(R-R^L)+\beta\theta M\rho_{cbl}\mu\lambda_L}
+{1-\beta\theta M\rho_{cbl}(1+\mu)}.
+\label{eq:reader-branch-liquidity-shadow}
+\end{equation}
+The supplied YAML instead defines $d_b=\beta\gamma^{-\sigma_c}$ and implements
+\begin{equation}
+\nu_L^{yaml}
+=\frac{d_b\theta M\rho_{cbl}(\mu\lambda_L+\Omega R)}
+{1-d_b\theta M\rho_{cbl}(1+\mu)}.
+\label{eq:reader-branch-liquidity-shadow-yaml}
+\end{equation}
+The YAML places $\Omega R$ inside the survival-persistence term, omits $R^L$, and uses the stationary discount normalization.  These formulas are not algebraically equal without an unstated mapping or restriction.  The difference is visible when $\rho_{cbl}=0$: source C.38 leaves $\nu_L^{src}=\beta\Omega(R-R^L)$, while the YAML gives $\nu_L^{yaml}=0$.  For each formula, a nonzero denominator permits division and a continuation coefficient below one gives the usual bounded forward value.  Measurement-error covariance does not determine either economic stability condition.
+
+The unit error is visible in ordinary numbers.  If real quarterly output is
+$Y=500$ with the reference price normalized to $P=1$ and the observed liquidity share is
+$\widetilde L^{share}_t=0.02$ (equivalently
+$\widetilde L^{pp}_t=2$), the bank-
+balance-sheet object is $L^q_t\simeq500(0.02)=10$, not $0.02$.  Inserting the
+share directly creates a level residual of $-9.98$ before any behavioral
+equation is solved.  The discriminating test is therefore dimensional: convert
+the observed share back to the balance-sheet level, perturb it by one currency
+unit, and verify that capacity, retained earnings, and measurement move in
+their declared units.  That conversion places the policy quantity on the bank's
+current balance sheet.  It still cannot move investment into current production:
+the final branch must preserve the clock between current installation, inherited
+productive services, and the return received by the asset holder.
+
+\section{Keep the capital return on its proper clock}
+% BGS-VISUAL-RECALL-D061
+\typeout{BGS-VISUAL-RECALL-RENDER:D061}
+\BGSVisualRecall{P005}{The capital clock gives the first restriction:}{current investment cannot alter current inherited services.}
+
+The unit repair tells us how much liquidity reaches current bank capacity; it
+does not alter when installed capital can produce.  One installed unit bought
+at the end of $t-1$ yields the date-$t$ payoff in source C.8:
+\begin{equation}
+R^k_tQ_{t-1}=A_t+(1-\delta)Q_t,\qquad
+A_t=MC_t[U_tJ_t-\Psi(U_t)],\quad
+J_t=\frac{\alpha F_t}{K^s_t}.
+\label{eq:reader-branch-capital-level}
+\end{equation}
+Gross production is $F_t=Y_{m,t}+\gamma^t\Phi$, effective services are
+$K^s_t=U_tK^p_{t-1}$, and $J_t$ is output per extra service unit.
+One inherited installed unit earns $U_tJ_t$ before utilization costs.
+Under the source cost convention $MC_t\Psi(U_t)K^p_{t-1}$, the utilization
+FOC is $J=\Psi'(U)$. At $U=Q=1$ and $\Psi(1)=0$,
+\[
+dA=A(mc+j)+(MCJ-MC\Psi'(1))u=A(mc+j),\quad
+j=f-k^s,\quad A=R^k-(1-\delta).
+\]
+Thus the corrected local payoff equation is
+\begin{equation}
+R^kr^k_t=A(mc_t+f_t-k^s_t)+(1-\delta)q_t-R^kq_{t-1}.
+\label{eq:reader-branch-capital-linear}
+\end{equation}
+If $y_m$ denotes net-output deviations, then $f=(Y_m/F)y_m$; the fixed
+cost prevents replacing $f$ by $y_m$ without that scale. These derivations
+explain the direct utilization cancellation and rental coefficient. The
+historical compact source/code row requires its own notation map and has not
+been rerun with this reconstructed equation.
+
+The lagged acquisition price and current effective capital services $k^s_t$ have different jobs.  Reading $k^s_t$ as newly installed physical capital shifts production and payoff timing.  This is not another interpretation to be estimated.  A candidate that assigns the purchase price or productive service to the wrong date is wrong relative to the inherited-capital target.
+
+The timing test is a one-period intervention.  Raise current investment while
+holding inherited $k^p_{t-1}$, current utilization, labor and technology
+fixed. This isolates the physical timing channel; a general-equilibrium
+investment movement may change labor and therefore current marginal product.  Current effective
+services $k^s_t$ and the current marginal product must not jump merely because
+end-of-period capital $k^p_t$ will be higher.  In the following period the new
+stock may enter services.  Any implementation that moves current production in
+the first step is using the wrong capital clock.
+
+\section{The Candidate Family Is Small}
+% BGS-VISUAL-P055 (D062)
+\BGSVisualPlacement{P055}
+
+The evidence does not define three independent binary axes.  It instead records the following source, derivation, code, and comparator relations:
+\[
+\begin{array}{ll}
+\text{bank discounting:}&\text{conditional Euler versus literal C.75},\\
+\text{entrant capital:}&\text{bank-held source law, YAML hybrid, full-total comparator},\\
+\text{investment shock:}&\text{C.59/YAML loading versus no-factor comparator},\\
+\text{liquidity value:}&\text{source C.38 versus the supplied YAML fixed point}.
+\end{array}
+\]
+
+The following tempting construction is rejected:
+\[
+\begin{array}{c}
+\{\hbox{standard or printed bank discount term}\}\\
+\times\{\hbox{bank-held or total entrant base}\}\\
+\times\{\hbox{BGS or SW investment-shock scale}\}.
+\end{array}
+\]
+
+There is therefore no justified cross-product of eight coherent candidates.  The printed source and supplied YAML are two primary evidence anchors, but neither can be promoted unchanged.  The source contains rows that conflict with its level relations, while the YAML differs from printed C.38 and combines bank-held entrant weights with aggregate asset deviations.  A source-led reconstruction must apply each source-supported correction consistently; a YAML-led reconstruction must preserve the code equations while labeling every departure from the printed paper.  The total-asset entrant law and no-factor investment law remain controlled comparators, not coequal source readings.  Before either reconstruction becomes an executable candidate, it must use the C.47-consistent bond return, correct liquidity units, the C.8 utilization-cost payoff and capital clock, and a complete post-C.96 closure.
+
+Computation can compare explicitly completed systems only after their mathematical objects are fixed.  If two such systems produce different likelihoods, the difference is interpretable only when all unrelated equations, data, priors, observations, and solution settings are held constant.  Likelihood can then describe the numerical consequence of the declared specification difference.  It cannot determine source intent, certify cross-equation coherence, or rescue a system that violates a required unit, timing relation, or level equation.  The experiment begins after each complete equation set is named and checked.
+
+\fi
+
+\ifdefined\bgsrendercandidateexperiments
+
+\chapter{Three Experiments, Three Different Answers}
+% BGS-VISUAL-P056 (D063)
+\BGSVisualPlacement{P056}
+
+The three experiments below concern historical executable systems and stored
+author output. They predate the mathematical repairs in the preceding chapters;
+none evaluates the newly corrected source reconstruction. Posterior exploration
+is a fourth evidence class, treated in the later posterior-evidence chapter,
+not a fourth experiment reported in this chapter.
+
+\input{release_2026_10_21/source/sme_scene_experiments}
+
+\begin{enumerate}
+\item Do pydsge and Dynare score the same fully declared restricted system, data, parameter point, and supplied regime path?
+\item Do the public author-output objects reproduce the three headline
+counterfactual numbers?
+\item Do dispersed chains explore the same declared posterior distribution and mechanism-relevant functions?
+\item Do the official lower-bound masks satisfy the exact regime inequalities of the structural model?
+\end{enumerate}
+
+The observed outcomes are, respectively, `within the declared tolerance at one
+matched point,' `yes,' `a live ridge remains rather than established posterior
+convergence,' and `not under the current exact checks.'  Read them by target:
+likelihood parity tests translation of the declared candidate; replay tests the
+public object's headline; posterior geometry tests identification within that
+candidate; and the regime test tests whether the path is an equilibrium path.
+The results remain separate because a positive replay cannot validate a
+candidate it never independently tested.
+
+\section{Experiment One: Same Candidate, Two Likelihoods}
+% BGS-VISUAL-P057 (D064)
+\BGSVisualPlacement{P057}
+
+For a fixed declared system $\mathcal M$, parameter vector $\vartheta$, data $y_{1:T}$, and supplied regime path, the log posterior kernel is
+\begin{equation}
+\mathcal K(\vartheta)
+=\log p(y_{1:T}\mid\vartheta,\mathcal M,s_{1:T})
++\log p(\vartheta\mid\mathcal M)
+=\ell(\vartheta)+\pi(\vartheta).
+\label{eq:reader-evidence-kernel}
+\end{equation}
+The likelihood $\ell$ scores the observed data under the declared transition and measurement equations, regime path, parameter transformations, and likelihood convention.  Here $s_{1:T}$ denotes the supplied regime path. The prior term $\pi$ adds
+the declared log prior density and its normalization.  Two posterior kernels can therefore differ even when their state-space likelihood values nearly agree at one parameter point.
+
+The historical comparison is D139A's \texttt{d139a\_m} raw-mode row,
+reconciled by D275. It uses the package-local
+\path{bgs_rnk_exo_l68a_d139a_b16_copy.yaml} and \path{d139a_m.mod},
+with \path{BGS_est_data_d139a_b16.csv}, 186 loaded observations, 11 observables
+and the common 45-parameter mode vector. These are restricted B16 files,
+not the unmodified public YAML or the newly corrected chapter equations.
+Its entrant row uses bank-held quantities, its banker SDF uses the negative
+lagged deposit term, and its stationary liquidity helper is the historical
+YAML formula with $\lambda_L$ fixed at $0.149$. This fixed coefficient is not
+an inactive-liquidity claim. The durable mapping, model hashes and component
+tables are identified in the release's \path{reviews/central_historical_evidence_identity.md}.
+
+At that historical matched point, let subscripts $P$ and $D$ denote pydsge and Dynare.  Their decompositions are
+\begin{align*}
+\mathcal K_P&=-992.0206707582074,&
+\ell_P&=-952.7910998947327,&
+\pi_P&=-39.22957086347467,\\
+\mathcal K_D&=-993.8438,&
+\ell_D&=-952.8445861069526,&
+\pi_D&=-40.9992138930474.
+\end{align*}
+Subtracting gives
+\begin{equation}
+\mathcal K_P-\mathcal K_D=1.8231292,
+\quad
+\ell_P-\ell_D=0.0534862,
+\quad
+\pi_P-\pi_D=1.7696430.
+\label{eq:reader-evidence-kernel-difference}
+\end{equation}
+Thus nearly all of the reported kernel difference is the prior component, while the likelihood residual is about $0.0535$ log units at this point.  The retained script classifies $|\Delta\ell|<1$ log unit, together with
+$|\Delta\mathcal K|<5$, as near its earlier bridge scale. The reported point
+passes that historical engineering screen; these thresholds do not establish
+mathematical equality.  It does not establish equality of the likelihood functions away from this point.
+
+What has been learned?  At this historical matched point, the likelihood residual passes the retained
+script's one-log-unit screen once the prior components are separated.  This narrows the local implementation discrepancy for the declared restricted system.  What has not been learned?  One point does not prove likelihood-function equality, posterior convergence, active-liquidity closure, source fidelity, or correctness of every BGS row.  The next discriminating comparison evaluates a declared parameter region while holding fixed the complete equation system, data, regime path, parameter transformations, and objective convention.
+
+\section{Experiment Two: Replay The Public Counterfactual}
+% BGS-VISUAL-P058 (D065)
+\BGSVisualPlacement{P058}
+
+D140's preserved public-output calculation loads
+\path{bgs_final0_meta.npz} and \path{bgs_final0_res.npz}, then follows the
+captured author \path{counterfactuals.py} ordering. It uses the stored author
+model, parameter draws, initial states, shocks and masks, not the D139A B16
+bridge or the corrected manuscript equations. The identity record cited above
+preserves the exact retained result and source-code paths.
+
+BGS's headline result compares the baseline author-output path $x^0_{d,t}$ with the all-LSAP-removal path $x^4_{d,t}$ for stored draw $d$ and date $t$.  Let $D=2000$ and let $\mathcal W$ contain the quarterly dates from 2004Q4 through 2019Q4.  D140 first constructs an across-draw mean difference at every date:
+\begin{equation}
+\overline{\Delta x}_t
+=\frac{s_x}{D}\sum_{d=1}^{D}(x^0_{d,t}-x^4_{d,t}),
+\qquad t\in\mathcal W,
+\label{eq:reader-evidence-author-window}
+\end{equation}
+where $s_x=4$ for quarterly inflation and $s_x=1$ for investment and consumption.  It then reports the relevant extremum of this date series:
+\begin{equation}
+H_x=
+\begin{cases}
+\min_{t\in\mathcal W}\overline{\Delta x}_t, & x\in\{\mathrm{Infl},c\},\\
+\max_{t\in\mathcal W}\overline{\Delta x}_t, & x=i.
+\end{cases}
+\label{eq:reader-evidence-author-headline}
+\end{equation}
+The retained window bounds the search over dates. The order is an across-draw
+mean at each date followed by the outcome-specific extremum over dates.
+
+Applying this construction to all 2,000 stored draws gives the inflation minimum at 2014Q1, the investment maximum at 2014Q3, and the consumption minimum at 2014Q1:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Outcome & Replayed effect & Published description\\
+\midrule
+Annual inflation & $-0.8965292$ percentage point & about $-0.9$\\
+Investment & $+7.9447026$ percent & nearly $+8$\\
+Consumption & $-1.1551950$ percent & about $-1.2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The public author-output replay reproduces the three published headline magnitudes after rounding.  It is therefore wrong to call those stored author-path numbers arithmetically unreproducible.
+
+This replay starts from the authors' draws, states, shocks, masks, and
+counterfactual construction.  It does not independently rederive the model,
+estimate the posterior, or prove that the imposed regime masks form an exact
+lower-bound equilibrium.  That boundary is relevant because it separates an
+arithmetic continuity result, which passes, from the structural validation
+question asked next.
+
+\section{Experiment Three: Do The Regime Labels Fit The Path?}
+% BGS-VISUAL-P059 (D066)
+\BGSVisualPlacement{P059}
+
+Let $i_t^\star$ be the notional rate and $\bar i$ the lower bound.  A binding
+date must satisfy
+\begin{equation}
+i_t=\bar i,\qquad i_t^\star\leq\bar i,
+\label{eq:reader-evidence-obc-bind}
+\end{equation}
+whereas a slack date must satisfy
+\begin{equation}
+i_t=i_t^\star,\qquad i_t^\star>\bar i.
+\label{eq:reader-evidence-obc-slack}
+\end{equation}
+A finite simulated array is not enough.  If its notional rate violates the
+inequality attached to its regime label, it is not a solution of the claimed
+piecewise system.
+
+The following are historical B16 mask diagnostics: D155/D157 compare forced
+paths and horizons; D160/D162--D165 classify and export event margins; D167
+checks event-vector timing against the engine. They are distinct from D140's
+2,000-draw author-output replay. Their result paths are preserved in the
+historical identity record, and no regime search has been rerun for the
+corrected reconstruction.
+
+In those diagnostics, the official cumulative masks return pydsge OBC flag $1$: the exact search found no accepted $(l,k)$ pair, so the engine produced a finite fallback approximation.  In the installed engine, flag $2$ means that the fallback search reached $k_{max}$ without finding the required return crossing.  The observed flag $1$ is not a crash or flag-$2$ horizon exhaustion, but it is also not exact regime acceptance.
+
+Nearby forced paths remain finite, yet they are not numerically equivalent.
+The largest all-state difference is $645.7162$ and the largest plotted-variable
+difference is about $102.26$, for investment.  A wider search reaching
+$(l,k)=(6,64)$ still leaves sixteen official masked rows flagged, and the
+largest plotted difference remains $99.4681$.  These are not rounding errors.
+
+The event-level check is more direct.  Among 145 recorded flagged snapshots, 74 are dominated by pydsge's family-4 condition.  For candidate pair $(l,k)$ and exported event vector $q_t$, define the implemented family-4 margin
+\begin{equation}
+m_4(l,k,q_t)=b_4(l,k)q_t+b^0_4(l,k)-\bar i.
+\label{eq:reader-evidence-binding-margin}
+\end{equation}
+The engine constructs this margin at the proposed spell's exit boundary $s=l+k$ and accepts a candidate only if $m_4\geq0$, together with the other active selector inequalities.  This family-4 exit margin is not the same object as the contemporaneous binding inequality $i_t^\star-\bar i\leq0$.  An independent scan of the 74 exported event vectors finds
+\begin{equation}
+m_4(l^\ast,k^\ast,q_t)<0
+\quad\hbox{and no accepted $(l,k)$ pair in the searched grid for any event}.
+\label{eq:reader-evidence-zero-exact-events}
+\end{equation}
+Replaying the same vectors through pydsge reproduces all 74 runtime $(l,k,\text{flag})$ tuples and family-4 margins.  For these events, the failure is therefore not explained by a shifted event vector or a missed return from the compiled selector loop.  The scan does not establish nonexistence outside the exported timing convention, horizons, or candidate grid.
+
+Three stored diagnostic entries differ when $l=0$, but they belong to family 1, whose condition is inactive there under the selector.  They do not change any active margin, the family-4 sign, or the finding of zero accepted pairs within the scanned grid for the 74 exported events.  The scientific conclusion is narrow: the official masks reproduce the author-output approximation, but current evidence does not validate them as an exact structural lower-bound path under the tested pydsge timing and search contract.  It does not prove that every possible exact lower-bound path is absent.
+
+\section{Why OccBin Does Not Erase The Difference}
+
+The author method and OccBin share a core idea: propose a regime path, solve
+the associated linear system, and test its inequalities.  The local Dynare
+OccBin adapter shows that a diagnostic model can bind and relax coherently
+under a large policy shock.  It is valuable interface evidence.
+
+The adapter does not generate an accepted full-BGS comparator for the official masks.  The additional QE, capital-divertibility, bond-purchase, and liquidity shocks exercised there do not themselves bind the lower bound on those diagnostic paths.  The result shows that the diagnostic OccBin model can switch regimes under its stated equations; it does not show that the official BGS policy masks are the exact regime sequence of a complete BGS reconstruction.
+
+The author-output replay and OccBin interface check are both useful, but neither establishes same-object structural equivalence.  That stronger result still requires one complete BGS equation system, aligned state and shock units, a matched regime-timing convention, and an accepted exact path.
+
+\pagebreak[4]
+\section{Active Liquidity Remains A Model Question}
+% BGS-VISUAL-P060 (D067)
+\BGSVisualPlacement{P060}
+
+Liquidity appears in the bank balance sheet, incentive constraint, retained-
+earnings law, state process, observed balance sheet, and shadow-value equation.
+All six uses must share units, timing, and an economic interpretation.  Because
+the steady-state stock is zero, the observed transformation and the bank level
+cannot be collapsed into one logged variable.
+
+A generic covariance repair illustrates the distinction.  Suppose a symmetric covariance has eigendecomposition $\Sigma=UDU'$, where $D=\operatorname{diag}(d_1,\ldots,d_n)$.  Flooring each eigenvalue at $\epsilon>0$ gives
+\begin{equation}
+D_\epsilon=\operatorname{diag}(\max\{d_1,\epsilon\},\ldots,\max\{d_n,\epsilon\}),
+\qquad \Sigma_\epsilon=UD_\epsilon U'.
+\label{eq:reader-evidence-covariance-repair}
+\end{equation}
+This operation may let a numerical factorization continue. When any eigenvalue
+is floored, it changes the covariance determinant and inverse and therefore
+generally changes the evaluated Gaussian likelihood. The floor and its
+activation must be reported with that objective. It answers a linear-algebra question; it does not identify $\lambda_L$, reconcile source C.38 with the supplied YAML, derive $\nu_L$, or prove that an active-liquidity posterior represents one coherent intervention.  Calculations that hold liquidity at a declared boundary can still study asset-purchase mechanisms within that restricted system.  An interior active-liquidity claim requires the coupled economic derivation and source/code reconciliation first.
+
+\section{What Part IV has established}
+
+Part IV establishes four findings: two bounded positive results and two limits on the structural reconstruction.
+
+First, BGS poses a coherent and scientifically interesting conditional mechanism.  When banks are constrained and nonbank arbitrage is incomplete, asset composition can affect required returns; the lower bound separates actual and notional rates; lower required returns can raise investment; and resource plus real-return channels can lower consumption.  The current reconstruction has not yet established the complete quantitative implementation of that mechanism.
+
+Second, the public materials bound the reconstruction problem but do not yet define a verified small candidate family.  The printed source, source-derived corrections, and supplied YAML are evidence anchors with unresolved differences in C.75 discounting, the C.77/YAML entrant equation, C.38 liquidity valuation, and other rows; the total-asset and no-factor forms are controlled comparators rather than coequal source readings.  For one fully declared restricted system at one reported parameter point, pydsge and Dynare differ by $0.0535$ log-likelihood unit after prior accounting.  That is a one-point parity diagnostic under a declared tolerance, not likelihood-function equality or selection of a leading reconstruction.
+
+Third, the released author-output construction reproduces the rounded headline extrema across the stored draws: annual inflation reaches $-0.8965292$ percentage point at 2014Q1, investment reaches $+7.9447026$ percent at 2014Q3, and consumption reaches $-1.1551950$ percent at 2014Q1.  This is author-path arithmetic reproduction, not independent structural regeneration.
+
+Fourth, the structural claim is weaker than the replay result.  The official policy masks lack exact acceptance under the tested pydsge selector, though this does not prove that every possible exact lower-bound path is absent.  Active liquidity is not reconciled between source C.38 and the YAML, and several source/code equations require explicit correction or mapping rather than arbitrary branch selection.  The public evidence therefore supports bounded author-output reproduction and a concrete reconstruction agenda, not a unique, coherent, and exactly validated full-BGS counterfactual.
+
+The surviving claims are specific: the mechanism remains scientifically worth reconstructing, the stored headline path is arithmetically reproducible, and the tested official masks are not exactly accepted.  The checked evidence does not support a unique full-BGS model or an exact structural counterfactual.
+
+Part IV has consequently earned a diagnosis, not a winner. The candidate
+branches are explicit enough for the next question: where does the public
+paper or executable witness first change the object we have followed? The
+issues chapters answer that question on the same causal chain, separating a
+source ambiguity from a runtime failure before the numerical evidence is read.
+
+\section*{Derivations and numerical evidence behind Part IV}
+\addcontentsline{toc}{section}{Derivations and numerical evidence behind Part IV}
+
+The supplementary chapters retain coefficient-level propagation, source/code
+comparisons and historical numerical evidence. Their equation labels and
+artifact references make the distinctions above traceable. Historical results
+retain their executed model identities; corrected source derivations remain
+unevaluated until a complete reconstructed system is implemented and checked.
+
+\fi

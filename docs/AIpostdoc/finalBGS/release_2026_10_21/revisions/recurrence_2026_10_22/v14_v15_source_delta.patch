@@ -1,0 +1,349 @@
+--- docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v14/source/technical_evidence_archive.tex
++++ docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v15/source/technical_evidence_archive.tex
+@@ -239,22 +239,24 @@
+ standard deviations before applying the amplitude scale. That means the
+ earlier samples were generated from a misdeclared truth vector.
+ 
+-The corrected experiment maps each shock to its intended standard-deviation
+-parameter, regenerates three finite no-flag synthetic paths, and then replays
+-the corrected truth and the bounded local-best points in both pydsge and
+-Dynare. The recovery gap is much smaller than under the misdeclared samples,
+-but it initially did not disappear. A later measurement-consistent version of
+-the same test adds independent measurement-error draws using the fixed
+-measurement covariance used by both likelihood evaluators. That reduces the
+-mean per-observation recovery gap from about \(0.08657\) to about \(0.07935\),
+-and Dynare again confirms the same selected likelihood objects.
++The first repair maps each shock to its intended standard-deviation
++parameter and regenerates three finite no-flag synthetic paths. This repairs
++the name lookup, but the evaluation still uses a full-sigma reference for
++low-amplitude data. Replaying that reference and the bounded local-best points
++in pydsge and Dynare gives smaller objective differences than before the
++name repair. Those differences still do not measure recovery from the actual
++generating vector. A later measurement-consistent version adds independent
++measurement-error draws using the fixed covariance used by both likelihood
++evaluators. The mean per-observation objective gap against the still-incorrect
++reference falls from about \(0.08657\) to about \(0.07935\), and Dynare again
++confirms the same selected likelihood objects.
+ 
+ The crucial later repair is subtler. Those low-amplitude synthetic residuals
+ were generated with standard deviations \(0.15\times\sigma_j\), while the
+ likelihood comparisons still declared the truth vector with full
+ \(\sigma_j\). After repairing the declared truth to use the same
+ \(0.15\times\sigma_j\) scale as the generated residuals, the scale-consistent
+-truth dominates the full-sigma truth by about \(9.06329\) posterior-objective
++truth dominates the full-sigma reference by about \(9.06329\) posterior-objective
+ units per observation, and neither the earlier local-best point nor the wider
+ profile endpoint beats the repaired truth on any tested sample. In plain
+ language, the low-amplitude measurement-consistent known-truth exercise is no
+@@ -1002,29 +1004,29 @@
+ BGS candidate has passed a known-truth recovery test. A recovery test would
+ ask whether the estimation procedure, prior, proposal geometry, posterior
+ sampler, and diagnostics recover the known parameter vector or known economic
+-objects from generated data. The local perturbation diagnostic used in the
+-nonzero synthetic check did not show that the known vector beats every nearby
+-perturbation. A later deterministic preflight reproduced the same true-vector
+-likelihoods exactly, so the problem is not a pydsge--Dynare likelihood
+-regression. But a bounded coordinate search on the two finite synthetic paths
+-found local posterior improvements of about \(36.97\) and \(36.00\) log units
+-relative to the generating vector. Most of that improvement came from the
+-synthetic likelihood rather than from the prior. In practical terms, the small
+-finite synthetic samples have local sample optima away from the
+-data-generating vector. That is not surprising, and it is not a contradiction
+-of the likelihood-parity result. It does mean that a publication-grade
+-known-truth recovery claim needs a real recovery protocol: longer synthetic
+-samples, multiple generated datasets, declared posterior diagnostics, and a
+-clear tolerance for what counts as recovering the known object.
+-
+-We also ran the first longer-sample version of this check. Three longer
+-synthetic samples were generated from the same B16 parameter vector without
+-transition flags: two samples with 372 observations and one sample with 744
+-observations. The true-vector pydsge likelihood evaluations were finite on
+-all three. If the D177 recovery failure had been mainly a short-sample
+-accident, the bounded local search should have moved less far away from the
+-data-generating vector in these longer samples. It did not. The average local
+-posterior improvement away from the true vector was about
++objects from generated data. The first local perturbation diagnostic instead
++compared nearby points with a declared reference whose shock scales were
++later found to be wrong. A deterministic preflight reproduced the same
++reference-point likelihoods exactly. A bounded coordinate search on the two
++finite synthetic paths then found local posterior improvements of about
++\(36.97\) and \(36.00\) log units relative to that reference. Most of the
++improvement came from the synthetic likelihood rather than from the prior.
++These are reproducible objective differences, but the comparison neither
++locates a sample optimum nor measures its distance from the generating
++parameter. Even with a correct reference, a finite-sample objective need not
++be maximized at the generating parameter. A recovery claim therefore needs
++multiple generated datasets, suitable sample lengths, declared posterior
++diagnostics, and an uncertainty criterion for recovering the known object.
++
++The first longer-sample check retained the same intended B16 parameters and
++the same unrepaired generator. Three paths had no transition flags: two
++samples with 372 observations and one sample with 744 observations.
++The pydsge likelihood evaluations at the declared reference were finite on
++all three. This check was designed to investigate whether the earlier D177
++objective differences diminished with more data. Because the generating
++scales and the declared reference still differed, it could only describe how
++the recorded differences changed with sample length. The average local
++posterior improvement over that reference was about
+ \[
+ 79.08
+ \]
+@@ -1033,17 +1035,16 @@
+ 36.48
+ \]
+ log units in the shorter D177 samples. The 744-observation sample showed the
+-largest local gain. This does not prove that the model is wrong, because a
+-bounded coordinate search is not a posterior recovery theorem. But it does
+-mean that the remaining synthetic-data unresolved issue should no longer be described
+-as a blank or merely cosmetic item. That historical interpretation is superseded by the generator audit below;
+-it does not establish a model-identification failure. For a valid recovery test, before a stronger claim, the selected candidate needs
+-either a publication-grade synthetic recovery exercise or a carefully defended
+-equivalent validation.
+-
+-The longer-sample check was also replayed through Dynare. This matters because
+-otherwise the reader could reasonably ask whether the longer-sample recovery
+-problem was just a new pydsge--Dynare mismatch. It was not. For the three
++largest local gain. These total differences motivated checking their scale
++per observation and inspecting the generator. They cannot establish a
++model-identification failure: the later generator audit invalidated their
++interpretation as recovery from a known parameter. A stronger validation
++claim requires a recovery exercise with matching generating and evaluation
++definitions, or a justified equivalent.
++
++The longer-sample check was also replayed through Dynare to ask whether the
++recorded objective differences arose from a mismatch between programs.
++The selected likelihood evaluations agreed. For the three
+ longer samples, Dynare printed finite initial objective values and the
+ separate prior-density probes succeeded. After subtracting the Dynare prior
+ from the printed objective, the implied Dynare likelihoods matched the pydsge
+@@ -1104,7 +1105,7 @@
+ before \(0.15\sigma_j\) has its intended meaning.
+ 
+ On those three \(0.15\)-scale paths, the same fixed-\(R\) pydsge--Dynare
+-likelihood comparison still passed. The pydsge likelihoods at the generating
++likelihood comparison still passed. The pydsge likelihoods at the declared reference
+ vector were finite. Dynare printed objective values and the separate
+ prior-density probes succeeded. After subtracting the Dynare prior, the
+ absolute pydsge--Dynare likelihood residuals were approximately
+@@ -1161,8 +1162,9 @@
+ recovery failure. It compared
+ the short low-amplitude samples, the longer low-amplitude samples, the
+ intermediate \(0.15\)-scale samples, and the Dynare replay of the local-best
+-points. Three facts matter. First, the gains from moving away from the
+-generating vector are dominated by the likelihood, not by the prior. Across
++points. Three features of those historical calculations matter. First, the
++gains from moving away from the then-declared reference were dominated by
++the likelihood, not by the prior. Across
+ the tested samples, the prior accounts for only about \(3.6\) percent of the
+ absolute posterior improvement on average. Second, the gap is persistent when
+ measured per observation: the longer-sample gap is about \(0.160\) log units
+@@ -1180,13 +1182,13 @@
+ differed. The profile remains part of the diagnostic trail, not evidence
+ against recovery under the intended data-generating process.
+ 
+-That bounded profile was then run. For each of the three \(0.15\)-scale
+-synthetic samples, we moved one parameter at a time from the generating value
++That bounded profile was then run. For each of the three nominal \(0.15\)-scale
++synthetic samples, one parameter was moved at a time from the declared reference
+ toward the local-best value and then beyond it. The profile covered the
+ inflation mean, the policy response to inflation, the trend term, and the
+ standard deviations of the monetary-policy, liquidity, and technology shocks.
+-The result is sharper than a vague "identification problem." In thirteen of
+-the eighteen seed-by-parameter profiles, the posterior objective was still
++The profile made the endpoint behavior visible. In thirteen of the eighteen
++seed-by-parameter profiles, the posterior objective was still
+ improving at the edge of the bounded grid. The strongest and most recurrent
+ endpoint pressure came from the three shock standard deviations and from the
+ policy response to inflation. The trend term was smaller and more mixed. The
+@@ -1227,24 +1229,24 @@
+ over one thousand log units. Those numbers are too large to treat as a
+ minor nuisance.
+ 
+-The corrected synthetic experiment then regenerated the samples with an
++The first generator repair regenerated the samples with an
+ explicit shock-to-parameter map: \code{e_i} uses \code{sig_i}, \code{e_r}
+ uses \code{sig_r}, \code{e_z} uses \code{sig_z}, and similarly for the other
+ shocks. At the same \(0.15\) amplitude, three finite no-flag paths were
+-obtained. A small local recovery search was then repeated around the corrected
+-truth vector. The result is much less alarming than the misdeclared
+-experiment, but still not a pass. For the three corrected samples, the
+-best nearby point improves the posterior objective by about \(16.22\),
++obtained. The name lookup was now correct; the evaluation reference still
++used full-sigma shock scales. A small local search around that reference
++therefore remained a comparison with the wrong declared truth. For the three
++regenerated samples, the best nearby point improves the posterior objective by about \(16.22\),
+ \(16.26\), and \(16.23\) log units, or about \(0.087\) per observation. The
+ move is small in parameter space: the local-best point raises the policy
+ response to inflation by about \(3.0\) percent and lowers the investment,
+ monetary-policy, and technology shock standard deviations by about \(3.0\)
+ percent each.
+ 
+-The final check was to ask whether this corrected recovery gap is visible only
+-inside pydsge or also inside Dynare. The corrected synthetic samples were
+-converted into Dynare data files, and Dynare evaluated both the corrected truth
+-and the corrected local-best points under the same fixed measurement
++The next check asked whether Dynare reproduced these objective differences
++after the name repair. The regenerated synthetic samples were converted
++into Dynare data files, and Dynare evaluated both the still-unscaled reference
++and the local-best points under the same fixed measurement
+ covariance. Dynare confirms the same likelihood improvements: about
+ \(15.964\), \(16.000\), and \(15.971\) log likelihood units across the three
+ samples. The worst pydsge--Dynare likelihood residual in this corrected replay
+@@ -1252,45 +1254,47 @@
+ correct, but this comparison still uses the wrong full-sigma reference vector;
+ the later scale repair supersedes its recovery interpretation.
+ 
+-A longer corrected-sample check then asked whether the gap shrinks with more
+-data. Two corrected samples with \(372\) observations and one corrected sample
++A longer-sample check after the name repair asked how the gap changes with more
++data. Two regenerated samples with \(372\) observations and one regenerated sample
+ with \(744\) observations were generated at the same \(0.15\) amplitude. The
+-bounded recovery search again found nearby improving points. The
++bounded local search again found nearby improving points relative to the
++full-sigma reference. The
+ per-observation posterior-objective gaps were about \(0.08676\), \(0.08672\),
+ and \(0.08622\), with mean \(0.08657\). That mean is \(0.992\) of the shorter
+-corrected-sample mean, so the gap scales almost exactly with sample length
++regenerated-sample mean, so the gap scales almost exactly with sample length
+ rather than collapsing. Dynare again confirms the same likelihood-improvement
+ signs, with worst same-object likelihood residual about \(3.9\times10^{-5}\)
+ log units. The later scale audit, rather than this sample-length comparison, explains
+ the apparent recovery gap. Numerical parity remains specific to the evaluated
+ inputs.
+ 
+-One more check asks whether the corrected samples were unfair because they
+-were generated as structural observables but evaluated with a likelihood that
+-contains fixed measurement error. The measurement-consistent version adds
++The next check aligned a different part of the experiment: the observation
++equation. The samples contained only structural observables, whereas the
++likelihood included fixed measurement error. The measurement-consistent version adds
+ independent measurement-error draws using the same fixed covariance used by
+-the pydsge and Dynare likelihoods. This is the appropriate contract if the
+-synthetic data are meant to be drawn from the same observation equation that
+-the likelihood evaluates. The result improves, but not enough to close the
+-unresolved issue. Across the two \(372\)-observation samples and the one
++the pydsge and Dynare likelihoods. The generated observations now include
++both the structural signal and the measurement noise assumed by the
++likelihood. The structural-shock reference still needs its
++separate scale repair. Across the two \(372\)-observation samples and the one
+ \(744\)-observation sample, the mean per-observation posterior-objective gap
+ falls from about \(0.08657\) in the structural-only longer samples to about
+ \(0.07935\). That is about \(0.917\) of the D195 gap. Dynare confirms the
+ same likelihood-improvement signs on these measurement-consistent samples,
+ with worst same-object pydsge--Dynare likelihood residual about
+-\(4.9\times10^{-5}\) log units. In other words, adding measurement error
+-makes the recovery problem a little smaller, but it does not make the
+-generating vector locally dominant.
+-
+-The next profile check showed why that conclusion was still incomplete. The
++\(4.9\times10^{-5}\) log units. Adding measurement error reduces the recorded
++objective gap against the full-sigma reference; it does not test local
++dominance of the actual generating vector.
++
++The next profile check extended the search around that same reference. The
+ same four-parameter direction that appeared in the small coordinate search
+ remained active when the profile was widened: raise \(\phi_{\pi}\) and lower
+ the three active shock standard deviations \(\sigma_i\), \(\sigma_r\), and
+ \(\sigma_z\). At the edge of the tested joint profile, the mean
+ per-observation posterior-objective gain rose to about \(0.54673\), and Dynare
+-again confirmed the selected likelihood evaluations. This would have been a
+-serious recovery problem if the declared truth vector had matched the
+-synthetic data-generating process.
++again confirmed the selected likelihood evaluations. Even with a correctly
++declared truth, such a profile would need an uncertainty-aware recovery
++criterion. Here the scale mismatch prevented that interpretation in the first
++place.
+ 
+ But the profile exposed a second validation-contract error. The synthetic
+ samples were intentionally generated at amplitude \(0.15\). In code, this
+@@ -1301,11 +1305,11 @@
+ the likelihood to recover full-amplitude shock variances from data generated
+ with low-amplitude shocks.
+ 
+-The scale-consistent repair fixes that declaration. It keeps the same
++The second repair makes the evaluation scales agree with generation. It keeps the same
+ measurement-consistent synthetic observations, but declares the structural
+ shock standard deviations at \(0.15\times\sigma_j\), matching the residuals
+ used to generate the sample. Under this corrected declaration, the
+-scale-consistent truth dominates the full-sigma truth by about \(9.06329\)
++scale-consistent truth dominates the full-sigma reference by about \(9.06329\)
+ posterior-objective units per observation. Neither the D196 local-best point
+ nor the D197 endpoint point beats the scale-consistent truth on any of the
+ three samples. Dynare confirms the same selected likelihood objects, with
+@@ -1405,7 +1409,7 @@
+ \(0.15\times\sigma_j\), but the likelihood comparisons declared the truth
+ with full \(\sigma_j\);
+ \item when the declared truth is repaired to use \(0.15\times\sigma_j\), the
+-scale-consistent truth beats the full-sigma truth by about \(9.06329\)
++scale-consistent truth beats the full-sigma reference by about \(9.06329\)
+ posterior-objective units per observation, and neither the D196 local-best
+ point nor the D197 endpoint point beats it on any of the three tested samples;
+ \item a generated-data posterior route now runs beyond mechanics: after the
+@@ -1444,7 +1448,7 @@
+ The reader-facing synthetic interpretation is now explicit. On the tested
+ paths, pydsge and Dynare evaluate the same synthetic likelihood objects to
+ numerical tolerance. D198 repaired the low-amplitude shock-scale contract,
+-and the scale-consistent truth beats both the previous full-sigma truth and
++and the scale-consistent truth beats both the previous full-sigma reference and
+ the prior recovery points on the three tested samples. This does not establish
+ publication-grade known-truth recovery for the selected BGS candidate. The
+ accepted synthetic paths are
+@@ -1745,7 +1749,7 @@
+ Applying the historical screen to the corrected evidence gives a limited
+ engineering result. On the three corrected \(0.15\)-scale samples, the
+ scale-consistent truth beats the previously declared recovery points on every
+-sample; the minimum advantage over the full-sigma truth is about \(8.9855\)
++sample; the minimum advantage over the full-sigma reference is about \(8.9855\)
+ posterior-objective units per observation. The selected pydsge--Dynare
+ likelihood comparisons also stay inside the \(10^{-3}\) tolerance, with worst
+ residual about \(1.0856\times10^{-4}\). Therefore the limited B16 bridge now
+@@ -2452,21 +2456,22 @@
+ estimated-parameter list instead of mapping them to \code{sig_i}, so the
+ accepted samples were generated with fallback unit shock sigmas before the
+ amplitude scale. Those samples are useful for debugging the generator, but
+-they are not clean known-truth evidence. After correcting the shock-to-sigma
+-map and regenerating the samples, the recovery gap becomes much smaller but
+-does not vanish: a bounded local-best point improves the likelihood by about
+-sixteen log units on each of three corrected samples. Dynare confirms the same
+-corrected-sample likelihood improvements, with worst fixed-\(R\)
++they are not clean known-truth evidence. Correcting the shock-to-sigma
++map repairs only the first error. The regenerated low-amplitude samples were
++still evaluated against a full-sigma reference. A bounded local-best point
++improves the likelihood by about sixteen log units on each of three
++regenerated samples relative to that reference. Dynare confirms the same
++likelihood differences, with worst fixed-\(R\)
+ pydsge--Dynare likelihood residual below \(4.4\times10^{-5}\) log units. A
+-longer corrected-sample check then found that the gap scales with sample
++longer-sample check after the name repair found that the gap scales with sample
+ length rather than shrinking away: the mean per-observation gap is about
+-\(0.08657\), almost identical to the shorter corrected samples, and Dynare
++\(0.08657\), almost identical to the shorter regenerated samples, and Dynare
+ again confirms the likelihood-improvement signs with worst residual about
+-\(3.9\times10^{-5}\). A measurement-error-consistent version of the corrected
++\(3.9\times10^{-5}\). A measurement-error-consistent version of this
+ test then adds independent measurement-error draws using the fixed
+ measurement covariance already used in the likelihood. That reduces the mean
+ per-observation gap to about \(0.07935\), or \(0.917\) of the structural-only
+-longer-sample gap, but does not eliminate it; Dynare again confirms the same
++longer-sample gap against the still-unscaled reference; Dynare again confirms the same
+ signs with worst residual about \(4.9\times10^{-5}\). A wider profile then
+ shows that this local search had stopped too early: moving \(\phi_{\pi}\) up
+ and the active shock standard deviations down remains profitable through the
+@@ -2475,7 +2480,7 @@
+ generated at \(0.15\times\sigma_j\), but the likelihood comparison still
+ declared the truth vector with full \(\sigma_j\). When the declared truth is
+ repaired to use \(0.15\times\sigma_j\), the scale-consistent truth dominates
+-the full-sigma truth by about \(9.06329\) posterior-objective units per
++the full-sigma reference by about \(9.06329\) posterior-objective units per
+ observation, and neither the D196 local-best point nor the D197 endpoint point
+ beats it on any tested sample. Dynare selected-point replay passes with worst
+ residual about \(1.09\times10^{-4}\). Thus cross-software likelihood parity
+@@ -2494,7 +2499,7 @@
+ Across the loaded D193, D195, D196, and D198 selected-point checks, the worst
+ pydsge--Dynare likelihood residual is about \(1.09\times10^{-4}\). D198 also
+ shows that, once the declared truth is scaled consistently with the generated
+-residuals, the scale-consistent truth dominates the full-sigma truth by about
++residuals, the scale-consistent truth dominates the full-sigma reference by about
+ \(9.06329\) posterior-objective units per observation, and neither the D196
+ local-best point nor the D197 endpoint point beats it. The D252--D254 stress
+ tests then showed that the remaining lower-sigma profile pressure is a

@@ -1,0 +1,5 @@
+# D370 Node: Appendix K Block Sampler Preflight
+
+Verdict: `D370_APPENDIX_K_BLOCK_SAMPLER_PREFLIGHT_RUNS_NO_BREAKTHROUGH`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d370_appendix_k_block_sampler_preflight_2026_07_03/run/d370_appendix_k_block_sampler_preflight_result.json`.

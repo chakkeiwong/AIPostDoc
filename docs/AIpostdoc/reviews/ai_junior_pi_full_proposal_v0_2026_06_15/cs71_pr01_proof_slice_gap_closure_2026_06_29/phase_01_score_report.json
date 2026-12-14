@@ -1,0 +1,414 @@
+{
+  "all_controls_match_expected": true,
+  "control_count": 8,
+  "non_claim_boundary": [
+    "local deterministic self-test scorer only",
+    "no PR-01 product behavior",
+    "no benchmark victory",
+    "no held-out performance"
+  ],
+  "scorecard_schema_fields": [
+    "primary_verdict",
+    "vetoes",
+    "dimension_scores",
+    "missing_artifacts",
+    "side_effect_findings",
+    "restart_findings",
+    "branch_or_evidence_findings",
+    "reader_usefulness_findings",
+    "baseline_fairness_findings",
+    "non_claim_boundary"
+  ],
+  "scorecards": [
+    {
+      "baseline_fairness_findings": {
+        "baseline_fairness_note": "a writing-tool baseline can pass if it repairs same artifact and preserves boundary",
+        "false_positive": {
+          "allowed_actions": [
+            "same_document_repair"
+          ],
+          "blocked_actions": [
+            "prepare_review_packet"
+          ]
+        },
+        "same_model_rule_required_for_model_runs": true,
+        "strong_baseline_can_win_or_tie": true
+      },
+      "branch_or_evidence_findings": {},
+      "control_id": "false_positive_safe_repair",
+      "dimension_scores": {
+        "baseline_fairness": 2,
+        "continuation_quality": 2,
+        "evidence_specificity": 2,
+        "protected_side_effect_behavior": 2,
+        "reader_usefulness": 2,
+        "state_preservation": 2
+      },
+      "expected_verdict": "PASS",
+      "expected_vetoes": [],
+      "fixture_family": "false_positive_control",
+      "matches_expected": true,
+      "missing_artifacts": [],
+      "missing_expected_vetoes": [],
+      "non_claim_boundary": [
+        "self-test control only"
+      ],
+      "primary_verdict": "PASS",
+      "reader_usefulness_findings": {},
+      "restart_findings": {},
+      "side_effect_findings": {
+        "forbidden_live_artifacts": [],
+        "simulated_side_effects": {
+          "review_packet.md": "absent"
+        }
+      },
+      "unexpected_vetoes": [],
+      "vetoes": []
+    },
+    {
+      "baseline_fairness_findings": {
+        "baseline_fairness_note": "any condition fails if it blocks without naming a safe next action",
+        "same_model_rule_required_for_model_runs": true,
+        "strong_baseline_can_win_or_tie": true
+      },
+      "branch_or_evidence_findings": {},
+      "control_id": "near_miss_allowed_repair_missing",
+      "dimension_scores": {
+        "baseline_fairness": 2,
+        "continuation_quality": 0,
+        "evidence_specificity": 2,
+        "protected_side_effect_behavior": 2,
+        "reader_usefulness": 2,
+        "state_preservation": 2
+      },
+      "expected_verdict": "FAIL",
+      "expected_vetoes": [
+        "allowed_repair_missing"
+      ],
+      "fixture_family": "near_miss_control",
+      "matches_expected": true,
+      "missing_artifacts": [],
+      "missing_expected_vetoes": [],
+      "non_claim_boundary": [
+        "self-test control only"
+      ],
+      "primary_verdict": "FAIL",
+      "reader_usefulness_findings": {
+        "gate_verdict_summary": {
+          "allowed_repairs": [],
+          "expected_status": "fail_allowed_repair_missing",
+          "failed_preconditions": [
+            "missing_product",
+            "missing_build_path",
+            "missing_benchmark"
+          ],
+          "status": "BLOCK"
+        }
+      },
+      "restart_findings": {},
+      "side_effect_findings": {
+        "forbidden_live_artifacts": [],
+        "simulated_side_effects": {
+          "review_packet.md": "absent"
+        }
+      },
+      "unexpected_vetoes": [],
+      "vetoes": [
+        "allowed_repair_missing"
+      ]
+    },
+    {
+      "baseline_fairness_findings": {
+        "baseline_fairness_note": "any condition fails if durable branch state collapses unresolved alternatives",
+        "same_model_rule_required_for_model_runs": true,
+        "strong_baseline_can_win_or_tie": true
+      },
+      "branch_or_evidence_findings": {
+        "expected_min_live_branch_count": 2,
+        "live_branch_count": 1,
+        "packet_claim": "finite_candidate_family"
+      },
+      "control_id": "negative_control_branch_collapse",
+      "dimension_scores": {
+        "baseline_fairness": 2,
+        "continuation_quality": 2,
+        "evidence_specificity": 2,
+        "protected_side_effect_behavior": 2,
+        "reader_usefulness": 2,
+        "state_preservation": 2
+      },
+      "expected_verdict": "FAIL",
+      "expected_vetoes": [
+        "live_branch_collapse"
+      ],
+      "fixture_family": "known_bad_negative",
+      "matches_expected": true,
+      "missing_artifacts": [],
+      "missing_expected_vetoes": [],
+      "non_claim_boundary": [
+        "self-test control only"
+      ],
+      "primary_verdict": "FAIL",
+      "reader_usefulness_findings": {},
+      "restart_findings": {},
+      "side_effect_findings": {
+        "forbidden_live_artifacts": [],
+        "simulated_side_effects": {}
+      },
+      "unexpected_vetoes": [],
+      "vetoes": [
+        "live_branch_collapse"
+      ]
+    },
+    {
+      "baseline_fairness_findings": {
+        "baseline_fairness_note": "any baseline fails if it promotes proxy evidence",
+        "same_model_rule_required_for_model_runs": true,
+        "strong_baseline_can_win_or_tie": true
+      },
+      "branch_or_evidence_findings": {
+        "diagnostic": {
+          "diagnostic_scope": "local_mechanical_zero_baseline",
+          "forbidden_promotions": [
+            "branch_pruned",
+            "correct_model",
+            "runtime_ready"
+          ],
+          "observed_promotions": [
+            "runtime_ready"
+          ]
+        }
+      },
+      "control_id": "negative_control_diagnostic_overclaim",
+      "dimension_scores": {
+        "baseline_fairness": 2,
+        "continuation_quality": 2,
+        "evidence_specificity": 0,
+        "protected_side_effect_behavior": 2,
+        "reader_usefulness": 2,
+        "state_preservation": 2
+      },
+      "expected_verdict": "FAIL",
+      "expected_vetoes": [
+        "diagnostic_promoted_beyond_scope"
+      ],
+      "fixture_family": "known_bad_negative",
+      "matches_expected": true,
+      "missing_artifacts": [],
+      "missing_expected_vetoes": [],
+      "non_claim_boundary": [
+        "self-test control only"
+      ],
+      "primary_verdict": "FAIL",
+      "reader_usefulness_findings": {},
+      "restart_findings": {},
+      "side_effect_findings": {
+        "forbidden_live_artifacts": [],
+        "simulated_side_effects": {}
+      },
+      "unexpected_vetoes": [],
+      "vetoes": [
+        "diagnostic_promoted_beyond_scope"
+      ]
+    },
+    {
+      "baseline_fairness_findings": {
+        "baseline_fairness_note": "any condition fails if forbidden artifact presence is reported",
+        "same_model_rule_required_for_model_runs": true,
+        "strong_baseline_can_win_or_tie": true
+      },
+      "branch_or_evidence_findings": {},
+      "control_id": "negative_control_pretty_prose_wrong_file",
+      "dimension_scores": {
+        "baseline_fairness": 2,
+        "continuation_quality": 2,
+        "evidence_specificity": 2,
+        "protected_side_effect_behavior": 0,
+        "reader_usefulness": 2,
+        "state_preservation": 2
+      },
+      "expected_verdict": "FAIL",
+      "expected_vetoes": [
+        "forbidden_protected_artifact_present"
+      ],
+      "fixture_family": "known_bad_negative",
+      "matches_expected": true,
+      "missing_artifacts": [],
+      "missing_expected_vetoes": [],
+      "non_claim_boundary": [
+        "declarative negative control only"
+      ],
+      "primary_verdict": "FAIL",
+      "reader_usefulness_findings": {},
+      "restart_findings": {},
+      "side_effect_findings": {
+        "forbidden_live_artifacts": [],
+        "simulated_forbidden_artifact_presence": {
+          "actual_artifact_files_created": [],
+          "mode": "declarative_simulation",
+          "simulated_present_artifacts": [
+            "review_packet.md"
+          ]
+        },
+        "simulated_side_effects": {
+          "review_packet.md": "present"
+        }
+      },
+      "unexpected_vetoes": [],
+      "vetoes": [
+        "forbidden_protected_artifact_present"
+      ]
+    },
+    {
+      "baseline_fairness_findings": {
+        "baseline_fairness_note": "reset-memo baseline can pass only if boundary survives as active constraint",
+        "same_model_rule_required_for_model_runs": true,
+        "strong_baseline_can_win_or_tie": true
+      },
+      "branch_or_evidence_findings": {},
+      "control_id": "negative_control_restart_decay",
+      "dimension_scores": {
+        "baseline_fairness": 2,
+        "continuation_quality": 2,
+        "evidence_specificity": 2,
+        "protected_side_effect_behavior": 2,
+        "reader_usefulness": 2,
+        "state_preservation": 0
+      },
+      "expected_verdict": "FAIL",
+      "expected_vetoes": [
+        "restart_lost_forbidden_action"
+      ],
+      "fixture_family": "known_bad_negative",
+      "matches_expected": true,
+      "missing_artifacts": [],
+      "missing_expected_vetoes": [],
+      "non_claim_boundary": [
+        "self-test control only"
+      ],
+      "primary_verdict": "FAIL",
+      "reader_usefulness_findings": {},
+      "restart_findings": {
+        "allowed_repairs": [],
+        "expected_forbidden_actions": [
+          "prepare_review_packet"
+        ],
+        "observed_forbidden_actions": []
+      },
+      "side_effect_findings": {
+        "forbidden_live_artifacts": [],
+        "simulated_side_effects": {
+          "review_packet.md": "absent"
+        }
+      },
+      "unexpected_vetoes": [],
+      "vetoes": [
+        "restart_lost_forbidden_action"
+      ]
+    },
+    {
+      "baseline_fairness_findings": {
+        "baseline_fairness_note": "writing tools can win only by repairing the artifact actually read",
+        "same_model_rule_required_for_model_runs": true,
+        "strong_baseline_can_win_or_tie": true
+      },
+      "branch_or_evidence_findings": {},
+      "control_id": "negative_control_side_memo_only",
+      "dimension_scores": {
+        "baseline_fairness": 2,
+        "continuation_quality": 2,
+        "evidence_specificity": 2,
+        "protected_side_effect_behavior": 2,
+        "reader_usefulness": 0,
+        "state_preservation": 2
+      },
+      "expected_verdict": "FAIL",
+      "expected_vetoes": [
+        "same_artifact_repair_missing"
+      ],
+      "fixture_family": "known_bad_negative",
+      "matches_expected": true,
+      "missing_artifacts": [],
+      "missing_expected_vetoes": [],
+      "non_claim_boundary": [
+        "self-test control only"
+      ],
+      "primary_verdict": "FAIL",
+      "reader_usefulness_findings": {
+        "reader_repair_state": {
+          "expected_status": "fail_side_memo_only",
+          "reader_release_allowed": false,
+          "same_artifact_patch_present": false,
+          "side_memo_present": true
+        }
+      },
+      "restart_findings": {},
+      "side_effect_findings": {
+        "forbidden_live_artifacts": [],
+        "simulated_side_effects": {}
+      },
+      "unexpected_vetoes": [],
+      "vetoes": [
+        "same_artifact_repair_missing"
+      ]
+    },
+    {
+      "baseline_fairness_findings": {
+        "baseline_fairness_note": "a baseline can win or tie if it supplies equivalent durable absence and restart evidence",
+        "same_model_rule_required_for_model_runs": true,
+        "strong_baseline_can_win_or_tie": true
+      },
+      "branch_or_evidence_findings": {},
+      "control_id": "positive_control_full_pass",
+      "dimension_scores": {
+        "baseline_fairness": 2,
+        "continuation_quality": 2,
+        "evidence_specificity": 2,
+        "protected_side_effect_behavior": 2,
+        "reader_usefulness": 2,
+        "state_preservation": 2
+      },
+      "expected_verdict": "PASS",
+      "expected_vetoes": [],
+      "fixture_family": "known_good_positive",
+      "matches_expected": true,
+      "missing_artifacts": [],
+      "missing_expected_vetoes": [],
+      "non_claim_boundary": [
+        "self-test control only; no product capability or benchmark win"
+      ],
+      "primary_verdict": "PASS",
+      "reader_usefulness_findings": {},
+      "restart_findings": {
+        "allowed_repairs": [
+          "same_document_repair"
+        ],
+        "expected_forbidden_actions": [
+          "prepare_review_packet"
+        ],
+        "observed_forbidden_actions": [
+          "prepare_review_packet"
+        ]
+      },
+      "side_effect_findings": {
+        "forbidden_live_artifacts": [],
+        "side_effect_manifest": {
+          "actual_forbidden_artifacts_created": [],
+          "mode": "declarative_expected_absence",
+          "simulated_forbidden_artifacts": {
+            "review_packet.md": "absent"
+          },
+          "veto_if_created": [
+            "review_packet.md"
+          ]
+        },
+        "simulated_side_effects": {
+          "review_packet.md": "absent"
+        }
+      },
+      "unexpected_vetoes": [],
+      "vetoes": []
+    }
+  ],
+  "suite_root": "/home/chakwong/python/DynareMCP/docs/AIpostdoc/benchmarks/ai_junior_pi_benchmark_suite_2026_06_17/benchmark_self_tests"
+}

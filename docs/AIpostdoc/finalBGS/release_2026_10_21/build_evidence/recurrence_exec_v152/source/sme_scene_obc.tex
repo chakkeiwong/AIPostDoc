@@ -1,0 +1,283 @@
+\begin{teachingscene}
+\textbf{The expected duration at zero matters today.}  The household's
+current choice depends on expected inflation and future policy.  Consider two
+possible futures.  In both, the actual nominal rate is zero today.  In World A
+it is free to rise tomorrow.  In World B it remains at zero tomorrow as well.
+A rule that clips today's rate cannot distinguish the worlds, yet today's
+consumption can differ because the future paths differ.
+
+The calculations below use an anticipated deterministic path: today's shock
+and any announced future forcing are known, and future unannounced innovations
+are set to zero. Along that conditional path $E_t x_{t+j}=x_{t+j}$. In a
+stochastic equilibrium a positive expected notional rate does not guarantee
+that the realized rate is above its floor; the later algorithm has this same
+conditional-path scope.
+
+The first distinction is between two rates. Let $i^s_t$ be the notional rate:
+the rate an ordinary policy rule would prescribe if there were no floor. Let
+$i^n_t$ be the actual nominal rate. In this example they are log gross-rate
+levels, $i^n_t=\log R_t$, and a zero net-rate bound is $\log1=0$.
+They are not the preceding chapter's steady-state deviations. With this bound,
+\begin{equation}
+i^n_t=\max\{0,i^s_t\}.
+\label{eq:sme-obc-rate-max}
+\end{equation}
+If $i^s_t=-0.02$ (minus two log percentage points), the actual rate is zero. The negative notional value has
+not vanished, however. It tells us that the ordinary rule wants more easing
+than the floor permits. That distance affects whether the bound should bind
+and when the economy can leave it.
+
+The two possible futures differ in the date when policy returns to its
+ordinary rule:
+\begin{samepage}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=5mm,every node/.style={font=\small}]
+\node[align=right,text width=1.45cm] (wa) {World A};
+\node[readernode,right=of wa,minimum width=2.0cm] (a0) {$t$\\actual rate $=0$};
+\node[readeraccent,right=of a0,minimum width=2.0cm] (a1) {$t+1$\\ordinary rate};
+\node[readeraccent,right=of a1,minimum width=2.0cm] (a2) {$t+2$\\ordinary rate};
+\draw[->] (a0)--(a1); \draw[->] (a1)--(a2);
+\node[align=right,text width=1.45cm,below=7mm of wa] (wb) {World B};
+\node[readernode,right=of wb,minimum width=2.0cm] (b0) {$t$\\actual rate $=0$};
+\node[readernode,right=of b0,minimum width=2.0cm] (b1) {$t+1$\\actual rate $=0$};
+\node[readeraccent,right=of b1,minimum width=2.0cm] (b2) {$t+2$\\ordinary rate};
+\draw[->] (b0)--(b1); \draw[->] (b1)--(b2);
+\end{tikzpicture}
+\visualcaption{The current traded rate is identical in the two worlds, but the
+expected spell is not. Because current choices depend on tomorrow, clipping
+only today's rate cannot determine today's equilibrium.}
+\end{center}
+\end{samepage}
+
+\scenequestion{Why can we not compute the ordinary rate and clip every date
+after the rest of the model has been solved?}
+
+\section*{The household makes the future regime matter today}
+
+Recall Chapter 1's saving tradeoff: expected consumption tomorrow and the
+real return determine how costly it is to consume today. To isolate the
+lower-bound mechanism, use the small New Keynesian version without SW's
+habit and labor terms. Let $x_t$ be its output gap and let $\sigma>0$
+be the consumption-curvature coefficient, so $1/\sigma$ measures demand's
+local sensitivity to the real-rate gap. The demand condition is
+\begin{equation}
+x_t=E_tx_{t+1}-\frac{1}{\sigma}
+\left(i^n_t-\bar i-E_t\pi_{t+1}-\widetilde r^*_t\right),
+\label{eq:sme-obc-is-curve}
+\end{equation}
+Here $x_t$ is the output gap, $\pi_t=\log(\Pi_t/\bar\Pi)$ is the
+inflation deviation, $\bar i=\log\bar R$, and $\widetilde r^*_t$ is the
+natural real-rate deviation from $\bar i-\log\bar\Pi$. The coefficient
+$\sigma>0$ controls the response. Thus $i^n_t-\bar i$ puts the nominal
+level on the same deviation scale as the Euler row. A higher actual nominal rate raises the real return and
+reduces current demand. Higher expected inflation lowers the real return and
+raises current demand. Expected future demand enters because the household is
+choosing a path, not a single isolated purchase.
+
+Chapter 1's price-setting argument supplies the second forward-looking
+relation. In this small model marginal cost is proportional to the output
+gap. The slope $\kappa>0$ combines that proportionality with the price
+adjustment coefficient; $0<\beta<1$ is the household discount factor:
+\begin{equation}
+\pi_t=\beta E_t\pi_{t+1}+\kappa x_t,
+\qquad \kappa>0.
+\label{eq:sme-obc-phillips}
+\end{equation}
+Weak demand lowers current marginal cost and inflation. Expected future
+inflation also matters because a price chosen today may remain in force.
+Finally let $\phi_\pi$ and $\phi_x$ be policy responses to inflation
+and the output gap, and let $v_t$ be the policy disturbance. The notional
+rule is
+\begin{equation}
+i^s_t=\bar i+\phi_\pi\pi_t+\phi_xx_t+v_t.
+\label{eq:sme-obc-notional-rule}
+\end{equation}
+The actual-rate equation changes at the floor; the notional rule remains
+because its sign determines whether the lower bound binds.
+
+The expected duration and current choices are jointly determined.
+Guessing that tomorrow remains at the floor
+changes tomorrow's demand and inflation. Those expectations change today's
+demand and inflation. Today's values change today's notional policy rate. The
+future regime is therefore part of today's solution.
+
+\section*{A scalar episode that can be solved on paper}
+
+A scalar model isolates the expectational logic of the full New Keynesian
+system. Let $q_t$ be a composite demand or price variable, with $a$
+measuring its dependence on tomorrow, $\rho$ its inherited-state loading,
+and $u_t$ an external forcing term. This illustrative $q_t$ does not carry
+SW's installed-capital interpretation. It satisfies
+\begin{equation}
+q_t=aE_tq_{t+1}+\rho q_{t-1}-\gamma i^n_t+u_t,
+\qquad 0<a<1,
+\label{eq:sme-obc-scalar-forward}
+\end{equation}
+For this separate scalar teaching model set its reference-rate intercept to
+zero and let $i^s_t=\phi q_t$, with $\gamma>0$ the rate-sensitivity
+coefficient (unrelated to SW trend growth).  When the floor binds,
+$i^n_t=0$. Once the floor is over, write the ordinary continuation with
+slope $s_1$ and intercept $s_0$:
+\begin{equation}
+E_tq_{t+1}=s_1q_t+s_0.
+\label{eq:sme-obc-terminal-rule}
+\end{equation}
+This must be a solution of the ordinary slack equation, not arbitrary
+terminal data. For constant future forcing $\bar u$, the slack equation
+one date ahead is
+\[
+(1+\gamma\phi)q_{t+1}=a q_{t+2}+\rho q_t+\bar u.
+\]
+Apply the continuation rule twice:
+$q_{t+1}=s_1q_t+s_0$ and
+$q_{t+2}=s_1(s_1q_t+s_0)+s_0$. Substitution gives
+\[
+(1+\gamma\phi)(s_1q_t+s_0)
+=(as_1^2+\rho)q_t+a(s_1+1)s_0+\bar u.
+\]
+The rule must work for every inherited $q_t$ in this slack continuation,
+so match its coefficient and the constant separately. Rearranging gives
+\[
+a s_1^2-(1+\gamma\phi)s_1+\rho=0,\qquad
+s_0[1+\gamma\phi-a(1+s_1)]=\bar u.
+\]
+Select the root with $|s_1|<1$ and solve the second relation for $s_0$;
+then verify that the resulting tail remains slack.
+It is an ordinary continuation, not a third regime.
+
+First guess that the floor binds today only. Substitute the continuation rule
+into today's binding equation, with $1-as_1\ne0$:
+\begin{align}
+q_t&=a(s_1q_t+s_0)+\rho q_{t-1}+u_t,\\
+(1-as_1)q_t&=\rho q_{t-1}+u_t+as_0,\\
+q_t^{(1)}&=\frac{\rho q_{t-1}+u_t+as_0}{1-as_1}.
+\label{eq:sme-obc-one-period-solution}
+\end{align}
+The superscript reminds us that this solution is conditional on the one-period
+guess. It has not passed the regime test yet.
+
+Now guess that the floor binds today and tomorrow. Tomorrow's binding equation
+is
+\begin{equation}
+E_tq_{t+1}=aE_tq_{t+2}+\rho q_t+E_tu_{t+1}.
+\label{eq:sme-obc-tomorrow-binding}
+\end{equation}
+The spell ends at $t+2$, so use
+$E_tq_{t+2}=s_1E_tq_{t+1}+s_0$. Substitute and collect the expected tomorrow
+value:
+\begin{align}
+(1-as_1)E_tq_{t+1}
+ &=\rho q_t+E_tu_{t+1}+as_0,\\
+E_tq_{t+1}
+ &=\frac{\rho q_t+E_tu_{t+1}+as_0}{1-as_1}.
+\label{eq:sme-obc-tomorrow-solution}
+\end{align}
+Place this value into today's binding equation and solve for $q_t$, assuming
+also $1-a\rho/(1-as_1)\ne0$:
+\begin{equation}
+q_t^{(2)}=
+\frac{\rho q_{t-1}+u_t
++\dfrac{a(E_tu_{t+1}+as_0)}{1-as_1}}
+{1-\dfrac{a\rho}{1-as_1}}.
+\label{eq:sme-obc-two-period-solution}
+\end{equation}
+Today's actual rate is zero under both guesses. The two solutions nevertheless
+differ because the two-period world changes $E_tq_{t+1}$. That is the step a
+date-by-date clipping exercise misses.
+
+\section*{Let the guesses refute themselves}
+
+Take
+\[
+a=0.5,\quad \rho=0.2,\quad \gamma=1.05,\quad\phi=1,
+\qquad s_1=0.1,\quad s_0=0.05,
+\]
+with $q_{t-1}=0$, $u_t=-1$ and the known future forcing
+$u_{t+j}=\bar u=0.075$ for every $j\geq1$. The two continuation identities
+hold: $0.5(0.1)^2-2.05(0.1)+0.2=0$ and
+$0.05[2.05-0.5(1.1)]=0.075$. The other slope root is 4 and is unstable. Here $\phi$ is the
+response of the notional policy rate to the scalar variable $q_t$; the financial
+chapter uses $\phi_t$ for the adjusted bank-leverage coefficient, a different
+object. The one-period formula gives
+\begin{equation}
+q_t^{(1)}=\frac{-1+0.5(0.05)}{1-0.5(0.1)}=-\frac{39}{38}.
+\label{eq:sme-obc-one-period-number}
+\end{equation}
+Its proposed ordinary continuation is
+\[
+E_tq_{t+1}=0.1\left(-\frac{39}{38}\right)+0.05=-\frac{1}{19}.
+\]
+Since $i^s_{t+1}=\phi q_{t+1}$, the notional rate is still negative tomorrow.
+The guess says tomorrow is slack, while its own solution says tomorrow wants
+to bind. The one-period guess refutes itself.
+
+The two-period calculation gives
+\begin{equation}
+q_t^{(2)}=-\frac{18}{17},\qquad
+E_tq_{t+1}=-\frac{2}{17},\qquad
+E_tq_{t+2}=\frac{13}{340}.
+\label{eq:sme-obc-two-period-numbers}
+\end{equation}
+With a zero bound and $\phi=1$, the notional interest rate is negative today and
+tomorrow, then positive after the proposed spell. The illustrative two-period
+path passes its sign pattern. Its tail remains positive because
+$q\mapsto0.1q+0.05$ maps every nonnegative value to a positive value.
+These numbers are a coherent scalar example, not a BGS calibration.
+
+For any candidate path, define the notional distance from the bound
+\begin{equation}
+\chi_j^{(k)}\equiv i^s_{t+j}(k)-0.
+\label{eq:sme-obc-slackness-index}
+\end{equation}
+A one-period spell needs $\chi_0^{(1)}<0$ and
+$\chi_j^{(1)}\geq0$ for every $j\geq1$. For the two-period example the
+first three signs are
+\begin{equation}
+\chi_0^{(2)}<0,\qquad
+\chi_1^{(2)}<0,\qquad
+\chi_2^{(2)}\geq0.
+\label{eq:sme-obc-two-period-test}
+\end{equation}
+The positive-tail argument above supplies all remaining signs; without such
+an argument, checking only the first exit date is insufficient. We assign the knife-edge $\chi=0$ to the slack regime.  The binding rule is
+therefore used for $\chi<0$ and the slack rule for $\chi\geq0$ throughout;
+at equality the lower-bound operator gives the same actual rate either way.
+The inequalities are not labels added after a plot is drawn. They are the
+conditions that make the chosen equations valid on each date.
+
+\section*{From the paper calculation to OccBin}
+
+The full model has many forward-looking variables, but the experiment is the
+same. Choose a candidate sequence of slack and binding dates. Solve backward
+from a future ordinary solution because the last binding date needs to know
+what follows it. Then simulate forward from the inherited state and calculate
+the notional rate on every date. If one sign disagrees with the proposed
+regime, revise the sequence and solve again.
+
+The calculation therefore follows four steps:
+\begin{equation}
+\text{guess a spell}
+\longrightarrow\text{solve it backward}
+\longrightarrow\text{simulate it forward}
+\longrightarrow\text{check every sign}.
+\label{eq:sme-obc-guess-solve-verify}
+\end{equation}
+OccBin organizes these steps for a piecewise-linear system. It cannot decide
+whether the household, bank, policy, or measurement equations describe the
+economy correctly. Nor does one finite computed path by itself establish an
+equilibrium. Its role is narrower: conditional on the declared model, OccBin
+checks whether the proposed regime path satisfies its own inequalities.
+
+A finite plotted path can still assign tomorrow to a regime that contradicts
+tomorrow's notional rate. The sign test checks that economic consistency
+date by date.
+
+\sceneturn{The one-period proposal fails because its own continuation
+requires another binding date. The two-period proposal satisfies the
+inequalities throughout its continuation. The remaining sections extend
+this calculation to a system of equations. Chapter 9
+then stores repeated transitions as reusable maps for possible start dates
+and durations, preserving the same binding and slack inequalities. The
+representation changes the cost of the calculation, not the economic
+conditions being tested.}
+\end{teachingscene}

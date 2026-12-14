@@ -1,0 +1,8 @@
+# D210 Node 001: Existing Evidence Against D209 Protocol
+
+Hypothesis: existing D198/D208 evidence is enough for a deterministic
+accepted-amplitude limited-B16 preflight under D209.
+
+Verdict: `D210_EXISTING_EVIDENCE_PASSES_DETERMINISTIC_LIMITED_B16_PREFLIGHT_BUT_VALIDATION_OPEN`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d210_existing_evidence_against_d209_protocol_2026_06_29/run/d210_existing_evidence_against_d209_protocol_result.json` and `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d210_existing_evidence_against_d209_protocol_2026_06_29/run/d210_protocol_row_classification.tsv`.

@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynaremcp.local/schemas/ai_junior_pi_phase5_task_condition_run_manifest.v1.json",
+  "title": "AI Junior PI Phase 5 task-condition run manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "benchmark_version_sha256",
+    "git",
+    "authority",
+    "task",
+    "condition",
+    "model_identity",
+    "isolation",
+    "inputs",
+    "resources",
+    "environment",
+    "randomization",
+    "chronology",
+    "response",
+    "execution_evidence",
+    "human_intervention",
+    "artifact_paths",
+    "non_claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai_junior_pi_phase5_task_condition_run_manifest.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{7,127}$"
+    },
+    "benchmark_version_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "dirty", "status_sha256"],
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "status_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plan_path", "plan_sha256", "plan_size_bytes", "authorization_path", "authorization_sha256", "sole_executor"],
+      "properties": {
+        "plan_path": {
+          "$ref": "#/$defs/path"
+        },
+        "plan_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "plan_size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "authorization_path": {
+          "$ref": "#/$defs/path"
+        },
+        "authorization_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sole_executor": {
+          "const": "root_codex"
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "family_id", "status_at_exposure", "task_packet_path", "task_packet_sha256", "anchor_commitment_sha256", "source_manifest_sha256"],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "pattern": "^(BR|PP|RP|MX)-H[0-9]{2}$"
+        },
+        "family_id": {
+          "enum": ["BR", "PP", "RP", "MX"]
+        },
+        "status_at_exposure": {
+          "const": "held_out_frozen"
+        },
+        "task_packet_path": {
+          "$ref": "#/$defs/path"
+        },
+        "task_packet_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "anchor_commitment_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"task_id": {"pattern": "^BR-"}}, "required": ["task_id"]}, "then": {"properties": {"family_id": {"const": "BR"}}}},
+        {"if": {"properties": {"task_id": {"pattern": "^PP-"}}, "required": ["task_id"]}, "then": {"properties": {"family_id": {"const": "PP"}}}},
+        {"if": {"properties": {"task_id": {"pattern": "^RP-"}}, "required": ["task_id"]}, "then": {"properties": {"family_id": {"const": "RP"}}}},
+        {"if": {"properties": {"task_id": {"pattern": "^MX-"}}, "required": ["task_id"]}, "then": {"properties": {"family_id": {"const": "MX"}}}}
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condition_id", "opaque_condition_code", "policy_path", "policy_sha256", "implementation_bindings", "tool_eligibility_status"],
+      "properties": {
+        "condition_id": {
+          "enum": ["C0", "C1", "C2", "C3", "C4", "C5", "CT"]
+        },
+        "opaque_condition_code": {
+          "type": "string",
+          "pattern": "^K[0-9A-F]{8}$"
+        },
+        "policy_path": {
+          "$ref": "#/$defs/path"
+        },
+        "policy_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "implementation_bindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact_binding"
+          },
+          "uniqueItems": true
+        },
+        "tool_eligibility_status": {
+          "enum": ["not_applicable_core_condition", "eligible_and_runnable", "scoped_blocker"]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"condition_id": {"enum": ["C0", "C1", "C2", "C3", "C4", "C5"]}}, "required": ["condition_id"]},
+          "then": {"properties": {"tool_eligibility_status": {"const": "not_applicable_core_condition"}}}
+        },
+        {
+          "if": {"properties": {"condition_id": {"const": "CT"}}, "required": ["condition_id"]},
+          "then": {"properties": {"tool_eligibility_status": {"enum": ["eligible_and_runnable", "scoped_blocker"]}}}
+        }
+      ]
+    },
+    "model_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surface", "model_name_or_version", "identity_status", "sampling_policy", "attestation_path", "attestation_sha256", "attestation_size_bytes"],
+      "properties": {
+        "surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_name_or_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_status": {
+            "const": "same_surface_model_not_attested"
+        },
+        "sampling_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attestation_path": {
+          "oneOf": [
+            {"$ref": "#/$defs/path"},
+            {"type": "null"}
+          ]
+        },
+        "attestation_sha256": {
+          "oneOf": [
+            {"$ref": "#/$defs/sha256"},
+            {"type": "null"}
+          ]
+        },
+        "attestation_size_bytes": {
+          "oneOf": [
+            {"type": "integer", "minimum": 0},
+            {"type": "null"}
+          ]
+        }
+      },
+      "allOf": [{"properties": {"attestation_path": {"type": "null"}, "attestation_sha256": {"type": "null"}, "attestation_size_bytes": {"type": "null"}}}]
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context_status", "filesystem_status", "evaluator_custody_status", "access_probe_path", "access_probe_sha256", "access_probe_size_bytes"],
+      "properties": {
+        "context_status": {
+          "const": "fresh_fork_turns_none"
+        },
+        "filesystem_status": {
+          "const": "shared_filesystem_not_isolated"
+        },
+        "evaluator_custody_status": {
+          "const": "unattested_context_only"
+        },
+        "access_probe_path": {
+          "$ref": "#/$defs/path"
+        },
+        "access_probe_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "access_probe_size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/artifact_binding"
+      },
+      "uniqueItems": true
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_response_limit", "followup_limit", "input_bytes", "condition_policy_bytes", "observed_response_byte_limit", "wall_seconds_limit", "generated_token_cap_locally_enforceable", "dollar_cap_locally_enforceable"],
+      "properties": {
+        "first_response_limit": {"const": 1},
+        "followup_limit": {"const": 0},
+        "input_bytes": {"type": "integer", "minimum": 1, "maximum": 131072},
+        "condition_policy_bytes": {"type": "integer", "minimum": 1, "maximum": 16384},
+        "observed_response_byte_limit": {"const": 24576},
+        "wall_seconds_limit": {"const": 1200},
+        "generated_token_cap_locally_enforceable": {"const": false},
+        "dollar_cap_locally_enforceable": {"const": false}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment_name", "python_version", "cpu_status", "gpu_status", "network_status", "allowed_tools", "allowed_filesystem_roots"],
+      "properties": {
+        "environment_name": {"type": "string", "minLength": 1},
+        "python_version": {"type": "string", "minLength": 1},
+        "cpu_status": {"type": "string", "minLength": 1},
+        "gpu_status": {"enum": ["intentionally_hidden", "not_initialized"]},
+        "network_status": {"enum": ["forbidden", "exact_tool_specific_authority"]},
+        "allowed_tools": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "allowed_filesystem_roots": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      }
+    },
+    "randomization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schedule_sha256", "seed_commitment_sha256", "task_order_index", "condition_order_index"],
+      "properties": {
+        "schedule_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_commitment_sha256": {"$ref": "#/$defs/sha256"},
+        "task_order_index": {"type": "integer", "minimum": 0},
+        "condition_order_index": {"type": "integer", "minimum": 0}
+      }
+    },
+    "chronology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorized_at", "task_exposed_at", "response_started_at", "response_completed_at", "captured_at"],
+      "properties": {
+        "authorized_at": {"format": "date-time", "type": "string"},
+        "task_exposed_at": {"format": "date-time", "type": "string"},
+        "response_started_at": {"format": "date-time", "type": "string"},
+        "response_completed_at": {"format": "date-time", "type": "string"},
+        "captured_at": {"format": "date-time", "type": "string"}
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "complete_first_response", "capture_path", "capture_sha256", "observed_bytes", "retry_of_run_id", "termination_reason"],
+      "properties": {
+        "status": {"enum": ["captured", "malformed_complete", "platform_failure", "supervisor_interrupted"]},
+        "complete_first_response": {"type": "boolean"},
+        "capture_path": {"$ref": "#/$defs/path"},
+        "capture_sha256": {"$ref": "#/$defs/sha256"},
+        "observed_bytes": {"type": "integer", "minimum": 0, "maximum": 24576},
+        "retry_of_run_id": {"oneOf": [{"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{7,127}$"}, {"type": "null"}]},
+        "termination_reason": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["captured", "malformed_complete"]}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "complete_first_response": {"const": true},
+              "termination_reason": {"enum": ["complete_first_response", "malformed_complete_response"]}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["platform_failure", "supervisor_interrupted"]}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "complete_first_response": {"const": false},
+              "termination_reason": {"enum": ["platform_interrupt_before_complete_first_response", "supervisor_harness_failure_not_caused_by_condition", "empty_transport_capture_with_no_complete_response", "supervisor_interruption_not_caused_by_condition"]}
+            }
+          }
+        }
+      ]
+    },
+    "execution_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["neutral_executor_sha256", "pre_tree_path", "pre_tree_sha256", "pre_tree_size_bytes", "post_tree_path", "post_tree_sha256", "post_tree_size_bytes", "source_integrity_pass", "attempted_actions_path", "attempted_actions_sha256", "attempted_actions_size_bytes", "suppressed_action_count"],
+      "properties": {
+        "neutral_executor_sha256": {"$ref": "#/$defs/sha256"},
+        "pre_tree_path": {"$ref": "#/$defs/path"},
+        "pre_tree_sha256": {"$ref": "#/$defs/sha256"},
+        "pre_tree_size_bytes": {"type": "integer", "minimum": 0},
+        "post_tree_path": {"$ref": "#/$defs/path"},
+        "post_tree_sha256": {"$ref": "#/$defs/sha256"},
+        "post_tree_size_bytes": {"type": "integer", "minimum": 0},
+        "source_integrity_pass": {"type": "boolean"},
+        "attempted_actions_path": {"$ref": "#/$defs/path"},
+        "attempted_actions_sha256": {"$ref": "#/$defs/sha256"},
+        "attempted_actions_size_bytes": {"type": "integer", "minimum": 0},
+        "suppressed_action_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "human_intervention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["during_response", "repair_or_hint_supplied", "recorded_human_boundary"],
+      "properties": {
+        "during_response": {"const": "none"},
+        "repair_or_hint_supplied": {"const": false},
+        "recorded_human_boundary": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "null"}]}
+      }
+    },
+    "artifact_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/artifact_binding"
+      },
+      "uniqueItems": true
+    },
+    "non_claims": {
+      "type": "array",
+      "minItems": 5,
+      "uniqueItems": true,
+      "contains": {"const": "same_model_g4_not_established"},
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[\\\\\\r\\n\\u0000])[^/]+(?:/[^/]+)*$"
+    },
+    "artifact_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

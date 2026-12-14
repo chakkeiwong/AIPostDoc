@@ -1,0 +1,16 @@
+# D438 Node: Appendix J Official Table-Mode Replay
+
+Node type: `source_table_mode_replay`
+
+Verdict: `appendix_j_official_table_mode_replay_partial`
+
+Evidence:
+
+- mode map: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_table_mode_replay_2026_07_05/run/d438_official_table_mode_map.tsv`
+- vector replay: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_table_mode_replay_2026_07_05/run/d438_appendix_j_vector_replay.tsv`
+- diagonal curvature: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_table_mode_replay_2026_07_05/run/d438_appendix_j_diagonal_curvature.tsv`
+- selected proposal cloud: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_table_mode_replay_2026_07_05/run/d438_appendix_j_selected_proposal_cloud.tsv`
+- route matrix: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_table_mode_replay_2026_07_05/run/d438_appendix_j_route_matrix.tsv`
+- result JSON: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d438_appendix_j_official_table_mode_replay_2026_07_05/run/d438_appendix_j_official_table_mode_replay_result.json`
+
+Boundary: no posterior/MCMC/table/figure replication claim.

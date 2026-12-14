@@ -1,0 +1,151 @@
+{
+  "anchor_rows": 50,
+  "d99_handoff_verdict": "D99_LOAN_QUALITY_SCALE_SENSITIVITY_NOT_SUPPORTED_MOVE_TO_QE_ROOT_NODE",
+  "geometry_summary": {
+    "d90_primitive_worst_rhat": 1.7361393122003401,
+    "d90_sorted_root_worst_rhat": 1.1514174177723384,
+    "d90_source_transform_worst_rhat": 1.1303439779084474,
+    "d94_coefficients": {
+      "both_roots_inside_unit_interval": true,
+      "rho_qe_b1": 1.8012988173017965,
+      "rho_qe_b2": -0.8058929827857236,
+      "root_high": 0.9732880658348598,
+      "root_label_gap_abs": 0.14527731436792313,
+      "root_label_order_rootb1_ge_rootb2": true,
+      "root_low": 0.8280107514669367,
+      "rootb1": 0.9732880658348598,
+      "rootb2": 0.8280107514669367,
+      "same_as_product_gap": 0.004594165483927118,
+      "unit_root_gap_1_minus_rho1_minus_rho2": 0.004594165483927104
+    },
+    "d94_rootb1_fraction_above_0p98": 0.21209716796875,
+    "sorted_root_improvement": 0.5847218944280017,
+    "source_coefficients": {
+      "both_roots_inside_unit_interval": true,
+      "rho_qe_b1": 1.5,
+      "rho_qe_b2": -0.5225,
+      "root_high": 0.95,
+      "root_label_gap_abs": 0.3999999999999999,
+      "root_label_order_rootb1_ge_rootb2": true,
+      "root_low": 0.55,
+      "rootb1": 0.95,
+      "rootb2": 0.55,
+      "same_as_product_gap": 0.022500000000000017,
+      "unit_root_gap_1_minus_rho1_minus_rho2": 0.022499999999999964
+    },
+    "source_rootb1": 0.95,
+    "source_rootb2": 0.55,
+    "source_transform_improvement": 0.6057953342918927
+  },
+  "git_commit": "91d1bdc4a8289fe93caf7c66d44e01d5812d04c9",
+  "has_cb_bonds_measurement_source_and_bridge": true,
+  "has_root_transform_source_or_bridge": true,
+  "measurement_summary": {
+    "cb_bonds_data_stats": {
+      "count": 187,
+      "max": 11.85824478,
+      "mean": 1.867559871080214,
+      "min": 0.0,
+      "sd": 3.5964169050296646
+    },
+    "cb_bonds_measurement_stderr": 0.1134241933276596,
+    "sig_qe_b_watched": {
+      "raw_max": 0.19625539370674777,
+      "raw_mean": 0.13944667478776412,
+      "raw_min": 0.10186605115230694,
+      "raw_sd": 0.012932399622702382,
+      "smoke_split_rhat": 1.3366710259060917
+    }
+  },
+  "next_frontier": "D101_QE_ROOT_SOURCE_TRANSFORM_OR_SORTED_ROOT_PARAMETERIZATION_PREFLIGHT",
+  "non_claims": [
+    "no_sampler_runtime",
+    "no_source_yaml_or_model_edit",
+    "no_posterior_convergence",
+    "no_posterior_validity",
+    "no_final_bgs_truth",
+    "no_final_code_doc_gate_pass"
+  ],
+  "objective": "QE bond-root / CB_Bonds_10Y measurement audit",
+  "phase": "D100",
+  "recommendation": "D100 does not find a missing CB_Bonds_10Y observable. It nominates a source-backed root-coordinate repair/test because D90 primitive root-label diagnostics are much worse than source AR-coefficient or sorted-root coordinates, while D94 rootb1 remains near the upper boundary.",
+  "repair_hypothesis_nodes": [
+    {
+      "evidence": "D90 primitive worst R-hat=1.7361393122003401; source-transform worst R-hat=1.1303439779084474; D94 rootb1 frac>0.98=0.21209716796875",
+      "hypothesis_id": "D100-HYP-01",
+      "name": "qe_bond_root_source_transform_parameterization",
+      "recommended_test": "package-local preflight using source AR coefficients rho_qe_b1/rho_qe_b2 or equivalent transformed diagnostics before more sampler-length rungs",
+      "status": "nominated"
+    },
+    {
+      "evidence": "D90 sorted-root worst R-hat=1.1514174177723384; sorted-root improvement=0.5847218944280017",
+      "hypothesis_id": "D100-HYP-02",
+      "name": "qe_bond_sorted_root_label_symmetry",
+      "recommended_test": "if direct AR-coefficient transform is not feasible, use sorted-root coordinates as a label-symmetry diagnostic",
+      "status": "backup_nominated"
+    },
+    {
+      "evidence": "CB_Bonds_10Y measurement stderr=0.1134241933276596; source and bridge anchors present=True",
+      "hypothesis_id": "D100-HYP-03",
+      "name": "cb_bonds_measurement_missing_or_scale_bug",
+      "recommended_test": "not the next frontier unless a later source/code audit finds a missing measurement scaling convention",
+      "status": "rejected_as_immediate_frontier"
+    }
+  ],
+  "source_artifact_audit": {
+    "missing": [],
+    "rows": [
+      {
+        "exists": true,
+        "path": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/03_code_and_replication_sources/bgs_rnk_exo.yaml",
+        "role": "source_yaml",
+        "sha256": "23219ecb3171a812bd38d0430184cc10ed44dec357153e9dce13bbc2cfa8f9d7"
+      },
+      {
+        "exists": true,
+        "path": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d90_d75d_restricted_posterior_protocol_2026_06_25/local_inputs/d900320_b1grid1_d75d_j0p1.mod",
+        "role": "d90_dynare_bridge",
+        "sha256": "2f4c53d0ba06a143932e01305ac8982796eb2f31166bac6d8a3c641b808b25c1"
+      },
+      {
+        "exists": true,
+        "path": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d90_d75d_restricted_posterior_protocol_2026_06_25/run/d90_b2_transform_rhat_diagnostics.tsv",
+        "role": "d90_transform_rhat_diagnostics",
+        "sha256": "03b9b711c8a3db0c8e61ced5a93b997ba9e9f8b96215e7b2c555e033403f9466"
+      },
+      {
+        "exists": true,
+        "path": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d94_longer_mode_centered_jacobian_transformed_dime_preflight_2026_06_26/run/d94_watched_parameter_summary.tsv",
+        "role": "d94_watched_parameter_summary",
+        "sha256": "5192c11c70dd32fa565687be21272d99bb50d59f94b9558e8c64315cdb3531a8"
+      },
+      {
+        "exists": true,
+        "path": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d94_longer_mode_centered_jacobian_transformed_dime_preflight_2026_06_26/local_inputs/BGS_est_data_d94_copy.csv",
+        "role": "d94_data",
+        "sha256": "9546cb0e53ee60ca815335b527dff3d41a2b5a6e7681f52e6006c5fd77735715"
+      },
+      {
+        "exists": true,
+        "path": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d96_exact_author_transform_parity_and_boundary_geometry_audit_2026_06_26/run/d96_boundary_geometry_summary.tsv",
+        "role": "d96_boundary_geometry_summary",
+        "sha256": "091facd1114087123b76286001c192bf48acf56c96569479f54ae49f87908740"
+      },
+      {
+        "exists": true,
+        "path": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d97_source_model_measurement_contract_financial_qe_ridge_2026_06_26/run/d97_repair_hypothesis_nodes.tsv",
+        "role": "d97_repair_hypothesis_nodes",
+        "sha256": "abeb5bcc8afbfd54ed8d0585db760dc75b0085c5b0f9d05a403b350f9b42528b"
+      },
+      {
+        "exists": true,
+        "path": "docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d99_loan_quality_10x_scale_sensitivity_and_rholk_siglk_geometry_preflight_2026_06_26/run/d99_loan_quality_10x_scale_sensitivity_and_rholk_siglk_geometry_preflight_result.json",
+        "role": "d99_result",
+        "sha256": "7a88eba332900274e037cc90d2a4b4d4cd8047237e30a8b7a2168c1c8121235c"
+      }
+    ],
+    "status": "OK"
+  },
+  "verdict": "D100_QE_BOND_ROOT_MEASUREMENT_REPAIR_NODE_NOMINATED",
+  "wall_seconds": 0.010628
+}

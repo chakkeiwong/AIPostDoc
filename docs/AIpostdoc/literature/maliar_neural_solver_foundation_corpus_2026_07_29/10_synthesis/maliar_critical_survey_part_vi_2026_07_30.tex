@@ -1,0 +1,364 @@
+\part{What should be improved, and why}
+
+The preceding five questions do not justify combining every promising idea in
+one large solver. They justify a sequence in which each intervention has a
+specific reason to exist and a result that would make it unnecessary. The
+order below begins closest to AiO's defining mathematical contribution, then
+moves outward to state coverage, perturbation information, economic
+architecture, representation, continuation, and finally more conditional
+derivative or multi-equation techniques.
+
+\section{Priority one: generalize AiO without changing its target}
+
+AiO is an unbiased two-draw estimator of a squared
+conditional mean, while a squared finite sample mean adds conditional variance
+\citep{maliar2021deep,rainforth2018nesting,pascal2024bcmc}. Classical evidence
+also shows that integration error can dominate policy error
+\citep{judd2011stable}.
+
+The direct extension is to compare two-draw AiO with larger off-diagonal estimators in
+\eqref{eq:offdiagonal}, using the same residual, current states, network, and
+optimizer. Match total residual evaluations or wall-clock budget rather than
+the nominal number of shock draws.
+
+That comparison should be judged by a fresh,
+high-accuracy integrated residual and policy error where a reference exists.
+Non-finite values, broken conditional independence, or a different population
+objective veto the comparison. Lower training variance or loss alone does not
+promote the candidate.
+
+The extension is unnecessary for this target if additional off-diagonal pairs
+do not improve fresh residuals or policy accuracy at matched cost and across
+seeds, even if its gradient looks smoother.
+
+This is the strongest first hypothesis because it is a direct mathematical
+extension of the paper's defining contribution. It changes the estimator, not
+the equilibrium target.
+
+\section{Priority two: combine relevance with boundary and residual coverage}
+
+After integration, the next uncertainty is where the equation is enforced.
+Simulation concentrates computation on relevant
+states but can create the self-confirming loop in
+\eqref{eq:policy-state-loop}. Explicit adaptive domains, direct sampling, and
+homotopy address different versions of that failure
+\citep{judd2014smolyak,azinovic2022deqn,azinovic2023homotopies}.
+
+One controlled response is to train on the mixture in \eqref{eq:state-mixture}: mostly
+ergodic states, with smaller declared shares of exploratory, constraint-boundary,
+and fresh residual-nominated states. Keep a separate held-out domain whose
+points never enter adaptive selection.
+
+The relevant evidence is the error profile across ergodic, tail, and
+boundary sets. A gain on nominated points with deterioration on the untouched
+held-out domain is overfitting, not improved coverage. If importance weighting
+is required for the declared population objective, omitting it changes the
+target and vetoes the claim.
+
+Added sampling complexity is not justified if the source-faithful ergodic
+sampler already has uniformly small fresh errors on the expanded domain, or if
+the mixture harms the ordinary region without reducing tail or boundary
+failures.
+
+\section{Priority three: test a broader perturbation teacher without inheriting its errors}
+
+Only after integration and state coverage are controlled can a broader
+perturbation teacher be interpreted. Higher order adds local derivatives but does not
+widen the Taylor warranty. Pruning preserves retained perturbation order in
+simulation, transformed bases control polynomial tails, risky centers and
+deterministic paths move the local neighborhood, OccBin covers binding regimes,
+and Taylor projection can solve a residual jet at an arbitrary smooth center
+\citep{schmittgrohe2004second,kim2008second,andreasen2018pruned,
+blasques2019transformed,coeurdacier2011risky,ajevskis2017semiglobal,
+guerrieri2015occbin,levintal2018taylor}. These are distinct repairs; none
+establishes that a collection of charts is a global solution.
+
+The smallest discriminating comparison places the current single-center,
+second-order, pruned, domain-screened teacher at the bottom of the ladder in
+the perturbation Part. Add one
+source-faithful chart at a time, beginning at states nominated by fresh
+residual or boundary diagnostics. Admit a chart only when distance,
+conditioning, feasibility or regime, and fresh-residual checks pass. Train a
+neural correction on the equilibrium equations, and retain a free neural
+branch where no chart is admissible, as in
+\eqref{eq:perturbation_atlas}--\eqref{eq:chart_correction_loss}.
+
+At matched state, residual-evaluation, optimizer,
+and seed budgets, the primary later criterion is improved fresh equilibrium
+residual and policy or value error against an independent accurate reference
+where available. Teacher loss, coefficient agreement, chart count, stable
+simulation, or a perturbation-domain flag cannot promote the candidate. A
+failed deterministic path, ill-conditioned coefficient system, infeasible
+policy, inconsistent regime, nonfinite value, or high held-out residual makes
+that chart inadmissible. It does not by itself reject the neural solver.
+
+The atlas mechanism has no demonstrated value if the current single chart plus
+residual training matches it on untouched states, or if an unconstrained
+neural solver trained on the same states and budget performs as well. If the
+atlas improves only teacher agreement, the proposed mechanism has failed.
+
+This priority is placed after integration and state coverage because poor
+integration or a collapsed training distribution would confound every chart
+comparison. It precedes generic architecture and optimizer changes because it
+tests a source-grounded local information advantage already adjacent to the
+current code.
+
+\section{Priority four: remove exact economics from the loss tradeoff}
+
+The next hypothesis concerns equations that should never have entered a loss
+tradeoff. DEQN's constrained outputs and the economic layers
+of Azinovic and Zemlicka show that some restrictions can be imposed by
+construction rather than penalty \citep{azinovic2022deqn,azinovic2023homotopies}.
+The Maliar audit simultaneously shows why derivation must precede enforcement.
+
+Where the algebra is valid, parameterize positivity, resource identities, adding-up,
+market clearing, and simple bounds exactly when the transformation is
+one-to-one on the desired solution set. Retain explicit, correctly signed
+complementarity residuals for genuine regime conditions. Report boundary errors
+separately.
+
+Any such construction must preserve every admissible
+equilibrium branch and improve fresh residual or policy accuracy at matched
+capacity. A transformation that cannot represent a boundary solution, a
+smoothed zero set presented as exact, or an incorrectly derived condition
+vetoes the candidate.
+
+There is no useful burden to remove if the baseline already satisfies the
+identity to numerical precision and the architectural constraint worsens
+conditioning or corner accuracy.
+
+\section{Priority five: match representation to the economic state}
+
+Once true identities have been separated from fitted equations, the next
+question is what information the state representation should preserve.
+DeepHAM learns permutation-invariant generalized
+moments; HDMR exploits low-order interactions; anisotropic Smolyak allocates
+resolution unequally across dimensions \citep{han2021deepham,eftekhari2022high,
+judd2014smolyak}. These papers do not agree on a universal representation, but
+they agree that coordinates are not equally informative.
+
+The conservative choice is the weakest structure justified by the model: invariant
+aggregation for exchangeable agents, separate own and aggregate channels,
+declared low-order interaction blocks, or learned moments whose dimension is
+validated out of sample. Compare against a width-matched dense network.
+
+Policy and equilibrium errors must then be evaluated under held-
+out states, shocks, and parameter values. A compressed state that gives low
+training residuals but fails when the distribution changes is insufficient.
+Using future or test information in the encoder vetoes the comparison.
+
+The assumed symmetry or low-order interaction is not useful for that economy
+if the structured model provides no accuracy, robustness, or computational
+gain at matched capacity.
+
+\section{Priority six: use continuation only for diagnosed optimization failure}
+
+Continuation belongs later because it changes the path to the target rather
+than the target's representation. Portfolio models can produce unstable early
+policies that generate bad training states. Homotopy and time-stepping solve
+nearby easier problems first \citep{azinovic2023homotopies,wu2025deepmacrofin}.
+
+When that failure is observed, construct an economically interpretable sequence: relax a
+constraint, reduce shock variance, introduce assets one at a time, shorten the
+horizon, or move from a transient to a stationary equation. Reuse the prior
+solution only between adjacent targets and validate the final target without
+the continuation terms.
+
+Such a comparison is warranted only after the plain
+method displays a repeatable optimization failure rather than inadequate
+capacity, wrong equations, or insufficient budget. Failure to remove the
+homotopy distortion at the final step vetoes a solution claim.
+
+Continuation is unnecessary if a tuned plain baseline reaches the same final
+errors and policy at lower total cost across seeds.
+
+\section{Priority seven: derivative and multi-equation methods remain conditional}
+
+Derivative supervision and gradient intervention are the most conditional
+proposals in this sequence. Deep-MacroFin demonstrates that function and
+derivative errors can diverge. Sobolev training, GradNorm, and PCGrad supply
+possible mechanisms for derivative supervision and loss interaction. None is
+direct evidence for a Maliar improvement.
+
+Derivative targets should therefore enter only when the economic
+calculation requires them and a trustworthy reference or identity exists.
+Introduce adaptive weighting or gradient projection only after per-equation
+diagnostics show scale imbalance or conflict.
+
+The primary criterion must be correct held-out
+derivatives or improved equilibrium accuracy, not a more balanced gradient
+plot. A different zero of the combined objective, worse constraint performance,
+or derivative targets produced by the same inaccurate solver vetoes promotion.
+
+Cross-domain optimizer machinery adds no justified value if simple
+nondimensionalization and architecture repair remove the failure.
+
+\section{Parameter-conditioned solution maps are a separate research question}
+
+Kase, Melosi, and Rottner and Winberry make repeated solution over parameter
+values important for estimation \citep{kase2022estimating,winberry2018method}.
+A parameter-conditioned network $g_\theta(s,\vartheta)$ can amortize computation
+over structural parameters $\vartheta$, but it adds a new approximation domain
+and a new extrapolation problem. It is not a repair to the fixed-parameter
+Maliar method merely because a later application would benefit from it.
+
+A defensible later study would hold out parameter values, compare with
+independently solved reference points, and inspect both policy and derivative
+errors. Only after solver validity is established would likelihood or posterior
+behavior become relevant. The present survey therefore classifies parameter
+conditioning as a high-value extension with a distinct evidence burden, not as
+one of the first source-faithful repairs.
+
+\section{The resulting research order}
+
+The literature supports an order based on how directly a candidate repairs the
+defining method while preserving its target:
+
+\begin{enumerate}
+  \item compare AiO with larger off-diagonal integration at matched cost;
+  \item broaden and stratify state coverage;
+  \item compare the current perturbation teacher with one residual-selected
+        additional chart, then expand toward a gated atlas only if the smaller
+        comparison passes;
+  \item enforce valid identities architecturally and test regimes separately;
+  \item introduce state representation matched to economic symmetry;
+  \item use continuation for a demonstrated policy--state optimization loop;
+  \item consider derivative and multi-equation optimization only after direct
+        target, coverage, and representation defects are controlled; and
+  \item treat parameter-conditioned solution as a later extension with its own
+        state--parameter validation.
+\end{enumerate}
+
+This order is not a claim that the first item will yield the largest empirical
+gain. It is an order of scientific interpretability. The first comparisons
+alter one component closest to AiO; later comparisons change more of the
+method and therefore require stronger controls.
+
+\section{Conclusion}
+
+The literature does not support a simple story in which neural networks replace
+classical numerical economics. Parameterized expectations already selected
+economically meaningful forecast functions. Projection made residuals and
+domains explicit. Simulation methods learned on the ergodic set and exposed
+regression and integration error. Perturbation supplied coherent local
+derivative information at low dimensional cost, then confronted the difference
+between local accuracy, stable simulation, and broad equilibrium accuracy.
+Sparse and adaptive methods exploited anisotropy and domain geometry. Neural
+methods then made richer function classes and stochastic-gradient solution
+practical, while rediscovering the old questions in new forms.
+
+Maliar, Maliar, and Winant's durable contribution is the unification of several
+solution routes and the AiO identity for the square of a conditional residual.
+Its limitations are equally precise: two shock draws do not certify state
+coverage, constraints, representation, optimization, perturbation-chart
+coverage, or independent accuracy.
+DEQN, DeepHAM, neural PEA, sparse component representations, economic layers,
+homotopy, and continuous-time neural PDE methods each illuminate one of those
+open dimensions. Because their models and diagnostics differ, their headline
+numbers cannot select a universal winner.
+
+The best-supported next step is therefore not an eclectic ``improved neural
+solver.'' It is a sequence of controlled, target-preserving comparisons
+beginning with integration and state coverage. Only after those are controlled
+does the literature justify testing whether a second, residual-selected
+perturbation chart improves the neural training surface. A gated atlas with
+residual correction is the ambitious endpoint, not the first experiment and
+not a global-solution claim. Correct structural constraints and economically
+matched representation remain separate subsequent hypotheses. This conclusion
+is narrower than a generic deep-learning agenda and more useful: every proposal
+has a source, mechanism, comparison, veto, and result that would make it
+unnecessary.
+
+\begin{boundary}
+This conclusion is a literature-derived research program. No candidate has been
+implemented or tested in this campaign. The survey establishes neither a
+global solution, solver superiority, nor downstream statistical validity.
+\end{boundary}
+
+\appendix
+
+\section{Search scope, exclusions, and access limitations}
+
+The scholarly argument above is supported by a bounded systematic search. The
+pre-existing recorded surface contains all 39 references in Maliar et al., 102
+exact OpenAlex citing works, fourteen provider campaign reports, and depth-two
+sources needed for equations or mechanisms. After identity consolidation, 986 rows have one
+disposition: 661 are irrelevant to this survey with a reason, three potentially
+relevant records are unavailable, and 22 retain unresolved identity problems.
+
+These counts establish screening coverage, not the quality or truth of the
+survey. Technical claims use inspected full texts or a stated access-limited
+boundary. Den Haan and Marcet (1990), Judd (1992), Duffy and McNelis (2001), and
+the main Judd, Maliar, and Maliar (2017) article were not available as lawful
+public full texts in this campaign. They therefore anchor only bounded
+historical or abstract-supported claims. The DEQN discussion uses the inspected
+author working paper and repository, with no assertion that it is identical to
+the journal version.
+
+The perturbation extension adds three durable search campaigns, conducted with
+ResearchAssistant. They cover foundations, heterogeneous-agent methods, and
+regimes, and contain 93
+metadata requests, 994 provider rows, and 654 within-campaign unique records
+before cross-campaign deduplication. Crossref and OpenAlex returned capped
+results; Semantic Scholar was available in one campaign and unavailable in
+two, and later requests encountered OpenAlex anonymous-budget exhaustion and
+Semantic Scholar HTTP 429. The intended semi-global campaign produced no
+bundle and is recorded as a failed search action, not an absence-of-literature
+result. Exact-title and citation-led retrieval supplied the Ajevskis,
+Andreasen--Kronborg, and Taylor-projection sources instead.
+
+Examples explicitly screened as irrelevant include empirical forecasting,
+economic-agent learning rather than numerical equilibrium solution, fluid and
+nuclear Monte Carlo, option pricing without a dynamic-economic solver link,
+traffic equilibrium, chemistry, epidemiology, and unrelated works returned by
+ambiguous keywords. The perturbation searches additionally returned molecular,
+fluid, orbital, structural, electrical, genetic, and generic Markov or neural
+``perturbation'' records. They are explicitly irrelevant because they do not
+approximate a recursive economic-equilibrium policy; mixture-of-experts,
+distillation, PINN sampling, polynomial chaos, and Volterra-series records are
+supporting only unless an inspected bridge is supplied. These records remain
+in the durable provider bundles and relevance ledger; enumerating them in the
+main argument would not teach the relevant literature.
+
+The search is exhaustive only within its recorded seed, citing, provider, and
+depth-two surface. It cannot prove the absence of private, unindexed, future,
+Google-Scholar-only, or inaccessible literature.
+
+\section{Questions for the human reader}
+
+The reconstructed survey should not be accepted because it compiles. A reader
+who has not opened the central papers should be able to answer:
+
+\begin{enumerate}
+  \item Why did parameterized expectations approximate a forecast rather than
+        a policy, and what failure did simulation introduce?
+  \item What does projection expose that a stochastic neural loss can hide?
+  \item What exactly is new in Maliar et al., given earlier neural PEA work?
+  \item Why are DEQN, DeepHAM, neural PEA, and Deep-MacroFin different methods
+        rather than four architectures for one target?
+  \item Which published experiments are comparable, and which are not?
+  \item Why does off-diagonal Monte Carlo preserve the AiO target while the
+        square of a sample mean does not?
+  \item What is expanded in perturbation, why is first order certainty
+        equivalent, and what do second and higher orders add?
+  \item Why can a correctly derived higher-order policy explode in simulation,
+        what does pruning change, and why does stable simulation not establish
+        global equilibrium accuracy?
+  \item How do a risky steady state, deterministic path, regime-specific
+        solution, transformed basis, and Taylor-projection center widen
+        perturbation in different ways?
+  \item Which perturbation and neural-training facilities are already present
+        in \texttt{dsge\_hmc}, and which proposed atlas elements are absent or
+        only documented?
+  \item Why must chart admission use fresh residual, feasibility, conditioning,
+        and regime evidence rather than teacher--network agreement?
+  \item How can a policy-generated training distribution hide a wrong regime?
+  \item When is an exact architectural restriction better than a penalty, and
+        when can it be wrong?
+  \item Which improvement should be tested first, when should a second
+        perturbation chart enter, what would falsify the atlas hypothesis, and
+        why does that order follow from the literature?
+\end{enumerate}
+
+If the reader needs the original papers merely to discover the answer to these
+questions, the survey remains incomplete.

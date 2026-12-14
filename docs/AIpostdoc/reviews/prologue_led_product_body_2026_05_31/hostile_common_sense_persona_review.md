@@ -1,0 +1,16 @@
+VERDICT: PASS
+
+| test | answer |
+| --- | --- |
+| Retell Test: what is this artifact about, in plain language? | It proposes a local “AI Postdoc Workbench”: a command-line/library control loop that keeps an AI research agent tied to the real task objective, blocks vague or off-target artifacts, forces repair of the same artifact, routes only passed artifacts to the right review, and saves the next safe step after interruption. |
+| Who is the intended reader/user? | A PI, senior researcher, or research-engineering lead supervising AI agents on long scientific or writing projects. A secondary reader is a builder who would implement the first local slice. |
+| Decision Test: what decision is the artifact asking the reader to make? | Whether the first build should be a repository-local Workbench loop with objective contracts, blocking diagnostics, same-artifact repair, scoped review routing, and saved-frontier resume behavior. The artifact argues yes. |
+| Page-Proportion Test: how many pages/screens, how many carry the actual argument, where does patience run out? | Four pages. Pages 1–2 establish the problem, user, job, and workflow. Page 3 gives the first build path and the key distinction from a document generator. Page 4 gives evidence boundaries and vetoes. Most pages carry the argument. Patience does not seriously run out, though the evidence section is still somewhat abstract. |
+| Two-Minute Memory Test: what do you remember after reading? | The product is not another document generator. It is a local control surface that records the task contract, blocks advancement when the artifact misses the contract, forces same-artifact repair, routes review only after a pass, and resumes from the saved frontier. The first build should be small and CLI/library-based. |
+| Confusion Ledger: first confusing page/paragraph and repeated confusions | The first mild confusion appears in section 6, where “Checkbox Opera,” product-design packages, trace packages, and review gates are named as evidence. The artifact explains their role enough that I do not need repo history, but these references are less self-contained than the preceding product argument. Repeated confusion: “Workbench” is clear as a concept, but its exact implementation boundary between CLI, library, and agent harness remains high-level. |
+| No-Rescue Rule: did you need outside context, source files, repo history, or governance claims? | No. The artifact can be understood from the rendered text alone. Some witness materials are named, but the core proposal does not depend on knowing them. |
+| Common-Sense Veto: what ordinary reader expectation fails, if any? | No blocking ordinary-reader failure. The first action is concrete enough: build the repository-local loop with Objective Contract, Defect Response, Step Verdict, Review Router, Frontier Store, and test it on a careful-sounding but action-missing product-design section. The artifact is still a design proposal, not proof of product capability, and it says so. |
+
+Accepted scope: common-sense understanding of the rendered artifact only.
+
+Non-claims: this does not certify product acceptance, thesis progress, implementation readiness, production readiness, product capability, BGS correctness, or monograph completion.

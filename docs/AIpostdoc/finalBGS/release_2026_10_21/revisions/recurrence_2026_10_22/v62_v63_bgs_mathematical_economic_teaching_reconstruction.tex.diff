@@ -1,0 +1,210 @@
+--- v62/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v63/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -10383,6 +10383,7 @@
+ both can be positive results without becoming independent structural
+ replication.}
+ 
++\Needspace{29\baselineskip}
+ \section*{The Dossier In One View}
+ % BGS-VISUAL-P216 (D228)
+ \BGSVisualPlacement{P216}
+@@ -10424,18 +10425,54 @@
+ \section*{Exact Table Reproduction And Its Posterior Boundary}
+ 
+ The captured author-listed sampler is a $445{,}401{,}808$-byte HDF object whose
+-exact summary route reproduces the printed central tables. The
+-portfolio-adjustment-cost row remains a useful reader warning: its printed posterior mean
+-lies outside the reported interval.
++summary route reproduces the printed central tables. Here reproduction means
++retaining the same recorded draws, applying the sampler-summary calculation,
++and comparing each reported statistic after rounding to the paper's three
++decimal places. All 35 compared rows of the main tables and all 19 rows of
++Appendix Table D.1 pass that comparison. It is a check of how the published
++numbers were obtained from the captured sample; it is not a fresh estimation
++using independently generated draws.
+ 
+ This reproduces the stored-summary route at printed precision and rules
+ out a new local transcription error in those reproduced rows. The inspected
+ \code{mcmc_summary} helper reports a shortest empirical 90\% interval on the
+ pooled retained draws, despite column names \code{hpd_5} and \code{hpd_95}.
+-Those endpoints need not be the fifth and ninety-fifth percentiles. A mean
+-outside that interval can occur for an asymmetric or multimodal sample, but
+-the summary alone does not identify its cause or rule out errors in the
+-original summary procedure. It also does not establish adequate mixing.
++Those endpoints need not be the fifth and ninety-fifth percentiles. An
++equal-tail interval fixes the probability excluded from each tail; a shortest
++interval lets those two tail probabilities differ to reduce its width.
++
++To see the calculation, sort the $N$ retained values of one parameter as
++$x_{(1)}\leq\cdots\leq x_{(N)}$. The inspected helper sets
++$k=\lfloor0.9N\rfloor$, compares the widths of consecutive windows, and returns
++\[
++ j_* = \operatorname*{arg\,min}_{1\leq j\leq N-k}
++       \bigl(x_{(j+k)}-x_{(j)}\bigr),
++ \qquad [x_{(j_*)},x_{(j_*+k)}].
++\]
++Thus the chosen endpoints enclose $k+1$ ordered values under this convention,
++approximately 90\% of the sample, rather than exactly $k$ values. Pooling the
++draws supplies the values for this calculation; it does not make dependent
++draws independent. The inspected helper files were captured from the
++historical environment, but their original runtime hashes were not recorded.
++They explain the available summary implementation without establishing byte
++identity with every dependency used in the original run.
++
++\Needspace{15\baselineskip}
++A mean can lie outside a shortest interval. Consider a teaching distribution
++with probability $0.9$ spread uniformly over $[0,1]$ and probability $0.1$
++spread uniformly over $[100,101]$. Its shortest interval containing 90\% of
++the probability is $[0,1]$, whereas its mean is
++\[
++ 0.9\,\frac{0+1}{2}+0.1\,\frac{100+101}{2}=10.5.
++\]
++The remote tenth of the distribution pulls the mean well beyond the interval
++containing the other nine tenths. This constructed distribution explains the
++possibility; it is not a diagnosis of the portfolio-adjustment-cost parameter
++in the captured sampler. For that parameter the printed mean is $0.572$ and
++the printed interval is $[0.027,0.152]$. An asymmetric or multimodal sample
++could produce such a relationship, but those three numbers alone neither
++identify its cause nor rule out an error in the original summary procedure.
++They also cannot establish adequate mixing.
+ 
+ Exact table reproduction does not remove the convergence boundary. The captured
+ backend contains 4,500 iterations and 199 chains rather than the 5,000 and 200
+@@ -10452,6 +10489,27 @@
+ author plotting semantics. Figures 2--3 recreate the six-panel counterfactual
+ objects and the headline quantities from public stored output. Figures 4--5
+ reach the published author-style draw counts through the captured sampler.
++
++These graphs answer different economic questions. Figure 1 describes the
++recorded balance-sheet quantities. Figures 2--3 ask how the saved baseline
++paths differ from paths with the purchase policies removed: the comparison is
++baseline minus policy removal, using the averaging and date conventions
++explained in the preceding chapter. Figures 4--5 instead trace the response
++to a specified shock for each sampled parameter vector. A parameter vector
++sets the propagation of the shock, so changing that vector changes the entire
++response path even when the shock experiment is held fixed.
++
++The uncertainty displays need the same care. At each horizon, the median
++response and the 2.5th and 97.5th percentiles are computed across parameter
++draws. These are pointwise 95\% bands: the range concerns the response at that
++particular horizon. They do not say that 95\% of complete response paths remain
++inside the band at every horizon. Figure 4 uses 2,000 prior and 2,000 posterior
++draws for linear responses over 40 quarters. Figure 5 uses 2,000 posterior
++draws for nonlinear responses over 30 quarters; its dashed response at a
++single mean parameter vector is a separate calculation, not another
++uncertainty band. Section~\ref{sec:release-irf-conventions} gives the shock
++normalization, retained-draw selection and annualization conventions needed
++to reproduce these calculations.
+ 
+ For scientific reading, the important comparison is the economic shape and
+ underlying coordinates, not the font or line thickness. Figures 2--3 carry the
+@@ -10469,11 +10527,12 @@
+ chapter: a graph can be reproducible as an author-output object while its path
+ is not independently validated as an exact structural OBC solution.
+ 
+-The later figure section provides the side-by-side comparison sheets,
+-the regenerated full-page graphs, trace dossiers, and every bounded appendix
+-mechanism figure. In the main path, the table above is the comparison key: it
+-prevents eleven consecutive figure pages from asking captions to carry the
+-entire evidentiary hierarchy.
++The later figure section provides side-by-side comparisons, regenerated
++full-page graphs, sampler traces and the bounded appendix mechanism figures.
++Read those pictures with the distinction just established: a matching
++published curve can show successful recovery of saved output, while an
++independent economic calculation still has to reproduce its coordinates and
++satisfy its equilibrium conditions.
+ 
+ \section*{Best-Available Appendix I--L Reconstructions}
+ % BGS-VISUAL-RECALL-D229
+@@ -10485,38 +10544,74 @@
+ ranked, falsifiable reconstructions.
+ 
+ \begin{description}
+-\item[Appendix I: endogenous QE.] A finite source-root-projected candidate
+-exists, together with linear no-QE and decomposition proxies. The recoverable
+-likelihood continues to favor a capital-purchase shock scale above the printed
+-Table I.3 interval. This is a source-surface tension, not a paper-error proof.
++\item[Appendix I: endogenous QE.] A finite candidate exists after the roots
++governing the bond- and capital-purchase dynamics are reset near their
++published values. These roots determine how a purchase disturbance persists
++or decays over time. Resetting them brings the local purchase processes closer
++to the source before the remaining parameters are refined; it does not recover
++an unobserved author estimation. Linear no-QE and decomposition approximations
++are also available. In the inspected local profile, the likelihood continues
++to rise at capital-purchase shock scales above the printed Table I.3 interval.
++The local calculation and the published interval therefore remain in tension.
++The local result is not proof that the paper is wrong, because a different
++shock-unit convention or an unrecovered same-variant estimation could matter.
+ The conclusion would be reconsidered if either the same-variant
+ posterior/output object became available or an official shock-unit
+ transformation and figure route resolved the discrepancy.
+ 
+ \item[Appendix J: pre-crisis sample.] Two endpoints are source-backed. The
+-2008Q2 endpoint follows the table captions and has the stronger table-style
+-local objective; 2008Q3 follows the prose and is the cleaner covariance-frontier
+-candidate. The report retains both rather than inventing endpoint authority.
+-A same-endpoint posterior/output object would decide the issue.
++2008Q2 endpoint follows the table captions; 2008Q3 follows the prose. Adding
++2008Q3 changes the observations used to fit the model, so their objective
++values cannot rank fit on a common sample. After bounded refinements, the
++2008Q3 candidate passes the inspected local curvature and proposal checks;
++the 2008Q2 candidate still admits a material improvement from a trial move.
++Curvature describes how the objective bends near the candidate, while a
++proposal check asks whether nearby trial parameters improve it. Neither test
++determines the endpoint intended by the authors, proves that the candidate is
++the true mode, or supplies a validated full covariance matrix or posterior.
++Both endpoint interpretations therefore remain. A same-endpoint author
++posterior/output object, with an explicit observation window, would resolve
++the intended comparison.
+ 
+ \item[Appendix K: extended sample.] The mechanics object is runnable, but its
+-posterior geometry is ridge-like and weakly identified. Linear official-mask
+-proxies are available; nonlinear same-object figures are not. A reviewed
+-ridge-aware posterior-functional protocol tied to Tables K.6--K.7 and Figures
+-K.13--K.15, or the same-variant author objects, would reopen the claim.
++inspected local parameter profiles contain a ridge: several combinations
++change the objective little over the explored region. This is evidence of
++weak local discrimination, not a demonstration of global non-identification.
++Linear approximations using the official regime mask are available; nonlinear
++figures for the same published calculation are not. Recall why an economic
++response can be more informative than one parameter at a time. Two parameter
++combinations can differ substantially while producing similar output or
++inflation responses, or they can fit similarly while implying different
++policy effects. A posterior functional is such a response or economic summary
++evaluated across the posterior parameter draws. A reviewed method that explores
++the ridge and checks these functionals against Tables K.6--K.7 and Figures
++K.13--K.15 would reopen the question. It would require adequate posterior
++exploration, not merely a second local optimum. Recovering the same-variant
++author objects would provide another way to make the comparison.
+ 
+ \item[Appendix L: borrowing households.] A finite ranked approximation exists,
+ but four relations remain under-specified in the public sources: the private-loan stock or
+ balance-sheet scale, patient/borrower aggregation in observables, the debt
+-stabilizer, and the BAA/private-loan measurement and covariance route. Linear
+-proxies are finite; nonlinear paths and posterior readiness fail. Source
++stabilizer, and the BAA/private-loan measurement and covariance route. Each
++omission changes a necessary part of the calculation. The loan scale determines
++how a household liability enters the intermediary's balance sheet. Aggregation
++determines how patient and borrowing households jointly produce the measured
++quantity. The debt stabilizer determines how borrowing returns toward a
++sustainable path. The measurement and covariance relations determine how the
++BAA spread and private-loan variables are compared with data and how their
++unexplained movements are attributed to shocks or measurement error. Finite
++linear approximations show that selected local calculations can be made; they
++do not supply these missing relations or establish nonlinear paths and a
++usable posterior. Those latter checks fail in the inspected reconstruction. Source
+ evidence defining those relations plus a same-variant posterior/output route
+ would overturn the unresolved issue.
+ \end{description}
+ 
+-These reconstructions are more informative than a flat list and more
+-honest than relabeling baseline objects as appendix replications. They say what
+-the reader can learn now and what new evidence would change the conclusion.
++The four conclusions concern different obstacles: purchase-shock units in
++Appendix I, the observation window in J, local parameter discrimination and
++economic-response stability in K, and incompletely specified household and
++measurement relations in L. Each requires its own evidence. A successful
++baseline calculation cannot resolve all four at once.
+ 
+ \section*{Published-Object Findings And Their Scope}
+ 

@@ -1,0 +1,43 @@
+--- v15/source/sme_scene_computation.tex
++++ v73/source/sme_scene_computation.tex
+@@ -7,12 +7,20 @@
+ 
+ \section{One Hidden State And One Observation}
+ 
+-Let $n_t$ denote bank net worth and let the model transition be
++Return to the bank whose wealth must be inferred from imperfect observations.
++For this scalar teaching example, measure net worth and the reported
++balance-sheet quantity in the same arbitrary units. These are illustrative
++values, not a BGS calibration. Let $n_t$ denote bank net worth and
++$\varepsilon_t$ an unanticipated change in it. The transition is
+ \begin{equation}
+ n_t=0.8n_{t-1}+\varepsilon_t.
+ \label{eq:sme-computation-transition}
+ \end{equation}
+-Suppose the database records a balance-sheet measure with noise:
++The coefficient $0.8$ carries part of yesterday's net worth into today's
++prediction. For example, a previous conditional mean of $10$ and a
++zero-mean innovation give a current prediction of $8$.
++Suppose the database records a balance-sheet measure with measurement
++error $\eta_t$, also in net-worth units:
+ \begin{equation}
+ y_t=n_t+\eta_t.
+ \label{eq:sme-computation-measurement}
+@@ -57,10 +65,14 @@
+ n_{t|t}=8+0.5(10-8)=9.
+ \label{eq:sme-computation-filter-update}
+ \end{equation}
+-The update moves halfway from the model prediction to the observation because
+-the two sources are declared equally uncertain. If $R$ were four times larger,
++Here $n_{t|t}$ denotes the conditional mean after observing date $t$;
++it does not mean that the hidden state is now known to equal $9$.
++The posterior variance is $V=(0.08)(0.08)/0.16=0.04$, so uncertainty
++remains around that estimate. The update moves halfway from the model
++prediction to the observation because the two sources are declared equally
++uncertain. Holding $P$ fixed, if $R$ were four times larger,
+ the update would move much less; if $P$ were four times larger, it would move
+-more. The formula is a statistical translation of the transition and
++more with $R$ held fixed. The formula is a statistical translation of the transition and
+ measurement declarations, not an additional economic law.
+ 
+ The state update answers how our estimate changes. The likelihood

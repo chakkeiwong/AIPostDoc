@@ -1,0 +1,306 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                                                 160
+
+Iterating once gives xt+2 = N 2 xt + (I + N )q0 r̄; iterating k times gives
+                                                 k−1
+                                                               !
+                   Et xt+k = N xt +                                q0 r̄ = N k xt + (I − N )−1 (I − N k )q0 r̄.       (11.16)
+                                                 X
+                                       k                   i
+                                                       N
+                                                 i=0
+
+Boehl’s terminal condition says that at the first unrestricted date the controls must lie on the
+unconstrained solution manifold, c = Ωs, equivalently Ψ[s c]′ = 0. Applying Ψ to (11.16) and
+solving the resulting linear equation for the unknown current control vector ct gives (11.15). Thus
+the duration guess k turns the nonlinear occasionally binding problem into one linear solve plus
+inequality checks.
+    If the constraint is expected to bind only after l periods, the economy first evolves under N
+                                                                                                b and
+then under N . The solution becomes
+                                                                   "       #
+                                                                     st−1
+                    f (k, l, st−1 ) = ct :        ΨN N k bl
+                                                                          = −Ψ(I − N )−1 (I − N k )q0 r̄.             (11.17)
+                                                                      ct
+
+The expected future vector can be written as a function
+
+                                               Et xt+j | (l, k) = Fj (l, k, st−1 ),                                   (11.18)
+
+where Fj applies the slack transition for the first l periods and the constrained transition for the
+next k periods, adding the geometric-sum term for the lower bound during the constrained portion.
+In words, l tells us how many periods the notional Taylor-rule economy runs before the lower bound
+binds, and k tells us how long the bound is expected to bind once it starts. The pair (l, k) is not
+assumed correct. It is a candidate spell that must pass the inequalities in the next section.
+
+
+11.5       Equilibrium Spell Conditions
+
+what must hold before, during, and after a candidate spell?
+
+                    slack before               binding spell                   first slack date     exit inequality
+
+
+
+
+Visual. duration is selected by inequalities across the whole episode.
+
+   Closed form does not make a candidate automatically correct. Equations for a proposed (l, k)
+generate only a conditional trajectory. That trajectory is an equilibrium spell only if its scalar
+constraint index lies on the correct side of the bound before, during, and after the proposed interval.
+OccBin applies the same forward verification; here the path comes from stored affine maps.
+   In the non-transition case, a duration k ∗ is part of a rational expectations equilibrium when
+the constraint binds immediately, remains binding for exactly k ∗ periods, and is slack thereafter.
+Equivalently,
+
+                    p0 Et [xt+j+1 | k ∗ ] + m0 xt+j | k ∗ < r̄,                                    0 ≤ j < k∗ ,       (11.19)
+                                           ∗                           ∗                                  ∗
+                    p0 Et [xt+j+1 | k ] + m0 xt+j | k ≥ r̄,                                        j≥k .              (11.20)
+
+With a transition period, a pair (l∗ , k ∗ ) is an equilibrium if
+
+         p0 Et [xt+j+1 | (l∗ , k ∗ )] + m0 xt+j | (l∗ , k ∗ ) ≥ r̄,                       j < l∗ and j ≥ l∗ + k ∗ ,   (11.21)
+                            ∗      ∗                           ∗    ∗                      ∗        ∗     ∗
+         p0 Et [xt+j+1 | (l , k )] + m0 xt+j | (l , k ) < r̄,                             l ≤j <l +k .                (11.22)
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                                      161
+
+The first line says the scalar constraint index is at or above the bound before and after the spell.
+The second says it is below the bound during the spell, so the max operator selects the bound.
+    Boehl’s printed Proposition 1 instead compares the k ∗ path at date t + k with every shorter-k
+path and prints the k ∗ value at or above the bound and the shorter-path value below it. For k < k ∗ ,
+however, date t + k lies inside the k ∗ spell and is the first slack date of the shorter spell. The printed
+signs are therefore reversed relative to the paper’s regime law, its general conditions (20)–(21), its
+later search algorithm, and the official implementation. The non-transition display above is the
+l = 0 specialization of those internally consistent general conditions.
+
+
+11.6       Preprocessing When The Simple Inverse Is Not Available
+
+how can QL expose solvable state–control blocks without selecting a lower-bound
+regime?
+
+                           original coordinates compare the same object rank-revealing blocks
+                               QL or SVD                                   null directions
+
+
+Visual. the rotation exposes independent equation blocks; the regime inequalities still decide whether a
+candidate path is valid.
+
+    The simple derivation assumed that the matrices multiplying expected future variables can be
+inverted as a whole. Real DSGE systems often contain identities and static equations, so that
+inverse need not exist. This is a linear-algebra obstacle, not evidence of a new economic regime. A
+QL decomposition rotates the equations and exposes blocks that can solve first for next period’s
+states and then for current controls. The subscripts “11, 12, 21, 22” below name those state/control
+blocks; they are not four new economic sectors.
+    A two-equation analogy fixes the purpose before the notation expands. Suppose one row is a
+static accounting identity and the second moves a state forward. Trying to invert both rows as if
+both forecast tomorrow can fail because the static row contains no independent future motion. A
+change of basis can place the genuine transition row in one block and the contemporaneous identity
+in another. We then solve the transition block for next period’s state and use the identity block
+to recover today’s control. QL decomposition performs that separation for the large system while
+preserving the solutions of the original linear equations.
+    No approximation is introduced by the rotation itself. The assumptions below are instead rank
+conditions on the blocks that must be inverted. If one of those blocks is singular, the displayed
+recursion is unavailable for that state–control partition; the correct response is to revise the partition
+or use a rank-revealing solve, not to declare a new lower-bound path.
+
+A numerical rank-revealing example. Here is the smallest concrete version of the problem. It
+is a local illustration of the rank logic, not a matrix copied from Boehl’s applied system. Let st−1
+be an inherited state and let c1t , c2t be current controls. Suppose the written system is
+
+                                             1 0 " #      1
+                                                              
+                                                  c1t
+                                            2 0      = 2 st−1 .                                        (11.23)
+                                                         
+                                                   c2t
+                                             0 1          0
+                                            | {z }             |{z}
+                                                M                N
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                                         162
+
+The first two rows are the same accounting relation written at two scales; the third says that the
+second control is zero. The 3 × 2 control block is not square, but it has full column rank two. A row
+rotation of the first two equations,
+                          √       √                      √                      √ 
+                        1/ √5 2/√5 0                        5 0                     5
+                                                              
+
+                Q = −2/ 5 1/ 5 0 ,             QM =  0 0 ,          QN =  0  ,           (11.24)
+                                                                              
+                          0       0    1                   0 1                     0
+
+exposes one independent state equation, one redundant zero row, and the second-control equation.
+The rank decision is therefore 2: retain rows one and three and record row two as their linear
+combination. If the source ordering placed c2t before c1t , the corresponding column permutation
+would simply exchange the two columns before this row rotation; it would not change the solution
+set.
+     The transformed independent equations solve in one line,
+                                                                                     "    #   "    #
+                      √            √                                                     c1t   s
+                          5c1t =       5st−1 ,       c2t = 0,        =⇒                      = t−1 .          (11.25)
+                                                                                         c2t     0
+
+The zero row adds no restriction because the second equation in the original system is exactly twice
+the first. Since Q is invertible and the omitted equation is already implied by the retained one,
+premultiplication and row selection preserve the original solution set. The large QL preprocessing
+does the same work: it identifies equations with independent state or control information, solves
+those blocks, and maps the solution back to the economic variables. A singular retained block,
+an identity mistaken for an independent transition, or an incorrect state–control permutation
+is a numerical or classification defect. It is not evidence that the lower-bound economy has no
+equilibrium.
+    Boehl’s practically relevant case applies QL decompositions to M and M      c, premultiplies the
+two systems, and partitions the transformed matrices by states and controls. Let ns = dim(st )
+and nc = dim(ct ). Thus P11 , M11 ∈ Rns ×ns , P12 ∈ Rns ×nc , P21 , M21 ∈ Rnc ×ns , and P22 ∈ Rnc ×nc ;
+the identity block is the nc × nc identity. The hatted blocks have the same dimensions. These
+dimensions distinguish a redundant equation from a missing control before the recursion begins.
+                      "                #    "        #   "          #"           #
+                       Pb11 Pb12     st    M   0                         st−1
+                                         = c11
+                                           c
+                                 Et                                                       when slack,         (11.26)
+                       P21 P22
+                        b    b      ct+1   M21 I                          ct
+
+and            "            #      "       #     "           #"      #       "       #
+                   P11 P12     st    M11 0                      st−1   h
+                           Et      =                                 + 0,s r̄                 when binding.   (11.27)
+                   P21 P22    ct+1   M21 I                       ct    h0,c
+For a candidate spell, define
+
+                                                     ct = f (l, k, st−1 ),                                    (11.28)
+                                                     st = g(l, k, st−1 ).                                     (11.29)
+
+For fixed (l, k), both functions are affine in the inherited state:
+
+                                        f (l, k, st−1 ) = fe(l, k)st−1 + f¯(l, k)r̄,                          (11.30)
+                                        g(l, k, st−1 ) = ge(l, k)st−1 + ḡ(l, k)r̄.                           (11.31)
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                                  163
+
+When k > 0, these maps can be computed recursively. If l > 0, today is still slack, and next
+period’s control map is f (l − 1, k, ·). If l = 0, today binds, and the next control map is f (0, k − 1, ·).
+Substitution into the corresponding system gives
+                                        −1 
+                                                c11 s − Pb12 f¯(l − 1, k)r̄ ,
+                                                                           
+                 Pb11 + Pb12 fe(l − 1, k)
+                
+                                                M                                       l > 0,
+   g(l, k, s) =                           −1                                                        (11.32)
+                                                 M11 s + h0,s r̄ − P12 f¯(0, k − 1)r̄ , l = 0,
+                                                                                     
+                 P11 + P12 fe(0, k − 1)
+                
+
+                                                        c21 s + Pb22 f¯(l − 1, k)r̄,
+                                        
+                 Pb21 + Pb22 fe(l − 1, k) g(l, k, s) − M                                     l > 0,
+   f (l, k, s) =                                                                                      (11.33)
+                 P21 + P22 fe(0, k − 1) g(l, k, s) − M21 s + P22 f¯(0, k − 1)r̄ − h0,c r̄, l = 0.
+                                           
+
+
+For each pair (l, k), these equations store slopes and intercepts mapping inherited states into current
+controls and next states. The l > 0 branch removes one slack date; the l = 0 branch removes one
+binding date. During estimation, a candidate can therefore be evaluated with a stored affine map
+and then tested against (11.22), without resolving its anticipated path from scratch.
+   Boehl’s printed equations (28)–(29) attach the unhatted blocks to l > 0 and the hatted blocks
+plus h0 to l = 0. That assignment is the reverse of his printed slack and binding systems (22)–(23).
+The branches above follow direct substitution into those regime systems: slack dates use the hatted
+blocks and binding dates use the unhatted blocks plus the bound forcing.
+
+One numerical affine spell recursion. The preceding formula is easier to trust when its
+recursion is made numerical. Take one inherited state and one current control, so every state/control
+block in (11.27) is 1 × 1. For a binding date, use the illustrative transformed blocks
+                   P11 = 1,        P12 = 0.25,    P21 = −0.10,     P22 = 1,
+                                                                                                       (11.34)
+                  M11 = 0.60, M21 = 0.20, h0,s = 0.10,             h0,c = 0,   r̄ = −0.02.
+These numbers are chosen only to expose the mechanics. Suppose that after one binding period the
+slack solution supplies the terminal control map ct+1 = 0.5st , with zero intercept. Substitution into
+the first transformed row gives the next-state map for a one-period spell:
+                       0.60st−1 + 0.10(−0.02)
+      g(0, 1, st−1 ) =                         = 0.533333st−1 − 0.001778,                              (11.35)
+                            1 + 0.25(0.5)
+     f (0, 1, st−1 ) = −0.10 + 1(0.5) g(0, 1, st−1 ) − 0.20st−1 = 0.013333st−1 − 0.000711.             (11.36)
+                                     
+
+Thus the inherited state determines today’s control through f and propagates to tomorrow through
+g. The lower-bound inequalities can then be checked on the resulting path rather than assumed. Let
+the notional margin be χt = 0.30st−1 +0.10ct − r̄. At st−1 = −0.10, the recursion gives ct ≃ −0.00204
+and χt ≃ −0.0102 < 0, so the binding equation is consistent today. It gives st ≃ −0.0551, and the
+terminal slack map gives ct+1 ≃ −0.0276, so χt+1 ≃ 0.0007 ≥ 0. The candidate therefore passes
+the binding-date and first-exit checks in this toy system. Calling it a valid one-period spell would
+additionally require the margin to remain nonnegative at every later slack date; the illustrative blocks
+do not specify that continuation. The calculation still shows what QL preprocessing contributes:
+it turns a proposed duration into explicit affine maps, after which the economic binding/slack
+inequalities decide whether that duration is an equilibrium. It does not replace those inequalities.
+
+
+11.7      Equilibrium Selection And Failure Cases
+
+how do no spell, one spell, multiple spells, matrix singularity, and a constraint index
+tied to the wrong economic rate differ?
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                                     164
+
+
+                                                    candidate spell
+
+
+
+
+                                                                                    multiple or
+                inequalities fail                   one valid spell
+                                                                                   mapping failure
+
+
+
+Visual. these outcomes and failures require different diagnoses and conclusions.
+
+   The spell search can find no equilibrium, one equilibrium, or multiple candidate spell pairs. In
+the applied ZLB setting Boehl reports an active selection convention: if several pairs satisfy the
+equilibrium conditions, the algorithm chooses the pair with the lowest transition time l. Economically,
+that means the earliest-starting lower-bound episode is selected among multiple consistent paths.
+   This matters for BGS because a large estimated model can fail for several different reasons:
+
+  Failure mode                      Mathematical meaning                    Reconstruction implication
+  No spell found                    no (l, k) satisfies the binding/slack   do not call the candidate solved;
+                                    inequalities over the searched grid     inspect policy rule, steady state,
+                                                                            and shock size
+  Multiple spells                   several (l, k) pairs satisfy the        record the selection convention
+                                    inequalities                            before interpreting dynamics
+  Matrix singularity                the transformed state-control           use the preprocessed QL/SVD
+                                    recursion cannot be inverted in the     form or revise the state-control
+                                    required block                          partition
+  Wrong constrained object          the vector m or (p, m) does not         fix the economic mapping before
+                                    extract the notional rate used in the   blaming the numerical method
+                                    economic ZLB condition
+
+These cases are not interchangeable implementation details. A bounded search failure, multiplicity,
+a singular equation block, and an incorrect notional-rate selector each support a different conclusion.
+Only after identifying which case occurred can the reconstruction decide whether to widen the
+search, declare a selection rule, repair the state–control partition, or correct the economic mapping.
+
+
+11.8       Why This Matters For BGS
+Boehl–Strobel and BGS-style estimation need this saving because a medium-scale model may
+encounter the lower bound at many data dates. A filter or posterior sampler evaluates the transition
+function repeatedly. Rebuilding a complete anticipated path at every evaluation can dominate
+the computation; stored closed-form spell maps replace that repeated path solve with affine-map
+evaluation. The policy rate remains occasionally binding, and every proposed spell still must satisfy
+its regime inequalities.
+    Part III has therefore supplied one solution concept in two computational forms. OccBin makes
+the scientific logic visible: guess a path, solve it, and let the notional-rate inequalities accept or
+reject the guess. Efficient OBC turns candidate start dates and durations into reusable transition
+maps, but uses the same inequalities. Neither method says which BGS equations or data mapping
+are correct. Part IV must now attach the actual and notional rates to the household, bank, QE,
+observable, and filtering objects of the paper. The question carried forward is exact: which rate
+enters private pricing, which rate selects the spell, and which rate is observed?
+           Part IV
+
+Reconstructing the BGS Object
+
+
+
+
+             165
+

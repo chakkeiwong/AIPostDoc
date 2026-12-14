@@ -1,0 +1,387 @@
+CHAPTER 12. FROM A HIDDEN ECONOMY TO THE BGS CANDIDATE                                                     172
+
+12.3       Which BGS State The Filter Is Allowed To Infer
+
+why can the econometrician not simply read the model state from the data?
+
+                                     prior state                   predict ob-
+                                                                    servation
+
+
+
+
+                                    update state                  forecast error
+
+
+Visual. filtering infers latent states from forecast errors while conditioning each prediction on the
+candidate regime path.
+
+    The filtering logic has already been introduced as the bridge from a declared transition to data.
+This section applies that inherited object to the BGS state: it identifies which latent quantities the
+paper asks the filter to infer, which observed series receive them, and which economic definitions
+must be fixed before the update can be interpreted. The inherited state xt−1 is not observed directly.
+In BGS, the econometrician observes output growth, inflation, the federal funds rate, spreads, and
+balance-sheet series. Bank net worth, asset shadow values, structural shocks, and the notional policy
+rate are latent. Before the model can test a spell, it must infer a distribution over those latent
+quantities.
+    Conditional on the BGS transition, measurement, and regime conventions, the filter performs
+the familiar cycle:
+
+   1. Predict. Carry yesterday’s candidate hidden state through the economic transition and
+      proposed spell.
+
+   2. Observe. Translate the predicted state into output, inflation, rates, spreads, and balance-sheet
+      measurements.
+
+   3. Compare. Compute the innovation: observed data minus predicted data.
+
+   4. Correct. Move the hidden state in directions that covary with that innovation.
+
+  The same update can be shown with one latent state. Suppose its prior estimate is x−
+                                                                                     t , the
+model predicts zt− = hx−
+                       t , and the data report z t . A scalar filter update is
+
+                                    −             −                    Cov(xt , zt )
+                               t = xt + Kt (zt − zt ),
+                              x+                                Kt =                 .                  (12.15)
+                                                                        Var(zt )
+
+The innovation zt − zt− measures the observation’s departure from the prediction. The gain Kt
+determines how strongly that departure moves the latent state: stronger state-observation co-
+movement produces a larger correction. The update therefore adds an evidence-weighted correction
+to the prior estimate.
+     In a globally linear Gaussian system, the Kalman filter computes the gain from analytic
+covariances. The lower-bound transition is piecewise linear, so Boehl and Strobel use an Ensemble
+Kalman Filter. Let J be the ensemble size, nx the number of latent-state coordinates, and nz the
+number of observed series. Each column of Xt|t−1 ∈ Rnx ×J is a predicted state. Following their
+filter definition, each column of Zt|t−1 ∈ Rnz ×J is the corresponding predicted observation plus a
+CHAPTER 12. FROM A HIDDEN ECONOMY TO THE BGS CANDIDATE                                                     173
+
+measurement-error draw, and zt 1′ repeats the nz × 1 observation across the J columns. Bars denote
+deviations from the ensemble column mean. The update is
+                                                                      −1                  
+                                               ′               ′
+                     Xt|t = Xt|t−1 + X̄t|t−1 Z̄t|t−1 Z̄t|t−1 Z̄t|t−1            zt 1′ − Zt|t−1 .        (12.16)
+
+The final parentheses contain one innovation per ensemble member. Z̄ Z̄ ′ is an nz × nz sample
+observation-covariance matrix up to the common factor 1/(J − 1), while X̄ Z̄ ′ is the corresponding
+nx × nz state-observation cross-covariance, the ensemble counterpart of the scalar numerator in
+equation (12.15). The common normalization cancels in the gain. Multiplying the gain by the
+innovations gives the correction, which is then added to the prior ensemble Xt|t−1 to produce
+updated states.
+    Filtering infers which latent states are plausible conditional on a specified transition and mea-
+surement model. It cannot determine whether an ambiguous bank equation should use total assets
+or bank-held assets, whether a zero-steady-state liquidity quantity may be logged, or whether the
+observed policy series measures rtn or rts . Those are economic and measurement definitions that
+must be settled before the filter is interpreted.
+    The economic candidate must therefore be defined before its latent state is filtered. A finite
+likelihood shows that the numerical routine evaluated that declared transition and measurement
+system. It does not establish that the system is the BGS economy intended by the paper.
+
+
+12.4      Which BGS Payoffs The Bank Receives
+
+which payoffs exist before the bank chooses a portfolio?
+
+                  household                                                               spreads and
+                                       firm payoffs            bank portfolio
+               discount factor                                                             quantities
+
+
+Visual. the bank prices claims whose deposit, capital, and bond payoffs are determined by household
+and production decisions.
+
+    A bank values economic claims, not notation in isolation. The household SDF and capital-payoff
+clock have already been derived in the foundation route. This section crosswalks those objects into
+BGS notation and records the additional deposit, liquidity, and measurement conventions that the
+candidate must choose. The equations below are substitutions and source checks, not a second
+household foundation.
+    Let household utility depend on habit-adjusted consumption and labor. To see where asset
+pricing comes from, isolate one saving decision. The household chooses a one-period deposit Dt as
+part of
+                                           ∞
+                                  max Et         β j U (Ct+j − hCt+j−1 , Lt+j ),                        (12.17)
+                                           X
+
+                                           j=0
+
+subject to a date-t budget in which buying one more unit of deposits costs one unit today and pays
+  d
+Rt+1 units tomorrow. If Λt is the multiplier on today’s budget, the terms in the Lagrangian that
+change with Dt are
+                                    −Λt Dt + βEt [Λt+1 Rt+1
+                                                        d
+                                                            Dt ].
+Differentiate with respect to Dt :
+
+                                    ∂LH
+                                      t
+                                        = −Λt + βEt [Λt+1 Rt+1
+                                                           d
+                                                               ] = 0.                                   (12.18)
+                                    ∂Dt
+CHAPTER 12. FROM A HIDDEN ECONOMY TO THE BGS CANDIDATE                                                      174
+
+The first term is the marginal utility cost of surrendering wealth today; the second is the discounted
+marginal utility of tomorrow’s payoff. Divide by Λt and define the stochastic discount factor
+                                                             Λt+1
+                                                Mt,t+1 ≡ β        .                                      (12.19)
+                                                              Λt
+The numerator asks how valuable an extra unit will be tomorrow; the denominator records the unit
+sacrificed today; β discounts tomorrow. A payoff is valuable when it arrives in a state in which
+marginal utility is high.
+   For a one-period deposit with gross payoff Rt+1
+                                               d , the first-order condition is
+
+                                                       h              i
+                                             1 = Et Mt,t+1 Rt+1
+                                                            d
+                                                                .                                        (12.20)
+
+The left side is the unit of wealth surrendered today. The right side is the discounted value of
+tomorrow’s payoff. The same logic prices a direct capital claim and a long bond:
+                               1 = Et [Mt,t+1 Rt+1
+                                               k
+                                                   ],        1 = Et [Mt,t+1 Rt+1
+                                                                             b
+                                                                                 ],                      (12.21)
+whenever households are free to hold those claims at the margin. Portfolio balance requires
+some friction or segmentation; otherwise equal marginal pricing lets households undo the bank or
+central-bank reallocation.
+   The capital return has a physical numerator. One installed unit purchased at price Qt supplies
+rental services next period and leaves depreciated capital that can be resold:
+                                                      K + (1 − δ)Q
+                                                     rt+1          t+1
+                                          k
+                                         Rt+1 =                        .                                 (12.22)
+                                                           Qt
+The rental payment rt+1
+                      K and resale value (1−δ)Q
+                                                t+1 are the two payoff streams; Qt is the acquisition
+cost. This clock matters. Productive capital chosen earlier supplies today’s services, while newly
+installed capital changes future capacity. Confusing the two can move a return by one date and
+alter bank valuation.
+    Firms carry the return change into the macroeconomy. A lower required return raises Tobin’s
+q, encourages investment, and changes installed capital and utilization, which in turn change
+marginal cost. Calvo price and wage equations transmit marginal-cost and wage-markup movements
+into inflation. Because output must finance investment and the resource cost of policy as well
+as consumption, investment can rise without consumption rising one-for-one. The bank therefore
+inherits both the claims’ payoffs and the macroeconomic responses those payoffs induce.
+
+
+12.5       Which BGS Constraint Makes Ownership Matter
+
+how do future payoffs, augmented discounting, diversion, the multiplier, shadow values,
+and capacity fit together?
+
+                                   portfolio today               payoffs tomorrow
+
+
+
+
+                                    continuation
+                                                                  bank net worth
+                                       value
+
+Visual. the bank’s balance sheet, capacity condition, shadow values, and asset demands all follow from
+one constrained portfolio problem.
+CHAPTER 12. FROM A HIDDEN ECONOMY TO THE BGS CANDIDATE                                            175
+
+    The bank enters because household direct arbitrage is limited and bank net worth is scarce,
+as established in the GK foundation. At date t, let the bank hold Kb,t capital claims and Bb,t
+long bonds, with prices Qt and Qbt . It finances them with net worth Nt , deposits Dt , and possibly
+central-bank liquidity Lt :
+                                Qt Kb,t + Qbt Bb,t = Nt + Dt + Lt .                          (12.23)
+This is an inventory identity. The left side says what the bank owns; the right side says who financed
+it.
+    Why can a bank not expand both sides without limit? The banker can divert a fraction λk of
+capital assets, λb of bonds, and λL of liquidity-related resources. Depositors will lend only if the
+continuation value Vt of preserving the franchise is at least the diversion opportunity:
+
+                                  Vt ≥ λk Qt Kb,t + λb Qbt Bb,t − λL Lt .                      (12.24)
+
+The sign on liquidity encodes its structural role: well-designed support can relax the capacity
+constraint even though it also appears as funding on the balance sheet. This is why a liquidity loan
+is not interchangeable with a central-bank purchase of a privately held asset.
+    The bank’s marginal choices follow from its continuation value. Linearity is not assumed for
+convenience. Scaling every asset, deposit, and unit of net worth together first establishes that the
+feasible set and payoffs are homogeneous of degree one. Because homogeneity alone does not imply
+additivity, the proof then substitutes the linear net-worth law into the Bellman recursion while an
+atomistic bank takes aggregate prices and its discount factor as given. Equation (4.19) verifies the
+resulting marginal-value coefficients. Applied to the BGS positions, the result is
+
+                           Vt = νk,t Qt Kb,t + νb,t Qbt Bb,t + νn,t Nt + νL,t Lt .             (12.25)
+
+The BGS bank block reuses two familiar Greek letters. Here µt is the bank incentive-constraint
+multiplier, not the capital multiplier in the household problem. The coefficients λk , λb , λL govern
+diversion or liquidity, not household marginal utility. With µt ≥ 0, write the constraint margin as
+Vt − λk Qt Kb,t − λb Qbt Bb,t + λL Lt ≥ 0. Adding that nonnegative margin to the objective gives
+
+                          Lt = νk,t Qt Kb,t + νb,t Qbt Bb,t + νn,t Nt + νL,t Lt
+                                       h                                        i
+                                 + µt Vt − λk Qt Kb,t − λb Qbt Bb,t + λL Lt .                  (12.26)
+
+For the market value of bank-held capital, Akt ≡ Qt Kb,t ,
+
+                                   ∂Lt
+                                        = νk,t + µt (νk,t − λk ) = 0,
+                                   ∂Akt
+                                        = (1 + µt )νk,t − µt λk = 0.                           (12.27)
+
+Replacing k by b gives the bond condition. Solving both conditions yields
+
+                            (1 + µt )νk,t = µt λk ,      (1 + µt )νb,t = µt λb .               (12.28)
+
+The left sides are the marginal franchise values of additional asset holdings; the right sides are the
+additional diversion opportunities weighted by the constraint’s scarcity value. If µt = 0, capacity is
+slack and no wedge is needed. If µt > 0, scarce net worth makes the bank require excess franchise
+value from each risky asset it holds.
+    The value coefficients are forward-looking. In the BGS source, Ωt+1 combines the household
+multiplier ratio with the marginal value of net worth delivered to an exiting or continuing bank.
+CHAPTER 12. FROM A HIDDEN ECONOMY TO THE BGS CANDIDATE                                                    176
+
+The earlier toy formula (12.2) isolated only that exit-versus- continuation component. With the
+complete source definition, the capital shadow value is
+                                                h                    i
+                                    νk,t = βEt Ωt+1 Rt+1
+                                                     k      d
+                                                         − Rt+1            ,                          (12.29)
+
+with analogous expressions for bonds and net worth. The continuing bank’s marginal net-worth
+value is already inside Ωt+1 ; it is not another payoff to add to the asset return. A sign or timing
+error changes the present value of tomorrow’s net worth and therefore every risky-asset shadow
+value. Any competing convention must state this difference explicitly rather than hide it in compact
+notation.
+    Solving the balance-sheet identity for deposits gives
+
+                                     Dt = Qt Kb,t + Qbt Bb,t − Nt − Lt .                              (12.30)
+
+The return indices require one explicit translation. BGS Appendix C indexes risky asset returns by
+their realization date but deposit and liquidity rates by the date at which those rates are contracted.
+Its net-worth law, shifted forward to positions held at the end of t, therefore uses Rt+1     k , Rb , Rd ,
+                                                                                                    t+1     t
+and RtL . This chapter instead indexes every return by the date on which the payoff is received. Hence
+  k,reader     k,source      b,reader    b,source            d,reader
+Rt+1       = Rt+1       and Rt+1      = Rt+1      , whereas Rt+1      = Rtd,source and Rt+1
+                                                                                        L,reader
+                                                                                                 = RtL,source .
+Applied consistently, these conventions describe the same payoff interval; they do not create a
+one-period economic timing difference.
+    Define the date-t market values of the two asset positions as Akt ≡ Qt Kb,t and Abt ≡ Qbt Bb,t .
+Before collecting terms, bank net worth next period is
+
+                Nt+1 = Rt+1
+                        k
+                            Akt + Rt+1
+                                   b
+                                       Abt − Rt+1
+                                              d
+                                                  (Akt + Abt − Nt ) + (Rt+1
+                                                                        d      L
+                                                                            − Rt+1 )Lt .
+
+The first two terms are asset receipts, and the parenthesis is the deposit base to be repaid. Liquidity
+remains separate because it is a distinct balance-sheet position with its own payoff and continuation
+rule. Expanding the deposit repayment and collecting each asset against its funding cost gives
+
+                              Nt+1 = (Rt+1
+                                       k      d
+                                           − Rt+1 )Akt + (Rt+1
+                                                           b      d
+                                                               − Rt+1 )Abt
+                                       + Rt+1
+                                          d
+                                              Nt + (Rt+1
+                                                     d      L
+                                                         − Rt+1 )Lt .                                 (12.31)
+
+Capital and bond holdings contribute returns above deposit funding. Existing net worth replaces
+deposits and therefore earns the deposit return, while liquidity contributes its separate funding
+spread. The expanded expression and (12.31) are the same balance-sheet identity, not alternative
+models.
+   Hold returns, prices, and the continuation rule fixed and differentiate the net-worth identity
+with respect to one balance-sheet position at a time:
+                    ∂Nt+1                                        ∂Nt+1
+                          = Rt+1
+                             k       d
+                                  − Rt+1 ,                             = Rt+1
+                                                                          b      d
+                                                                              − Rt+1 ,                (12.32)
+                     ∂Akt                                         ∂Abt
+                    ∂Nt+1                                        ∂Nt+1
+                          = Rt+1
+                             d
+                                 ,                                     = Rt+1
+                                                                          d      L
+                                                                              − Rt+1 .                (12.33)
+                     ∂Nt                                          ∂Lt
+An extra unit of either risky asset earns its return but requires deposit funding. An extra unit of
+internal net worth replaces one unit of deposits, while an extra unit of central-bank liquidity saves
+the difference between the deposit and liquidity rates. If Rt+1
+                                                            k   = Rt+1
+                                                                    d , an additional capital claim
+CHAPTER 12. FROM A HIDDEN ECONOMY TO THE BGS CANDIDATE                                             177
+
+has no marginal funding payoff, as the first derivative requires. Discounting these marginal payoffs
+and taking conditional expectations gives
+             h                    i                h                   i
+  νk,t = βEt Ωt+1 (Rt+1
+                    k      d
+                        − Rt+1 ) ,       νb,t = βEt Ωt+1 (Rt+1
+                                                           b      d
+                                                               − Rt+1 ) ,                      (12.34)
+             h          i                          h                   i
+  νn,t = βEt Ωt+1 Rt+1
+                   d
+                       ,                νL,t = βEt Ωt+1 (Rt+1
+                                                          d      L
+                                                              − Rt+1 ) + continuation of liquidity.
+                                                                                               (12.35)
+
+The first pair values risky asset positions; νn values internal funding. Liquidity is different because
+today’s Lt can also change tomorrow’s liquidity state. BGS equation C.38 therefore adds a separate
+discounted continuation term to the current funding spread. These are partial derivatives of the
+bank’s choice problem, so general-equilibrium price feedback enters only later through market
+clearing. Removing one current-payoff coefficient does not by itself remove liquidity’s continuation
+channel.
+    BGS equation C.38 first keeps the two liquidity channels separate:
+                                  "
+                       νL,t = βEt Ωt+1 (Rtd − RtL )
+
+                                              Λt+1
+                                                                              #
+                                      + θρcbl      (1 + µt+1 )νL,t+1 + µt+1 λL .
+                                                                              
+                                               Λt
+
+The first line values the current saving relative to deposit funding. The second values liquidity
+carried into a surviving bank when the liquidity state persists. In the steady-state normalization
+used by the recovered author YAML, the retained-value contribution is denoted by ΩR, and the
+same relation is packaged as
+
+                                νL = βθρcbl [(1 + µ)νL + µλL + ΩR] .                           (12.36)
+
+Here ΩR names that code-normalized retained-value term; it should not be read as an otherwise
+undefined multiplication inserted into the printed C.38. Collecting the terms in νL gives
+
+                            [1 − βθρcbl (1 + µ)] νL = βθρcbl (µλL + ΩR),                       (12.37)
+                                                      βθρcbl (µλL + ΩR)
+                                                 νL =                     .                    (12.38)
+                                                       1 − βθρcbl (1 + µ)
+
+Division requires 1 − βθρcbl (1 + µ) ̸= 0. A bounded forward continuation value uses the stronger
+stability condition βθρcbl (1 + µ) < 1. Setting λL = 0 removes the direct incentive-relaxation term,
+but persistence and retained value can still make νL nonzero. A no-liquidity counterfactual must
+therefore neutralize every affected equation rather than only one coefficient in the constraint.
+    Emergency liquidity Lt may have a zero steady state, so log Lt is undefined. The bank constraint
+must therefore use its level or absolute deviation. A reported balance-sheet series may instead scale
+liquidity by GDP. A measurement equation connects the level and the scaled series; substituting the
+reported ratio directly into the bank constraint would change the units of the economic quantity.
+
+
+12.6     Follow One QE Purchase Through The Balance Sheets
+
+Which holdings change for the bank, household, and central bank when one asset is
+purchased?
+

@@ -1,0 +1,96 @@
+{
+  "schema_version": "bgs_branch_test_results.v1",
+  "created_at": "2026-05-15T21:20:00+08:00",
+  "iteration": 5,
+  "policy": "Diagnostic surrounding-closure slice only. Not a corrected model or implementation claim.",
+  "scope": {
+    "writes_only_under": "/tmp/dynaremcp_bgs_real_test",
+    "repo_modified": false,
+    "external_downloads": false,
+    "external_code_execution": false,
+    "pydsge_run": false,
+    "dynare_run": false,
+    "tfp_run": false
+  },
+  "branches": [
+    {
+      "branch_id": "bgs-branch-iter05-a",
+      "iteration": 5,
+      "status": "diagnostic_surrounding_closure_slice_survived",
+      "salvage_hypothesis": "The dominant banking branch can be connected to witnessed surrounding financial/policy closure if unreconstructed real-side variables are explicit exogenous drivers.",
+      "assumptions": [
+        "C.75 uses primitive/YAML-minus sign.",
+        "C.76 uses visual/YAML old-banker law.",
+        "C.77 uses paper-bank-held asset base.",
+        "lamb_b is a steady parafunc parameter.",
+        "q, rk, Pi, y_gap, u, and g are exogenous diagnostic drivers.",
+        "QE AR(2) branch is exogenous-QE world with phi_qeb=phi_qek=0.",
+        "OBC source constraint r=rn is not runtime-tested."
+      ],
+      "included_equations": [
+        "driver equations for q, rk, Pi, y_gap, u, g",
+        "YAML lines 34-35 household portfolio shares",
+        "C.69-C.77 banking block",
+        "YAML lines 71-77 fiscal/bond/market clearing",
+        "YAML lines 131-133 QE and CBL transforms/processes",
+        "YAML lines 139 and 144 policy source equations"
+      ],
+      "excluded_equations": [
+        "full real-side DSGE closure",
+        "flexible economy block",
+        "OBC runtime",
+        "measurement/data semantics",
+        "likelihood/filter",
+        "TFP implementation"
+      ],
+      "tests": [
+        {
+          "id": "ITER05-A-T1",
+          "type": "source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "DynareMCP analyze-model-source returned ok."
+        },
+        {
+          "id": "ITER05-A-T2",
+          "type": "symbol_table",
+          "result": "pass_diagnostic_only",
+          "evidence": "31 endogenous variables, 11 exogenous shocks, and witnessed parameters extracted."
+        },
+        {
+          "id": "ITER05-A-T3",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "DynareMCP inspect-timing returned ok with forward variables Pi, omeg, rb, rk and state variables including AR(2) QE states."
+        },
+        {
+          "id": "ITER05-A-T4",
+          "type": "bounded_residual_smoke",
+          "result": "partial_tool_limitation",
+          "evidence": "29 of 31 equations evaluated with max residual 0.0. AR(2) QE equations with (-2) lag produced unsupported expression node: Call."
+        },
+        {
+          "id": "ITER05-A-T5",
+          "type": "symbolic_reduction",
+          "result": "pass",
+          "evidence": "YAML QE feedback equation reduces to exogenous AR(2) when phi=0."
+        }
+      ],
+      "score": {
+        "algebraic_consistency": 4,
+        "witness_consistency": 5,
+        "diagnostic_success": 3,
+        "closure_without_invention": 3,
+        "economic_plausibility": 4,
+        "minimal_assumptions": 3,
+        "tfp_portability": 2
+      },
+      "loop_back_actions": [
+        "Run real-side closure frontier for q, rk, Pi, y_gap, u, and g if continuing toward a full model.",
+        "Add two-lag support to DynareMCP bounded residual evaluator.",
+        "Do not claim full Dynare or TFP readiness."
+      ]
+    }
+  ],
+  "iteration_decision": "diagnostic_closure_slice_survived_loop_back_to_real_side_frontier",
+  "iteration_decision_reason": "A witnessed surrounding financial closure slice exists, but it depends on explicit exogenous real-side drivers and lacks OBC runtime/data/likelihood gates."
+}

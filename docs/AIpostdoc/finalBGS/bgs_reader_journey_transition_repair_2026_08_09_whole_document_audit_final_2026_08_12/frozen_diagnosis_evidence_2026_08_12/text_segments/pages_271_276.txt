@@ -1,0 +1,348 @@
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                            256
+
+where the last line appears if the total-asset branch also changes the steady-state asset base
+multiplying the price terms. If the comparator keeps the bank-held steady-state weights but swaps
+only the quantity deviations, the last line is absent and the difference reduces to
+                                 ωh                                                     i
+                       ∆TN−B
+                          n,t =     K b (k t−1 − k b,t−1 ) + Q b
+                                                                 B b (b t−1 − b b,t−1 )   . (14.294)
+                                 γ
+The reader should notice the asset-market content. Using clearing,
+                                       Kh                       Kb
+                                                                          
+                       kt−1 − kb,t−1 =    kh,t−1 + xk,t−1 − 1 −       kb,t−1 ,               (14.295)
+                                       K                         K
+                                       Bh                       Bb
+                                                                  
+                       bt−1 − bb,t−1 =    bh,t−1 + xb,t−1 − 1 −      bb,t−1 .                (14.296)
+                                       B                        B
+Therefore a total-asset entrant interpretation imports household holdings and central-bank purchase
+residuals into new-bank capitalization. The source bank-held interpretation does not. This is why
+the new-bank row in Appendix C is a structural economic issue, not a choice of notation.
+    The two ambiguity channels meet in aggregate net worth:
+                                        N ∆nt = ∆Ne,t + ∆N n,t .                             (14.297)
+The surviving-bank component ∆Ne,t is affected by the bank discount-factor interpretation only
+indirectly through future prices, quantities, and returns, while the entrant component is hit directly
+by the new-bank capitalization interpretation. Once aggregate net worth changes, the bank balance-
+sheet capacity relation changes:
+          (λk − νk )Kb ∆(qt + kb,t ) = Qb Bb νb ∆νbb,t + Qb Bb (νb − λb )∆(qtb + bb,t )
+                                        + νn N (∆νbn,t + ∆nt ) + other changed rows.         (14.298)
+This final equation is deliberately schematic in the last term, because a full comparison also has to
+track C.62, C.79, liquidity, and policy choices. But it shows the discipline required for debugging:
+after changing the bank discount factor or the entrant capitalization rule, one must inspect the
+shadow-value equations, aggregate net worth, and bank balance-sheet capacity together. A candidate
+that changes one paper row and declares victory from a local residual check has not yet tested the
+BGS financial block.
+    Fiscal and long-bond pricing rows include
+                     Rb Qb B b
+                            (rt + qt−1
+                                   b
+                                       + bt−1 ) − Ggt − κτ bt−1 = Qb B(qtb + bt ),           (14.299)
+                        γ
+                                                −Rb (rtb + qt−1
+                                                            b
+                                                                ) = κτ qtb .                 (14.300)
+Finally, the central-bank purchase identities are
+                                                   Kb        Kh
+                                      xk,t = kt −     kb,t −     kh,t ,                      (14.301)
+                                                   K          K
+                                                   Bb        Bh
+                                      xb,t = bt −     bb,t −    bh,t ,                       (14.302)
+                                                   B         B
+                                     fcb,t = xk,t QK/(4Y ),
+                                     K                                                       (14.303)
+                                     ecb,t = xb,t Q B/(4Y ).
+                                     B              b
+                                                                                             (14.304)
+These identities close the distinction between total stocks, bank-held stocks, household-held stocks,
+and central-bank purchases. They are the reason the notation harmonization table in the next
+chapter is not optional.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                             257
+
+Source-order derivation of C.78–C.85. BGS derives the linear fiscal and purchase rows from
+the level policy and market-clearing equations in Appendix C.4. The level government budget is
+
+                                      Gt + Rtb Qbt−1 Bt−1 = Qbt Bt + Tt ,                      (14.305)
+
+with tax feedback
+                                          Tt = T + κτ (Bt−1 − B).                              (14.306)
+Linearizing (14.305) gives three moving objects on the left: government spending, the realized
+long-bond return and price product, and the inherited debt stock. The tax rule subtracts the
+feedback term in inherited debt. After balanced-growth scaling by γ, the first-order row is
+
+                     Rb Qb B b
+                            (rt + qt−1
+                                   b
+                                       + bt−1 ) − Ggt − κτ bt−1 = Qb B(qtb + bt ).             (14.307)
+                        γ
+
+This is the same content as the first line of (14.300). It says that today’s market value of public
+debt is financed by the inherited payoff on debt net of spending and tax feedback. It is not a QE
+rule; it is the government accounting row that keeps the long-bond stock well defined.
+    The source’s long-bond return equation is
+
+                                                         ξ + κb Qbt
+                                                Rtb =               .                          (14.308)
+                                                           Qbt−1
+
+Linearizing around the steady state yields
+
+                                            Rb rtb = κb qtb − Rb qt−1
+                                                                  b
+                                                                      .                        (14.309)
+
+The steady-state price cancels here: Qb qtb is the level price movement, but the level return identity
+is divided by the steady-state acquisition price Qb . Retaining Qb after that division would mix level
+and proportional units. Under the source’s notation the coefficient on the current price is written as
+κτ in the linearized row, giving
+                                        −Rb (rtb + qt−1
+                                                    b
+                                                        ) = κτ qtb .                          (14.310)
+The important reconstruction point is the timing: qt−1  b   is the price at which last period’s bond
+was bought, while qt prices the continuation value of the long bond today. The coefficient name
+                      b
+
+in the source extract is not fully clean. The level return equation uses a coupon/decay coefficient,
+denoted here by κb , whereas the extracted linear row displays κτ , the same symbol used for fiscal tax
+feedback. This chapter therefore treats the current-price coefficient in C.79 as a long-bond-pricing
+coefficient, not as settled fiscal tax notation:
+
+                     −Rb (rtb + qt−1
+                                 b
+                                     ) = κbprice qtb ,       κbprice ∈ {κb , κτ as printed}.   (14.311)
+
+This is a source-boundary note, not a new model restriction. A future implementation must compare
+the rendered paper and code witness before choosing the coefficient name.
+   The purchase identities come from the asset-market clearing rows
+
+                       Kt = Kb,t + Kh,t + Kcb,t ,             Bt = Bb,t + Bh,t + Bcb,t .       (14.312)
+
+Divide the capital identity by the steady-state aggregate capital stock and take first-order log
+deviations:
+                                     Kb        Kh        Kcb
+                                kt =    kb,t +    kh,t +     kcb,t .                    (14.313)
+                                     K         K         K
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                      258
+
+BGS defines the central-bank purchase share xk,t as the residual asset quantity held outside banks
+and households, so the same equation becomes
+                                                          Kb        Kh
+                                          xk,t = kt −        kb,t −    kh,t .                          (14.314)
+                                                          K         K
+The bond identity gives
+                                                          Bb        Bh
+                                           xb,t = bt −       bb,t −    bh,t .                          (14.315)
+                                                          B         B
+Finally, the observable rows
+                                 fcb,t = xk,t QK/(4Y ),
+                                 K                              ecb,t = xb,t Qb B/(4Y )
+                                                                B                                      (14.316)
+
+convert model purchase quantities into annualized GDP shares. The factor 4Y is therefore a
+measurement denominator. It should not enter the bank balance sheet, the household FOC, or
+the incentive constraint except through the translation between observed QE series and model
+quantities. The same measurement logic applies to liquidity:
+          q
+ e t = Lt
+ L              is a process/observable, while           Lqt   is the level object in C.71 and bank net worth.
+       Pt Yt
+                                                                                                       (14.317)
+Because steady-state liquidity is zero, Lqt is an absolute deviation in the bank equations. The scaled
+process L
+        e t can be used to match data, but it cannot be logged and substituted mechanically into
+the bank FOC.
+
+14.12.4        A Row-By-Row Ladder For C.78–C.85
+
+How do fiscal budget, bond return, policy rate, liquidity, purchase residuals, and
+observables follow after the bank block?
+
+                                                                    net worth             aggregates
+                 asset payoffs           shadow values             and spreads             and data
+
+
+
+Visual. These rows carry bank and policy objects into accounting and data.
+
+Detailed fiscal, return, purchase, and measurement derivation. The source-order sections have
+established the economic roles of these rows. The ladder below now closes their units and receivers in
+full, carrying each structural quantity into fiscal accounting, asset returns, central-bank holdings, and
+observations before the shock processes begin.
+     Rows C.78–C.85 are short in the printed appendix, but they perform three different tasks. C.78
+is fiscal accounting. C.79 prices the long government bond. C.80 is the lower-bound identity for the
+actual policy rate. C.81 is the liquidity process in measured units. C.82–C.85 convert asset-market
+clearing residuals into observed QE quantities. Mixing those roles is a common source of false BGS
+reconstructions.
+     This family changes the kind of object under inspection. C.78–C.80 close government debt, bond
+pricing, and the actual-versus-notional policy rate; C.81–C.85 then translate level liquidity and
+asset-market residuals into the observables used by the data. A GDP-scaled purchase series can
+look numerically plausible while being the wrong object in a bank FOC. The next family supplies
+the shocks that move these structural and measurement objects.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                            259
+
+C.78: fiscal budget with tax feedback.          The level government budget is
+
+                                  Gt + Rtb Qbt−1 Bt−1 = Qbt Bt + Tt ,                        (14.318)
+
+and taxes obey
+                                      Tt = T + κτ (Bt−1 − B).                                (14.319)
+Substitute the tax rule into the budget constraint and expand around the balanced-growth steady
+state. The inherited bond payoff contributes
+
+                                     Rb Qb B b
+                                            (rt + qt−1
+                                                   b
+                                                       + bt−1 ),
+                                        γ
+government spending contributes −Ggt , the tax feedback contributes −κτ bt−1 , and the current
+market value of debt contributes
+                                       Qb B(qtb + bt ).
+Thus
+                     Rb Qb B b
+                            (rt + qt−1
+                                   b
+                                       + bt−1 ) − Ggt − κτ bt−1 = Qb B(qtb + bt ).           (14.320)
+                        γ
+This row is not a monetary-policy reaction function. It is the accounting row that keeps government
+debt, the long-bond price, taxes, and government spending mutually consistent.
+
+C.79: long-bond return.        The level long-bond return row is
+
+                                                   ξ + κb Qbt
+                                           Rtb =              .                              (14.321)
+                                                     Qbt−1
+
+This is the same price-payoff logic as a consol or geometrically decaying coupon bond: last period’s
+price is the purchase price, and today’s coupon plus continuation price is the payoff. The first-order
+expansion is
+                       Rb rtb = κb qtb − Rb qt−1
+                                             b
+                                                 , so    Rb (rtb + qt−1
+                                                                    b
+                                                                        ) = κb qtb .          (14.322)
+The printed C.79 extraction displays a negative left-hand side and uses a coefficient symbol that
+collides with the fiscal-feedback coefficient in C.78. The level row above shows what has to be true
+economically: qt−1
+                b    is the inherited price in the denominator, qtb is the continuation-price movement
+in the numerator, and the current-price coefficient is a bond-pricing object. If a candidate uses
+the printed negative form, it must also explain how that sign is reconciled with the level return
+definition and with the bond shadow-value row C.73.
+
+C.80: actual versus notional policy rate. The source writes the lower-bound row in log-
+deviation form as
+                                  rtn = max{0, rts }.                          (14.323)
+The notional rate rts is the shadow Taylor-rule object. The actual rate rtn is the policy rate that
+enters the Fisher relation and observed-rate mapping. Therefore the lower-bound row is not merely
+a truncation of a data series. It changes the equilibrium law of motion because the expected future
+path of the notional rate determines the expected duration of the binding spell.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                260
+
+C.81: liquidity process in measured units.            BGS writes central-bank liquidity as a GDP-scaled
+process:
+                                e t = ρcbl L
+                                           e t−1 + ϵCBL ,       et =       Lqt
+                                L                   t           L               .                 (14.324)
+                                                                          Pt Yt
+This row should be read beside C.71 and C.76. Those bank equations use the level liquidity object
+Lqt , and because its steady state is zero it appears as an absolute deviation. C.81 is the process and
+measurement row for the scaled policy tool. A reconstruction that logs Lqt , or that inserts L  e t into
+the bank balance sheet without the measurement conversion, changes the mathematical domain of
+the liquidity mechanism.
+
+C.82–C.83: purchase residuals from asset clearing.                  Asset-market clearing gives
+
+                       Kt = Kb,t + Kh,t + Kcb,t ,         Bt = Bb,t + Bh,t + Bcb,t .
+
+After dividing by aggregate steady-state stocks, the capital-purchase residual is
+                                                    Kb        Kh
+                                     xk,t = kt −       kb,t −    kh,t ,                           (14.325)
+                                                    K         K
+and the bond-purchase residual is
+                                                    Bb        Bh
+                                      xb,t = bt −      bb,t −    bh,t .                           (14.326)
+                                                    B         B
+The residual interpretation is essential. These rows do not say that the central bank optimizes over
+xk,t or xb,t inside the bank problem. They say that after total supply, bank holdings, and household
+holdings are known, the remaining stock is the central-bank purchase quantity.
+
+C.84–C.85: conversion to GDP-scaled observables. The purchase residuals are converted to
+observable units by
+                                                                  b
+                              fcb,t = xk,t QK ,
+                              K                     ecb,t = xb,t Q B .
+                                                    B                                  (14.327)
+                                           4Y                    4Y
+The denominator 4Y is a quarterly-to-annual GDP scaling convention. It is not part of the bank
+incentive constraint and not part of the household direct-holding FOC. Thus QE measurement has
+to be attached at the observation boundary, not pushed backward into asset pricing.
+
+What this ladder proves. C.78–C.85 form a measurement and policy bridge, not a new private-
+sector optimization block. C.78 keeps government debt coherent. C.79 prices the long bond that
+enters bank and household portfolios. C.80 separates the notional policy rule from the actual
+constrained rate. C.81 distinguishes measured liquidity from level liquidity in the bank equations.
+C.82–C.85 distinguish central-bank purchase residuals from bank-held and household-held assets.
+A candidate that conflates any of these roles can match some symbols in Appendix C while still
+solving a different empirical model.
+
+
+14.13      BGS Shock Processes And Policy-Tool States
+
+Which disturbances are exogenous shocks, which are policy-tool states, and which
+economic receivers do they move?
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                       261
+
+                                                                                            C.72–C.77
+                  C.69 capital             C.70 bond            C.71 liquidity             returns and
+                 shadow value             shadow value
+                                                                                            net worth
+
+
+
+Visual. Stochastic law and economic destination are both needed to define a shock.
+
+    An equilibrium model describes how endogenous objects fit together; it still needs disturbances
+that move the system through history. A shock process is a timed input with a named receiver,
+not a decorative random term. For each process below, ask when its innovation is learned, how
+long it persists, and which previously derived equation receives it. Only that map gives a likelihood
+innovation an economic interpretation.
+    BGS uses a larger shock system than the SW benchmark because it has both standard macro
+disturbances and unconventional policy tools. The source processes can be grouped as
+
+         vu,t = ρu vu,t−1 + ϵut ,                                   zt = ρz zt−1 + ϵzt ,                 (14.328)
+           gt = ρg gt−1 + ϵgt + ρgz zt ,                          vr,t = ρr vr,t−1 + ϵrt ,               (14.329)
+          vi,t = ρi vi,t−1 + ϵit ,                                vp,t = ρp vp,t−1 + ϵpt − µp ϵpt−1 ,    (14.330)
+         vw,t = ρw vw,t−1 + ϵw             w
+                                   t − µw ϵt−1 ,                 vλk,t = ρλk vλk,t−1 + ϵλk t ,           (14.331)
+        fcb,t = ρk,1 K
+        K                           fcb,t−2 + ϵQEK ,
+                     fcb,t−1 + ρk,2 K                                                                    (14.332)
+                                                 t
+                                               QEB
+        Bcb,t = ρb,1 Bcb,t−1 + ρb,2 Bcb,t−2 + ϵt
+        e            e              e              ,                                                     (14.333)
+          e t = ρcbl L
+          L          e t−1 + ϵCBL .                                                                      (14.334)
+                              t
+
+The first seven processes are familiar from the SW macro environment: risk-premium, productivity,
+spending, monetary policy, investment, price markup, and wage markup. The last four are BGS-
+specific or financial-policy objects: capital divertibility, capital-claim purchases, government-bond
+purchases, and central-bank liquidity. This grouping is useful because it separates macro propagation
+shocks from balance-sheet and policy-tool states.
+
+14.13.1      C.86–C.96 As A State-Role Map
+
+What is the minimal state history implied by AR(1), ARMA, and AR(2) rows?
+
+                                                                                            economic
+               named innovation            shock state        primitive receiver
+                                                                                           propagation
+
+
+
+Visual. Different process orders require different inherited information.
+
+   The shock rows should not be read as a decorative appendix. They define which objects are
+exogenous state variables and which equilibrium rows those states move. A good reconstruction
+

@@ -1,0 +1,1 @@
+Phase 14 applied its first fifteen anchored edits before the final whitespace-sensitive anchor failed. The final paragraph was then replaced using explicit start/end anchors. No edits were rolled back. The exact v114-to-current diff is authoritative.

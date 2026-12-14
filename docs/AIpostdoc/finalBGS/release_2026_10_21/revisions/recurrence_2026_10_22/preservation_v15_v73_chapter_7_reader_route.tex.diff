@@ -1,0 +1,340 @@
+--- v15/source/chapter_7_reader_route.tex
++++ v73/source/chapter_7_reader_route.tex
+@@ -118,20 +118,30 @@
+ quarter. The BGS transition therefore needs a proposed \emph{spell}: its entry
+ date and duration.
+ 
+-Following Boehl and Strobel \cite{boehlstrobel2020}, let $l$ be the number of
+-periods before the spell starts and $k$ its duration.  Conditional on that
+-candidate spell, yesterday's state, and the current innovation, the anticipated
+-path is
++Following Boehl and Strobel \cite[Section~3.1, equations~(6)--(8)]{boehlstrobel2020},
++let $l$ be the number of periods before the spell starts and $k$ its duration.
++For this applied representation, $x_t\in\mathbb R^{n_x}$ collects the model
++variables in a fixed order, including the lags needed to propagate the
++economy. It is the vector used by the applied transition, rather than the
++particular stack $(s_{t-1},c_t)$ used to derive the state--control solution in
++Chapter~11. The row $m\in\mathbb R^{1\times n_x}$ extracts the notional-rate
++deviation, so $mx_t=r^s_t$. Both the ordering and this row must be fixed before
++testing any candidate spell.
++
++At horizon $s\geq0$, the map $L_s(l,k,\cdot)$ returns an $n_x$-dimensional
++vector from yesterday's state, conditional on the current innovation. Each
++evaluation fixes that innovation; it is suppressed in the notation below,
++not set to zero. Future innovations are set to zero in the anticipated-path
++calculation. Across future regime switches, this path need not equal the
++exact stochastic conditional mean. With that qualification, the source writes
++the path as
+ \begin{equation}
+ E_t[x_{t+s}\mid(l,k)]=L_s(l,k,x_{t-1}).
+ \label{eq:reader-bgs-spell-trajectory}
+ \end{equation}
+-Here $x_t$ collects the economic state and $L_s$ is the decision rule implied
+-by the proposed regime sequence. Current innovations are suppressed in its
+-arguments. The path calculation sets future innovations to zero; across future
+-regime switches this anticipated path need not equal the exact stochastic
+-conditional mean. Let $m$ select the notional-rate deviation.
+-The proposed spell must validate its own inequalities:
++Multiplication by $m$ now turns the vector path into the single notional rate
++that the lower-bound test needs. The proposed spell must validate its own
++inequalities:
+ \begin{align}
+ mE_t[x_{t+s}\mid(l,k)]&\geq\underline r,
+ &&s<l\ \hbox{or}\ s\geq l+k,
+@@ -160,6 +170,7 @@
+ those operations separate while adding the hidden-state and measurement maps
+ needed to evaluate either one.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \section{Which BGS State The Filter Is Allowed To Infer}
+ % BGS-VISUAL-P038 (D044)
+ \BGSVisualPlacement{P038}
+@@ -175,6 +186,7 @@
+ balance-sheet series. Bank net worth, asset shadow values, structural shocks,
+ and the notional policy rate are latent. Before the model can test a spell, it
+ must infer a distribution over those latent quantities.
++\end{minipage}\par\smallskip
+ 
+ Conditional on the BGS transition, measurement, and regime conventions, the
+ filter performs the familiar cycle:
+@@ -190,9 +202,15 @@
+ that innovation.
+ \end{enumerate}
+ 
+-The same update can be shown with one latent state. Suppose its prior estimate
+-is $x^-_t$, the model predicts $z^-_t=h x^-_t$, and the data report $z_t$. A
+-scalar filter update is
++The same update can be shown with one latent state. For this scalar example,
++$x_t$ denotes one hidden quantity and $z_t$ its noisy observation; here $z$
++denotes data, whereas Chapter~11 used it for a vector of model variables.
++Suppose the measurement relation is $z_t=h x_t+\eta_t$, where the known
++loading $h$ converts state units into observation units and $\eta_t$ is
++measurement noise with conditional mean zero. The information set $\mathcal I_{t-1}$ contains
++the information available before the new observation. A superscript $-$ marks
++the prediction before seeing $z_t$, and $+$ marks the estimate after using it.
++Thus the prior mean $x^-_t$ predicts $z^-_t=h x^-_t$. The scalar update is
+ \begin{equation}
+ x^+_t=x^-_t+K_t(z_t-z^-_t),
+ \qquad
+@@ -200,24 +218,47 @@
+  {\operatorname{Var}(z_t\mid\mathcal I_{t-1})}.
+ \label{eq:reader-bgs-scalar-filter}
+ \end{equation}
+-Here $\mathcal I_{t-1}$ is the information available before observing $z_t$,
+-and the conditional observation variance must be positive. The innovation
++The conditional observation variance must be positive. The innovation
+ $z_t-z^-_t$ measures the observation's departure from the
+ prediction. The gain $K_t$ determines how strongly that departure moves the
+ latent state: stronger state-observation co-movement produces a larger
+ correction. The update therefore adds an evidence-weighted correction to the
+ prior estimate.
+ 
++To see what determines the gain, let $V_x$ be the prior variance of the
++hidden quantity and $V_\eta$ the measurement-noise variance. If the noise is
++conditionally uncorrelated with the state, the measurement equation gives
++\[
++\operatorname{Cov}(x_t,z_t\mid\mathcal I_{t-1})=hV_x,
++\qquad
++\operatorname{Var}(z_t\mid\mathcal I_{t-1})=h^2V_x+V_\eta,
++\qquad
++K_t=\frac{hV_x}{h^2V_x+V_\eta}.
++\]
++For an illustration in common units, set $h=1$ and $V_x=V_\eta=4$.
++The gain is $1/2$: a prediction of $8$ and an observation of $10$ produce
++$x^+_t=8+\tfrac12(10-8)=9$. Equal uncertainty in the prediction and the
++measurement gives equal weight to each. With the same prior variance, noisier
++measurement reduces the correction. These numbers describe a scalar teaching
++example; in BGS the covariances must reflect the specified economic transition
++and measurement equations.
++
+ In a globally linear Gaussian system, the Kalman filter computes the gain from
+ analytic covariances. The lower-bound transition is piecewise linear, so Boehl
+-and Strobel use an Ensemble Kalman Filter. Let $J$ be the ensemble size,
++and Strobel use an Ensemble Kalman Filter
++\cite[Appendix~A.2, equations~(32)--(37)]{boehlstrobel2020}.
++Now restore $x_t$ to the full state vector. Let $J>1$ be the ensemble size,
+ $n_x$ the number of latent-state coordinates, and $n_z$ the number of observed
+ series. Each column of
+ $X_{t|t-1}\in\mathbb R^{n_x\times J}$ is a predicted state. Following their
+ filter definition, each column of
+ $Z_{t|t-1}\in\mathbb R^{n_z\times J}$ is the corresponding predicted
+ observation plus a measurement-error draw, and $z_t\mathbf 1'$ repeats the
+-$n_z\times1$ observation across the $J$ columns. To construct the covariance
++$n_z\times1$ observation across the $J$ columns. Here $\mathbf1$ is a
++$J$-vector of ones and a prime denotes transposition. The measurement-error
++draws already contribute to the sample observation covariance below; adding
++their variance to that same covariance again would count them twice.
++To construct the covariance
+ matrices, first subtract each coordinate's ensemble mean. For member $j$,
+ \[
+ \bar X^{(j)}=X^{(j)}-\frac1J\sum_{a=1}^J X^{(a)},\qquad
+@@ -231,7 +272,9 @@
+ \widehat C_{zz}=\frac{\bar Z\bar Z'}{J-1}
+  \in\mathbb R^{n_z\times n_z}.
+ \]
+-The scalar gain therefore becomes the matrix
++If the centered observation columns span all $n_z$ observation directions,
++$\widehat C_{zz}$ is nonsingular. Under that condition, the scalar gain
++becomes the matrix
+ $K=\widehat C_{xz}\widehat C_{zz}^{-1}$; its dimensions are
+ $n_x\times n_z$, so it converts an observation surprise into a state
+ correction. The common $1/(J-1)$ factors cancel. The update is
+@@ -269,6 +312,7 @@
+ declared transition and measurement system. It does not establish that the
+ system is the BGS economy intended by the paper.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \section{Which BGS Payoffs The Bank Receives}
+ % BGS-VISUAL-P039 (D045)
+ \BGSVisualPlacement{P039}
+@@ -279,6 +323,7 @@
+ deposit, liquidity, and measurement conventions that the candidate must choose.
+ The equations below are substitutions and source checks, not a second household
+ foundation.
++\end{minipage}\par\smallskip
+ 
+ Let household utility depend on habit-adjusted consumption and labor.  To see
+ where asset pricing comes from, isolate one saving decision.  The household
+@@ -358,6 +403,7 @@
+ inherits both the claims' payoffs and the macroeconomic responses those payoffs
+ induce.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \section{Which BGS Constraint Makes Ownership Matter}
+ % BGS-VISUAL-P040 (D046)
+ \BGSVisualPlacement{P040}
+@@ -370,6 +416,7 @@
+ Q_tK_{b,t}+Q^b_tB_{b,t}=N_t+D_t+L_t.
+ \label{eq:reader-bgs-bank-balance-sheet}
+ \end{equation}
++\end{minipage}\par\smallskip
+ This is an inventory identity.  The left side says what the bank owns; the
+ right side says who financed it.
+ 
+@@ -401,7 +448,13 @@
+ coefficient used by the BGS recursion; joint homogeneity alone would not
+ establish additivity in two states.
+ Equation~\eqref{eq:reader-p23-linear-value-verification} verifies the resulting
+-marginal-value coefficients. Applied to the BGS positions, the result is
++marginal-value coefficients. In the resulting linear representation,
++$\nu_{k,t}$ and $\nu_{b,t}$ value a unit of capital claims and bonds at
++market prices, with deposits adjusting to finance the position. The
++coefficients $\nu_{n,t}$ and $\nu_{L,t}$ value internal funds and liquidity
++funding in that representation. The binding constraint will separately affect
++the value of relaxing the bank's funding limit. Applied to the BGS positions,
++the result is
+ \begin{equation}
+ V_t=\nu_{k,t}Q_tK_{b,t}
+ +\nu_{b,t}Q^b_tB_{b,t}
+@@ -557,7 +610,13 @@
+ later through market clearing. Removing one current-payoff coefficient does not
+ by itself remove liquidity's continuation channel.
+ 
+-BGS equation C.38 keeps the two liquidity channels separate. In the next
++BGS equation C.38 keeps the two liquidity channels separate. Recall that
++$\theta$ is the probability that a banker survives into the next period,
++whereas $\rho_{cbl}$ measures persistence of the liquidity state. Continuing
++liquidity matters to the bank only if the bank survives and the state persists,
++which explains their product in the continuation term. The next-period
++multiplier $\mu_{t+1}$ values the incentive constraint, and $\lambda_L$
++measures how liquidity relaxes it, as in the current constraint above. In the next
+ display only, deposit and liquidity rates return to the source's
+ \emph{contracting-date} convention:
+ \begin{align*}
+@@ -568,7 +627,8 @@
+ The first line values the current saving relative to deposit funding. The
+ second values liquidity carried into a surviving bank when the liquidity state
+ persists. Let $M=\bar\Lambda_{t+1}/\bar\Lambda_t$ be the steady multiplier
+-ratio, which need not be one on a growth path, and put $\rho=\rho_{cbl}$.
++ratio, which need not be one on a growth path. For this steady-liquidity
++calculation only, abbreviate $\rho_{cbl}$ as $\rho$.
+ The literal steady relation is
+ \begin{equation}
+ \nu_L=\beta\Omega(R^d-R^L)
+@@ -586,8 +646,12 @@
+ \end{align}
+ Division requires a nonzero denominator. Summing the forward continuation
+ requires $|\beta\theta M\rho(1+\mu)|<1$ and the appropriate terminal condition.
+-The recovered author YAML instead defines $b_Y=\beta\gamma^{-\sigma_c}$ and
+-uses
++The recovered author YAML instead places its growth adjustment in
++$b_Y=\beta\gamma^{-\sigma_c}$, where $\gamma$ is gross trend growth and
++$\sigma_c$ is the household's coefficient of relative risk aversion. In
++the following code formula, $R$ is the steady gross real deposit return and
++$\Omega$ denotes the code's steady bank continuation weight, named
++\texttt{OM}. The helper is
+ \begin{equation}
+ \nu_L^Y=\frac{b_Y\theta\rho(\mu\lambda_L+\Omega R)}
+  {1-b_Y\theta\rho(1+\mu)}.
+@@ -604,20 +668,33 @@
+ no-liquidity counterfactual must also remove the liquidity state and all its
+ funding and continuation effects.
+ 
+-Emergency liquidity $L_t$ may have a zero steady state, so $\log L_t$
+-is undefined. The bank constraint must therefore use its level or absolute
++Emergency liquidity $L_t$ may have a zero steady state, so a log deviation
++from that steady state is undefined. The bank constraint must therefore use its level or absolute
+ deviation. A reported balance-sheet series may instead scale liquidity by GDP.
+ A measurement equation connects the level and the scaled series; substituting
+ the reported ratio directly into the bank constraint would change the units of
+ the economic quantity.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \section{Follow One QE Purchase Through The Balance Sheets}
+ % BGS-VISUAL-P041 (D047)
+ \BGSVisualPlacement{P041}
+ 
+ During a binding quarter, $g^Z_t>0$, so an endogenous QE rule can
+-respond to the policy shortfall. For the GDP-scaled capital-purchase state
+-$\widetilde K_{cb,t}$, the recovered BGS rule is
++respond to the policy shortfall. Let $\widetilde K_{cb,t}$ be the capital
++purchase state scaled by annualized GDP. The coefficients $\rho_{k,1}$ and
++$\rho_{k,2}$ carry its first and second lags, and $\epsilon^{QEK}_t$ is a
++new purchase innovation in the same units. Here $\rho$ denotes smoothing of
++the notional interest rate, returning to the policy-rule convention rather
++than the temporary abbreviation for liquidity persistence above. The
++coefficient $\omega_k$ converts the current-minus-smoothed-lagged rate
++shortfall into a purchase response.
++\end{minipage}\par\smallskip
++
++The recovered author YAML uses the following AR(2) feedback rule. Printed
++Appendix C.42 gives the exogenous AR(2) process, while Appendix I.1 adds
++endogenous feedback to an AR(1) purchase process. Keeping these versions
++distinct, the recovered rule is
+ \begin{equation}
+ \widetilde K_{cb,t}
+ =\rho_{k,1}\widetilde K_{cb,t-1}
+@@ -625,7 +702,9 @@
+ +\omega_k(g^Z_t-\rho g^Z_{t-1})+\epsilon^{QEK}_t,
+ \label{eq:reader-bgs-qe-rule}
+ \end{equation}
+-with response coefficient
++The policy parameter $\phi_k$ sets a long-run purchase-to-shortfall ratio of
++$\phi_k/(1-\phi_k)$ in the declared units. Its associated response
++coefficient is
+ \begin{equation}
+ \omega_k\equiv
+ \frac{\phi_k}{1-\phi_k}
+@@ -762,6 +841,7 @@
+ constraint, deposit-rate bridge, bank valuation equations, and capital-payoff
+ timing central to the explanation.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \section{Translate The Purchase Into The Published Equation Families}
+ % BGS-VISUAL-P042 (D048)
+ \BGSVisualPlacement{P042}
+@@ -772,6 +852,7 @@
+ and clearing determine feasible rates and ownership, and measurement equations
+ connect model quantities to data. At each transition, the notation must preserve
+ the economic role, units, and timing of a long asset that changes hands.
++\end{minipage}\par\smallskip
+ 
+ \subsection{The household and firm families create the payoffs}
+ 
+@@ -844,6 +925,7 @@
+ quantity into the linear system then shows which downstream equations must
+ move with it. The candidate families use this level-to-linear dependency test.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \subsection{Shock processes need named economic destinations}
+ % BGS-VISUAL-P043 (D049)
+ \BGSVisualPlacement{P043}
+@@ -855,6 +937,7 @@
+ the purchase and clearing equations.  Initial conditions and covariance order
+ are part of the statistical model because they determine which disturbance is
+ being propagated.
++\end{minipage}\par\smallskip
+ 
+ The C.1--C.96 Lagrangians, derivatives, linearizations, and exact source
+ anchors remain available for the complete derivation. Their substantive result
+@@ -862,12 +945,14 @@
+ after the competing signs, dates, asset bases, and unit conventions have been
+ resolved consistently.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \section{Why The Rows After C.96 Belong To The Model}
+ % BGS-VISUAL-P044 (D050)
+ \BGSVisualPlacement{P044}
+ 
+ The printed appendix stops before several objects already used by its own
+ equations are fully defined.  Three examples make the problem concrete.
++\end{minipage}\par\smallskip
+ 
+ First, the policy rule uses an output gap
+ \begin{equation}
+@@ -935,6 +1020,7 @@
+ 
+ \input{release_2026_10_21/source/sme_scene_bgs_candidate}
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \section{The Finite Candidate Questions}
+ % BGS-VISUAL-P048 (D054)
+ \BGSVisualPlacement{P048}
+@@ -943,6 +1029,7 @@
+ The following reference list also adds the actual-rate distinction and the
+ closure conditions established earlier in the chapter. Each entry identifies
+ where a proposed interpretation changes the equations:
++\end{minipage}\par\smallskip
+ 
+ \begin{enumerate}
+ \item \textbf{Capital timing and investment shock.} Source C.7 defines

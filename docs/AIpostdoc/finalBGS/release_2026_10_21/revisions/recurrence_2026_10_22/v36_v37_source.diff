@@ -1,0 +1,404 @@
+--- v36/chapter_7_source_led_archive.tex
++++ v37/chapter_7_source_led_archive.tex
+@@ -491,7 +491,14 @@
+ 
+ Appendix C.2 defines the real object underlying capital claims. Banks and
+ households hold claims on capital, while intermediate-goods producers use labor
+-and effective capital services. In source order their production function is
++and effective capital services. The distinction returns us to the purchase in
++Chapter~13: changing the owner of a claim changes who receives its payoff,
++whereas changing the machines available for production requires investment.
++Here $i$ indexes a firm, $L_t(i)$ is its labor input, and $U_t(i)$ is the
++intensity with which it uses inherited installed capital $K_{t-1}(i)$.
++The exponent $\alpha\in(0,1)$ is the capital-service elasticity; $z_t$ is
++log productivity, $\gamma>0$ is gross trend growth, and $\Phi$ is a fixed
++production cost in detrended goods. In source order the production function is
+ \begin{equation}
+ Y_{m,t}(i)
+ =e^{z_t}K^s_t(i)^\alpha(\gamma^tL_t(i))^{1-\alpha}
+@@ -505,12 +512,35 @@
+ Those services are utilization times installed capital carried from the
+ previous period. Investment chosen later in period $t$ creates capital for
+ future production; it is not the effective input already used in period $t$.
++For an illustrative no-growth period, suppose inherited capital is 100 and
++utilization is 1.1. Current services are 110. If depreciation is 10 percent and
++investment adds 10 installed units without adjustment losses, the end-of-period
++stock is again 100. Its services next period depend on next period's utilization.
++Neither a change in ownership nor today's investment retroactively changes
++which stock supplied today's 110 services.
+ 
+ Write gross variable production as
+ $F_t=Y_{m,t}+\gamma^t\Phi$ and its physical marginal product per service
+-unit as $J_t=\alpha F_t/K^s_t$. The fixed cost has no marginal derivative.
+-Under C.8's utilization-cost convention $MC_t\Psi(U_t)K_{t-1}$, the two
+-first-order conditions are
++unit as $J_t=\alpha F_t/K^s_t$. Drop the firm index under symmetry.
++The fixed cost has no marginal derivative: holding productivity and the
++inherited stock fixed, differentiation gives
++\[
++\frac{\partial Y_{m,t}}{\partial L_t}
++ =(1-\alpha)\frac{F_t}{L_t},\qquad
++\frac{\partial Y_{m,t}}{\partial U_t}
++ =\frac{\partial F_t}{\partial K^s_t}K_{t-1}
++ =J_tK_{t-1}=\alpha\frac{F_t}{U_t}.
++\]
++The second equality uses the chain rule because utilization raises services
++from a fixed stock. $MC_t$ is the real price of the intermediate good, hence
++the marginal cost paid by the purchaser of that good; $W_t$ is the real wage.
++Under C.8's utilization-cost convention $MC_t\Psi(U_t)K_{t-1}$, the part of
++operating profit affected by labor and utilization is
++\[
++MC_t\{F_t-\gamma^t\Phi-\Psi(U_t)K_{t-1}\}-W_tL_t.
++\]
++Taking prices as given, equate each input's marginal revenue to its marginal
++cost. The two first-order conditions are
+ \begin{equation}
+ W_t=MC_t(1-\alpha)F_t/L_t,
+ \label{eq:bgs-c9-labor-demand-expanded}
+@@ -522,14 +552,35 @@
+ \end{equation}
+ The common $MC_t$ cancels in the utilization condition. Published C.9--C.10
+ use net output where the derivative of C.7 requires $F_t$; this distinction
+-matters whenever the fixed cost is nonzero. Let $f_t$ and $j_t$ denote log
+-deviations of $F_t$ and $J_t$. Then
++matters whenever the fixed cost is nonzero. For example, with illustrative
++$F_t=110$, net output 100, $L_t=10$ and $\alpha=0.3$, the labor derivative
++is $0.7(110)/10=7.7$, not $0.7(100)/10=7$. The fixed cost reduces output
++available for sale; it does not reduce the extra variable output from another
++unit of labor. The two expressions agree when $\Phi=0$.
++
++For the local approximation, lower-case letters denote log deviations of
++positive detrended quantities from their steady values. In particular $f_t$
++and $j_t$ refer to $F_t$ and $J_t$, $k^s_t$ to capital services, and $mc_t$
++and $w_t$ to marginal cost and the wage. Taking logs of the labor condition
++and of gross production gives, step by step,
++\[
++w_t=mc_t+f_t-l_t,\qquad
++f_t=z_t+\alpha k^s_t+(1-\alpha)l_t.
++\]
++Thus $mc_t=w_t-f_t+l_t$; substituting the second expression gives the
++first row below. Taking logs of $J_t=\alpha F_t/K^s_t$ gives the second:
+ \begin{equation}
+ mc_t=w_t-z_t+\alpha(l_t-k^s_t),\qquad
+ j_t=f_t-k^s_t=w_t+l_t-k^s_t-mc_t.
+ \label{eq:bgs-c60-marginal-cost-from-c9}
+ \end{equation}
+-With $U\Psi''(U)/\Psi'(U)=\psi/(1-\psi)$, the utilization condition gives
++For utilization, the same procedure applied to $J_t=\Psi'(U_t)$ gives
++\[
++j_t=\frac{U\Psi''(U)}{\Psi'(U)}u_t.
++\]
++The ratio is the elasticity of marginal utilization cost with respect to
++utilization. With the source normalization
++$U\Psi''(U)/\Psi'(U)=\psi/(1-\psi)$, the utilization condition gives
+ \begin{equation}
+ u_t=\frac{1-\psi}{\psi}j_t.
+ \label{eq:bgs-c64-utilization-from-c10}
+@@ -537,8 +588,12 @@
+ The rental revenue per service unit is $MC_tJ_t$; it is distinct from both
+ the physical marginal product and the net payoff per installed unit.
+ 
+-An installed unit bought at date $t$ supplies $U_{t+1}$ services next period.
+-Its net operating payoff is $A_{t+1}=MC_{t+1}[U_{t+1}J_{t+1}-\Psi(U_{t+1})]$.
++An installed unit bought at date $t$ costs $Q_t$ goods and supplies
++$U_{t+1}$ services next period. The physical marginal product $J_{t+1}$
++therefore gives $U_{t+1}J_{t+1}$ units of intermediate output per installed
++unit. Multiplication by $MC_{t+1}$ values that output in goods; subtracting
++the utilization cost leaves the net operating payoff
++$A_{t+1}=MC_{t+1}[U_{t+1}J_{t+1}-\Psi(U_{t+1})]$.
+ Consequently C.8, with the gross-output correction made explicit, gives
+ \begin{equation}
+ R^k_{t+1}=
+@@ -550,9 +605,31 @@
+ R^k_{t+1}Q_t=A_{t+1}+(1-\delta)Q_{t+1}.
+ \label{eq:bgs-c8-capital-return-compact}
+ \end{equation}
++The remaining fraction $1-\delta$ of the installed unit can also be sold
++at $Q_{t+1}$. Gross return is the sum of operating and resale payoffs divided
++by the acquisition price. For illustrative $Q_t=Q_{t+1}=1$, operating payoff
++0.06 and depreciation 0.025, the gross return is $0.06+0.975=1.035$.
++The operating payoff 0.06 and the net asset return 0.035 are different quantities.
+ The denominator of the operating term is installed $K_t$, as in the published
+-source, rather than services $U_{t+1}K_t$. For the later first-order expansion,
+-normalize $U=Q=1$ and $\Psi(1)=0$. Because $J=\Psi'(1)$,
++source, rather than services $U_{t+1}K_t$.
++
++For the later first-order expansion, normalize $U=Q=1$ and $\Psi(1)=0$.
++Differentiate the operating payoff before using the optimal-utilization
++condition:
++\[
++dA_t=[UJ-\Psi(U)]\,dMC_t
++ +MC\{[J-\Psi'(U)]\,dU_t+U\,dJ_t\}.
++\]
++At the reference, $dMC_t=MC\,mc_t$, $dJ_t=Jj_t$ and $A=MCJ$.
++The coefficient of $dU_t$ vanishes because the firm already equates marginal
++service benefit to marginal utilization cost. It does not vanish because
++utilization is costless. The asset-return identity, dated one period back,
++has product differential
++\[
++R^k(r^k_t+q_{t-1})=dA_t+(1-\delta)q_t.
++\]
++The acquisition-price movement belongs on the left alongside the return.
++Moving it to the right and using $J=\Psi'(1)$ gives
+ \begin{align}
+ dA_t&=A\,mc_t+MC\{J(u_t+j_t)-\Psi'(1)u_t\}
+ =A(mc_t+j_t),\\
+@@ -584,8 +661,28 @@
+ function of $I_t/(\gamma I_{t-1})$ instead vanishes at one and has a
+ correspondingly rescaled second derivative. The capital producer chooses
+ $I_t$ to maximize the present value of the quantity of new capital sold at
+-price $Q_t$ net of investment goods used. The first-order condition contains
+-three pieces:
++price $Q_t$ net of investment goods used. The same household marginal
++value that priced deposits discounts these profits. Today's investment
++appears twice: as current production and as the denominator of tomorrow's
++investment-growth ratio. With $I_{t-1}$ fixed, the current derivative is
++\[
++\frac{\partial}{\partial I_t}
++ \left\{Q_tv_{i,t}[1-S(I_t/I_{t-1})]I_t-I_t\right\}
++=Q_tv_{i,t}\left[1-S(I_t/I_{t-1})
++ -S'(I_t/I_{t-1})\frac{I_t}{I_{t-1}}\right]-1.
++\]
++For the next period's profit, hold its choice $I_{t+1}$ fixed when taking
++the partial derivative with respect to $I_t$. Then
++\[
++\frac{\partial}{\partial I_t}
++ \left\{Q_{t+1}v_{i,t+1}[1-S(I_{t+1}/I_t)]I_{t+1}\right\}
++=Q_{t+1}v_{i,t+1}S'(I_{t+1}/I_t)
++ \left(\frac{I_{t+1}}{I_t}\right)^2.
++\]
++The minus sign in $1-S$ cancels the minus sign from differentiating the
++denominator $I_t$. This explains both the positive future term and the
++squared ratio. Adding its discounted expected value to the current derivative
++and setting the result to zero gives the source's first-order condition:
+ \begin{align}
+ 1={}&
+ Q_tv_{i,t}
+@@ -600,6 +697,19 @@
+ \left(\frac{I_{t+1}}{I_t}\right)^2 .
+ \label{eq:bgs-capital-producer-foc-expanded}
+ \end{align}
++To pass from this condition to its local approximation, the trend must
++remain attached. At balanced growth $I_t/I_{t-1}=\gamma$ and
++$\Lambda_{t+1}/\Lambda_t=\gamma^{-\sigma_c}$. A small change in the
++investment ratio is
++\[
++d(I_t/I_{t-1})=\gamma(i_t-i_{t-1}).
++\]
++Because $S(\gamma)=S'(\gamma)=0$, the current marginal adjustment term
++contributes $-\gamma^2S''(i_t-i_{t-1})$. The future term contributes
++$\beta\gamma^{-\sigma_c}\gamma^3S''E_t(i_{t+1}-i_t)$: two powers of
++$\gamma$ come from the squared ratio and one from differentiating the
++argument of $S'$. Variations in its discount factor multiply the zero steady
++value $S'(\gamma)$ and therefore do not add a first-order term.
+ Let $b_i=\beta\gamma^{1-\sigma_c}$ be the growth-adjusted discount
+ factor for this macro investment equation. It is the source's barred beta
+ and equals `betabar*gamma' in the YAML; the bank factor is
+@@ -611,15 +721,35 @@
+ -\gamma^2S''(i_t-i_{t-1})
+ +b_i\gamma^2S''E_t(i_{t+1}-i_t).
+ \]
++Collect the investment terms before dividing:
++\[
++(1+b_i)\gamma^2S''i_t
++ =\gamma^2S''i_{t-1}+b_i\gamma^2S''E_ti_{t+1}
++  +q_t+\widehat v^{\,lev}_{i,t}.
++\]
+ Define the source/code shock $v_{i,t}$ by
+-$\widehat v^{\,lev}_{i,t}=(1+b_i)\gamma^2S''v_{i,t}$. Dividing yields
++$\widehat v^{\,lev}_{i,t}=(1+b_i)\gamma^2S''v_{i,t}$. Thus the level
++law's efficiency factor and the linear equation's normalized disturbance use
++different units despite the source's reuse of the symbol. Dividing yields
+ \begin{equation}
+ i_t=\frac{i_{t-1}+b_iE_ti_{t+1}}{1+b_i}
+ +\frac{q_t}{(1+b_i)\gamma^2S''}+v_{i,t}.
+ \label{eq:bgs-c58-investment-from-c11}
+ \end{equation}
+-The shock remains in the investment FOC. Substituting the same transformation
+-into the accumulation derivative gives
++The shock remains in the investment FOC. The capital-law weights can be
++obtained without memorizing them. Divide the level law by today's trend
++$\gamma^t$: define $\widetilde K_t=K_t/\gamma^t$ and
++$\widetilde I_t=I_t/\gamma^t$, with steady values $K$ and $I$.
++Its steady relation and first-order movement, with steady efficiency one, are
++\[
++K=\frac{1-\delta}{\gamma}K+I,\qquad
++Kk^p_t=\frac{1-\delta}{\gamma}Kk^p_{t-1}
++       +I(i_t+\widehat v^{\,lev}_{i,t}).
++\]
++Here $S$ contributes no first-order movement because both its value and first
++derivative vanish at the reference. The steady relation implies
++$I/K=1-(1-\delta)/\gamma$. Substituting this share and the same shock
++transformation into the accumulation derivative gives
+ \begin{equation}
+ k^p_t=\frac{1-\delta}{\gamma}k^p_{t-1}
+ +\left(1-\frac{1-\delta}{\gamma}\right)i_t
+@@ -637,9 +767,18 @@
+ \BGSVisualPlacement{P168}
+ 
+ BGS C.12--C.16 imports the SW price-setting structure with a Kimball
+-aggregator. Let $s=Y(i)/Y$ and $p=P(i)/P$. The final-good producer's FOC is
+-$G'(s)=p\tau$, where $\tau$ is common across retailers. Holding aggregate
+-conditions fixed gives the demand elasticity and the profit-maximizing markup:
++aggregator. Recall the reset-price calculation in Chapter~1: raising a
++price increases receipts per unit but reduces quantity demanded. Kimball
++demand retains that trade-off while allowing its elasticity to change with
++relative price. Let $s=Y(i)/Y$ and $p=P(i)/P$. The final-good producer's FOC is
++$G'(s)=p\tau$, where $\tau$ is common across retailers and $G'>0$, $G''<0$.
++Holding aggregate conditions, including $\tau$, fixed gives
++\[
++G''(s)\frac{ds}{dp}=\tau=\frac{G'(s)}p,\qquad
++\frac p s\frac{ds}{dp}=\frac{G'(s)}{sG''(s)}.
++\]
++Thus demand falls when relative price rises. Defining its positive elasticity
++and differentiating the firm's profit gives
+ \begin{equation}
+ \frac{d\log s}{d\log p}=-\varepsilon(s),\qquad
+ \varepsilon(s)=-\frac{G'(s)}{sG''(s)},\qquad
+@@ -648,8 +787,11 @@
+ \end{equation}
+ The last expression follows from differentiating $(p-MC)s(p)$:
+ $s+(p-MC)s'=0$, hence $(p-MC)/p=1/\varepsilon$.
+-If demand becomes more elastic as relative price rises, the desired markup
+-falls. Put $\chi_p=-d\log\mu/d\log p$ at the symmetric reference. Then
++Here $s'=ds/dp<0$ and the markup formula requires $\varepsilon>1$.
++For a constant-elasticity illustration, $\varepsilon=6$ gives a desired price
++$6/5$ times marginal cost. Under the source's Kimball specification, elasticity
++rises with relative price, reducing the desired markup. This is the additional
++force that moderates a firm's price response. Put $\chi_p=-d\log\mu/d\log p$ at the symmetric reference. Then
+ $d\log p=d\log MC+d\log\mu$ implies
+ $(1+\chi_p)d\log p=d\log MC$. In the source parameterization
+ $D_p=1+\chi_p=1+(\Phi_p-1)\epsilon_p$. This $\Phi_p$ is the steady price
+@@ -670,9 +812,29 @@
+ Thus nominal receipts are converted to goods at their payment date. Demand
+ is the $G'$ relation above; C.14 aggregates the reset and indexed prices.
+ At first order, symmetry makes its weights $1-\zeta_p$ and $\zeta_p$.
+-Let $x^p_t$ be the reset price relative to the current aggregate price and
+-$\widetilde\pi_t=\pi_t-\iota_p\pi_{t-1}$. Aggregation and the linearized
+-reset FOC give
++Let $x^p_t$ be the log deviation of the reset price relative to the current
++aggregate price and $\widetilde\pi_t=\pi_t-\iota_p\pi_{t-1}$.
++Here $\pi_t$ is the log deviation of gross inflation from its steady value.
++An indexed old price changes by $\iota_p\pi_{t-1}$ while the aggregate
++price changes by $\pi_t$, so its relative-price movement is
++$-\widetilde\pi_t$. First-order aggregation therefore reads
++\[
++0=(1-\zeta_p)x^p_t-\zeta_p\widetilde\pi_t.
++\]
++The zero on the left is the aggregate relative price measured against itself.
++For the resetting firm, the desired relative price at a future date is
++$mc_{t+s}/D_p$. Keeping today's reset price until that date also requires
++allowance for each intervening aggregate-price movement not covered by
++indexation. With $b_i\zeta_p<1$, the local reset condition can be written
++\[
++x^p_t=(1-b_i\zeta_p)\sum_{s=0}^{\infty}(b_i\zeta_p)^s
++ E_t\left[\frac{mc_{t+s}}{D_p}
++       +\sum_{h=1}^{s}\widetilde\pi_{t+h}\right].
++\]
++The inner sum is empty for $s=0$. Separating that first date and conditioning
++the remaining sum at $t+1$ gives the recursive form below. The normalized
++geometric weights sum to one; tomorrow's extra relative-price movement enters
++once for every term that survives to tomorrow. Aggregation and the reset FOC give
+ \begin{align}
+ \widetilde\pi_t&=\frac{1-\zeta_p}{\zeta_p}x^p_t,\\
+ x^p_t&=(1-b_i\zeta_p)\frac{mc_t}{D_p}
+@@ -682,7 +844,23 @@
+ The second row follows by removing the first term of the discounted reset
+ sum; tomorrow's reset-relative price must be brought back to today's aggregate
+ price using $\widetilde\pi_{t+1}$. Substituting the first row into the second
+-and dividing by $\zeta_p/(1-\zeta_p)$ yields
++makes the cancellation explicit:
++\[
++\frac{\zeta_p}{1-\zeta_p}\widetilde\pi_t
++ =(1-b_i\zeta_p)\frac{mc_t}{D_p}
++ +b_i\zeta_p E_t\left[
++   \frac{\zeta_p}{1-\zeta_p}\widetilde\pi_{t+1}
++   +\widetilde\pi_{t+1}\right].
++\]
++The two future-inflation coefficients inside the brackets sum to
++$1/(1-\zeta_p)$. Divide by $\zeta_p/(1-\zeta_p)$ to obtain
++\[
++\widetilde\pi_t=b_iE_t\widetilde\pi_{t+1}
++ +\frac{(1-\zeta_p)(1-b_i\zeta_p)}{\zeta_pD_p}mc_t.
++\]
++Finally replace each indexed-inflation difference by its definition. The
++future difference includes $-\iota_p\pi_t$, so collecting today's inflation
++produces the denominator $1+b_i\iota_p$:
+ \begin{equation}
+ \pi_t=\frac{b_iE_t\pi_{t+1}+\iota_p\pi_{t-1}}{1+b_i\iota_p}
+ +\frac{(1-\zeta_p)(1-b_i\zeta_p)}
+@@ -700,7 +878,14 @@
+ 
+ C.17--C.21 repeats this mechanism for differentiated labor services.
+ The union takes the aggregate household marginal-rate-of-substitution wage
+-$W^h_t$ as its opportunity cost. Let $\mathcal W^*_t$ be a nominal reset wage.
++$W^h_t$ as its opportunity cost. This is the wage already derived from utility:
++$(C_t-hC_{t-1})L_t^{\sigma_l}$ in levels. It measures the goods compensation
++needed for an additional unit of work. The actual wage can differ because
++unions supply differentiated labor and cannot all reset their wages each period.
++Labor packers combine those services for firms. Thus the wage-setting problem
++compares a payment to the household's opportunity cost, just as the price-setting
++problem compares receipts to marginal production cost.
++Let $\mathcal W^*_t$ be a nominal reset wage.
+ For the balanced-growth representation used below, write
+ $w_t=\log[\mathcal W_t/(P_t\gamma^t W)]$, where $W$ is the steady
+ detrended real wage. Complete the wage indexation convention by setting
+@@ -719,16 +904,46 @@
+ The labor demand equation $G'_w(L(i)/L)=(\mathcal W(i)/\mathcal W)\tau^w$
+ has the same elasticity calculation as \eqref{eq:bgs-kimball-demand-curvature}.
+ It gives $D_w=1+(\lambda_w-1)\epsilon_w$ for the source union problem.
+-Writing nominal wage inflation's deviation from steady growth as
+-$\pi^w_t=w_t-w_{t-1}+\pi_t$, the same
+-reset/aggregation substitution now gives
++To see why real wages and price inflation both appear, the definition of
++$w_t$ implies
++\[
++\log\frac{\mathcal W_t}{\mathcal W_{t-1}}-\log(\gamma\Pi)
++ =w_t-w_{t-1}+\pi_t\equiv\pi^w_t.
++\]
++Nominal wage growth includes real wage growth and the change in goods prices.
++Let $x^w_t$ denote the log reset wage relative to the current aggregate wage,
++and write $\widetilde\pi^w_t=\pi^w_t-\iota_w\pi_{t-1}$.
++The price calculation can now be reused with its economic terms changed:
++\[
++\widetilde\pi^w_t=\frac{1-\zeta_w}{\zeta_w}x^w_t,\qquad
++x^w_t=(1-b_i\zeta_w)\frac{w^h_t-w_t}{D_w}
++ +b_i\zeta_wE_t(x^w_{t+1}+\widetilde\pi^w_{t+1}).
++\]
++The cost pressure is $w^h_t-w_t$: household opportunity cost relative to the
++actual wage. Substitution eliminates the reset wage exactly as it eliminated
++the reset price, giving
+ \begin{equation}
+ \pi^w_t-\iota_w\pi_{t-1}
+ =b_iE_t(\pi^w_{t+1}-\iota_w\pi_t)
+ +\frac{(1-\zeta_w)(1-b_i\zeta_w)}{\zeta_wD_w}(w^h_t-w_t).
+ \label{eq:bgs-c21-wage-index-schematic}
+ \end{equation}
+-Substitute the definition of $\pi^w_t$ and collect current real wages:
++Substitute the definition of $\pi^w_t$. With the displayed slope denoted
++locally by $\kappa_w=(1-\zeta_w)(1-b_i\zeta_w)/(\zeta_wD_w)$, the
++intermediate line is
++\[
++w_t-w_{t-1}+\pi_t-\iota_w\pi_{t-1}
++ =b_iE_t(w_{t+1}-w_t+\pi_{t+1}-\iota_w\pi_t)
++  +\kappa_w(w^h_t-w_t).
++\]
++Today's $w_t$ and $\pi_t$ are known inside $E_t$. Moving the dated wage and
++inflation terms, while retaining the economic wage gap on the right, gives
++\[
++(1+b_i)w_t=w_{t-1}+\iota_w\pi_{t-1}
++ +b_iE_t(w_{t+1}+\pi_{t+1})-(1+b_i\iota_w)\pi_t
++ +\kappa_w(w^h_t-w_t).
++\]
++Dividing by $1+b_i$ gives the source form:
+ \begin{align}
+ w_t={}&\frac{w_{t-1}+\iota_w\pi_{t-1}}{1+b_i}
+ +\frac{b_iE_t(w_{t+1}+\pi_{t+1})}{1+b_i}
+@@ -1183,6 +1398,7 @@
+ that does not reduce to these three cases is not merely using different
+ notation; it is changing the economic role of liquidity.
+ 
++\pagebreak[4]
+ \subsection{The Level Bank Block As A Bank Leverage Relation}
+ % BGS-VISUAL-P173 (D183)
+ \BGSVisualPlacement{P173}

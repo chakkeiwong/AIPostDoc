@@ -1,0 +1,442 @@
+{
+  "assumption_nodes": [
+    {
+      "assumption_gap": "Which variable is constrained and which variable is shadow/interior in the ZLB/OBC block?",
+      "assumption_id": "assump-c80-001",
+      "assumption_statement": "YAML `r` is the constrained policy rate, YAML `rn` is the shadow/interior Taylor-rule rate, and YAML `x_bar` is the lower bound used by pydsge.",
+      "branch_ids": [
+        "bgs-branch-iter01-a"
+      ],
+      "interpretation_limits": "Supports Branch A OBC semantics. Does not certify runtime behavior, paper notation, or model closure.",
+      "problem_ids": [
+        "bgs-problem-0001"
+      ],
+      "status": "assumption_world_survived",
+      "tests_run": [
+        {
+          "evidence": "pydsge docs describe max constraint i_t=max(i_t^*, i_ELB) as model-file equation i_t=i_t^* with bound x_bar; BGS YAML has constraint r=rn and defines x_bar.",
+          "result": "supported",
+          "test_id": "C80-OBC-REP-001",
+          "type": "semantics_mapping"
+        }
+      ],
+      "witnesses": [
+        "BGS YAML lines 139 and 143-144",
+        "BGS YAML line 205 for x_bar",
+        "pydsge module documentation ext-pydsge-docs-002",
+        "BGS paper page 12 OBC method discussion",
+        "BGS paper C.80 transcription"
+      ]
+    },
+    {
+      "assumption_gap": "Whether paper C.80 should be read literally as r^n_t=max(0,r^s_t) with paper notation unchanged.",
+      "assumption_id": "assump-c80-002",
+      "assumption_statement": "Paper C.80 is a literal max/ZLB equation; exact mapping of paper r^n and r^s to YAML r/rn remains ambiguous.",
+      "branch_ids": [
+        "bgs-branch-iter01-b"
+      ],
+      "interpretation_limits": "Retained to avoid treating YAML as ground truth. Not ready for implementation without variable mapping.",
+      "problem_ids": [
+        "bgs-problem-0001"
+      ],
+      "status": "assumption_world_survived",
+      "tests_run": [
+        {
+          "evidence": "The max structure is consistent with the OBC method, but symbol mapping to YAML variables still requires notation review.",
+          "result": "survived_but_ambiguous",
+          "test_id": "C80-PAPER-LITERAL-001",
+          "type": "notation_consistency"
+        }
+      ],
+      "witnesses": [
+        "BGS paper C.80 transcription",
+        "BGS paper page 12 OBC method discussion"
+      ]
+    },
+    {
+      "assumption_gap": "Whether paper C.56 maps to YAML line 35 with the same portfolio-adjustment-cost convention used for C.55.",
+      "assumption_id": "assump-c56-001",
+      "assumption_statement": "Paper kappa maps to YAML pac, paper B_h maps to YAML BH, paper b_{h,t} maps to YAML bh, paper R^b maps to YAML RB, and paper r^b_{t+1}-r^d_t maps to YAML rb(+1)-rd.",
+      "branch_ids": [
+        "bgs-branch-iter01-a",
+        "bgs-branch-iter01-b"
+      ],
+      "interpretation_limits": "This validates the paper/YAML mapping under stated notation. It does not prove the underlying economic derivation or full model closure.",
+      "problem_ids": [
+        "bgs-problem-0003"
+      ],
+      "status": "assumption_world_survived",
+      "tests_run": [
+        {
+          "evidence": "Sympy residual difference is zero under kappa=pac and the stated symbol mapping.",
+          "result": "pass",
+          "test_id": "C56-YAML35-RESIDUAL-001",
+          "type": "algebraic_residual"
+        }
+      ],
+      "witnesses": [
+        "BGS paper C.56 transcription",
+        "BGS YAML line 35",
+        "Phase 3d C.55 equivalence test"
+      ]
+    },
+    {
+      "assumption_gap": "Whether paper C.76 literal leading gamma*theta scaling uses the same bracket as YAML line 66.",
+      "assumption_id": "assump-c76-001",
+      "assumption_statement": "Paper C.76 leading gamma*theta scaling and YAML theta/gamma scaling multiply the same underlying bracket.",
+      "branch_ids": [
+        "bgs-branch-iter01-b"
+      ],
+      "interpretation_limits": "Rejected as a consequence of lossy text extraction/Phase 3b low-confidence transcription; rendered page shows theta/gamma.",
+      "problem_ids": [
+        "bgs-problem-0002"
+      ],
+      "status": "assumption_world_rejected_as_text_extraction_artifact",
+      "tests_run": [
+        {
+          "evidence": "Residual difference is A*theta*(gamma^2 - 1)/gamma for generic gamma.",
+          "result": "fail",
+          "test_id": "C76-LITERAL-SCALING-001",
+          "type": "algebraic_residual"
+        }
+      ],
+      "witnesses": [
+        "BGS paper C.76 transcription",
+        "BGS YAML line 66",
+        "Phase 3d C76_gamma_theta_scaling_literal_not_equivalent"
+      ]
+    },
+    {
+      "assumption_gap": "Whether growth normalization explains the C.76 gamma-scaling difference.",
+      "assumption_id": "assump-c76-002",
+      "assumption_statement": "The paper-side bracket and YAML-side bracket differ by a gamma^2 normalization, so gamma*theta*(A/gamma^2) equals theta/gamma*A.",
+      "branch_ids": [
+        "bgs-branch-iter01-a"
+      ],
+      "interpretation_limits": "The gamma^2 normalization rescue is no longer needed for the leading factor, because visual C.76 and YAML line 66 both use theta/gamma.",
+      "problem_ids": [
+        "bgs-problem-0002"
+      ],
+      "status": "assumption_world_superseded_by_page_image_factor",
+      "tests_run": [
+        {
+          "evidence": "Sympy residual is zero if the paper bracket equals the YAML bracket divided by gamma^2.",
+          "result": "pass_under_assumption",
+          "test_id": "C76-NORMALIZATION-SCALING-001",
+          "type": "algebraic_residual"
+        }
+      ],
+      "witnesses": [
+        "BGS paper C.76 transcription",
+        "BGS YAML line 66",
+        "BGS YAML steady-state lines 191-195",
+        "Phase 3d C76 scaling residual"
+      ]
+    },
+    {
+      "assumption_gap": "Whether the C.76 mismatch is caused by PDF transcription/layout loss.",
+      "assumption_id": "assump-c76-003",
+      "assumption_statement": "The multi-line C.76 paper transcription may have lost denominator, timing, or line-break structure.",
+      "branch_ids": [
+        "bgs-branch-iter01-a",
+        "bgs-branch-iter01-b"
+      ],
+      "interpretation_limits": "Requires page-image or source equation review before rejection.",
+      "problem_ids": [
+        "bgs-problem-0002"
+      ],
+      "status": "assumption_world_supported_for_leading_factor_artifact",
+      "tests_run": [
+        {
+          "evidence": "Phase 3b marks C.76 low confidence/blocked; no page-crop mathematical reconstruction was run in this iteration.",
+          "result": "survived_untested",
+          "test_id": "C76-TRANSCRIPTION-QUALITY-001",
+          "type": "witness_reliability"
+        },
+        {
+          "evidence": "Rendered page 57 shows theta/gamma, not gamma*theta.",
+          "result": "supported",
+          "test_id": "C76-PAGE-IMAGE-FACTOR-001",
+          "type": "page_image_review"
+        }
+      ],
+      "witnesses": [
+        "BGS paper page 57 extraction",
+        "Phase 3b transcription ledger low-confidence status",
+        "BGS YAML line 66"
+      ]
+    },
+    {
+      "assumption_gap": "Whether the visually reviewed C.76 leading factor is theta/gamma rather than gamma*theta.",
+      "assumption_id": "assump-c76-004",
+      "assumption_statement": "Rendered PDF page 57 is the controlling witness for the leading factor; C.76 uses theta/gamma.",
+      "branch_ids": [
+        "bgs-branch-iter02-a",
+        "bgs-branch-iter02-b"
+      ],
+      "interpretation_limits": "Supports the old-banker C.76 sub-block. Does not close C.77, market clearing, or full model implementation.",
+      "problem_ids": [
+        "bgs-problem-0002"
+      ],
+      "status": "assumption_world_survived",
+      "tests_run": [
+        {
+          "evidence": "Visual page review shows theta/gamma.",
+          "result": "supported",
+          "test_id": "C76-PAGE-IMAGE-FACTOR-001",
+          "type": "page_image_review"
+        },
+        {
+          "evidence": "Residual between page-image theta/gamma expression and YAML line 66 old-banker terms is zero.",
+          "result": "pass",
+          "test_id": "C76-VISUAL-FACTOR-RESIDUAL-001",
+          "type": "algebraic_residual"
+        }
+      ],
+      "witnesses": [
+        "01_research_assistant/page_057_render-057.png",
+        "BGS YAML line 66",
+        "Phase 4 C76 symbolic residual check"
+      ]
+    },
+    {
+      "assumption_gap": "Whether C.77 should use bank-held kb/bb positions in the diagnostic branch.",
+      "assumption_id": "assump-c77-001",
+      "assumption_statement": "Use paper C.77 bank-held assets directly: kb and bb are the lagged bank-held asset deviations in new-banker entry.",
+      "branch_ids": [
+        "bgs-branch-iter02-a"
+      ],
+      "interpretation_limits": "Survives as a paper-literal branch, not a claim against YAML.",
+      "problem_ids": [
+        "bgs-problem-0008"
+      ],
+      "status": "assumption_world_dominant_for_primitive_entry_law",
+      "tests_run": [
+        {
+          "evidence": "bgs-branch-iter02-a source/timing diagnostics parse the branch.",
+          "result": "pass_diagnostic_only",
+          "test_id": "C77-BANK-HOLDING-BRANCH-SOURCE-001",
+          "type": "dynaremcp_source_diagnostic"
+        },
+        {
+          "evidence": "Generic market-clearing substitution leaves residual terms for YAML aggregate world; paper bank-held world matches C.25/GK primitive.",
+          "result": "supports",
+          "test_id": "C77-MARKET-CLEARING-CLOSURE-001",
+          "type": "market_clearing_algebra"
+        }
+      ],
+      "witnesses": [
+        "BGS paper C.25",
+        "BGS paper C.77 rendered page 57"
+      ]
+    },
+    {
+      "assumption_gap": "Whether YAML line 68 intentionally uses aggregate k/b in new-banker entry.",
+      "assumption_id": "assump-c77-002",
+      "assumption_statement": "Use YAML line 68 literally: new-banker net worth depends on aggregate k and b variables, possibly via market-clearing or implementation shortcut.",
+      "branch_ids": [
+        "bgs-branch-iter02-b"
+      ],
+      "interpretation_limits": "Not rejected as code bug; survives only as special-case alias or implementation shortcut pending source/runtime explanation.",
+      "problem_ids": [
+        "bgs-problem-0008"
+      ],
+      "status": "assumption_world_survived_as_special_case_or_shortcut",
+      "tests_run": [
+        {
+          "evidence": "bgs-branch-iter02-b source/timing diagnostics parse the branch.",
+          "result": "pass_diagnostic_only",
+          "test_id": "C77-YAML-LITERAL-BRANCH-SOURCE-001",
+          "type": "dynaremcp_source_diagnostic"
+        },
+        {
+          "evidence": "Requires KH/K*(kh-kb)+eps_qe_k=0 and BH/B*(bh-bb)+eps_qe_b=0; with QE active and equal household/bank holdings residual equals omega*(BB_Y*QB*eps_qe_b + KB_Y*eps_qe_k)/gamma.",
+          "result": "special_case_only",
+          "test_id": "C77-MARKET-CLEARING-CLOSURE-001",
+          "type": "market_clearing_algebra"
+        }
+      ],
+      "witnesses": [
+        "BGS YAML line 68",
+        "YAML market clearing lines 76-77"
+      ]
+    },
+    {
+      "assumption_id": "assump-c75-001",
+      "assumption_gap": "Which sign should the lagged deposit-rate term have in C.75 banker SDF linearization?",
+      "assumption_statement": "Use the primitive product identity Lambda_t/Lambda_{t-1} * R^d_t = 1 and standard log deviations, so the C.75 SDF component contributes -rd_{t-1}; YAML line 64 is the dominant derived sign world.",
+      "problem_ids": [
+        "bgs-problem-0006"
+      ],
+      "branch_ids": [
+        "bgs-branch-iter03-a",
+        "bgs-branch-iter03-b"
+      ],
+      "status": "assumption_world_dominant_after_primitive_derivation",
+      "interpretation_limits": "This favors the YAML-minus sign world under stated conventions. It does not prove paper typo status, code correctness, full banking closure, or Dynare implementability.",
+      "tests_run": [
+        {
+          "test_id": "C75-PRIMITIVE-SDF-SIGN-001",
+          "type": "primitive_derivation",
+          "result": "pass",
+          "evidence": "Linearizing Lambda_t/Lambda_{t-1} * R^d_t = 1 yields hat{Lambda_t/Lambda_{t-1}} = -r^d_t; symbolic difference against YAML-minus is zero."
+        },
+        {
+          "test_id": "C75-ITER03-YAML-SIGN-SOURCE-001",
+          "type": "dynaremcp_source_diagnostic",
+          "result": "pass_diagnostic_only",
+          "evidence": "Branches iter03-a and iter03-b parse, inspect timing, and have zero residuals at declared zero placeholders."
+        }
+      ],
+      "witnesses": [
+        "BGS paper C.34",
+        "BGS paper C.75 text identity Lambda_t/Lambda_{t-1} * R^d_t = 1",
+        "BGS YAML line 64",
+        "Phase 3d C75 sign tests",
+        "Phase 4 C.75 derivation report"
+      ]
+    },
+    {
+      "assumption_id": "assump-c75-002",
+      "assumption_gap": "Whether the paper/extracted plus sign in C.75 is intended, a notation convention, or a transcription/author error.",
+      "assumption_statement": "Keep the paper-extracted plus-sign C.75 as a review-debt branch rather than promoting it to a corrected model or paper-error claim.",
+      "problem_ids": [
+        "bgs-problem-0006"
+      ],
+      "branch_ids": [
+        "bgs-branch-iter03-c"
+      ],
+      "status": "assumption_world_survives_as_review_debt_only",
+      "interpretation_limits": "The branch is useful for sign-world comparison. It is not dominant under the primitive derivation and cannot support implementation claims without visual/notation review.",
+      "tests_run": [
+        {
+          "test_id": "C75-PAPER-PLUS-VS-PRIMITIVE-001",
+          "type": "symbolic_residual",
+          "result": "fails_against_primitive_by_2_OM_rd",
+          "evidence": "Paper-plus expression minus primitive-derived expression simplifies to 2*OM*rd."
+        },
+        {
+          "test_id": "C75-ITER03-PAPER-SIGN-SOURCE-001",
+          "type": "dynaremcp_source_diagnostic",
+          "result": "pass_diagnostic_only",
+          "evidence": "Branch iter03-c parses, inspects timing, and evaluates zero placeholder residuals; this does not resolve the sign discrepancy."
+        }
+      ],
+      "witnesses": [
+        "BGS paper C.75 extraction/page text",
+        "Phase 3b tr-c75",
+        "Phase 3d C75 same-sign failure",
+        "Branch iter03-c diagnostic .mod"
+      ]
+    },
+    {
+      "assumption_id": "assump-c80-003",
+      "assumption_gap": "How to represent the BGS ZLB/OBC max rule as a testable mathematical artifact without running pydsge.",
+      "assumption_statement": "Use r_t=max(x_bar,rn_t), equivalently r_t>=x_bar, r_t>=rn_t, and (r_t-x_bar)(r_t-rn_t)=0, while the diagnostic .mod file records only the source placeholder r=rn.",
+      "problem_ids": [
+        "bgs-problem-0001"
+      ],
+      "branch_ids": [
+        "bgs-branch-iter07-b"
+      ],
+      "status": "assumption_world_survived_as_semantics_artifact_runtime_unvalidated",
+      "tests_run": [
+        {
+          "test_id": "C80-ITER08-COMPLEMENTARITY-001",
+          "type": "complementarity_derivation",
+          "result": "supported_as_semantics",
+          "evidence": "pydsge docs describe max constraints with x_bar; YAML has rn, r=rn, and x_bar."
+        },
+        {
+          "test_id": "C80-ITER08-SOURCE-PLACEHOLDER-001",
+          "type": "dynaremcp_source_inspection",
+          "result": "source_placeholder_only",
+          "evidence": "Iteration 7b equation 75 is r=rn with no max/complementarity operator."
+        }
+      ],
+      "witnesses": [
+        "BGS YAML lines 139, 143-144, 205",
+        "pydsge module documentation ext-pydsge-docs-002",
+        "Iteration 7b diagnostic .mod equation OBC_source_constraint_placeholder"
+      ],
+      "interpretation_limits": "This is not a pydsge runtime test, Dynare OBC implementation, or proof that constrained-regime paths are correct."
+    },
+    {
+      "assumption_id": "assump-data-001",
+      "assumption_gap": "Observable order for exploratory data/readiness analysis.",
+      "assumption_statement": "Use the YAML observable order: GDP, Cons, Inv, Lab, Infl, Wage, FFR, CB_Bonds_10Y, CBL, CB_Loans, GZSpread.",
+      "problem_ids": [
+        "bgs-problem-0004"
+      ],
+      "branch_ids": [
+        "bgs-branch-iter07-b"
+      ],
+      "status": "assumption_world_survived_as_yaml_witness_not_production_approval",
+      "tests_run": [
+        {
+          "test_id": "DATA-YAML-ORDER-001",
+          "type": "source_inventory",
+          "result": "evidence_recorded",
+          "evidence": "YAML observables block lists the eleven observables in this order."
+        }
+      ],
+      "witnesses": [
+        "bgs_rnk_exo.yaml lines 145-157"
+      ],
+      "interpretation_limits": "Observable order is not row-level data validation."
+    },
+    {
+      "assumption_id": "assump-data-002",
+      "assumption_gap": "Formula/source transformations for exploratory measurement contract.",
+      "assumption_statement": "Appendix A source formulas and YAML observable formulas are treated as exploratory evidence for transform design.",
+      "problem_ids": [
+        "bgs-problem-0004"
+      ],
+      "branch_ids": [
+        "bgs-branch-iter07-b"
+      ],
+      "status": "assumption_world_survived_as_exploratory_contract",
+      "tests_run": [
+        {
+          "test_id": "DATA-APPENDIX-A-TRANSFORMS-001",
+          "type": "paper_source_inventory",
+          "result": "evidence_recorded",
+          "evidence": "Appendix A pages 40-42 list formulas, mnemonics, frequency, and source notes."
+        }
+      ],
+      "witnesses": [
+        "BGS Appendix A page extracts 40-42",
+        "bgs_rnk_exo.yaml observables block"
+      ],
+      "interpretation_limits": "No actual data file, vintage, row count, or missing-data policy was validated."
+    },
+    {
+      "assumption_id": "assump-data-003",
+      "assumption_gap": "Missing-data and transform-drop policy.",
+      "assumption_statement": "Missing-data behavior is unknown and must remain blocked until actual data rows or scripts are inspected.",
+      "problem_ids": [
+        "bgs-problem-0004"
+      ],
+      "branch_ids": [
+        "bgs-branch-iter07-b"
+      ],
+      "status": "assumption_world_blocked_for_production",
+      "tests_run": [
+        {
+          "test_id": "DATA-MISSINGNESS-001",
+          "type": "data_availability_gate",
+          "result": "blocked",
+          "evidence": "No data file or executable preprocessing script was available under current pilot scope."
+        }
+      ],
+      "witnesses": [
+        "Existing pilot artifacts only"
+      ],
+      "interpretation_limits": "No production likelihood/filter run may use unapproved missing-data handling."
+    }
+  ],
+  "created_at": "2026-05-15T10:37:00+08:00",
+  "policy": "Hidden assumptions are explicit model-search nodes, not silent choices or truth claims.",
+  "schema_version": "bgs_assumption_node_ledger.v1",
+  "updated_at": "2026-05-15T22:21:54+08:00"
+}

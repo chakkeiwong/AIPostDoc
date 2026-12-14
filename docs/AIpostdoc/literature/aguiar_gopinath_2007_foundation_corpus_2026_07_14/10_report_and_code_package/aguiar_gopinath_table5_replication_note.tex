@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,longtable}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\definecolor{ink}{HTML}{202B33}
+\definecolor{teal}{HTML}{176B70}
+\definecolor{paper}{HTML}{F1F4F2}
+\definecolor{line}{HTML}{C9D4D0}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.2em,topsep=0.2em}
+\newcommand{\compatible}{\textsf{compatible}}
+\newcommand{\inconclusive}{\textsf{inconclusive}}
+\newcommand{\fitted}{\textsf{fitted check}}
+\newcommand{\diagnostic}{\textsf{diagnostic}}
+\newcommand{\momentrow}[6]{#1 & #2 & #3 & #4 & #5 & #6 \\}
+\title{\vspace{-2em}\textbf{How Close Is the Cycle-Is-the-Trend Comparator?}\\[0.3em]
+\large Aguiar--Gopinath Mexico Table~5, specification~1}
+\author{DynareMCP Audit-Replicate third scientific pilot}
+\date{15 July 2026}
+\begin{document}
+\maketitle
+
+\begin{center}
+\colorbox{paper}{\parbox{0.93\textwidth}{
+\textbf{Bottom line.} Twenty of twenty serial CPU processes passed every
+source, process, solver, residual, determinacy, shape, and finite-value veto.
+Against the paper's ten printed Mexico targets, the $\beta=0.98$ branch has
+5 compatible and 5 Monte Carlo inconclusive rows; the public-code beta branch
+has 6 compatible and 4 inconclusive rows. Neither branch has a discrepant row.
+This is a numerically valid finite-simulation reconstruction, not exact
+replication of the paper's theoretical moments or GMM/data exercise.
+}}
+\end{center}
+
+\section{Question and source boundary}
+
+Aguiar and Gopinath's ``cycle is the trend'' model makes persistent shocks to
+trend growth central to emerging-market fluctuations. The selected target is
+Mexico, Table~5 panel A, specification~1. Its state system combines stationary
+productivity, stochastic trend growth, capital, foreign debt, and a debt-elastic
+interest-rate closure. The candidate public Dynare file implements the published
+Cobb--Douglas preference branch and maps the ten reported moment labels, but it
+is third-party code. It contains no GMM estimation, standard errors, J-test,
+empirical business-cycle data, or Solow-residual pipeline.
+
+The paper reports theoretical moments. The accepted local comparator instead
+simulates 100,000 periods for each of ten paired seeds, applies a sample HP
+filter with $\lambda=1600$, and summarizes finite-sample moments. That numerical
+object mismatch is the principal limit on interpretation. Broad proximity is
+scientifically useful, but it cannot establish exact same-object replication.
+
+\section{Evidence contract and defaults}
+
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}X@{}}
+\toprule
+Item & Frozen contract \\
+\midrule
+Question & What does the numerically valid finite comparator reproduce, leave inconclusive, and fail to establish about the ten printed targets? \\
+Baseline & Published Table~5 theoretical targets; paired paper-beta and public-code-beta simulated branches. \\
+Primary runtime criterion & Exactly 20 accepted serial processes and complete uncertainty summaries. \\
+Scientific classification & A simulation 95\% mean interval inside the paper's two-decimal rounding interval is compatible; overlap without containment is inconclusive; no overlap is discrepant. \\
+Vetoes & Source/hash drift, process or timeout failure, wrong seed/branch, nonfinite output, wrong shape, failed determinacy, or excessive static residual. \\
+Explanatory only & Wall time, paired beta precision, test count, and reviewer agreement. \\
+Not concluded & Exact theoretical moments, paper correctness, GMM/data replication, author-runtime identity, parameter uncertainty, product capability, or publication readiness. \\
+\bottomrule
+\end{tabularx}
+
+The ten paired seeds, 100,000 periods, HP parameter, branch definitions, and
+classification rule are frozen hypotheses inherited from the accepted runtime
+contract. They are adequate for this comparator and are not promoted as general
+defaults. The two fitted rows, $\sigma(y)$ and $\sigma(c)/\sigma(y)$, are
+calibration checks rather than independent validation diagnostics.
+
+\section{Runtime audit}
+
+The first-seed pair passed preflight and activated the remaining 18 processes
+under the same command. All execution was one process at a time with a
+180-second timeout and GPU devices intentionally hidden. The complete run took
+45.154 seconds. Every payload has the expected $100000\times4$ cyclical array,
+a finite steady state, determinacy, and the expected branch, beta, seed, country,
+and HP parameter. The largest absolute static residual was
+$2.498001805406602\times10^{-16}$.
+
+Two failed launches remain visible engineering history. In \texttt{full\_v1},
+an Octave row-orientation incompatibility appeared after preprocessing and
+steady state. In \texttt{full\_v2}, a first normalization was rejected by the
+Dynare preprocessor. A static, workspace-only transpose repair passed all 20
+generated-copy checks before \texttt{full\_v3}. Those attempts diagnose runtime
+compatibility; they are not negative evidence about the economic model.
+
+\section{Moment evidence}
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}rrrr>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\toprule
+Moment & Paper & Mean & CI low & CI high & Class & Role \\
+\midrule
+\endfirsthead
+\toprule
+Moment & Paper & Mean & CI low & CI high & Class & Role \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Public-code beta continued: $\beta=1/1.02$}}\\
+\endhead
+\multicolumn{7}{@{}l}{\textbf{Paper beta: $\beta=0.98$}}\\
+\momentrow{$\sigma(y)$}{2.40}{2.40574}{2.39583}{2.41565}{\inconclusive\ / \fitted}
+\momentrow{$\sigma(\Delta y)$}{1.73}{1.72928}{1.72617}{1.73239}{\compatible\ / \diagnostic}
+\momentrow{$\sigma(c)/\sigma(y)$}{1.26}{1.26586}{1.26400}{1.26771}{\inconclusive\ / \fitted}
+\momentrow{$\sigma(I)/\sigma(y)$}{2.60}{2.59528}{2.59199}{2.59857}{\inconclusive\ / \diagnostic}
+\momentrow{$\sigma(NX)/\sigma(y)$}{0.71}{0.70622}{0.70450}{0.70794}{\inconclusive\ / \diagnostic}
+\momentrow{$\rho(y)$}{0.78}{0.77886}{0.77748}{0.78023}{\compatible\ / \diagnostic}
+\momentrow{$\rho(\Delta y)$}{0.13}{0.12763}{0.12532}{0.12994}{\compatible\ / \diagnostic}
+\momentrow{$\rho(y,NX)$}{-0.66}{-0.65940}{-0.66157}{-0.65722}{\compatible\ / \diagnostic}
+\momentrow{$\rho(y,c)$}{0.94}{0.94485}{0.94451}{0.94519}{\inconclusive\ / \diagnostic}
+\momentrow{$\rho(y,I)$}{0.92}{0.92322}{0.92283}{0.92362}{\compatible\ / \diagnostic}
+\addlinespace
+\multicolumn{7}{@{}l}{\textbf{Public-code beta: $\beta=1/1.02$}}\\
+\momentrow{$\sigma(y)$}{2.40}{2.40514}{2.39524}{2.41505}{\inconclusive\ / \fitted}
+\momentrow{$\sigma(\Delta y)$}{1.73}{1.72912}{1.72600}{1.73223}{\compatible\ / \diagnostic}
+\momentrow{$\sigma(c)/\sigma(y)$}{1.26}{1.26641}{1.26455}{1.26826}{\inconclusive\ / \fitted}
+\momentrow{$\sigma(I)/\sigma(y)$}{2.60}{2.59218}{2.58889}{2.59546}{\inconclusive\ / \diagnostic}
+\momentrow{$\sigma(NX)/\sigma(y)$}{0.71}{0.70727}{0.70555}{0.70900}{\compatible\ / \diagnostic}
+\momentrow{$\rho(y)$}{0.78}{0.77876}{0.77739}{0.78014}{\compatible\ / \diagnostic}
+\momentrow{$\rho(\Delta y)$}{0.13}{0.12735}{0.12504}{0.12965}{\compatible\ / \diagnostic}
+\momentrow{$\rho(y,NX)$}{-0.66}{-0.66018}{-0.66235}{-0.65801}{\compatible\ / \diagnostic}
+\momentrow{$\rho(y,c)$}{0.94}{0.94482}{0.94448}{0.94516}{\inconclusive\ / \diagnostic}
+\momentrow{$\rho(y,I)$}{0.92}{0.92338}{0.92299}{0.92377}{\compatible\ / \diagnostic}
+\bottomrule
+\end{longtable}
+\normalsize
+
+Compatibility means containment under the frozen rounding-interval rule, not
+proof of the paper's theoretical calculation. Inconclusive means that the two
+intervals overlap but containment fails. Nine of the 20 branch-row results are
+inconclusive, including both fitted rows in both branches.
+
+The beta sensitivity is small. The largest absolute paired code-minus-paper
+mean change is $-0.0031007729$ for $\sigma(I)/\sigma(y)$; every other absolute
+mean change is at most $0.0010564842$. Only $\sigma(NX)/\sigma(y)$ changes class,
+from inconclusive under paper beta to compatible under code beta. The beta
+difference is therefore not the main explanation for the remaining uncertainty
+on this finite-simulation surface.
+
+\section{Three evidence ledgers}
+
+\subsection*{Engineering correctness}
+The retrieved model is unchanged. The plan, runtime contract, harness, focused
+test, static repair, process graph, and compact final artifacts are hash-bound.
+Twenty process records bind their generated model, payload, validation, and
+large result-file hashes. The no-model package verifier checks those existing
+records without calling Octave or Dynare.
+
+\subsection*{Numerical validity}
+All 20 process, solver, residual, determinacy, shape, and finite-value vetoes
+pass. Ten paired seeds provide finite-simulation uncertainty for each branch.
+This establishes numerical validity for the frozen installed comparator, not
+validity for an analytical moment implementation that was not recovered.
+
+\subsection*{Scientific interpretation}
+The strongest defensible verdict is a broadly close, numerically valid
+finite-simulation reconstruction with mixed compatibility. The absence of a
+discrepant row weakens a simple ``public model is numerically far from Table~5''
+hypothesis. It does not establish that the paper's theoretical-moment code has
+been recovered, and fitted-row proximity cannot be counted as independent
+confirmation.
+
+\section{Falsifiers and unresolved evidence}
+
+The strongest alternative explanation is numerical-object mismatch: a long
+sample HP-filtered simulation may be close to printed theoretical moments while
+still differing from the paper's actual analytical calculation. The conclusion
+should be revised if authoritative author code, a source-faithful analytical
+moment implementation, or a matched empirical/GMM package produces materially
+different transformations or targets. It should also be revised if the public
+model's third-party lineage is shown not to implement specification~1.
+
+Still unresolved are the exact theoretical-moment algorithm, historical author
+runtime, empirical data construction, GMM estimates and uncertainty, and the
+Solow-residual exercises. A future exact-replication attempt should target one
+of those missing same-object bridges, not add more seeds to this already valid
+finite comparator.
+
+\section{Reproduction and reviewed verdict}
+
+The local package contains this report, source and result maps, frozen compact
+runtime evidence, a hash manifest, and a verifier that performs no model
+execution. The verifier machine-checks all 20 report rows against both
+\texttt{runtime\_result.json} and \texttt{moment\_classification.csv}, including
+the 5/5 and 6/4 branch counts and fitted-row roles.
+
+Independent read-only material review evaluates scientific interpretation and
+reader clarity; it is evidence, not authority. The reviewed verdict remains:
+\begin{quote}
+\textbf{Numerically valid finite-simulation reconstruction with mixed
+compatibility and explicit object-mismatch limits.}
+\end{quote}
+No exact-replication, paper-correctness, publication, default, or product claim
+is made.
+
+\end{document}

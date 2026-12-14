@@ -1,0 +1,87 @@
+
+\textbf{A recorded number is not yet a mechanism.} The economic model has
+hidden states: bank net worth, capital values, shocks, and the notional policy
+rate are not all observed directly. The data contain transformations of those
+states. Before asking whether a program is correct, we must say which object it
+was asked to calculate.
+
+\section{One Hidden State And One Observation}
+
+Let $n_t$ denote bank net worth and let the model transition be
+\begin{equation}
+n_t=0.8n_{t-1}+\varepsilon_t.
+\label{eq:sme-computation-transition}
+\end{equation}
+Suppose the database records a balance-sheet measure with noise:
+\begin{equation}
+y_t=n_t+\eta_t.
+\label{eq:sme-computation-measurement}
+\end{equation}
+If the model predicts $n_t=8$ and the database reports $y_t=10$, the two-unit
+surprise has at least two explanations: net worth may be 10 and the measurement
+error zero, or net worth may be 8 and the measurement error 2. The observation
+does not identify the hidden state by itself.
+
+Assume a Gaussian predictive state with mean $a=8$ and variance $P>0$,
+and independent, zero-mean Gaussian measurement error with variance $R>0$.
+Bayes' rule multiplies the prior density of $n_t$ by the conditional density
+of the observation. Keeping only factors that depend on $n_t$ gives
+\[
+p(n_t\mid y_t,\mathcal Y_{t-1})\ \propto\
+\exp\!\left[-\frac12\left\{
+\frac{(n_t-a)^2}{P}+\frac{(y_t-n_t)^2}{R}\right\}\right],
+\]
+where $\mathcal Y_{t-1}$ denotes the observations already used to predict
+$n_t$. To identify this posterior, expand its two squares and collect the
+terms containing the hidden state:
+\[
+\begin{aligned}
+\frac{(n_t-a)^2}{P}+\frac{(y_t-n_t)^2}{R}
+&=\left(\frac1P+\frac1R\right)n_t^2
+-2\left(\frac aP+\frac{y_t}R\right)n_t
++\frac{a^2}{P}+\frac{y_t^2}{R}\\
+&=\frac{(n_t-m)^2}{V}+\frac{(y_t-a)^2}{P+R},\\
+V&=\frac{PR}{P+R},\qquad
+m=\frac{Ra+Py_t}{P+R}
+=a+\frac{P}{P+R}(y_t-a).
+\end{aligned}
+\]
+The second square-completion term does not depend on $n_t$. The first is a
+Gaussian density centered at $m$ with variance $V$. Thus the fraction of the
+observation surprise used to revise the state mean is $P/(P+R)$: uncertainty
+about the state increases the weight on new data, while measurement noise
+reduces it. With $P=R=0.08$, the scalar filter gain and updated mean are
+\begin{equation}
+K=\frac{P}{P+R}=\frac{0.08}{0.16}=0.5,
+\qquad
+n_{t|t}=8+0.5(10-8)=9.
+\label{eq:sme-computation-filter-update}
+\end{equation}
+The update moves halfway from the model prediction to the observation because
+the two sources are declared equally uncertain. If $R$ were four times larger,
+the update would move much less; if $P$ were four times larger, it would move
+more. The formula is a statistical translation of the transition and
+measurement declarations, not an additional economic law.
+
+The state update answers how our estimate changes. The likelihood
+answers a different question: how probable was this observation before it
+arrived?
+
+The filter first predicts an observation and then evaluates how surprising the
+actual observation is under the declared candidate. In the scalar Gaussian
+case, with predicted observation $\widehat y_t=8$, variance
+$S=P+R=0.16$, and $y_t=10$, the log prediction density apart from the constant
+$-\tfrac12\log(2\pi)$ is
+\begin{equation}
+\ell_t
+=-\frac12\left[\log(0.16)+\frac{(10-8)^2}{0.16}\right]
+\simeq-11.58.
+\label{eq:sme-computation-likelihood-contribution}
+\end{equation}
+The large negative value says that a two-unit surprise is unusual under this
+candidate's declared uncertainty. It does not say which structural equation
+is wrong. Near $S=0.16$, increasing measurement variance raises the density of
+this observation, although the hidden-state update also changes. This is a
+local effect: with this two-unit residual the density rises only until $S=4$;
+above that value the variance penalty outweighs the smaller standardized error.
+

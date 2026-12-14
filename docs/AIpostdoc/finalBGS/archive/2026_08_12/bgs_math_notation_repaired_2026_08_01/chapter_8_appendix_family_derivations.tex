@@ -1,0 +1,414 @@
+\section{Reconstruct BGS From Choices To Receivers}
+
+Appendix C is easier to understand when each row is read as the last line of a
+short derivation.  The source appendix prints the destination equations, while
+the preceding Parts supplied their economic ancestors.  We now make that
+connection explicit before listing the row families.  A useful local rule is
+\[
+\text{choice or accounting identity}
+\;\longrightarrow\;
+\text{level payoff}
+\;\longrightarrow\;
+\text{steady-state expansion}
+\;\longrightarrow\;
+\text{linear receiver}.
+\]
+The word ``receiver'' means only the row that receives a term from an earlier
+mechanism.  It does not mean an unexplained software socket.
+
+\subsection{C.1--C.21: payoffs and propagation}
+
+The household rows define utility, the budget constraint, the discount factor,
+labor supply, and direct asset pricing.  The firm rows define production,
+capital services, investment, the capital return, price setting, wage setting,
+and the resource constraint.  Their job is to supply $M_{t,t+1}$,
+$R^d_{t+1}$, $R^k_{t+1}$, $R^b_{t+1}$, marginal cost, inflation, wages, and
+resources to the financial block.
+
+The main reconstruction questions are already visible.  Which dated capital
+stock supplies current production?  Has the investment shock been scaled
+before entering capital accumulation?  Does the long-bond return use the
+payoff and price convention implied by the level bond?  Each choice changes a
+payoff received by households or banks.
+
+\paragraph{How to follow this family.}
+Start with the household budget and capital law, not with the linearized row
+number. The budget determines the marginal value of goods; the capital law
+determines which machine is available at the next date. Household derivatives
+then produce the discount factor and capital value, while firm derivatives
+produce the rental payoff and marginal cost. Price and wage setting carry those
+objects through contracts that survive into future dates. The family is
+complete only when the reader can point from a payoff such as $R^k_{t+1}$ to
+both its producer-side source and its household or bank pricing equation.
+
+\subsubsection{The household rows are a dated choice problem}
+
+Start with the level problem, not C.1.  With consumption $C_t$, labor $L_t$,
+safe bonds $B_t$, investment $I_t$, and installed capital $K_t$, the household
+chooses a feasible plan subject to a budget and a capital law.  The budget
+multiplier $\lambda_t$ prices one additional unit of date-$t$ goods, while the
+capital multiplier $\mu_t$ prices one additional unit of installed capital at
+the end of the period.  These are household multipliers local to this
+subsection; later BGS banking rows reuse $\mu$ for the incentive constraint and
+use several $\lambda$ symbols for asset divertibility.  In the same household
+rows, $R^k_t/P_t$ is the real rental price of capital services.  It must not be
+confused with the gross capital-claim return also denoted $R^k$ in the bank
+block.  The two constraints being priced are
+\begin{align*}
+\text{date-}t\text{ budget:}\quad
+&\frac{B_{t-1}}{P_t}+\frac{W_t}{P_t}L_t
+ +\frac{R^k_t}{P_t}Z_tK_{t-1}-a(Z_t)K_{t-1}+\Pi_t-T_t
+ =C_t+I_t+\frac{B_t}{\varepsilon^b_tR_tP_t},\\
+\text{capital law:}\quad
+&K_t=(1-\delta)K_{t-1}
+ +\varepsilon^i_t\{1-S(I_t/I_{t-1})\}I_t.
+\end{align*}
+The first line balances date-$t$ goods.  The second says what survives as
+installed capital after investment and adjustment costs.  The Lagrangian below
+simply gives each constraint its own price; it is an organized assembly of the
+two lines, not a new economic object arriving from nowhere:
+\begin{align}
+\mathcal L_t^h={}&u(C_t-hC_{t-1},L_t)
+ +\lambda_t\left[\frac{B_{t-1}}{P_t}+\frac{W_t}{P_t}L_t\right.\notag\\
+&\left.\qquad
+ +\frac{R^k_t}{P_t}Z_tK_{t-1}-a(Z_t)K_{t-1}+\Pi_t-T_t
+ -C_t-I_t-\frac{B_t}{\varepsilon^b_tR_tP_t}\right]\notag\\
+&+\mu_t\left[(1-\delta)K_{t-1}
+ +\varepsilon^i_t\{1-S(I_t/I_{t-1})\}I_t-K_t\right].
+\label{eq:reader-bgs-c1-household-lagrangian}
+\end{align}
+The term $a(Z_t)K_{t-1}$ is the real cost of running the inherited capital
+stock at utilization rate $Z_t$.  It must appear in both the resource
+constraint and the Lagrangian: otherwise utilization would raise rental income
+without using any goods, even though the capital first-order condition below
+charges the household for future utilization.  With the term present, varying
+the inherited stock changes next period's resources by rental income minus
+utilization cost, exactly as that first-order condition records.
+The bond derivative gives
+\begin{equation}
+\lambda_t=\beta E_t\left[\lambda_{t+1}
+ \frac{\varepsilon^b_tR_tP_t}{P_{t+1}}\right],
+\label{eq:reader-bgs-c1-bond-foc}
+\end{equation}
+so the return entering the household is the actual feasible return, not the
+notional rate used to test the lower-bound inequality.  The capital derivative
+gives
+\begin{equation}
+\mu_t=\beta E_t\left[\lambda_{t+1}
+ \left(\frac{R^k_{t+1}}{P_{t+1}}Z_{t+1}-a(Z_{t+1})\right)
+ +\mu_{t+1}(1-\delta)\right].
+\label{eq:reader-bgs-c1-capital-foc}
+\end{equation}
+The $t+1$ payoff appears because $K_t$ is installed after current production.
+Thus C.1--C.6 are not six unrelated lines: they are the Euler, labor, bond,
+capital, and timing consequences of one dated choice problem.
+
+Read the two derivatives term by term.  In the bond equation, the multiplier
+$\lambda_t$ is the value of one more unit of date-$t$ goods, while the bracketed
+factor is the gross real payoff on the feasible deposit contract.  The price
+level converts the nominal payment into date-$t+1$ goods.  If inflation is
+higher than expected, that conversion is smaller; if the actual nominal rate
+is fixed at the lower bound, the real return moves in the opposite direction
+from expected inflation.  This is the precise place where the later
+consumption sign enters.  The notional policy rate does not belong in this
+derivative unless it is also the rate households can actually trade.
+
+The capital equation has a different clock.  The first bracket is the rental
+income from the services supplied by the installed machine, net of any
+utilization cost $a(Z_{t+1})$.  The last term carries the undepreciated machine
+forward.  If adjustment costs vanished, $S(I_t/I_{t-1})=0$, the investment
+choice would still have a capital opportunity cost: buying one more unit today
+foregoes one unit of date-$t$ consumption but leaves a machine for tomorrow.
+If depreciation were one, the continuation term would disappear and only the
+next-period rental payoff would remain.  These limits expose what each term is
+doing without asking the reader to trust a line copied from the appendix.
+
+\subsubsection{Firm derivatives supply the objects used by the bank}
+
+For an intermediate firm with effective capital services $K^s_t$ and labor
+$L_t$, cost minimization gives
+\begin{align}
+W_t&=MC_t(1-\alpha)\frac{Y_t}{L_t},\\
+R^k_t&=MC_t\alpha\frac{Y_t}{K^s_t}.
+\label{eq:reader-bgs-c1-firm-focs}
+\end{align}
+The first equation defines the real wage consistent with marginal cost; the
+second defines the rental payoff on the services actually used in production.
+Dividing them eliminates marginal cost and yields the factor ratio.  This is
+why a capital-return row that substitutes installed $K_t$ for service flow
+$K^s_t=U_tK_{t-1}$ changes the payoff before any linear algebra begins.
+
+The clock is easiest to see with a one-unit example.  Suppose one unit is
+installed at the end of quarter $t$, utilization is one, and depreciation is
+five percent.  That unit cannot supply the quarter-$t$ service flow if
+production was already completed; it supplies one unit in quarter $t+1$ and
+leaves $0.95$ units at the end of that quarter.  A row that lets the new unit
+enter $Y_t$ has moved both the marginal product and the resale term one period
+backward.  The resulting impulse response may look smooth, but it is the
+response of a different machine timetable.
+
+\subsubsection{Pricing and wage recursion are choices, not black boxes}
+% BGS-VISUAL-P045 (D051)
+\BGSVisualPlacement{P045}
+
+A price setter that survives with probability $\xi_p$ solves a discounted
+reset problem.  With $x_t$ the reset-price gap and $b_p$ the effective
+discount factor, the recursion is
+\begin{equation}
+x_t=(1-b_p\xi_p)mc_t+b_p\xi_pE_t(x_{t+1}+\pi_{t+1}).
+\label{eq:reader-bgs-c1-price-recursion}
+\end{equation}
+The price index supplies $x_t=\xi_p\pi_t/(1-\xi_p)$ in the no-indexation
+limit.  Substitution produces
+\begin{equation}
+\pi_t=b_pE_t\pi_{t+1}
+ +\frac{(1-\xi_p)(1-b_p\xi_p)}{\xi_p}mc_t.
+\label{eq:reader-bgs-c1-price-phillips}
+\end{equation}
+With indexation and Kimball curvature the source changes the coefficient, not
+the logic.  The wage derivation is parallel but uses the household
+marginal-rate-of-substitution wage $w^h_t$; its source-to-BGS sign is
+$\mu^w_t=w_t-w^h_t$.  These recursions explain why C.10--C.21 contain leads,
+lags, and markup terms: they are the memory of contracts that may survive into
+future periods.
+
+The C.1--C.21 family therefore establishes dated payoffs and propagation
+objects.  It does not yet establish that banks can finance them or that a
+particular observed series measures them; those are the next families.
+
+\subsection{C.22--C.38: bank capacity and liquidity}
+
+These rows instantiate equations~\eqref{eq:reader-bgs-bank-balance-sheet}--
+\eqref{eq:reader-bgs-bank-shadow}.  They define bank value, the diversion
+constraint, shadow values, net-worth evolution, and liquidity.  Their job is to
+turn payoffs into constrained asset demand and spreads.
+
+\paragraph{How to follow this family.}
+Read the balance-sheet identity first, then the banker value recursion, and
+only then the incentive inequality. The identity tells us how assets are
+funded; the recursion tells us why future net worth has franchise value; the
+inequality limits how much of that value can be pledged to depositors. Shadow
+values and liquidity are downstream of this sequence. A sign in a liquidity
+coefficient is therefore an economic statement about the banker's ability to
+preserve the franchise, not a cosmetic change in a linear row.
+
+The decisive questions are economic, not typographical.  Does the banker's
+discount factor have the sign and timing implied by its value recursion?  Do
+new bankers enter with bank-held assets or total assets?  Is liquidity a level
+support quantity or a transformed observable at each occurrence?  These
+choices alter the constraint margin and the propagation of QE.
+
+\subsubsection{The bank rows come from one incentive problem}
+
+Let $A^k_t=Q_tS_t$ and $A^b_t=q_tB_t$ be bank-held market values.  The balance
+sheet is an identity, while the incentive condition is a financing restriction:
+\begin{align}
+A^k_t+A^b_t&=N_t+D_t,\\
+V_t&\geq\theta A^k_t+\Delta\theta A^b_t.
+\label{eq:reader-bgs-c22-bank-constraint}
+\end{align}
+Using the net-worth law, one extra unit of $A^k_t$ contributes
+$R^k_{t+1}-R_{t+1}$ to next period's net worth; one extra unit of $A^b_t$
+contributes $R^b_{t+1}-R_{t+1}$.  The continuation value multiplies these
+payoffs by the household discount factor and the marginal value of bank net
+worth.  The two portfolio derivatives are therefore
+\begin{align}
+E_t\{\widetilde\Lambda_{t,t+1}(R^k_{t+1}-R_{t+1})\}
+ &=\frac{\lambda^b_t}{1+\lambda^b_t}\theta,\\
+E_t\{\widetilde\Lambda_{t,t+1}(R^b_{t+1}-R_{t+1})\}
+ &=\Delta\frac{\lambda^b_t}{1+\lambda^b_t}\theta.
+\label{eq:reader-bgs-c22-bank-spread-focs}
+\end{align}
+If the constraint is slack, $\lambda^b_t=0$ and both excess-return wedges
+vanish.  If it binds, the multiplier is the price of scarce pledgeable
+capacity.  This is the step that turns a balance-sheet identity into a QE
+mechanism.
+
+The distinction can be made without solving the whole bank problem.  Imagine
+that a bank holds twenty units of the long asset and has enough net worth to
+meet the diversion constraint with room to spare.  A central-bank purchase
+then changes who holds the asset, but the multiplier remains zero and the
+required excess return need not move.  In the binding case, the same purchase
+removes twenty units from the private balance sheet, lowers the quantity that
+must be pledged, and reduces the multiplier before it changes any production
+equation.  The purchase is therefore a capacity intervention only in the
+binding regime.  A finite impulse response cannot tell us which case occurred
+unless the constraint and its multiplier are reported.
+
+\subsubsection{Liquidity must be carried through every receiver}
+% BGS-VISUAL-P046 (D052)
+\BGSVisualPlacement{P046}
+
+If $L^q_t$ is emergency liquidity and its steady state is zero, its structural
+occurrence is an absolute level, not a log deviation.  A GDP-scaled observable
+is a separate measurement equation:
+\begin{equation}
+\widetilde L^{pp}_t=100\frac{L^q_t}{P_tY_t},
+\qquad \bar L^q=0.
+\label{eq:reader-bgs-c22-liquidity-units}
+\end{equation}
+We reserve $\widetilde L^{share}_t=L^q_t/(P_tY_t)$ for the decimal share and
+$\widetilde L^{pp}_t=100\widetilde L^{share}_t$ for percentage points.  Thus a
+two-percent-of-GDP intervention is $\widetilde L^{share}_t=0.02$ or
+$\widetilde L^{pp}_t=2$, never both under the same symbol.
+Setting one coefficient to zero does not remove liquidity if its persistent
+state, old-bank cash flow, or shadow value remains in C.22--C.38.  A valid
+no-liquidity specification must remove or redefine all of those receivers.
+
+\subsection{C.39--C.85: policy, clearing, and linear receivers}
+
+C.39--C.51 define the notional rule, the lower bound, QE and liquidity tools,
+fiscal accounting, the resource constraint, and asset clearing.  C.52--C.68
+carry the resulting real-return and capital-price movements into consumption,
+investment, production, inflation, and wages.  C.69--C.77 linearize the bank
+shadow values and net-worth laws.  C.78--C.85 connect fiscal policy, the
+long-bond return, the actual rate, purchases, liquidity, and measured series.
+
+The scientific discipline is to introduce each ambiguity where its receiver
+first appears.  A discount-factor branch changes asset shadow values.  An
+entrant-base branch changes aggregate net worth.  A capital-clock or investment-
+shock branch changes the capital payoff.  A bond-return branch changes fiscal
+accounting and valuation.  A rate branch changes private pricing and the
+observed FFR.  A liquidity-unit branch changes bank capacity and measurement.
+The branch is real only if it produces a different mathematical system.
+
+\subsubsection{C.39--C.51 separate policy from accounting}
+
+The first rows in this family answer a timing question: which policy object is
+chosen, which object is enforced by the lower bound, and which asset or
+liability clears the transaction? Read the notional rule, actual-rate row,
+purchase process, fiscal identity, and market-clearing equations in that order.
+The policy rule can desire a negative rate while private pricing uses the
+actual rate; market clearing then records who holds the purchased asset. A row
+that combines these jobs can balance numerically while silently changing the
+intervention being studied.
+
+The policy block begins with the rate the rule would choose and then imposes the
+feasible instrument:
+\begin{equation}
+r^s_t=\rho r^s_{t-1}+(1-\rho)\mathcal R_t+\varepsilon^r_t,
+\qquad r^n_t=\max\{0,r^s_t\}.
+\label{eq:reader-bgs-c39-policy-pair}
+\end{equation}
+Households use $r^n_t$ in the real deposit return; the regime test uses
+$r^s_t$.  The fiscal budget is an account in nominal or real units, while QE
+and liquidity rules are policy quantities.  Market clearing then says where
+each asset goes:
+\begin{align}
+S_t&=S^h_t+S^b_t+S^{cb}_t,\\
+B_t&=B^h_t+B^b_t+B^{cb}_t.
+\label{eq:reader-bgs-c39-clearing}
+\end{align}
+The residual solved for a central-bank purchase is a flow or a change in
+holdings, not automatically the stock held by banks or the GDP-scaled data
+series.  Reading all four objects in the same units prevents the common
+purchase-versus-holding substitution.
+
+Keep three questions separate at this point.  The policy rule asks what rate
+would be chosen absent the lower bound.  The equilibrium condition asks which
+rate private contracts actually pay.  The observation equation asks how a
+statistical agency records that rate, often after annualization.  The same
+quarter can therefore contain a negative notional rate, a zero traded rate,
+and a zero annualized federal-funds observation.  None is a typo when its job
+is declared; using one in place of another is the error.  The same separation
+applies to a purchase flow, a balance-sheet holding, and a GDP-scaled series.
+
+\subsubsection{C.52--C.68 are receivers of level equations}
+
+These rows are local slopes, not new primitive laws. Before reading a
+coefficient, return to the level relation that generated it and identify the
+steady-state quantity used to normalize the deviation. This is especially
+important for capital, utilization, and the Phillips curve: a log deviation is
+appropriate for a positive steady-state stock, whereas an absolute deviation
+is needed for a zero-steady-state policy-tool quantity.
+
+For any level relation $F(z_t,z_{t-1},E_tz_{t+1};\vartheta)=0$, the first-order
+row around a steady state $\bar z$ is
+\begin{equation}
+F_z\,\widehat z_t+F_{z_-}\,\widehat z_{t-1}
+ +F_{z_+}\,E_t\widehat z_{t+1}+F_\vartheta\,\widehat\vartheta_t=0,
+\label{eq:reader-bgs-c52-linearization-template}
+\end{equation}
+where hats are defined in the declared level or log units.  The coefficients
+are derivatives evaluated at $\bar z$, not free names.  For the household row,
+the actual-rate bridge gives the C.52 pattern
+\begin{equation}
+c_t=c_1c_{t-1}+(1-c_1)E_tc_{t+1}
+ +c_2(l_t-E_tl_{t+1})
+ -c_3(r^n_t-E_t\pi_{t+1}+v_{u,t}).
+\label{eq:reader-bgs-c52-consumption-receiver}
+\end{equation}
+For wage setting, $w^h_t$ is first derived from the household marginal rate of
+substitution and then inserted with $w^h_t-w_t=-\mu^w_t$; this is the sign
+logic behind C.57 and C.68.  The receiver family is therefore a translation
+of level choices, not an independent second model.
+
+This also explains why a first-order condition should not appear by surprise
+in a linear chapter.  The derivative tells us which level object owns a term;
+the steady-state evaluation tells us its coefficient; and the linear receiver
+tells us where the term is observed after the model has been compressed.  If a
+coefficient cannot be traced through those three steps, the reader is entitled
+to ask whether it was derived, imported, or simply typed into the row.  The
+answer determines whether the next task is algebra, source comparison, or
+code alignment.
+
+\pagebreak[4]
+\subsubsection{C.69--C.85 carry valuation into aggregates and data}
+% BGS-VISUAL-P047 (D053)
+\BGSVisualPlacement{P047}
+
+C.69--C.77 receive the bank excess-return and continuation objects, then form
+old-bank and entrant net worth.  The entrant base must be named explicitly:
+bank-held assets and economy-wide assets differ whenever households or the
+central bank hold a positive share.  C.78--C.85 then translate fiscal flows,
+bond payoffs, actual policy rates, liquidity, purchases, and GDP-scaled
+observables.  A sign or scale change in C.69 therefore propagates to net worth,
+while a scale change in C.84 may affect only the measurement equation.  The
+two effects must not be conflated.
+
+Separate three questions while reading these rows: what is priced, what is
+held, and what is recorded. The same asset can appear in all three roles with
+different dates, units, and owners. A code row can therefore match a printed
+symbol while still evaluating a different measured object.
+
+\subsection{C.86--C.96: disturbances with named receivers}
+
+A shock process tells us how an exogenous disturbance persists; it is not an
+extra behavioral equation.  A typical AR(1) state is
+\begin{equation}
+u_t=\rho_u u_{t-1}+\epsilon^u_t,
+\qquad |\rho_u|<1.
+\label{eq:reader-bgs-ar1}
+\end{equation}
+The deposit wedge, technology, spending, monetary policy, investment
+efficiency, and capital divertibility each require a named receiver in the
+structural equations.  Price and wage markup shocks use moving-average terms,
+and QE purchase states may require two lags.  Persistence controls how long a
+disturbance remains in the state; it does not tell us which household, firm,
+bank, or policy equation it moves.
+
+This receiver discipline prevents two common mistakes.  A spending process
+that co-moves with technology does not become a production technology.  A
+monetary-policy innovation enters the notional rule before the max operator; it
+does not directly overwrite the actual constrained rate.
+
+The process rows also specify units and initial conditions.  An AR(1) shock is
+\begin{equation}
+u_t=\rho_u u_{t-1}+\sigma_u\epsilon_t,
+\qquad \epsilon_t\sim N(0,1),
+\label{eq:reader-bgs-c86-ar1-units}
+\end{equation}
+so $\sigma_u$ is in the units of $u_t$.  An ARMA markup shock adds a moving-
+average innovation, and an AR(2) purchase state needs two lags and two initial
+conditions.  The innovation covariance must use the same ordering as the
+shock vector in the transition equation.  Initializing the purchase state at
+zero, its steady state, or a filtered value are different statistical models.
+The rows establish persistence and innovation units; they do not by themselves
+establish the observed purchase series or the lower-bound path.
+
+For each innovation, identify its information date, persistence law, and
+receiver before interpreting an impulse response. A purchase shock that enters
+the bank-held asset stock is not interchangeable with one that enters a
+measurement residual, even if both are called a QE shock. The receiver map is
+the economic meaning of the disturbance; without it, a likelihood can be
+computed but its response cannot be interpreted.

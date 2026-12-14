@@ -1,0 +1,5 @@
+# Senior PI Readout D220
+
+D220 accepts D136 as strong posterior-diagnostic support for the limited-B16 surface of record, but does not close the publication-grade posterior/equivalent validation blocker. The sampler side is no longer the obvious missing row: two combined B16 seeds are finite and moving, acceptance is about 0.184-0.186, the predeclared strong tau gate passes, and watched cross-replicate spreads are small. The remaining gap is committee-facing posterior validation: D136 explicitly made no posterior moment or economic interpretation claim, and the evidence is append-only continuation of two D132 chains unless an explicit equivalence defense is accepted.
+
+Plain-English status: the chains are no longer the obvious weak link for limited B16. D136 has strong diagnostic support. What is missing for a committee posterior claim is an interpreted posterior/economic-quantity package, plus a decision about whether append-only chains are acceptable or whether fresh bounded replicates are required.

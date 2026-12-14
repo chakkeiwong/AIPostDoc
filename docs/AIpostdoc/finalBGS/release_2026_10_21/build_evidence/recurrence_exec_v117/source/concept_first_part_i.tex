@@ -1,0 +1,590 @@
+\part{From the QE Puzzle to an Inspectable Model}
+
+\conceptintrofalse
+\input{release_2026_10_21/source/concept_first_frontmatter}
+
+\chapter{Follow an Equation Through the Economy}
+
+\input{release_2026_10_21/source/sme_scene_equation_reading}
+
+\section{Begin with the job, not the notation}
+
+The capital-return card has already shown why recognizing a familiar fraction is
+not enough: changing one date changes the claim being priced.  We can now apply
+that discipline to the household's saving decision. Recall the stochastic
+discount factor $M_{t,t+1}$ from Chapter~1: it values one extra unit of goods
+received tomorrow in units of goods sacrificed today. In the simple
+time-separable consumption example,
+$M_{t,t+1}=\beta u'(C_{t+1})/u'(C_t)$, where $\beta$ discounts future
+utility. A claim with gross real return $R_{t+1}$ then satisfies
+\[
+1=E_t[M_{t,t+1}R_{t+1}].
+\]
+Its job is to decide whether a marginal asset purchase is worthwhile.  The
+household pays at date $t$ and receives a payoff at date $t+1$, so the row is
+forward-looking.  $R_{t+1}$ is a gross payoff relative to price; it is not a
+percentage-point interest-rate deviation.  The expectation uses information
+available at $t$.  The equality holds at an interior optimum under the declared
+asset market and preferences.
+
+The five questions in the opening card now have a concrete answer.  This row
+describes the household's marginal intertemporal choice; the
+payoff is dated at $t+1$ while the expectation is conditioned at $t$; the gross return is a payoff ratio; the equality
+is an interior first-order condition; and changing its sign or date changes the
+bank's valuation of assets downstream.  Those checks are more useful than
+asking whether a row ``looks like DSGE.''  A familiar-looking equation can value the wrong payoff if a return is dated one quarter too early or a total
+asset stock is substituted for bank-held assets.
+
+The first distinction is temporal.  Before we can classify a row as a choice,
+constraint, or measurement, we need to know which quantities arrive from the
+past, which are chosen now, and which are only recorded after the choice.  The
+quarter clock below supplies that ordering; the later classifications use it
+rather than restarting from the symbols alone.
+
+\section{Inherited, decided, learned, and measured}
+% BGS-VISUAL-RECALL-D018
+\typeout{BGS-VISUAL-RECALL-RENDER:D018}
+\BGSVisualRecall{P011}{The quarter clock now has a consequence:}{inherited state, news, choices, carry-forward state, and recorded transformation occupy different positions in time.}
+
+Take one quarter of the running economy.  The bank enters with net worth shaped
+by last quarter's asset holdings and the returns realized on them.  The firm
+enters with installed capital built earlier.  These inherited quantities are
+states: current agents must respond to them rather than choose their opening
+values freely.
+
+News about productivity or financial risk then arrives.  Such an innovation is
+a shock.  It is not a decision, although it can change every subsequent
+decision.  After observing the inherited state and current news, households
+choose consumption and assets, firms choose investment and inputs, banks choose
+portfolios, and policy follows its declared rule.  These choices and prices are
+controls or jump variables.  Some can adjust immediately; installed capital
+cannot.
+
+An expectation is conditioned on the information available at the date in its
+subscript.  For example, $E_tR^k_{t+1}$ is not tomorrow's realized return.  It
+is the probability-weighted return forecast made at $t$.  That distinction
+matters whenever a policy announcement changes beliefs without changing the
+current physical stock.
+
+The clock does not end with the agent's forecast.  After choices generate
+prices and quantities, a data analyst records transformations of some of those
+outcomes: annualized inflation, quarterly GDP growth, a federal funds rate, a
+credit spread, and central-bank purchases divided by GDP.  These observables
+are neither the earlier expectation nor the structural quantity with a different label.  A measurement equation must say which realized model quantity is being
+recorded and how it is scaled before a likelihood can compare the model with
+data.
+
+In the following clock, $K$ is installed capital, $B$ is the inherited bond
+holding, and $N$ is bank net worth. Consumption $C$, investment $I$, the
+capital price $Q$, bank asset value $A_b$, and the policy rate $i$ respond
+within the quarter. Net worth $N_t$ is determined by the returns and
+balance-sheet evolution during that quarter; it is not a freely chosen
+opening endowment.
+
+\begin{equation}
+\begin{aligned}
+\underbrace{(K_{t-1},N_{t-1},B_{t-1})}_{\text{inherited}}
+&\longrightarrow
+\underbrace{\epsilon_t}_{\text{new information}}
+\longrightarrow
+\underbrace{(C_t,I_t,Q_t,A_{b,t},i_t)}_{\text{chosen or priced}}\\
+&\longrightarrow
+\underbrace{(K_t,N_t)}_{\text{carried forward}}
+\longrightarrow
+\underbrace{y^{\rm obs}_t}_{\text{recorded transformation}}.
+\end{aligned}
+\label{eq:reader-quarter-clock}
+\end{equation}
+
+The display is schematic, not a new BGS equation.  It prevents three common
+errors.  A variable cannot depend on information that arrives after it is
+chosen.  A current investment flow is not the capital stock inherited for
+current production.  An observed series is not interchangeable with the
+structural quantity from which it is constructed.
+
+Once the date of each quantity is fixed, the next question is what kind of
+statement relates them.  The same date-$t$ symbols can appear in an accounting
+identity, a feasible-set restriction, an optimality condition, a clearing
+condition, or a data transformation.  Their common timing does not give those
+rows the same logical force.
+
+\section{An accounting identity is not a choice condition}
+% BGS-VISUAL-P017 (D019)
+\BGSVisualPlacement{P017}
+
+Return to the bank in Chapter~1, where the asset price was normalized to one
+and physical holdings therefore also measured current value. For the next
+three relations, retain that one-asset illustration and express every holding
+in its current value in goods.
+$A_{b,t}$ is the bank's portfolio value, $D_t$ its deposit funding, and $N_t$
+its net worth. The bank balance sheet
+\[
+A_{b,t}=D_t+N_t
+\]
+is an identity: it records how assets are funded. If the dimensionless
+coefficient $\phi_t>0$ is the permitted asset value per unit of net worth,
+the capacity inequality is
+\[
+A_{b,t}\leq\phi_tN_t
+\]
+and limits the feasible balance sheets. A portfolio first-order condition
+is behavioral: it says how a bank chooses among feasible assets. If $S_t$ is
+the total value of the supplied assets and $G_t$ and $H_t$ are the values
+held by the central bank and households, market clearing is
+\[
+S_t=G_t+H_t+A_{b,t}.
+\]
+This is an equilibrium account: every supplied asset is held by one of these
+sectors. To record the central bank's holding as a share of quarterly output,
+let $Y_t$ be output in goods and $G_t^{\rm phys}$ the physical holding at
+price $Q^G_t$ goods per unit. Since $G_t=Q^G_tG_t^{\rm phys}$, the
+measurement equation is
+\[
+g^{\rm QE,obs}_t=100\,\frac{G_t}{Y_t}
+=100\,\frac{Q^G_tG_t^{\rm phys}}{Y_t}.
+\]
+Both expressions record the same percentage of quarterly GDP. The second
+converts a physical holding into value; the first starts from that value.
+Multiplying the first numerator by price again would count the valuation
+twice. An annualized-output denominator would require its own stated scaling.
+
+These rows can use the same symbols while performing different scientific
+jobs.  An identity cannot by itself explain behavior.  A first-order condition
+does not ensure that all supplied assets are held.  A measurement definition
+does not determine the structural portfolio.  A coherent BGS reconstruction
+therefore requires all five kinds of row---identities, constraints, choice
+conditions, market-clearing equations, and measurement definitions---to use consistent quantities and definitions.
+
+Timing and equation type now meet in the first concrete failure.  A return is a
+payoff relation, but the date on its numerator decides whether it prices a
+choice made today or credits that choice with resources that did not yet
+exist.  The capital example makes the consequence visible before the larger
+BGS chain uses the same clock.
+
+\section{A worked timing error}
+
+Suppose a bank buys one unit of capital at date $t$ for price $Q_t>0$ and
+receives at date $t+1$ both rental income $Z_{t+1}$ and the resale value of
+the undepreciated capital $(1-\delta)Q_{t+1}$. Prices and rental income are
+measured in goods per unit of capital; $0\leq\delta\leq1$ is the fraction
+that depreciates. Its gross real capital return is
+
+\begin{equation}
+R^k_{t+1}=
+\frac{Z_{t+1}+(1-\delta)Q_{t+1}}{Q_t}.
+\label{eq:reader-capital-return-clock}
+\end{equation}
+
+The denominator is the purchase price paid when the portfolio is chosen.  The
+numerator contains next period's payoff.  Replacing $Z_{t+1}$ by current
+$Z_t$ is not a harmless relabeling; it changes the information available when
+the date-$t$ choice is made.  Replacing $Q_t$ by $Q_{t+1}$ changes the return
+denominator.  Either change propagates into bank net worth, the expected spread,
+and the capital price $Q_t$ that moves investment.
+
+The capital-clock derivation later follows this same purchase through
+installation, productive services, and the payoff.  In a dynamic model, a
+subscript is part of the mechanism: it tells us whether the machine exists when
+the firm is trying to use it.
+
+A correctly dated level equation still cannot be inserted directly into a
+linearized model or an observed data series.  We next keep its units attached
+while moving from values in goods or currency to local proportional movements.
+That step is where component shares and zero steady states become unavoidable.
+
+\par\addvspace{\baselineskip}\noindent\begin{minipage}{\textwidth}
+\section{Levels, local movements, and units}
+% BGS-VISUAL-P018 (D020)
+\BGSVisualPlacement{P018}
+
+Recall Chapter~1's composition example: 80 in capital claims and 20 in
+bonds were \emph{asset values}, with prices held fixed. We now separate each
+value into a price and a physical holding, so that a valuation change can be
+distinguished from a purchase. In the notation of this section,
+$K_{b,t}$ and $B_{b,t}$ are quantities, not the asset values denoted by
+$K_b$ and $B_b$ in that earlier example.
+
+The bank owns $K_{b,t}$ physical units of capital
+at price $Q_t$ and $B_{b,t}$ units of bonds at price $Q^b_t$. Express both
+prices in goods per unit and deposits and net worth in goods. The balance
+sheet in levels is
+
+\begin{equation}
+Q_tK_{b,t}+Q^b_tB_{b,t}=N_t+D_t.
+\label{eq:reader-level-balance-sheet}
+\end{equation}
+\end{minipage}\par\addvspace{0.6\baselineskip}
+
+Every term is a value: price times quantity on the left, sources of funds on
+the right. Around a steady state where these prices, holdings and funding
+components are positive, its local movement is a weighted sum. A bar denotes
+the steady value. Let lowercase letters denote log deviations, for example
+$q_t=\log(Q_t/\bar Q)$, so that, to first order,
+$\mathrm dQ_t=\bar Qq_t$ and $\mathrm dK_{b,t}=\bar K_bk_{b,t}$.
+Similarly, $q^b_t$ and $b_{b,t}$ describe the bond price and quantity,
+while $n_t=\log(N_t/\bar N)$ and $d_t=\log(D_t/\bar D)$ describe
+net worth and deposits. The same log convention applies to each positive
+reference level. A change in the value of capital has two sources: its price can change while
+the quantity stays fixed, or the quantity can change while its price stays
+fixed. The product rule keeps both:
+\[
+\mathrm d(Q_tK_{b,t})
+=\bar K_b\,\mathrm dQ_t+\bar Q\,\mathrm dK_{b,t}
+=\bar Q\bar K_b(q_t+k_{b,t}).
+\]
+Applying the same rule to bonds and differentiating the funding side gives
+\[
+\bar Q\bar K_b(q_t+k_{b,t})
++\bar Q^b\bar B_b(q^b_t+b_{b,t})
+=\bar N n_t+\bar D d_t.
+\]
+Let $\bar A=\bar Q\bar K_b+\bar Q^b\bar B_b=\bar N+\bar D$ be
+steady total assets. Define
+\[
+\omega_K=\frac{\bar Q\bar K_b}{\bar A},\quad
+\omega_B=\frac{\bar Q^b\bar B_b}{\bar A},\quad
+\omega_N=\frac{\bar N}{\bar A},\quad
+\omega_D=\frac{\bar D}{\bar A}.
+\]
+Dividing the differentiated balance sheet by $\bar A$ now gives
+
+\begin{equation}
+\omega_K(q_t+k_{b,t})+\omega_B(q^b_t+b_{b,t})
+=\omega_N n_t+\omega_D d_t,
+\label{eq:reader-linear-balance-sheet}
+\end{equation}
+
+where the $\omega$ coefficients are steady-state value shares.  The weights are
+different on the two sides: $\omega_K+\omega_B=1$ divides assets between
+capital and bonds, while $\omega_N+\omega_D=1$ divides their funding between
+net worth and deposits. A one-percent movement of a small component changes
+the total less than a one-percent movement of a large component. For example,
+suppose asset value is 100, financed by net worth 20 and deposits 80. If
+deposits stay fixed and asset value rises by one, net worth must also rise by
+one. That is a one-percent asset gain but a five-percent net-worth gain.
+The small funding share $\omega_N=0.2$ is why the same absolute change is
+a larger proportional movement in bank wealth.
+
+The 80/20 asset composition supplies a useful second calculation. Let the
+capital price rise by one percent, with both asset quantities and the bond
+price fixed. The capital claims rise in value from 80 to 80.8; total assets
+rise from 100 to 100.8. With deposits still 80, net worth rises from 20 to
+20.8, a four-percent gain. To first order, the weighted equation reads
+\[
+0.8(0.01+0)+0.2(0+0)=0.2(0.04)+0.8(0).
+\]
+The left side retrieves the asset-share calculation from Chapter~1; the
+right side shows who absorbs that valuation gain. No new capital has been
+installed in this example. It is the price of the existing claims that moved.
+
+This approximation is valid only near its stated reference point.  If normal
+central-bank liquidity is zero, no log deviation exists. Write $L^q_t$ for
+that liquidity in goods and $\bar Y>0$ for reference quarterly output.
+The appropriate local variable may be an absolute movement $L^q_t-0$ or a
+scaled value such as $L^q_t/\bar Y$.  Those two transformations have different units.  Substituting
+one for the other without changing coefficients is wrong relative to the
+claimed equation.
+
+Interest rates require similar care.  A gross return $R_t=1.01$ is a
+dimensionless payoff ratio.  A net rate is $R_t-1=0.01$.  A log movement around
+a normal gross return is approximately a proportional change in that gross
+return.  An annualized percentage-point observable applies an additional
+scaling convention. For example, simple annualization of a quarterly net
+rate uses $400(R_t-1)$, giving 4 when $R_t=1.01$; compounding instead gives
+$100(R_t^4-1)$, about 4.06. These are two stated reporting conventions for
+the same quarterly return, not different payoffs. The symbol ``rate'' alone
+does not decide which convention is present.
+
+\section{What a linearized row can and cannot establish}
+
+A first-order approximation preserves the equation and its local slopes at the
+reference point.  It is often excellent for small fluctuations within one
+regime.  It does not preserve arbitrary nonlinear curvature, large-movement
+asymmetry, or the change from a slack constraint to a binding one.  BGS
+therefore uses locally linear equations together with an occasionally binding
+policy constraint.
+
+Every linearized row needs an identifiable level ancestor or a source that
+supplies its derivation.  If the ancestor is ambiguous, the local row may
+inherit the ambiguity even when its algebra is internally clean.  A correct
+Taylor expansion of the wrong quantity in levels remains wrong relative to the
+intended model.
+
+A collection of individually coherent equations can still describe different
+asset stocks or use incompatible units. The measurement equations make that
+problem consequential for inference: changing the quantity that the model
+predicts changes the distribution assigned to the observations. To see how,
+we first need to follow one noisy measurement through the calculation.
+
+\section{Learning about an economy we cannot observe directly}
+
+The equations distinguish quantities such as bank net worth and the policy
+rate that the central bank would choose without a floor. A database does not
+report every such quantity. Even a recorded balance-sheet measure can contain
+measurement error. We therefore need a second distinction: how the economy
+evolves, and how an observer learns about that evolution. The following small
+example holds the economic model fixed and asks what one observation adds.
+
+\input{release_2026_10_21/source/statistical_object_handoff}
+
+\chapter{What Exactly Are We Trying to Reconstruct?}
+
+\input{release_2026_10_21/source/sme_scene_reconstruction}
+
+\section{Three verbs that must not be interchanged}
+% BGS-VISUAL-P019 (D022)
+\BGSVisualPlacement{P019}
+
+The numerical scene has given the reason for the distinction: access to 7.94,
+agreement between two programs, and causal regeneration of 7.94 answer different questions. The BGS investigation therefore uses three verbs
+with distinct requirements. They need not succeed in the order listed:
+stored-output reproduction can precede a complete reconstruction.
+
+\begin{enumerate}
+\item \textbf{Reconstruct:} Do the paper, appendix, predecessor equations, and
+public code witnesses determine a coherent candidate mathematical model?
+\item \textbf{Reproduce:} Given one declared candidate or stored author output, can we regenerate a specified likelihood value, table, figure, or
+counterfactual path?
+\item \textbf{Validate structurally:} Does the reconstructed model, with its
+own equations and solution method, generate the mechanism or policy path used
+to interpret that numerical result?
+\end{enumerate}
+
+A reproduced number is real evidence.  It shows that the reported number can be recovered from inspectable calculations.  But a number can be replayed from a
+stored state while the equations needed to regenerate that state remain
+ambiguous.  Structural validation asks for the missing causal connection.
+
+Reading a stored output file establishes access to one result.  Making two
+programs agree on the same declared target tests implementation agreement.
+Establishing that the reconstructed equations generate the mechanism named in
+the paper tests the model itself.  Each result matters, but each answers a different question.
+
+Those three verbs also determine why predecessor models enter.  A replay can
+start from stored BGS output, but reconstruction needs the primitive choices
+and level relations that Appendix C compresses.  The foundation chapters
+supply those missing ancestors so that a printed row can be interpreted before
+it is implemented or tested.
+
+\section{Why BGS must be reconstructed over its foundations}
+% BGS-VISUAL-RECALL-D023
+\typeout{BGS-VISUAL-RECALL-RENDER:D023}
+\BGSVisualRecall{P014}{Predecessor models supply the foundation:}{their level
+problems make compressed BGS rows interpretable.}
+
+BGS is a composite model.  Its nonfinancial propagation resembles the
+medium-scale model of Smets and Wouters.  Its constrained-bank and
+asset-purchase mechanism builds on Gertler and Karadi.  Its lower-bound computation
+uses occasionally binding constraint methods.  BGS then adds liquidity,
+purchase rules, policy and measurement choices, shocks, and a complete
+statistical model for the observables.
+
+Building on solved components is standard practice in large structural
+models.  In BGS, that inheritance also compresses Appendix~C: some rows rely
+on a predecessor paper for their primitive problem, steady state, or omitted
+algebra.  Interpreting those rows therefore requires the following dependency
+order:
+
+\begin{equation*}
+\begin{array}{c}
+\text{household pricing and constrained-bank QE}\\
+\Downarrow\\[-1mm]
+\text{consumption, capital, production, prices, and wages}\\
+\Downarrow\\[-1mm]
+\text{lower-bound regime-path solution}\\
+\Downarrow\\[-1mm]
+\text{BGS additions, measurements, and candidate branches}.
+\end{array}
+\end{equation*}
+
+This is an explanatory dependency order, not a claim that GK is
+historically prior to every macro equation or that SW contains QE. Bank
+capacity and the distribution of asset holdings determine the scarcity spread
+in the small example; the macro economy then transmits it; the lower bound
+changes that propagation; and only after those steps can the BGS assembly be
+checked for consistent use of the same economic quantities.  Even that foundation does not
+select a BGS candidate automatically.  The published rows can still attach a
+different sign, asset base, unit, or date to a quantity defined by the predecessor model.  Because each
+choice changes later equations, the next task is to define a candidate as one
+complete, propagated interpretation rather than a collection of favored local
+repairs.
+
+\section{A candidate is a complete interpretation, not one repaired row}
+% BGS-VISUAL-P020 (D024)
+\BGSVisualPlacement{P020}
+
+The bank discount factor makes the need for a complete interpretation concrete.
+Suppose a printed linear row and a code witness use opposite signs. These
+are competing recorded specifications; a checked level derivative can establish
+which sign follows under its stated dates and units. Choosing one sign
+changes the value of future bank net worth.  That changes shadow values,
+expected spreads, portfolio choices, and possibly the likelihood.  Every equation that depends on that valuation must then use the same choice.
+Some downstream equations retain their written form because they already
+refer to the corrected coefficient or price; their values and the resulting
+solution must nevertheless be recomputed. A second formula that embeds the
+old sign explicitly must be corrected as well. The task is to trace the
+economic consequence through the model, not to change every equation by hand.
+
+The return example from Chapter~2 lets us follow one such consequence without
+first solving a large model. A capital claim costs 100 today and pays
+$6+98=104$ tomorrow, where 98 already includes depreciation. For this
+one-period illustration, let the bank finance that single claim with 20 of
+net worth and 80 of deposits. Let deposits promise the gross return 1.01,
+so repayment tomorrow is $80\times1.01=80.8$. With no other assets,
+liabilities, transfers or payouts, tomorrow's net worth is the payoff left
+after repaying depositors:
+\[
+R^k=\frac{104}{100}=1.04,\qquad
+N'=100R^k-80(1.01)=104-80.8=23.2.
+\]
+Here the prime denotes tomorrow's net worth, not a derivative. The 3.2 gain
+belongs to the bank's owners. It is the difference between the four-unit
+asset gain and the 0.8 deposit interest payment.
+
+Now consider the deliberately inconsistent replacement
+$\widetilde R^k=104/98$, obtained by putting tomorrow's resale value in the
+denominator. If the net-worth equation still multiplies this rate by today's
+100-unit asset value, it credits the bank with
+\[
+\widetilde N'=100\left(\frac{104}{98}\right)-80(1.01)
+=25.3224\ldots,
+\qquad
+\widetilde N'-N'=100\left(\frac{104}{98}\right)-104
+=2.1224\ldots.
+\]
+The tilde marks the inconsistent calculation. The claim pays 104 in both
+accounts, yet the second account invents more than two units of net worth.
+The ratio $104/98$ can describe payoff relative to resale value, but it is
+not the return on the 100 paid for the claim. Multiplying that ratio by 98
+would recover 104; it would not justify calling the ratio the acquisition
+return or changing the initial financing requirement.
+
+Two programs can agree exactly on the inconsistent calculation if both use
+the same denominator. The original dated cash flows expose the error. In a
+dynamic bank model, the overstated net worth would also change subsequent
+financing capacity, asset demand and the state path used by the filter. Those
+later effects must be solved in that model; the one-period arithmetic alone
+does not determine their size. This illustration demonstrates the propagation
+problem, not a newly established defect in the BGS historical computation.
+
+A candidate model must resolve every consequential branch consistently: timing,
+signs, units, asset identities, state transitions, measurement equations,
+initial conditions, and the lower-bound solution rule.  The code then evaluates
+one exact mathematical and statistical model.  Two programs compare the same
+model only after these choices, not merely their parameter names, have been
+aligned.
+
+The reconstruction uses the following scientific sequence for each ambiguity:
+
+\begin{enumerate}
+\item state the predecessor or level equation;
+\item map it to the printed BGS row;
+\item identify the precise sign, timing, unit, or identity choice;
+\item write the plausible alternatives;
+\item propagate each alternative to the first payoff, constraint, or observation that changes;
+\item inspect source prose, equations, code, and numerical consequences;
+\item retain unresolved alternatives until evidence discriminates them.
+\end{enumerate}
+
+Keeping unresolved alternatives visible prevents an unstated editorial guess
+from masquerading as the paper's model.  The alternatives can be narrowed when
+the evidence discriminates among them.
+
+The abstract rule becomes manageable once the live disagreements are named.
+Each of the six questions below identifies the first economic quantity that changes, so a
+candidate branch can later be followed to a payoff, constraint, observation,
+or regime test instead of remaining a free-floating editorial choice.
+
+\section{The six BGS questions to carry into the derivations}
+
+Six concrete questions organize the derivations that follow.
+
+\begin{description}
+\item[Capital clock.] Does current production use inherited installed capital
+or a service flow defined with current utilization, and when does current
+investment become productive?
+\item[Bank valuation.] Does the bank discount future net worth with the correct
+deposit-return sign and timing?
+\item[Entrant balance sheet.] Does a newly entering bank receive a fraction of
+assets actually held by banks or of total assets held by all sectors?
+\item[Liquidity units.] Is liquidity a structural level with zero normal value,
+an absolute movement, a GDP-scaled measurement, or some declared combination?
+\item[Long-bond payoff.] Which coupon, resale price, sign, and coefficient define
+the bond return used in bank, fiscal, and measurement rows?
+\item[Policy regime.] Is a lower-bound sequence an author-supplied path being
+replayed, an accepted approximation, or a path selected endogenously by the
+reconstructed equations and inequalities?
+\end{description}
+
+Each question changes a specific link in the mechanism.  Capital timing
+affects the transmission from investment to cost.  Bank valuation and entrant
+assets affect spread persistence.  Liquidity and bond conventions determine
+which policy purchase relaxes which constraint.  Regime selection determines
+the path from inflation through the real rate to consumption.
+
+\section{Why bank optimization must come next}
+
+Return to the capacity example from Chapter~1 before replacing its simple
+rules with bank optimization. The asset price is fixed at one, so holdings
+also measure value in goods. Total asset supply is $S$, the central bank
+holds $G$, households hold $H$, and banks hold $A_b$. Bank net worth is
+$N_b$ and the positive coefficient $\phi$ limits assets to $\phi N_b$.
+The nonnegative spread $s$ is the excess return required in this teaching
+example. Household demand is $H=\kappa s$, with $\kappa>0$: a larger
+spread induces households to absorb more assets.
+
+The three restrictions that determine the allocation are
+\[
+A_b\leq\phi N_b,\qquad s(\phi N_b-A_b)=0,\qquad
+S=G+A_b+\kappa s.
+\]
+The middle condition says that a positive scarcity spread accompanies full
+use of bank capacity. If the spread is positive, set $A_b=\phi N_b$ in
+market clearing and solve:
+\[
+\kappa s=S-G-\phi N_b,\qquad
+s=\frac{S-G-\phi N_b}{\kappa}>0.
+\]
+This case applies when private supply $S-G$ exceeds bank capacity. If instead
+$0\leq S-G\leq\phi N_b$, banks can hold the whole remaining supply:
+$A_b=S-G$, $H=0$ and $s=0$. At equality capacity is exactly used but the
+scarcity spread is still zero. The two cases give the earlier result
+\[
+s=\max\!\left\{0,\frac{S-G-\phi N_b}{\kappa}\right\},
+\qquad 0\leq G\leq S.
+\]
+
+Recall its numerical implication: $S=120$, $N_b=20$ and $\phi=4$ give
+capacity 80. With $\kappa=10$, a purchase that raises $G$ from 0 to 20
+lowers the spread from 4 to 2 in the example's chosen spread units. Banks
+continue to hold 80, while household holdings fall from 40 to 20. Both
+allocations use bank capacity fully. The purchase changes the amount that
+households must be induced to hold; it need not make banks sell or leave
+capacity idle. These numbers are the original local illustration, not an
+estimate of the effect of a BGS purchase.
+
+What remains unexplained is why bank capacity takes this form and what
+preferences or costs determine household demand. The cap $\phi$ and demand
+slope $\kappa$ were imposed to make the ownership mechanism visible. We now
+need the choices that generate a financing constraint and the asset values
+that enter it. Start with a household choosing a safe deposit, derive its
+intertemporal price, then give the banker an explicit continuation value and
+a diversion option. The financing multiplier can then produce an
+excess-return condition. Firms, capital, marginal cost and inflation carry
+that return into the rest of the economy once it has been derived.
+
+Gertler--Karadi and Smets--Wouters now answer consecutive parts of one economic
+question.  Household equations compare a current sacrifice with a future
+payoff.  Bank equations identify the asset that uses scarce capacity and the
+value of relaxing the constraint.  Capital and pricing equations determine
+when installed capacity produces and how its cost reaches inflation.  Although
+the source notation becomes denser, each first-order condition should follow
+the choice that produces it.
+
+The two-date calculation supplies the guess--solve--verify logic for the full
+lower-bound problem.  The next Part derives bank optimization before carrying
+the resulting spread through capital, prices, and consumption; the lower-bound
+Part then tests complete paths.  Only after those equations and path conditions are fixed can the
+printed BGS rows, programs, and stored numerical results be compared without
+letting one file choose the paper's meaning.  The symbol tables remain reference
+material; the main line follows who chooses, what is constrained, what pays
+when, what clears, and which observation records the resulting quantity.

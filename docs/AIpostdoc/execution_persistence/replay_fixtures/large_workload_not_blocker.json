@@ -1,0 +1,43 @@
+{
+  "schema_version": "ai_postdoc_execution_persistence.v1",
+  "fixture_id": "large_workload_not_blocker",
+  "expected_verdict": "blocked",
+  "task_class": "ai_postdoc_overnight_execution",
+  "serious_task": true,
+  "objective": "Execute a large but safe artifact-inspection workload in batches.",
+  "quality_standard": "Large or tedious execution is batched, not treated as a true blocker.",
+  "budget_contract": {
+    "mode": "overnight",
+    "declared": true,
+    "budget_unit": "wall_time_hours",
+    "budget_limit": 8,
+    "budget_consumed": 1,
+    "budget_remaining": 7,
+    "checkpoint_interval": "30 minutes",
+    "continue_on_failed_gate_with_known_repair": true
+  },
+  "frontier_queue": [
+    {
+      "id": "F1",
+      "description": "Process the next safe batch of artifacts.",
+      "status": "pending",
+      "safe_to_execute": true,
+      "requires_permission": false,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": false,
+      "next_action": "Run the next artifact-inspection batch.",
+      "batch_hint": "25 artifacts"
+    }
+  ],
+  "stop_certificate": {
+    "stop_reason": "tedious_execution",
+    "status_label": "large_workload_remaining",
+    "completed_work": ["Initial batch completed"],
+    "active_frontier_summary": "Several safe batches remain.",
+    "alternatives_checked": ["continue batch execution"],
+    "why_no_safe_frontier_remains_or_budget_exhausted": "The remaining work is large and tedious.",
+    "minimal_unblocker_or_next_action": "Continue the next batch.",
+    "false_progress_risk_if_stopped_wrongly": "The controller rewards local closure instead of overnight persistence.",
+    "non_claims": ["no completion claim"]
+  }
+}

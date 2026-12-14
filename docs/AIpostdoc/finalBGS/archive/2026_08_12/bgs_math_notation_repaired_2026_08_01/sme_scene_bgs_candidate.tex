@@ -1,0 +1,158 @@
+\begin{teachingscene}
+\textbf{The BGS equations define several possible economies until the
+conventions are fixed.} We have built the actors and the path solver. We now have to decide
+which quantities and transition laws the published rows and code actually define. Keep the
+twenty-unit purchase in view, but change one convention at a time. Each small
+world below has the same words in its description and a different first
+downstream equation.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=7mm]
+\node[draw=readerblue,fill=readerblue!8,rounded corners,align=center,minimum width=2.8cm] (p) {twenty units\\purchased};
+\node[draw=readergold,fill=readergold!15,rounded corners,align=center,minimum width=2.8cm,right=of p] (a) {convention\\about the object};
+\node[draw=readerblue,fill=readerblue!8,rounded corners,align=center,minimum width=2.8cm,right=of a] (b) {first receiver\\changes};
+\node[draw=readergold,fill=readergold!15,rounded corners,align=center,minimum width=2.8cm,right=of b] (c) {different\\economy};
+\draw[->] (p)--(a); \draw[->] (a)--(b); \draw[->] (b)--(c);
+\end{tikzpicture}
+\end{center}
+
+\scenequestion{Which conventions are harmless notation, and which ones change
+the economy being solved?}
+
+\section*{World One: the capital clock}
+
+Suppose a machine costs one unit to install at the end of quarter $t$ and
+depreciates by five percent per quarter. If the economy begins with
+$K_t=100$ and installs $I_t=5$, then
+\begin{equation}
+K_{t+1}=0.95(100)+5=100.
+\label{eq:sme-bgs-candidate-capital-clock}
+\end{equation}
+The machine installed today is part of $K_{t+1}$, not of the stock that
+produced during the already-started quarter. A source or code convention that
+lets $I_t$ produce in $Y_t$ changes the first affected object to the production
+function and the capital return. It is not a cosmetic index choice: the bank
+would receive a rental payoff one period too early.
+
+The limiting case is useful. If $I_t=0$, the stock falls to 95. If $\delta=0$,
+the old stock survives unchanged. These checks let a reader test the timing
+before reading the full C.75--C.79 family.
+
+\section*{World Two: how future bank net worth is discounted}
+
+Imagine a bank receives one extra unit of net worth tomorrow. In one convention
+the banker exits with probability $1-\sigma$ and, if it continues, the unit
+supports future assets. The value is
+\begin{equation}
+\Omega_{t+1}=(1-\sigma)+\sigma
+\frac{\partial V_{t+1}}{\partial N_{t+1}}.
+\label{eq:sme-bgs-candidate-omega}
+\end{equation}
+In another convention, the continuation derivative is omitted or applied to a
+different state. The current bank shadow value then changes even if every
+headline parameter is unchanged. The first receiver is the bank's excess-return
+condition, not the observation equation. A likelihood can be finite under
+both conventions because it is scoring different candidate economies.
+
+The check is conceptual and algebraic. If the constraint is slack and the
+continuation derivative has no capacity value, the extra factor should not
+create a positive spread by itself. If the constraint binds, one extra internal
+fund can be worth more than one unit paid directly to the household. The source
+derivation and the code's state transition must agree on which of these jobs
+$\Omega$ performs.
+
+\section*{World Three: what does an entering bank inherit?}
+
+Suppose total valued assets are 170 and an entrant is capitalized at ten
+percent. If the base is total assets, entrant net worth is 17. If the base is
+bank-held assets of 100, entrant net worth is 10. Both calculations can be
+described as ``ten percent capitalization.'' They imply different persistence
+of bank net worth and therefore different capacity in the next purchase.
+
+\begin{equation}
+N^{\rm total}=0.10(170)=17,
+\qquad
+N^{\rm bank}=0.10(100)=10.
+\label{eq:sme-bgs-candidate-entrant-base}
+\end{equation}
+The first downstream receiver is the bank capacity equation. A later posterior
+or impulse response cannot settle the intended base by itself; it can only show
+the consequences of the two declared choices.
+
+\section*{World Four: an investment shock needs a receiver}
+
+Call a shock $\varepsilon^I_t$ an investment shock only after naming what it
+changes. In one candidate it enters the capital-goods price or adjustment-cost
+condition:
+\begin{equation}
+Q_t-1-\kappa(I_t-\bar I)=\varepsilon^I_t.
+\label{eq:sme-bgs-candidate-investment-shock}
+\end{equation}
+In another it is inserted directly into capital accumulation:
+\begin{equation}
+K_{t+1}=(1-\delta)K_t+I_t+\varepsilon^I_t.
+\label{eq:sme-bgs-candidate-shock-receiver}
+\end{equation}
+The same name now has different physical meanings. The first changes the cost
+of installing a machine; the second creates capital directly. The first
+receiver distinguishes a financial response from an exogenous capacity gift.
+
+\section*{World Five: the long bond's payoff and units}
+
+A long bond priced at $q_t$ cannot be interpreted until its coupon and resale
+units are declared. If it pays one nominal unit at $t+1$, that coupon buys
+$1/P_{t+1}$ units of goods when it is received. A simple perpetuity-like real
+return is therefore
+\begin{equation}
+R^b_{t+1}=\frac{1/P_{t+1}+q_{t+1}}{q_t}.
+\label{eq:sme-bgs-candidate-bond-return}
+\end{equation}
+If the coupon is instead scaled by annualized output, or if $q$ is a yield
+rather than a price, the first changed receiver is the bank return equation
+and the bond-pricing block. A unit check catches the mistake before a posterior
+does: a gross return is dimensionless, while a price and a coupon must be put
+in compatible real units.
+
+\section*{World Six: a zero stock is not a log deviation}
+
+Suppose liquidity $L_t$ is zero in the steady state. The transformation
+$\log L_t-\log\bar L$ is undefined. A level deviation $L_t-\bar L$ is well
+defined, as is a GDP-scaled observation $100L_t/Y_t$, but these are different
+objects:
+\begin{equation}
+\bar L=0\quad\Longrightarrow\quad
+\log L_t-\log\bar L\ \text{is undefined},
+\qquad
+\widetilde L_t=100\frac{L_t}{Y_t}\ \text{may be defined}.
+\label{eq:sme-bgs-candidate-zero-liquidity}
+\end{equation}
+The first receiver is the state-space transition and measurement map. A
+nonzero-looking filtered series cannot repair a structural transformation that
+was never defined.
+
+\section*{What can settle a branch?}
+
+An author equation with an explicit convention, a complete executable model
+file, or a derivation that carries the convention through every receiver can
+settle a branch. A likelihood comparison can reveal that two candidates have
+different implications. It cannot decide which convention the author intended
+without source support. A replay can reproduce a table under one branch; it
+does not make the branch unique.
+
+The detailed C-row derivations that follow now have a reading question attached
+to them. When a row defines a return, ask which payoff and date it uses. When a
+row defines net worth, ask which asset base it scales. When a row defines
+liquidity, ask whether it is a level, deviation, or observation. When a row
+defines a regime, ask whether its notional-rate inequalities hold on the same
+path. The reader need not memorize ninety-six row numbers; each row has a
+physical job and a first receiver.
+
+These alternatives form a small, explicit family of candidate models. The
+report can compare them, identify which receive support from the public
+sources, and state what remains unresolved. It must not quietly select the
+convenient branch and call the resulting numbers the unique BGS economy.
+
+\sceneturn{The ambiguities have become small, testable worlds. The next chapter
+can ask which computations compare those worlds, which merely replay one of
+them, and which test the lower-bound path itself.}
+\end{teachingscene}

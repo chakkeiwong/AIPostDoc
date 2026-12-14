@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OccBin Toolbox</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────── -->
+<nav class="nav" role="navigation">
+  <div class="nav__inner">
+    <span class="nav__logo">Occ<span>Bin</span> Toolbox</span>
+    <ul class="nav__links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#getting-started">Getting Started</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#walkthrough">Walkthrough</a></li>
+      <li><a href="#download" class="nav__cta">Download</a></li>
+      <li><a href="../" style="opacity:0.6; font-size:0.8rem; white-space:nowrap;">← lguerrieri.com</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<header class="hero">
+  <h1>Occ<span style="color: var(--green-light);">Bin</span> Toolbox &nbsp;V2.0</h1>
+  <p class="hero__sub">
+    A MATLAB/Dynare toolkit for solving dynamic models with
+    occasionally binding constraints easily — updated for
+    Dynare&nbsp;6.5 and Dynare&nbsp;7.0.
+  </p>
+  <p class="hero__authors">
+    Luca Guerrieri &nbsp;·&nbsp; Matteo Iacoviello
+  </p>
+  <div>
+    <a href="#download" class="btn btn--primary">
+      &#8659;&nbsp; Download Toolbox
+    </a>
+    <a href="#walkthrough" class="btn btn--outline">
+      View Walkthrough &rarr;
+    </a>
+  </div>
+  <p class="hero__badge">Requires Dynare 6.5 or 7.0 &nbsp;|&nbsp; MATLAB R2026a &nbsp;|&nbsp; macOS ARM64 verified</p>
+</header>
+
+<!-- ── Paper citation box ───────────────────────────────────── -->
+<div style="background: var(--cream-dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 24px 0;">
+  <div class="container">
+    <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+                background:#fff; border:1px solid var(--border);
+                border-left:5px solid var(--green-mid);
+                border-radius:var(--radius-lg); padding:22px 28px;
+                box-shadow:var(--shadow-sm);">
+      <div style="font-size:2.4rem; flex-shrink:0;">&#128240;</div>
+      <div style="flex:1; min-width:220px;">
+        <p style="font-size:.72rem; font-weight:700; letter-spacing:.1em;
+                  text-transform:uppercase; color:var(--green-mid); margin-bottom:4px;">
+          Published paper
+        </p>
+        <p style="font-weight:800; color:var(--charcoal); font-size:.98rem;
+                  margin-bottom:2px; line-height:1.3;">
+          OccBin: A Toolkit to Solve Models with Occasionally Binding Constraints Easily
+        </p>
+        <p style="font-size:.85rem; color:var(--muted); margin-bottom:0;">
+          Luca Guerrieri &amp; Matteo Iacoviello &nbsp;&mdash;&nbsp;
+          <em>Journal of Monetary Economics</em>, Vol.&nbsp;70 (2015), pp.&nbsp;22–38
+          &nbsp;&middot;&nbsp;
+          <a href="https://doi.org/10.1016/j.jmoneco.2014.08.005" target="_blank"
+             style="color:var(--green-mid);">doi:10.1016/j.jmoneco.2014.08.005</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Overview ────────────────────────────────────────────── -->
+<section class="section" id="overview">
+  <div class="container">
+    <p class="section__label">What it does</p>
+    <h2 class="section__heading">Piecewise-linear solutions for constrained models</h2>
+    <p class="section__intro">
+      OccBin solves DSGE models in which one or two constraints bind
+      occasionally — zero lower bounds, borrowing limits, irreversibility —
+      without requiring global methods or perfect-foresight solvers.
+      The algorithm pieces together regime-specific linear solutions,
+      iterating until the sequence of binding periods is consistent.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card__icon">&#128279;</div>
+        <h3>One Constraint</h3>
+        <p>Solves models that switch between a reference regime and one
+           alternative regime, such as a zero lower bound on the nominal
+           interest rate or an irreversibility constraint on investment.</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">&#9636;</div>
+        <h3>Two Constraints</h3>
+        <p>Extends the algorithm to models with two simultaneously active
+           constraints — four possible regime combinations — using
+           <code>solve_two_constraints_add_violvecbool</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">&#128196;</div>
+        <h3>Any Dynare Model</h3>
+        <p>Works with any model written as a pair of standard Dynare
+           <code>.mod</code> files: one for the unconstrained regime and one
+           for the binding regime. Variables and parameters must be declared
+           in the same order in both files.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Requirements ─────────────────────────────────────────── -->
+<section class="section section--shaded" id="requirements">
+  <div class="container">
+    <p class="section__label">Prerequisites</p>
+    <h2 class="section__heading">What you need before you start</h2>
+
+    <ul class="req-list">
+      <li>
+        <span class="req-list__icon">&#128187;</span>
+        <div>
+          <strong>MATLAB</strong>
+          <span>No special toolboxes are required beyond base MATLAB.
+                Verified to run on macOS ARM64 with MATLAB R2026a.</span>
+        </div>
+      </li>
+      <li>
+        <span class="req-list__icon">&#9881;</span>
+        <div>
+          <strong>Dynare 6.5 or Dynare 7.0</strong>
+          <span>The toolkit supports both versions.
+                Run <code>setpathdynare6_5.m</code> before using any example
+                with Dynare 6.5; run <code>setpathdynare7.m</code> for Dynare 7.0.
+                Both scripts embed absolute paths and can be called from any
+                working directory. The toolkit automatically detects the
+                Dynare version at runtime and uses the appropriate compiled
+                model interface.</span>
+        </div>
+      </li>
+      <li>
+        <span class="req-list__icon">&#128193;</span>
+        <div>
+          <strong>Toolkit folder on the MATLAB path</strong>
+          <span>The path scripts add <code>toolkit_files/</code> to the MATLAB
+                path automatically. No manual <code>addpath</code> call is
+                needed once you run the appropriate <code>setpath*.m</code>
+                script.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── Getting Started ──────────────────────────────────────── -->
+<section class="section" id="getting-started">
+  <div class="container">
+    <p class="section__label">Quick start</p>
+    <h2 class="section__heading">Running your first example</h2>
+    <p class="section__intro">
+      Three steps get you from a fresh download to a working IRF chart.
+    </p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step__badge">1</div>
+        <div class="step__body">
+          <h3>Set the Dynare and toolkit path</h3>
+          <p>
+            From the toolbox root directory, run the path script that
+            matches your Dynare installation. Edit the script once to
+            point to your local Dynare directory; after that it can be
+            called from any subfolder.
+          </p>
+          <pre><code><span class="comment">% For Dynare 6.5:</span>
+<span class="fn">setpathdynare6_5</span>
+
+<span class="comment">% For Dynare 7.0:</span>
+<span class="fn">setpathdynare7</span></code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__badge">2</div>
+        <div class="step__body">
+          <h3>Navigate to a model directory</h3>
+          <p>
+            Each example lives in its own subfolder. Change into the
+            folder for the example you want to run.
+          </p>
+          <pre><code>cd <span class="string">'path/to/occbin/model_irrcap'</span>   <span class="comment">% irreversible investment example</span>
+<span class="comment">% or</span>
+cd <span class="string">'path/to/occbin/model_newkeynesian'</span>  <span class="comment">% ZLB example</span></code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__badge">3</div>
+        <div class="step__body">
+          <h3>Run the entry-point script</h3>
+          <p>
+            Each model directory ships a <code>runsim_*.m</code> script
+            that sets up the shock sequence, calls the solver, unpacks
+            results, and plots IRFs.
+          </p>
+          <pre><code><span class="fn">runsim_irrcap</span>          <span class="comment">% irreversible investment</span>
+<span class="fn">runsim_newkeynesian</span>    <span class="comment">% New Keynesian ZLB</span>
+<span class="fn">runsim_borrcon</span>         <span class="comment">% borrowing constraint</span>
+<span class="fn">runsim_dnk</span>             <span class="comment">% DNK ZLB + government spending</span>
+<span class="fn">runsim_cgg</span>             <span class="comment">% CGG inertial Taylor rule + ZLB</span>
+<span class="fn">runsim_smetswouters</span>    <span class="comment">% Smets-Wouters 2007 + ZLB</span></code></pre>
+          <div class="callout">
+            <strong>Automated testing:</strong> Run <code>run_all_tests.m</code>
+            from the root to execute all nine examples and see PASS/FAIL for
+            each — useful after modifying toolkit files.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /steps -->
+
+    <h3 style="font-size:1rem; margin-top:48px; margin-bottom:12px;">Adapting the toolkit to a new model</h3>
+    <p style="font-size:.9rem; color:var(--body-text); margin-bottom:16px;">
+      To apply OccBin to your own model, you need two Dynare <code>.mod</code>
+      files and a <code>runsim_*.m</code> script. Follow these conventions:
+    </p>
+    <ul style="margin: 0 0 0 20px; font-size:.9rem; color:var(--body-text); line-height:2;">
+      <li>Declare all endogenous variables, exogenous variables, and parameters
+          in <strong>exactly the same order</strong> in both <code>.mod</code> files.</li>
+      <li>The reference <code>.mod</code> file describes the model
+          <em>away from</em> the constraint (e.g., <code>lambdak = 0</code>).</li>
+      <li>The alternative <code>.mod</code> file replaces the relevant equation
+          with the binding-regime version (e.g., <code>i = log(PHII*ISS)</code>).</li>
+      <li>Parameter values are specified only for the reference model; values in
+          the alternative model are ignored.</li>
+      <li>Avoid variable names with a trailing underscore — these are reserved
+          for the solution routines.</li>
+      <li>The <code>.mod</code> files may accommodate at most <strong>one lag and
+          one lead</strong> of endogenous variables. Switching conditions may only
+          involve contemporaneous variables.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── Key Functions ────────────────────────────────────────── -->
+<section class="section section--shaded" id="functions">
+  <div class="container">
+    <p class="section__label">API reference</p>
+    <h2 class="section__heading">Key toolbox functions</h2>
+
+    <!-- solve_one_constraint -->
+    <h3 style="font-size:1rem; margin-bottom:8px; margin-top: 0;">
+      <code>solve_one_constraint</code> — one occasionally binding constraint
+    </h3>
+    <pre style="margin-bottom:24px;"><code>[zdatalinear_, zdatapiecewise_, zdatass_, oobase_, Mbase_,
+ Mstar_, oostar_, optionsbase_, optionsstar_, check,
+ newviolvecbool_, relaxconstraint_] =
+<span class="fn">solve_one_constraint</span>(modnam, modnamstar,
+  constraint, constraint_relax,
+  shockssequence, irfshock, nperiods, maxiter, init);</code></pre>
+
+    <p style="font-size:.85rem; font-weight:700; color:var(--green-mid); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Inputs</p>
+    <table class="ref-table" style="margin-top:0; margin-bottom:32px;">
+      <thead>
+        <tr><th>Argument</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>modnam</td><td>string</td>
+          <td>Name of the <code>.mod</code> file for the <strong>reference regime</strong>
+              (constraint not binding). Omit the <code>.mod</code> extension.</td>
+        </tr>
+        <tr>
+          <td>modnamstar</td><td>string</td>
+          <td>Name of the <code>.mod</code> file for the <strong>alternative regime</strong>
+              (constraint binding). Omit the <code>.mod</code> extension.</td>
+        </tr>
+        <tr>
+          <td>constraint</td><td>string</td>
+          <td>Expression (in contemporaneous variables, deviations from steady state)
+              that evaluates to <em>true</em> when the solution should switch to
+              the alternative regime. Example: <code>'i&lt;log(PHII)'</code>.</td>
+        </tr>
+        <tr>
+          <td>constraint_relax</td><td>string</td>
+          <td>Expression that evaluates to <em>true</em> when the solution returns
+              to the reference regime. Example: <code>'lambdak&lt;0'</code>.</td>
+        </tr>
+        <tr>
+          <td>shockssequence</td><td>T&nbsp;&times;&nbsp;nshocks matrix</td>
+          <td>Sequence of unforeseen shocks. Each row is one period;
+              each column corresponds to one <code>varexo</code>.</td>
+        </tr>
+        <tr>
+          <td>irfshock</td><td>string or char array</td>
+          <td>Label(s) of the innovation(s) for IRFs — must match a
+              <code>varexo</code> name in the <code>.mod</code> file.</td>
+        </tr>
+        <tr>
+          <td>nperiods</td><td>integer</td>
+          <td>Simulation horizon. Must be long enough for the model to return
+              to the reference regime by the end of the window.</td>
+        </tr>
+        <tr>
+          <td>maxiter</td><td>integer (default 20)</td>
+          <td>Maximum number of fixed-point iterations. Increase if
+              <code>check = -1</code>.</td>
+        </tr>
+        <tr>
+          <td>init</td><td>vector (optional)</td>
+          <td>Initial state vector in deviation from steady state. Default
+              is steady state. Ordering follows the <code>.mod</code>
+              definition order.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:.85rem; font-weight:700; color:var(--green-mid); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Outputs</p>
+    <table class="ref-table" style="margin-top:0; margin-bottom:48px;">
+      <thead>
+        <tr><th>Output</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>zdatalinear_</td>
+          <td>nperiods&nbsp;&times;&nbsp;nvars array. Paths for all endogenous variables
+              <strong>ignoring</strong> the constraint (pure linear solution),
+              in deviation from steady state.</td>
+        </tr>
+        <tr>
+          <td>zdatapiecewise_</td>
+          <td>nperiods&nbsp;&times;&nbsp;nvars array. Paths satisfying the constraint
+              (OccBin piecewise-linear solution), in deviation from steady state.</td>
+        </tr>
+        <tr>
+          <td>zdatass_</td>
+          <td>Vector of steady-state values, following <code>.mod</code>
+              definition order.</td>
+        </tr>
+        <tr>
+          <td>oobase_, Mbase_</td>
+          <td>Dynare output structures for the reference model.</td>
+        </tr>
+        <tr>
+          <td>Mstar_, oostar_, optionsbase_, optionsstar_</td>
+          <td>Dynare structures for the alternative regime model.</td>
+        </tr>
+        <tr>
+          <td>check</td>
+          <td><code>0</code> if the algorithm converged;
+              <code>-1</code> if it did not (increase <code>maxiter</code>
+              or <code>nperiods</code>).</td>
+        </tr>
+        <tr>
+          <td>newviolvecbool_, relaxconstraint_</td>
+          <td>Boolean vectors indicating, period by period, when the
+              constraint binds and when the relax condition holds.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- solve_two_constraints_add_violvecbool -->
+    <h3 style="font-size:1rem; margin-bottom:8px;">
+      <code>solve_two_constraints_add_violvecbool</code> — two occasionally binding constraints
+    </h3>
+    <pre style="margin-bottom:24px;"><code>[zdatalinear_, zdatapiecewise_, zdatass_, oo00_, M00_,
+ violvecbool_last_shock, M10_, M01_, M11_,
+ options00_, ..., check] =
+<span class="fn">solve_two_constraints_add_violvecbool</span>(
+  modnam_00, modnam_10, modnam_01, modnam_11,
+  constraint1, constraint2,
+  constraint_relax1, constraint_relax2,
+  shockssequence, irfshock, nperiods,
+  curb_retrench, maxiter, init);</code></pre>
+
+    <p style="font-size:.85rem; font-weight:700; color:var(--green-mid); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Model files (four regimes)</p>
+    <table class="ref-table" style="margin-top:0; margin-bottom:24px;">
+      <thead>
+        <tr><th>Argument</th><th>Regime</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>modnam_00</td><td>Neither constraint binds (reference regime)</td></tr>
+        <tr><td>modnam_10</td><td>Only constraint 1 binds</td></tr>
+        <tr><td>modnam_01</td><td>Only constraint 2 binds</td></tr>
+        <tr><td>modnam_11</td><td>Both constraints bind simultaneously</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:.9rem; color:var(--body-text); margin-bottom:24px;">
+      All other inputs mirror <code>solve_one_constraint</code>, with the addition of
+      <code>curb_retrench</code>: a scalar (0 or 1, default 0). When set to 1, the
+      regime-update step slows to a Gauss-Jacobi scheme — useful when the default
+      full update does not converge.
+    </p>
+
+    <!-- Additional notes -->
+    <h3 style="font-size:1rem; margin-bottom:12px; margin-top:8px;">Important notes</h3>
+    <div class="callout" style="margin-bottom:12px;">
+      <strong>Writing the constraint string.</strong>
+      Variables in <code>constraint</code> and <code>constraint_relax</code> refer to
+      deviations from steady state, not levels. For example, if the model constraint is
+      <em>i<sub>t</sub> &ge; log(&phi; &middot; I<sub>ss</sub>)</em>, the linearized
+      form simplifies to <em>ĩ<sub>t</sub> &lt; log(&phi;)</em>, so the string is
+      <code>'i&lt;log(PHII)'</code>. Parameters and numerical constants are evaluated
+      in the MATLAB workspace.
+    </div>
+    <div class="callout" style="margin-bottom:12px;">
+      <strong>Contemporaneous variables only.</strong>
+      Both <code>constraint</code> and <code>constraint_relax</code> may only involve
+      contemporaneous endogenous variables. Lagged or leaded variables are not permitted
+      in these expressions; use auxiliary variable definitions in the <code>.mod</code>
+      file to work around this if needed.
+    </div>
+    <div class="callout">
+      <strong>Steady state and alternative regimes.</strong>
+      You do not need to specify the steady state of any alternative model. All regimes
+      are approximated around the steady state of the reference model. Parameter values
+      set in the alternative model's <code>.mod</code> file are ignored at runtime —
+      only the reference model's parameter values are used.
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Examples overview ────────────────────────────────────── -->
+<section class="section" id="examples">
+  <div class="container">
+    <p class="section__label">Included models</p>
+    <h2 class="section__heading">Nine worked examples</h2>
+    <p class="section__intro">
+      Three examples replicate the models in the paper; six additional examples
+      cover richer constraint structures, alternative solvers, and larger-scale models.
+    </p>
+
+    <p style="font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green-mid); margin-bottom:10px;">Paper examples</p>
+    <div class="folder-grid" style="margin-bottom:28px;">
+      <div class="folder-item">
+        <div class="folder-item__name">model_irrcap/</div>
+        <p>RBC model with <strong>irreversible investment</strong>: investment cannot
+           fall below a fraction <code>PHII</code> of its steady-state level.
+           Entry point: <code>runsim_irrcap.m</code>.
+           <em>See the full walkthrough below.</em></p>
+      </div>
+      <div class="folder-item">
+        <div class="folder-item__name">model_newkeynesian/</div>
+        <p>Fuhrer-Violante New Keynesian model with a
+           <strong>zero lower bound</strong> on the nominal interest rate.
+           The notional rate <code>rnot</code> switches regime when it
+           goes negative. Entry point: <code>runsim_newkeynesian.m</code>.</p>
+      </div>
+      <div class="folder-item">
+        <div class="folder-item__name">model_borrcon/</div>
+        <p>Small open-economy model with an occasionally binding
+           <strong>borrowing constraint</strong>: <em>B<sub>t</sub> = mY<sub>t</sub></em>.
+           Demonstrates constraints expressed in terms of a multiplier.
+           Entry point: <code>runsim_borrcon.m</code>.</p>
+      </div>
+    </div>
+
+    <p style="font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green-mid); margin-bottom:10px;">Additional examples</p>
+    <div class="folder-grid">
+      <div class="folder-item">
+        <div class="folder-item__name">model_irrcap_twoconstraints/</div>
+        <p>RBC model with <strong>two simultaneous constraints</strong>:
+           irreversible investment (IRR) and no-negative-investment (INEG).
+           Uses four <code>.mod</code> files — one per regime combination.
+           Entry points: <code>runsim_irrcap_two_constraints.m</code> and
+           <code>runsim_irrcap_two_constraints_computepolicy.m</code>
+           (derives nonlinear policy functions).</p>
+      </div>
+      <div class="folder-item">
+        <div class="folder-item__name">model_irrcap_dynoccbin/</div>
+        <p>The irreversible-investment RBC model reimplemented with
+           <strong>Dynare&nbsp;7's built-in OccBin solver</strong>
+           (<code>occbin_constraints</code>, <code>occbin_setup</code>,
+           <code>occbin_solver</code>). A single <code>dynrbc_occbin.mod</code>
+           replaces the two-file approach. Outputs match <code>model_irrcap</code>
+           to machine precision. Requires Dynare&nbsp;7.0.
+           Entry point: <code>runsim_irrcap_dynoccbin.m</code>.</p>
+      </div>
+      <div class="folder-item">
+        <div class="folder-item__name">model_cgg/</div>
+        <p>Clarida-Gali-Gertler (1999) model with an inertial Taylor rule
+           subject to the <strong>zero lower bound</strong>.
+           The notional rate <code>rnot</code> triggers regime switching.
+           Entry point: <code>runsim_cgg.m</code>.</p>
+      </div>
+      <div class="folder-item">
+        <div class="folder-item__name">model_smetswouters/</div>
+        <p><strong>Smets-Wouters (AER, 2007)</strong> US model extended with
+           a zero lower bound. Parameters are set at their pre-estimation
+           initial values to skip the estimation step.
+           Entry point: <code>runsim_smetswouters.m</code>.</p>
+      </div>
+      <div class="folder-item">
+        <div class="folder-item__name">model_dnk/</div>
+        <p>Dynamic New Keynesian model with zero lower bound and
+           <strong>government spending</strong>. Shows how to use a single
+           external parameter file (<code>paramfile_dnk.m</code>) and how to
+           compute IRFs conditional on different baseline paths.
+           Entry point: <code>runsim_dnk.m</code>.</p>
+      </div>
+      <div class="folder-item">
+        <div class="folder-item__name">run_all_tests.m</div>
+        <p>Automated test runner that executes all nine <code>runsim_*.m</code>
+           scripts and reports PASS/FAIL for each. All nine pass on both
+           Dynare 6.5 and 7.0. Run after <code>setpathdynare6_5</code>
+           or <code>setpathdynare7</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Walkthrough: irrcap ───────────────────────────────────── -->
+<section class="section section--shaded" id="walkthrough">
+  <div class="container">
+    <p class="section__label">Worked example</p>
+    <h2 class="section__heading">Irreversible Investment — <code>model_irrcap</code></h2>
+    <p class="section__intro">
+      This example, the first in the paper, applies OccBin to an RBC model
+      in which investment cannot fall below a fixed fraction of its steady-state
+      level. It illustrates the complete workflow: two <code>.mod</code> files,
+      a constraint string, a shock sequence, and the resulting IRF chart.
+    </p>
+
+    <!-- Figure -->
+    <div style="margin: 0 auto 40px; max-width: 720px;">
+      <div class="figure-box">
+        <img src="figure_irrcap.png"
+             alt="OccBin IRF chart: piecewise-linear vs. linear responses in the irreversible-investment RBC model"
+             style="width:100%; object-fit:contain;"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none; height:240px; background:var(--cream-dark);
+                    align-items:center; justify-content:center;
+                    color:var(--muted); font-size:.85rem; padding:20px;
+                    text-align:center;">
+          Figure: Piecewise-linear vs. linear IRFs<br>
+          <em>Responses to a positive then negative TFP shock sequence</em><br><br>
+          Consumption, capital, investment, TFP, multiplier — 100 periods.
+        </div>
+        <p class="figure-box__caption">
+          Impulse responses to a positive TFP shock at period&nbsp;10 and a
+          negative shock at period&nbsp;30. Blue: piecewise-linear (OccBin).
+          Red: linear (ignoring constraint). When investment is forced to its
+          floor, the piecewise solution diverges sharply from the linear one.
+        </p>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step__badge">1</div>
+        <div class="step__body">
+          <h3>The model and its constraint</h3>
+          <p>
+            The model is a standard RBC model with a capital adjustment cost
+            (<code>PSI</code>) and a Lagrange multiplier <code>lambdak</code>
+            on the investment floor. In the <strong>reference regime</strong>
+            (constraint not binding), the multiplier is zero: <code>lambdak = 0</code>.
+            In the <strong>alternative regime</strong> (constraint binding),
+            investment is pegged to its lower bound:
+            <code>i = log(PHII &middot; ISS)</code>.
+          </p>
+          <p>
+            The occasionally binding constraint is
+            <em>I<sub>t</sub> &ge; &phi; &middot; I<sub>ss</sub></em>,
+            or in log-deviation form: <em>ĩ<sub>t</sub> &ge; log(&phi;)</em>.
+            The constraint is violated — and regime switches — when the
+            linear solution produces investment below this floor.
+          </p>
+          <p>Variables in both <code>.mod</code> files:</p>
+          <table class="ref-table" style="margin-top:8px; margin-bottom:0;">
+            <thead><tr><th>Variable</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>a</td><td>Total factor productivity (log)</td></tr>
+              <tr><td>c</td><td>Consumption (log)</td></tr>
+              <tr><td>i</td><td>Investment (log)</td></tr>
+              <tr><td>k</td><td>Capital (log, end of period)</td></tr>
+              <tr><td>kprev</td><td>Lagged capital, defined as <code>k(-1)</code></td></tr>
+              <tr><td>lambdak</td><td>Lagrange multiplier on the investment floor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__badge">2</div>
+        <div class="step__body">
+          <h3>The two <code>.mod</code> files</h3>
+          <p>
+            The reference file <code>dynrbc.mod</code> sets
+            <code>lambdak = 0</code> (equation 4 below). The alternative
+            file <code>dynrbcirr_i.mod</code> is an exact replica except
+            that equation 4 is replaced by
+            <code>i = log(PHII&nbsp;&middot;&nbsp;ziss)</code>, enforcing
+            the investment floor. All other equations and the parameter list
+            are identical.
+          </p>
+          <pre><code><span class="comment">// dynrbc.mod — reference regime (constraint not binding)</span>
+<span class="keyword">var</span> a, c, i, k, kprev, lambdak;
+<span class="keyword">varexo</span> erra;
+<span class="keyword">parameters</span> ALPHA, DELTAK, BETA, GAMMAC, RHOA, PHII, PHIK, PSI, PSINEG, ISS, KSS;
+
+<span class="keyword">model</span>;
+<span class="comment">// 1. Euler equation (capital)</span>
+-exp(c)^(-GAMMAC)*(1+2*PSI*(exp(k)/exp(k(-1))-1)/exp(k(-1)))
++ BETA*exp(c(1))^(-GAMMAC)*((1-DELTAK)
+  -2*PSI*(exp(k(1))/exp(k)-1)*(-exp(k(1))/exp(k)^2)
+  +ALPHA*exp(a(1))*exp(k)^(ALPHA-1))
+  = -lambdak + BETA*(1-DELTAK+PHIK)*lambdak(1);
+
+<span class="comment">// 2. Resource constraint</span>
+exp(c)+exp(k)-(1-DELTAK)*exp(k(-1))+PSI*(exp(k)/exp(k(-1))-1)^2
+  = exp(a)*exp(k(-1))^ALPHA;
+
+<span class="comment">// 3. Investment definition</span>
+exp(i) = exp(k)-(1-DELTAK)*exp(k(-1));
+
+<span class="comment">// 4. Reference regime: multiplier is zero</span>
+lambdak = 0;
+
+<span class="comment">// 5. TFP process</span>
+a = RHOA*a(-1) + erra;
+
+kprev = k(-1);
+<span class="keyword">end</span>;</code></pre>
+          <pre style="margin-top:14px;"><code><span class="comment">// dynrbcirr_i.mod — alternative regime (investment at floor)</span>
+<span class="comment">// Identical to dynrbc.mod except equation 4:</span>
+
+<span class="comment">// 4. Alternative regime: investment is pinned to its lower bound</span>
+i = log(PHII*ziss);</code></pre>
+          <div class="callout" style="margin-top:14px;">
+            <strong>Key rule:</strong> every <code>var</code>, <code>varexo</code>,
+            and <code>parameters</code> declaration must appear in the same order
+            in both files. Only the binding-regime equation changes.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__badge">3</div>
+        <div class="step__body">
+          <h3>Parameter values</h3>
+          <p>
+            Parameter values are set in <code>paramfile_dynrbc.m</code>,
+            loaded by the Dynare steady-state file at parse time.
+          </p>
+          <pre><code>BETA   = 0.96;    <span class="comment">% discount factor</span>
+ALPHA  = 0.33;    <span class="comment">% capital share</span>
+DELTAK = 0.10;    <span class="comment">% depreciation rate</span>
+GAMMAC = 2;       <span class="comment">% inverse elasticity of substitution</span>
+RHOA   = 0.9;     <span class="comment">% TFP persistence</span>
+PHII   = 0.975;   <span class="comment">% investment floor as fraction of I_ss</span>
+PSI    = 0;       <span class="comment">% capital adjustment cost (zero here)</span></code></pre>
+          <p style="margin-top:10px;">
+            The toolkit computes steady-state capital and investment from
+            these primitives:
+            <em>K<sub>ss</sub> = ((1/&beta; &minus; 1 + &delta;) / &alpha;)<sup>1/(&alpha;&minus;1)</sup></em>,
+            &nbsp;<em>I<sub>ss</sub> = &delta; K<sub>ss</sub></em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__badge">4</div>
+        <div class="step__body">
+          <h3>Setting up and calling the solver</h3>
+          <p>
+            The script <code>runsim_irrcap.m</code> specifies the shock
+            sequence and calls <code>solve_one_constraint</code>. Here,
+            a positive 2% TFP shock hits at period 10 and a symmetric
+            negative shock at period 30, over a 100-period horizon.
+          </p>
+          <pre><code><span class="keyword">clear</span>
+<span class="keyword">global</span> M_ oo_
+
+modnam     = <span class="string">'dynrbc'</span>;        <span class="comment">% reference regime .mod file</span>
+modnamstar = <span class="string">'dynrbcirr_i'</span>;   <span class="comment">% alternative regime .mod file</span>
+
+<span class="comment">% Constraint string (in deviation from steady state)</span>
+constraint       = <span class="string">'i&lt;log(PHII)'</span>;   <span class="comment">% switch to alt. regime when i hits floor</span>
+constraint_relax = <span class="string">'lambdak&lt;0'</span>;     <span class="comment">% return to ref. regime when multiplier goes negative</span>
+
+irfshock = <span class="fn">char</span>(<span class="string">'erra'</span>);       <span class="comment">% TFP innovation</span>
+
+shockssequence = <span class="fn">zeros</span>(60,1);
+shockssequence(10) =  0.02;      <span class="comment">% positive shock at period 10</span>
+shockssequence(30) = -0.02;      <span class="comment">% negative shock at period 30</span>
+
+nperiods = 100;
+maxiter  = 10;
+
+[zdatalinear, zdatapiecewise, zdatass, oobase_, Mbase_] = ...
+  <span class="fn">solve_one_constraint</span>(modnam, modnamstar, ...
+    constraint, constraint_relax, ...
+    shockssequence, irfshock, nperiods, maxiter);</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__badge">5</div>
+        <div class="step__body">
+          <h3>Unpacking and plotting results</h3>
+          <p>
+            After the solver returns, the script unpacks the output arrays
+            into named workspace variables using a loop over the endogenous
+            variable list, then calls <code>makechart</code> to plot
+            piecewise-linear and linear paths side by side.
+          </p>
+          <pre><code><span class="comment">% Unpack all endogenous variables from the output matrices</span>
+<span class="keyword">for</span> i = 1:Mbase_.endo_nbr
+  <span class="fn">eval</span>([Mbase_.endo_names{i}, <span class="string">'_l = zdatalinear(:,i);'</span>]);
+  <span class="fn">eval</span>([Mbase_.endo_names{i}, <span class="string">'_p = zdatapiecewise(:,i);'</span>]);
+  <span class="fn">eval</span>([Mbase_.endo_names{i}, <span class="string">'_ss = zdatass(i);'</span>]);
+<span class="keyword">end</span>
+
+<span class="comment">% Build chart inputs</span>
+titlelist  = <span class="fn">char</span>(<span class="string">'c (consumption)'</span>,<span class="string">'k (capital)'</span>,<span class="string">'i (investment)'</span>, ...
+                   <span class="string">'a (tfp)'</span>,<span class="string">'lambdak (multiplier)'</span>);
+ylabels    = <span class="fn">char</span>(<span class="string">'Percent'</span>,<span class="string">'Percent'</span>,<span class="string">'Percent'</span>,<span class="string">'Percent'</span>,<span class="string">'Level'</span>);
+legendlist = <span class="fn">cellstr</span>(<span class="fn">char</span>(<span class="string">'Piecewise Linear'</span>,<span class="string">'Linear'</span>));
+
+line1 = 100*[c_p, k_p, i_p, a_p, (lambdak_p + lambdak_ss)/100];
+line2 = 100*[c_l, k_l, i_l, a_l, (lambdak_l + lambdak_ss)/100];
+
+<span class="fn">makechart</span>(titlelist, legendlist, <span class="string">''</span>, ylabels, line1, line2)</code></pre>
+          <div class="callout" style="margin-top:14px;">
+            <strong>What to look for:</strong> When the negative shock at period&nbsp;30
+            drives investment to its floor, the piecewise-linear path for
+            consumption and capital diverges from the unconstrained linear path.
+            The multiplier <code>lambdak</code> turns positive during the
+            binding episodes, signalling that the constraint is active.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /steps -->
+  </div>
+</section>
+
+<!-- ── Download ─────────────────────────────────────────────── -->
+<section class="download-band" id="download">
+  <h2>Download the toolbox</h2>
+  <p>
+    All source code, model examples, and pre-generated output files
+    are packaged in a single zip archive.
+  </p>
+  <a href="occbin_06162026.zip" class="btn btn--primary" download>
+    &#8659;&nbsp; occbin_06162026.zip
+  </a>
+  <p style="margin-top:24px; font-size:.8rem; color:rgba(255,255,255,.4);">
+    Contains: <code>toolkit_files/</code> &nbsp;·&nbsp; nine model examples &nbsp;·&nbsp; Dynare 6.5 &amp; 7.0 compatible
+  </p>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <p style="margin-bottom:6px;">
+      <strong style="color:rgba(255,255,255,.6);">OccBin: A Toolkit to Solve Models with Occasionally Binding Constraints Easily</strong>
+      &nbsp;·&nbsp;
+      Luca Guerrieri &amp; Matteo Iacoviello
+      &nbsp;·&nbsp;
+      <em>Journal of Monetary Economics</em> 70 (2015) 22–38
+      &nbsp;·&nbsp;
+      <a href="https://doi.org/10.1016/j.jmoneco.2014.08.005" target="_blank">doi:10.1016/j.jmoneco.2014.08.005</a>
+    </p>
+    <p>&copy; 2014 Elsevier B.V.</p>
+  </div>
+</footer>
+
+</body>
+</html>

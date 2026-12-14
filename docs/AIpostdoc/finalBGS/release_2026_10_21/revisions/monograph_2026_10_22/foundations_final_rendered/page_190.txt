@@ -1,0 +1,52 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+175
+One numerical affine spell recursion.
+The preceding formula is easier to trust when its
+recursion is made numerical. Take one inherited state and one current control, so every state/control
+block in (11.26) is 1 × 1. For a binding date, use the illustrative transformed blocks
+P11 = 1,
+P12 = 0.25,
+P21 = −0.10,
+P22 = 1,
+M11 = 0.60,
+M21 = 0.20,
+h0,s = 0.10,
+h0,c = 0,
+¯r = −0.02.
+(11.33)
+These numbers are chosen only to expose the mechanics. Suppose that after one binding period the
+slack solution supplies the terminal control map ct+1 = 0.5st, with zero intercept. Substitution into
+the first transformed row gives the next-state map for a one-period spell:
+g(0, 1, st−1) = 0.60st−1 + 0.10(−0.02)
+1 + 0.25(0.5)
+= 0.533333st−1 −0.001778,
+(11.34)
+f(0, 1, st−1) =
+−0.10 + 1(0.5)
+g(0, 1, st−1) −0.20st−1 = 0.013333st−1 −0.000711.
+(11.35)
+Thus the inherited state determines today’s control through f and propagates to tomorrow through
+g. The lower-bound inequalities can then be checked on the resulting path rather than assumed. Let
+the notional margin be χt = 0.30st−1+0.10ct−¯r. At st−1 = −0.10, the recursion gives ct ≃−0.00204
+and χt ≃−0.0102 < 0, so the binding equation is consistent today. It gives st ≃−0.0551, and the
+terminal slack map gives ct+1 ≃−0.0276, so χt+1 ≃0.0007 ≥0. The candidate therefore passes
+the binding-date and first-exit checks in this toy system. Calling it a valid one-period spell would
+additionally require the margin to remain nonnegative at every later slack date; the illustrative blocks
+do not specify that continuation. The calculation still shows what QL preprocessing contributes:
+it turns a proposed duration into explicit affine maps, after which the economic binding/slack
+inequalities decide whether that duration is an equilibrium. It does not replace those inequalities.
+11.7
+Equilibrium Selection And Failure Cases
+how do no spell, one spell, multiple spells, matrix singularity, and a constraint index
+tied to the wrong economic rate differ?
+candidate spell
+inequalities fail
+one valid spell
+multiple or
+mapping failure
+Visual. these outcomes and failures require different diagnoses and conclusions.
+The spell search can find no equilibrium, one equilibrium, or multiple candidate spell pairs. In
+the applied ZLB setting Boehl reports an active selection convention: if several pairs satisfy the
+equilibrium conditions, the algorithm chooses the pair with the lowest transition time l. Economically,
+that means the earliest-starting lower-bound episode is selected among multiple consistent paths.
+This matters for BGS because a large estimated model can fail for several different reasons:

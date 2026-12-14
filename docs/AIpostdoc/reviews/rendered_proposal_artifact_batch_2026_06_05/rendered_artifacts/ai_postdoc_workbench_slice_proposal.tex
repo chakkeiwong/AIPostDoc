@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{ruleblue}{HTML}{2563EB}
+\definecolor{softblue}{HTML}{EFF6FF}
+\definecolor{softgreen}{HTML}{ECFDF5}
+\definecolor{softamber}{HTML}{FFFBEB}
+\definecolor{linegray}{HTML}{CBD5E1}
+
+\hypersetup{colorlinks=true, linkcolor=ruleblue, urlcolor=ruleblue}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.62em}
+\setlist[itemize]{leftmargin=1.5em, itemsep=0.2em, topsep=0.2em}
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{}{0em}{}
+
+\begin{document}
+
+{\Huge\bfseries AI-PostDoc Workbench}\\[0.25em]
+{\Large A one-week first-slice proposal}\\[0.5em]
+{\color{ruleblue}\rule{\linewidth}{1.2pt}}
+
+\begin{tcolorbox}[colback=softblue,colframe=ruleblue,boxrule=0.8pt,arc=2pt]
+\textbf{Decision requested.} Review one local prototype slice for one research repository. The slice receives an Objective Contract and a proposal opening, then returns \texttt{PASS} or \texttt{BLOCK}, names the missing field, and saves the next safe action when the opening fails.
+
+\textbf{This is not an acceptance ask.} It does not claim product acceptance, proposal acceptance, product capability, implementation readiness, production readiness, thesis progress, BGS correctness, Snapshot authorization, or monograph completion.
+\end{tcolorbox}
+
+\section{The Problem}
+
+The danger is not that an AI research agent refuses to work. The danger is that it works fluently on the wrong thing.
+
+It sees a weak proposal and rewrites it. It sees a checklist and satisfies it. It sees a review target and routes the review. Each local move can look responsible while the real decision quietly disappears. The human then has to remember what the artifact was supposed to prove.
+
+The Workbench is a local control loop for that moment. It asks a colder question than a document generator asks:
+
+\begin{quote}
+\textbf{Is this artifact allowed to advance, or must it repair the same failure first?}
+\end{quote}
+
+\section{The First Slice}
+
+The first slice is deliberately small. It is not a platform. It is a testable controller behavior:
+
+\begin{enumerate}[leftmargin=1.7em,itemsep=0.25em]
+\item Record the active objective, reader, decision, artifact, forbidden claims, and next safe step.
+\item Check a proposal opening against that contract.
+\item Return \texttt{PASS} or \texttt{BLOCK} with the missing field named plainly.
+\item Force same-artifact repair when the artifact fails.
+\item Save the next safe step so a later session resumes from the real decision point.
+\end{enumerate}
+
+\section{The Proof Fixture}
+
+\begin{tcolorbox}[colback=softamber,colframe=linegray,boxrule=0.5pt,arc=2pt,title=\textbf{Objective Contract}]
+\textbf{Reader:} skeptical PI, builder, or funder.\\
+\textbf{Decision:} whether to review a one-week local prototype.\\
+\textbf{Artifact:} a proposal opening.\\
+\textbf{Advance only if it names:} reader, decision, first proof, forbidden claims, and next safe step.
+\end{tcolorbox}
+
+\textbf{Weak opening.}
+
+\begin{quote}
+The Workbench keeps agents aligned with the real objective and resumes safely after interruptions.
+\end{quote}
+
+\textbf{Workbench verdict on weak opening:} \texttt{BLOCK}.
+
+\textbf{Missing field:} first proof. The sentence is plausible, but it gives the PI no visible test and no reason to review the prototype now.
+
+\textbf{Saved next step:} repair this opening, not write an implementation spec, approval estimate, appendix, or unrelated review.
+
+\textbf{Repaired opening.}
+
+\begin{quote}
+Test the Workbench on one weak proposal opening. It must return \texttt{BLOCK} for the missing first-proof field, save ``repair this opening'' as the next action, then return \texttt{PASS} only after the opening shows the exact weak fixture, repaired fixture, and interruption/resume result.
+\end{quote}
+
+\textbf{Workbench verdict on repaired opening:} \texttt{PASS\_FOR\_BOUNDED\_PROPOSAL\_SLICE}. The reader can now inspect the failed transition, the same-artifact repair, and the resume behavior.
+
+\section{Why This Is Worth Reviewing Now}
+
+Models are already good enough to produce convincing process residue: more pages, more review packets, more careful language, more confidence. That makes the human's supervisory job harder, not easier, unless the system can remember what counts as progress.
+
+This first slice would save a PI from one concrete failure: watching an agent do more work while the proposal opening still lacks the proof that should decide whether the next step is allowed.
+
+\section{What The Reviewer Should Decide}
+
+Approve only a bounded one-week local prototype review for this fixture:
+
+\begin{tcolorbox}[colback=softgreen,colframe=linegray,boxrule=0.5pt,arc=2pt]
+\texttt{Objective Contract + weak proposal opening}\\
+\(\rightarrow\) \texttt{BLOCK} with named missing field and saved same-artifact repair step\\
+\(\rightarrow\) repaired opening\\
+\(\rightarrow\) \texttt{PASS}\\
+\(\rightarrow\) interruption/resume restores the saved next step
+\end{tcolorbox}
+
+The reviewer should not ask whether AI-PostDoc is complete. The review question is narrower and better:
+
+\begin{quote}
+Would this slice prevent one real supervisory failure, and is the proof fixture clear enough to build and inspect?
+\end{quote}
+
+\end{document}

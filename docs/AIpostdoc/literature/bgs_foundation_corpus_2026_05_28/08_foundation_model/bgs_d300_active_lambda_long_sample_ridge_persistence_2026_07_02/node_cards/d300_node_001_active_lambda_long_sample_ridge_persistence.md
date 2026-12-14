@@ -1,0 +1,5 @@
+# D300 Node 001: Active-Lambda Long-Sample Ridge Persistence
+
+Verdict: `D300_ACTIVE_LAMBDA_LONG_SAMPLE_RIDGE_SHRINKS`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d300_active_lambda_long_sample_ridge_persistence_2026_07_02/run/d300_active_lambda_long_sample_ridge_persistence_result.json`.

@@ -1,0 +1,252 @@
+CHAPTER 19. PYDSGE ISSUES AND MATHEMATICAL CAUSES                                                    334
+
+19.6      Why Setting One Liquidity Coefficient To Zero Does Not
+          Remove Liquidity
+
+Which pydsge equations must change together when liquidity is active?
+
+                                 liquidity stock               shadow value
+
+
+
+
+                                   policy and                  bank capacity
+                                  measurement
+
+
+
+Visual. The code problem mirrors the coupled economic block.
+
+    The active liquidity block shows why the equations must be settled before runtime behavior is
+interpreted. The BGS prose says that liquidity injections have no effect when the liquidity coefficient
+is zero.
+    Setting λCBL to zero removes only one coefficient. Liquidity also has a continuation shadow
+value and a lagged effect on bank funding. The experiment “set one coefficient to zero” therefore
+differs from the economic experiment “remove every effect of liquidity” unless the other channels
+are changed consistently.
+    In the implemented bank block, however, the contemporaneous incentive term is not simply
+λCBL Lqt . The effective coefficient is
+
+                                             (λCBL + νCBL )Lqt .
+
+The current positive-liquidity anchor used in the reconstruction had
+
+                           λCBL = 0.149,           νCBL = 0.74106106027890639,
+
+so the contemporaneous coefficient was approximately
+
+                                          λCBL + νCBL ≃ 0.8901.
+
+There is also a lagged retained-earnings channel through the old-bank net-worth law. Therefore
+simply setting λCBL = 0 creates a code-surface sensitivity test, not the paper’s literal no-liquidity-
+effect experiment.
+    The reconstruction therefore separated three interpretations.
+
+   1. The first interpretation sets λCBL = 0, but keeps νCBL and keeps the lagged liquidity cashflow.
+      This is a useful code-surface zero sensitivity test, but it is not the paper’s literal no-liquidity-
+      effect experiment.
+
+   2. The second interpretation sets both λCBL = 0 and νCBL = 0, while keeping the lagged liquidity
+      cashflow. This is closer to the paper’s prose, but it still leaves a delayed liquidity channel in
+      old bank net worth.
+
+   3. The third interpretation removes both contemporaneous liquidity coefficients and the lagged
+      liquidity cashflow. This is the cleanest zero-effect reading, but it still needs a runnable and
+      comparable replay before it can become the basis for a strong empirical claim.
+CHAPTER 19. PYDSGE ISSUES AND MATHEMATICAL CAUSES                                                        335
+
+    The mathematical lesson is that “liquidity coefficient equals zero” is not the same statement as
+“liquidity has no effect” unless all liquidity channels in the bank equations have been named. The
+computational lesson is that active λCBL should remain an unresolved model-design and posterior-
+support boundary until a source-backed zero-effect candidate and a positive-liquidity candidate
+both pass comparable computational tests. Once those candidates are stated, the next question is
+whether the data locate their parameters or whether transforms, priors, and local curvature make
+many nearby liquidity and shock combinations observationally similar.
+
+
+19.7       Prior, Transform, And Covariance Issues
+
+How do sampler coordinates become economic parameters and probability density?
+
+                  economic                                                              posterior
+                                         measurement            likelihood
+                  transition
+
+
+Visual. Transforms, priors, derived quantities, and covariance must refer to the same parameter point.
+
+    The liquidity branch has produced candidate parameters whose empirical content must be
+assessed, not merely switched in code. Several attempts to do so returned “no usable mode” or
+“non-positive covariance.” Those phrases are symptoms. The mathematical object is the local
+posterior geometry:
+
+                               log p(θ | y) = log L(y | θ, M) + log p(θ) + constant.
+
+A sharp isolated peak locates a parameter vector; a long flat valley allows many combinations
+to explain the data almost equally well. A covariance routine asked to summarize the valley by
+one local ellipsoid can become unstable. Adding a small diagonal term may make the ellipsoid
+computable, but it does not turn the valley into an identified peak. The scientific question is which
+combinations the data distinguish, not only whether a matrix square root exists.
+     The covariance near the mode is a local curvature object. It can fail because the likelihood is
+ill-behaved, because the prior puts mass near a boundary, because a parameter transform distorts
+the local geometry, or because a derived parameter is not recomputed consistently when θ changes.
+     One important class of failures involved the covariance matrix used by Dynare near a candidate
+mode. The problematic directions were associated with government-spending persistence and
+liquidity. The reconstruction also identified a likely mismatch between pydsge’s dynamic parafunc
+semantics and a Dynare bridge that treated some derived quantities as fixed. That is not a minor
+software detail. A derived steady-state ratio can enter many linear coefficients. If it is recomputed in
+pydsge but not in Dynare, the two programs are no longer evaluating the same surface as parameters
+move.
+     That decomposition determines the order of a defensible rerun. Before asking a long sampler to
+explore the geometry, the candidate, data window, observable map, parameter transform, likelihood,
+and prior contribution must agree at one declared point. Otherwise the sampler would spend more
+time exploring a surface whose identity is still unsettled.
+
+
+19.8       A Reliable Order For Repeating The pydsge Analysis
+
+In what order should a student distinguish access, parsing, finite evaluation, model
+identity, and scientific result?
+CHAPTER 19. PYDSGE ISSUES AND MATHEMATICAL CAUSES                                                336
+
+
+                                                 observed failure
+
+
+
+
+               access or parsing                    numerical
+                                                                         economic model
+                                                    evaluation
+
+
+Visual. Diagnose the failing layer before changing economics.
+
+   A student repeating the pydsge analysis should therefore not begin with a long posterior run. A
+mode-point likelihood evaluation is cheap and can reveal a wrong data window, observable map,
+parameter ordering, or prior decomposition before thousands of sampler steps reproduce the same
+mistake at greater expense. The reliable order is:
+   1. Load the working-copy YAML, data, and mode files for the target candidate, leaving the
+      original source witness unchanged.
+   2. Confirm the observable list and data window.
+   3. Evaluate the likelihood and prior at the declared mode point.
+   4. Decompose the posterior objective into likelihood and prior components.
+   5. Only then ask whether the sampler, proposal covariance, or transformed parameter represen-
+      tation is meaningful.
+This order prevents the most common false conclusion: treating a sampler failure as evidence against
+a model equation, or treating a successful short chain as a posterior convergence claim. It also
+identifies which checks must be cheap enough to repeat while a mismatch is being localized. The
+recorded timings can answer that budgeting question, although their heterogeneous targets cannot
+rank the two software systems.
+
+
+19.9      Runtime Timing Evidence And Software Stack
+The diagnostic order has identified likelihood, prior, sampler, and OBC checks as different tasks.
+The existing runtime evidence times examples of those tasks and should therefore be read as
+diagnostic planning evidence, not as a formal speed benchmark. Some rows time Dynare lower-level
+likelihood replay, some time Dynare prior-density probes, some time pydsge MCMC, and some time
+pydsge/OBC counterfactual or mask diagnostics. The timings are still useful because they tell a
+future student what is cheap, what is expensive, and where a formal apples-to-apples benchmark
+would need to begin.
+    The timings answer a planning question: which diagnostic can be repeated while debugging
+and which requires a deliberate run budget? They do not answer a ranking question, because
+the commands time different operations and include different startup, compilation, filtering, and
+sampling work. The values are useful without supporting “pydsge is faster” or “Dynare is faster.”
+    The installed pydsge stack used in this reconstruction is a Python numerical stack, not a PyTorch
+or TensorFlow stack. Source and package metadata inspection show imports and dependencies on
+NumPy, SciPy, Numba, emcee, pathos, grgrlib, pandas, SymPy, h5py, and related Python packages.
+No Torch, TensorFlow, or JAX imports were found in the inspected pydsge source. In practical
+terms, pydsge uses Python with compiled numerical kernels and the emcee ensemble sampler; it is
+not a deep-learning framework.
+    The observed timing evidence is:
+CHAPTER 19. PYDSGE ISSUES AND MATHEMATICAL CAUSES                                                  337
+
+   1. The clean Dynare selected-point likelihood replay has twelve timed rows. The median runtime
+      is about 0.8355 seconds per selected point, with a range from 0.785 to 1.218 seconds and mean
+      about 0.8838 seconds.
+
+   2. The Dynare prior-density probe has two timed rows, 0.131 and 0.149 seconds, with median
+      0.140 seconds.
+
+   3. The pydsge/OBC official-mask quantity-regeneration rows have twenty timed rows. The
+      median row is about 0.1769 seconds, with a range from 0.1581 to 0.8725 seconds and mean
+      about 0.2176 seconds.
+
+   4. The D257 pydsge posterior smoke used 96 walkers, 96 steps, and two processes. Its recorded
+      elapsed time was about 720.78 seconds.
+
+   5. The D258 restricted-D246 posterior diagnostic used two independent seeds, 96 walkers, 384
+      steps per seed, and two processes. The total elapsed time was about 4319.09 seconds. The
+      two replicate elapsed times were about 2213.90 and 2078.79 seconds, with acceptance fractions
+      about 0.2036 and 0.2021.
+
+   6. The D261 official-mask timing-shift OBC probe took about 41.50 seconds for the bounded
+      mask-shift diagnostic.
+
+   7. The D225 generated-data posterior ladder took about 1083.61 seconds.
+
+   8. The D140 author-output counterfactual replay took about 409.69 seconds.
+
+   These numbers should not be collapsed into a claim that pydsge is faster or slower than Dynare.
+The correct conclusion is narrower: the repository already contains useful runtime timing evidence,
+but a formal pydsge–Dynare benchmark would need repeated measurements of the same operation,
+with startup, preprocessor, cache/JIT warmup, data loading, likelihood evaluation, and MCMC
+sampling separated. Runtime evidence has now done its limited job: it tells us which same-surface
+checks are feasible to repeat, but it cannot establish that the pydsge surface is correct. That stronger
+implementation check requires a second language to express the same equations, observables, data,
+transforms, covariance, and lower-bound object independently.
+            Part VI
+
+From Equations to Computational
+           Evidence
+
+
+
+
+              338
+                                                                                                      339
+
+      Test The Declared Candidates, Then Return To The Purchase
+
+    The two issue chapters have named where the public record can change the economic object.
+The reader-facing route now tests those declared candidates in one sequence: define the computed
+object, separate implementation and replay questions, test identification and regime validity, and
+return each result to the opening QE puzzle. The detailed coefficient-level evidence is preserved in
+the Technical Verification Record after the conclusion, so it can be audited without making the
+main argument teach the same evidence twice.
+    The order is a chain of questions. What is being calculated? Do two programs evaluate that
+same object? What do the posterior and public outputs reveal? Do the lower-bound inequalities
+accept the path? Each answer changes the live interpretation before the next test begins, so the
+final signs can be read as a qualified result rather than a detached list of diagnostics.
+
+
+Make Every Computation Answer a Scientific Question
+
+Which of these four objects answers the question at hand, and which answers a different
+question?
+
+                   input object                               diagnostic            bounded
+                                        calculation
+                                                                                   conclusion
+
+
+
+Visual. Each calculation has a named input object and a bounded scientific conclusion.
+
+    The reconstruction chapters left us with a finite family of BGS interpretations. Computation
+can now discriminate among some possibilities, but only if each run has a named object. A parser
+can tell us whether a file can be read. A likelihood comparison can tell us whether two programs
+score the same declared state-space model. A posterior chain can reveal weakly identified directions.
+A replay can tell us whether released output contains the published numbers. A regime test can tell
+us whether the lower-bound dates are self-consistent. None of these verbs entails the others.
+    This Part therefore follows scientific questions rather than software chronology. Chapter 20 first
+defines the computed economic object and asks whether two independent implementations agree on
+that declared object. Chapter 21 then follows the posterior, public-output, exact lower-bound, and
+published-object evidence, locating each failure on the same causal chain. Chapter 22 returns that
+completed diagnosis to the purchase and states the committee conclusion. The detailed technical
+record remains later in this same volume for source and numerical lookup. It is not a second route
+and does not create invisible chapters that the reader would have to reconstruct from the older
+technical chronology.
+A green progress bar is an observation about a machine. The scientific question begins one sentence
+later: what, exactly, did the machine calculate?
+

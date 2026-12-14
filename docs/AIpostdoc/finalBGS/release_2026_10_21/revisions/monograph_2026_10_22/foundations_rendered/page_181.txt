@@ -1,0 +1,97 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+166
+The scalar feedback inside the vector notation.
+Begin with one forward-looking equation:
+qt = aEtqt+1 + bqt−1 −σrn
+t + ut,
+rn
+t = max{¯r, ϕqt}.
+The max selects the actual rate, but the selected rate feeds back into the same equation that
+determines qt. A vector model applies this dependency to many variables at once. Its matrices
+collect the already-derived equations for household demand, capital valuation, bank net worth,
+pricing, and policy. This scalar feedback gives the economic meaning of the abstract notation.
+The full system combines four elements: an ordinary linear model, a scalar expression for the
+notional constrained quantity, a maximum that substitutes the bound when necessary, and an
+impact vector identifying which equation uses the selected value. For one or more constraints,
+Et
+
+Azt+1 + Bzt + Czt−1 + Dϵt +
+nb
+X
+j=1
+hj max{ajzt+1 + bjzt + cjzt−1 + djϵt, ¯rj}
+
+= 0.
+(11.1)
+The variables zt are the model variables and ϵt are mean-zero innovations observed at date t. Their
+dimension is ne. Each constraint has a scalar expression, a lower bound ¯rj, and an impact vector hj
+identifying the equations in which the selected value enters.
+If zt ∈Rnz and there are nb constraints, then hj is an nz × 1 selector and aj, bj, cj are row
+vectors selecting the scalar constrained expression. Thus hj max{· · · } is a vector correction to the
+equilibrium equations, not a second state variable. For the BGS rate floor, the selected scalar is the
+notional rate and hj places the feasible rate in the household, bank, and measurement equations
+that use it. This dimension check also explains the Kronecker products in the slack representation:
+they expand a scalar constraint expression into the coordinates of the full equation vector.
+For the BGS interest-rate constraint, the scalar inside the maximum is the notional policy rate,
+the bound is the admissible actual rate, and hj places the selected rate in the equations that use it.
+The matrices around the sum contain the household, firm, bank, and expectation equations already
+derived. Equation (11.1) therefore computes the notional scalar, compares it with the threshold,
+and inserts the selected rate into the larger linear system.
+Boehl folds shocks into an augmented variable vector, yt = (z′
+t, ϵ′
+t+1)′ ∈Rnz+ne. The current
+innovation is therefore in yt−1, while Etϵt+1 = 0 supplies ne additional rows. To make the change of
+dimensions explicit, define
+Aa =
+"
+A
+0
+0
+0
+#
+,
+Ba =
+"
+B
+0
+0
+Ine
+#
+,
+Ca =
+"
+C
+D
+0
+0
+#
+,
+ha
+j =
+"
+hj
+0
+#
+,
+aa
+j = (aj, 0),
+ba
+j = (bj, 0),
+ca
+j = (cj, dj).
+The top block reproduces the original equations and the bottom block imposes the conditional
+mean of next period’s innovation. In the next displays A, B, C, hj, aj, bj, cj denote these augmented
+blocks. The system becomes
+Et
+
+Ayt+1 + Byt + Cyt−1 +
+nb
+X
+j=1
+hj max{ajyt+1 + bjyt + cjyt−1, ¯rj}
+
+= 0.
+(11.2)
+For a path known to remain slack, replace every max term by its slack expression:
+Et[ bAyt+1 + bByt + bCyt−1] = 0,
+(11.3)

@@ -1,0 +1,815 @@
+--- v15/source/part_iv_candidate_and_evidence_archive.tex
++++ v73/source/part_iv_candidate_and_evidence_archive.tex
+@@ -23,10 +23,23 @@
+ 
+ \section{One Return Across Dated Contracts}
+ 
+-Recall that $M_t=\Lambda_t/\Lambda_{t-1}$ is the household multiplier
+-ratio and $\Omega_t=M_t[(1-\theta)+\theta(1+\mu_t)\nu_{n,t}]$
+-values bank continuation. The deposit return here is the predetermined real
+-funding return in that Euler condition.
++The household and the bank value the same future goods for different reasons.
++Let $\Lambda_t$ be the household's marginal value of goods at date $t$, so
++$M_t=\Lambda_t/\Lambda_{t-1}$ compares that value with yesterday's. The
++household discounts one period by $\beta$. A banker survives with probability
++$\theta$; $\mu_t$ is the multiplier on the incentive constraint, and
++$\nu_{n,t}$ is the coefficient on internal net worth in the bank value
++function. Chapter 14 combined exit and survival in
++\[
++\Omega_t=M_t[(1-\theta)+\theta(1+\mu_t)\nu_{n,t}].
++\]
++The exiting banker contributes the unit term, while a surviving banker values
++funds that can support another constrained portfolio. The one-period bank
++discount factor is $\beta\Omega_t$. Hats denote proportional deviations
++of the corresponding positive reference quantities; an unindexed symbol
++denotes its steady reference. The gross deposit return contracted at $t-1$
++is $R^d_{t-1}$, and $r^d_{t-1}$ is its proportional deviation. That return is
++predetermined in the household Euler condition used here.
+ 
+ Recall the dated household saving conditions,
+ \[
+@@ -39,9 +52,11 @@
+ $E_{t-1}\widehat M_t=-r^d_{t-1}$ and
+ $E_t\widehat M_{t+1}=-r^d_t$.
+ Realized $\widehat M_t$ also contains today's valuation innovation.
+-The paper's intermediary discount-factor row states that the bank's current
+-franchise-value discount factor contains a deposit-return term plus a
+-continuation-value term:
++To keep a conditional statement separate from a realized movement, write
++$\eta^M_t$ for the news in $\widehat M_t$ relative to its date-$t-1$
++expectation. Its conditional mean is zero. Applying the product rule to
++$\Omega_t$ gives the first row below; the second reproduces literal C.75
++for comparison. They are not two statements of the same equation:
+ \begin{align}
+ \Omega\widehat\Omega_t
+ &=-\Omega r^d_{t-1}+\Omega\eta^M_t
+@@ -65,8 +80,13 @@
+ system with this corrected source reconstruction.
+ 
+ Confusing the two conditional equations would insert yesterday's funding
+-return into a portfolio choice made today. The same dated SDF enters
+-the shadow-value system:
++return into a portfolio choice made today. Recall that $\nu_{k,t}$ and
++$\nu_{b,t}$ value an additional goods unit invested in capital claims and
++bonds at the deposit-funding margin. Their reference values are $\nu_k$ and
++$\nu_b$. The gross returns on these assets are $R^k$ and $R^b$ at the
++reference, with proportional deviations $r^k$ and $r^b$. Their expected
++excess payoffs, together with continuation value, determine today's shadow
++values. The same dated stochastic discount factor enters all three rows:
+ \begin{align}
+ \nu_k\widehat\nu_{k,t}
+ &=\beta\Omega E_t\left[
+@@ -128,15 +148,23 @@
+ &=1.
+ \label{eq:branch-l64-propagation}
+ \end{align}
+-Thus a change in the SDF term in \eqref{eq:branch-l64a}, whether a valid
+-model change or an invalid local substitution, changes the path of capital-asset value, bond value, and net-worth value
+-before it reaches bank demand. A reconstruction that edits only the
++These are partial coefficients: expected returns and the reference quantities
++are fixed while the expected discount factor varies. A coefficient can be
++zero when its corresponding reference excess return is zero. Thus a change
++in the SDF term in \eqref{eq:branch-l64a}, whether a valid model change or an
++invalid local substitution, can reach capital-asset value, bond value and
++net-worth value through the displayed relations. In equilibrium these values,
++returns and bank demand are determined together; the displayed derivatives
++do not solve their joint path. A reconstruction that edits only the
+ discount-factor row but leaves the affected shadow-value equations
+ undocumented has not completed the issue.
+ 
+ \subsection{Current Bond Service And Future Bond Value}
+ 
+-The paper defines the level return on the long bond as
++The long bond makes the dates concrete. A bond bought at $Q^b_{t-1}$ pays
++the fixed coupon $\xi$ at $t$ and leaves a continuation claim valued at
++$\kappa_bQ^b_t$, where $\kappa_b$ is the bond's continuation coefficient.
++The paper therefore defines the gross level return as
+ \begin{equation}
+ R^b_t=\frac{\xi+\kappa_b Q^b_t}{Q^b_{t-1}}.
+ \label{eq:branch-c79-level-return}
+@@ -236,8 +264,14 @@
+ stock, or substitutes a GDP-scaled observable directly into the bank FOC,
+ changes the units and the mathematical domain of the model.
+ 
+-Liquidity appears in the bank balance sheet, the incentive constraint, the
+-old-bank retained-earnings law, and the measured liquidity process:
++Recall the bank quantities before following that liquidity unit. Capital
++claims $K_{b,t}$ and bonds $B_{b,t}$ are valued at $Q_t$ and $Q^b_t$;
++$N_t$ is net worth and $D_t$ is deposits. The continuation value is $V_t$.
++The fractions $\lambda_{k,t}$ and $\lambda_b$ measure asset divertibility,
++while $\lambda_L$ measures liquidity's direct reduction of the diversion
++payoff. Liquidity appears in the bank balance sheet, incentive constraint,
++old-bank retained earnings and measured policy process. The first two
++conditions and the process are
+ \begin{align}
+ Q_tK_{b,t}+Q^b_tB_{b,t}
+ &=N_t+D_t+L^q_t,\\
+@@ -274,14 +308,18 @@
+ \end{equation}
+ where $1$ and $Y$ denote numerical conversion coefficients in the same
+ fixed units. This is a numerical unit-error diagnostic, not a subtraction of
+-a dimensionless number from a physical output quantity. The incentive-constraint
+-row then inherits the unit error as
++a dimensionless number from a physical output quantity. Let $\nu_L$ be the
++reference continuation-value coefficient of a liquidity unit. The unit enters
++the incentive margin through both $\nu_L$ and the direct relief $\lambda_L$,
++so that margin inherits the unit error as
+ \begin{equation}
+ \Delta\mathcal C^{L}_t
+ =(\nu_L+\lambda_L)\Delta L_t,
+ \label{eq:liq-incentive-unit-error}
+ \end{equation}
+-and the old-bank retained-earnings law inherits
++The reference deposit return is $R$, and $R^L$ is the gross repayment rate
++on liquidity. Their difference is the funding saving. With banker survival
++$\theta$ and gross trend growth $\gamma$, the old-bank retained-earnings law inherits
+ \begin{equation}
+ \Delta\mathcal N^{L}_t
+ =\frac{\theta}{\gamma}(R-R^L)\Delta L_{t-1}.
+@@ -290,8 +328,18 @@
+ The factors are not free-standing calibration decorations.  In source row
+ C.76, $(R^d_{t-1}-R^L_{t-1})L^q_{t-1}$ is a lagged funding-cost saving inside
+ the surviving-bank payoff.  The survival probability contributes $\theta$,
+-and detrending the lagged stock contributes $1/\gamma$:
+-$\gamma^{-t}L^q_{t-1}=\gamma^{-1}\widetilde L^q_{t-1}$.
++and detrending the lagged stock contributes $1/\gamma$. To see the latter
++without confusing a stationary level with a GDP share, temporarily denote
++the undetrended real stock by $L^{q,raw}_s$ and define
++$\ell^q_s=\gamma^{-s}L^{q,raw}_s$. Then
++\[
++\gamma^{-t}L^{q,raw}_{t-1}
++=\gamma^{-1}\bigl(\gamma^{-(t-1)}L^{q,raw}_{t-1}\bigr)
++=\gamma^{-1}\ell^q_{t-1}.
++\]
++Here $\ell^q$ is a stationary goods quantity, whereas $\widetilde L$ remains
++the dimensionless GDP share. The bank rows above already express their
++unadorned liquidity quantities in the common stationary units.
+ Thus a liquidity-unit mistake changes both current balance-sheet capacity and
+ next-period retained earnings.
+ 
+@@ -311,6 +359,7 @@
+ time conditions are necessary. A failed check can be an implementation error
+ as well as an intentionally changed mechanism.
+ 
++\Needspace{14\baselineskip}
+ \section{Returns And Entrants Meet In Bank Capacity}
+ 
+ The BGS bank balance sheet changes GK by adding liquidity:
+@@ -321,8 +370,11 @@
+ +\underbrace{L^q_t}_{\text{central-bank liquidity}}.
+ \label{eq:delta-liquidity-balance}
+ \end{equation}
+-The incentive constraint adds liquidity support to the no-diversion margin;
+-$\lambda_{cbl}$ is an alias for $\lambda_L$ here:
++Here $N_t$ is bank net worth and $D_t$ is deposits. The incentive constraint
++requires the bank's continuation value $V_t$ to cover what the banker could
++obtain by diverting assets. The fractions $\lambda_{k,t}$ and $\lambda_b$
++measure divertibility of capital claims and bonds. Liquidity reduces that
++diversion payoff; $\lambda_{cbl}$ is an alias for $\lambda_L$ here:
+ \begin{equation}
+ V_t-
+ \lambda_{k,t}Q_tK_{b,t}
+@@ -331,7 +383,31 @@
+ \geq 0.
+ \label{eq:delta-incentive}
+ \end{equation}
+-The capital-demand relation then becomes
++The missing link between this inequality and asset demand is the bank value
++function. Recall Chapter 14's linear expression, which assigns a marginal
++value to each source of funds and each deposit-financed asset:
++\[
++V_t=\nu_{k,t}Q_tK_{b,t}+\nu_{b,t}Q^b_tB_{b,t}
++    +\nu_{n,t}N_t+\nu_{L,t}L^q_t.
++\]
++The coefficient $\nu_{L,t}$ values liquidity through its funding saving and
++future continuation; $\lambda_L$ instead measures the direct relaxation of
++the incentive constraint. Assume, as in the source's local bank solution,
++that the constraint binds and holdings are interior. Substituting the value
++function into the equality gives
++\begin{align*}
++0={}&(\nu_{k,t}-\lambda_{k,t})Q_tK_{b,t}
++ +(\nu_{b,t}-\lambda_b)Q^b_tB_{b,t}\\
++ &+\nu_{n,t}N_t+(\nu_{L,t}+\lambda_L)L^q_t.
++\end{align*}
++Move the capital term to the other side:
++\[
++(\lambda_{k,t}-\nu_{k,t})Q_tK_{b,t}
++=(\nu_{b,t}-\lambda_b)Q^b_tB_{b,t}
++ +(\nu_{L,t}+\lambda_L)L^q_t+\nu_{n,t}N_t.
++\]
++Provided $\lambda_{k,t}>\nu_{k,t}$, division by this positive wedge gives
++the capital-demand relation
+ \begin{equation}
+ Q_tK_{b,t}
+ =a^B_tQ^b_tB_{b,t}+a^L_tL^q_t+a^N_tN_t,
+@@ -345,7 +421,12 @@
+ \end{align}
+ The displayed capacity form assumes $\lambda_{k,t}>\nu_{k,t}$ and
+ interior holdings, as in the bank FOCs. This display separates the three forces that determine
+-bank capital demand: bond holdings, liquidity, and net worth. A candidate BGS
++bank capital demand: bond holdings, liquidity, and net worth. At fixed
++coefficients, positive $\nu_{n,t}$ makes internal funds expand capacity;
++positive $\nu_{L,t}+\lambda_L$ makes liquidity do the same. If
++$\nu_{b,t}<\lambda_b$, bonds use scarce capacity, so more bonds leave less
++room for capital claims. These signs concern the stated local allocation,
++not a solved response of every asset price. A candidate BGS
+ model that does not preserve this decomposition is not a faithful
+ reconstruction of Appendix C.
+ 
+@@ -405,19 +486,40 @@
+ full equilibrium. The distinct date matters as much as the base: the transfer
+ at $t$ enters new-bank wealth at $t+1$ through the lagged holdings.
+ 
+-Then aggregate net worth must add this object to the surviving-bank component:
++Then aggregate net worth must add this object to the surviving-bank component.
++With $N_e$ and $N_n$ the reference wealth of surviving and entering banks,
++and $n_{e,t}$ and $n_{n,t}$ their proportional deviations, differentiation
++of $N_t=N_{e,t}+N_{n,t}$ gives
+ \begin{equation}
+ Nn_t=N_en_{e,t}+N_nn_{n,t}.
+ \label{eq:coherence-c77-aggregate-net-worth}
+ \end{equation}
+ The same asset-stock convention must also be compatible with leverage and
+-market clearing. If new bankers are seeded from bank-held assets, the leverage
+-helper
++market clearing. Leverage counts bank assets per unit of bank net worth:
++\[
++LEV_t=\frac{Q_tK_{b,t}+Q^b_tB_{b,t}}{N_t}.
++\]
++For a positive reference $N$ and the source normalization $Q=1$, define
++$N_Y=N/Y$, $K_{B,Y}=K_b/Y$, and $B_{B,Y}=B_b/Y$. These are reference
++quantities divided by reference output $Y$, not time-varying observed
++ratios. The implementation writes $Q^B$ for the reference bond price $Q^b$.
++Let $lev_t$ be the proportional deviation of $LEV_t$. Cross-multiply the
++level identity before differentiating:
++\[
++LEV\,N(lev_t+n_t)
++=K_b(q_t+k_{b,t})+Q^bB_b(q^b_t+b_{b,t}).
++\]
++For example, the left side follows from
++$\mathrm d(LEV\,N)=N\,\mathrm dLEV+LEV\,\mathrm dN$.
++Dividing the entire relation by the same fixed $Y$ gives the leverage helper
+ \[
+ LEV\,N_Y(lev_t+n_t)
+ =K_{B,Y}(q_t+k_{b,t})+Q^BB_{B,Y}(q^b_t+b_{b,t})
+ \]
+-is naturally aligned. If a total-asset branch is chosen instead, the model
++and the steady identity is $LEV\,N_Y=K_{B,Y}+Q^BB_{B,Y}$. No output-growth
++term appears because this division uses reference output, not $Y_t$.
++The helper and the source entrant rule therefore use bank-held assets for
++their respective economic purposes. If a total-asset branch is chosen instead, the model
+ must specify the transfer's financing counterpart and its own steady state.
+ Bank leverage remains bank-held assets divided by bank net worth; changing the
+ entrant transfer base does not require redefining that economic ratio.
+@@ -480,11 +582,16 @@
+ its own coefficients and reference; this local differential cannot substitute
+ for subtracting their complete solutions.
+ 
++\Needspace{14\baselineskip}
+ \subsection{Investment Today And Capital Services Tomorrow}
+ 
+ The paper's capital accumulation law says that investment adds to tomorrow's
+ physical capital and that the investment-specific shock also moves the capital
+-stock. Here $v_{i,t}$ is the normalized disturbance in the investment
++stock. Here $k_t$ and $i_t$ are proportional deviations of installed capital
++and investment, $\delta$ is depreciation, and $\gamma$ is gross trend growth.
++The curvature $S''$ comes from investment adjustment costs, and $\sigma_c$
++is the household consumption-curvature parameter.
++Here $v_{i,t}$ is the normalized disturbance in the investment
+ equation: the primitive efficiency movement is
+ $\widehat v^{\,lev}_{i,t}=(1+b_i)\gamma^2S''v_{i,t}$, with
+ $b_i=\beta\gamma^{1-\sigma_c}$. In Appendix C numbering the capital
+@@ -507,7 +614,7 @@
+ \end{equation}
+ This branch does not change the timing of capital accumulation. It changes
+ the scale of the investment-specific technology shock in the capital stock.
+-Consequently it affects how strongly investment-efficiency disturbances move
++Consequently it can affect how strongly investment-efficiency disturbances move
+ future productive capital, rental rates, Tobin's $q$, and the bank-held
+ capital-claim return. The BGS source scaling is favored for the BGS target,
+ while the SW/Pfeifer scaling remains a comparator and not a claim that the BGS
+@@ -533,8 +640,13 @@
+ \]
+ The capital return will price the services and resale value of that installed unit.
+ The capital-return row is a second place where a compact printed symbol can
+-hide a real timing mistake. Start from the level payoff identity for a unit
+-of installed capital bought at the end of period $t-1$:
++hide a real timing mistake. Recall $A_t$, the net rental payoff in goods;
++$MC_t$, real marginal cost; $U_t$, utilization; and $\Psi(U_t)$, the
++physical utilization cost per inherited installed unit. Gross production is
++$F_t$, effective capital services are $K^s_t$, and their marginal product is
++$J_t=\alpha F_t/K^s_t$, with capital exponent $\alpha$. A claim bought at
++the end of $t-1$ pays that rental income plus the resale value of its
++undepreciated capital. Its level payoff identity is
+ \begin{equation}
+ R^k_tQ_{t-1}=A_t+(1-\delta)Q_t,\qquad
+ A_t=MC_t[U_tJ_t-\Psi(U_t)],\quad J_t=\alpha F_t/K^s_t.
+@@ -598,7 +710,22 @@
+ {1-d_b\theta\rho_{cbl}(1+\mu)}.
+ \label{eq:liq-shadow-repeat-branch-chapter}
+ \end{equation}
+-For a small change in the incentive-relaxation coefficient, holding
++Here $\theta$ is banker survival, $\rho_{cbl}$ is persistence of the
++liquidity process, $\mu$ is incentive tightness, and $R$ is the reference
++gross deposit funding return. The displayed relation is a stationary helper
++with those quantities held at their reference values. Its denominator must
++be nonzero. As Chapter 15 showed, treating such a fixed point as a convergent
++forward value also requires a convergent continuation term; division alone
++does not establish that property.
++
++To expose the two derivatives, temporarily collect fixed coefficients as
++\[
++c_L=d_b\theta,\qquad h_L=\mu\lambda_L+\Omega R,\qquad
++g_L=1+\mu,\qquad
++\nu_L=\frac{c_L\rho_{cbl}h_L}{1-c_L\rho_{cbl}g_L}.
++\]
++Changing $\lambda_L$ changes $h_L$ at rate $\mu$, while the denominator
++is fixed in this partial calculation. Thus for a small change in the incentive-relaxation coefficient, holding
+ $d_b$, $\theta$, $\rho_{cbl}$, $\mu$, $\Omega$ and $R$ fixed only for this local derivative,
+ \begin{equation}
+ \frac{\partial\nu_L}{\partial\lambda_L}
+@@ -607,8 +734,17 @@
+ {1-d_b\theta\rho_{cbl}(1+\mu)}.
+ \label{eq:liq-shadow-lambda-derivative}
+ \end{equation}
+-For a small change in liquidity persistence, holding all other displayed
+-quantities fixed and requiring a nonzero denominator,
++Changing persistence moves both numerator and denominator. Holding $c_L$,
++$h_L$ and $g_L$ fixed, the quotient rule gives
++\[
++\frac{\partial\nu_L}{\partial\rho_{cbl}}
++=\frac{c_Lh_L(1-c_L\rho_{cbl}g_L)
++       +c_L^2\rho_{cbl}h_Lg_L}
++      {(1-c_L\rho_{cbl}g_L)^2}
++=\frac{c_Lh_L}{(1-c_L\rho_{cbl}g_L)^2}.
++\]
++The two terms containing $\rho_{cbl}$ cancel in the numerator. Restoring
++the economic coefficients yields, for a nonzero denominator,
+ \begin{equation}
+ \frac{\partial\nu_L}{\partial\rho_{cbl}}
+ =
+@@ -616,15 +752,45 @@
+ {\left[1-d_b\theta\rho_{cbl}(1+\mu)\right]^2}.
+ \label{eq:liq-shadow-rho-derivative}
+ \end{equation}
+-The exact derivative in a full model also includes induced movements in
+-\(\mu\) and \(\Omega\), but the partial derivative already shows why active
+-liquidity is not a pure measurement add-on. The coefficient \(\lambda_L\) and
++With positive $c_L$ and $h_L$, the persistence derivative is positive wherever
++the helper is finite. The sign of the $\lambda_L$ derivative also depends
++on its unsquared denominator and on $\mu$. At $\rho_{cbl}=0$, this YAML
++helper has zero value and zero partial response to $\lambda_L$, but its
++partial response to persistence is $c_Lh_L$. That limiting case belongs to
++this helper; the source C.38 retains its current funding-spread contribution.
++
++A total equilibrium derivative must also include movements in other
++endogenous quantities. For example, with $d_b$, $\theta$ and $\rho_{cbl}$
++fixed, a change in $\lambda_L$ would give
++\[
++\frac{\mathrm d\nu_L}{\mathrm d\lambda_L}
++=\frac{\partial\nu_L}{\partial\lambda_L}
++ +\frac{\partial\nu_L}{\partial\mu}\frac{\mathrm d\mu}{\mathrm d\lambda_L}
++ +\frac{\partial\nu_L}{\partial\Omega}\frac{\mathrm d\Omega}{\mathrm d\lambda_L}
++ +\frac{\partial\nu_L}{\partial R}\frac{\mathrm dR}{\mathrm d\lambda_L}.
++\]
++The displayed partial derivatives do not supply those equilibrium responses.
++They do show why active liquidity is not a pure measurement add-on. The coefficient \(\lambda_L\) and
+ the persistence \(\rho_{cbl}\) jointly determine the shadow value that appears
+ in C.71 and in the bank-value derivation.
+ 
+ \subsection{From Spreads To The Actual Policy Rate}
+ 
+-The policy-rate delta is
++The bank's expected excess capital return also enters the monetary rule.
++Recall $r^s_t$, the notional nominal rate prescribed before imposing the
++lower bound, and $r^n_t$, the actual nominal policy rate. Both are written
++in the same deviation coordinates, with lower threshold $\underline r$.
++Inflation is $\pi_t$, and $y_t-y^*_t$ is the output gap relative to the
++flexible-price and flexible-wage allocation. Its change is
++\[
++\Delta(y_t-y^*_t)=(y_t-y^*_t)-(y_{t-1}-y^*_{t-1}).
++\]
++The coefficient $\rho$ smooths the notional rate; $\phi_\pi$, $\phi_y$ and
++$\phi_{\Delta y}$ govern responses to inflation, the gap and its change.
++The coefficient $\phi_s$ governs the response to the expected capital return
++minus deposit funding, $E_tr^k_{t+1}-r^d_t$, and $v_{r,t}$ is the monetary
++policy disturbance. This capital-minus-deposit spread differs from the
++capital-minus-bond spread in the GZ measurement equation. The rule is
+ \begin{align}
+ r^s_t&=\rho r^s_{t-1}
+ +(1-\rho)\left[
+@@ -640,8 +806,15 @@
+ the notional rate can be negative even when the actual nominal rate is at the
+ bound.
+ 
+-A higher expected capital spread lowers the notional rate through the
+-$-\phi_s$ term, holding the other rule inputs fixed. If the actual rate is
++Holding the lagged rate, output, inflation and policy disturbance fixed gives
++the partial slope
++\[
++\frac{\partial r^s_t}{\partial(E_tr^k_{t+1}-r^d_t)}
++=-(1-\rho)\phi_s.
++\]
++For $0\leq\rho<1$ and $\phi_s>0$, a higher expected capital spread lowers
++the notional rate. A zero spread-feedback coefficient removes this direct
++channel. If the actual rate is
+ already at $\underline r$, it stays there for that local change while the
+ notional rate moves farther below the bound. Expectations about the exit
+ date can nevertheless change. Thus the spread response has to reach the
+@@ -703,6 +876,7 @@
+ sets. Its numerical evidence answers a precise question: what was achieved by
+ the equations actually executed?
+ 
++\Needspace{24\baselineskip}
+ \section{Reference: Sources, Notation, And Units}
+ 
+ BGS says its model combines SW2007 and GK2013. Therefore a disciplined
+@@ -729,6 +903,7 @@
+ These sources explain why the bank, macroeconomic, and regime equations
+ must be interpreted together.
+ 
++\Needspace{20\baselineskip}
+ \subsection{Notation Across The Predecessor Models}
+ % BGS-VISUAL-P189 (D199)
+ \BGSVisualPlacement{P189}
+@@ -831,25 +1006,34 @@
+ translation. Otherwise the candidate is not a BGS delta over the source
+ sequence; it is a different model written with similar symbols.
+ 
++\Needspace{30\baselineskip}
+ \subsection{BGS Additions To The Common Model}
+ 
+ % BGS-VISUAL-P190 (D200)
+ \BGSVisualPlacement{P190}
+ 
+-The main BGS additions over the predecessor spine are:
+-\begin{enumerate}
+-\item Central-bank liquidity $L^q_t$ in the bank balance sheet and incentive
+-constraint.
+-\item Time-varying capital-asset divertibility $\lambda_{k,t}$.
+-\item Separate central-bank purchases of capital claims and government bonds.
+-\item A notional policy rate with a lower-bound max operator.
+-\item A credit-spread term in the policy rule.
+-\item QE and liquidity observables scaled by GDP.
+-\item A larger shock system including risk-premium, TFP, spending, monetary,
+-investment, markup, divertibility, QE, bond-purchase, and liquidity shocks.
+-\end{enumerate}
+-These are real model changes. They should not be hidden inside a generic
+-``SW plus GK'' phrase.
++BGS changes both what banks can finance and how monetary policy responds.
++Central-bank liquidity $L^q_t$ enters the bank balance sheet and incentive
++constraint, while time-varying capital-asset divertibility $\lambda_{k,t}$
++changes the incentive problem itself. Purchases of capital claims and purchases
++of government bonds remain separate instruments: their payoffs and effects on
++bank portfolios need not coincide. These distinctions explain why a single
++aggregate purchase total cannot determine the bank's response.
++
++The nominal policy system adds a notional rate and a lower-bound maximum,
++as well as the credit-spread term in the rule. The notional rate can continue
++to move below the threshold even while the actual rate is fixed there.
++Measurement then expresses QE and liquidity as GDP-scaled observables;
++the conversion into bank quantities remains necessary before those series
++enter balance-sheet or incentive equations.
++
++Finally, the larger disturbance system includes risk-premium, TFP, spending,
++monetary, investment, markup, divertibility, QE, bond-purchase and liquidity
++shocks. Their different entry points and persistence laws matter when the
++same observed movement admits several economic explanations. These are
++substantive changes to the inherited economy, not details captured by the
++phrase “SW plus GK.” The historical computations that follow must therefore
++be read against the particular equations, units and disturbances they used.
+ 
+ 
+ \fi
+@@ -895,14 +1079,21 @@
+ interpretation of BGS. Changing a consequential source reading changes
+ \(\mathcal M\); it is not merely changing a file.
+ 
+-Given data \(Y\) and parameters \(\theta\), the likelihood
+-\(\ell(Y\mid\theta,\mathcal M)\) measures how readily that model could have
+-generated the observed data. This is the first object that two independent
+-programs should agree on when they receive the same specification and data.
++Here \(Y\) denotes the observed data over the retained sample, and
++\(\theta\) is the full parameter vector, not just the banker-survival
++coefficient denoted by the same letter in the economic derivation. Write
++\(\ell(Y\mid\theta,\mathcal M)=\log p(Y\mid\theta,\mathcal M)\)
++for the log likelihood. Recall the filter in Chapter~\ref{ch:reader-computational-object}:
++each new observation contributes its predictive log density, conditional on
++the preceding observations. Adding those contributions scores the whole
++sample. Two programs supplied with the same model, data, initial-state
++distribution and density convention should agree on that sum.
+ 
+ Bayesian estimation then combines the likelihood with a prior
+-\(p(\theta\mid\mathcal M)\), the probability weight assigned to parameter
+-values before seeing these data. Their sum in logs is the posterior kernel.
++\(p(\theta\mid\mathcal M)\), the density assigned to parameter
++values before seeing these data. The log likelihood plus the log prior is
++the log posterior kernel, called the posterior kernel below. It omits the
++normalizing constant that is common to parameter values under this fixed model.
+ This distinction will matter shortly: two programs can agree closely on the
+ likelihood while differing by a prior normalizing constant.
+ 
+@@ -1054,7 +1245,7 @@
+ \end{center}
+ 
+ \paragraph{Likelihood versus posterior.}
+-The likelihood asks how probable the observed data are under the model and
++The log likelihood evaluates the observed data's density under the model and
+ parameters:
+ \[
+ \ell(\theta)=\log p(Y\mid\theta,\mathcal M).
+@@ -1104,6 +1295,7 @@
+ same-surface agreement and author-output replay as separate checks rather
+ than merging them into one replication claim.
+ 
++\Needspace{28\baselineskip}
+ \section{Same-Surface Likelihood Bridge}
+ % BGS-VISUAL-P197 (D207)
+ \BGSVisualPlacement{P197}
+@@ -1119,6 +1311,19 @@
+ consistent likelihood representation in the two programs; it does not select
+ the full BGS model or settle the source discrepancies.
+ 
++The loading recalls the capital calculation rather than introducing a new
++shock. Here $k_1=1-(1-\delta)/\gamma$ is the steady investment share in
++installed capital, $\gamma$ is gross trend growth, $\delta$ is depreciation,
++$S''$ is installation-cost curvature, and $\epsilon^i_t$ is the disturbance
++in the divided investment equation. The discounted coefficient is
++$b_i=\beta\gamma^{1-\sigma_c}$, with household discounting $\beta$ and
++consumption curvature $\sigma_c$. As Chapter~15 showed, the primitive
++efficiency disturbance and this normalized disturbance differ by
++$(1+b_i)\gamma^2S''$. Holding the written disturbance fixed while omitting
++$1+b_i$ changes its contribution to capital. Matching the historical loading
++across two programs checks that particular implementation; it does not
++resolve the normalization by numerical agreement.
++
+ The experimental question is: if two independent software languages receive
+ the same equations, data, observables, parameter vector, prior convention, and
+ solution rule, do they assign nearly the same likelihood to the historical
+@@ -1134,6 +1339,12 @@
+ \[
+ \mathcal K_D(\theta)=\ell_D(\theta)+\pi_D(\theta).
+ \]
++The subscripts $P$ and $D$ identify the programs. Here $\ell$ is a log
++likelihood and $\pi$ is a log-prior contribution, not inflation. Each is
++evaluated in the same parameter coordinates. A constant included in one
++program's prior density and omitted in the other shifts the kernel without
++changing the likelihood. A parameter-dependent difference, such as a
++missing transformation Jacobian, can change the posterior shape as well.
+ At a common raw-mode point, the accounting identity is
+ \begin{equation}
+ \mathcal K_P(\theta)-\mathcal K_D(\theta)
+@@ -1200,6 +1411,7 @@
+ one derived candidate can be carried across two computational systems without
+ producing a large likelihood discrepancy at this tested point.
+ 
++\Needspace{25\baselineskip}
+ \section{Author-Output Counterfactual Check}
+ % BGS-VISUAL-P198 (D208)
+ \BGSVisualPlacement{P198}
+@@ -1219,7 +1431,14 @@
+ an exact lower-bound equilibrium.
+ 
+ Let $x^0_{d,t}$ and $x^4_{d,t}$ be the paired baseline and sequential
+-no-policy-shock paths for retained draw $d$. First form the date-specific mean
++no-policy-shock paths for retained draw $d$. The subscript $t$ is the date
++and $x$ identifies inflation, investment or consumption. The superscripts
++identify the baseline and the final experiment after cumulative shock
++removal. A mask specifies which shock entries are set to zero and from
++which date; it is not itself the sequence of binding-rate indicators. The
++stored inflation difference is in quarterly percentage points, so $s_x=4$
++annualizes it. Investment and consumption differences are already in percent
++and retain $s_x=1$. First form the date-specific mean
+ across the $D=2{,}000$ stored draws:
+ \begin{equation}
+ \bar\Delta^x_t=\frac{s_x}{D}\sum_{d=1}^{D}
+@@ -1260,6 +1479,7 @@
+ limited-B16 reconstruction. Its detailed regime failures concern that local
+ model under the author's cumulative masks, not D140's stored author draws.
+ 
++\Needspace{27\baselineskip}
+ \section{Exact OBC Validation Of The Official Counterfactual Masks}
+ % BGS-VISUAL-P199 (D209)
+ \BGSVisualPlacement{P199}
+@@ -1320,10 +1540,16 @@
+ that the choice between the official approximation and the closest forced
+ regime path materially changes the counterfactual object.
+ 
+-The search was then widened. The strongest tested horizon used
+-\[
+-(l,k)=(6,64).
+-\]
++The search was then widened. The strongest tested horizon used the arguments
++\[
++(l_{\max}^{\mathrm{arg}},k_{\max}^{\mathrm{arg}})=(6,64).
++\]
++These are search settings, not a selected spell with six slack and sixty-four
++binding periods. The recorded arrays have seven entries on the slack axis
++and sixty-four on the binding axis. The inspected binding-pair scan therefore
++tests $l=0,\ldots,6$ and $k=1,\ldots,63$; the historical selector separately
++checks whether a no-binding continuation suffices. Increasing these bounds
++tests more candidate spells, but does not make any one of them admissible.
+ Even at that horizon, sixteen official masked rows were still flagged, no
+ accepted BGS Dynare/OccBin counterfactual comparator was found, and the
+ maximum source-versus-stronger plotted-variable difference remained
+@@ -1347,8 +1573,19 @@
+ = b_j(l,k)q_t+b^0_j(l,k)-\bar i,
+ \qquad j=0,\ldots,4,
+ \]
+-where \(q_t\) is the state-and-shock vector used by the OBC selector. The
+-selector does not use all five margins in all cases. Its historical tests allow
++Here \(q_t\) is the vector of pre-transition states and current shocks
++used by the OBC selector; it is not Tobin's capital price. For a fixed spell,
++$b_j$ and $b_j^0$ are the coefficients that map this vector to the notional
++rate at a particular date. Subtracting the lower bound gives a signed
++distance in the same rate units. The five families correspond to offsets
++\[
++(s_0,s_1,s_2,s_3,s_4)=(0,\ l-1,\ l,\ l+k-1,\ l+k)
++\]
++from the event date: the first and last initial slack dates, the first and
++last binding dates, and the first date after the proposed spell. When a
++segment is absent or consists of one date, some tests are unnecessary; the
++guards below say exactly which entries the historical selector uses.
++Its historical tests allow
+ equality on both sides, unlike the strict binding convention in the exposition
+ above. The recorded flags and numerical results retain that historical rule.
+ Its accepted-candidate logic is:
+@@ -1361,6 +1598,21 @@
+ m_3(l,k,q_t)&\leq&0, & \hbox{only if }k>1.
+ \end{array}
+ \]
++For an illustrative spell with $l=1$ and $k=2$, date $t$ is slack,
++$t+1$ and $t+2$ bind, and $t+3$ is supposed to be slack again. Suppose the
++notional rate minus its bound is respectively $0.02$, $-0.01$, $-0.03$
++and $-0.04$ percentage points. The first three signs fit the proposed
++regimes, but the exit margin is $m_4=-0.04$: the policy rule still calls for
++a rate below the floor at $t+3$. The proposed spell ends too early. These
++are teaching values, not the measured margins of the B16 runs.
++
++The independent scan also identifies the pair with the smallest maximum
++positive violation among the applicable inequalities. In this diagnostic
++sense, \emph{best candidate} means least violation in the searched family.
++It does not mean smallest counterfactual error, and it is not the historical
++fallback selector's objective. A positive remaining violation still rejects
++that pair. The historical fallback instead follows its recorded sign-based
++rule, as discussed below.
+ The margin \(m_4\) is the exit-to-slack margin at offset $l+k$; it must
+ be nonnegative so that the proposed binding spell can end. The historical
+ records call these events ``binding-dominant,'' but family 4 tests the exit,
+@@ -1450,21 +1702,25 @@
+ 
+ \section{Why Active Liquidity Is Still A Model-Design Problem}
+ 
+-The remaining central-bank liquidity issue is not merely a nuisance parameter
+-problem. The derivation above shows why. Liquidity enters the bank balance
+-sheet,
++The remaining central-bank liquidity issue concerns the whole bank funding
++and valuation system. Recall that $K_{b,t}$ and $B_{b,t}$ are bank-held
++capital claims and bonds, priced at $Q_t$ and $Q^b_t$. They are funded by
++net worth $N_t$, household deposits $D_t$, and central-bank liquidity $L^q_t$:
+ \[
+ Q_tK_{b,t}+Q^b_tB_{b,t}=N_t+D_t+L^q_t,
+ \]
+-the incentive constraint,
++The bank's continuation value $V_t$ must also deter diversion. The
++coefficients $\lambda_{k,t}$ and $\lambda_b$ weight divertible assets,
++while $\lambda_{cbl}$ gives liquidity's direct relaxation of that requirement:
+ \[
+ V_t\geq
+ \lambda_{k,t}Q_tK_{b,t}
+ +\lambda_bQ^b_tB_{b,t}
+ -\lambda_{cbl}L^q_t,
+ \]
+-the old-bank cash-flow equation, the liquidity state process, the observable
+-mapping, and the liquidity shadow value. These are six distinct relations
++Liquidity also enters the old-bank cash-flow equation, its own state
++process, the observable mapping, and the liquidity shadow value. These are
++six distinct relations
+ whose units, timing, and economic interpretation
+ must agree.
+ 
+@@ -1491,7 +1747,7 @@
+ \widetilde L_t=\frac{L^q_t}{Y_t}
+              =\frac{L^{q,\mathrm{nom}}_t}{P_tY_t}.
+ \]
+-but this is not a license to substitute a logged observable directly into the
++This is not a license to substitute a logged observable directly into the
+ bank incentive constraint. Therefore a posterior difficulty near
+ $\lambda_{cbl}=0$ should not be automatically treated as a bad covariance
+ matrix or a prior that needs to be pushed away from zero. It may reflect a
+@@ -1516,12 +1772,24 @@
+ \]
+ Here $U D_+ U^\prime$ is the regularized symmetric covariance and $L$ is
+ a covariance factor. It is not generally the symmetric matrix square root,
+-which would be $U D_+^{1/2}U^\prime$. These operations do not answer the model-design question of whether the active liquidity
+-coefficient is identified as an ordinary interior parameter. The correct
+-scientific treatment is to study a restricted specification with the liquidity
+-coefficient near the defensible boundary, while keeping the active-liquidity
+-specification separate until its equations are rederived. The two readings
+-answer different questions and should not be mixed in one quantitative effect.
++which would be $U D_+^{1/2}U^\prime$. For a small illustrative example in
++dimensionless parameter coordinates, take $U=I$,
++$D=\operatorname{diag}(4,-0.01)$ and $\epsilon=0.04$. The negative second
++entry prevents $UDU'$ from being a covariance. Flooring it gives
++$D_+=\operatorname{diag}(4,0.04)$ and
++$L=\operatorname{diag}(2,0.2)$, so $LL'=\operatorname{diag}(4,0.04)$.
++The new proposal can be sampled, but its second-direction variance was
++chosen by the floor. No data-based posterior uncertainty was recovered by
++that operation. These values illustrate the algebra and are not BGS estimates.
++
++Neither this repair nor a difficulty near $\lambda_{cbl}=0$ establishes
++that the economically appropriate restriction is a near-zero coefficient.
++A fixed-coefficient comparison and an estimated active-liquidity comparison
++must retain their own complete equations. Setting the direct coefficient to
++zero leaves the liquidity stock and its continuation value in the other
++relations, as Chapters~18--20 demonstrated. The model choice requires a
++consistent funding, payoff, persistence and measurement specification; a
++positive-definite proposal covariance cannot supply it.
+ 
+ \section{Why The Author Method And OccBin Can Agree Yet Still Miss Exactness}
+ % BGS-VISUAL-P200 (D210)
+@@ -1532,6 +1800,7 @@
+ computed path under that regime sequence. Two methods can agree on the model
+ and even on many path fragments while still failing the exact-regime test.
+ 
++\Needspace{19\baselineskip}
+ Let \(x_t\) denote the state-control vector, let \(s_t\in\{0,1\}\) denote the
+ lower-bound regime indicator, and let \(F\) be the state-transition map under
+ a guessed regime path \(s_{1:T}\). The exact solution problem is a fixed-point
+@@ -1685,11 +1954,11 @@
+ \BGSVisualPlacement{P202}
+ 
+ The evidence in this chapter supports several kinds of inference, but not all
+-at the same strength. A careful reader should keep five evidence types
++at the same strength. A careful reader should keep six evidence types
+ separate.
+ 
+ \paragraph{Source derivation and model lineage.}
+-The strongest mathematical claim in the monograph is the lineage claim:
++The source-led derivations establish the following model lineage:
+ \begin{align*}
+ \hbox{BGS}
+ ={}&
+@@ -1700,9 +1969,10 @@
+ \end{align*}
+ where the plus signs mean source-led composition, not literal addition of
+ equation systems. This claim is supported by the row-by-row derivations and
+-by the source-order maps. It would be weakened only if a predecessor block
+-were shown to have been replaced by a materially different BGS primitive
+-rather than inherited and modified.
++by the source-order maps. Its content lies in those individual mappings: an
++incorrectly attributed primitive, timing convention or transformation would
++require the affected mapping to be revised. The summary does not by itself
++prove every equation in the assembled model.
+ 
+ \paragraph{Same-surface computational consistency.}
+ The pydsge--Dynare bridge supports a narrower claim:
+@@ -1777,9 +2047,13 @@
+ consistent; then show that the resulting candidate has a stable likelihood
+ surface and interpretable posterior behavior.
+ 
+-\paragraph{A published-paper-error accusation.}
+-This is the highest bar and is not met here. A defensible accusation would
+-require a chain of the form
++\paragraph{A claim that the published quantitative conclusion is wrong.}
++An error in a printed equation can be established by its own stated
++definitions and a checked derivation. The bond-return sign and coefficient
++correction in Chapter~18 is such a finding; reproducing a stored headline
++does not undo it. A broader claim that the published quantitative conclusion
++is wrong concerns the complete estimated model and counterfactual. For that
++claim, the relevant evidence would have the form
+ \begin{align*}
+ &\hbox{source-faithful derived model}\\
+ &\quad+\hbox{independent implementation agreement}\\
+@@ -1787,13 +2061,12 @@
+ &\quad+\hbox{failed published claim}\\
+ &\quad+\hbox{alternative explanations ruled out}.
+ \end{align*}
+-The present evidence does not satisfy that chain. In fact, the author-output
+-counterfactual check points in the opposite direction for the headline LSAP
+-numbers: those numbers can be reproduced from the public author-output path.
+-Therefore the scientifically honest current position is not "the paper is
+-wrong." It is "the paper's headline output path is reproducible, while the
+-fully independent source-faithful reconstruction still has live model-design
+-and branch-boundary questions."
++The present evidence does not establish that broader claim. The released
++output reproduces the headline LSAP numbers; that is a positive arithmetic
++result. Whether a corrected and independently estimated model generates
++those quantities is still unresolved. Thus the checked equation errors,
++successful replay and incomplete structural regeneration can all be stated
++directly without treating any one of them as a verdict on the others.
+ 
+ These evidence types also define what stronger evidence would require. Derivation quality is
+ improved by filling missing algebra and source-compressed steps. Local
+@@ -1803,8 +2076,9 @@
+ validation is improved by finding accepted lower-bound regime paths or an
+ independent comparator for the official masks. The liquidity boundary is
+ improved by deriving and testing a coherent active-liquidity candidate. A
+-published-paper-error claim is considered only after those lower-level claims
+-are settled.
++claim rejecting the published quantitative conclusion requires the model
++and experiment to match that conclusion. A local equation error retains
++its narrower mathematical verdict throughout.
+ 
+ \section{What Can Be Concluded Now}
+ 

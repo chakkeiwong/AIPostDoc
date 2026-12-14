@@ -1,0 +1,59 @@
+derived_name	dynamic_name	derived_dependencies	expression	dynamic_expression
+MC	DYN_MC		(epsilon-1)/epsilon	(epsilon-1)/epsilon
+gamma	DYN_gamma		trend/100+1	trend/100+1
+lamb_p	DYN_lamb_p		Phi_p	Phi_p
+beta	DYN_beta		100/(tpr_beta+100)	100/(tpr_beta+100)
+PI	DYN_PI		mean_Pi/100+1	mean_Pi/100+1
+betabar	DYN_betabar	beta,gamma	beta*gamma^(-sig_c)	DYN_beta*DYN_gamma^(-sig_c)
+RN	DYN_RN	PI,beta,gamma	PI/(beta*gamma^(-sig_c))	DYN_PI/(DYN_beta*DYN_gamma^(-sig_c))
+RCBL	DYN_RCBL	PI	1/PI	1/DYN_PI
+R	DYN_R	beta,gamma	1/(beta*gamma^(-sig_c))	1/(DYN_beta*DYN_gamma^(-sig_c))
+RB	DYN_RB	R	R + mean_term_spread/100	DYN_R + mean_term_spread/100
+RK	DYN_RK	RB	RB + mean_spread/100	DYN_RB + mean_spread/100
+MPK	DYN_MPK	RK	RK - (1-delta)	DYN_RK - (1-delta)
+W	DYN_W	MPK,lamb_p	(alpha^alpha*(1-alpha)^(1-alpha)/(lamb_p*MPK^alpha))^(1/(1-alpha))	(alpha^alpha*(1-alpha)^(1-alpha)/(DYN_lamb_p*DYN_MPK^alpha))^(1/(1-alpha))
+k_1	DYN_k_1	gamma	(1-(1-delta)/gamma)	(1-(1-delta)/DYN_gamma)
+I_K	DYN_I_K	gamma	(1-(1-delta)/gamma)*gamma	(1-(1-delta)/DYN_gamma)*DYN_gamma
+L_K	DYN_L_K	MPK,W	(1-alpha)/alpha*MPK/W	(1-alpha)/alpha*DYN_MPK/DYN_W
+K_Y	DYN_K_Y	L_K	Phi_p*(L_K)^(alpha-1)	Phi_p*(DYN_L_K)^(alpha-1)
+I_Y	DYN_I_Y	I_K,K_Y	I_K*K_Y	DYN_I_K*DYN_K_Y
+C_Y	DYN_C_Y	I_K,K_Y	1-G_Y-I_K*K_Y	1-G_Y-DYN_I_K*DYN_K_Y
+rkky	DYN_rkky	K_Y,MPK	MPK*K_Y	DYN_MPK*DYN_K_Y
+c_2	DYN_c_2	C_Y,K_Y,MPK	(1/lamb_w)*(1-alpha)/alpha*MPK*K_Y/C_Y	(1/lamb_w)*(1-alpha)/alpha*DYN_MPK*DYN_K_Y/DYN_C_Y
+wly	DYN_wly	K_Y,MPK	1-MPK*K_Y	1-DYN_MPK*DYN_K_Y
+conster	DYN_conster	RN	(RN-1)*100	(DYN_RN-1)*100
+kappa	DYN_kappa	betabar,gamma,lamb_p	((1-zeta_p)*(1-betabar*gamma*zeta_p)/zeta_p)/((lamb_p-1)*epsilon+1)	((1-zeta_p)*(1-DYN_betabar*DYN_gamma*zeta_p)/zeta_p)/((DYN_lamb_p-1)*epsilon+1)
+kappa_w	DYN_kappa_w	betabar,gamma	(1-zeta_w)*(1-betabar*gamma*zeta_w)/((1+betabar*gamma)*zeta_w)*(1/((lamb_w-1)*epsilon+1))	(1-zeta_w)*(1-DYN_betabar*DYN_gamma*zeta_w)/((1+DYN_betabar*DYN_gamma)*zeta_w)*(1/((lamb_w-1)*epsilon+1))
+QB	DYN_QB	RB	r_c/(RB-mat)	r_c/(DYN_RB-mat)
+BH_Y	DYN_BH_Y		B_Y*0.75	B_Y*0.75
+BB_Y	DYN_BB_Y		B_Y*0.25	B_Y*0.25
+KH_Y	DYN_KH_Y	K_Y	K_Y*0.5	DYN_K_Y*0.5
+KB_Y	DYN_KB_Y	K_Y	K_Y*0.5	DYN_K_Y*0.5
+N_Y	DYN_N_Y	BB_Y,KB_Y,QB	(KB_Y + QB*BB_Y)/LEV	(DYN_KB_Y + DYN_QB*DYN_BB_Y)/LEV
+D_Y	DYN_D_Y	BB_Y,KB_Y,QB	(KB_Y+QB*BB_Y)*(1-1/LEV)	(DYN_KB_Y+DYN_QB*DYN_BB_Y)*(1-1/LEV)
+N_O	DYN_N_O	BB_Y,D_Y,KB_Y,QB,R,RB,RK,gamma	theta/gamma*(RK*KB_Y+RB*QB*BB_Y-R*D_Y)	theta/DYN_gamma*(DYN_RK*DYN_KB_Y+DYN_RB*DYN_QB*DYN_BB_Y-DYN_R*DYN_D_Y)
+N_N	DYN_N_N	N_O,N_Y	N_Y-N_O	DYN_N_Y-DYN_N_O
+omega	DYN_omega	BB_Y,KB_Y,N_N,QB,gamma	N_N/(KB_Y/gamma+QB*BB_Y/gamma)	DYN_N_N/(DYN_KB_Y/DYN_gamma+DYN_QB*DYN_BB_Y/DYN_gamma)
+asset_growth	DYN_asset_growth	BB_Y,KB_Y,N_Y,QB,R,RB,RK,gamma	((RK-R)*KB_Y+(RB-R)*QB*BB_Y+R*N_Y)/N_Y*gamma	((DYN_RK-DYN_R)*DYN_KB_Y+(DYN_RB-DYN_R)*DYN_QB*DYN_BB_Y+DYN_R*DYN_N_Y)/DYN_N_Y*DYN_gamma
+OM	DYN_OM	asset_growth,betabar	(1-theta)/(1-betabar*theta*asset_growth)	(1-theta)/(1-DYN_betabar*theta*DYN_asset_growth)
+NU_N	DYN_NU_N	OM,R,betabar	betabar*OM*R	DYN_betabar*DYN_OM*DYN_R
+NU_B	DYN_NU_B	OM,R,RB,betabar	betabar*OM*(RB-R)	DYN_betabar*DYN_OM*(DYN_RB-DYN_R)
+NU_K	DYN_NU_K	OM,R,RK,betabar	betabar*OM*(RK-R)	DYN_betabar*DYN_OM*(DYN_RK-DYN_R)
+LAMB_K	DYN_LAMB_K	BB_Y,KB_Y,NU_B,NU_K,NU_N,N_Y,QB,R,RB,RK	(NU_K*KB_Y+NU_B*QB*BB_Y+NU_N*N_Y)/(KB_Y+(RB-R)/(RK-R)*QB*BB_Y)	(DYN_NU_K*DYN_KB_Y+DYN_NU_B*DYN_QB*DYN_BB_Y+DYN_NU_N*DYN_N_Y)/(DYN_KB_Y+(DYN_RB-DYN_R)/(DYN_RK-DYN_R)*DYN_QB*DYN_BB_Y)
+lamb_b	DYN_lamb_b	LAMB_K,R,RB,RK	(RB-R)/(RK-R)*LAMB_K	(DYN_RB-DYN_R)/(DYN_RK-DYN_R)*DYN_LAMB_K
+MU	DYN_MU	LAMB_K,NU_K	NU_K/(LAMB_K-NU_K)	DYN_NU_K/(DYN_LAMB_K-DYN_NU_K)
+NU_CBL	DYN_NU_CBL	MU,OM,R,betabar	betabar*theta*rho_cbl*(MU*lamb_cbl+OM*R)/(1-betabar*theta*rho_cbl*(1+MU))	DYN_betabar*theta*rho_cbl*(DYN_MU*lamb_cbl+DYN_OM*DYN_R)/(1-DYN_betabar*theta*rho_cbl*(1+DYN_MU))
+x_bar	DYN_x_bar	PI,beta,gamma	-(PI/((beta)*(gamma)^(-sig_c))-1)*100 + elb_level	-(DYN_PI/((DYN_beta)*(DYN_gamma)^(-sig_c))-1)*100 + elb_level
+Y	DYN_Y	K_Y,L_K	(L_K*K_Y)^(-1)*L	(DYN_L_K*DYN_K_Y)^(-1)*L
+C	DYN_C	C_Y,Y	C_Y*Y	DYN_C_Y*DYN_Y
+N	DYN_N	N_Y,Y	N_Y*Y	DYN_N_Y*DYN_Y
+B	DYN_B	Y	B_Y*Y	B_Y*DYN_Y
+K	DYN_K	K_Y,Y	K_Y*Y	DYN_K_Y*DYN_Y
+BB	DYN_BB	BB_Y,Y	BB_Y*Y	DYN_BB_Y*DYN_Y
+KB	DYN_KB	KB_Y,Y	KB_Y*Y	DYN_KB_Y*DYN_Y
+BH	DYN_BH	BH_Y,Y	BH_Y*Y	DYN_BH_Y*DYN_Y
+KH	DYN_KH	KH_Y,Y	KH_Y*Y	DYN_KH_Y*DYN_Y
+rho_qe_b1	DYN_rho_qe_b1		rootb1 + rootb2	rootb1 + rootb2
+rho_qe_k1	DYN_rho_qe_k1		rootk1 + rootk2	rootk1 + rootk2
+rho_qe_b2	DYN_rho_qe_b2		-rootb1*rootb2	-rootb1*rootb2
+rho_qe_k2	DYN_rho_qe_k2		-rootk1*rootk2	-rootk1*rootk2

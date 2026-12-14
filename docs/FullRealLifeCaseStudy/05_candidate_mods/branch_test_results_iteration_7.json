@@ -1,0 +1,307 @@
+{
+  "schema_version": "bgs_branch_test_results.v1",
+  "created_at": "2026-05-16T00:05:00+08:00",
+  "iteration": 7,
+  "policy": "Diagnostic household/labor/YAML-parity frontier only. Not a corrected model or implementation claim.",
+  "scope": {
+    "writes_only_under": "/tmp/dynaremcp_bgs_real_test",
+    "repo_modified": false,
+    "external_downloads": false,
+    "external_code_execution": false,
+    "pydsge_run": false,
+    "dynare_run": false,
+    "tfp_run": false
+  },
+  "branches": [
+    {
+      "branch_id": "bgs-branch-iter07-a",
+      "status": "diagnostic_actual_household_labor_frontier_survived",
+      "salvage_hypothesis": "The actual-side household, labor, production, resource, wage-Phillips, technology, and wage-markup block can be added to the Iteration 6 frontier while preserving equation-count parity.",
+      "assumptions": [
+        "Actual-side household/labor equations follow YAML lines 27-32 and paper C.52/C.57.",
+        "Actual-side resource/production/wage-Phillips equations follow YAML lines 37-43 and paper C.65-C.68.",
+        "Flexible-side variables remain a diagnostic boundary slice.",
+        "No Dynare solve, OBC runtime, data, likelihood, or TFP readiness claim is made."
+      ],
+      "included_equations": [
+        "Iteration 6c branch",
+        "actual household consumption and H2M rule",
+        "actual wage MRS equations",
+        "actual labor and consumption aggregation",
+        "actual marginal cost/resource/production/wage Phillips equations",
+        "technology, price-markup, wage-markup, and investment shock processes"
+      ],
+      "excluded_equations": [
+        "full flexible household/resource/production closure",
+        "helper/observable definitions",
+        "OBC runtime",
+        "data/likelihood/TFP"
+      ],
+      "score": {
+        "algebraic_consistency": 4,
+        "witness_consistency": 5,
+        "diagnostic_success": 4,
+        "closure_without_invention": 4,
+        "economic_plausibility": 4,
+        "minimal_assumptions": 3,
+        "tfp_portability": 2
+      },
+      "iteration": 7,
+      "artifacts": {
+        "analyze_model_source": "05_dynare_model/branches/bgs-branch-iter07-a/analyze_model_source.json",
+        "extract_symbol_table": "05_dynare_model/branches/bgs-branch-iter07-a/extract_symbol_table.json",
+        "list_equations": "05_dynare_model/branches/bgs-branch-iter07-a/list_equations.json",
+        "inspect_timing": "05_dynare_model/branches/bgs-branch-iter07-a/inspect_timing.json",
+        "evaluate_residuals_zero_placeholders": "05_dynare_model/branches/bgs-branch-iter07-a/evaluate_residuals_zero_placeholders.json"
+      },
+      "source_status": "ok",
+      "timing_status": "ok",
+      "endogenous_count": 60,
+      "equation_count": 60,
+      "forward_looking": [
+        "Pi",
+        "c_r",
+        "i",
+        "i_f",
+        "l_r",
+        "omeg",
+        "rb",
+        "rk",
+        "rkf",
+        "w"
+      ],
+      "states": [
+        "Pi",
+        "b",
+        "bb",
+        "c_h2m",
+        "c_r",
+        "cbl",
+        "e_p",
+        "e_w",
+        "eps_i",
+        "eps_p",
+        "eps_qe_b_GDP",
+        "eps_qe_k_GDP",
+        "eps_w",
+        "g",
+        "i",
+        "i_f",
+        "k",
+        "kb",
+        "kf",
+        "lamb_k",
+        "n",
+        "q",
+        "qb",
+        "qf",
+        "rd",
+        "rn",
+        "u",
+        "w",
+        "y_gap",
+        "z"
+      ],
+      "residual_summary": {
+        "status": "partial",
+        "equation_count": 60,
+        "max_abs_residual": 0.0,
+        "ok_count": 58,
+        "unsupported_count": 2,
+        "unsupported_equations": [
+          {
+            "equation_id": "eq_055",
+            "name": "C94_qe_capital_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          },
+          {
+            "equation_id": "eq_056",
+            "name": "C95_qe_bond_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          }
+        ]
+      },
+      "tests": [
+        {
+          "id": "BGS-BRANCH-ITER07-A-T1",
+          "type": "source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "Source parse ok with 60 endogenous variables and 60 equations."
+        },
+        {
+          "id": "BGS-BRANCH-ITER07-A-T2",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "Timing ok; forward-looking variables: Pi, c_r, i, i_f, l_r, omeg, rb, rk, rkf, w."
+        },
+        {
+          "id": "BGS-BRANCH-ITER07-A-T3",
+          "type": "bounded_residual_smoke",
+          "result": "partial_tool_limitation",
+          "evidence": "58 equations evaluated with max residual 0.0; two QE AR(2) equations remain unsupported by the bounded evaluator."
+        }
+      ],
+      "loop_back_actions": [
+        "Treat bgs-branch-iter07-b as the broadest source-backed diagnostic branch, not a solved model.",
+        "Next frontier should be OBC semantics/runtime or data/measurement contract, not more source-parity work.",
+        "Fix two-lag AR(2) residual evaluator support.",
+        "Do not claim corrected paper, corrected code, final Dynare, TFP, or likelihood readiness."
+      ],
+      "tool_design_lessons": [
+        "Broad branch generation must add helper definitions systematically.",
+        "Artificial boundary identities must be removed when a source-backed equation already disciplines that variable.",
+        "YAML parity is a useful diagnostic milestone but not a correctness certificate."
+      ]
+    },
+    {
+      "branch_id": "bgs-branch-iter07-b",
+      "status": "diagnostic_yaml_parity_branch_survived_source_timing_smoke",
+      "salvage_hypothesis": "A full source-backed diagnostic branch can reach the YAML witness equation/variable count when helper definitions are included and artificial boundary identities are removed.",
+      "assumptions": [
+        "Branch follows the BGS RANK exogenous-QE YAML as a witness, not as ground truth.",
+        "The paper-bank-held C.77 branch remains the diagnostic banking choice, even though YAML line 68 uses aggregate k/b; that discrepancy remains a problem-card issue.",
+        "Placeholder parameters and zero residual point are arithmetic smoke only, not calibration or steady-state evidence.",
+        "OBC runtime, Dynare solve, data/likelihood, and TFP readiness remain untested."
+      ],
+      "included_equations": [
+        "Iteration 7a branch",
+        "flexible household/resource/production block",
+        "excess-return definitions",
+        "leverage definition",
+        "growth-rate definitions",
+        "monetary-policy shock process",
+        "aggregate QE definition"
+      ],
+      "excluded_equations": [
+        "runtime OBC complementarity",
+        "data/measurement/likelihood pipeline",
+        "TFP implementation",
+        "calibrated/estimated parameter validation"
+      ],
+      "score": {
+        "algebraic_consistency": 4,
+        "witness_consistency": 5,
+        "diagnostic_success": 4,
+        "closure_without_invention": 4,
+        "economic_plausibility": 4,
+        "minimal_assumptions": 4,
+        "tfp_portability": 3
+      },
+      "iteration": 7,
+      "artifacts": {
+        "analyze_model_source": "05_dynare_model/branches/bgs-branch-iter07-b/analyze_model_source.json",
+        "extract_symbol_table": "05_dynare_model/branches/bgs-branch-iter07-b/extract_symbol_table.json",
+        "list_equations": "05_dynare_model/branches/bgs-branch-iter07-b/list_equations.json",
+        "inspect_timing": "05_dynare_model/branches/bgs-branch-iter07-b/inspect_timing.json",
+        "evaluate_residuals_zero_placeholders": "05_dynare_model/branches/bgs-branch-iter07-b/evaluate_residuals_zero_placeholders.json"
+      },
+      "source_status": "ok",
+      "timing_status": "ok",
+      "endogenous_count": 75,
+      "equation_count": 75,
+      "forward_looking": [
+        "Pi",
+        "c_r",
+        "cf_r",
+        "i",
+        "i_f",
+        "l_r",
+        "lf_r",
+        "omeg",
+        "rb",
+        "rk",
+        "rkf",
+        "w"
+      ],
+      "states": [
+        "Pi",
+        "b",
+        "bb",
+        "c",
+        "c_h2m",
+        "c_r",
+        "cbl",
+        "cf_h2m",
+        "cf_r",
+        "e_p",
+        "e_w",
+        "eps_i",
+        "eps_p",
+        "eps_qe_b_GDP",
+        "eps_qe_k_GDP",
+        "eps_r",
+        "eps_w",
+        "g",
+        "i",
+        "i_f",
+        "k",
+        "kb",
+        "kf",
+        "lamb_k",
+        "n",
+        "q",
+        "qb",
+        "qf",
+        "rd",
+        "rn",
+        "u",
+        "w",
+        "y",
+        "y_gap",
+        "z"
+      ],
+      "residual_summary": {
+        "status": "partial",
+        "equation_count": 75,
+        "max_abs_residual": 0.0,
+        "ok_count": 73,
+        "unsupported_count": 2,
+        "unsupported_equations": [
+          {
+            "equation_id": "eq_070",
+            "name": "C94_qe_capital_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          },
+          {
+            "equation_id": "eq_071",
+            "name": "C95_qe_bond_ar2_exogenous_world",
+            "error": "unsupported expression node: Call"
+          }
+        ]
+      },
+      "tests": [
+        {
+          "id": "BGS-BRANCH-ITER07-B-T1",
+          "type": "source_parse",
+          "result": "pass_diagnostic_only",
+          "evidence": "Source parse ok with 75 endogenous variables and 75 equations."
+        },
+        {
+          "id": "BGS-BRANCH-ITER07-B-T2",
+          "type": "timing",
+          "result": "pass_diagnostic_only",
+          "evidence": "Timing ok; forward-looking variables: Pi, c_r, cf_r, i, i_f, l_r, lf_r, omeg, rb, rk, rkf, w."
+        },
+        {
+          "id": "BGS-BRANCH-ITER07-B-T3",
+          "type": "bounded_residual_smoke",
+          "result": "partial_tool_limitation",
+          "evidence": "73 equations evaluated with max residual 0.0; two QE AR(2) equations remain unsupported by the bounded evaluator."
+        }
+      ],
+      "loop_back_actions": [
+        "Treat bgs-branch-iter07-b as the broadest source-backed diagnostic branch, not a solved model.",
+        "Next frontier should be OBC semantics/runtime or data/measurement contract, not more source-parity work.",
+        "Fix two-lag AR(2) residual evaluator support.",
+        "Do not claim corrected paper, corrected code, final Dynare, TFP, or likelihood readiness."
+      ],
+      "tool_design_lessons": [
+        "Broad branch generation must add helper definitions systematically.",
+        "Artificial boundary identities must be removed when a source-backed equation already disciplines that variable.",
+        "YAML parity is a useful diagnostic milestone but not a correctness certificate."
+      ]
+    }
+  ],
+  "iteration_decision": "diagnostic_yaml_parity_branch_survived_shift_next_to_obc_or_data_gate",
+  "iteration_decision_reason": "Iteration 7b reaches 75 equations/75 endogenous variables and passes source/timing/non-AR(2) residual smoke, but it remains source-heuristic and diagnostic. Next work should test OBC semantics/runtime or data/measurement readiness rather than adding more source equations."
+}

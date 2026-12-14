@@ -1,0 +1,270 @@
+Technical Verification Record                                                                         484
+
+Post-C.96: missing full-system commitments
+The printed appendix ends before several objects needed for an executable model are fully visible
+to a reader: flexible-output definitions, spread helpers, leverage helpers, observables, steady-state
+formulas, and lower-bound solution machinery. These post-appendix commitments are not optional
+bookkeeping. They decide how the printed equations meet the data and how the counterfactual
+lower-bound regime is solved.
+
+
+30.2      Code And Runtime Issues
+
+Which issues are compatibility, model design, posterior geometry, or cross-software
+comparison?
+
+                              file compatibility                     parsed model
+
+
+
+
+                              numerical solve                   economic interpretation
+
+
+
+Visual. Runtime access, model definition, numerical geometry, and implementation comparison support
+different conclusions.
+   The source issues identify which candidate may be evaluated; they do not explain every software
+symptom. This section follows the same declared candidate into runtime, transform, covariance,
+and local-reconstruction questions without treating those symptoms as paper verdicts.
+
+The pydsge work is local reconstruction, not an upstream patch
+The project did not edit the original source YAML, source data, or upstream pydsge library as if it
+were producing a new public release. The retained evidence consists of package-local working copies,
+compatibility shims, diagnostic scripts, copied data, copied mode files, and translated Dynare files.
+This boundary matters. It lets us inspect and rerun a local reconstruction surface without mutating
+the source witness.
+    Therefore, when the report says that a pydsge path is repaired, it means that the local recon-
+struction path can load, evaluate, replay, or compare the declared object. It does not mean that
+pydsge has been fixed upstream or that all BGS ambiguity has disappeared.
+    For the live restricted surface, the concrete local objects are the active-lambda source-led pydsge
+YAML, the copied estimation-data CSV, the active-lambda mode file, and the matching Dynare
+.mod translation kept in the D285 package. The D285 bridge checks four active-lambda points: the
+mode point, two posterior-diagnostic best-log-probability points, and a pooled coordinate median.
+All four pass the inherited pydsge–Dynare likelihood residual tolerance. This is why the current
+code evidence is stronger than a loose collection of scripts: it states the active-lambda restricted
+surface, stores the pydsge and Dynare local copies, and checks that those copies evaluate the same
+likelihood object at multiple points. D246 remains predecessor code evidence, not the selected
+restricted surface.
+Technical Verification Record                                                                        485
+
+Compatibility failures are different from model failures
+Some failures came from running historical BGS/pydsge objects in a modern Python environment.
+Those failures are runtime compatibility issues. They should not be interpreted as evidence that
+an economic equation is wrong. A fresh student should first ask whether the command is loading
+the right environment, dependencies, data file, and stored object before drawing any scientific
+conclusion.
+    The pydsge stack used here is a Python numerical stack built around packages such as NumPy,
+SciPy, Numba, emcee, pathos, grgrlib, pandas, SymPy, and h5py. It is not a PyTorch, TensorFlow,
+or JAX implementation. The timing evidence in the report is diagnostic timing evidence, not a
+formal speed benchmark.
+
+Active liquidity is a model-design issue
+The active liquidity problem looked at times like a prior, mode, covariance, or Cholesky problem.
+Those are symptoms. The mathematical issue is deeper. Liquidity enters the bank balance sheet,
+the incentive constraint, the liquidity shadow value, old-bank net worth, the liquidity process, and
+the measurement equation. Setting the liquidity coefficient to zero does not automatically remove
+every liquidity channel if the shadow value or lagged cashflow remains active.
+    This is why numerical stabilizations such as adding a small diagonal term to a covariance matrix
+or using an SVD square root can help a sampler move, but cannot settle the economics. The active
+liquidity block needs a source-backed model-design decision before it can support strong empirical
+claims.
+
+Mode and covariance issues are posterior-geometry evidence
+A failed mode file or non-positive covariance matrix is not automatically a failed DSGE model. It
+may indicate weak identification, a transformed parameter near support boundaries, inconsistent
+derived-parameter recomputation, or a mismatch between likelihood and prior accounting. The
+same-surface pydsge–Dynare comparison shows why this matters: a posterior objective can differ
+even when the likelihoods are close, because prior normalization and support accounting differ.
+
+Dynare is a bridge, not the original source package
+The Dynare files in this project are translations created for reconstruction. They are useful because
+they test whether a declared candidate surface can be expressed in a second implementation language.
+They should not be described as the original BGS Dynare package. The current strongest Dynare
+claim is a restricted same-surface likelihood bridge and bounded mechanics evidence. The current
+report does not contain an independent Dynare reproduction of the author’s full posterior and
+LSAP counterfactual.
+
+
+30.3      Replication Evidence And Its Limits
+
+Does each evidence family refer to the declared candidate and target?
+
+                                        likelihood
+              declared surface                            replay and OBC         published objects
+                                      and posterior
+
+
+Visual. Evidence attaches only when model, parameters, data, and target match.
+Technical Verification Record                                                                      486
+
+Return to the earlier visual. Each positive result retains its target-specific limit.
+     With Dynare’s role bounded as an independent bridge rather than an original package, the
+source and runtime paths can now be joined. The four statements below are the accumulated result
+of the same chain, not a new executive summary: a restricted candidate exists, public objects replay,
+exact regime validation fails, and stronger claims require additional evidence.
+     The evidence supports a careful four-part statement.
+     First, a restricted pydsge–Dynare candidate surface is coherent enough to be studied. The
+likelihood bridge is close, the mapping between data and observables is documented, and limited
+posterior diagnostics exist for the restricted surface. This is a serious code result.
+     Second, the public author-output path reproduces the headline reported LSAP numbers. That
+matters because it prevents an unfair conclusion that the published counterfactual numbers are
+simply unavailable or arithmetically unreproducible.
+     Third, the strongest structural counterfactual claim remains blocked. The official policy masks
+have not passed exact lower-bound regime validation, the fresh regeneration pipeline remains on a
+flagged lower-bound path, and no accepted approximation-error bound has been supplied for the
+reported effect sizes. Therefore the report can defend a stored-output replay claim and a restricted
+code-bridge claim. It cannot yet defend a full independent structural replication claim.
+     Fourth, the published-results dossier is now partial rather than absent. The author path
+regenerates the main-paper Figure 1 balance-sheet graph and the Figure 2–3 counterfactual graph
+files, and D270 matches the printed Table 1–2 posterior summaries with the exact author sampler-
+backed route. D288 adds full published-draw-count author-style Figure 4–5 impulse-response
+artifacts, and the report includes documented side-by-side comparison with the rendered published
+figures. The remaining Figure 4–5 limitation is comparison strength, not sampler access or draw
+count. The appendix figures and tables remain open. The report therefore has partial published-
+object replay and comparison, not full graph/table replication of the official RES paper and online
+appendix.
+
+
+30.4     Evidence Requirements For Stronger Comparisons
+The items in this section are not a reason to stop the scientific analysis. They distinguish two target
+classes. For the restricted active-lambda forensic report, they must be stated honestly as limitations,
+route unresolved issues, or future upgrade paths. For a final full-BGS replication claim, they would
+have to be closed by new evidence. The lower-bound/OBC issue is not listed here as an ordinary
+debugging unresolved issue; it is documented as an accepted-method approximation boundary with
+exact structural validation as a limitation.
+
+   1. Model choice. The restricted candidate model for this restricted package is declared: active-
+      lambda source-led, with D246 source-led and limited B16 retained as predecessor evidence.
+      That closes the surface decision for the restricted report. It does not settle whether a final
+      full model should be a source-led liquidity candidate, a positive-liquidity candidate, or a fully
+      restored BGS candidate. Any promoted full-BGS surface would need matched pydsge and
+      Dynare implementations of that same surface.
+
+   2. Posterior evidence. The selected candidate needs posterior evidence at the claim level being
+      made. Limited-B16 and restricted-D246 evidence help explain the debugging history, but they
+      do not automatically validate a full active-liquidity BGS model. For the restricted report, the
+      posterior statement is bounded posterior mechanics plus a ridge/nonidentification limitation.
+Technical Verification Record                                                                   487
+
+  3. QE and liquidity effect sizes. Stored author-output replay reproduces the headline numbers,
+     and the author/OccBin-family route is usable as accepted-method approximation evidence.
+     That closes the restricted-report wording. It does not show that the reported numbers are
+     independently regenerated exact structural lower-bound effects.
+
+  4. Independent regeneration. The current report can explain which objects are stored-output
+     replay, which are package-local code bridges, and which are approximation objects. A final
+     independent replication would still require a fresh student to start from the model, data,
+     posterior objects, shocks, and policy masks and regenerate the reported quantities under an
+     accepted regime or approximation contract.
+
+  5. Synthetic or known-truth validation. The current synthetic work is strong cross-software
+     likelihood-parity evidence and useful validation preparation. It is not a full known-DGP
+     recovery evidence for the final selected model. The D295 transfer audit makes the selected-
+     surface boundary explicit: D246’s accepted-equivalent synthetic evidence does not transfer
+     to the live active-lambda source-led surface. D296 then runs the active-lambda same-surface
+     generated-data test directly. On the zero-shock path and two 0.15-scale nonzero synthetic
+     paths, the lower-level Dynare likelihood and the pydsge likelihood agree to about 3.83 × 10−11
+     in the worst case. This is now active-lambda generated-data likelihood parity evidence. D297
+     then repeats a bounded recovery/profile localizer on the two nonzero active-lambda paths.
+     The scale-consistent generating vector is not locally dominant under that profile: lowering
+     σi by 20% improves the first path by about 7.20 posterior units, and lowering σr by 20%
+     improves the second path by about 7.84 posterior units. Dynare selected-point replay agrees
+     with pydsge at those truth and winner points, so this is not evidence of a pydsge-only artifact.
+     D298 then expands the same question to eight additional active-lambda synthetic paths. All
+     eight have material profile winners above the 0.5-log-unit localizer threshold; five select a
+     higher θ, two select a lower σi , and one selects a lower σr . Three of the eight winners sit
+     on a profile-grid boundary, which means the exercise is an unresolved-issue classifier rather
+     than a finished recovery proof. The selected Dynare spot replays pass with worst residual
+     about 2.18 × 10−11 . The selected-surface validation unresolved issue is therefore systematic
+     active-lambda profile geometry, not merely a two-sample accident or pydsge-only likelihood
+     artifact. D299 then asks what kind of geometry this is. It combines the three D298 winner
+     families in a bounded local grid: θ, σi , and σr . Seven of the eight paths are classified as
+     a combined θ-shock-variance ridge, one path is classified as lower-shock-variance boundary
+     dominance, and no path is classified as a pure interior-θ problem. The largest two-dimensional
+     gain is about 23.67 log units relative to the scale-consistent truth, and the largest increment
+     over the best one-dimensional profile is about 14.78 log units. D300 then repeats the same
+     classifier on four longer 372-observation generated samples. The ridge is still present in all
+     four longer paths, so it does not disappear when the sample is lengthened. But the mean two-
+     dimensional gain per observation falls to about 0.0416, roughly 0.327 of the D299 comparator,
+     and the mean increment over the one-dimensional profile falls to about 0.0199 per observation.
+     D301 then asks whether this ridge transfers out of sample inside the same generated paths.
+     It uses the first 186 observations to choose a bounded θ, σi , σr ridge winner and evaluates
+     that winner on the second 186 observations. Three of four first-half winners improve holdout
+     likelihood by more than the 0.5-log-unit diagnostic threshold, and the mean holdout likelihood
+     gain is about 2.20, or 0.0118 per observation. The full-sample D300 winners improve holdout
+     likelihood in all four paths. That is the current selected-surface validation unresolved issue:
+     persistent, sample-length-sensitive, and bounded-holdout-supported θ-shock-variance ridge
+Technical Verification Record                                                                       488
+
+     geometry. D302 then compares that synthetic ridge against the actual-data active-lambda
+     posterior surface around four current anchors: the active-lambda mode, the two D282 best
+     posterior points, and the D282 pooled coordinate median. Two anchors show material aligned
+     posterior gains, while two do not. The mean best posterior gain is about 1.37 log units and
+     the mean best likelihood gain is about 0.70, but actual-data alignment is only 2/4. This
+     weakens the case that the synthetic ridge by itself justifies a model-surface revision. It is still
+     not posterior recovery, a publication-grade known-DGP validation evidence, or final full-BGS
+     validation.
+     The later ridge audit sharpens this conclusion. The issue is not merely that a few synthetic
+     exercises choose a different local point. The live posterior surface has a specific weak direction.
+     Along this direction, θ rises while the investment-shock and monetary-policy-shock scales
+     fall. Economically, this means that the banker continuation/amplification parameter and
+     the primitive shock variances can compensate for one another over the currently inspected
+     objects. D384 defines this monitored ridge direction from the synthetic and holdout evidence
+     as approximately
+                                 (dθ, dσi , dσr ) ∝ (0.404, −0.532, −0.744).
+     D385 then projects the existing short active-lambda posterior chains onto that direction.
+     Those chains do move along the ridge and the two seeds agree reasonably near the inherited
+     starting region: the ridge-coordinate standard deviations are about 0.055 and 0.062, the seed
+     medians differ by only about 0.037 pooled standard deviations, and a rough split diagnostic
+     for the ridge coordinate is about 1.01. This says that the inherited short posterior mechanics
+     are not numerically collapsed at the starting point.
+     But D386 asks the more important committee question: what happens if the chains are
+     deliberately started at separated locations along the ridge? Three bounded chains are
+     initialized at negative, central, and positive ridge positions. All three chains are finite and
+     move, with acceptance fractions around 0.32, and the central-bank-liquidity parameter does
+     not collapse to zero. However, the ridge-separated starts do not merge. Their final ridge
+     medians remain near −0.099, −0.004, and 0.099. The separation is about 8.28 pooled standard
+     deviations, while the best log posterior values remain comparable, with a spread of only about
+     4.83 log units. The rough split diagnostic for the ridge coordinate is about 3.82. This is
+     exactly the pattern that blocks a stronger posterior claim: separated ridge locations remain
+     plausible over the bounded diagnostic, so a generic longer chain would not by itself answer
+     which economic decomposition is identified.
+     The report therefore treats the active-lambda posterior evidence as bounded posterior-
+     mechanics evidence with a live ridge/nonidentification unresolved issue. It supports the
+     restricted code and diagnostic narrative. It does not support publication-grade posterior
+     convergence, a final full-BGS parameter surface, or a clean known-truth recovery statement.
+
+  6. Published-results and appendix objects. Published-results graph and table replication
+     is partial and now precisely classified. The author path regenerates main-paper Figures 1–3,
+     provides exact sampler-backed comparisons for Tables 1–2 and Appendix Table D.1, and gives
+     full published-draw-count author-style regenerations of Figures 4–5. The appendix mechanism
+     analysis now also has bounded sampler-backed candidate diagnostics for Figures E.1–E.3,
+     F.4–F.5, G.6, and H.7–H.8. Exact appendix identity for F.4–F.5 and G.6 remains open
+     because the bounded diagnostics use 12 reconstructed draws and expose timing or saved-object
+     uncertainty. D274 classifies Appendix I–L as source-route blocked for same-object replication:
+     those objects need variant-specific models, sample windows, observables, posterior outputs,
+Technical Verification Record                                                                    489
+
+     and plotting routes. D292 refreshes the public route and finds it unchanged, so this is now
+     a current public-route unresolved issue rather than a stale source inspection. Appendix I,
+     J, and K are locally actionable model or sample-variant seeds, and D309 classifies them as
+     bounded local mode-ready candidates. Later bounded repair and source-anchor work makes
+     that statement more precise. Appendix I is finite even after projection to the published root
+     anchors, but its source-projected local cloud still improves materially and remains pre-sampler.
+     Appendix K is finite and substantially improved under the repaired source-root guard, but the
+     source-guarded cloud still has active central-bank-liquidity and persistence slopes. None has the
+     same-variant posterior/output route needed for published table or figure replication. Appendix
+     L now has a finite source-preferred package-local borrowing-household approximation, but its
+     state-control, steady-state, observable, prior, and posterior/output contracts remain too weak
+     for an accepted sampler or same-object output route. Coordinate-level or pixel-level Figure
+     4–5 reproduction remains a stronger optional comparison. The formal rendered comparison
+     for main-paper Figures 1–5 has now been done: Figures 1–3 support object-level author-path
+     visual replay, while Figures 4–5 now have full published-draw-count author-style sampler
+     evidence but remain short of full published-figure identity.
+
+    These frontiers are the difference between a full-BGS report with honest boundaries and a final
+full-BGS replication claim. The former is now a valid report genre: it tells the committee what has
+been reconstructed, what the report can defend, and which scientific claims remain out of scope.
+The latter would require the upgrade paths above to close with new evidence.
+

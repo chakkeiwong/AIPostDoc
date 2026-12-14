@@ -1,0 +1,312 @@
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                                  346
+
+20.1.3    Parameter coordinates, priors, and covariance
+The next translation is easy to mistake for statistical housekeeping. It is better understood as
+three translations of the same physical knob. The economist names a bounded quantity, such as a
+persistence between zero and one. The sampler moves an unconstrained numerical dial. A prior
+says how plausible different positions of the economic knob are, and a covariance says how a local
+cloud of joint movements is shaped. Translating the position but not its density or its local scale
+describes a different experiment.
+
+                sampler dial      economic knob         derived economy          model prediction
+                    z                  θ(z)                 ϕ(θ), η(θ)            and likelihood
+
+                 prior density and covariance move through the same map
+      Visual. Matching the printed value of θ is not enough. The prior density, local covariance, and every
+      derived steady-state coefficient must travel through the same coordinate map before two programs
+      evaluate the same economy.
+
+   We take the translations one at a time.
+
+First translation: from an unconstrained dial to an economic parameter
+Samplers often work on an unconstrained coordinate z while the economic parameter θ lies in (a, b).
+A complete bounded transform is
+                                                   1
+                                        s(z) =         ,                                                 (20.23)
+                                               1 + e−z
+                                        θ(z) = a + (b − a)s(z),                                          (20.24)
+                                         dθ
+                                             = (b − a)s(z)[1 − s(z)].                                    (20.25)
+                                         dz
+For example, a persistence constrained to (0, 1) is ρ = s(z). At z = 0, ρ = 1/2 and dρ/dz = 1/4;
+near either boundary, the derivative shrinks, so equal sampler steps produce smaller economic
+movements.
+
+Second translation: carry the probability density with the parameter
+If the declared prior density pθ is on the economic parameter, the density in sampler coordinates is
+not merely pθ (θ(z)). Change of variables gives
+                                                                          dθ
+                                    log pz (z) = log pθ (θ(z)) + log         .                           (20.26)
+                                                                          dz
+Omitting the Jacobian changes the posterior target. Conversely, if the prior is declared directly on z,
+adding this Jacobian would also change the target. The report must therefore say which coordinate
+owns the prior before comparing posterior kernels.
+
+Third translation: recompute economic consequences and local scale
+The coordinate transform has moved the primitive parameter; the economic quantities built from
+that parameter must move with it. Derived steady-state parameters are therefore recomputed after
+transformation. If, for illustration, leverage is
+                                                         η(θ)
+                                              ϕ(θ) =              ,                                      (20.27)
+                                                       λ − νk (θ)
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                            347
+
+then the two programs must evaluate η, νk , and ϕ from the same transformed primitive vector in
+the same economic order. Copying a stored ϕ while changing θ compares different steady states
+even when the primitive coordinates appear to match.
+   Covariance must be translated through the same coordinate map. Let J = ∂θ/∂z ′ at the mode.
+For small movements, dθ ≃ Jdz, so
+
+                                   Σθ ≃ JΣz J ′ ,       Σz ≃ J −1 Σθ J −′                           (20.28)
+
+when the relevant Jacobian is nonsingular. The corresponding local Hessians obey Hz ≃ J ′ Hθ J
+at a stationary point, where gradient terms from the nonlinear transform vanish. Away from a
+stationary point, those second-derivative terms must be retained. A positive-definite numerical
+proposal covariance therefore establishes that a proposal can be drawn; it does not establish that
+the posterior is well identified or that a short chain has converged.
+    The physical point is simple. If a sampler moves bank survival, it must also move every steady-
+state leverage and continuation coefficient implied by bank survival. If one program turns the dial
+while another freezes those consequences, their equal-looking parameter vectors describe different
+economies. The detailed evidence chapter supplies the coordinate-by-coordinate program map and
+Hessian algebra; the three translations above are the premises needed to understand the evidence
+that follows.
+A parameter does not become less economic because a sampler calls it coordinate 17. But coordinate 17
+must still be translated before its prior, covariance, or multiplier can be interpreted.
+    The same scalar example also shows what a likelihood is doing. Conditional on a fixed one-period
+state prediction ybt , suppose the only remaining uncertainty is Gaussian measurement error with
+variance ση2 . The contribution of one observation is then
+
+                                         1              (yt − ybt )2
+                                            "                           #
+                                   ℓt = − log(2πση2 ) +              .                              (20.29)
+                                         2                  ση2
+
+The first term records the scale of the declared noise; the second penalizes a prediction that misses
+the observation. If the predicted hidden state is itself uncertain, the filter replaces ση2 by the full
+predictive observation variance, which contains both state and measurement uncertainty. A full
+filter adds these contributions over dates while integrating over the hidden states. Thus a likelihood
+comparison is not a vague score for a file: it asks whether two declared transitions, measurement
+maps, and uncertainty conventions assign similar probability to the same observed history.
+     Given a regime solution, parameter point, and data window, a filter integrates over the hidden
+states and produces the likelihood
+
+                                   ℓ(ϑ; M, y1:T ) = log p(y1:T | ϑ, M ),                            (20.30)
+
+ where M names the complete candidate model, including branch choices and solution rule. The
+posterior kernel adds the prior:
+
+                                  K(ϑ) = ℓ(ϑ; M, y1:T ) + log p(ϑ | M ).                            (20.31)
+
+    For completeness, the normalized density represented by this log kernel is
+
+                                                    p(y1:T | ϑ, M )p(ϑ | M )
+                             p(ϑ | y1:T , M ) = R                               .                   (20.32)
+                                                    p(y1:T | v, M )p(v | M ) dv
+
+The denominator normalizes the density; the kernel omits only this constant.
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                      348
+
+   Equations (20.1)– (20.31) explain why two programs can disagree without disagreeing about the
+economics. They may use different dates, observable transformations, parameter coordinates, prior
+normalizations, or regime paths. Conversely, programs can agree perfectly on a deliberately shared
+but scientifically incomplete candidate. Cross-software agreement tests implementation identity; the
+source and derivation decide whether that identity is the target we intended.
+
+
+20.2      What “the same model” requires
+
+What must two implementations hold fixed before their likelihoods are comparable?
+
+                                                 match row by row
+
+
+                     Implementation A                          Implementation B
+                     1. equations and timing                   1. equations and timing
+                     2. parameters and transforms              2. parameters and transforms
+                     3. data, measurement, covari-             3. data, measurement, covari-
+                     ance, and priors                          ance, and priors
+                     4. initial state, shocks, and             4. initial state, shocks, and
+                     regime path                               regime path
+
+
+
+Visual. Same variable names are insufficient; every mathematical receiver must match.
+
+    Before comparing pydsge and Dynare, six economic and statistical choices must mean the same
+thing in both programs:
+
+   1. the structural equations and all helper definitions;
+
+   2. the state ordering, predetermined variables, and timing;
+
+   3. the branch choices for bank discounting, entrant assets, investment shock scaling, bonds,
+      liquidity, and capital services;
+
+   4. the lower-bound solution and regime selector;
+
+   5. the observable names, transformations, data values, and date window;
+
+   6. the parameter point, transformations, support, and separation of likelihood from prior density.
+
+     This is why a chronology of software failures cannot be the reader’s route. A historical Python
+object may fail to load before any one of these scientific objects is evaluated. A local compatibility
+shim that restores the old serialization meaning is then a connector repair. It neither corrects nor
+corrupts the economic equations. A sign or timing change inside the bank discount factor is different:
+it changes Tst (ϑ) and therefore the model being scored.
+     The public BGS route could be loaded under a compatible historical pydsge environment without
+editing the original author-output objects. This is positive access evidence. The local Dynare
+files are translations produced by the reconstruction, not files supplied by BGS. They create an
+independent software language in which to evaluate a declared candidate.
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                                  349
+
+20.3       The restricted matched-model experiment
+
+Where does the small likelihood residual come from?
+
+                     likelihood                                    posterior-          same param-
+                                        prior accounting                                eter point
+                      residual                                  kernel residual
+
+
+
+Visual. Most of the local kernel difference is prior accounting, while the tested likelihoods are close.
+
+    The cleanest comparison freezes one candidate M , one parameter vector ϑ, and one data path
+y1:T . Let the pydsge and Dynare posterior kernels be KP and KD , with likelihoods ℓP , ℓD and prior
+terms πP , πD . Think of the comparison as two balances. The likelihood balance asks how well the
+declared economy predicts the same data. The prior balance asks how each program accounts for
+the same parameter values. The posterior kernel adds the two. If only the total differs, we do not
+yet know which balance caused it; the decomposition answers that question.
+    At one matched parameter point, the recorded decompositions are
+
+     KP = −992.0206707582074,               ℓP = −952.7910998947327,              πP = −39.22957086347467,
+    KD = −993.8438,                        ℓD = −952.8445861069526,               πD = −40.9992138930474.
+
+Subtracting program D from program P gives
+
+                KP − KD = 1.8231292,           ℓP − ℓD = 0.0534862,          πP − πD = 1.7696430.          (20.33)
+
+    Almost all of the posterior-kernel difference is prior accounting. The likelihood residual is about
+0.0535 log units at this point. The later active-liquidity paper-consistent comparison probes four
+declared parameter points, including posterior-diagnostic locations and a pooled coordinate median.
+All four pass the inherited residual tolerance; the worst absolute likelihood residual is about 0.326
+log units, below the predeclared one-log-unit diagnostic tolerance.
+    The belief update is specific. A one-codebase implementation quirk is a less plausible explanation
+of the restricted likelihood because a translation in a different model language produces closely
+aligned scores. This does not make the restricted candidate the unique BGS model. Both programs
+were deliberately instructed to evaluate it.
+
+
+20.4       A generated-data experiment and two instructive failures
+
+How did shock-name lookup and declared shock scale create two different generated
+truths?
+
+                                                  intended generator
+
+
+
+
+                   shock-name                      scale-mismatched                    test actually run
+                     fallback                            truth
+
+
+
+Visual. A recovery test is defined by the generator and declared truth together.
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                               350
+
+   A synthetic experiment should be simpler: generate data from a known parameter vector and
+ask whether each implementation scores the same generated object. Two early attempts did not use
+the data-generating specification they claimed to test.
+   First, the generator searched for shock names such as e_i in a parameter list whose standard-
+deviation entries were named sig_i. The failed lookup invoked a fallback scale. Second, shocks
+were generated at 0.15σj while the evaluator’s “truth” vector declared full σj . In both cases the
+quantity actually computed differed from the claimed known-truth quantity. Those comparisons
+were wrong relative to their stated target.
+   After repairing the shock-name map, measurement covariance, and declared shock scale, pydsge
+and Dynare evaluate the same active-liquidity generated-data likelihoods to numerical tolerance.
+Across a zero-shock path and two nonzero paths, the worst residual is about
+
+                                                     3.83 × 10−11 .                                     (20.34)
+
+This is strong implementation parity for the generated object. It is not clean recovery of the known
+parameters. The repaired comparison also exposes why a “known object” must include the full
+model block, not just the shock vector and observations. Liquidity enters contemporaneous capacity,
+continuation value, retained earnings, persistence, and measurement. Before a ridge in that model
+can be interpreted as weak identification, we must state which of those channels the generated
+object actually contains.
+
+
+20.5       Why active liquidity is not one switch
+
+Which link carries the effect back from policy and measurement to liquidity stock?
+
+                                   liquidity stock                    shadow value
+
+
+
+
+                                    policy and                        bank capacity
+                                   measurement
+
+
+Visual. Activating one coefficient while leaving the other receivers unchanged defines a different or
+incomplete model.
+
+    The generated-data repair held measurement covariance and shock scaling fixed; it did not
+define what it means to switch liquidity off. The liquidity block illustrates how that software-level
+question reaches an economic definition problem. It is tempting to set a direct coefficient λCBL
+to zero and say that liquidity has been removed. But the bank constraint contains the effective
+contemporaneous coefficient
+                                        (λCBL + νCBL )Lqt ,                                  (20.35)
+and liquidity also affects continuation values and lagged retained earnings. At the positive-liquidity
+anchor used in the reconstruction,
+
+        λCBL = 0.149,         νCBL = 0.74106106027890639,                  λCBL + νCBL ≃ 0.8901.        (20.36)
+
+The four-decimal sum matches the precision warranted by the rounded λCBL input; displaying
+seventeen digits would falsely suggest that the rounded addends determine all of them.
+CHAPTER 20. FROM COMPUTED OBJECT TO EVIDENCE                                                       351
+
+    Turning the first term to zero does not turn (20.35) to zero. To see why the second term survives,
+start from its steady-state continuation equation:
+
+                           νCBL = βθρcbl [(1 + µ)νCBL + µλCBL + ΩR] .
+
+The left side is the value today of one extra unit of future liquidity. On the right, βθρcbl discounts
+the chance that the liquidity stock persists to a surviving banker. The bracket then contains three
+benefits: the future continuation value itself, the direct relaxation of the incentive constraint, and
+the retained cash flow valued by ΩR.
+    Collect the terms containing νCBL :
+
+                        νCBL − βθρcbl (1 + µ)νCBL = βθρcbl (µλCBL + ΩR),
+                                                    βθρcbl (µλCBL + ΩR)
+                                             νCBL =                      .
+                                                      1 − βθρcbl (1 + µ)
+
+Thus λCBL = 0 still leaves a positive continuation value whenever liquidity persists and the retained-
+value term ΩR remains. By contrast, ρcbl = 0 makes νCBL = 0: a one-period intervention has no
+continuation value, although it may still have a contemporaneous direct effect if λCBL ̸= 0. The
+denominator also reveals a stability condition. As βθρcbl (1 + µ) approaches one, continuation feeds
+back on itself and the shadow value becomes very large.
+    A no-liquidity experiment must therefore specify the level liquidity object, its zero steady state,
+the direct incentive coefficient, continuation shadow value, persistence, retained-earnings equation,
+and GDP-scaled measurement relation together. A covariance repair or a longer chain cannot decide
+that economic definition. Once the complete liquidity block is declared, the computational tests can
+tell us whether two programs evaluate it and whether the data distinguish its parameters. They
+cannot supply the missing source choice themselves.
+
+
+20.6     What this chapter establishes
+The restricted model can be loaded, translated, and scored in two programs. At tested points, its
+likelihoods agree closely; on repaired generated data, they agree to numerical precision. These
+results establish that the declared candidate is a real cross-software computational object. They do
+not establish that it is the unique full BGS object, that its posterior is well identified, or that its
+lower-bound counterfactual is exact.
+    The remaining questions are now carried forward inside this same evidence route: what the
+posterior distinguishes, what the released objects reproduce, whether the lower-bound path satisfies
+its own inequalities, and which published tables and figures are the same object. The next section
+begins with posterior geometry because a replay can reproduce a headline without identifying the
+mechanism that generated it; the later sections then carry that distinction into regime validity and
+the final diagnosis.
+

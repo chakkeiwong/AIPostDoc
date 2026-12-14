@@ -1,0 +1,5 @@
+# D339 Node 001: Same-Object OBC Approximation-Error Bound
+
+Verdict: `D339_PREFIX_AND_H102_BOUNDARY_ONLY_FULL_PATH_BLOCKED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d339_same_object_obc_approximation_error_bound_2026_07_02/run/d339_same_object_obc_approximation_error_bound_result.json`.

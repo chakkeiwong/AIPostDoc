@@ -1,0 +1,1300 @@
+{
+  "created_at": "2026-05-15T08:47:52+08:00",
+  "policy": "Research-salvage and tool-design ledger. Problems are forensic objects, not proof of paper or code error.",
+  "problem_cards": [
+    {
+      "anomaly": "Paper C.80 states a max/ZLB expression while the YAML contains an interior Taylor-rule equation for rn and a separate r = rn constraint note. Public pydsge documentation now supports interpreting the YAML constraint block as the model-file representation of a max/OBC constraint.",
+      "hypotheses": [
+        {
+          "claim": "C.80 is a literal ZLB/max rule for the constrained policy rate.",
+          "id": "H0",
+          "result": "supported_as_possible",
+          "test_plan": "Derive the complementarity representation and compare to OBC syntax.",
+          "world": "literal_paper"
+        },
+        {
+          "claim": "YAML rn is the shadow/interior rate and OBC machinery imposes the constrained rate elsewhere.",
+          "id": "H1",
+          "result": "supported_by_external_documentation",
+          "test_plan": "Compare YAML constraint r=rn and x_bar against pydsge documented max-constraint convention.",
+          "world": "code_yaml"
+        },
+        {
+          "claim": "In this RANK/exogenous-QE YAML, the constraint is inactive, specialized, or represented by a separate block.",
+          "id": "H2",
+          "result": "surviving_world",
+          "test_plan": "Review approved model-spec semantics and runtime diagnostics if later permitted.",
+          "world": "implementation_shortcut"
+        },
+        {
+          "claim": "Paper and YAML are inconsistent.",
+          "id": "H3",
+          "result": "unsafe_to_claim",
+          "test_plan": "Reject H0-H2 first.",
+          "world": "paper_error_code_bug"
+        }
+      ],
+      "layer": "timing",
+      "next_forensic_action": "Implement or use an OBC-aware inspector/runtime fixture that carries inequalities and solver semantics; do not promote r=rn or product-zero arithmetic to runtime correctness.",
+      "primitive_derivation": {
+        "attempted": true,
+        "artifact": "Complementarity representation for r_t = max(x_bar, rn_t): r_t >= x_bar, r_t >= rn_t, and (r_t-x_bar)*(r_t-rn_t)=0.",
+        "assumptions": [
+          "assump-c80-001: YAML r is constrained, rn is the interior/shadow Taylor rate, and x_bar is the lower bound.",
+          "assump-c80-003: The diagnostic Dynare branch can record r=rn only as an unconstrained/source placeholder; it cannot emulate the occasionally binding max operator."
+        ],
+        "result": "Semantics mapping is supported by pydsge documentation and YAML witnesses; constrained-regime runtime behavior remains unvalidated."
+      },
+      "problem_id": "bgs-problem-0001",
+      "rejected_worlds": [],
+      "salvage_question": "Can the ZLB/OBC mechanism be reconstructed without treating either the paper max equation or YAML Taylor rule as ground truth?",
+      "status": "obc_fixture_diagnostics_completed_runtime_unvalidated",
+      "stop_reason": null,
+      "surviving_worlds": [
+        "literal_paper",
+        "shadow_rate_plus_obc",
+        "inactive_or_specialized_constraint",
+        "complementarity_representation_world",
+        "diagnostic_unconstrained_placeholder_world",
+        "literal_max_fail_closed_world",
+        "product_zero_with_missing_inequalities_world",
+        "pydsge_placeholder_requires_runtime_world"
+      ],
+      "tests": [
+        {
+          "allowed_in_phase": true,
+          "id": "T1",
+          "interpretation": "Algebra cannot compare max/OBC semantics to an interior Taylor rule.",
+          "result": "blocked",
+          "type": "algebra"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T2",
+          "interpretation": "pydsge docs support interpreting r=rn with x_bar as a max/OBC model-file representation.",
+          "result": "pass",
+          "type": "external_documentation"
+        },
+        {
+          "allowed_in_phase": false,
+          "id": "T3",
+          "interpretation": "No Dynare harness can be generated until a closed surviving rate block exists.",
+          "result": "not_run",
+          "type": "dynare"
+        },
+        {
+          "id": "T4",
+          "type": "complementarity_derivation",
+          "allowed_in_phase": true,
+          "result": "pass_as_semantics_artifact",
+          "interpretation": "r=max(x_bar,rn) can be represented as two inequalities plus one product-zero disjunction; this is a semantics artifact, not a Dynare solve."
+        },
+        {
+          "id": "T5",
+          "type": "dynaremcp_source_gate",
+          "allowed_in_phase": true,
+          "result": "pass_diagnostic_only",
+          "interpretation": "Iteration 7b contains the source placeholder r=rn and 75 translatable equations, but no max/complementarity runtime semantics."
+        },
+        {
+          "id": "T6",
+          "type": "runtime_obc_gate",
+          "allowed_in_phase": false,
+          "result": "not_run",
+          "interpretation": "No pydsge/Dynare OBC runtime execution was allowed or performed."
+        },
+        {
+          "id": "T7",
+          "type": "literal_max_fixture",
+          "allowed_in_phase": true,
+          "result": "fail_closed_translation_gap",
+          "interpretation": "DynareMCP source/timing sees r=max(x_bar,rn), but bounded translation and residual evaluation explicitly reject max as unsupported."
+        },
+        {
+          "id": "T8",
+          "type": "product_zero_fixture",
+          "allowed_in_phase": true,
+          "result": "pass_arithmetic_incomplete_semantics",
+          "interpretation": "Product-zero complementarity is translatable and residual-testable in toy regimes, but it omits required inequalities."
+        },
+        {
+          "id": "T9",
+          "type": "placeholder_fixture",
+          "allowed_in_phase": true,
+          "result": "pass_interior_fail_constrained_without_runtime",
+          "interpretation": "r=rn passes the unconstrained regime but fails a constrained-regime assignment, so it must be tagged as runtime-placeholder evidence."
+        }
+      ],
+      "tool_design_lessons": [
+        "DynareMCP needs an OBC/ZLB semantics inspector for approved YAML/model specs.",
+        "MathDevMCP should represent complementarity/max operators as first-class derivation artifacts.",
+        "Post-doc evidence collection can turn missing semantics into cited evidence without interrupting the user.",
+        "DynareMCP needs a first-class OBC/complementarity inspector that can read YAML constraint blocks and emit branch-testable complementarity objects.",
+        "Diagnostic source parity should explicitly label r=rn as an unconstrained placeholder when the original model relies on an external OBC solver.",
+        "OBC tooling must distinguish literal max, arithmetic complementarity, and pydsge-style source placeholders."
+      ],
+      "witnesses": [
+        {
+          "claim": "r^n_t = max{0, r^s_t}",
+          "kind": "paper",
+          "location": "Appendix C.5, C.80, Phase 3b tr-c80",
+          "reliability": "stable transcription but semantics unresolved"
+        },
+        {
+          "claim": "rn is a Taylor-rule/interior-rate equation and r = rn appears in a constraint block",
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml line 139 and Phase 3a constraint note",
+          "reliability": "raw YAML witness, not runtime semantics"
+        },
+        {
+          "claim": "Algebraic equivalence to the Taylor rule is not the right test.",
+          "kind": "algebra",
+          "location": "Phase 3d C80_obc_zlb_not_algebraically_comparable_to_interior_rule",
+          "reliability": "checked limitation"
+        },
+        {
+          "claim": "A max constraint i_t=max(i_t^*, i_ELB) is expressed in the model file as i_t=i_t^*, with the lower bound denoted x_bar.",
+          "kind": "external_documentation",
+          "location": "pydsge module documentation, ext-pydsge-docs-002",
+          "reliability": "primary_tool_documentation"
+        },
+        {
+          "claim": "x_bar is defined in the BGS YAML.",
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml line 205",
+          "reliability": "raw YAML witness"
+        }
+      ]
+    },
+    {
+      "anomaly": "Earlier text-extraction/transcription read C.76 as gamma*theta, which created a literal scaling mismatch. Rendered PDF page 57 shows the factor is theta/gamma, matching YAML line 66. The C.76 old-banker net-worth sub-block maps term-by-term to YAML line 66 under the visual/page-image transcription. The remaining issue is not the leading gamma factor; it is full-model closure and the C.77 new-banker entry mapping choice between bank-held assets and YAML aggregate k/b aliases.",
+      "hypotheses": [
+        {
+          "claim": "The visual page-image C.76 transcription has theta/gamma leading scaling and is compatible with YAML line 66 at the old-banker-law term level.",
+          "id": "H0",
+          "result": "supported_by_page_image_and_residual_test",
+          "test_plan": "Compare rendered page-image factor and run term-by-term algebraic residual against YAML line 66.",
+          "world": "literal_paper"
+        },
+        {
+          "claim": "Growth normalization is present as theta/gamma, but the earlier gamma*theta mismatch is a text-extraction artifact rather than a live normalization contradiction.",
+          "id": "H1",
+          "result": "reclassified_extraction_artifact_for_leading_factor",
+          "test_plan": "Derive from banker balance sheet, survival/new-banker terms, returns, and growth normalization.",
+          "world": "derivation_from_primitives"
+        },
+        {
+          "claim": "The multi-line PDF transcription lost structure or signs.",
+          "id": "H2",
+          "result": "supported_for_leading_factor_text_extraction_artifact",
+          "test_plan": "Use page-crop assisted transcription and equation layout reconstruction.",
+          "world": "parser_tool_artifact"
+        },
+        {
+          "claim": "YAML line 66 implements the visually reviewed normalized banking net-worth law for the C.76 old-banker component.",
+          "id": "H3",
+          "result": "supported_for_subblock_not_full_model",
+          "test_plan": "Use visual transcription plus algebraic residual test and DynareMCP source/timing diagnostics for a diagnostic branch.",
+          "world": "code_yaml"
+        },
+        {
+          "claim": "Paper or YAML is wrong.",
+          "id": "H4",
+          "result": "unsafe_to_claim_after_page_image_supports_yaml_factor",
+          "test_plan": "Reject H0-H3 first.",
+          "world": "paper_error_code_bug"
+        }
+      ],
+      "layer": "derivation",
+      "next_forensic_action": "Combine C.76 visual/YAML old-banker sub-block with dominant C.77 paper-bank-held branch for the next banking-block reconstruction. Keep YAML aggregate C.77 as implementation-shortcut candidate.",
+      "primitive_derivation": {
+        "artifact": "C.76 old-banker net-worth transition from C.24 balance sheet law, C.76 page-image transcription, and YAML line 66 term mapping.",
+        "assumptions": [
+          "Use rendered PDF page 57 visual transcription for the leading theta/gamma factor.",
+          "Map Rd to YAML R in the C.76 deposit and lagged-net-worth terms, consistent with the YAML steady-state convention.",
+          "Map central bank liquidity term L^q_{t-1} to YAML cbl(-1)/Y in line 66.",
+          "Treat C.77 new-banker entry mapping as a separate branch node because YAML line 68 uses aggregate k/b while paper C.77 uses bank-held kb/bb."
+        ],
+        "attempted": true,
+        "result": "C.76 leading-factor blocker closed for the old-banker sub-block; full model closure and C.77 branch choice remain unresolved."
+      },
+      "problem_id": "bgs-problem-0002",
+      "rejected_worlds": [
+        "literal_same_bracket_gamma_scaling_mapping_from_text_extraction",
+        "c76_leading_factor_as_live_gamma_theta_contradiction"
+      ],
+      "salvage_question": "Can the banking net-worth law be reconstructed from banker primitives despite a failed literal gamma-scaling mapping?",
+      "status": "page_image_corrected_scaling_and_subblock_diagnostic_tested",
+      "stop_reason": null,
+      "surviving_worlds": [
+        "visual_page_c76_theta_over_gamma_yaml_line_66_subblock",
+        "yaml_normalized_law_world_for_old_banker_component",
+        "c77_alias_branch_world",
+        "c77_yaml_literal_aggregate_k_b_branch_world"
+      ],
+      "tests": [
+        {
+          "allowed_in_phase": true,
+          "id": "T1",
+          "interpretation": "Rejects only the tested literal gamma-scaling mapping.",
+          "result": "fail",
+          "type": "algebra"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T3",
+          "interpretation": "If the paper-side bracket equals the YAML-side bracket divided by gamma^2, the leading scaling residual is zero.",
+          "result": "pass_under_assumption",
+          "type": "algebra"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T2",
+          "interpretation": "Timing of lagged banker assets and returns cannot be certified from current transcription.",
+          "result": "blocked",
+          "type": "timing"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T4",
+          "interpretation": "Rendered page 57 shows C.76 has theta/gamma, reclassifying the gamma*theta mismatch as extraction/transcription artifact.",
+          "result": "pass",
+          "type": "page_image_review"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T5",
+          "interpretation": "C76_VISUAL_FACTOR_RESIDUAL is zero under the page-image theta/gamma transcription and YAML line 66 mapping.",
+          "result": "pass",
+          "type": "algebraic_residual"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T6",
+          "interpretation": "C.76/C.77 diagnostic branch harnesses parse, list equations, inspect timing, and evaluate zero residuals at declared zero placeholders; this is not a closed model or steady-state proof.",
+          "result": "pass_diagnostic_only",
+          "type": "dynaremcp_source_diagnostic"
+        }
+      ],
+      "tool_design_lessons": [
+        "ResearchAssistant needs page-crop equation extraction for long multi-line equations.",
+        "MathDevMCP needs banker-balance-sheet derivation templates.",
+        "Hidden normalization assumptions should become explicit assumption nodes before branch testing.",
+        "Page-image rendering can convert a major apparent math contradiction into a parser artifact; ResearchAssistant needs automatic equation crop/render comparison.",
+        "DynareMCP source diagnostics are useful microscopes for sub-block branch testing even when full model closure is absent.",
+        "The orchestrator needs to distinguish a closed blocker from a shifted blocker: C.76 leading factor closed, but C.77/closure remain open."
+      ],
+      "witnesses": [
+        {
+          "claim": "Banking net-worth law with gamma/theta scaling.",
+          "kind": "paper",
+          "location": "Appendix C.5, C.76, Phase 3b tr-c76",
+          "reliability": "low-confidence multi-line transcription"
+        },
+        {
+          "claim": "YAML counterpart for banker net-worth law.",
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml line 66",
+          "reliability": "raw YAML witness"
+        },
+        {
+          "claim": "Literal leading gamma scaling differs by A*theta*(gamma^2 - 1)/gamma.",
+          "kind": "algebra",
+          "location": "Phase 3d C76_gamma_theta_scaling_literal_not_equivalent",
+          "reliability": "specific mapping rejected"
+        },
+        {
+          "claim": "C.76 visibly uses theta/gamma, not gamma*theta.",
+          "kind": "page_image",
+          "location": "01_research_assistant/page_057_render-057.png, rendered from qe_bgs.pdf page 57 at 200 dpi",
+          "reliability": "visual_page_review_for_factor_high; full equation still needs scholarly transcription review"
+        },
+        {
+          "claim": "C.76/C.77 banking sub-block diagnostic source harnesses parse under DynareMCP source heuristics.",
+          "kind": "diagnostic_mod",
+          "location": "05_dynare_model/branches/bgs-branch-iter02-a/diagnostic_candidate_mod.mod and branches/bgs-branch-iter02-b/diagnostic_candidate_mod.mod",
+          "reliability": "diagnostic_only_not_full_model"
+        }
+      ]
+    },
+    {
+      "anomaly": "Phase 3d classified C.56 as having no YAML counterpart, but Iteration 1 static branch search found YAML line 35 and the derivation frontier proved residual equivalence under the same mapping structure as C.55.",
+      "hypotheses": [
+        {
+          "claim": "C.56 is a required equilibrium equation.",
+          "id": "H0",
+          "result": "surviving_world",
+          "test_plan": "Derive household portfolio FOC for government bonds.",
+          "world": "literal_paper"
+        },
+        {
+          "claim": "YAML line 35 implements the C.56 government-bond-share/spread condition under the correct notation mapping.",
+          "id": "H1",
+          "result": "supported_by_residual_test",
+          "test_plan": "Derive C.56 from the household portfolio FOC and compare residuals against YAML line 35 under explicit symbol and timing mappings.",
+          "world": "yaml_counterpart_mapping"
+        },
+        {
+          "claim": "The RANK/exogenous-QE YAML specializes the condition so that line 35 is a reduced or normalized counterpart rather than a literal C.56 copy.",
+          "id": "H2",
+          "result": "surviving_world",
+          "test_plan": "Inspect model closure and bond-market clearing under approved source evidence, then test whether line 35 is redundant or normalized.",
+          "world": "implementation_shortcut"
+        },
+        {
+          "claim": "YAML line 35 is not a valid C.56 counterpart or the model still omits a needed equation.",
+          "id": "H3",
+          "result": "unsafe_to_claim",
+          "test_plan": "Reject the literal mapping and specialization worlds through derivation, residual comparison, and closure tests.",
+          "world": "code_bug_candidate"
+        }
+      ],
+      "layer": "code",
+      "next_forensic_action": "Carry C.56 as a checked mapping into the next branch score; optionally strengthen with full household optimization derivation later.",
+      "primitive_derivation": {
+        "artifact": "Household portfolio FOC for government bond holdings and spread condition.",
+        "assumptions": [
+          "Assumption node assump-c56-001 maps paper kappa to YAML pac, B_h to BH, b_h to bh, R^b to RB, and r^b_{t+1}-r^d_t to rb(+1)-rd."
+        ],
+        "attempted": true,
+        "result": "Residual mapping to YAML line 35 is checked; full household optimization derivation remains a later strengthening step."
+      },
+      "problem_id": "bgs-problem-0003",
+      "rejected_worlds": [
+        "no_yaml_counterpart_for_c56"
+      ],
+      "salvage_question": "Does the household government-bond share equation C.56 map to the newly identified YAML line 35 witness, and is it required for the salvaged model?",
+      "status": "checked_mapping_to_yaml_line_35",
+      "stop_reason": null,
+      "surviving_worlds": [
+        "literal_paper_required_equation",
+        "yaml_line_35_counterpart_checked_mapping",
+        "yaml_specialization_or_redundancy"
+      ],
+      "tests": [
+        {
+          "allowed_in_phase": true,
+          "id": "T1",
+          "interpretation": "C.56 residual equals YAML line 35 residual under kappa=pac and stated symbol mapping.",
+          "result": "pass",
+          "type": "algebra"
+        },
+        {
+          "allowed_in_phase": false,
+          "id": "T2",
+          "interpretation": "Requires a closed reconstructed model or approved source inspection.",
+          "result": "not_run",
+          "type": "closure"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T3",
+          "interpretation": "Iteration 1 found YAML line 35 as a candidate C.56 counterpart; mapping remains unvalidated.",
+          "result": "pass",
+          "type": "static_witness_search"
+        }
+      ],
+      "tool_design_lessons": [
+        "DynareMCP needs an equation-coverage/closure gap tool that distinguishes omission, specialization, and redundancy.",
+        "Static witness search should feed stale-problem-card detection before implementation gates."
+      ],
+      "witnesses": [
+        {
+          "claim": "Household government-bond share equation analogous to C.55.",
+          "kind": "paper",
+          "location": "Appendix C.5, C.56, Phase 3b tr-c56",
+          "reliability": "medium transcription"
+        },
+        {
+          "claim": "`~ pac*BH*bh = (RB/R)*(rb(+1)-rd)` is a candidate counterpart to C.56.",
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml line 35; branch bgs-branch-iter01-a static witness search",
+          "reliability": "approved raw YAML witness; mapping not validated"
+        },
+        {
+          "claim": "Earlier no-counterpart result is stale after Iteration 1; algebraic comparison must be rerun against YAML line 35.",
+          "kind": "algebra",
+          "location": "Phase 3d C56_household_bond_share_no_counterpart",
+          "reliability": "superseded_by_new_static_witness"
+        },
+        {
+          "claim": "C.56 and YAML line 35 residuals are equivalent under kappa=pac and the stated symbol mapping.",
+          "kind": "algebra",
+          "location": "Phase 4 derivation frontier C56-YAML35-RESIDUAL-001",
+          "reliability": "checked"
+        }
+      ]
+    },
+    {
+      "anomaly": "Appendix A and the YAML observable block now provide source-series and formula evidence, including transformations for eleven observables, but no actual data file, row count, sample window verification, vintage, or missing-data policy is available in the pilot.",
+      "hypotheses": [
+        {
+          "claim": "Appendix A formulas are sufficient for data construction.",
+          "id": "H0",
+          "result": "rejected_for_production_semantics",
+          "test_plan": "Search for data source, sample, units, and missing-data policy.",
+          "world": "literal_paper"
+        },
+        {
+          "claim": "YAML observable formulas are sufficient for measurement mapping but not for production data semantics.",
+          "id": "H1",
+          "result": "surviving_world",
+          "test_plan": "Separate formula mapping from sample/source/missingness contract.",
+          "world": "code_yaml"
+        },
+        {
+          "claim": "Data semantics require additional scripts/data or human decisions.",
+          "id": "H2",
+          "result": "dominant_world",
+          "test_plan": "Record blocked contract until source/data inspection is approved.",
+          "world": "missing_documentation"
+        }
+      ],
+      "layer": "data",
+      "next_forensic_action": "Use the hashed final BGS_est_data.csv for row-level contract checks. Reproduce transforms from raw sources only after a separate raw-data/runtime gate; do not claim production pipeline parity yet.",
+      "primitive_derivation": {
+        "artifact": "Measurement equation formula mapping.",
+        "assumptions": [
+          "Formula-level expressions do not determine sample window, vintage, seasonal adjustment, units, or missingness."
+        ],
+        "attempted": true,
+        "result": "Formula mapping is useful but data contract remains blocked."
+      },
+      "problem_id": "bgs-problem-0004",
+      "rejected_worlds": [
+        "formulas_alone_are_production_data_contract",
+        "production_data_contract_from_appendix_text_only"
+      ],
+      "salvage_question": "Can the measurement system be trusted enough for likelihood/filter evaluation?",
+      "status": "row_level_final_dataset_observed_transform_reproduction_unvalidated",
+      "stop_reason": "No data download/source execution or transformation policy is approved.",
+      "surviving_worlds": [
+        "formula_level_measurement_mapping",
+        "missing_documentation_world",
+        "appendix_a_source_series_world",
+        "yaml_observable_order_world",
+        "measurement_error_rule_world",
+        "missing_actual_data_world"
+      ],
+      "tests": [
+        {
+          "allowed_in_phase": true,
+          "id": "T1",
+          "interpretation": "Selected formula-level mappings pass.",
+          "result": "pass",
+          "type": "algebra"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T2",
+          "interpretation": "No approved data source/sample/missingness evidence.",
+          "result": "blocked",
+          "type": "data_contract"
+        },
+        {
+          "id": "D1",
+          "type": "appendix_a_source_transform_inventory",
+          "allowed_in_phase": true,
+          "result": "pass_evidence_recorded",
+          "interpretation": "Appendix A pages 40-42 identify source mnemonics and formula transforms for the eleven observables."
+        },
+        {
+          "id": "D2",
+          "type": "yaml_observable_order_inventory",
+          "allowed_in_phase": true,
+          "result": "pass_evidence_recorded",
+          "interpretation": "YAML observables give a concrete order and model-expression mapping; this is evidence, not production approval."
+        },
+        {
+          "id": "D3",
+          "type": "missing_data_policy_gate",
+          "allowed_in_phase": true,
+          "result": "blocked",
+          "interpretation": "No row-level data or script-run evidence exists, so missing-data handling, drops, imputations, and row counts cannot be tested."
+        },
+        {
+          "id": "T-data-rows-iteration9",
+          "type": "row_level_final_dataset_inspection",
+          "allowed_in_phase": true,
+          "result": "pass_final_dataset_observed",
+          "interpretation": "Downloaded small public BGS_est_data.csv; 187 rows, 17 columns, first date 1-apr-73, last date 01-Oct-2019, zero blank cells by column."
+        }
+      ],
+      "tool_design_lessons": [
+        "A Data Semantics MCP is needed for dates, units, vintages, transformations, and missingness.",
+        "DynareMCP should distinguish formula-level observation mapping from production data contracts.",
+        "Data-contract tooling should distinguish formula mappings, source-series evidence, actual data availability, row-level transform previews, and production approval.",
+        "ResearchAssistant extraction was enough to build an exploratory source/transform ledger, but not enough to certify missing-data or sample-window semantics.",
+        "Data contracts need a status between formula-only and production-approved: final author dataset observed but transform pipeline unreproduced.",
+        "Small public final datasets can be inspected automatically under post-doc mode while large source files and runtime scripts remain gated."
+      ],
+      "witnesses": [
+        {
+          "claim": "Eleven observable formulas.",
+          "kind": "paper",
+          "location": "Appendix A measurement equations",
+          "reliability": "high formula-level transcription"
+        },
+        {
+          "claim": "Formula-level observable mappings.",
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml observable lines 147-156",
+          "reliability": "approved raw YAML witness"
+        },
+        {
+          "claim": "Growth and FFR formulas proved equivalent under explicit mappings.",
+          "kind": "algebra",
+          "location": "Phase 3d MEAS tests",
+          "reliability": "checked formula-level equivalence"
+        }
+      ]
+    },
+    {
+      "anomaly": "Iteration 7b reaches 75 equations/75 endogenous variables and source/timing/non-AR(2) residual smoke, but it is a diagnostic YAML-parity branch, not a solved Dynare model.",
+      "hypotheses": [
+        {
+          "claim": "The current subset is useful as an evidence packet.",
+          "id": "H0",
+          "result": "supported",
+          "test_plan": "Use it for model-note learning and next derivation planning.",
+          "world": "partial_subset"
+        },
+        {
+          "claim": "A standalone reduced model could be built by excluding unresolved blocks.",
+          "id": "H1",
+          "result": "blocked",
+          "test_plan": "Define closures and exclusions without inventing economics.",
+          "world": "reduced_closed_world"
+        },
+        {
+          "claim": "The full model is ready for Dynare.",
+          "id": "H2",
+          "result": "rejected",
+          "test_plan": "Check all core blocks, closure, OBC, data, and calibration status.",
+          "world": "full_model_ready"
+        }
+      ],
+      "layer": "closure",
+      "next_forensic_action": "Continue with another safe queue only if it targets OBC-aware tooling, data-transform reproduction planning, or MCP implementation requirements; do not grow source equations.",
+      "primitive_derivation": {
+        "artifact": "Block-level closure map.",
+        "assumptions": [
+          "Unresolved banking, OBC, bond-share, and measurement semantics are core enough to block full closure."
+        ],
+        "attempted": true,
+        "result": "No closed reduced model is justified without separate reduction approval."
+      },
+      "problem_id": "bgs-problem-0005",
+      "rejected_worlds": [
+        "full_model_ready",
+        "dynare_ready_from_auto_subset",
+        "source_parity_as_solve_or_implementation_readiness"
+      ],
+      "salvage_question": "Is there a closed reduced model world sufficient for a Dynare prototype?",
+      "status": "safe_action_queue_iteration_9_completed",
+      "stop_reason": null,
+      "surviving_worlds": [
+        "dominant_banking_world_with_witnessed_surrounding_financial_closure_slice",
+        "real_side_driver_contract_world",
+        "full_model_ready_still_rejected",
+        "yaml_parity_diagnostic_branch"
+      ],
+      "tests": [
+        {
+          "allowed_in_phase": true,
+          "id": "T1",
+          "interpretation": "Subset does not define all endogenous equations, constraints, shocks, and measurement mapping.",
+          "result": "fail",
+          "type": "closure"
+        },
+        {
+          "allowed_in_phase": false,
+          "id": "T2",
+          "interpretation": "Dynare harness would require undocumented closures.",
+          "result": "not_run",
+          "type": "dynare"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T3",
+          "type": "closure_gap_checklist",
+          "result": "surrounding_slice_required",
+          "interpretation": "C.69-C.77 can be source-diagnosed but requires household, asset-market/QE, fiscal/bond, real-side, policy/OBC, and shock blocks before full Dynare readiness."
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T4",
+          "type": "diagnostic_closure_slice",
+          "result": "survived_with_explicit_reduction",
+          "interpretation": "Iteration 5 source/timing diagnostics pass for a 31-equation financial/policy closure slice, but real-side drivers are exogenous and OBC/data gates remain untested."
+        },
+        {
+          "id": "CLOSURE-ITER07-001",
+          "type": "dynaremcp_source_parity",
+          "allowed_in_phase": true,
+          "result": "pass_diagnostic_only",
+          "interpretation": "The broadest branch has 75 equations/75 endogenous variables and source/timing support, with two AR(2) residual-evaluator limitations."
+        },
+        {
+          "id": "CLOSURE-ITER08-OBC-001",
+          "type": "runtime_obc_and_solve_gate",
+          "allowed_in_phase": false,
+          "result": "not_run",
+          "interpretation": "No constrained-regime runtime or Dynare solve was run; source parity remains below implementation readiness."
+        },
+        {
+          "id": "T-safe-queue-iteration9",
+          "type": "orchestration",
+          "allowed_in_phase": true,
+          "result": "pass",
+          "interpretation": "Compatible OBC diagnostics, data-row inspection, and tool-design harvesting were queued and executed without asking for a false choice."
+        }
+      ],
+      "tool_design_lessons": [
+        "DynareMCP needs a prototype-readiness gate that checks closure before generation.",
+        "The orchestrator should prevent clean artifact pressure from overriding readiness gates.",
+        "Closure-gap diagnostics should be generated before final prototype attempts; branch success is not closure success.",
+        "A closure-slice generator should emit explicit driver contracts and prevent users from mistaking them for full DSGE closure."
+      ],
+      "witnesses": [
+        {
+          "claim": "16 equivalences proved, 5 mappings rejected, 2 blocked.",
+          "kind": "algebra",
+          "location": "Phase 3d summary",
+          "reliability": "checked subset evidence"
+        },
+        {
+          "claim": "Partial annotated evidence packet.",
+          "kind": "paper",
+          "location": "Phase 4 auto-subset note",
+          "reliability": "not a full model"
+        },
+        {
+          "claim": "Phase 5 blocked because C.80, C.76, data semantics, and full closure remain unresolved.",
+          "kind": "yaml",
+          "location": "Phase 4 model_block_status.json",
+          "reliability": "current gate decision"
+        },
+        {
+          "kind": "closure_checklist",
+          "location": "phase4_banking_block_reconstruction/closure_gap_checklist_iteration_4.md",
+          "claim": "Dominant banking branch survives but is not closed; next work is bounded surrounding closure slice.",
+          "reliability": "diagnostic_only_checked"
+        },
+        {
+          "kind": "diagnostic_mod",
+          "location": "05_dynare_model/branches/bgs-branch-iter05-a/diagnostic_candidate_mod.mod",
+          "claim": "A witnessed surrounding financial closure slice can be represented if real-side drivers are explicit exogenous inputs.",
+          "reliability": "diagnostic_only"
+        }
+      ]
+    },
+    {
+      "anomaly": "Paper/extracted C.75 shows a positive lagged deposit-rate term in the banker SDF linearization, while YAML line 64 uses a negative lagged rd term. Phase 3d rejected same-sign mapping. A primitive derivation from the paper text identity Lambda_t/Lambda_{t-1} * R^d_t = 1 implies a negative log-deviation rd term under the usual convention, matching YAML line 64 and branch iter03-a/b. The printed/extracted plus-sign world remains review debt rather than a paper-error claim.",
+      "hypotheses": [
+        {
+          "claim": "Paper rd and YAML rd have the same sign convention.",
+          "id": "H0",
+          "result": "rejected",
+          "test_plan": "Algebraic residual comparison.",
+          "world": "literal_same_sign"
+        },
+        {
+          "claim": "Paper rd equals negative YAML rd or spread sign convention differs.",
+          "id": "H1",
+          "result": "surviving_world",
+          "test_plan": "Algebraic residual comparison plus notation review.",
+          "world": "notation_convention"
+        },
+        {
+          "claim": "Transcription sign is wrong.",
+          "id": "H2",
+          "result": "surviving_world",
+          "test_plan": "Page-crop equation review.",
+          "world": "parser_tool_artifact"
+        }
+      ],
+      "layer": "notation",
+      "next_forensic_action": "Carry YAML-minus-sign C.75 as the dominant derived branch for source diagnostics; keep paper-extracted plus-sign branch as review debt until visual equation crop/notation review confirms whether C.75 has a typo, notation convention, or extraction artifact.",
+      "primitive_derivation": {
+        "attempted": true,
+        "artifact": "C.75 banker SDF sign derivation from paper C.34 and the identity Lambda_t/Lambda_{t-1} * R^d_t = 1.",
+        "assumptions": [
+          "Use first-order log deviations around steady state.",
+          "If x*y=1 at all dates, then hat{x}_t + hat{y}_t = 0, so the SDF component contributes -r^d_{t-1}.",
+          "Treat the paper/extracted plus sign as a witness requiring visual/notation review, not as ground truth."
+        ],
+        "result": "Derived sign is negative under standard log-deviation convention: OM*omeg_t = -OM*rd_{t-1} + theta*NU_N*((1+MU)*nu_n_t + MU*mu_t)."
+      },
+      "problem_id": "bgs-problem-0006",
+      "rejected_worlds": [
+        "literal_same_sign_mapping",
+        "paper_plus_sign_as_final_correction_without_review"
+      ],
+      "salvage_question": "Is the C.75 discount-factor/sign issue a paper typo, code convention, or transcription issue?",
+      "status": "primitive_derivation_favors_yaml_minus_sign_with_review_debt",
+      "stop_reason": null,
+      "surviving_worlds": [
+        "dominant_primitive_sdf_yaml_minus_sign_world",
+        "paper_extracted_plus_sign_review_debt_world",
+        "notation_or_transcription_sign_convention_world"
+      ],
+      "tests": [
+        {
+          "allowed_in_phase": true,
+          "id": "T1",
+          "interpretation": "Same-sign mapping differs by 2*OM*rd.",
+          "result": "fail",
+          "type": "algebra"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T2",
+          "interpretation": "Sign-reversed mapping is equivalent.",
+          "result": "pass",
+          "type": "algebra"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T3",
+          "type": "primitive_derivation",
+          "result": "pass_for_yaml_minus_sign_world",
+          "interpretation": "Linearizing Lambda_t/Lambda_{t-1} * R^d_t = 1 gives the negative rd term, matching YAML line 64."
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T4",
+          "type": "dynaremcp_source_diagnostic",
+          "result": "pass_diagnostic_only_for_both_sign_worlds",
+          "interpretation": "Iteration-3 diagnostic .mod files parse, inspect timing, and evaluate zero placeholder residuals for both sign branches; this does not choose final correction or prove closure."
+        }
+      ],
+      "tool_design_lessons": [
+        "MathDevMCP should automatically propose sign-convention tests when spread/return mappings fail by a simple sign residual.",
+        "MathDevMCP should automatically derive sign implications from product identities such as SDF times gross return equals one.",
+        "ResearchAssistant should trigger visual equation crop review when OCR-extracted signs conflict with primitive derivations.",
+        "DynareMCP diagnostic branches are useful for comparing sign worlds, but branch success must not be promoted to implementation readiness."
+      ],
+      "witnesses": [
+        {
+          "claim": "Banking SDF/discount equation with rd term.",
+          "kind": "paper",
+          "location": "Appendix C.5, C.75, Phase 3b tr-c75",
+          "reliability": "medium transcription"
+        },
+        {
+          "claim": "YAML counterpart with opposite rd sign under tested mapping.",
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml line 64",
+          "reliability": "raw YAML witness"
+        },
+        {
+          "claim": "Same-sign mapping rejected; sign-reversed mapping proved equivalent.",
+          "kind": "algebra",
+          "location": "Phase 3d C75 tests",
+          "reliability": "checked"
+        },
+        {
+          "kind": "primitive_derivation",
+          "location": "04_model_note/phase4_banking_block_reconstruction/c75_sdf_sign_derivation_report.md",
+          "claim": "The paper text identity Lambda_t/Lambda_{t-1} * R^d_t = 1 implies a negative rd term in the log-linear SDF component.",
+          "reliability": "checked symbolic derivation under stated log-deviation convention"
+        },
+        {
+          "kind": "diagnostic_mod",
+          "location": "05_dynare_model/branches/bgs-branch-iter03-a through bgs-branch-iter03-c",
+          "claim": "Diagnostic branches test YAML-minus, YAML-literal aggregate, and paper-plus sign worlds as source/timing instruments.",
+          "reliability": "diagnostic_only_not_full_model"
+        }
+      ]
+    },
+    {
+      "anomaly": "Phase 3d shows h*gamma and h/gamma readings are not generically equivalent.",
+      "hypotheses": [
+        {
+          "claim": "The h*gamma reading is intended and correct.",
+          "id": "H0",
+          "result": "surviving_world",
+          "test_plan": "Derive household intratemporal condition under growth normalization.",
+          "world": "literal_h_gamma"
+        },
+        {
+          "claim": "The h/gamma convention is intended, matching other habit terms.",
+          "id": "H1",
+          "result": "surviving_world",
+          "test_plan": "Compare to C.52 and household utility normalization.",
+          "world": "habit_over_gamma"
+        },
+        {
+          "claim": "One expression is erroneous.",
+          "id": "H2",
+          "result": "unsafe_to_claim",
+          "test_plan": "Reject H0/H1 using primitive derivation and page review.",
+          "world": "paper_or_transcription_error"
+        }
+      ],
+      "layer": "normalization",
+      "next_forensic_action": "Derive the intratemporal condition from household utility and trend normalization.",
+      "primitive_derivation": {
+        "artifact": "Household intratemporal labor supply condition under trend growth and habits.",
+        "assumptions": [
+          "Need utility normalization and wage/labor definitions."
+        ],
+        "attempted": false,
+        "result": "blocked by missing primitive derivation"
+      },
+      "problem_id": "bgs-problem-0007",
+      "rejected_worlds": [
+        "generic_equivalence_between_h_gamma_and_h_over_gamma"
+      ],
+      "salvage_question": "Is the C.57 habit/gamma ambiguity a normalization convention or a paper/transcription error?",
+      "status": "tests_run",
+      "stop_reason": null,
+      "surviving_worlds": [
+        "literal_h_gamma_pending_derivation",
+        "habit_over_gamma_pending_derivation"
+      ],
+      "tests": [
+        {
+          "allowed_in_phase": true,
+          "id": "T1",
+          "interpretation": "Rejects equivalence between h*gamma and h/gamma readings, not either world by itself.",
+          "result": "fail",
+          "type": "algebra"
+        }
+      ],
+      "tool_design_lessons": [
+        "MathDevMCP should support normalization-sensitive derivation templates for habit/growth DSGE conditions."
+      ],
+      "witnesses": [
+        {
+          "claim": "Household wage/labor relation with habit/gamma term.",
+          "kind": "paper",
+          "location": "Appendix C.5, C.57, Phase 3b tr-c57",
+          "reliability": "medium transcription"
+        },
+        {
+          "claim": "h*gamma and h/gamma readings are not equivalent except special cases.",
+          "kind": "algebra",
+          "location": "Phase 3d C57_hgamma_vs_h_over_gamma_not_equivalent",
+          "reliability": "checked"
+        }
+      ]
+    },
+    {
+      "anomaly": "Paper C.77 uses K_b(q_{t-1}+k_{b,t-1}) and Q_b B_b(q^b_{t-1}+b_{b,t-1}), while YAML line 68 uses KB_Y*(q(-1)+k(-1)) and QB*BB_Y*(qb(-1)+b(-1)). Phase 3d proved equivalence only under an alias assumption. The literal residual is omega*(BB_Y*QB*(bbprev-bprev)+KB_Y*(kbprev-kprev))/gamma.",
+      "hypotheses": [
+        {
+          "claim": "C.77 should use bank-held kb/bb asset positions as written in the paper.",
+          "id": "H0",
+          "result": "dominant_world_for_primitive_entry_law",
+          "test_plan": "Supported by BGS C.25 and related GK literature; compare against market-clearing closure.",
+          "world": "literal_paper_bank_holdings"
+        },
+        {
+          "claim": "YAML line 68 can match paper C.77 only under restrictive alias/closure conditions linking aggregate and bank-held asset deviations.",
+          "id": "H1",
+          "result": "surviving_only_under_special_closure_or_alias",
+          "test_plan": "Use market-clearing equations and QE shock definitions to test when k=kb and b=bb is defensible.",
+          "world": "yaml_aggregate_alias"
+        },
+        {
+          "claim": "YAML uses aggregate k/b as a shortcut whose validity depends on QE holdings or branch-specific closures.",
+          "id": "H2",
+          "result": "surviving_as_implementation_shortcut_candidate",
+          "test_plan": "Create branch nodes with explicit market-clearing and QE assumptions, then test closure consequences.",
+          "world": "implementation_shortcut"
+        },
+        {
+          "claim": "Paper or YAML is wrong about new-banker asset base.",
+          "id": "H3",
+          "result": "unsafe_to_claim_but_yaml_shortcut_needs_explanation",
+          "test_plan": "Reject H0-H2 first through primitive derivation and closure tests.",
+          "world": "paper_error_code_bug"
+        }
+      ],
+      "layer": "notation_or_closure",
+      "next_forensic_action": "Use the dominant paper-bank-held C.77 world in the next reconstructed banking branch; carry YAML aggregate C.77 as a documented implementation-shortcut branch needing source/runtime explanation before any final claim.",
+      "primitive_derivation": {
+        "artifact": "C.25/C.77 new-banker entry law and algebraic comparison to YAML line 68.",
+        "assumptions": [
+          "C.25 defines new-bankers starting capital as omega times previous asset holdings.",
+          "Equivalence to YAML line 68 requires alias or closure assumptions linking aggregate k/b to bank-held kb/bb."
+        ],
+        "attempted": true,
+        "result": "Paper bank-held asset world is dominant for the primitive C.77 entry law. YAML aggregate k/b survives only as special-case alias or implementation-shortcut candidate requiring explanation."
+      },
+      "problem_id": "bgs-problem-0008",
+      "rejected_worlds": [
+        "literal_equivalence_without_alias_or_closure",
+        "yaml_aggregate_world_as_generic_equivalent_to_paper_c77"
+      ],
+      "salvage_question": "Does the new-banker entry law C.77 use bank-held assets literally, or does YAML line 68 intentionally substitute aggregate k/b through market clearing or implementation convention?",
+      "status": "dominant_paper_bank_held_world_with_yaml_special_case_surviving",
+      "stop_reason": null,
+      "surviving_worlds": [
+        "dominant_paper_bank_held_entry_world",
+        "yaml_aggregate_alias_special_case",
+        "yaml_implementation_shortcut_candidate"
+      ],
+      "tests": [
+        {
+          "allowed_in_phase": true,
+          "id": "T1",
+          "interpretation": "C.77 equals YAML line 68 if paper kb maps to YAML k and paper bb maps to YAML b.",
+          "result": "pass_under_alias",
+          "type": "algebraic_residual"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T2",
+          "interpretation": "Literal bank-held C.77 versus YAML aggregate line 68 differs by omega*(BB_Y*QB*(bbprev-bprev)+KB_Y*(kbprev-kprev))/gamma.",
+          "result": "fail_literal_without_alias",
+          "type": "algebraic_residual"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T3",
+          "interpretation": "Alias and YAML-literal diagnostic branches parse and inspect timing, but neither is a closed model.",
+          "result": "pass_diagnostic_only",
+          "type": "dynaremcp_source_diagnostic"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T4",
+          "interpretation": "Substituting k=KH/K*kh+KB/K*kb+eps_qe_k and b=BH/B*bh+BB/B*bb+eps_qe_b into YAML C.77 leaves distribution/QE residual terms unless restrictive closures hold.",
+          "result": "supports_paper_bank_held_world",
+          "type": "market_clearing_algebra"
+        },
+        {
+          "allowed_in_phase": true,
+          "id": "T5",
+          "interpretation": "Gertler-Karadi 2011 supports new-banker startup funds based on assets intermediated by exiting bankers.",
+          "result": "supports_bank_intermediated_assets",
+          "type": "related_literature"
+        }
+      ],
+      "tool_design_lessons": [
+        "Model tree search needs automatic alias-vs-literal branch generation when one witness substitutes aggregate for sectoral variables.",
+        "DynareMCP timing footprints can help distinguish branch consequences before full solve."
+      ],
+      "witnesses": [
+        {
+          "claim": "New bankers receive a share of previous bank-held asset positions.",
+          "kind": "paper",
+          "location": "Appendix C.5, C.77, rendered page 57 and Phase 3b tr-c77",
+          "reliability": "medium-high visual equation; economic mapping unresolved"
+        },
+        {
+          "claim": "YAML uses aggregate k(-1), b(-1) in the new-banker net-worth equation.",
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml line 68",
+          "reliability": "raw YAML witness"
+        },
+        {
+          "claim": "Equivalence requires aliasing k=kb and b=bb; literal bank-held vs aggregate variables are not generically equal.",
+          "kind": "algebra",
+          "location": "Phase 3d C77_new_banker_networth_requires_aliases plus Phase 4 C76 pass",
+          "reliability": "checked"
+        },
+        {
+          "claim": "Both C.77 alias and YAML-literal branch harnesses parse and expose distinct timing/state footprints.",
+          "kind": "diagnostic_mod",
+          "location": "05_dynare_model/branches/bgs-branch-iter02-a and bgs-branch-iter02-b",
+          "reliability": "diagnostic_only"
+        },
+        {
+          "claim": "New bankers receive startup funds tied to previous assets intermediated by exiting bankers.",
+          "kind": "related_literature",
+          "location": "ext-gertler-karadi-2011-001, Gertler and Karadi (2011), extracted lines around equations (16)-(18)",
+          "reliability": "primary_related_literature_for_primitive"
+        },
+        {
+          "claim": "After substituting YAML/paper market clearing, YAML aggregate C.77 equals paper bank-held C.77 only if KH/K*(kh-kb)+eps_qe_k=0 and BH/B*(bh-bb)+eps_qe_b=0.",
+          "kind": "market_clearing_algebra",
+          "location": "Phase 4 C77 market-clearing closure pass",
+          "reliability": "checked"
+        }
+      ]
+    },
+    {
+      "problem_id": "bgs-problem-0009",
+      "layer": "symbol_classification",
+      "salvage_question": "Should lambda_b/lamb_b be treated as an endogenous variable or as a steady parameter in diagnostic branch instruments?",
+      "anomaly": "Iteration 4 audit found the diagnostic .mod files had declared lamb_b as endogenous even though YAML parafunc defines lamb_b as a steady parameter and paper primitives treat lambda_b as government-bond divertibility.",
+      "hypotheses": [
+        {
+          "id": "H0",
+          "world": "steady_parameter",
+          "claim": "lamb_b is a steady parameter linked to LAMB_K and excess returns.",
+          "test_plan": "Compare paper C.27-C.31/C.71 and YAML parafunc line 202.",
+          "result": "supported"
+        },
+        {
+          "id": "H1",
+          "world": "dynamic_endogenous",
+          "claim": "lamb_b should be a dynamic endogenous variable.",
+          "test_plan": "Find a law of motion or declaration witness.",
+          "result": "rejected_for_current_yaml_witness"
+        },
+        {
+          "id": "H2",
+          "world": "diagnostic_artifact",
+          "claim": "The endogenous lamb_b in branch instruments was an agent-generated diagnostic artifact.",
+          "test_plan": "Audit branch files against YAML declaration/parafunc and rerun diagnostics after correction.",
+          "result": "supported"
+        }
+      ],
+      "primitive_derivation": {
+        "attempted": true,
+        "artifact": "Symbol-classification witness audit for lamb_b.",
+        "assumptions": [
+          "YAML parafunc defines steady parameter values; branch instruments should not invent extra endogenous variables."
+        ],
+        "result": "lamb_b should be parameterized in diagnostic branches; corrected files still pass source/timing/residual diagnostics."
+      },
+      "tests": [
+        {
+          "id": "T1",
+          "type": "static_witness_audit",
+          "allowed_in_phase": true,
+          "result": "pass",
+          "interpretation": "YAML line 202 defines lamb_b as parafunc parameter; no endogenous declaration exists in YAML variable list."
+        },
+        {
+          "id": "T2",
+          "type": "dynaremcp_source_diagnostic",
+          "allowed_in_phase": true,
+          "result": "pass_diagnostic_only",
+          "interpretation": "After moving lamb_b to parameters in iter03-a/b/c, source parse, timing, and explicit zero residual smoke pass."
+        }
+      ],
+      "witnesses": [
+        {
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml line 56 and parafunc line 202",
+          "claim": "lamb_b is used in C.71 and defined as a steady parameter.",
+          "reliability": "raw YAML witness"
+        },
+        {
+          "kind": "paper",
+          "location": "BGS C.27-C.31 and C.71",
+          "claim": "lambda_b is a steady bond divertibility term.",
+          "reliability": "paper witness"
+        },
+        {
+          "kind": "diagnostic_mod",
+          "location": "05_dynare_model/branches/bgs-branch-iter03-a/b/c",
+          "claim": "Corrected diagnostic branches treat lamb_b as parameter and pass source diagnostics.",
+          "reliability": "diagnostic_only"
+        }
+      ],
+      "surviving_worlds": [
+        "steady_parameter"
+      ],
+      "rejected_worlds": [
+        "dynamic_endogenous_without_law_of_motion"
+      ],
+      "status": "diagnostic_artifact_corrected",
+      "stop_reason": null,
+      "next_forensic_action": "Require future branch generators to classify parafunc-defined symbols as parameters unless an explicit law of motion exists.",
+      "tool_design_lessons": [
+        "DynareMCP/YAML import tools need symbol-classification audits before branch generation.",
+        "Problem cards should capture agent-generated diagnostic drift as first-class evidence."
+      ]
+    },
+    {
+      "problem_id": "bgs-problem-0010",
+      "layer": "real_side_closure_frontier",
+      "salvage_question": "Can the financial/QE mechanism be expanded toward the real side without silently inventing the whole DSGE closure?",
+      "anomaly": "Iteration 5 relied on exogenous q, rk, Pi, y_gap, u, and g drivers. Iteration 6 tests how many of those drivers can be replaced with witnessed equations while keeping new boundaries explicit.",
+      "hypotheses": [
+        {
+          "id": "H0",
+          "world": "minimal_shock_process_replacement",
+          "claim": "u and g can be closed by witnessed AR(1) processes without changing the diagnostic closure status.",
+          "test_plan": "Build branch iter06-a and run source/timing/residual smoke.",
+          "result": "supported_diagnostic_only"
+        },
+        {
+          "id": "H1",
+          "world": "actual_side_frontier",
+          "claim": "q/rk/Pi can be connected through witnessed actual-side investment/capital/Phillips equations with explicit new boundaries.",
+          "test_plan": "Build branch iter06-b and run source/timing/residual smoke.",
+          "result": "supported_diagnostic_only"
+        },
+        {
+          "id": "H2",
+          "world": "output_gap_frontier",
+          "claim": "y_gap can be connected through a witnessed flexible-side/output-gap slice with explicit flexible boundary drivers.",
+          "test_plan": "Build branch iter06-c and run source/timing/residual smoke.",
+          "result": "supported_diagnostic_only"
+        },
+        {
+          "id": "H3",
+          "world": "full_model_ready",
+          "claim": "The branch is ready for full Dynare/TFP/data work.",
+          "test_plan": "Reject unless household/labor/production/OBC/data gates pass.",
+          "result": "rejected_for_current_evidence"
+        }
+      ],
+      "primitive_derivation": {
+        "attempted": true,
+        "artifact": "Bounded real-side closure frontier from YAML/paper witnesses.",
+        "assumptions": [
+          "Boundary drivers are diagnostic contracts, not final economic assumptions.",
+          "Source-backed equation insertion is useful even when it creates new boundaries."
+        ],
+        "result": "Three real-side diagnostic branches survived source/timing checks; full closure remains open."
+      },
+      "tests": [
+        {
+          "id": "T1",
+          "type": "dynaremcp_source_timing_residual_frontier",
+          "allowed_in_phase": true,
+          "result": "pass_diagnostic_only",
+          "interpretation": "Branches iter06-a/b/c pass source/timing and non-AR(2) zero-residual smoke."
+        }
+      ],
+      "witnesses": [
+        {
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml lines 20-48, 79-107, 123-129",
+          "claim": "Real-side and flexible-side equations provide source-backed replacements for some boundary drivers.",
+          "reliability": "raw YAML witness"
+        },
+        {
+          "kind": "diagnostic_mod",
+          "location": "05_dynare_model/branches/bgs-branch-iter06-a/b/c",
+          "claim": "Real-side frontier branches parse and time as diagnostic instruments.",
+          "reliability": "diagnostic_only"
+        }
+      ],
+      "surviving_worlds": [
+        "minimal_shock_process_replacement",
+        "actual_side_frontier_with_boundary_drivers",
+        "output_gap_frontier_with_flexible_boundary_drivers"
+      ],
+      "rejected_worlds": [
+        "full_model_ready_from_iteration_6"
+      ],
+      "status": "diagnostic_real_side_frontier_survived",
+      "stop_reason": null,
+      "next_forensic_action": "Run household/labor/production/wage-Phillips frontier if continuing, or harvest tool-design requirements for automatic closure-frontier generation.",
+      "tool_design_lessons": [
+        "Need a closure-frontier graph and branch generator.",
+        "Need residual evaluator status schema cleanup.",
+        "Need two-lag residual support."
+      ]
+    },
+    {
+      "problem_id": "bgs-problem-0011",
+      "layer": "source_parity_diagnostic_branch",
+      "salvage_question": "Can the branch generator move from source-backed closure slices to full YAML witness parity without hiding assumptions?",
+      "anomaly": "Early Iteration 7b was overdetermined until helper definitions were added and artificial boundary identities were removed.",
+      "hypotheses": [
+        {
+          "id": "H0",
+          "world": "actual_side_only_frontier",
+          "claim": "Actual-side household/labor equations can be added while preserving parity.",
+          "test_plan": "Build and diagnose iter07-a.",
+          "result": "supported_diagnostic_only"
+        },
+        {
+          "id": "H1",
+          "world": "full_yaml_parity_frontier",
+          "claim": "A full source-backed diagnostic branch can reach 75/75 parity.",
+          "test_plan": "Build and diagnose iter07-b.",
+          "result": "supported_diagnostic_only"
+        },
+        {
+          "id": "H2",
+          "world": "full_model_ready",
+          "claim": "Source parity is enough for final implementation.",
+          "test_plan": "Reject unless OBC/data/Dynare solve/readiness gates pass.",
+          "result": "rejected_for_current_evidence"
+        }
+      ],
+      "primitive_derivation": {
+        "attempted": true,
+        "artifact": "Source-backed closure/frontier parity from YAML and paper witnesses.",
+        "assumptions": [
+          "YAML is witness, not truth.",
+          "Boundary identities are removed when source equations discipline the variable."
+        ],
+        "result": "Iteration 7b reached 75 equations/75 endogenous variables with source/timing/non-AR(2) residual smoke."
+      },
+      "tests": [
+        {
+          "id": "T1",
+          "type": "dynaremcp_source_timing_residual_frontier",
+          "allowed_in_phase": true,
+          "result": "pass_diagnostic_only",
+          "interpretation": "7b reaches source parity but remains unproven for OBC/data/solve/TFP."
+        }
+      ],
+      "witnesses": [
+        {
+          "kind": "yaml",
+          "location": "bgs_rnk_exo.yaml lines 15-145",
+          "claim": "75 source equations and 75 declared variables.",
+          "reliability": "raw YAML witness"
+        },
+        {
+          "kind": "diagnostic_mod",
+          "location": "05_dynare_model/branches/bgs-branch-iter07-b",
+          "claim": "Diagnostic branch mirrors YAML equation/variable count with the selected banking branch caveat.",
+          "reliability": "diagnostic_only"
+        }
+      ],
+      "surviving_worlds": [
+        "full_yaml_parity_diagnostic_branch"
+      ],
+      "rejected_worlds": [
+        "source_parity_as_correctness_certificate"
+      ],
+      "status": "diagnostic_yaml_parity_survived",
+      "stop_reason": null,
+      "next_forensic_action": "Shift next work to OBC/data/measurement gates or tool-design harvesting.",
+      "tool_design_lessons": [
+        "Need automatic helper-definition inclusion.",
+        "Need source-parity scorecards that separate witness parity from correctness."
+      ]
+    }
+  ],
+  "schema_version": "bgs_problem_cards.v1",
+  "source_artifacts": [
+    "04_model_note/phase3c_auto/hypothesis_issue_ledger.json",
+    "04_model_note/phase3d_math/hypothesis_math_tests.json",
+    "04_model_note/phase3d_math/mathematical_validation_report.md",
+    "04_model_note/phase4_auto_subset/model_block_status.json",
+    "04_model_note/branch_ledger.json",
+    "05_dynare_model/branch_test_results.json",
+    "04_model_note/phase4_derivation_frontier/derivation_task_cards.json",
+    "04_model_note/assumption_node_ledger.json",
+    "07_process_logs/external_evidence_ledger.json",
+    "04_model_note/phase4_banking_block_reconstruction/c75_sdf_sign_derivation_report.md",
+    "05_dynare_model/branch_test_results_iteration_3.json",
+    "04_model_note/phase4_banking_block_reconstruction/closure_gap_checklist_iteration_4.json",
+    "05_dynare_model/branch_test_results_iteration_4.json",
+    "04_model_note/phase4_banking_block_reconstruction/surrounding_closure_slice_iteration_5.md",
+    "05_dynare_model/branch_test_results_iteration_5.json",
+    "05_dynare_model/branch_scorecard_iteration_5.md",
+    "04_model_note/phase4_real_side_frontier/real_side_frontier_iteration_6.md",
+    "05_dynare_model/branch_test_results_iteration_6.json",
+    "05_dynare_model/branch_scorecard_iteration_6.md",
+    "04_model_note/phase4_household_labor_frontier/household_labor_frontier_iteration_7.md",
+    "05_dynare_model/branch_test_results_iteration_7.json",
+    "05_dynare_model/branch_scorecard_iteration_7.md"
+  ],
+  "summary": {
+    "problem_count": 11,
+    "paper_error_candidates": 0,
+    "code_bug_candidates": 0,
+    "dynare_prototype_ready": false,
+    "tfp_port_ready": false,
+    "broadest_diagnostic_branch": "bgs-branch-iter07-b",
+    "latest_gate": "iteration_8_obc_data_contract_gate"
+  },
+  "updated_at": "2026-05-15T22:21:54+08:00"
+}

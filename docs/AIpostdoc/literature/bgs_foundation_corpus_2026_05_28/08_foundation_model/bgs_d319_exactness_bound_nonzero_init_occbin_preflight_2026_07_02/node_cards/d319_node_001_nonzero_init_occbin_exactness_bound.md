@@ -1,0 +1,5 @@
+# D319 Node 001: Nonzero-Init OccBin Exactness Bound
+
+Verdict: `D319_NONZERO_INIT_OCCBIN_RUNTIME_PASS_MAPPING_COVERAGE_BLOCKED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d319_exactness_bound_nonzero_init_occbin_preflight_2026_07_02/run/d319_exactness_bound_nonzero_init_occbin_preflight_result.json`.

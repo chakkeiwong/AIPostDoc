@@ -1,0 +1,357 @@
+AI-PostDoc Workbench
+Stop the Checkbox Opera while it is still one paragraph
+A revised draft after the restart-record validator trial
+
+
+   Decision requested. Approve one supervised real-task Workbench trial now: use the checkpoint
+   on an actual research artifact, then use the new restart-record validator to check that the generated
+   record.md and restart.json are trustworthy enough for the next supervised step.
+   The buyer’s pain. If you supervise AI research work, this is the hour you keep losing: the
+   agent hands you a respectable packet, you ask the simple decision question, and the answer is still
+   somewhere behind the packet. Then the next session starts from the packet, not from the missing
+   answer.
+   Why act now. We have already seen the pattern. The agent says, “I produced a reviewed,
+   rubric-backed, panel-readable proposal.” The human asks, “How much of it is the actual proposal,
+   and would the reader act?” The answer is too often: three pages of proposal, ten pages of support
+   evidence, and a reader who still needs rescue. The synthetic control suite has passed, and the first
+   code audit trial has added a validator for generated restart records. The next step can either test
+   the checkpoint on one real artifact with checked restart evidence, or spend another cycle making
+   the same weak decision look better documented.
+   Next demo. The deliverable is not another plan. It is one repaired real artifact plus the generated
+   record.md, restart.json, and validator result. A reviewer should be able to inspect those outputs
+   and confirm that the next allowed action is repair or a bounded follow-up, not a prettier detour
+   into implementation, approval probability, or capability claims. That is why this is a now decision
+   rather than a someday architecture idea.
+
+
+
+1. Problem
+
+AI research agents often fail in a way that looks productive. They write more text, satisfy more checklists,
+open more review loops, and generate more artifacts while the real human decision gets harder to see.
+From inside the repository, the work looks responsible. From the reader’s chair, the decision is still
+missing. The failure is not only drift. It is the checkbox opera: everyone can point to a completed target
+class, but no one can say whether the actual reader would understand, believe, or act.
+That failure compounds after interruptions. A later session often inherits the busy artifact, not the reason
+it failed. The human then pays twice: first to notice that the work drifted, and again to reconstruct the
+safe restart point. If the project waits until there is a full platform plan, the same failure mode keeps
+converting weak artifacts into confident-looking residue.
+The failure is not laziness. It is fluent drift:
+
+• a weak proposal gets rewritten instead of repaired;
+• a review packet grows while the proposal itself remains unclear;
+• governance artifacts multiply while the reader-facing artifact is missing;
+• a later session resumes from a busy next step rather than the saved failure point.
+
+For a PI, builder, funder, or research lead, that drift is expensive. The human has to keep asking: what
+was this artifact supposed to prove, why did it fail, and what is the next safe action?
+
+                                                     1
+   Cost of waiting. Without this checkpoint, the next agent does not fail loudly. It does exactly
+   what looks responsible: adds rows, reviews, caveats, and support evidence. The artifact gets harder
+   to reject because it has better manners. The reader still asks the rude simple question: what
+   changed that would make me approve the next action? The supervised real-task trial buys a yes/no
+   answer before another work cycle turns weak work into well-labeled residue.
+
+The one-line pitch. Stop paying agents to make the wrong next action look responsible. Test whether
+a tiny checkpoint can force the right next action while the artifact is still small.
+
+
+2. User And Decision
+
+Primary user. A skeptical PI, builder, funder, or research lead supervising an AI agent on a research-
+heavy project.
+Decision now. Decide whether the Workbench idea deserves one supervised real-task trial: use the
+checkpoint on one actual research artifact, with checkpoint records, restart evidence, and fresh reader
+review after the output exists.
+What the reader should be able to say after reading.
+
+      This is the smallest way to test whether AI-PostDoc can protect my decision from its own
+      paperwork. I know what gets built first, what output I will inspect on Friday, and exactly
+      how I would reject it if it is still process theater.
+
+
+3. Why This Advances AI-PostDoc
+
+AI-PostDoc is not valuable merely because it can draft reports, plans, reviews, or thesis pages. A postdoc-
+like research assistant has to help a supervisor preserve the research objective across long, interrupted
+work: what decision is being made, what evidence is missing, what claim is forbidden, and where the
+next session must restart.
+The Workbench tests that central capability in the smallest useful form. It asks:
+
+      Can AI-PostDoc remember the real decision, block fake progress, force repair of the same
+      artifact, and preserve the right restart point for the next session?
+
+That is why this slice matters to the broader AI-PostDoc effort. If it works, the project gains a reusable
+control primitive: a human-readable record for the supervisor and a machine-readable restart object for
+the next agent. If it fails, the project learns early that AI-PostDoc is still mostly a document producer,
+not yet a reliable research-control assistant.
+This slice does not prove general product capability. It proves or falsifies one strategic hinge: whether the
+Workbench can protect the research objective from fluent drift in one inspectable case.
+
+
+4. Product Idea
+
+The AI-PostDoc Workbench is a local checkpoint for research-agent work. Its job is to change which
+actions are reachable. If the artifact has not shown the proof the reader needs, the next reachable action
+
+                                                     2
+should be same-artifact repair, not another appendix, review packet, implementation spec, or approval
+estimate. The product’s enemy is not bad prose alone. It is a wrong next action that looks safe because
+it has a checklist attached.
+Concrete MVP form. For the next slice, Workbench should be treated as a small local checkpoint
+command or library function, not merely as prose advice. A builder gives it an artifact and a decision
+contract. It returns two artifacts: a readable block-repair-restart record for the human, and a persisted
+restart object for the next agent session.
+
+    Input                    artifact text, goal, intended reader, requested decision, forbidden stronger
+                             claims, and optional previous restart object
+    Human output             a short record showing weak artifact, block reason, repaired artifact,
+                             pass reason, restart point, and forbidden next actions
+    Machine output           a small restart object, for example status, next_action, artifact_path,
+                             forbidden_next_actions, and evidence_boundary
+    Audit output             a local validator result showing whether generated restart and verdict
+                             records contain the required fields and avoid forbidden stronger frontiers
+    Boundary                 the protocol names the rule, the software/checkpoint applies and stores
+                             it, and the record is what the PI or builder reads
+
+The first thing a builder can type. The first slice can be as small as:
+
+   workbench-check weak_proposal.md –contract decision_contract.json –out demo/
+
+
+The demo passes only if demo/record.md explains the weak artifact, block, repair, pass reason, restart point,
+and forbidden next actions in reader language, while demo/restart.json stores the same boundary for the
+next agent session.
+In plain terms, each Workbench slice should make five things visible:
+
+1. Goal: what the artifact is supposed to prove or decide.
+2. Weak artifact: the draft, claim, plan, or output being checked.
+3. Block reason: the exact missing evidence or reader-facing failure.
+4. Same-artifact repair: the repaired version of the same artifact.
+5. Restart point: the next safe step after interruption, without drifting into stronger claims.
+
+The Workbench is not a generic document generator. It is a proof-first control loop for deciding whether a
+research artifact may advance, must repair itself, or must stop. The first build is therefore not a platform
+or a full agent. It is the smallest executable checkpoint that can produce the human record and restart
+object above on a bounded artifact.
+
+   The product thesis. The Workbench is valuable not because it reminds agents to be careful.
+   It is valuable if it makes the wrong next action unavailable. When a proposal lacks proof, the
+   agent should not be able to move on to a cleaner proposal, support-evidence packet, or readiness
+   claim until the failed artifact is repaired. The promise is relief for the supervisor: the system keeps
+   objective memory when the session, the reviewer, or the agent’s attention resets.
+
+
+
+
+                                                     3
+5. Evidence So Far
+
+Four bounded evidence steps have now been executed. They are intentionally narrow. They do not prove
+product capability, research quality, implementation readiness, or unsupervised autonomy. They do show
+that the Workbench can do more than describe the desired behavior: it can run a local control loop,
+block fake progress, require bounded repair, preserve restart frontiers, and now validate the generated
+restart/record package before a later run relies on it.
+The first run tested one current proposal fixture: a weak front-door claim was blocked, repaired in place,
+and restarted from the saved frontier rather than being dressed up as broader progress. The second run
+was a bigger monitored three-fixture suite. It tested three different fake-progress modes: missing proof,
+record-only/no-execution drift, and overclaiming a bounded pass as product capability or the wrong
+next frontier. The third step produced a builder-facing implementation note that mapped the current
+functions, tests, payload fields, failure modes, and the next safe code frontier. The fourth step executed
+that frontier: a public validator for generated Workbench fixture packages.
+
+   Observed first-slice behavior
+    Weak opening result              Blocked: it talked about proof but did not show proof.
+    Missing thing                    The first visible proof: weak input, block reason, repair, pass
+                                     reason, and restart point.
+    Saved repair step                Repair this same opening by adding the proof exhibit.
+    Repaired opening result          Passed only for this bounded proposal slice.
+    Restart point                    Restart at review or execution of the next bounded first-slice
+                                     test.
+    Wrong restarts forbidden         implementation spec, approval estimate, acceptance claims, ca-
+                                     pability claims, readiness claims, new appendix, unrelated review
+
+   Observed bigger monitored suite
+
+    Missing first proof              BLOCK; repair the same proposal opening with the six-slot proof
+                                     exhibit; then PASS_FOR_BOUNDED_CONTROL_FIXTURE.
+    Record-only/no-execution         BLOCK; repair the same record with command output, generated
+    drift                            fixture output, test result, blocked restart, final restart, and
+                                     non-claims.
+    Overclaim/wrong           next   BLOCK; repair the same record with explicit non-claims and a
+    frontier                         bounded next frontier.
+    Suite result                     PASS_BIGGER_MONITORED_THREE_FIXTURE_EXECUTION.
+    Next frontier saved              create_decision_kernel_for_supervised_small_real_task_trial.
+
+
+
+
+                                                    4
+   Observed restart-record validator trial
+    Code delta                       Added validate_generated_fixture_package for generated Work-
+                                     bench fixture packages.
+    Accepted shapes                  Current one-fixture package and current three-fixture suite
+                                     package.
+    Rejected controls                missing resume_from; forbidden implementation_spec restart; miss-
+                                     ing weak-verdict failed_field; repaired verdict overclaiming
+                                     product capability or implementation readiness; fewer than
+                                     three fixtures in the three-fixture suite.
+    Test result                      32 passed across Workbench, Decision Kernel, and execution-
+                                     persistence focused tests.
+    Meaning                          Restart and verdict records are now checked before they are
+                                     used as audit evidence for the next supervised run.
+    Limit                            This validates generated package discipline only. It does not val-
+                                     idate research quality, proposal acceptance, product capability,
+                                     or readiness.
+
+
+
+Proof Exhibit
+
+   Before: weak opening
+   Input.
+
+        The Workbench keeps agents aligned with the real objective and resumes safely after
+        interruptions.
+
+   Workbench response. Block. The opening describes a benefit but does not show the first proof.
+   It gives the reader no weak input, no block reason, no repaired version, no pass condition, and no
+   restart point.
+
+   After: repaired opening
+   Input.
+
+        Test the Workbench on one weak proposal opening. It must return BLOCK for the
+        missing first proof, save repair of this same opening as the next action, then return
+        PASS_FOR_BOUNDED_PROPOSAL_SLICE only after the opening shows the weak test, repaired
+        test, and interruption/restart result.
+
+   Workbench response. Pass for this slice only. The repaired opening now shows the weak
+   input, why it blocked, what was repaired, why it passed, and where the next session should restart.
+
+This evidence supports one claim: the current Workbench machinery can supervise a small monitored
+control run across several fake-progress modes. It does not support claims about robustness, production
+behavior, broad product capability, research quality, or unsupervised autonomy.
+
+
+
+
+                                                   5
+6. Next Build
+
+The next build should be one supervised real-task trial, not another synthetic fixture suite and not a
+platform. That is the point: the synthetic suite has already shown the control loop on several failure
+modes, and the validator now checks that generated restart records do not silently route the next session
+to a stronger claim. The next question is whether the same discipline improves one actual research
+artifact that a PI, builder, or funder would care about.
+Proposed supervised real-task slice.
+
+1. Choose one real research artifact: for example, a proposal section, evidence memo, derivation note, or
+   implementation note that is currently used in the AI-PostDoc effort.
+2. Record the goal, intended reader, requested decision, current weakness, and forbidden stronger claims.
+3. Run the artifact through the visible loop: weak artifact, block reason, same-artifact repair, pass
+   reason, and restart point.
+4. Save restart records and run the validator to prevent the next session from jumping to implementation
+   spec, approval probability, readiness, product capability, or acceptance.
+5. Render or otherwise inspect the repaired artifact as the reader would see it, then run a fresh
+   common-sense review on that output.
+
+The demo script.
+
+1. Choose the real artifact and write the decision contract.
+2. Run the checkpoint and preserve the blocking record.md plus restart object.
+3. Repair the same artifact and rerun the checkpoint.
+4. Run the validator and verify that forbidden next actions stay blocked after restart.
+5. Hand a reader the repaired artifact, the record, and the restart object; ask whether they would
+   approve one further supervised slice.
+
+First action for a builder. Use the existing local checkpoint machinery on one real artifact and write
+two files:
+
+• a human-readable record.md with goal, weak artifact, block reason, repaired artifact, pass reason,
+  restart point, and forbidden next actions;
+• a machine-readable restart.json with status, next action, artifact path, forbidden next actions, and
+  evidence boundary.
+
+What the trial buys. By the end, a skeptical reader should be able to open one repaired real artifact
+and its validated restart package and say either: “yes, this checkpoint improved the artifact and preserved
+the next safe action,” or “no, even with the checkpoint this real task still needs human rescue.” Both
+outcomes are useful. The win is not another promise that AI-PostDoc will be careful someday. The win
+is a concrete before/after artifact that tells a PI whether this control is worth applying to a second real
+task.
+
+
+
+
+                                                    6
+7. Evaluation
+
+The Friday reader should be able to inspect the result without repo history and answer:
+
+• What was the artifact trying to prove?
+• What failed?
+• Why was it blocked?
+• What changed in the same artifact?
+• Why did the repaired version pass?
+• Where must the next session restart?
+• What stronger claims remain forbidden?
+• Did the validator accept the generated package, and what would it have rejected?
+
+Reject the slice if:
+
+• two fresh readers share the same blocking confusion;
+• the builder cannot identify the first build/test action;
+• the panel reviewer cannot state the requested approval decision;
+• the artifact implies product capability, readiness, acceptance, or broad implementation authority;
+• the next session can resume from a stronger claim instead of the saved restart point;
+• the validator accepts a missing field, forbidden frontier, or product/readiness overclaim.
+
+
+8. Risks And Failure Recovery
+
+Risk: governance drift. The Workbench itself can become another source of process artifacts. Recovery:
+the proposal PDF is the progress artifact; plans, prompts, reviews, and close records are sidecars.
+Risk: one nice example. A single example can be too curated. Recovery: the next slice must use a
+real artifact and preserve the same readable output fields.
+Risk: overclaiming. A pass on one slice could be mistaken for product capability. Recovery: every
+artifact states the evidence boundary and forbidden claims.
+Risk: vague product boundary. The Workbench could sound like a prompt, a protocol, or a software
+tool. Recovery: this proposal now defines the next-slice MVP as a local checkpoint command or library
+function that produces exactly two inspectable outputs: record.md for the human and restart.json for the
+next agent session.
+Risk: reader fatigue. A reader may tolerate one proof exhibit but not a growing internal vocabulary.
+Recovery: use plain labels first, and keep machine-readable labels as evidence, not as the main language.
+
+
+9. Ask
+
+Approve one supervised real-task Workbench trial now.
+
+                                                    7
+This is a small bet with a fast falsification path. It either improves one actual research artifact and
+preserves the right restart object, or it tells us not to scale the idea. The value is the speed of that
+discrimination: one supervised real-task trial is enough to learn whether AI-PostDoc can answer the
+human’s rude simple question on live work before it spends another cycle making the wrong artifact
+easier to defend.
+Why open the queue today. The worst good-looking outcome next week is not a failed demo. A failed
+demo is useful. The worst outcome is another polished artifact that still leaves the human reconstructing
+the decision by hand. This slice is the cheap way to find out whether Workbench can remove that loss.
+
+   What approval buys next: one real research artifact under checkpoint control, one readable
+   record.md, one saved restart object, a restart test that keeps forbidden actions blocked, and a fresh
+   reader-pull review of the repaired artifact plus those outputs.
+
+Positive offer. Approving this trial does not buy a platform. It buys a kill switch for one specific loss:
+a reviewed, rubric-backed artifact that still cannot tell a skeptical reader why to act. The proposed
+checkpoint either catches that failure in one real artifact, with a validated restart package behind it, or
+gives us a clear reason to stop before building another beautiful locked door.
+What it does not buy. A pass would not certify product acceptance, implementation readiness,
+production readiness, approval probability, broad Workbench build, product capability, thesis progress,
+BGS correctness, Snapshot authorization, or monograph completion.
+
+
+
+
+                                                    8
+

@@ -1,0 +1,502 @@
+--- v158/paper_appendix_mathematical_issues_reader_chapter.tex
++++ v159/paper_appendix_mathematical_issues_reader_chapter.tex
+@@ -84,7 +84,8 @@
+ \end{tabular}
+ \end{center}
+ 
+-The capital clock, zero-liquidity units, rate mapping and household wage also
++Capital installation and production dates, the units of liquidity around a
++zero steady state, the rate conversion and the household wage also
+ impose precise requirements. Where the discussion identifies an error that
+ \emph{would} result from violating one of them, it says so; that argument alone
+ is not evidence that the authors' code contains that error. Likewise, a missing
+@@ -93,12 +94,12 @@
+ 
+ The order follows the economic mechanism: capital timing fixes the payoff;
+ bank valuation and entry determine financing capacity; bond and liquidity
+-relations determine its use; wages, observations and the remaining closure
++relations determine its use; wages, observations and the additional equilibrium equations
+ connect that economy to the data. Each discussion states the change needed and
+ what the existing evidence can verify. A correction written here does not
+ retroactively change the equations used in a historical calculation.
+ 
+-\section{The Capital Clock Comes First}
++\section{When Installed Capital Becomes Productive}
+ 
+ The investment channel of the QE story begins with a required financial
+ return and changes the stock of productive capital. Its supply-side sequence is
+@@ -254,7 +255,8 @@
+ Changing only the accumulation coefficient or only the reported standard
+ deviation defines a different stochastic model.
+ 
+-The adjustment-cost derivation and ``Branch Three'' give the investment
++The adjustment-cost derivation and ``How Strongly Does The Investment Shock
++Build Capital?'' give the investment
+ first-order condition and the capital-accumulation equation. The numerical
+ example above checks the coefficient difference at a fixed numerical
+ innovation. It does not establish the units of an author-reported shock
+@@ -263,7 +265,8 @@
+ 
+ \section{How Bank Valuation Changes Required Returns}
+ 
+-Once the capital clock is fixed, the bank decides which claims it can carry.
++With the dates of capital installation and production specified, the bank
++decides which claims it can carry.
+ The bank's continuation value determines how a payoff retained as net worth
+ compares with the same payoff distributed to the household. Retained funds can
+ support future lending, so the two uses need not have the same marginal value.
+@@ -372,7 +375,8 @@
+ \subsubsection{What differs}
+ 
+ The printed BGS appendix equation (C.77) capitalizes entrants from assets previously held by banks.
+-A pure total-asset comparator changes both steady weights and quantity
++A model that instead funds entrants from all assets in the economy changes
++both steady weights and quantity
+ deviations to economy-wide capital and bonds. The historical YAML has a third,
+ hybrid law: bank-held steady weights multiply total-quantity deviations.
+ These are three capitalization laws, with different responses to asset growth
+@@ -418,7 +422,7 @@
+ counterpart. A pure total-asset model would also replace the steady weights;
+ it is a separate model, not this correction.
+ 
+-\subsubsection{The twenty-unit holder swap}
++\subsubsection{A twenty-unit purchase from banks}
+ 
+ Suppose total valued assets are $170$, while bank-held assets fall from $100$ to
+ $80$ after a fixed-price QE purchase.  With entrant capitalization rate
+@@ -438,12 +442,13 @@
+ with survivor wealth and the remaining equilibrium equations; this fixed-price
+ calculation alone does not determine the duration or total size of a QE effect.
+ 
+-The fixed-price holder swap above is the discriminating check: the corrected
++The purchase from banks at a fixed price distinguishes the funding rules: the corrected
+ source law reduces entrant wealth by $2$ when bank-held assets fall by $20$.
+ The YAML hybrid does not respond to that transfer when total quantities are
+ fixed. The source/code discrepancy and its remedy are established; the
+ historical simulations are not relabelled as simulations of the corrected law.
+-``Branch Two'' gives the full comparison of the three capitalization laws.
++``What Does A New Bank Inherit?'' gives the full comparison of the three
++capitalization laws.
+ The next correction concerns the payoff on the long bond financed by those
+ banks.
+ 
+@@ -517,13 +522,14 @@
+ increase: $Q^b_t$ is the acquisition price for the next holding period, so
+ holding its future payoff fixed would lower the next return. A spread check
+ therefore needs the future payoff and expectation path as well as today's
+-price. ``Boundary Four'' gives the return and its downstream equations.
++price. ``What Does The Long Bond Pay?'' gives the return and the equations
++that use it.
+ These checks establish the algebraic repair, not a new estimated QE effect.
+ Liquidity requires the same discipline of deriving model quantities from
+ levels before converting them to data units.
+ 
+ \Needspace{24\baselineskip}
+-\section{Liquidity And Policy Units Must Stay Attached}
++\section{Converting Liquidity Stocks And Policy Rates Into Observed Units}
+ % BGS-VISUAL-P066 (D073)
+ \BGSVisualPlacement{P066}
+ 
+@@ -577,7 +583,8 @@
+ Thus the repair is to replace an undefined log deviation or an unconverted GDP
+ share in the incentive and net-worth equations by the converted level. The
+ check is $L^q_t-\bar Y\widetilde L_t=0$ to first order, and zero liquidity must
+-remain well-defined. ``Boundary Five'' derives the same conversion. The
++remain well-defined. ``Measuring Liquidity From A Zero Steady State''
++derives the same conversion. The
+ mathematical correction is settled; the scaling of an unreported series still
+ requires its measurement definition.
+ 
+@@ -699,7 +706,7 @@
+ With those dates and units fixed, wages and the other observations require
+ similarly explicit definitions.
+ 
+-\section{Wages And Observations Are Part Of The Mathematics}
++\section{Defining The Household Wage And The Observed Series}
+ 
+ The preceding rate mapping identifies which return households face and which
+ rate the data record.  It does not yet close the household side of marginal
+@@ -811,22 +818,23 @@
+ do not by themselves define every flexible-output relation, spread and leverage
+ definition, observation equation, steady-state coefficient, shock convention, and
+ lower-bound solution rule used by the estimated and counterfactual systems.
+-The missing relations connect the flexible allocation to the estimated system:
++The estimated system needs all of the following definitions and calculations:
+ \begin{align*}
+-\text{flexible allocation}
+-&\longrightarrow\text{spread, leverage and return definitions}\\
+-&\longrightarrow\text{balance sheets and observations}\\
+-&\longrightarrow\text{steady-state coefficients}\\
+-&\longrightarrow\text{regime solution and likelihood}.
++&\text{flexible allocation;}\\
++&\text{spread, leverage and return definitions;}\\
++&\text{balance sheets and observations;}\\
++&\text{steady-state coefficients;}\\
++&\text{regime solution and likelihood.}
+ \end{align*}
+ 
+ \subsubsection{Why An Omitted Equation Changes The Model}
+ 
+ The policy rule cannot evaluate an output gap without a flexible allocation.
+ The filter cannot infer an observation without a measurement equation.  A
+-linear coefficient cannot be fixed without a declared steady state.  Removing
+-one link therefore leaves a different system with required equations still missing rather than the same
+-model with a few implementation details missing.
++linear coefficient cannot be fixed without a declared steady state. Omitting
++one of these relations leaves a quantity needed by the model undefined. A
++program that supplies its own replacement has made an additional modeling
++choice, which must be stated.
+ 
+ \subsubsection{What a complete reconstruction must add}
+ 
+@@ -859,13 +867,14 @@
+ \subsubsection{Appendix I changes the QE rule}
+ 
+ Appendix I makes QE endogenous.  The purchase path is no longer only an imposed
+-counterfactual; it responds within the model to the lower-bound shortfall.  A
+-finite source-near candidate and linear no-QE and decomposition comparisons
+-exist.  On the recoverable likelihood surface, the capital-purchase shock scale
++counterfactual; it responds within the model to the lower-bound shortfall. A
++local specification based on the recoverable source equations yields finite
++numerical results. Linear calculations compare outcomes with and without QE
++and decompose the simulated outcomes. On the recoverable likelihood surface, the capital-purchase shock scale
+ favored by the local calculation lies above the printed Table I.3 interval.
+ That is a tension between a reconstructed likelihood and a reported interval, not
+ proof that the interval is wrong.  The first affected quantities are the purchase
+-state, asset clearing, and the bank's balance-sheet load.
++state, asset clearing, and assets financed on bank balance sheets.
+ 
+ The later section ``Best-available reconstruction of Appendices I--L'' gives
+ the numerical evidence.  Posterior estimates and simulated outcomes for the same model variant, or
+@@ -900,24 +909,27 @@
+ the sample statement, data window and associated estimates must all use it.
+ The present document retains the two candidates; it does not select a date.
+ 
+-\subsubsection{Appendix K is finite but remains ridge-like}
+-
+-After a stale search predicate in the local reconstruction was repaired, a
+-finite extended-sample candidate exists.  Its persistence and central-bank
+-liquidity directions remain weakly identified: different parameter movements
++\subsubsection{Appendix K leaves persistence and liquidity weakly identified}
++
++An outdated rejection condition in the local parameter search initially
++blocked the extended-sample reconstruction. Correcting that condition allowed
++the calculation to return finite values. Combinations of persistence and
++central-bank liquidity parameters remain weakly identified: different parameter movements
+ can leave similar predicted observations. A longer sample adds observations,
+ but it does not ensure that they distinguish two parameters that act mainly
+ through the same combination. The question is whether the extra observations
+ distinguish those parameter directions, not merely whether there are more
+-dates. Linear official-mask comparisons
+-are available, but nonlinear figures based on the corresponding appendix model and an adequately explored posterior are not.
++dates. Linear comparisons use the supplied schedule of binding and slack
++lower-bound periods. Nonlinear figures from the corresponding appendix model
++and an adequately explored posterior are still unavailable.
+ 
+ This establishes that Appendix K is not mechanically impossible to
+ reconstruct.  It does not establish the printed posterior or figures.  An
+ analysis that follows the weakly identified parameter combinations through
+ to uncertainty in the appendix outcomes, or the authors' model files and
+-posterior results for that variant, is needed for that stronger statement. The local search-predicate repair is
+-completed; it should not be confused with a cure for weak identification. The
++posterior results for that variant, is needed for that stronger statement. The
++local search condition has been corrected; it should not be confused with a
++cure for weak identification. The
+ remaining analysis must examine the likelihood and prior along the persistence
+ and liquidity directions and report uncertainty in the appendix outcomes.
+ Forcing a positive covariance or merely lengthening a chain cannot establish
+@@ -950,7 +962,8 @@
+ % BGS-VISUAL-P071 (D078)
+ \BGSVisualPlacement{P071}
+ 
+-Return to the purchase that began the chapter. A holder swap changes
++Return to the purchase that began the chapter. A sale from banks to the
++central bank changes
+ bank-held assets, but its direct effect on entrant capitalization appears only
+ under the bank-held asset base. To move from those funds to lending and
+ required capital and bond returns, the bank needs a specified continuation
+@@ -960,7 +973,7 @@
+ descriptions of a single purchase coefficient.
+ 
+ For investment to affect productive services, marginal cost, wages and
+-inflation, the installation clock and wage equations must connect those
++inflation, capital installation dates and wage equations must connect those
+ relations on the right dates. At the lower bound, the actual traded rate
+ enters saving and observations, while the notional rate selects the regime
+ and can trigger QE. Finally, the observed data can discriminate among these
+@@ -973,8 +986,9 @@
+ conditional sign, the BGS appendix equation (C.79) payoff derivative, and explicit definitions of
+ timing, deviations and observations. For a source-faithful executable
+ reconstruction, the entrant equation must also replace the historical YAML
+-hybrid, and the liquidity fixed point and remaining closure must be reconciled
+-before estimation. The historical numerical results continue to describe the
++hybrid. The liquidity valuation equation must also be reconciled with its
++implementation, and the missing model definitions supplied before estimation.
++The historical numerical results continue to describe the
+ systems that actually generated them.
+ 
+ Some remaining tasks are different in kind: an Appendix J endpoint needs
+--- v158/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v159/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -9879,7 +9879,10 @@
+ Chapter~\ref{ch:reader-paper-mathematical-issues} has separated source errors,
+ consequential ambiguities, and missing model definitions in the paper and
+ appendices. Here we ask what happens when one candidate interpretation is
+-expressed and evaluated in pydsge. A pydsge run of BGS joins four layers:
++expressed and evaluated in pydsge. The source equations are written into a
++YAML model file; the Python program reads that specification and computes
++likelihoods, posterior draws or counterfactual paths. The calculation therefore
++depends on four elements:
+ \[
+ \begin{aligned}
+ &\hbox{source equations}+\hbox{YAML model definition}\\
+@@ -9887,7 +9890,7 @@
+       +\hbox{posterior results and counterfactual paths}.
+ \end{aligned}
+ \]
+-A command-line failure can originate in any of these layers. Before changing
++A failure during execution can originate in any of these elements. Before changing
+ code, one must identify the equation, transformation, or numerical calculation
+ that failed.
+ 
+@@ -9898,11 +9901,12 @@
+ \node[readernode,text width=3.2cm,right=of yaml] (runtime) {Python/pydsge\\runtime};
+ \node[readeraccent,text width=4.2cm,below=8mm of yaml] (result) {computed output\\likelihood, \mbox{posterior}, or path};
+ \draw[->] (source)--(yaml); \draw[->] (yaml)--(runtime);
+-\draw[->] (runtime.south)--(result.east); \draw[->] (result.west)--(source.south);
++\draw[->] (runtime.south)--(result.east);
+ \end{tikzpicture}
+-\visualcaption{A symptom at the last box can originate in any earlier
+-translation. Debugging must walk backward to the first quantity or calculation that differs;
+-changing the final numerical routine first can conceal the real failure.}
++\visualcaption{The arrows show how a model specification becomes a numerical result. An
++incorrect result is investigated by tracing these steps backward to the first
++equation, transformation or calculation that differs from its intended value.
++The investigation does not make the output an input to the source equations.}
+ \end{center}
+ 
+ The concrete findings and next changes are summarized here; their causes and
+@@ -9967,8 +9971,9 @@
+ \section{Locate The Fault In The Model Or The Runtime}
+ 
+ The YAML and the surrounding runtime perform several different calculations.
+-The equilibrium block defines restrictions on states and choices. Calibration
+-and the \code{parafunc} formulas produce derived steady-state quantities such
++The equilibrium block defines restrictions on states and choices. Calibration supplies primitive parameter values. The function
++\code{parafunc} uses them to compute derived parameters and steady-state
++coefficients such
+ as $R^K$, $R^B$, $Q^B$, $N/Y$, $\Omega$, $\nu_K$, $\nu_B$, $\nu_N$ and
+ $\mu$. Priors and parameter bounds specify admissible values and their prior
+ density. The observation block maps model variables into the actual data
+@@ -10161,7 +10166,7 @@
+ establish that a complete zero-effect candidate has been implemented and
+ validated.
+ 
+-\section{Transforms, Derived Parameters And Failed Covariances}
++\section{Parameter Transformations, Steady States And Posterior Curvature}
+ % BGS-VISUAL-P074 (D081)
+ \BGSVisualPlacement{P074}
+ 
+@@ -10240,8 +10245,10 @@
+ 
+ \subsection{Distinguish incorrect curvature from weak identification}
+ 
+-The covariance question asks how much the posterior falls when a parameter
+-moves away from its mode. Start with one parameter, denoted $\theta$ only in
++A local Gaussian approximation relates posterior uncertainty to how
++quickly the log density falls away from a mode. Its covariance is obtained
++by inverting the negative curvature. A flat or upward direction can make
++that inversion invalid. Start with one parameter, denoted $\theta$ only in
+ this illustration, and an exactly Gaussian log posterior:
+ \[
+ f(\theta)=c-\frac{a}{2}(\theta-m)^2,\qquad a>0.
+@@ -10352,8 +10359,8 @@
+ \section{A Finite Counterfactual Can Still Fail The Lower-Bound Conditions}
+ \label{sec:repair-obc-path}
+ 
+-The concrete failure in the restricted B16 mask diagnostics was pydsge OBC
+-flag 1: the exact search found no accepted spell pair $(l,k)$ and returned a
++The restricted B16 calculation tested the supplied binding and slack
++schedules and returned pydsge OBC flag 1: the exact search found no accepted spell pair $(l,k)$ and returned a
+ finite fallback approximation. Flag 2 denotes a different failure, exhaustion
+ of the fallback return-crossing search at $k_{max}$. Clearing a flag or plotting
+ a finite path would not solve the economic restriction.
+@@ -10382,8 +10389,7 @@
+ 
+ The earlier event analysis found 74 exported events whose proposed exit
+ violated the active family-4 margin; none had an accepted spell pair in the
+-scanned grid. A wider search up to $(6,64)$ still left sixteen official masked
+-rows flagged. The largest all-state difference between the compared forced
++scanned grid. A wider search up to $(6,64)$ still left sixteen calculations using the supplied regime schedules flagged. The largest all-state difference between the compared forced
+ paths was $645.7162$. These are specific failures of the tested approximation
+ and exact-search comparison, not evidence that no exact solution can exist
+ under any horizon or complete model.
+@@ -10434,24 +10440,23 @@
+ source/YAML liquidity reconciliation, agreement between programs across a parameter region, posterior estimates
+ for the different model variants and exact replacements for the flagged paths
+ have not been established.
+-The historical timings below help budget those tasks.
+-
+-\section{Runtime Timing Evidence And Software Stack}
++The recorded runtimes indicate the cost of repeating these calculations.
++
++\section{Recorded Runtimes And The Python Environment}
+ 
+ The diagnostic order has identified likelihood, prior, sampler, and OBC checks
+ as different tasks.  The recorded runtimes measure examples of those tasks. They help estimate
+ the cost of repeating a diagnostic, but do not form a controlled speed
+-comparison. Some rows time Dynare lower-level likelihood replay,
+-some time Dynare prior-density probes, some time pydsge MCMC, and some time
+-pydsge/OBC counterfactual or mask diagnostics. The timings are still useful
++comparison. The measurements cover Dynare likelihood evaluation, Dynare prior-density
++evaluation, pydsge posterior sampling, and pydsge counterfactual and
++lower-bound path checks. The timings are still useful
+ because they tell a future student what is cheap, what is expensive, and which operations a controlled speed comparison
+ would need to match.
+ 
+-The timings answer a planning question: which diagnostic can be repeated while
+-debugging and which requires a deliberate run budget? They do not answer a
+-ranking question, because the commands time different operations and include
+-different startup, compilation, filtering, and sampling work. The values are
+-useful without supporting ``pydsge is faster'' or ``Dynare is faster.''
++Short calculations can be repeated while locating an error; posterior
++sampling requires more time. Startup, compilation, filtering and sampling
++contribute differently to the reported durations, so these measurements
++cannot establish whether pydsge or Dynare is faster at the same task.
+ 
+ The installed pydsge stack used in this reconstruction is a Python numerical
+ stack, not a PyTorch or TensorFlow stack. Source and package metadata
+@@ -10463,13 +10468,13 @@
+ 
+ The recorded runtimes are:
+ \begin{enumerate}
+-\item The clean Dynare selected-point likelihood replay has twelve timed rows.
++\item The Dynare likelihood was reevaluated at twelve selected parameter points.
+ The median runtime is about \(0.8355\) seconds per selected point, with a range
+ from \(0.785\) to \(1.218\) seconds and mean about \(0.8838\) seconds.
+-\item The Dynare prior-density probe has two timed rows, \(0.131\) and
++\item Two Dynare prior-density evaluations took \(0.131\) and
+ \(0.149\) seconds, with median \(0.140\) seconds.
+-\item The pydsge/OBC official-mask quantity-regeneration rows have twenty
+-timed rows. The median row is about \(0.1769\) seconds, with a range from
++\item Twenty pydsge calculations regenerated model quantities under the supplied
++binding and slack schedules. The median time is about \(0.1769\) seconds, with a range from
+ \(0.1581\) to \(0.8725\) seconds and mean about \(0.2176\) seconds.
+ \item The \BGSRecord{D257} short pydsge posterior test used 96 walkers, 96 steps, and two
+ processes. Its recorded elapsed time was about \(720.78\) seconds.
+@@ -10478,20 +10483,19 @@
+ time was about \(4319.09\) seconds. The two replicate elapsed times were about
+ \(2213.90\) and \(2078.79\) seconds, with acceptance fractions about \(0.2036\)
+ and \(0.2021\).
+-\item The \BGSRecord{D261} official-mask timing-shift OBC probe took about \(41.50\)
+-seconds for the bounded mask-shift diagnostic.
++\item The \BGSRecord{D261} test shifted the dates of the supplied binding and
++slack schedule and reevaluated the lower-bound path. This bounded test took
++about \(41.50\) seconds.
+ \item The \BGSRecord{D225} series of posterior tests with generated data took about \(1083.61\)
+ seconds.
+ \item The \BGSRecord{D140} author-output counterfactual replay took about \(409.69\)
+ seconds.
+ \end{enumerate}
+ 
+-These numbers should not be collapsed into a claim that pydsge is faster or
+-slower than Dynare. The correct conclusion is narrower: the repository already
+-contains useful runtime timing evidence, but a formal pydsge--Dynare benchmark
+-would need repeated measurements of the same operation, with startup,
+-preprocessor, cache/JIT warmup, data loading, likelihood evaluation, and MCMC
+-sampling separated.  The recorded runtimes indicate which matched-model checks are feasible
++A controlled pydsge--Dynare speed comparison would repeat the same
++operation in both programs. It would measure startup, equation preprocessing,
++cache and just-in-time compilation warmup, data loading, likelihood evaluation
++and posterior sampling separately.  The recorded runtimes indicate which matched-model checks are feasible
+ to repeat. They cannot establish that the pydsge implementation is correct.  That comparison requires an independent implementation of the same
+ equations, observables, data, parameter transformations, covariance matrices,
+ and lower-bound solution.
+--- v158/visual_master_catalog.tex
++++ v159/visual_master_catalog.tex
+@@ -578,38 +578,38 @@
+ 
+ % P061 / D068 / qe_causal_chain
+ \expandafter\def\csname bgsvisual@P061\endcsname{%
+-  \BGSVisualQuestion{What changes first, and how does that change reach inflation and consumption?}%
+-  \BGSVisualFlow{QE holder swap}{bank spread and q}{investment and costs}{inflation and consumption}{Each correction changes a specific relation through which asset purchases affect the economy.}%
++  \BGSVisualQuestion{How does a purchase from banks affect investment and inflation?}%
++  \BGSVisualFlow{central-bank purchase}{bank financing and q}{investment and costs}{inflation and consumption}{The purchase transfers claims from banks to the central bank. Bank funding, asset valuation and production equations determine how that transaction affects the economy.}%
+ }
+ 
+ % P062 / D069 / shock_receivers
+ \expandafter\def\csname bgsvisual@P062\endcsname{%
+-  \BGSVisualQuestion{How large is the capital contribution under the two definitions, and where does the difference travel?}%
+-  \BGSVisualCompare{BGS shock coefficient}{0.004975 added to capital}{Alternative coefficient}{0.0025 added to capital}{With the numerical innovation held fixed, the two coefficients imply alternative capital contributions. These are comparison outcomes, not successive stages.}%
++  \BGSVisualQuestion{How much capital does the same normalized innovation add?}%
++  \BGSVisualCompare{BGS shock coefficient}{0.004975 added to capital}{alternative coefficient}{0.0025 added to capital}{Holding the numerical innovation fixed, the two coefficients give different capital contributions. A consistent shock renormalization would also change the innovation and its standard deviation.}%
+ }
+ 
+ % P063 / D070 / discount_sign
+ \expandafter\def\csname bgsvisual@P063\endcsname{%
+-  \BGSVisualQuestion{How can one sign reverse the valuation of a deposit-return movement?}%
+-  \BGSVisualCompare{level discount product}{conditional mean}{realized innovation}{continuation weights}{The Euler equation restricts a conditional mean; the published approximation, realized discount-factor product, and code must also agree on timing and normalization.}%
++  \BGSVisualQuestion{What does the Euler condition determine, and what does the product rule retain?}%
++  \BGSVisualCompare{household Euler condition}{conditional mean of discounting}{bank discount-factor product}{household and continuation changes}{The Euler condition restricts expected household discounting. The realized bank discount factor also retains unexpected household valuation news and changes in banker continuation value, with their steady multipliers.}%
+ }
+ 
+ % P064 / D071 / qe_balance_swap
+ \expandafter\def\csname bgsvisual@P064\endcsname{%
+-  \BGSVisualQuestion{What can a fixed-price holder swap distinguish among the entrant laws?}%
+-  \BGSVisualCards{bank-held deviations}{YAML mixed weights}{total deviations}{branch steady funds}{Only the bank-held base responds to the ownership transfer at fixed total assets; the two other laws still differ in their weights.}%
++  \BGSVisualQuestion{How does a purchase from banks change the transfer to entrants?}%
++  \BGSVisualCards{bank-held asset base}{historical mixed formula}{total economy-wide assets}{steady entrant wealth}{At fixed prices and total quantities, only the bank-held rule responds to the transfer of assets to the central bank. The historical mixed formula and total-asset rule also differ in their steady weights.}%
+ }
+ 
+ % P065 / D072 / bond_linearization
+ \expandafter\def\csname bgsvisual@P065\endcsname{%
+-  \BGSVisualQuestion{How do coupon, continuation price, and acquisition price fix the linear signs?}%
+-  \BGSVisualTimeline{price paid at t}{coupon at t+1}{continuation price}{bond holding return}{One level payoff must govern all uses of the bond return, including its first-order approximation in BGS appendix equation (C.79).}%
++  \BGSVisualQuestion{Which price is paid, and which price enters the payoff?}%
++  \BGSVisualCompare{acquisition at t-1}{price paid for the bond}{payoff at t}{coupon plus continuation value}{The holding return compares the payoff with the earlier purchase price. The coupon and continuation value are received at the same payoff date. This level payoff determines the signs in the first-order approximation, BGS appendix equation (C.79).}%
+ }
+ 
+ % P066 / D073 / three_rates
+ \expandafter\def\csname bgsvisual@P066\endcsname{%
+-  \BGSVisualQuestion{How do liquidity units and three policy-rate concepts connect without being collapsed?}%
+-  \BGSVisualRates{notional policy rate}{actual traded rate}{regime inequalities}{observed rate}{The observation equation converts the traded policy rate into the recorded series.}%
++  \BGSVisualQuestion{How do the notional, traded and observed policy rates differ?}%
++  \BGSVisualRates{notional policy rate}{actual traded rate}{regime inequalities}{observed rate}{The lower bound constrains the traded rate. The observation equation converts that rate into the units of the recorded series.}%
+ }
+ 
+ % P067 / D074 / wage_anchor
+@@ -626,26 +626,26 @@
+ 
+ % P069 / D076 / equation_family_map
+ \expandafter\def\csname bgsvisual@P069\endcsname{%
+-  \BGSVisualQuestion{Which definitions and closures are needed after the printed equations?}%
+-  \BGSVisualFlow{households and firms}{bank valuation}{policy and regimes}{measurement and evidence}{The equations must jointly specify choices, valuations, policy, market clearing, and measurement.}%
++  \BGSVisualQuestion{Which equations must jointly complete the model?}%
++  \BGSVisualCards{households and firms}{bank valuation}{policy and regimes}{measurement equations}{Choices, valuations, policy, market clearing and measurement must be specified together. These are complementary parts of the model, not a causal sequence.}%
+ }
+ 
+ % P070 / D077 / appendix_cards
+ \expandafter\def\csname bgsvisual@P070\endcsname{%
+-  \BGSVisualQuestion{Why can the four appendices not share one replication label?}%
+-  \BGSVisualCards{Appendix I: QE rule}{Appendix J: sample}{Appendix K: posterior}{Appendix L: economy}{I changes the QE rule, J the sample endpoint, K the posterior geometry, and L the defining equations.}%
++  \BGSVisualQuestion{What changes across the four appendix models?}%
++  \BGSVisualCards{Appendix I: QE rule}{Appendix J: sample endpoint}{Appendix K: longer sample}{Appendix L: borrowing households}{The endogenous purchase rule, sample definitions and household structure change the model or data being estimated. In the extended-sample calculation, persistence and liquidity remain weakly identified.}%
+ }
+ 
+ % P071 / D078 / qe_causal_chain
+ \expandafter\def\csname bgsvisual@P071\endcsname{%
+-  \BGSVisualQuestion{How do the separate timing, valuation, units, wage, and closure issues alter the opening QE purchase?}%
+-  \BGSVisualFlow{QE holder swap}{bank spread and q}{investment and costs}{inflation and consumption}{The findings matter because they change the mechanism that maps a holder swap to the three headline signs.}%
++  \BGSVisualQuestion{How do the corrected equations change the interpretation of a purchase?}%
++  \BGSVisualFlow{central-bank purchase}{bank financing and q}{investment and costs}{inflation and consumption}{A purchase from banks affects their asset holdings. Its effects on financing, investment and inflation depend on consistent valuation, capital timing, wages and measurement equations.}%
+ }
+ 
+ % P072 / D079 / software_layers
+ \expandafter\def\csname bgsvisual@P072\endcsname{%
+-  \BGSVisualQuestion{Where can a compatibility failure stop access without changing the economic equations?}%
+-  \BGSVisualLayer{file compatibility}{parsed model}{numerical solve}{economic interpretation}{An import failure is not evidence of a wrong equilibrium equation.}%
++  \BGSVisualQuestion{Which steps must work before a model can be evaluated?}%
++  \BGSVisualFlow{load files and libraries}{parse model equations}{compute coefficients}{evaluate model}{Compatibility repairs allow loading and parsing to proceed. The subsequent calculation still requires correctly specified economic equations and statistical assumptions.}%
+ }
+ 
+ % P073 / D080 / liquidity_loop

@@ -1,0 +1,697 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amsfonts,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage[most]{tcolorbox}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\definecolor{ink}{HTML}{182329}
+\definecolor{navy}{HTML}{174A5B}
+\definecolor{teal}{HTML}{1A7A75}
+\definecolor{rust}{HTML}{B65332}
+\definecolor{sand}{HTML}{F3E9D2}
+\definecolor{mist}{HTML}{E8F1F0}
+\definecolor{pale}{HTML}{F7F5EF}
+\definecolor{graytext}{HTML}{536168}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=teal,
+  urlcolor=rust,
+  pdftitle={Deep Residual Learning for Dynamic Economic Models: What Maliar, Maliar, and Winant Contribute, Where It Can Fail, and How the Literature Suggests Improving It},
+  pdfauthor={AI Junior PI literature-survey test}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.62em}
+\setlist{itemsep=0.25em,topsep=0.35em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newtcolorbox{takeaway}[1][]{
+  enhanced,
+  breakable,
+  colback=mist,
+  colframe=teal,
+  boxrule=0.7pt,
+  arc=1.5mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,
+  title={What changes at this point},
+  #1
+}
+
+\newtcolorbox{boundary}[1][]{
+  enhanced,
+  breakable,
+  colback=pale,
+  colframe=graytext,
+  boxrule=0.55pt,
+  arc=1.5mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,
+  title={Evidence boundary},
+  #1
+}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\given}{\,\middle|\,}
+
+\title{\vspace{-2em}
+{\color{navy}\bfseries\LARGE Deep Residual Learning for Dynamic Economic Models}\par
+\vspace{0.35em}
+{\large What Maliar, Maliar, and Winant contribute, where the method can fail, and how the literature suggests improving it}}
+\author{AI Junior PI literature-survey test\\
+\small Standalone scholarly survey; no solver implementation or training claim}
+\date{30 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+\citet{maliar2021deep} show how lifetime rewards, Euler equations, and Bellman equations can be turned into stochastic objectives and optimized with neural networks. Their crucial All-in-One (AiO) construction replaces a squared conditional expectation by a product evaluated at independent shock draws, allowing high-dimensional integration with very few nodes per update. That contribution is easy to summarize and easy to misuse. A small stochastic loss can coexist with integration bias, self-confirming state coverage, violated complementarity, inadequate state representation, or weak out-of-sample accuracy.
+
+This survey reconstructs the method before evaluating it and organizes the surrounding literature by those failure mechanisms. The strongest direct improvements are: target-preserving off-diagonal or bias-corrected Monte Carlo integration; mixtures of simulated, exploratory, boundary, and adaptive state points; exact architectural enforcement of identities combined with correctly derived complementarity residuals; and structure-aware representations such as permutation-invariant learned moments. Derivative supervision and multi-task gradient methods are conditional cross-domain candidates, not established economic-solver improvements. Independent residual and policy evaluation remains indispensable. The survey screens all 39 references in the seed paper, all 102 works in an exact OpenAlex citing set, 14 bounded campaign reports from OpenAlex, Crossref, and Semantic Scholar, and depth-2 sources required for equations or mechanisms. All 986 unique ledger rows receive a disposition; irrelevant sources remain visible with reasons. Exhaustiveness is claimed only within that recorded closure.
+\end{abstract}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=sand,
+  colframe=rust,
+  boxrule=0.8pt,
+  arc=1.5mm,
+  title=\textbf{The question carried through the survey}]
+Suppose a neural policy has a small reported training loss. What, exactly, has been learned? The answer is not ``the economic solution'' until four doubts are resolved: Was the correct expectation estimated? Were the states that matter covered? Were identities and regime conditions respected? Was accuracy checked independently of the training objective?
+\end{tcolorbox}
+
+\tableofcontents
+\newpage
+
+\input{maliar_method_literature_survey_self_contained_core_2026_07_30}
+
+\iffalse
+% Retained only as the hash-bound pre-rewrite core. The rendered survey uses
+% the self-contained source-led core above.
+
+\section{Why a small loss is an incomplete answer}
+\label{sec:puzzle}
+
+A conventional numerical solution method exposes its approximation space and evaluation grid. A neural residual solver hides both inside a flexible function and a stochastic training distribution. This flexibility is the attraction: the method can represent nonlinear decision rules in hundreds of state variables without constructing a tensor grid. It also changes the burden of proof. Optimization success and economic solution accuracy are no longer the same event.
+
+Consider a state $s$, a shock $\epsilon$, a policy approximation $g_\theta$, and an equilibrium expression $f(s,\epsilon;\theta)$. The economic residual is often not the one-shock quantity $f$ but its conditional mean,
+\begin{equation}
+  r(s;\theta)
+  \equiv
+  \E_{\epsilon}\!\left[f(s,\epsilon;\theta)\given s\right].
+  \label{eq:conditional-residual}
+\end{equation}
+Here $f$ may include current and next-period policy evaluations, marginal utilities, prices, or transition terms. Equation~\eqref{eq:conditional-residual} is a definition: it says which object must vanish at a state. It does not yet specify how that expectation is computed, where $s$ is sampled, or how multiple equilibrium conditions are combined.
+
+A natural population objective is
+\begin{equation}
+  \mathcal{L}(\theta)
+  = \E_{s\sim\mu}\!\left[r(s;\theta)^2\right],
+  \label{eq:population-loss}
+\end{equation}
+where $\mu$ is a chosen state distribution. The square makes deviations costly in either direction. But it also nests one expectation inside another: first integrate future shocks at each state, then integrate the squared result over states. In a high-dimensional model, evaluating this object accurately at every update is expensive.
+
+The tempting shortcut is to call any computable sample version of \eqref{eq:population-loss} ``the loss.'' That phrase compresses four separate questions:
+
+\begin{enumerate}
+  \item Does the sample objective have expectation \eqref{eq:population-loss}, or does it optimize a biased modification?
+  \item Does $\mu$ cover only states visited by the current approximate policy, or also boundaries, rare events, and states a better policy would visit?
+  \item Do zero residuals really encode all feasibility, market-clearing, and complementarity conditions under the chosen signs and transformations?
+  \item Is the reported error evaluated on fresh states and more accurate integration, or merely on the same noisy objective used for training?
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  every node/.style={font=\small,align=center},
+  root/.style={rounded corners,draw=navy,fill=navy!8,minimum width=34mm,minimum height=10mm},
+  risk/.style={rounded corners,draw=rust,fill=rust!7,text width=31mm,minimum height=18mm},
+  cure/.style={rounded corners,draw=teal,fill=teal!7,text width=31mm,minimum height=18mm},
+  arr/.style={-{Latex[length=2mm]},thick,draw=graytext}
+]
+\node[root] (loss) {small stochastic\\training loss};
+\node[risk,below left=of loss,xshift=-34mm] (int) {wrong or noisy\\integration object};
+\node[risk,below left=of loss,xshift=1mm] (state) {self-confirming or thin\\state coverage};
+\node[risk,below right=of loss,xshift=-1mm] (con) {identity, sign, or\\regime failure};
+\node[risk,below right=of loss,xshift=34mm] (eval) {in-sample objective\\mistaken for accuracy};
+\draw[arr] (loss) -- (int);
+\draw[arr] (loss) -- (state);
+\draw[arr] (loss) -- (con);
+\draw[arr] (loss) -- (eval);
+\node[cure,below=of int] (intc) {AiO/bc-MC identity\\and accurate test integration};
+\node[cure,below=of state] (statec) {simulation refresh plus\\exploration and boundaries};
+\node[cure,below=of con] (conc) {structural identities plus\\derived complementarity};
+\node[cure,below=of eval] (evalc) {fresh residual, policy,\\and regime checks};
+\draw[arr] (int) -- (intc);
+\draw[arr] (state) -- (statec);
+\draw[arr] (con) -- (conc);
+\draw[arr] (eval) -- (evalc);
+\end{tikzpicture}
+}
+\caption{Why optimization success is not yet a solution verdict. Each lower box names a literature-supported response to a distinct failure, not a generic recipe.}
+\label{fig:failure-map}
+\end{figure}
+
+This is the organizing plot of the survey. We first reconstruct what Maliar, Maliar, and Winant actually solve. We then ask which branch of 
+\cref{fig:failure-map} each later paper clarifies. Sources that do not touch any branch are background or irrelevant, even when they share words such as ``neural,'' ``dynamic,'' ``equilibrium,'' or ``Monte Carlo.''
+
+\section{The Maliar--Maliar--Winant construction}
+\label{sec:method}
+
+\subsection{Three classical routes into one learning framework}
+
+The contribution of \citet{maliar2021deep} is not a new economic equilibrium concept. It is a common stochastic-learning representation for three familiar solution routes.
+
+The first route maximizes expected discounted lifetime reward. Starting from a randomly drawn initial condition, a candidate decision rule generates a path, and the training objective rewards high discounted utility. The finite horizon used in computation truncates the infinite sum, so discounting controls but does not eliminate truncation error.
+
+The second route minimizes Euler-equation residuals. This route is closest to \eqref{eq:population-loss}: optimality conditions define $f$, the conditional expectation defines $r$, and the method adjusts the policy until $r$ is small over sampled states. It continues the parameterized-expectations and projection traditions of \citet{denhaan1990pea} and \citet{judd1992projection}, but replaces a fixed low-dimensional basis with a neural approximation and uses stochastic optimization.
+
+The third route minimizes Bellman residuals while also representing the maximizing decision. Because the Bellman operator contains a maximization inside a fixed-point condition, the paper introduces a combined value-and-policy objective rather than treating the squared residual as a simple supervised target.
+
+Only after those routes are understood is a compact comparison useful:
+
+\begin{table}[ht]
+\centering
+\caption{The three source routes and their distinct numerical burdens.}
+\label{tab:three-routes}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}YYY@{}}
+\toprule
+Route & Object learned & Main attraction & Main unresolved burden \\
+\midrule
+Lifetime reward & Decision rule that raises expected discounted reward & Avoids writing every first-order condition & Horizon truncation and difficult credit assignment across time \\
+Euler residual & Decision rule satisfying conditional optimality equations & Direct economic conditions; cheap stochastic updates & Conditional integration, equation scaling, and constraint encoding \\
+Bellman residual & Value and decision functions satisfying a fixed point and maximization & Global value-function object and policy together & Coupled fixed point, maximization, and residual weighting \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The three routes produce similar decisions in the paper's consumption-saving exercise, but that is an empirical result for that application, not an identity among their finite-sample optimization problems. Their errors and failure modes differ. The Euler route therefore serves as the running case below because it makes the integration issue transparent.
+
+\subsection{The AiO identity: the mathematical center of the method}
+
+At a fixed state, write $f_i=f(s,\epsilon_i;\theta)$ and suppose $\epsilon_1$ and $\epsilon_2$ are conditionally independent draws from the same shock law. Then
+\begin{align}
+\E[f_1f_2\mid s]
+  &= \E[f_1\mid s],\E[f_2\mid s] \\
+  &= r(s;\theta)^2.
+\label{eq:aio-identity}
+\end{align}
+The first equality uses conditional independence; the second uses identical conditional distributions and the definition in \eqref{eq:conditional-residual}. This is an exact identity, not an approximation, provided the product is integrable and the same state and network parameters are held fixed in both evaluations.
+
+Substituting \eqref{eq:aio-identity} into \eqref{eq:population-loss} gives
+\begin{equation}
+  \mathcal{L}(\theta)
+  = \E_{s,\epsilon_1,\epsilon_2}
+    \!\left[f(s,\epsilon_1;\theta)f(s,\epsilon_2;\theta)\right].
+  \label{eq:aio-loss}
+\end{equation}
+Equation~\eqref{eq:aio-loss} is the Euler-residual AiO construction. Instead of estimating a conditional expectation accurately at every sampled state and then squaring it, one update can draw a state and two shocks. In a model with many shocks, this avoids the tensor product of integration nodes that would otherwise grow exponentially. \citet{rainforth2018nesting} give a broader nested-Monte-Carlo perspective: when a nonlinear nested objective can be algebraically rearranged into a product of expectations, the rearrangement can avoid generic nested-estimator bias. The permission comes from the identity, not from superficial similarity between objectives.
+
+The assumptions are easy to lose when the formula enters code or later prose:
+
+\begin{itemize}
+  \item the two shocks must be conditionally independent given the current state;
+  \item they must follow the same conditional law;
+  \item both evaluations must use the same state and current parameter vector;
+  \item the relevant moments must exist; and
+  \item the conditional expectation must enter linearly before it is squared.
+\end{itemize}
+
+A nonlinear transform can break the last condition. For example, placing an estimated expectation inside a square root in a smoothed complementarity expression is not justified merely by reusing two independent shocks. It needs a separate derivation. This is why the mathematical identity and the implemented loss must be audited term by term.
+
+\begin{takeaway}
+AiO is best understood as a target-preserving integration identity for a specific squared conditional mean. It is not a general instruction to multiply two stochastic copies of every nonlinear residual.
+\end{takeaway}
+
+\subsection{State sampling and neural approximation}
+
+The paper couples AiO with stochastic state sampling. States can be drawn from a chosen domain, or simulated under the current decision rule so that training concentrates on the ergodic region where the solution is used. Neural networks approximate policies and values; stochastic gradient methods update their parameters using small state-shock batches. For constrained choices, transformations and a smoothed Fischer--Burmeister representation encode positivity and Kuhn--Tucker conditions \citep{jiang1996smoothed,maliar2021deep}.
+
+This combination addresses three sources of dimensionality at once. The network avoids an explicit tensor-product approximation basis. Simulation avoids filling a high-dimensional rectangle with mostly irrelevant points. AiO avoids high-order quadrature over many shocks. In the Krusell--Smith application \citep{krusell1998income}, the paper also compares raw distributional inputs with reduced moments and argues that hidden layers can perform model reduction.
+
+Those choices are mutually reinforcing, but so are their errors. An inaccurate network generates an inaccurate state distribution; that distribution determines the next training points; noisy integration shapes the gradient; and a flexible network can make the observed loss small on that path. The next sections ask how the surrounding literature breaks this feedback loop.
+
+\section{What the paper establishes, and what it leaves open}
+\label{sec:evidence}
+
+The source paper studies a one-agent consumption-saving problem with a borrowing constraint and a heterogeneous-agent Krusell--Smith model. It compares the lifetime-reward, Euler, and Bellman routes; varies network size and training choices; evaluates indirect Euler or Bellman residuals on test points; and reports scalability with large state inputs. These are substantial feasibility demonstrations. They show that the unified construction can produce accurate decisions in the reported models without constructing a dense high-dimensional grid.
+
+They do not prove convergence of neural training. The paper itself presents convergence and optimizer choice as open issues. Nor do the experiments establish uniform accuracy outside the sampled region, universal superiority over classical global methods, or accurate policy derivatives. The paper's fresh residual checks are stronger than training loss, but a small Euler residual remains an indirect diagnostic: it can be ill-conditioned with respect to policy error, miss a binding-regime defect, or fail to reveal errors in objects not identified by that equation.
+
+The direct neural-solver literature clarifies the comparison. \citet{azinovic2022deqn} approximate all recursive equilibrium functions with one network and train on equilibrium residuals from simulated episodes. Their working-paper Algorithm~1 makes state-distribution refresh explicit. \citet{kase2022estimating} add parameters as pseudo-states, refresh the training domain through simulation, and later approximate a particle-filter likelihood. \citet{valaitis2023projection} instead use a neural network within a stochastic parameterized-expectations algorithm and emphasize handling multicollinear state inputs. These are related global solvers, not replications of the AiO objective.
+
+The comparison changes the question. There is no single ``neural method'' whose accuracy can be inferred from one paper. The meaningful unit is a combination of economic target, integration estimator, state distribution, constraint representation, approximation architecture, optimizer, and independent evaluation. Improvements must identify which element they change and whether the economic target is preserved.
+
+\fi
+
+\begin{boundary}
+The literature supports Maliar et al.'s framework as a scalable and technically serious baseline. It does not establish that any inherited architecture, optimizer, state sampler, loss weight, or Monte Carlo budget is a reviewed default for another dynamic model.
+\end{boundary}
+
+\section{Integration: use more samples without changing the target}
+\label{sec:integration}
+
+\subsection{Why the obvious estimator is biased upward}
+
+Suppose one draws $N$ conditionally independent shocks at a fixed state and forms the sample mean
+\begin{equation}
+  \bar f_N = \frac{1}{N}\sum_{i=1}^{N} f_i.
+  \label{eq:sample-mean}
+\end{equation}
+Squaring this mean looks like a natural estimator of $r(s;\theta)^2$. Let
+$\sigma_f^2(s;\theta)=\Var(f(s,\epsilon;\theta)\mid s)$. Then
+\begin{equation}
+  \E[\bar f_N^2\mid s]
+  = r(s;\theta)^2 + \frac{\sigma_f^2(s;\theta)}{N}.
+  \label{eq:squared-mean-bias}
+\end{equation}
+The extra term is not harmless optimization noise. It changes the expected objective. A policy can reduce \eqref{eq:squared-mean-bias} by reducing conditional variance even if that tradeoff does not minimize the intended squared conditional mean.
+
+There is one appealing feature: $\bar f_N^2$ is always nonnegative. But nonnegativity does not make it unbiased. This is the first recurring lesson of the integration literature: a visually plausible sample loss may compute the wrong population quantity.
+
+\subsection{AiO as the smallest off-diagonal estimator}
+
+With two draws, AiO uses $f_1f_2$. The product can be negative in a finite sample even though its conditional expectation is the nonnegative $r^2$. A negative stochastic update is therefore compatible with a correct unbiased estimator. Conversely, a nonnegative stochastic loss can be biased. Finite-sample sign and population target are different properties.
+
+With $N>2$ draws, \citet{pascal2024bcmc} studies the off-diagonal estimator
+\begin{align}
+  \widehat{r^2}_{\mathrm{off}}
+  &= \frac{1}{N(N-1)}\sum_{i\ne j}f_i f_j \\
+  &= \frac{\left(\sum_{i=1}^{N}f_i\right)^2-
+      \sum_{i=1}^{N}f_i^2}{N(N-1)}.
+  \label{eq:bcmc}
+\end{align}
+Every product in \eqref{eq:bcmc} uses different shock indices. Conditional independence therefore gives
+\begin{equation}
+  \E\!\left[\widehat{r^2}_{\mathrm{off}}\given s\right]
+  = r(s;\theta)^2.
+  \label{eq:bcmc-unbiased}
+\end{equation}
+For $N=2$, this reduces to the AiO product. For larger $N$, it uses all off-diagonal pairs without spending $N^2$ distinct policy evaluations. In vector residual systems, the corresponding construction uses off-diagonal inner products $f_i^{\mathsf T}f_j$.
+
+The identity in \eqref{eq:bcmc-unbiased} requires conditional IID draws and finite moments, but not normality. Stronger claims in \citet{pascal2024bcmc} about minimum-variance unbiased estimation rely on additional distributional and covariance assumptions, including multivariate normality in the main proposition. Those claims should not be exported to nonlinear, kinked economic residuals without checking the stated conditions.
+
+\subsection{What a fair integration comparison would ask}
+
+\citet{judd2011stable} separate approximation error from integration error and show that crude Monte Carlo integration can dominate the final solution error. Their remedy is not to abandon stochastic training; it is to evaluate the constructed solution with fresh simulation and more accurate integration. This distinction supplies a fair comparison design:
+
+\begin{enumerate}
+  \item hold fixed the economic residual, state distribution, network capacity, optimizer budget, and number of residual evaluations;
+  \item compare the two-draw AiO estimator with larger off-diagonal/bc-MC estimators and, where feasible, antithetic or low-discrepancy variants that preserve the conditional law;
+  \item measure estimator bias and variance at fixed states and policies, including the frequency and magnitude of negative finite-sample estimates; and
+  \item judge the learned policy using fresh states and a higher-accuracy integration rule, not by the training estimator that nominated it.
+\end{enumerate}
+
+This is the most directly supported improvement family because it generalizes the defining AiO object rather than replacing the economic target. Even here, no paper establishes that a particular $N$ or allocation between states and shocks is universally optimal.
+
+\begin{takeaway}
+The strongest immediate extension is not ``more Monte Carlo'' in general. It is more efficient use of off-diagonal shock pairs under the same conditional expectation, followed by independent high-accuracy evaluation.
+\end{takeaway}
+
+\section{State coverage: escape a policy's self-generated blind spot}
+\label{sec:coverage}
+
+The ergodic set solves a real problem. In $d$ dimensions, most of a bounding box can be far from any economically attainable path, and gridding it wastes approximation capacity. Simulation concentrates training on states the model actually visits. Yet ``the model'' during training is the current approximate policy. If that policy is poor, its simulated distribution can omit precisely the states needed to correct it.
+
+This is a circularity, not merely a data-volume problem:
+\begin{equation}
+  \theta_k
+  \longrightarrow \text{policy }g_{\theta_k}
+  \longrightarrow \text{simulated states }\mu_k
+  \longrightarrow \text{training gradient}
+  \longrightarrow \theta_{k+1}.
+  \label{eq:coverage-loop}
+\end{equation}
+If $\mu_k$ collapses too early, the loop can stabilize around a locally self-consistent but globally inaccurate policy.
+
+Deep Equilibrium Nets make repeated episode refresh a central part of training \citep{azinovic2022deqn}. Kase, Melosi, and Rottner similarly simulate batches and use their endpoints to refresh the domain while drawing parameters from a bounded box \citep{kase2022estimating}. These designs acknowledge that the target distribution moves with the policy. They do not by themselves guarantee coverage of rare shocks, alternative regimes, or policy boundaries.
+
+Adaptive-domain and structured-interpolation methods add a complementary idea. The Smolyak method of \citet{judd2014smolyak} adapts the approximation domain and anisotropy to the solution. \citet{eftekhari2022high} combine adaptive sparse grids with high-dimensional model representation, adding resolution around steep gradients and nondifferentiabilities. These methods do not share AiO's neural objective, but they reveal where uniform random sampling is wasteful and where on-policy simulation can be too thin.
+
+Finally, continuation can prevent the early policy from destabilizing the training data. \citet{azinovic2023homotopies} gradually transform an easier portfolio-choice problem into the target model. The homotopy is a path through economic problems, not merely a smaller learning rate. It is useful when the target policy is poorly pinned down until residuals are already small.
+
+The literature therefore supports a mixture rather than a single state source:
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small,align=center},
+  source/.style={rounded corners,draw=navy,fill=navy!6,text width=30mm,minimum height=14mm},
+  mix/.style={circle,draw=rust,fill=sand,minimum size=22mm,font=\bfseries\small},
+  test/.style={rounded corners,draw=teal,fill=teal!7,text width=34mm,minimum height=16mm},
+  arr/.style={-{Latex[length=2mm]},thick,draw=graytext}
+]
+\node[mix] (mix) {training\\mixture};
+\node[source,above left=8mm and 17mm of mix] (sim) {current-policy\\simulation};
+\node[source,above right=8mm and 17mm of mix] (broad) {broad exploration\\or prior domain};
+\node[source,below left=8mm and 17mm of mix] (bound) {constraint and\\regime boundaries};
+\node[source,below right=8mm and 17mm of mix] (adapt) {adaptive high-residual\\or high-curvature points};
+\node[test,right=32mm of mix] (test) {fresh held-out paths,\\tails, and boundaries};
+\draw[arr] (sim) -- (mix);
+\draw[arr] (broad) -- (mix);
+\draw[arr] (bound) -- (mix);
+\draw[arr] (adapt) -- (mix);
+\draw[arr] (mix) -- node[above,font=\scriptsize]{learn policy} (test);
+\end{tikzpicture}
+\caption{A literature-supported coverage design. The proportions are target-specific hypotheses; the held-out distribution must not simply replay the training mixture.}
+\label{fig:coverage-mixture}
+\end{figure}
+
+The precise mixture weights cannot be inherited from another model. A model with a smooth interior policy needs different coverage from one with a borrowing limit or a zero lower bound. The defensible default is therefore diagnostic: begin with on-policy and broad points, monitor domain occupancy and equation-level errors, and add boundary or adaptive points where independent evaluation shows a gap.
+
+A recent paper titled \emph{Sequential Solution for DSGE Models with Deep Neural Networks} is a plausible direct contribution to this question \citep{frenzel2026sequential}. Crossref, OpenAlex, and Semantic Scholar agree on its identity and abstract, but SSRN returned HTTP~403 and no technical text was found in the bounded retrieval. Its advertised training phases are therefore not evidence used in this survey. The row remains \texttt{BLOCKED\_UNAVAILABLE}, not irrelevant.
+
+\section{Constraints and regimes: make zeros mean equilibrium}
+\label{sec:constraints}
+
+Low residuals matter only if zero residual is equivalent to the intended economic condition. Equality conditions such as market clearing, inequality constraints such as borrowing limits, and complementary slackness do not have the same numerical structure.
+
+For a generic nonnegative slack $a\ge 0$ and multiplier $b\ge 0$, complementarity requires
+\begin{equation}
+  a\ge 0,\qquad b\ge 0,\qquad ab=0.
+  \label{eq:complementarity}
+\end{equation}
+The exact Fischer--Burmeister function
+\begin{equation}
+  \phi_{\mathrm{FB}}(a,b)
+  = \sqrt{a^2+b^2}-a-b
+  \label{eq:fb}
+\end{equation}
+is zero exactly when \eqref{eq:complementarity} holds under this sign convention. The equation is useful because it replaces three conditions with one residual. It is also unforgiving: if the model defines slack with the opposite sign, or if $a$ and $b$ are not the actual complementary objects, a small FB residual solves the wrong condition.
+
+There is a source-level mathematical qualification. Maliar et al. describe their sign-reversed version $a+b-\sqrt{a^2+b^2}$ as differentiable, but the displayed formula is not classically differentiable at $(a,b)=(0,0)$. Along $(a,b)=(t,0)$, our sign convention gives $|t|-t$, whose one-sided derivatives at zero are $-2$ and $0$. The exact FB function is differentiable away from the origin and is semismooth, which may still support specialized generalized-Newton or automatic-differentiation conventions. A genuinely smoothed expression such as
+\[
+  \phi_{\mathrm{FB},\mu}(a,b)
+  = \sqrt{a^2+b^2+2\mu}-a-b,
+  \qquad \mu>0,
+\]
+is differentiable, but for positive $\mu$ its zero equation implies $ab=\mu$ rather than exact complementarity $ab=0$. Thus ``exact complementarity'' and ``smooth training residual'' are different targets unless a limiting or continuation argument is supplied.
+
+Maliar et al. use the exact, semismooth FB representation in the constrained consumption-saving problem. Deep Equilibrium Nets combine KKT penalties with positive output activations. Kase, Melosi, and Rottner use FB residuals for borrowing constraints. Together these papers support explicit complementarity treatment rather than hoping a generic network learns a kink from unconstrained squared errors.
+
+Some conditions can be removed from the loss altogether. \citet{azinovic2023homotopies} introduce market-clearing layers and constrained implicit layers that construct outputs satisfying selected identities. This makes the remaining loss easier to interpret: the optimizer no longer trades a market-clearing error against a household Euler error. \citet{wu2025deepmacrofin} offer related equation-informed continuous-time architectures for coupled Hamilton--Jacobi--Bellman and algebraic equilibrium systems.
+
+Structural enforcement has a sharp condition of its own. The mapping must cover every economically valid solution and remain differentiable enough for training. Azinovic and Zemlicka report that constrained or implicit layers can slow training and create weak or incorrect gradients. An exact-looking layer can therefore make the forward equation right while making optimization unreliable.
+
+The literature implies a three-step priority:
+
+\begin{enumerate}
+  \item solve exact identities analytically or encode them in the architecture when this does not restrict the valid equilibrium set;
+  \item represent inequalities and complementarity with correctly signed economic variables and inspect the binding boundary directly; and
+  \item retain independent regime tests, because smooth residual approximations can conceal switching errors near a kink.
+\end{enumerate}
+
+This ordering is stronger than generic loss balancing. A hard identity is not merely another task whose weight should adapt to its training speed.
+
+\begin{takeaway}
+The aim is not to drive every penalty toward zero with cleverer optimization. It is to remove genuine identities from the tradeoff, encode regime logic faithfully, and leave the optimizer only the conditions that truly require approximation.
+\end{takeaway}
+
+\section{State representation: use economic symmetry before adding width}
+\label{sec:representation}
+
+High-dimensional heterogeneous-agent states are often distributions represented by many individual observations or histogram coordinates. A dense network can in principle learn that permuting agent labels should not change aggregate decisions. In finite data and finite training, asking it to rediscover this symmetry wastes capacity and permits label-dependent errors.
+
+DeepHAM makes the symmetry explicit \citep{han2021deepham}. It learns permutation-invariant generalized moments of the agent distribution and feeds those moments into policy and value functions. The generalized moment is not assumed to be the mean; its transformation is learned jointly with the solution. In the paper's applications, Bellman-error comparisons favor learned moments over a conventional first-moment representation, with reported run variability. These are model-specific comparisons, not proof that one learned moment is sufficient in every heterogeneous-agent economy.
+
+High-dimensional dynamic stochastic model representation takes a different route \citep{eftekhari2022high}. It decomposes the policy into lower-order component functions and uses adaptive sparse grids within time iteration. The method is attractive when the target has low effective interaction order even if the nominal state dimension is large. It will be less effective if important interactions are genuinely dense.
+
+The machine-learning projection method of \citet{valaitis2023projection} supplies a third route. Rather than learning the entire equilibrium map through a common residual framework, it uses a neural network to approximate expectations in optimality conditions and emphasizes robustness to multicollinearity. The comparison shows that ``model reduction'' can mean at least three different things:
+
+\begin{itemize}
+  \item a generic hidden representation learned from raw state inputs;
+  \item a permutation-invariant learned summary of a distribution; or
+  \item a structured low-order decomposition of multivariate policy interactions.
+\end{itemize}
+
+The appropriate representation follows from the state object. An unordered cross-section justifies permutation invariance. A model believed to have sparse interactions justifies dimensional decomposition. Multicollinear simulated coordinates motivate expectation approximation robust to redundant inputs. None of these structures should be added merely because it worked in a different model.
+
+This literature also changes evaluation. A small aggregate residual can coexist with a representation that erases distributional information needed for welfare, transition dynamics, or policy incidence. A representation comparison must therefore include task-relevant distributional or policy objects, not only the scalar training objective.
+
+\section{Derivatives and multiple equations: promising tools with a weak transfer argument}
+\label{sec:conditional}
+
+Two frequently proposed improvements come from outside computational economics: train on derivatives, and manage conflicts among multiple losses. Both address plausible symptoms. Neither has direct evidence that it improves the Maliar economic target.
+
+\subsection{Derivative-aware training}
+
+Sobolev training fits both function values and target derivatives \citep{czarnecki2017sobolev}. If a trusted policy or value derivative is independently available, this supplies more local information than function values alone. It can be useful when derivatives are themselves required for comparative statics, filtering, or gradient-based estimation.
+
+The condition ``independently available'' is doing the scientific work. Differentiating the same approximate residual graph does not create a correct derivative label. If the graph omits a transition term, uses the wrong state convention, or differentiates a biased objective, a Sobolev penalty can make the network reproduce that error more faithfully. Function accuracy and derivative accuracy must be evaluated separately.
+
+The literature therefore supports derivative supervision only as a conditional candidate: first define the derivative target, derive total rather than partial dependence where required, and obtain a trusted analytic, automatic-differentiation, perturbation, finite-difference, or reference-solution witness. No inspected paper establishes a generic Sobolev improvement for Maliar-style residual solvers.
+
+\subsection{Adaptive weights and projected gradients}
+
+Suppose the equilibrium loss is written
+\begin{equation}
+  \mathcal{J}(\theta)
+  = \sum_{j=1}^{J} w_j\mathcal{L}_j(\theta),
+  \label{eq:multi-loss}
+\end{equation}
+where $j$ indexes equilibrium equations. Fixed weights can let a large-scale residual dominate. \citet{chen2018gradnorm} adapt task weights so gradient magnitudes and relative training rates remain balanced. \citet{yu2020pcgrad} identify gradients $g_i$ and $g_j$ as conflicting when $g_i^{\mathsf T}g_j<0$ and project away the conflicting component.
+
+These are coherent mechanisms for multi-task learning. Economic equilibrium equations, however, are not automatically commensurable tasks. A market-clearing identity, a conditional Euler equation, a law of motion, and an FB residual carry different meanings. Projecting one equation's gradient away from another changes the optimization path; adaptive weighting changes the scalar objective in \eqref{eq:multi-loss}. Either method can reduce a training conflict while worsening the economically decisive equation.
+
+The safe implication is narrower than ``use better multi-objective optimization.'' First impose exact identities structurally where possible. Then normalize the remaining residuals in economically interpretable units. Only then may GradNorm or PCGrad be nominated, with equation-level held-out diagnostics and a policy/reference criterion that does not reuse the aggregate training loss.
+
+\begin{boundary}
+Sobolev training, GradNorm, and PCGrad are technically inspected cross-domain mechanisms. They are not direct comparator evidence, do not establish economic-solution improvement, and should not be promoted from generic benchmark performance.
+\end{boundary}
+
+\section{Evaluation: ask the constructed policy a harder question}
+\label{sec:evaluation}
+
+Every preceding improvement can lower the training objective for the wrong reason. More shock pairs can reduce estimator noise without fixing policy approximation. Adaptive states can overfit a residual frontier. Structural layers can satisfy an identity while restricting valid decisions. A learned moment can compress away an economically important tail. Evaluation must therefore be designed independently of the candidate.
+
+\citet{judd2011stable} provide the closest transferable standard. They distinguish approximation, integration, numerical stability, and conditioning, and they evaluate solutions on fresh simulated points using more accurate integration. The principle is simple: training may use a cheap stochastic operator, but validation should ask whether the resulting economic conditions hold under a stronger numerical lens.
+
+For tractable benchmarks, policy and value agreement with a trusted solution add information that residuals cannot. Endogenous-grid and projection methods provide classical comparators in suitable models \citep{carroll2006egm,judd1992projection}. In heterogeneous-agent applications, DeepHAM reports Bellman errors and simulation comparisons; those diagnostics are useful because they are tied to the solved model, but their reported ranking cannot be generalized across architectures or economies.
+
+The following ladder separates questions that are often collapsed:
+
+\begin{enumerate}
+  \item \textbf{Estimator check.} At fixed $s$ and $\theta$, does the stochastic integration estimator have the intended mean and acceptable variance?
+  \item \textbf{Equation check.} On fresh states, with more accurate integration, do each of the equilibrium and regime conditions hold?
+  \item \textbf{Solution check.} Where a trusted solution exists, do policies, values, transitions, and binding regions agree?
+  \item \textbf{Robustness check.} Do errors remain controlled in tails, at boundaries, across seeds, and under plausible domain shifts?
+  \item \textbf{Use check.} If the solution feeds another computation, does that computation---not merely the predictor---remain accurate?
+\end{enumerate}
+
+The last step prevents downstream motivation from becoming upstream evidence. \citet{winberry2018method} connect a reduced heterogeneous-agent distribution to Bayesian estimation. \citet{kase2022estimating} train a parameter-conditioned policy map and a second network to approximate particle-filter likelihood values. These works explain why solver error can matter for estimation, but a learned likelihood is a different object from the exact particle-filter likelihood. Downstream agreement must be checked directly.
+
+The potentially important lower-bound analysis of \citet{judd2017lower} remains blocked for technical use in this pass. The DOI and bibliographic identity are verified, but the main article was not lawfully retrieved. A local file obtained under an intended lower-bounds filename is actually \emph{How Destructive is Innovation?} by Garcia-Macia, Hsieh, and Klenow. It is quarantined as an identity mismatch and supplies no approximation-error evidence. This episode illustrates why metadata identity and file contents must both be checked.
+
+\begin{takeaway}
+A training loss is a mechanism diagnostic. A fresh, higher-accuracy residual is an equation diagnostic. Policy/reference agreement is a solution diagnostic. Downstream likelihood or posterior agreement is a use diagnostic. Evidence should not move upward across these levels without the missing check.
+\end{takeaway}
+
+\section{What the exhaustive search included---and excluded}
+\label{sec:closure}
+
+\subsection{The declared closure}
+
+``Exhaustive'' is meaningful only after the search surface is stated. This survey closes the following bounded surface:
+
+\begin{itemize}
+  \item all 39 references in the Crossref record for \citet{maliar2021deep};
+  \item all 102 works returned by the exact OpenAlex citing-works route captured on 30 July 2026;
+  \item 14 successful bounded ResearchAssistant campaign reports using OpenAlex, Crossref, and Semantic Scholar around neural solvers, constraints, state coverage, integration, accuracy, and downstream boundaries; and
+  \item depth-2 sources needed to justify the AiO/bc-MC equations, representation mechanisms, derivative training, or multi-task optimization discussion.
+\end{itemize}
+
+After identity fusion and addition of the depth-2 technical sources, the ledger contains 986 unique rows. Every row receives one primary disposition. Every irrelevant row includes a reason. Positive technical prose is restricted to 17 inspected source/version rows; a plausible metadata classification alone does not support a technical claim.
+
+\begin{table}[ht]
+\centering
+\caption{Disposition of the complete recorded search surface. Counts describe screening, not scientific importance.}
+\label{tab:dispositions}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Primary disposition & Rows \\
+\midrule
+Core method & 1 \\
+Direct comparator & 28 \\
+Improvement evidence & 40 \\
+Evaluation standard & 6 \\
+Downstream context only & 4 \\
+Background only & 209 \\
+Duplicate or superseded version & 12 \\
+Irrelevant to the survey question & 661 \\
+Blocked unavailable & 3 \\
+Unresolved identity & 22 \\
+\midrule
+Total & 986 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The high irrelevant count is not an embarrassment to hide. Broad searches for combinations of ``dynamic,'' ``neural,'' ``equilibrium,'' ``residual,'' ``Monte Carlo,'' and ``accuracy'' retrieve other scientific targets. Explicit exclusion prevents those sources from lending borrowed authority to an improvement proposal.
+
+\subsection{What was irrelevant, and why}
+
+The complete reasons live in the disposition sidecar, but the recurring classes are instructive:
+
+\begin{itemize}
+  \item fluid mechanics, seismic models, traffic equilibrium, nuclear transport, chemical kinetics, epidemiology, forestry, and remote sensing solve different scientific systems; a residual or neural architecture alone supplies no dynamic-economic solution mechanism;
+  \item empirical macroeconomic forecasting predicts observed series rather than solving a structural policy-function equilibrium;
+  \item option-pricing and generic state-space inference papers address different computational targets unless they connect explicitly to the learned dynamic-model solution;
+  \item generic programming-language comparisons do not establish an integration, approximation, constraint, or validation improvement;
+  \item simulated-VAR estimation addresses an inference procedure, not the residual solver; and
+  \item general deep learning, perceptron, and numerical-method texts provide prerequisites but do not discriminate among the proposed improvements.
+\end{itemize}
+
+One citing paper deserves explicit correction. \citet{marcet2024learning}, \emph{Neural Network Learning for Nonlinear Economies}, studies economic agents learning expectations and equilibrium selection. The neural network is part of the agents' learning model, not a researcher's numerical policy-function solver. It is therefore irrelevant to improving the Maliar computation despite citing the seed paper.
+
+Potential relevance plus failed access is not irrelevance. The sequential neural DSGE paper, a 2026 solver-and-estimation tutorial, and the Judd et al. lower-bounds article remain blocked and unavailable. Twenty-one provider conflicts plus the misfiled local PDF remain unresolved identities. No substantive conclusion is inferred from those records.
+
+\subsection{What this closure cannot establish}
+
+Google Scholar has no supported automated public API in this workflow. Provider caps and index differences remain visible. The closure does not cover private manuscripts, paywalled text that could not be accessed, unindexed repositories, future work, or records discoverable only through unsupported services. Absence from the ledger is not evidence that a paper does not exist. Likewise, a citation relationship is not evidence that a work improves or even discusses the numerical method.
+
+The complete human-readable seed and citing-work tables are stored beside the report, while the JSONL file preserves all 986 rows and provider observations. Keeping that evidence outside the narrative prevents a screening inventory from becoming the argument.
+
+\section{A ranked research agenda from the literature}
+\label{sec:agenda}
+
+The literature does not identify a universally superior replacement for the Maliar method. It identifies increasingly indirect hypotheses. A useful ranking should therefore ask two questions: How close is the mechanism to the defining target? How much can it change that target while appearing to improve training?
+
+\subsection{Priority 1: integrate the same residual more efficiently}
+
+The first comparison should retain \eqref{eq:population-loss} and vary only its stochastic estimator. Two-draw AiO is the baseline. Off-diagonal/bc-MC estimators use more shock pairs at matched policy evaluations. Independent high-accuracy integration judges the resulting policy. This family has direct mathematical and economic-solver support \citep{maliar2021deep,pascal2024bcmc,judd2011stable,rainforth2018nesting}.
+
+The falsifier is clear: if estimator variance falls but fresh high-accuracy policy residuals or reference agreement do not improve, integration noise was not the binding error.
+
+\subsection{Priority 2: broaden coverage without returning to a tensor grid}
+
+The next comparison should combine current-policy simulation with broad exploration, constraint/regime boundaries, and adaptive high-error points. A continuation path is justified where early policies produce unstable state paths. This family has direct solver and adaptive-domain support \citep{azinovic2022deqn,kase2022estimating,judd2014smolyak,azinovic2023homotopies}.
+
+The falsifier is again observable: if held-out tail and boundary errors do not improve, the prior failure was not state-distribution mismatch, or the added points were not targeted correctly.
+
+\subsection{Priority 3: remove exact identities from the loss tradeoff}
+
+Market clearing and other algebraically solvable identities should be encoded structurally when the mapping is complete and differentiable. Inequalities require a source-aligned complementarity derivation and explicit binding-region tests. This priority reduces ambiguity in the remaining loss and has direct evidence from constrained neural equilibrium solvers \citep{maliar2021deep,azinovic2022deqn,azinovic2023homotopies,wu2025deepmacrofin}.
+
+The falsifier is a gradient or coverage failure: a structurally correct forward map that trains slowly, loses valid regimes, or creates inaccurate derivatives is not an improvement.
+
+\subsection{Priority 4: match representation to the state object}
+
+For unordered agent distributions, permutation-invariant learned moments are a strong candidate. For models with low-order interactions, adaptive dimensional decomposition is a serious classical comparator. For multicollinear expectation states, neural PEA provides another route \citep{han2021deepham,eftekhari2022high,valaitis2023projection}. Representation changes require model-specific policy, distributional, and welfare diagnostics because compression can discard information without visibly raising an aggregate residual.
+
+\subsection{Priority 5: parameter-conditioned solution maps}
+
+Adding parameters as pseudo-states can amortize solutions over a bounded parameter region \citep{kase2022estimating}. It also increases dimension and changes the approximation target from one policy to a family of policies. The required evidence is held-out in parameter space, not only random splits from the same box. A parameter-conditioned solution is a separate scientific object, not a free extension of a fixed-parameter solver.
+
+\subsection{Priority 6: derivative and multi-objective methods only after target repair}
+
+Sobolev training, GradNorm, and PCGrad enter last because their transfer argument is weakest \citep{czarnecki2017sobolev,chen2018gradnorm,yu2020pcgrad}. They may improve optimization when trustworthy derivative targets exist or when residual gradients genuinely conflict. They can also make a wrong target easier to optimize. They should be considered only after the integration, coverage, constraint, and independent-evaluation contracts are fixed.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Ranked improvement families and the evidence needed before any claim of improvement.}
+\label{tab:agenda}
+\begin{tabularx}{\textwidth}{@{}p{0.045\textwidth}p{0.22\textwidth}Y Y@{}}
+\toprule
+Rank & Candidate & Why the literature supports it & What would defeat the hypothesis \\
+\midrule
+1 & Off-diagonal/bc-MC integration & Direct generalization of AiO under the same conditional target & Lower estimator variance without better fresh residual or policy accuracy \\
+2 & Mixed/adaptive state coverage and continuation & Directly addresses moving ergodic sets, kinks, and early-policy instability & No improvement in held-out tails, boundaries, or alternative paths \\
+3 & Structural identities plus derived complementarity & Removes inappropriate loss tradeoffs and preserves regime logic & Restricted valid equilibria, poor gradients, or incorrect binding regions \\
+4 & Structure-aware state representation & Uses permutation symmetry or sparse interaction structure rather than generic width & Lost distributional information or no target-specific accuracy gain \\
+5 & Parameter-conditioned policy family & Supported in neural solve-and-estimate work & Poor held-out-parameter accuracy or inadequate capacity \\
+6 & Derivative and gradient-balancing methods & Plausible derivative and optimization mechanisms & Gains confined to training metrics or based on untrusted targets \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The table is an ordering of research hypotheses, not an implementation plan. Every row requires a target-specific protocol, matched comparators, independent evaluation, and uncertainty across seeds or replications before words such as ``better'' or ``improved'' are justified.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Maliar, Maliar, and Winant contribute a coherent way to turn major dynamic-economic solution objects into stochastic neural objectives. The AiO operator is the technical hinge: conditional independence converts a squared conditional expectation into a product at two shock draws, making high-dimensional integration cheap. Simulation focuses approximation on economically visited states, and neural networks supply flexible policy, value, and distributional representations.
+
+The same economy of computation creates the method's main vulnerabilities. A finite stochastic loss can be negative yet unbiased, or nonnegative yet biased. An ergodic training set can be efficient yet self-confirming. A smooth complementarity residual can be convenient yet wrong under a sign or transformation mismatch. A hidden representation can reduce dimension yet erase a policy-relevant tail. An optimizer can balance equations yet weaken a hard economic condition. Training loss alone cannot decide among these possibilities.
+
+The surrounding literature supports a disciplined sequence. First preserve the conditional target while improving its Monte Carlo estimator. Then repair coverage with simulation refresh, exploration, boundaries, adaptivity, and continuation. Impose exact identities structurally where safe and derive regime conditions in the model's own notation. Match the representation to symmetry or interaction structure. Evaluate every candidate on fresh states with stronger integration and, where possible, trusted policy or value comparisons. Only after these steps should derivative supervision or multi-objective gradient manipulation be considered.
+
+This conclusion is deliberately narrower than an implementation recommendation. The survey establishes a literature-supported hierarchy of hypotheses. It does not show that any candidate improves a new model, does not select hyperparameters, and does not validate a solver for filtering, likelihood evaluation, HMC, or posterior inference. Those would be later research questions under separate evidence contracts.
+
+\appendix
+\section{Disposition definitions and reproducibility route}
+\label{app:dispositions}
+
+Every screened identity receives one of ten primary dispositions:
+
+\begin{description}[style=nextline,leftmargin=!,labelwidth=0.34\textwidth]
+  \item[\texttt{CORE\_METHOD}] Directly defines or analyzes the Maliar method or a defining mathematical object.
+  \item[\texttt{DIRECT\_COMPARATOR}] Solves a materially similar dynamic economic problem by a method that illuminates a design choice.
+  \item[\texttt{IMPROVEMENT\_EVIDENCE}] Supports a concrete, target-preserving or explicitly conditional improvement mechanism.
+  \item[\texttt{EVALUATION\_STANDARD}] Supplies an independent accuracy, uncertainty, or validation principle.
+  \item[\texttt{DOWNSTREAM\_CONTEXT\_ONLY}] Matters to a later estimation use but does not establish solver quality.
+  \item[\texttt{BACKGROUND\_ONLY}] Teaches a prerequisite without discriminating among improvements.
+  \item[\texttt{DUPLICATE\_OR\_SUPERSEDED}] Preserves a version observation while another identity carries the technical role.
+  \item[\texttt{IRRELEVANT\_TO\_SURVEY}] Does not bear on the method, a proposed improvement, or evaluation; the row must state why.
+  \item[\texttt{BLOCKED\_UNAVAILABLE}] Appears potentially relevant, but the technical text could not be inspected.
+  \item[\texttt{UNRESOLVED\_IDENTITY}] Conflicting metadata or file contents prevent a reliable scholarly identity.
+\end{description}
+
+Four sidecars accompany this report under the corpus directory:
+
+\begin{itemize}
+  \item the JSONL disposition ledger in \path{02_citation_closure/}: all 986 row-level identities and provider observations;
+  \item the readable disposition ledger in \path{02_citation_closure/}: all 39 seed references, all 102 citing works, technical-use rows, and blocked/conflict rows;
+  \item the search-campaign manifest in \path{02_citation_closure/}: provider surface, queries, caps, and the failed oversized-campaign explanation; and
+  \item the improvement-literature technical synthesis in \path{05_pi_reading_notes/}: consolidated reading evidence and source boundaries.
+\end{itemize}
+
+The two failed broad ResearchAssistant attempts ended with
+\texttt{seed\_provider\_budget\_exceeded}; they are campaign-boundary software failures, not empty-literature results. Four narrower replacement campaigns succeeded and are included in the closure.
+
+\section{Cold-reader questions}
+\label{app:cold-reader}
+
+A prepared macroeconomist should be able to answer the following from the main report without opening the sidecars:
+
+\begin{enumerate}
+  \item Why does a small stochastic training loss not establish a solved dynamic model?
+  \item What are the three Maliar objective routes, and why is the Euler route the clearest case for understanding AiO?
+  \item Which assumptions make \eqref{eq:aio-identity} correct, and why can the finite AiO product be negative?
+  \item Why is the ordinary squared sample mean biased for the squared conditional expectation, and how does \eqref{eq:bcmc} remove its diagonal terms?
+  \item How can simulated ergodic-state training become self-confirming, and which sources motivate the coverage mixture in \cref{fig:coverage-mixture}?
+  \item When should an economic condition be imposed structurally rather than balanced as another loss?
+  \item Why are Sobolev training, GradNorm, and PCGrad conditional candidates rather than established improvements?
+  \item What does ``exhaustive'' mean in this survey, and why is \emph{Neural Network Learning for Nonlinear Economies} irrelevant to the numerical-solver question?
+  \item What evidence would be required to say that any ranked candidate actually improves a target model?
+\end{enumerate}
+
+\begin{boundary}[title={Final status boundary}]
+This document is a survey candidate within a recorded literature closure. A clean build and author self-review cannot certify reader comprehension, universal literature completeness, mathematical truth beyond the checked identities, or improvement of any implemented solver. Independent human-reader judgment remains pending.
+\end{boundary}
+
+\bibliographystyle{plainnat}
+\bibliography{maliar_method_literature_survey_references_2026_07_30}
+
+\end{document}

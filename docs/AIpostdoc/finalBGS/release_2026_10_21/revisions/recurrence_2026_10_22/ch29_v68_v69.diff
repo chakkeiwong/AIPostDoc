@@ -1,0 +1,648 @@
+--- v68/technical_evidence_archive.tex
++++ v69/technical_evidence_archive.tex
+@@ -3138,14 +3138,14 @@
+ \fi
+ 
+ \chapter{Technical Record Of Published RES Objects}
+-% BGS-VISUAL-P229 (D250)
+-\BGSVisualPlacement{P229}
+-
+-\wherebox{The model and numerical tests have fixed the evidentiary boundary. We
+-now apply that boundary to the published tables and figures: exact table
+-reproduction, author-path figure regeneration, bounded mechanism diagnostics,
+-and same-variant appendix replication are kept distinct while their consequences
+-accumulate.}
++An exact parameter-table match and an unresolved policy counterfactual can
++coexist. A table may be recovered by summarizing the authors' saved parameter
++vectors. A counterfactual also depends on the states, shocks, policy changes,
++and lower-bound regimes used to generate its path. The preceding chapter
++showed why a finite path alone does not settle those regime conditions.
++Here the comparison becomes specific: which published numbers and figures
++can be recovered, from which inputs, and what further evidence would make
++them independent tests of the economic model?
+ 
+ \section{What Is Being Replicated}
+ % BGS-VISUAL-P230 (D251)
+@@ -3224,17 +3224,17 @@
+ historical decompositions, robustness exercises, zero-lower-bound duration
+ objects, endogenous-QE variants, borrowing-household variants, and MCMC
+ traceplots. Those appendix objects matter because they support the paper's
+-robustness and convergence claims. They have not yet been regenerated in the
+-same way as the central main-paper objects. The correct current statement is
+-therefore a partial one: the first executable published-results pass covers
++robustness and convergence claims. Their reconstruction has proceeded unevenly. In the first executable
++published-results pass, coverage was limited to
+ main-paper Figures 1--3, a stored-draw comparison for Tables 1--2, and bounded
+-author-path diagnostic regenerations of Figures 4 and 5. It does not cover the
+-whole published paper and appendix. A later rendered-figure comparison pass
+-now adds side-by-side official-versus-regenerated comparison sheets for
+-main-paper Figures 1--5, but those sheets deliberately establish only
+-object-level visual replay classification. They do not convert the graph work into
+-exact pixel identity, exact sampler-backed reproduction, independent Dynare
+-validation, or exact lower-bound validation.
++author-path diagnostic regenerations of Figures 4 and 5. Later work added
++the exact sampler-summary comparisons and the full published IRF draw counts
++described below. Side-by-side comparison sheets also place regenerated
++main-paper Figures 1--5 beside the official rendered panels. Those sheets
++establish agreement in the plotted economic objects; they do not by themselves
++establish exact pixel identity, independent Dynare validation, or exact
++lower-bound validation. The later sampler evidence must be assessed separately
++from the earlier comparison sheets.
+ 
+ \section{Appendix Object Triage}
+ % BGS-VISUAL-P232 (D253)
+@@ -3303,6 +3303,15 @@
+ captured. D292 refreshed the same public GitHub contents route on 2026-07-02:
+ the code-listing hash was unchanged, no Appendix I--L-named public artifacts
+ appeared, and the public \code{qe_bgs/output} route still returned 404.
++
++\subsection{Different Rules, Samples, And Households}
++
++The distinction between a baseline replay and a new estimation matters here.
++Changing a policy rule changes the model; changing the sample changes the
++likelihood; adding borrowers changes the economy. The baseline sampler cannot
++supply the posterior for any of those changes merely by relabeling its draws.
++The first task is therefore to check whether each variant is sufficiently
++specified to evaluate its own likelihood and prior.
+ 
+ That finding matters because the I--L objects are not simple redraws of the
+ baseline object. The next question is which pieces can be built locally from
+@@ -3347,6 +3356,25 @@
+ parse, load \(148\) observations, and return finite prior, likelihood, and
+ posterior-kernel values.
+ 
++\subsection{Finite Candidates And The Search For A Mode}
++
++A finite evaluation is a modest but necessary result: the specified model,
++data, and parameter vector can be passed through the numerical routines
++without an infinite or undefined probability calculation. To read the
++subsequent searches, recall what their objective measures. For a fixed
++variant, let \(\vartheta\) denote its estimated parameters, \(d\) its data,
++and \(M\) its model and sample specification. The log posterior kernel is
++\[
++\ell(\vartheta;d,M)
++ =\log p(d\mid\vartheta,M)+\log p(\vartheta\mid M).
++\]
++It omits a normalizing constant that is independent of \(\vartheta\).
++A positive change in \(\ell\) means that the new vector receives more
++posterior weight than the old one under that same specification. The raw
++levels below are not comparisons of fit across different samples or models.
++Nor does a finite value establish that the vector is a posterior mode or
++that the numerical likelihood has been independently validated.
++
+ A further bounded mode-readiness ladder then checks
+ the local pydsge objective around the prior-mean seed for Appendix I, both
+ strict Appendix J endpoints, and Appendix K. All four seeds pass that
+@@ -3366,6 +3394,15 @@
+ \(-14914.88\). These candidate vectors and traces are useful starting
+ artifacts, not established posterior modes. They still do not provide Hessians,
+ covariances, posterior samplers, appendix tables, or appendix figures.
++
++The next checks ask whether the improving candidates lie near the top of a
++local posterior peak. Curvature measures how the slope changes as a
++parameter moves. Each coordinate check holds the other parameters fixed and
++compares the objective at the center with values a small distance to either
++side. Negative second curvature indicates a downward bend in that coordinate.
++A downward bend can occur on an uphill slope, so it does not establish
++stationarity. These coordinate checks also omit the cross-parameter
++curvatures needed for a full Hessian and its associated covariance.
+ 
+ A subsequent bounded curvature-feasibility pass evaluates the posterior kernel
+ symmetrically around each of those four candidate vectors. All four candidates
+@@ -3379,6 +3416,15 @@
+ covariance or posterior frontier. It is still not an accepted posterior mode,
+ not a full Hessian or covariance matrix, and not an Appendix I, J, or K table
+ or figure replication.
++
++A proposal cloud makes the distinction concrete. Here it is a deterministic
++collection of nearby trial vectors, obtained by moving one parameter up or
++down by its proposed scale. It is not a set of posterior draws. If many such
++vectors have higher objective values than the center, that center fails the
++chosen screen for a mode-centered proposal. This is a local numerical
++screen, not a theorem that MCMC requires an exact mode or that no nearby
++mode exists. The reported fractions below count improving cloud points
++out of the tested points for each variant.
+ 
+ A proposal-cloud preflight then asks whether those candidate vectors are
+ already good enough to launch a bounded sampler. The answer is no. The
+@@ -3404,6 +3450,13 @@
+ Appendix I, J, and K now have finite executable seeds, finite improved
+ candidate layers, finite curvature and proposal-scale artifacts, and large
+ bounded warm-start improvements, but the local stationarity warning persists.
++
++A profile supplies more information than a single trial move. The local
++profiles used here evaluate a sequence of displacements while holding the
++unmoved parameters fixed; they do not reoptimize all remaining parameters.
++An improving edge suggests that the tested grid has not enclosed the local
++peak. Paired profiles move two coordinates together and ask whether their
++interaction reveals something beyond ordinary ascent.
+ 
+ A bounded profile classifier then checks the strongest remaining one-dimensional
+ and paired directions. It does not find a sampler-ready center or clear ridge
+@@ -3461,6 +3514,15 @@
+ MCMC does not mathematically require a known mode; a different valid sampling
+ protocol could be attempted. Neither the improving points nor their clouds
+ establish a Laplace covariance or appendix replication.
++
++\subsection{Source Restrictions And Appendix K Exploration}
++
++An improved numerical objective is still subject to the published parameter
++restrictions. The following checks return the purchase-process roots to
++bands around the reported values and enforce the required positivity and
++root-separation conditions. Those restrictions change which trial moves are
++admissible; an earlier search failure must therefore be separated from a
++software guard that accidentally excludes an admissible candidate.
+ 
+ A later source-anchor audit sharpens that statement for Appendix I and
+ Appendix K. For Appendix I, the candidate roots generated by the broad repair
+@@ -3512,21 +3574,33 @@
+ technology persistence. The QE root coordinates remain guarded special
+ coordinates: direct one-dimensional root profiles are nonfinite under the
+ source-root guard, which is why the gap-preserving proposal repair is required.
+-The current Appendix K finding is therefore no longer merely ``pre-sampler.''
+-It is a bounded runnable posterior-mechanics object with a mixed local-mode and
+-ridge/source-model geometry unresolved issue. It still lacks an accepted posterior mode,
+-full covariance, same-variant posterior sampler, parameter-table route, IRF
+-route, and counterfactual-output route.
++The current Appendix K finding is therefore more informative than the earlier
++pre-sampler classification. Both sampler constructions can run and move, but
++their split and drift diagnostics do not establish adequate posterior
++exploration. The flat and sharp profiles describe local sensitivity around
++the candidate, rather than a globally identified ridge. The work still lacks
++an accepted posterior mode, a full covariance, an adequately validated
++same-variant posterior sample, and the parameter-table, IRF, and
++counterfactual comparisons that would use that sample.
+ The next source-contract audit asks whether this unresolved issue is hiding a missing
+ YAML, prior, observable, or data contract. It does not find one. The
+ financial-liquidity block, the measurement and trend block, the nominal and
+ investment block, the shock-scale block, the markup and nominal-rigidity block,
+ and the consumption/labor-curvature block all have source, YAML, prior, and
+-observable anchors. Their local flatness is therefore best treated as
+-source-supported weak-identification evidence, not as a missing-code repair.
+-The runtime-actionable part of the problem is narrower: the government-bond and
+-capital-purchase QE roots must be moved in transformed root coordinates, and
+-\(\theta\) and \(\rho_z\) must be handled as support-sensitive coordinates.
++observable anchors. The audit therefore finds no missing equation, prior, or observable in those
++inspected blocks that explains the local flatness. The profiles show that
++the posterior kernel is insensitive to some of the tested local changes.
++They do not separately identify the likelihood's contribution, establish
++structural or global identification, or show that every joint direction is
++flat. Source alignment establishes what was evaluated; it cannot by itself
++prove identification.
++
++The next numerical question is narrower: can admissible moves in the
++sensitive coordinates improve the candidate enough to justify another test?
++The government-bond and capital-purchase QE roots must be moved in transformed
++root coordinates that preserve their separation. The banker-survival
++parameter \(\theta\) and technology persistence \(\rho_z\) also require
++moves that respect the model's admissible support.
+ 
+ That narrower runtime test also fails to rescue Appendix K. Around the D361
+ candidate, the best source-guarded transformed bond-root move improves the
+@@ -3540,11 +3614,21 @@
+ \begingroup\footnotesize
+ \[
+ \begin{gathered}
+-\text{Appendix K is runnable; exact posterior replication is not established}\\
+-\text{because source-supported geometry remains.}
++\text{Appendix K sampler mechanics run;}\\
++\text{adequate posterior exploration and exact replication remain unestablished.}
+ \end{gathered}
+ \]
+ \endgroup
++\subsection{Borrowers And The Appendix L Closure Problem}
++
++Adding borrowers raises a different obstacle. The economy must specify who
++owes the private loans, how patient and borrowing households contribute to
++measured consumption and hours, and which loan return and stock enter bank
++accounts. These choices affect both equilibrium and the comparison with data.
++A finite approximation under one set of choices is useful evidence about
++that approximation; it does not recover the missing variant-specific
++posterior.
++
+ Appendix L is different: the appendix gives
+ equations L.1--L.23 for the borrowing-household extension, but no captured
+ executable borrower model, observable contract, posterior, or
+@@ -3565,10 +3649,16 @@
+ private-loan equations and the captured benchmark pydsge environment. The
+ candidate became mechanically finite, and the Appendix-L-specific parameters
+ \(\chi\) and the private-loan premium obtained negative one-dimensional
+-curvature at the D411 candidate. However, the proposal and mode checks did not
+-clear. A selected Hessian/precision preflight around the D411 candidate was
+-not positive definite, so the only available proposal was a weaker regularized
+-SVD proposal. That proposal failed the cloud screen: only \(39\) of \(42\)
++curvature at the D411 candidate. This is curvature with all other parameters
++held fixed. It does not imply that the full joint log posterior bends downward
++in every direction. Near a regular interior mode, the negative Hessian of
++the log posterior would supply a local precision matrix, whose inverse
++would approximate covariance. The selected Hessian/precision calculation
++around D411 was not positive definite, so that interpretation was unavailable.
++The work instead used a regularized singular-value-decomposition (SVD)
++proposal to construct trial moves from the local matrix. Regularization
++supplies a usable proposal; it does not establish that the proposal is the
++posterior covariance. The subsequent proposal and mode checks did not clear. That proposal failed the cloud screen: only \(39\) of \(42\)
+ proposal points were finite, \(17\) of the finite points improved the
+ posterior kernel, and the best single proposal move improved the objective by
+ about \(34.20\) log units.
+@@ -3678,8 +3768,8 @@
+ obvious missing graph. It does not ask for exact visual identity. The local
+ regenerations use different colors, line weights, fonts, draw counts, and in
+ some cases bounded stored-draw routes. Therefore image-distance numbers are
+-treated only as explanatory diagnostics. The scientifically relevant verdict is
+-        the scientific limitation attached to each figure.
++treated only as explanatory diagnostics. The comparison therefore records what each figure reproduces and which
++stronger comparison remains unavailable.
+ 
+ For Figure 1, the official object is the Federal Reserve balance-sheet
+ expansion plot on published page 1035. The regenerated object is the same
+@@ -3701,8 +3791,8 @@
+ has the same panel family and impulse-response interpretation. The earlier
+ comparison sheet uses a bounded stored-draw diagnostic, and D270 strengthens
+ that with a bounded sampler-backed diagnostic. D288 then closes the
+-published draw-count requirement by using 2,000 prior draws and 2,000 posterior
+-draws from the author-listed sampler. The comparison now supports
++published draw-count requirement by generating 2,000 prior vectors separately
++and selecting 2,000 posterior vectors from the author-listed sampler. The comparison now supports
+ full published-draw-count author-style sampler evidence, not full
+ published-figure identity.
+ 
+@@ -3790,12 +3880,11 @@
+ published reproduction, because the current pass did not complete a formal
+ visual overlay against the rendered journal PDF.
+ 
+-The committee interpretation is therefore modest but useful. Figure 1 is no
++The resulting evidence is useful for a precise reason. Figure 1 is no
+ longer an uninspected published object. The local author-path run can
+ regenerate it from the available data witness, and the official-rendered
+ side-by-side comparison confirms the same plotted object at the journal-page
+-level. The remaining work, if the committee wants a stronger provenance claim,
+-is a raw-series construction audit from original Federal Reserve and market
++level. A stronger provenance comparison would require a raw-series construction audit from original Federal Reserve and market
+ data sources.  The descriptive figure establishes the intervention to be
+ explained, not its effects.  The next two figures ask the model question that
+ Figure 1 cannot answer: what paths for inflation, investment, and consumption
+@@ -3817,20 +3906,23 @@
+ With the observed balance-sheet intervention now identified, Figures 2 and 3
+ are the central published counterfactual objects. They ask
+ what happens when the model is replayed without selected balance-sheet policy
+-channels. The paper discusses these figures in terms of three headline
+-macroeconomic magnitudes: inflation is lower by about \(0.9\) annualized
+-percentage point, investment is higher by nearly \(8\) percent, and
+-consumption is lower by about \(1.2\) percent under the all-LSAP cumulative
+-effect. Those are the quantities that a reader is most likely to remember.
+-
+-The author-output path now reproduces those headline values. Using the public
+-stored output objects and the author counterfactual plotting semantics, the
+-regenerated path gives:
++channels. To interpret the headline signs, the subtraction must be fixed
++first. The author calculation reports the baseline path minus the path with
++all large-scale asset-purchase (LSAP) channels switched off. It therefore
++attributes to those channels lower inflation, higher investment, and lower
++consumption at the reported comparison dates. Describing the effect of
++\emph{removing} those channels would reverse the subtraction and the signs.
++
++Inflation is reported in annualized percentage points; investment and
++consumption are percent deviations in the historical model's units. The
++inflation calculation multiplies the quarterly response by four and adds
++no extra factor of 100. With those conventions, the public stored-output
++calculation gives:
+ \[
+ \begin{aligned}
+-\hbox{inflation effect} &=-0.8965292266711302,\\
+-\hbox{investment effect} &= 7.944702638945252,\\
+-\hbox{consumption effect} &=-1.1551950065782763.
++\hbox{inflation effect} &=-0.8965292266711302\ \text{annualized pp},\\
++\hbox{investment effect} &= 7.944702638945252\ \text{percent},\\
++\hbox{consumption effect} &=-1.1551950065782763\ \text{percent}.
+ \end{aligned}
+ \]
+ The corresponding dates are 2014Q1 for the inflation effect, 2014Q3 for the
+@@ -3838,11 +3930,12 @@
+ the paper's verbal magnitudes: about \(-0.9\), nearly \(8\), and about
+ \(-1.2\).
+ 
+-This is important positive evidence. It means that the headline
+-counterfactual numbers are not merely narrative claims floating in the paper.
+-They can be recovered from the public author-output path. A hostile reader
+-should not say that the reported values are arithmetically unreproducible
+-from the released objects.
++The rounded magnitudes are therefore recoverable from the released objects:
++about \(0.9\) annualized percentage point lower inflation, nearly \(8\)
++percent higher investment, and about \(1.2\) percent lower consumption, all
++using baseline minus all-LSAP-off. This is positive evidence about the
++reported arithmetic and its public inputs. Whether the simulated paths
++satisfy the structural lower-bound conditions is a further question.
+ 
+ The same run also regenerates the Figure 2 and Figure 3 graph files using the
+ author plotting path. The right interpretation is ``author-path graph
+@@ -3881,12 +3974,20 @@
+ \BGSVisualPlacement{P233}
+ 
+ The counterfactual graph regeneration must be read together with the
+-lower-bound diagnostics from the earlier chapters. The current author-output
+-simulation replay contains simulation flags on some paths. In the central
+-counterfactual run, the baseline path has no flags, the ``no monetary shock
+-after 2007Q4'' path has eight flags, the ``no central-bank liquidity'' path
+-has eight flags, and the two paths removing liquidity plus QE purchases have
+-no flags.
++lower-bound diagnostics from the earlier chapters. The author-output replay contains flagged simulations in some policy
++experiments. Each experiment uses 2,000 stored reconstructions, so the counts
++below refer to simulations, not to eight calendar dates. The baseline has
++no flagged simulations. Suppressing the monetary-policy innovation
++\emph{from 2007Q4 onward}, including that quarter, produces eight flags.
++Removing central-bank liquidity also produces eight flags. Removing liquidity
++and bond purchases together produces no flags, and additionally removing
++capital-security purchases produces no flags.
++
++The monetary-shock experiment is separate from the cumulative LSAP-removal
++sequence: its shock mask is reset before liquidity and purchases are removed.
++Thus the final all-LSAP-off path does not also suppress monetary shocks.
++This distinction matters when the baseline-minus-policy-off differences are
++read as effects of particular interventions.
+ 
+ Those flags do not make the graph files useless. They do mean that the graph
+ files cannot be promoted automatically into exact structural
+@@ -3894,9 +3995,11 @@
+ lower bound, the path is not just a linear simulation. It also depends on
+ which regime is selected and whether the constrained and unconstrained
+ inequalities are satisfied along the path. If a policy-mask counterfactual is
+-flagged by the OBC machinery, a finite plotted path can still exist, but the
+-committee cannot treat it as an exact lower-bound structural path without
+-verification of the equations and regime inequalities. A validated error bound
++flagged by the OBC machinery, a finite plotted path can still exist, but it cannot be treated as an exact lower-bound structural path without
++verification of the equations and regime inequalities. In a slack period,
++the notional policy rate must lie above the lower bound; in a binding
++period, the constrained rate and the inequality selecting that regime must
++be consistent with the equilibrium equations. A validated error bound
+ could instead support an explicitly approximate claim.
+ 
+ This qualification explains why the chapter does not say ``the published
+@@ -3919,16 +4022,14 @@
+ 
+ The earlier stored-draw comparison remains useful as a weaker provenance
+ check, but it is no longer the strongest table evidence. The strongest table
+-evidence is the D270 exact sampler-backed route. For most rows the exact
+-sampler-backed comparison is close to the printed table by construction: the
+-discount-factor
+-transformation, habit, price and wage indexation, capital share, Taylor-rule
+-parameters, leverage, banker survival rate, liquidity persistence, QE shock
+-standard deviations, and spread constants all compare in the expected local
+-neighborhood. This supports the view that the public stored result object and
+-the printed table are mostly aligned.
+-
+-The most visible exception is the portfolio-adjustment-cost row in Table 2.
++evidence is the D270 exact sampler-backed route. The exact comparison covers the discount-factor transformation, habit,
++price and wage indexation, capital share, Taylor-rule parameters, leverage,
++banker survival, liquidity persistence, QE shock standard deviations, and
++spread constants. Agreement at three decimals is a result of the comparison,
++not an imposed matching condition.
++
++The portfolio-adjustment-cost row in Table 2 also matches, but its
++interpretation needs care.
+ The official rendered table reports a posterior mean of \(0.572\), but prints
+ an interval labelled 5\%--95\% of \(0.027\)--\(0.152\). The mean lies outside the
+ printed interval. The stored 2,000 draws instead give a mean of about
+@@ -3937,6 +4038,17 @@
+ percentiles. A mean outside that interval is possible. It should be documented because a reader
+ checking the table should not be asked to ignore a mean that falls outside
+ its own reported interval.
++
++A shortest empirical 90\% interval contains 90\% of the pooled values in the
++narrowest interval found by the summary routine. An equal-tail interval
++instead leaves 5\% below its lower endpoint and 5\% above its upper endpoint.
++These are different calculations. As a deliberately simple illustration,
++if 90 of 100 values equal 1 and ten equal 100, a shortest 90\% interval can
++be \([1,1]\), while the mean is \(10.9\). A mean outside a shortest interval
++is therefore arithmetically possible. This illustration is not a description
++of the BGS draws; it explains why the printed row is not, by itself, a
++contradiction. The 2,000 stored-draw mean and upper quantile also summarize
++a different collection of vectors from the exact retained-sampler summary.
+ 
+ The issue should not be overinterpreted. It is not by itself evidence that
+ the economic model is wrong. It is not by itself evidence that the posterior
+@@ -3953,25 +4065,6 @@
+ \section{Figures 4 And 5: Impulse Responses}
+ \label{sec:release-irf-conventions}
+ 
+-The inspected D288 plotting route centers the curves on pointwise medians
+-and shades the pointwise 2.5--97.5 percentile range. These are not simultaneous
+-bands. Figure 4 uses 2,000 prior and 2,000 retained-sampler vectors, sampled
+-without replacement from the last-500-iteration pool of 99,500 vectors; the
+-horizon is 40 quarters, with the shock at quarter zero and
+-\code{linear=True}. Figure 5 uses 2,000 retained vectors over 30 quarters and
+-\code{linear=False}; its dashed alternative is one response at the mean
+-parameter vector with $\sigma_c=1.5$, not another uncertainty band.
+-
+-Quantity panels show percentage deviations in the historical linearized YAML
+-units. Inflation and interest-rate spreads are quarterly percentage-point
+-responses multiplied by four for annualization; the routine adds no factor
+-of 100. The private-asset-purchase shock is normalized draw by draw using the
+-AR(2) peak so its peak matches the observed \code{CB_Loans} series. The
+-inspected plotting helper is in the recorded environment, but its historical
+-bytes were not frozen, so this is a dependency witness rather than proof of
+-unchanged historical software.
+-
+-
+ Figures 4 and 5 are closer to the model mechanism than Figure 1. Figure 4 in
+ the official main paper reports impulse responses to private-security
+ purchases. Figure 5 reports impulse responses to capital-security purchases
+@@ -3984,14 +4077,52 @@
+ Figure 5 therefore examines the household side of the transmission mechanism
+ after asset purchases have changed bank financing and real returns.
+ 
++The Figure 4 comparison asks how responses vary under prior parameter draws
++and under the captured posterior sample. D288 obtains 2,000 prior vectors
++from the prior-sampling routine, separately from the posterior sampler.
++Following the captured author script, it sets the four QE-root prior means
++to \(0.9\) with standard deviations \(0.05\), and the liquidity-persistence
++prior mean to \(0.75\) with standard deviation \(0.05\). The run reports that
++33.55\% of the prior is indeterminate or explosive; the resulting 2,000
++prior response arrays are finite. The displayed prior curves therefore need
++to be read with that numerical admissibility restriction in mind.
++
++The 2,000 posterior vectors are selected without replacement from the final
++500 stored iterations across 199 walkers, a pool of 99,500 vectors. Selection
++without replacement prevents choosing the same stored position twice; it
++does not make the selected vectors independent. Figure 4 follows each
++response for 40 quarters, with the shock at quarter zero and
++\code{linear=True}. Figure 5 uses 2,000 posterior vectors over 30 quarters
++and \code{linear=False}. Its dashed alternative is a single response at the
++mean of the retained parameter pool after changing \(\sigma_c\) to \(1.5\).
++It is not a second set of prior draws or an uncertainty band.
++
++For each variable and quarter, the plotting routine takes the median response
++and the 2.5th and 97.5th percentiles across vectors. For example, the band
++at quarter four summarizes the distribution of quarter-four responses; the
++band at quarter eight summarizes a different marginal distribution. The
++curves bounding those bands need not come from one parameter vector, and a
++95\% band at every quarter does not imply 95\% coverage of an entire response
++path. These are pointwise bands, not simultaneous path bands.
++
++Quantity panels show percentage deviations in the historical linearized YAML
++units. Inflation and interest-rate spreads are quarterly percentage-point
++responses multiplied by four for annualization; the routine adds no factor
++of 100. The private-asset-purchase shock is normalized draw by draw using the
++AR(2) peak so its peak matches the observed \code{CB_Loans} series. The
++inspected plotting helper is in the recorded environment, but its historical
++bytes were not frozen, so this is a dependency witness rather than proof of
++unchanged historical software.
++
++
+ The current pass exercises the captured author impulse-response plotting
+ semantics for both figures in three stages. The first stage used small subsets
+ from the public stored result object. D270 then captured the author-listed
+ sampler file and reran bounded sampler-backed diagnostics from the same
+ last-tune sampler window used by the exact table summary. D288 finally reruns
+ the author-style plotting routes at the draw counts stated in the official
+-RES captions. For Figure 4, D288 uses 2,000 prior draws and 2,000 posterior
+-draws from the captured sampler. For Figure 5, D288 uses 2,000 posterior
++RES captions. For Figure 4, D288 generates 2,000 prior vectors separately
++and uses 2,000 posterior vectors from the captured sampler. For Figure 5, D288 uses 2,000 posterior
+ draws and the author-style comparison in which \(\sigma_c\) is changed to the
+ alternative value used for the plotted response.
+ 
+@@ -4008,8 +4139,8 @@
+ \includegraphics[width=0.98\textwidth]{../literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d288_full_draw_figure45_sampler_evidence_2026_07_01/generated_figures/figure4_full_draw_sampler_irfs_prior_qek.png}
+ \caption{Full published-draw-count author-style regeneration of the main-paper
+ Figure 4 private-security-purchase impulse responses. The D288 run uses the
+-captured author plotting semantics, 2,000 prior draws, and 2,000 posterior
+-draws from the author-listed sampler. Curves are pointwise medians with
++captured author plotting semantics, 2,000 separately generated prior vectors,
++and 2,000 posterior vectors from the author-listed sampler. Curves are pointwise medians with
+ pointwise 95\% bands over 40 quarters; quantity panels are percent deviations,
+ and inflation/spread panels are annualized percentage points.
+ Section~\ref{sec:release-irf-conventions} gives the normalization and
+@@ -4063,8 +4194,10 @@
+ Appendix N is different. The official appendix says that the baseline
+ estimation uses 5,000 total samples, keeps the last 500, and displays the 200
+ DE-MCMC chains in seven traceplot figures. The captured public HDF backend
+-contains a chain of shape \(4500\times199\times54\), a log-probability array
+-of shape \(4500\times199\), and an acceptance array of length 199. The D270
++contains a chain of shape \(4500\times199\times54\): 4,500 stored iterations,
++199 ensemble walkers, and 54 parameter coordinates per walker. Its
++\(4500\times199\) log-probability array gives one objective value for each
++iteration and walker; its acceptance array has one entry per walker. The D270
+ continuation therefore generates seven sampler-backed trace dossiers for
+ N.18--N.24 from the captured backend, but it does not call them exact
+ published traceplot reproductions. The discrepancy matters: it is small enough
+@@ -4072,20 +4205,40 @@
+ large enough that a scientific report should not silently claim exact identity
+ with the appendix's sampling description.
+ 
+-The convergence reading is also cautious. The appendix states that convergence
+-is checked using integrated autocorrelation time with window size \(c=50\).
++Those dimensions tell us how much is stored, not how much independent
++posterior information the file contains. Consecutive parameter vectors can
++be strongly correlated, and different walkers can remain in different
++regions. An acceptance fraction measures how often a proposed move is
++accepted; movement alone does not establish representative exploration.
++Integrated autocorrelation time (IAT) summarizes dependence along an
++iteration history by adding lag correlations to the independent-draw value
++of one. Its estimate depends on centering and on where that lag sum stops.
++
++The appendix describes an integrated-autocorrelation check with \(c=50\).
++D289's \texttt{emcee} call uses \(c=50\) as the automatic-window parameter,
++not as a literal assertion that every autocorrelation sum ends at lag 50.
++Its separate positive-sequence calculation examines lags up to 50 and stops
++at the first negative correlation. These conventions must be distinguished
++before their numerical results are compared.
+ Applying an IAT-style diagnostic to the captured retained window gives a small
+ range, roughly \(7.6\) to \(8.3\), for the 54 parameters. That is consistent
+ with the appendix's stated style of diagnostic. D289 makes this comparison
+ more explicit. It reruns the posterior/convergence dossier directly from the
+ captured author HDF sampler, without new MCMC. In the last-500 retained window
+-the captured object has 99,500 draws, not the 100,000 draws implied by
+-500 draws times 200 chains. The mean acceptance fraction is about \(0.0664\),
++the captured object has \(500\times199=99{,}500\) parameter vectors,
++rather than the 100,000 implied by 500 iterations times 200 chains. This is
++a count of stored vectors, not independent draws. The mean acceptance
++fraction is about \(0.0664\), or \(6.64\)\%,
+ with walker-level fractions ranging from about \(0.0396\) to \(0.0856\). The
+ author-style \texttt{emcee} integrated-time diagnostic with \(c=50\) has a
+ maximum of about \(8.30\), so that particular diagnostic does not create a
+-convergence veto. But a separate split-chain diagnostic gives large values for
+-all 54 parameters in the retained window, with the largest value about
++convergence veto. A separate split-chain calculation divides each walker history into two
++halves and compares dispersion between their means with dispersion within
++the half-histories. Values near one indicate agreement under that diagnostic;
++large values warn that the histories are exploring different regions.
++Because these are interacting ensemble walkers, the statistic should be read
++as the reported diagnostic, rather than an assumption-free independent-chain
++test. It gives large values for all 54 parameters in the retained window, with the largest value about
+ \(13.22\) for the portfolio-adjustment-cost parameter \(\mathrm{pac}\). A
+ stricter positive-sequence autocorrelation diagnostic also gives much larger
+ IAT-style numbers. These extra checks are not the same diagnostic reported in
+@@ -4100,7 +4253,7 @@
+ appendix. It does not support an exact Appendix N identity claim, because the
+ public HDF structure has 4,500 stored iterations and 199 chains while the
+ appendix describes 5,000 total samples and 200 chains. It also does not support
+-a publication-grade convergence evidence under a conservative
++publication-grade convergence evidence under a conservative
+ structure-plus-diagnostics criterion, because the split-chain and stricter
+ autocorrelation checks remain adverse.
+ 
+@@ -4123,7 +4276,7 @@
+ sampler. The figure summarizes the stored log-probability path, walker-level
+ acceptance fractions, the largest split-chain diagnostic values in the last
+ 500 stored iterations, and the largest author-style \texttt{emcee}
+-integrated-time values with window size \(c=50\). It is a diagnostic dossier,
++integrated-time values with automatic-window parameter \(c=50\). It is a diagnostic dossier,
+ not a new posterior run and not an exact reproduction of Appendix N.}
+ \label{fig:d289-author-sampler-convergence-diagnostics}
+ \end{figure}
+@@ -4262,8 +4415,12 @@
+ selected high-probability reconstructions rather than the original
+ 2,000-draw saved dictionary. D272 ranks the 99,500-vector retained pool by
+ log probability, keeps the top 240, and chooses 12 evenly spaced ranks, with
+-one state/shock reconstruction per vector. These are not random posterior
+-draws. The decomposition allocates one eleventh of the initial state to each
++one state/shock reconstruction per vector. These are not random posterior draws. A shock decomposition assigns portions
++of a reconstructed historical path to its named innovations. Here the regime
++sequence is held at the sequence selected for the full path, so those portions
++are conditional on that sequence. They do not answer what the equilibrium
++would have been if one shock family had been removed and the regimes
++recomputed. The decomposition allocates one eleventh of the initial state to each
+ shock, evolves contributions under the full path's selected regimes, and
+ allocates the affine term using constraint weights when their sum is nonzero.
+ It averages across reconstructions before stacking positive and negative
+@@ -4306,6 +4463,13 @@
+ of the historical path. They do not establish the official 2,000-draw
+ object. D273 reuses their states and shocks to inspect returned spell indices.
+ 
++Recall the distinction between the selector's two indices: \(l\) records
++the initial delay before a proposed binding spell, while \(k\) records its
++binding-length index. An expected duration would require a defined dated
++information set and an average over unknown future shocks. The following
++saved-array diagnostic instead records the \(k\) returned by particular
++selector calls on reconstructed states and shocks.
++
+ The blue curve in Figure~\ref{fig:d273-appendix-g6} is the mean returned $k$
+ when \code{find_lk} receives the updated state's last coordinates; the blue
+ band is the empirical tenth--ninetieth percentile range across the 12 selected
+@@ -4315,7 +4479,9 @@
+ selector inputs, not two estimates of the same dated expectation. The routine
+ averages $k$ alone, not $l+k$, and does not integrate over future shocks.
+ 
+-All returned flags are included. Of 1,056 updated-state entries, 231 have
++There are \(12\times88=1{,}056\) entries for each input convention:
++12 selected reconstructions at 88 historical dates. All returned flags are
++included. Of 1,056 updated-state entries, 231 have
+ flag 2; 8 of 1,056 transition entries have flag 2. Every such entry returns
+ $k=17$, the failed-search cap, rather than a certified 17-quarter equilibrium.
+ Thus these curves are historical returned-spell-index diagnostics, not
+@@ -4370,11 +4536,11 @@
+ 
+ Third, Figures 4 and 5 now have full published-draw-count author-style
+ sampler artifacts. D288 shows that the same published economic objects can be
+-generated from the captured author sampler using 2,000 prior and 2,000
+-posterior draws for Figure 4 and 2,000 posterior draws for Figure 5. A final
++generated using 2,000 separately obtained prior vectors and 2,000 captured-sampler
++posterior vectors for Figure 4, and 2,000 posterior vectors for Figure 5. A final
+ full-replication dossier would still need coordinate extraction, pixel
+-comparison, or an accepted plotted-array overlay if the committee wants a
+-stronger visual-identity claim.
++comparison, or an accepted plotted-array overlay to establish a stronger
++visual-identity claim.
+ 
+ Fourth, the appendix objects are partly closed and partly open. Appendix
+ Table D.1 now matches the exact sampler summary at three decimals for all 19

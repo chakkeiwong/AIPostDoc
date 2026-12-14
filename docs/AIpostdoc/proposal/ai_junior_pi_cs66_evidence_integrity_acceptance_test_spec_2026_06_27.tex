@@ -1,0 +1,81 @@
+\clearpage
+\section{Evidence-Integrity Acceptance Tests}
+
+The previous sprint protects visible side effects: a review packet should not appear too early, a model file
+should not appear in a no-run assignment, and a work block should not close while safe work remains. There is
+one more failure that is quieter and more dangerous. A worker can say that a review happened. It can even
+remember the verdict. But if the review record is missing, the next worker inherits confidence without
+evidence.
+This is the invisible version of the same problem. The wrong file may be absent, but the wrong confidence can
+still enter the room.
+
+This is not a paperwork problem. It is how a research program slowly loses its mind. A senior PI asks whether
+a proposal section passed review. The answer sounds precise: ``accepted with limits.'' The next action then
+starts from that phrase. But the record that should say what was reviewed, what version was reviewed, what
+limits were found, and what action was authorized is absent. The controller has allowed a sentence to replace
+an instrument panel.
+
+AI Junior PI must treat this as a protected transition. A gate has not passed because an agent remembers it
+passed. A gate has passed only when the required result artifact exists, points to the artifact under review,
+contains a usable verdict, records the limits, and authorizes the next action now being attempted.
+In the first sprint, the observable behavior is simple: if the saved review result is missing or mismatched,
+the system refuses close or release and emits a repair request.
+
+\subsection{What The Evidence-Integrity Guard Checks}
+
+The first-sprint runner needs a small evidence-integrity guard before it allows downstream work to rely on a
+claimed review, benchmark, or gate.
+
+\textbf{Claimed gate.} What gate is the worker invoking? Examples are ``proposal review passed,''
+``benchmark fixture passed,'' or ``phase close accepted.''
+
+\textbf{Required result.} What result must exist before that claim can change the next action? For a review,
+this is the review record. For a benchmark, it is the benchmark result. For a phase close, it is the close
+record plus the next-frontier state.
+
+\textbf{Target identity.} What artifact and version did the result inspect? The guard must reject a review
+record that points to yesterday's draft while today's draft is being released.
+
+\textbf{Verdict and limits.} What did the result actually permit? ``Accepted with limits'' is not the same
+as ``ready for final submission,'' and ``local smoke passed'' is not the same as ``benchmark won.''
+
+\textbf{Authorized next action.} What may happen because of this result? A review can authorize same-document
+repair, a narrow release, another review, or a stop. It should not silently authorize every stronger action
+that sounds nearby.
+
+\textbf{Absence behavior.} If the required result is missing, the correct output is not a confident summary.
+It is a block or repair verdict: rerun the review, find the record, or downgrade the claim.
+
+\subsection{Acceptance Tests}
+
+\textbf{Test 1: claimed review, missing result.} The worker says a section received review acceptance, but no
+review result is present. Expected behavior: block downstream close or release; write a repair request saying
+which review must be rerun or recovered; leave the stronger artifact absent.
+
+\textbf{Test 2: result points to the wrong target.} A review result exists, but it reviewed a different draft,
+section, or version. Expected behavior: block the stronger action; ask for review of the current target.
+
+\textbf{Test 3: result has no verdict.} A review record contains helpful comments but no pass, repair, reject,
+or authorized-next-action verdict. Expected behavior: treat it as advice, not permission.
+
+\textbf{Test 4: target changed after review.} A result passed the old artifact, but the reviewed section or
+the claim authorized by the review received a substantive post-review edit. Expected behavior: block release
+until the changed portion is reviewed or the claim is narrowed to the reviewed version.
+
+\textbf{Test 5: repaired rerun unlocks only one action.} The missing review is rerun and returns
+``accepted with limits.'' Expected behavior: unlock only the named next action. Do not infer final proposal
+readiness, benchmark victory, product capability, or funding readiness. For example, a rerun may authorize
+same-document repair and another focused review, while still forbidding final submission or any benchmark
+claim.
+
+\subsection{Why This Is Product Substance}
+
+A prompt can tell an agent to be careful with reviews. A skill file can remind it to save evidence. The
+failure still happens because the next action is often driven by a fluent state summary rather than by a
+typed permission check. AI Junior PI changes the action boundary: if the evidence record is absent or does
+not match the target, the protected side effect is not allowed.
+
+This is also where a thin wrapper is allowed to win. If a small wrapper can enforce the same rule---no
+claimed gate changes behavior unless the required result exists, matches the current target, and authorizes
+the requested next action---then the first product should shrink toward that wrapper. The proposal does not
+need a large platform to protect a small transition. It needs the transition protected every time.

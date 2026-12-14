@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{url}
+\urlstyle{same}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+\sloppy
+
+\begin{document}
+
+\begin{center}
+{\LARGE Final Restricted BGS Candidate Report}\\[0.4em]
+{\large Senior-PI-readable rendered version}\\[0.4em]
+Date: 2026-06-27
+\end{center}
+
+\section*{Executive Verdict}
+
+This is a final restricted-candidate resolved-or-blocked report. It is not a
+claim of unique BGS truth.
+
+The best current BGS endpoint is a runnable, package-local restricted BGS
+candidate family with reportable two-replicate posterior diagnostics, plus an
+explicit blocker ledger for active \texttt{lamb\_cbl}, the full 54-row surface,
+and shock/counterfactual replication.
+
+The main improvement since the previous current-best report is D125: the
+restricted posterior lane no longer fails merely because the chains were too
+short or runtime-feasible only on paper. It now has two completed long
+replicates.
+
+\section*{Current Code Artifacts}
+
+The main code artifacts are referenced by short IDs here. Full paths are in
+Appendix A.
+
+\begin{longtable}{@{}p{0.16\textwidth}p{0.36\textwidth}p{0.40\textwidth}@{}}
+\toprule
+ID & Artifact & Status \\
+\midrule
+\endhead
+C1 & Leading restricted Dynare candidate & Active \texttt{phi\_y}, \texttt{LEV}, \texttt{pac}, and \texttt{theta}; fixed \texttt{lamb\_cbl=0.149}. \\
+C2 & Restricted mode artifact & D75-D mode used by later mapping. \\
+C3 & Restricted pydsge target & 45-dimensional restricted posterior surface. \\
+C4 & Matched-H replay & pydsge-Dynare objective bridge with limits. \\
+C5 & D74 matched D63 family & Runnable matched finite-family Dynare code. \\
+C6 & D74 matched D64 family & Runnable matched finite-family Dynare code. \\
+\bottomrule
+\end{longtable}
+
+The reportable posterior evidence is tied to the D75-D/D76 restricted pydsge
+surface. It is not evidence for a fully active 54-row BGS model.
+
+\section*{Posterior Diagnostics}
+
+D125 ran two fresh independent thread-limited four-process restricted posterior
+replicates.
+
+\begin{longtable}{@{}p{0.38\textwidth}rr@{}}
+\toprule
+Diagnostic & Seed 12511 & Seed 12512 \\
+\midrule
+\endhead
+Active HDF steps & 8192/8192 & 8192/8192 \\
+Walkers & 64 & 64 \\
+Dimension & 45 & 45 \\
+Finite log probabilities & True & True \\
+Accepted moves & 100161 & 99287 \\
+Acceptance fraction & 0.1910 & 0.1894 \\
+Maximum rough tau & 201.6515 & 327.0496 \\
+Minimum steps over 50 tau & 0.8125 & 0.5010 \\
+Log-probability maximum & -1123.1068 & -1121.8612 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}p{0.44\textwidth}p{0.24\textwidth}p{0.18\textwidth}@{}}
+\toprule
+Two-replicate diagnostic & Value & Status \\
+\midrule
+\endhead
+Best log-probability spread & 1.2456 & Pass \\
+Worst median-spread/pooled-sd & 0.1277 for \texttt{phiss} & Pass \\
+Tau-reportable floor & 0.50 & Pass \\
+Tau-strong floor & 1.00 & Fail \\
+\bottomrule
+\end{longtable}
+
+The posterior diagnostics are reportable for the restricted candidate, but not
+strong enough for broad convergence or posterior-moment claims.
+
+\section*{Why The Candidate Is Restricted}
+
+The central restriction is \texttt{lamb\_cbl}. The active
+\texttt{lamb\_cbl} lane was not discarded casually. D118 and D120 separate it
+from the main posterior lane because active \texttt{lamb\_cbl} repeatedly
+behaves like a boundary/identification problem, not a normal interior estimated
+parameter.
+
+D120 states that any active-CBL repair must specify five objects:
+
+\begin{itemize}
+\item contemporaneous bank-incentive CBL effect;
+\item lagged old-bank CBL cashflow;
+\item CBL AR(1) state process;
+\item CBL observable/measurement equation;
+\item \texttt{NU\_CBL}/shadow-value recursion and prior/support contract.
+\end{itemize}
+
+No source-backed runtime branch currently resolves all five. The fixed-low
+\texttt{lamb\_cbl=0.149} restricted lane is therefore the usable main
+candidate, with explicit nonclaims.
+
+\section*{Remaining Blockers}
+
+\begin{longtable}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Blocker & Status & Consequence \\
+\midrule
+\endhead
+Active \texttt{lamb\_cbl} & Blocked & No fully active QE/CBL estimation claim. \\
+Full 54-row surface & Blocked & No full BGS posterior surface claim. \\
+Posterior strong/convergence & Not established & No posterior moment or economic interpretation claim beyond diagnostic summary. \\
+Exact pydsge-Dynare identity & Bounded matching only & No exact implementation identity claim. \\
+Shock/counterfactuals & Not authorized & No BGS figure or policy counterfactual replication. \\
+QE/CBL headline replication & Blocked & No headline replication claim. \\
+Unique final BGS truth & Blocked & Report remains resolved-or-blocked and restricted. \\
+\bottomrule
+\end{longtable}
+
+\section*{Final Interpretation}
+
+The project has reached a defensible restricted endpoint:
+
+\begin{quote}
+Use D75-D/D76 as the leading restricted candidate, report D125's two-long-
+replicate posterior diagnostics, and explicitly mark active
+\texttt{lamb\_cbl}/full-54/shock/counterfactual questions as unresolved.
+\end{quote}
+
+This converts the BGS work from an indefinite debugging state into a clear
+scientific statement: the restricted model can be run and diagnosed; the
+unresolved part is the paper's active CBL/full-BGS interpretation, not ordinary
+runtime mechanics.
+
+\section*{Nonclaims}
+
+\begin{itemize}
+\item No active \texttt{lamb\_cbl} repair.
+\item No full 54-parameter BGS model.
+\item No posterior strong/convergence claim.
+\item No posterior moment or economic-effect claim beyond diagnostic reporting.
+\item No exact pydsge-Dynare identity claim.
+\item No shock extraction.
+\item No counterfactual readiness.
+\item No QE/CBL headline replication.
+\item No unique final BGS truth.
+\item No source YAML/data/model edit.
+\end{itemize}
+
+\clearpage
+\appendix
+\section*{Appendix A: Artifact Paths}
+
+\begin{longtable}{@{}p{0.08\textwidth}p{0.86\textwidth}@{}}
+\toprule
+ID & Path \\
+\midrule
+\endhead
+C1 & \small\path{../bgs_d75_remaining_blocker_resolution_2026_06_23/local_inputs/d75d_joint.mod} \\
+C2 & \small\path{../bgs_d75_remaining_blocker_resolution_2026_06_23/local_inputs/d75d_joint_mode.mat} \\
+C3 & \small\path{../bgs_d76_d75d_parameter_mapping_and_objective_accounting_2026_06_23/local_inputs/bgs_rnk_exo_l68a_d75d_restricted.yaml} \\
+C4 & \small\path{../bgs_d76_d75d_parameter_mapping_and_objective_accounting_2026_06_23/local_inputs/d76_d75d_matchedH_replay.mod} \\
+C5 & \small\path{../bgs_d74_final_matched_finite_family_code_and_report_2026_06_22/local_inputs/d74_d63_matched_finite_family.mod} \\
+C6 & \small\path{../bgs_d74_final_matched_finite_family_code_and_report_2026_06_22/local_inputs/d74_d64_matched_finite_family.mod} \\
+P1 & \small\path{../bgs_d125_thread_limited_runtime_acceleration_and_contract_decision_2026_06_27/run/output/d125_long_64w8192_4p_seed12511_64w8192_4p.h5} \\
+P2 & \small\path{../bgs_d125_thread_limited_runtime_acceleration_and_contract_decision_2026_06_27/run/output/d125_long2_64w8192_4p_seed12512_64w8192_4p.h5} \\
+P3 & \small\path{../bgs_d125_thread_limited_runtime_acceleration_and_contract_decision_2026_06_27/run/d125_two_long_replicate_comparison_result.json} \\
+\bottomrule
+\end{longtable}
+
+\end{document}

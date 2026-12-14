@@ -1,0 +1,347 @@
+--- before/bgs_mathematical_economic_teaching_reconstruction.tex
++++ after/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -11520,8 +11520,10 @@
+ inspected local parameter profiles contain a ridge: several combinations
+ change the objective little over the explored region. This is evidence of
+ weak local discrimination, not a demonstration of global non-identification.
+-Linear approximations using the official regime mask are available; nonlinear
+-figures for the same published calculation are not. Recall why an economic
++Linear approximations using the authors\textquotesingle{} instructions for
++removing selected shocks are available; nonlinear figures for the same
++published calculation are not. These instructions specify which shocks are
++set to zero, not the dates on which the lower bound binds. Recall why an economic
+ response can be more informative than one parameter at a time. Two parameter
+ combinations can differ substantially while producing similar output or
+ inflation responses, or they can fit similarly while implying different
+@@ -11555,6 +11557,7 @@
+ measurement relations in L. Each requires its own evidence. A successful
+ baseline calculation cannot resolve all four at once.
+ 
++\Needspace{16\baselineskip}
+ \section*{Published Results Reproduced And Remaining Gaps}
+ 
+ Substantial parts of the published results can be recovered from the public package.
+--- before/technical_evidence_archive.tex
++++ after/technical_evidence_archive.tex
+@@ -1900,6 +1900,7 @@
+ \item synthetic-data checks with the same model and observations showed that pydsge and Dynare agreed closely on
+ zero-shock and bounded nonzero-shock synthetic paths when the measurement
+ covariance is held fixed across both programs;
++\Needspace{7\baselineskip}
+ \item[]\textit{What did the early objective differences actually show?}
+ \item the original deterministic comparison found nearby parameter points with
+ higher likelihoods than the declared reference, despite cross-software
+@@ -2107,7 +2108,10 @@
+ A separate calculation asks whether the locally reconstructed model can
+ generate comparable effects. It recomputes paths instead of reading the
+ effects from the authors' public results dictionary. It takes four
+-source-faithful extracted B16 paths, applies the official cumulative masks,
++paths extracted from the B16 reconstruction and applies the authors\textquotesingle{}
++cumulative shock removals. The code calls these instructions \emph{masks}:
++they select which shock entries are set to zero while leaving the others
++unchanged. They do not prescribe the lower-bound regime. The calculation
+ simulates the paths again, computes observables, and applies the same
+ headline-style formula as the author-output replay: the all-LSAP effect is the
+ baseline path minus the path with CBL, QE-bond, and QE-capital shocks switched
+@@ -2147,8 +2151,8 @@
+ the regime failure. A quantitative error bound could instead support an explicitly approximate effect.
+ 
+ The localization result is sharp. Looking first at the four individual
+-source-faithful extracted paths, eleven of twelve selected headline extrema
+-fall directly on dates that are already in the official-mask OBC failure
++paths extracted from that reconstruction, eleven of twelve selected headline extrema
++fall directly on dates that are already in the shock-removal OBC failure
+ record and also have event-level no-exact-candidate evidence. The only direct
+ non-overlap is the investment maximum for the second ranked path, at
+ 2010Q1. That date is not far away from the failure record: it is one quarter
+@@ -2163,18 +2167,19 @@
+ or bounding its error. This evidence concerns the local reconstruction and
+ does not establish that the published table is wrong.
+ 
+-\section{Official-Mask OBC Validation Result}
++\section{Lower-Bound Tests After Removing Policy Shocks}
+ % BGS-VISUAL-P227 (D247)
+ \BGSVisualPlacement{P227}
+ 
+ The replay establishes that the headline numbers belong to the released
+ author output. The tests in this section instead concern the local B16
+ reconstruction described immediately above. The question is whether its
+-masked paths satisfy their declared lower-bound inequalities. Later
++paths after shock removal satisfy their declared lower-bound inequalities. Later
+ active-liquidity checks are identified separately when introduced.
+ 
+-The B16 masked paths did not clear the exact-regime validation test. These violations prevent interpreting that reconstruction as an exact counterfactual; they do
+-not transfer a failure verdict to the \BGSRecord{D140} author paths.
++The B16 paths after shock removal failed the exact-regime test. These
++violations prevent interpreting that reconstruction as an exact
++counterfactual; they do not establish a failure in the \BGSRecord{D140} author paths.
+ 
+ The economic restriction is the same one used earlier: the implemented short
+ rate cannot fall below its lower bound. Let $i_t^*$ denote the notional rate
+@@ -2194,19 +2199,19 @@
+ cannot find an accepted \((l,k)\) pair, then the path may still be finite, but
+ it is an approximation rather than an exact structural OBC path.
+ 
+-For the B16 paths with the author's cumulative masks, \BGSRecord{D153} found pydsge OBC
++For the B16 paths with the authors\textquotesingle{} cumulative shock removals, \BGSRecord{D153} found pydsge OBC
+ flag \(1\): no accepted \((l,k)\) pair was found in the tested domain and a
+ fallback path was used. Flag \(2\) instead marks exhaustion of the fallback
+ search bound; neither flag denotes exact acceptance.
+ The forced-regime comparison (\BGSRecord{D155}) showed that its finite paths
+ are materially different from the
+-official-mask path: the maximum all-state delta was
++path using those shock removals: the maximum all-state delta was
+ \[
+ 645.7162202379069,
+ \]
+ and the largest plotted-variable delta was about \(102.26\). The extended-search
+ comparison (\BGSRecord{D157}) widened the
+-horizon to \((l,k)=(6,64)\), yet sixteen official masked rows were still
++horizon to \((l,k)=(6,64)\), yet sixteen counterfactual rows using the authors\textquotesingle{} shock removals were still
+ flagged and no accepted BGS Dynare/OccBin counterfactual comparator was found.
+ The maximum source-versus-stronger plotted-variable delta remained
+ \[
+@@ -2222,7 +2227,7 @@
+ 
+ The event-level checks (local records D160--D165) then tested the binding and
+ exit inequalities for the flagged events. Across the
+-official-mask diagnostics there were 145 lower-bound flag events. The
++shock-removal diagnostics there were 145 lower-bound flag events. The
+ dominant failure family was the exit-to-slack condition at offset $l+k$,
+ with 74 events historically labelled ``binding-dominant''. For those 74 events, the full state-and-shock vectors
+ were exported and an independent NumPy scan over the OBC candidate pairs found
+@@ -2235,7 +2240,7 @@
+ 
+ The timing comparison (\BGSRecord{D167}) checked those exported vectors. It
+ found that each exported event vector equals the pre-transition state tail plus
+-the current masked shock, which is exactly the vector pydsge passes into its
++the current shock after the specified removals, which is exactly the vector pydsge passes into its
+ lower-bound selector. Replaying pydsge on the exported pre-state and shock
+ reproduced all 74 runtime \((l,k,\hbox{flag})\) tuples. This confirms that the exported inputs reproduce the recorded runtime
+ selections; it does not establish that those selections satisfy the equilibrium conditions. A full-path Dynare/OccBin counterfactual
+@@ -2252,10 +2257,10 @@
+ event-level audit. Across the finite horizon checks, all 60 horizon rows were
+ finite. But finiteness is not the same as exact lower-bound acceptance. Across
+ the full-path diagnostic, all 164 flagged lower-bound events had zero exact
+-candidate spells. Restricting attention to the official policy masks does not
+-remove the problem: all 145 official-mask flag events also had zero exact
++candidate spells. Restricting attention to the authors\textquotesingle{} shock-removal instructions does not
++remove the problem: all 145 flag events under those shock removals also had zero exact
+ candidate spells. Thus the current difficulty is not merely that a few
+-diagnostic rows look suspicious. The official-mask counterfactual path has not
++diagnostic rows look suspicious. The local counterfactual path under those shock removals has not
+ passed the exact spell-selection test required to call the effect sizes exact
+ structural OBC outputs.
+ 
+@@ -2275,9 +2280,9 @@
+ also produces finite effects using the same summary formula.
+ Those quantities do not establish exact structural QE/CBL effect-size
+ validation. The reason is the combined lower-bound evidence: no accepted
+-BGS Dynare/OccBin comparator has been found; all 145 official-mask flag events
++BGS Dynare/OccBin comparator has been found; all 145 flag events under those shock removals
+ in the full-path record have zero exact candidate spells; forced-regime
+-diagnostics change the paths by material amounts; all 16 official masked rows
++diagnostics change the paths by material amounts; all 16 counterfactual rows using those shock removals
+ in the fresh regeneration diagnostic are flagged; and the selected regenerated
+ headline dates are either directly on a flagged lower-bound date or only one
+ quarter away. Taken together, these results support
+@@ -2289,7 +2294,7 @@
+ \hbox{independently validated exact structural effect sizes.}
+ \]
+ 
+-An approximate path could still support a quantitative conclusion if its error were bounded tightly enough to leave that conclusion unchanged. The recorded comparisons do not provide such a bound. Every official masked path in the bounded regeneration exercise is
++An approximate path could still support a quantitative conclusion if its error were bounded tightly enough to leave that conclusion unchanged. The recorded comparisons do not provide such a bound. Every local path using those shock removals in the bounded regeneration exercise is
+ flagged: \(16\) out of \(16\). For inflation and consumption, the selected
+ headline extrema directly overlap no-exact-candidate lower-bound failure
+ dates. For investment, three quarters of the directly selected extrema overlap
+@@ -2309,24 +2314,25 @@
+ explain the earlier failure:
+ the fresh active-lambda selected-model test ran three selected points, found
+ one extraction-and-baseline pass, and still produced \(131\) strongest-horizon
+-official zero-exact-candidate events, with four official masked rows flagged
++events with no exact candidate under the authors\textquotesingle{} shock removals,
++with four counterfactual rows flagged
+ and a maximum source-versus-stronger plotted-path delta of about \(130.93\).
+-Four kinds of additional calculation could change the interpretation. First, the official masks could be rerun internally with
+-zero no-exact-candidate official events and finite accepted paths on the
+-selected model. Second, an independent timing-aware Dynare/OccBin or
+-equivalent comparator could implement the official masks, map the headline
++Four kinds of additional calculation could change the interpretation. First, the selected model could be rerun with the authors\textquotesingle{} shock removals
++and produce finite paths satisfying every tested regime condition. Second, an independent timing-aware Dynare/OccBin or
++equivalent comparator could implement the same shock removals, map the headline
+ quantities, and pass exactness checks. Third, a separate quantitative approximation-error bound could justify explicitly
+ approximate QE/CBL effects at the selected dates; it would not establish
+ exactness. Fourth, a source-backed
+-correction could identify a different official regime sequence and then rerun the
+-exactness and effect-size checks. None of these calculations has yet supplied the required evidence.
++correction to the shock-removal instructions could change the inputs.
++The resulting regime sequence would then have to be solved and checked again
++before recalculating the effect sizes. None of these calculations has yet supplied the required evidence.
+ 
+ The assessment of possible remedies (\BGSRecord{D294}) examines whether changes to timing, extracted inputs, or search limits resolve the documented failures. None of the tested changes does so. The simple timing-shift probe
+ reduces the aggregate count only from \(56\) zero-exact events to \(54\) and
+-leaves all four official masks with failures. The fresh active-lambda extraction
+-still has \(131\) strongest-horizon zero-exact official events. The stronger
++leaves failures under all four shock-removal specifications. The fresh active-lambda extraction
++still has \(131\) events with no exact candidate at the longest tested horizon under those shock removals. The stronger
+ search does not make the remaining violations numerically negligible: across
+-the four official masks, the maximum best-violation scores remain between
++the four shock-removal specifications, the maximum best-violation scores remain between
+ about \(0.50\) and \(0.60\). Finally, the available approximation comparisons
+ are not the required error bound comparing exact and approximate paths for the same model and policy experiment, and
+ their diagnostic ratios exceed the stated tolerance by too much to justify treating the error as negligible.
+@@ -2335,7 +2341,8 @@
+ possible local reconstruction or establish failure of the \BGSRecord{D140} author path.
+ An exact structural claim would require an accepted path for its declared
+ model, inputs, equations, and regime inequalities. A timing-aware independent
+-comparator or a source-backed corrected mask could provide new evidence;
++comparator or a correction to the shock-removal instructions justified by
++the authors\textquotesingle{} sources could provide new evidence;
+ repeating the failed finite checks would not.
+ 
+ \subsection*{How far do the two implementations follow the same path?}
+@@ -3507,13 +3514,16 @@
+ 
+ For Appendix K, the initial search excluded feasible parameter vectors because a
+ Python default argument kept an outdated restriction on the gap between the roots in force. After repairing
+-that guard, the extended-sample Appendix K seed also admits finite
+-source-root-projected candidates. Continuing from those candidates while
+-enforcing the published-root bands and positivity guards improves the posterior
+-kernel substantially, first to about \(-1260.56\) and then to about
++that restriction, the extended-sample Appendix K search also finds parameter
++vectors with finite objective values after adjusting the roots to their
++published ranges. Continuing from these vectors, while keeping the roots
++within those ranges and the required parameters positive, increases the
++posterior kernel substantially, first to about \(-1260.56\) and then to about
+ \(-1168.20\). The earlier restriction therefore no longer prevents evaluation of these
+-Appendix K candidates. It does not establish a posterior mode. The final source-guarded cloud remains finite but locally
+-improvable, with an improvement rate of about \(0.45\) and a remaining best
++Appendix K candidates. It does not establish a posterior mode. The final set
++of nearby trial vectors respects the same restrictions and gives finite
++objective values, but some trials still increase the objective, with an
++improvement rate of about \(0.45\) and a remaining best
+ one-step gain of about \(1.90\) log units. The strongest remaining direction is
+ again the central-bank-liquidity shock scale, with additional persistence and
+ mean-spread directions still active. The implementation can evaluate these candidates, but the remaining
+@@ -3574,10 +3584,11 @@
+ 
+ The smaller parameter search also falls short of the historical criterion
+ for another Appendix K sampling run. Around the \BGSRecord{D361}
+-candidate, the best source-guarded transformed bond-root move improves the
+-posterior kernel by only about \(0.070\) log units. The best support-aware
++candidate, the best move in transformed bond-root coordinates that respects
++the published root restrictions improves the
++posterior kernel by only about \(0.070\) log units. The best move within the allowed parameter ranges in
+ \(\theta/\rho_z\) move is negative, about \(-0.009\) log units. The best
+-combined transformed-root plus support move improves the posterior kernel by
++combined move in transformed roots and the other admissible parameters improves the posterior kernel by
+ only about \(0.061\) log units. The historical search required an increase of at least \(0.5\) log units
+ before using a new Appendix K vector for another sampling run. None of
+ these moves meets that decision rule. The threshold governed this search;
+@@ -3646,8 +3657,8 @@
+ \begingroup\footnotesize
+ \[
+ \begin{gathered}
+-\text{Appendix L finite approximation built; posterior work is not established}\
+-\text{because of monotone boundary geometry.}
++\text{Appendix L gives finite objective values, but the tested profiles}\
++\text{continue rising toward their parameter boundaries.}
+ \end{gathered}
+ \]
+ \endgroup
+@@ -3975,7 +3986,8 @@
+ capital-security purchases produces no flags.
+ 
+ The monetary-shock experiment is separate from the cumulative LSAP-removal
+-sequence: its shock mask is reset before liquidity and purchases are removed.
++sequence: the shock-removal instructions are reset before liquidity and
++purchases are removed.
+ Thus the final all-LSAP-off path does not also suppress monetary shocks.
+ This distinction matters when the baseline-minus-policy-off differences are
+ read as effects of particular interventions.
+@@ -3984,8 +3996,8 @@
+ occasionally binding constraint and the other equilibrium equations hold. The reason is conceptual. At the
+ lower bound, the path is not just a linear simulation. It also depends on
+ which regime is selected and whether the constrained and unconstrained
+-inequalities are satisfied along the path. If a policy-mask counterfactual is
+-flagged by the OBC machinery, a finite plotted path can still exist, but it cannot be treated as an exact lower-bound structural path without
++inequalities are satisfied along the path. If the simulation after removing
++policy shocks is flagged by the lower-bound solver, a finite plotted path can still exist, but it cannot be treated as an exact lower-bound structural path without
+ verification of the equations and regime inequalities. In a slack period,
+ the notional policy rate must lie above the lower bound; in a binding
+ period, the constrained rate and the inequality selecting that regime must
+@@ -4513,13 +4525,15 @@
+ outside the reported HPD interval.
+ 
+ Third, Figures 4 and 5 have been reconstructed with the authors' sampling
+-and plotting procedure using the published draw counts. \BGSRecord{D288} shows that the same economic responses can be
++and plotting procedure using the published draw counts.
++The calculation in \BGSRecord{D288} shows that the same economic responses can be
+ generated using 2,000 separately obtained prior vectors and 2,000 captured-sampler
+ posterior vectors for Figure 4, and 2,000 posterior vectors for Figure 5. A final
+ complete figure comparison would still need coordinate extraction, pixel
+ comparison, or a plotted-array overlay to establish a stronger
+ visual-identity claim.
+ 
++\Needspace{24\baselineskip}
+ Fourth, some appendix results have been reproduced and others remain unresolved. Appendix
+ Table D.1 now matches the exact sampler summary at three decimals for all 19
+ shock-process rows. Trace plots for Appendix N.18--N.24 have been reconstructed
+@@ -5160,7 +5174,7 @@
+ 
+ Third, the local reconstructions do not yet independently establish the
+ reported effects as solutions of the full model. The tested B16 and
+-active-liquidity reconstructions using the authors' policy masks fail the
++active-liquidity reconstructions using the authors' shock-removal instructions fail the
+ exact lower-bound regime checks. Their simulated paths still violate those
+ checks, and no quantitative bound on approximation error has been supplied
+ for the reported effect sizes. The calculations reproduce the saved results and establish numerical
+@@ -5226,7 +5240,8 @@
+ The comparisons distinguish reproduction of stored output, independent
+ likelihood evaluation, and approximate counterfactual paths. Full independent
+ replication would require starting from the model, data, posterior draws,
+-shocks, and policy masks and regenerating the reported quantities under a
++shocks, and instructions for removing selected shocks, then regenerating the
++reported quantities under a
+ regime satisfying the model's inequalities, or an approximation with an
+ explicit error bound.
+ 
+--- before/bgs_forensic_opening_repaired_main.tex
++++ after/bgs_forensic_opening_repaired_main.tex
+@@ -15789,9 +15789,9 @@
+ \newblock A structural investigation of quantitative easing.
+ \newblock \emph{The Review of Economics and Statistics}, 106(4):1028--1044,
+ July 2024. \url{https://doi.org/10.1162/rest_a_01205}.
+-\newblock Published article and online appendix are the controlling published
+-sources for comparisons with the model and code; the 2022 manuscript below
+-is retained as a distinct version.
++\newblock Comparisons with the published model and code use this article and its
++online appendix. The 2022 manuscript listed below is an earlier, distinct
++version.
+ 
+ \bibitem{calvo1983}
+ Guillermo A. Calvo.
+@@ -15808,8 +15808,9 @@
+ \bibitem{boehlgoystrobel2022}
+ Gregor Boehl, Gavin Goy, and Felix Strobel.
+ \newblock A structural investigation of quantitative easing.
+-\newblock Manuscript dated March 21, 2022; primary PDF and exact source hash
+-are recorded in the durable foundation corpus.
++\newblock Manuscript dated March 21, 2022. The source archive accompanying this
++reconstruction preserves the PDF and its file checksum to identify the
++version used.
+ 
+ \bibitem{gertlerkaradi2013}
+ Mark Gertler and Peter Karadi.
+@@ -15883,8 +15884,9 @@
+ \bibitem{pfeiferdsgemod}
+ Johannes Pfeifer.
+ \newblock \code{DSGE_mod}: Smets--Wouters (2007) Dynare implementation.
+-\newblock GitHub repository snapshot, inspected 2026; exact file, commit, and
+-hash are recorded in the durable foundation corpus.
++\newblock GitHub repository snapshot, inspected 2026. The accompanying source archive
++records the file, repository revision and checksum so that the inspected
++implementation can be identified.
+ 
+ \bibitem{bgsfixture}
+ BGS project materials.

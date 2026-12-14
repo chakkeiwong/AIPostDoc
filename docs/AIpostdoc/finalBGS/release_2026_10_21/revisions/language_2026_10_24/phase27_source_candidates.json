@@ -1,0 +1,152 @@
+[
+  {
+    "index": 0,
+    "file": "sme_scene_macro.tex",
+    "line": 164,
+    "text": "Now let a producer combine rented capital services $K_t>0$ and labor $L_t>0$\nwith productivity $A_t>0$ to meet a positive output requirement:\n\\begin{equation}\nY_t=A_tK_t^{\\alpha}L_t^{1-\\alpha},\n\\qquad 0<\\alpha<1.\n\\label{eq:sme-macro-production}\n\\end{equation}\nFor a given required output, it chooses inputs to minimize the cost\n$Z_tK_t+W_tL_t$, where $Z_t$ is the rental price of capital services and\n$W_t$ is the real wage. Assume positive factor prices and an interior input\nchoice. Attach multiplier $MC_t$ to the production\nrequirement:\n\\begin{equation}\n\\mathcal L=Z_tK_t+W_tL_t\n+MC_t\\left[Y_t-A_tK_t^\\alpha L_t^{1-\\alpha}\\right].\n\\label{eq:sme-macro-cost-lagrangian}\n\\end{equation}\nThe two first-order conditions are\n\\begin{align}\nZ_t&=MC_t\\alpha A_tK_t^{\\alpha-1}L_t^{1-\\alpha},\\\\\nW_t&=MC_t(1-\\alpha)A_tK_t^\\alpha L_t^{-\\alpha}.\n\\label{eq:sme-macro-input-focs}\n\\end{align}\nThe multiplier $MC_t$ is real marginal cost: the extra minimized input cost\nof producing one more unit. Divide the first condition by the second to obtain\nthe cost-minimizing input ratio:\n\\begin{equation}\n\\frac{K_t}{L_t}=\\frac{\\alpha}{1-\\alpha}\\frac{W_t}{Z_t}.\n\\label{eq:sme-macro-input-ratio}\n\\end{equation}\nTo substitute the input ratio back into marginal cost, put\n$\\zeta_t=K_t/L_t=[\\alpha/(1-\\alpha)]W_t/Z_t$. Production gives\n$Y_t=A_t\\zeta_t^\\alpha L_t$, so the second FOC implies\n\\[\nMC_t=\\frac{W_t}{(1-\\alpha)A_t\\zeta_t^\\alpha}.\n\\]\nReplacing $\\zeta_t$ by its factor-price expression and collecting powers gives\n\\begin{equation}\nMC_t=\n\\frac{1}{A_t}\n\\left(\\frac{Z_t}{\\alpha}\\right)^{\\alpha}\n\\left(\\frac{W_t}{1-\\alpha}\\right)^{1-\\alpha}.\n\\label{eq:sme-macro-unit-cost}\n\\end{equation}\nEvery term has a physical job. Higher productivity $A_t$ lowers the resources\nneeded per unit. A lower rental price $Z_t$ lowers the cost of the capital\nshare. A lower wage lowers the cost of the labor share. The exponents are the\ntechnology shares. The formula does not say that a larger capital stock always\nlowers cost regardless of equilibrium prices; it says how the minimized unit\ncost depends on factor prices and productivity under the stated technology."
+  },
+  {
+    "index": 1,
+    "file": "part_iv_detailed_derivation_layer.tex",
+    "line": 3,
+    "text": "\\readerbox{\\textbf{From the causal mechanism to a source-led reconstruction.} The preceding chapters identified the conditional BGS mechanism, the observations that motivate it, and several places where the printed source, level equations, and supplied code do not agree.  The detailed layer now follows Appendix C in source order.  For each compact row it identifies the level ancestor, units, timing, and downstream receivers; compares the printed equation with the supplied YAML; and separates a source-supported correction from a controlled comparator.  The final chapter asks what the numerical evidence establishes after those distinctions are preserved.  This process tests whether the corrected rows form a coherent complete system; it does not assume that complete alternative specifications already exist.}"
+  },
+  {
+    "index": 2,
+    "file": "part_iv_candidate_and_evidence_archive.tex",
+    "line": 1601,
+    "text": "The independent scan also identifies the pair with the smallest maximum\npositive violation among the applicable inequalities. In this diagnostic\nsense, \\emph{best candidate} means least violation in the searched family.\nIt does not mean smallest counterfactual error, and it is not the historical\nfallback selector's objective. A positive remaining violation still rejects\nthat pair. The historical fallback instead follows its recorded sign-based\nrule, as discussed below.\nThe margin \\(m_4\\) is the exit-to-slack margin at offset $l+k$; it must\nbe nonnegative so that the proposed binding spell can end. The historical\nrecords call these events ``binding-dominant,'' but family 4 tests the exit,\nnot a date inside the binding spell. The event-level payload\nexported the \\(q_t\\) vectors for the 74 binding-dominant events, and an\nindependent NumPy comparator then rescanned the candidate pairs without using\nthe compiled pydsge selector loop. The result was the same decision-relevant\nconclusion for all 74 events:\n\\[\nm_4(l^\\ast,k^\\ast,q_t)<0\n\\quad\\hbox{at the best candidate,}\n\\qquad\n\\#\\{(l,k):\\hbox{ all selector inequalities pass}\\}=0.\n\\]\nThus the event-level exact-OBC unresolved issue is not just a failure of pydsge's\ncompiled loop to return a candidate. A direct scan of the exported state\nvectors and OBC matrices also finds no exact candidate in the tested finite\none-spell domain; it does not prove global equilibrium nonexistence."
+  },
+  {
+    "index": 3,
+    "file": "part_iv_candidate_and_evidence_archive.tex",
+    "line": 1627,
+    "text": "A separate timing comparison checks that the exported event vector is the same\nvector that pydsge uses in its lower-bound selector. In pydsge, the transition\nfunction passes the pre-transition state tail and the current shock into the\ncompiled transition routine. The compiled routine concatenates them and sends\nthat vector to the spell selector. The event payload uses the same convention:\n\\[\nq^{event}_t\n=\\left[\n\\hbox{pre-transition state tail at }t,\\;\n\\hbox{current masked shock at }t\n\\right].\n\\]\nReplaying all 74 exported events with pydsge reproduces all 74 runtime\n\\((l,k,\\hbox{flag})\\) tuples, reconstructs all 74 event vectors exactly, and\nmatches all 74 family-4 exit margins. This does not make the official-mask\ncounterfactual path exact, but it rules out a shifted or ad hoc event vector as the explanation for the\nevent-level discrepancy."
+  },
+  {
+    "index": 4,
+    "file": "visual_master_catalog.tex",
+    "line": 1261,
+    "text": "% P174 / D184 / policy_measurement\n\\expandafter\\def\\csname bgsvisual@P174\\endcsname{%\n  \\BGSVisualQuestion{How do the notional rule, actual rate, QE positions, liquidity, fiscal accounting, clearing, and observables connect?}%\n  \\BGSVisualFlow{flexible allocation}{notional policy rule}{actual constrained rate}{observed series}{Policy choice, market clearing, and measurement are different equation jobs that must share units.}%\n}"
+  },
+  {
+    "index": 5,
+    "file": "chapter_7_source_led_archive.tex",
+    "line": 107,
+    "text": "The key reader discipline is to keep the date of each stock clear. BGS uses\nend-of-period stock notation: $D_t$, $K_{h,t}$, $B_{h,t}$, $K_{b,t}$, and\n$B_{b,t}$ are quantities chosen at the end of period $t$ and carried into the\nnext payoff date. Returns such as $R^k_{t+1}$ and $R^b_{t+1}$ are realized\nafter shocks at the beginning of period $t+1$. This convention is the hidden\nlink between the household direct-holding equations, the bank net-worth law,\nand the return-on-capital row."
+  },
+  {
+    "index": 6,
+    "file": "chapter_7_source_led_archive.tex",
+    "line": 2862,
+    "text": "The nonfinancial rows now determine the capital payoffs and inflation terms used in the bank's valuation. We therefore return to the balance sheet, multiplier,\nliquidity, and QE quantities, keeping their level ancestors visible while the\nlinear coefficients are introduced."
+  },
+  {
+    "index": 7,
+    "file": "chapter_7_source_led_archive.tex",
+    "line": 4729,
+    "text": "\\paragraph{What the additional model relations establish.}\nThe additional model rows prove a limited but important point. Appendix C gives the\nprinted equilibrium spine, but the empirical BGS model also needs a flex\nallocation, helper definitions, observable equations, lower-bound constraint\nsemantics, and steady-state constants. The complete equation listing must still be checked against the derivation;\nit does not resolve every ambiguity in the published source.\nThey do show why a final candidate cannot be judged by Appendix C alone. It\nmust preserve the printed rows and the full-system rows that define quantities already used in the printed equations."
+  },
+  {
+    "index": 8,
+    "file": "chapter_7_source_led_archive.tex",
+    "line": 5376,
+    "text": "The bank balance-sheet capacity relation used in this local accounting translates bank-held asset quantities into a constraint margin. In the declared linear convention,\n\\begin{align}\nK_b(\\lambda_k\\widehat\\lambda_{k,t}-\\nu_k\\widehat\\nu_{k,t})\n+(\\lambda_k-\\nu_k)K_b(q_t+k_{b,t})\n={}&\nQ^bB_b\\{\\nu_b\\widehat\\nu_{b,t}\n+(\\nu_b-\\lambda_b)(q^b_t+b_{b,t})\\}\n\\nonumber\\\\\n&+(\\nu_L+\\lambda_L)L^q_t\n+\\nu_nN(\\widehat\\nu_{n,t}+n_t).\n\\label{eq:bgs-bound-leverage-surface-repeat}\n\\end{align}\nThis display is a local capacity relation, not by itself proof that the printed source, its level ancestors, and the supplied YAML define one identical system. Central-bank capital purchases can relax private asset demand only through the equilibrium quantities and prices in this relation. Liquidity support is different: $L^q_t$ appears directly as liquidity assistance measured as an absolute deviation. Their different entry points matter at the bound."
+  },
+  {
+    "index": 9,
+    "file": "parts_ii_iii_causal_reader_route.tex",
+    "line": 355,
+    "text": "The collected balance sheet tells us what happens when one position is made\none unit larger.  This is the bridge from accounting to optimization.  Hold\nprices, returns, the household valuation rule, and the other position fixed.\nThen a one-dollar increase in a market-value position changes tomorrow's net\nworth only through the payoff that remains after its funding cost.  The three\none-dollar experiments are therefore\n\\begin{align}\n\\frac{\\partial n_{t+1}}{\\partial\\mathcal A^k_t}\n&=R^k_{t+1}-R_{t+1},&\n\\frac{\\partial n_{t+1}}{\\partial\\mathcal A^b_t}\n&=R^b_{t+1}-R_{t+1},&\n\\frac{\\partial n_{t+1}}{\\partial n_t}\n&=R_{t+1}.\n\\label{eq:reader-p23-net-worth-marginal-payoffs}\n\\end{align}\nThe first experiment asks what happens if the bank buys one more unit of\nprivate claims and finances it with one more unit of deposits.  The second\ndoes the same for a bond.  The third increases the bank's own funds, so no new\ndeposit is needed.  At this margin the bank takes current prices, the household discount factor,\nand the continuation rule as given.  We are differentiating the bank's own\nportfolio choice, not taking a total derivative through the equilibrium price\nresponse.  The multiplier prices the bank's private capacity constraint;\nmarket clearing later determines how prices move when all portfolios adjust.\nOnly after those physical one-dollar experiments are clear do we attach their\nfuture value.  Multiply each payoff by the augmented discount factor and take\nthe date-$t$ conditional expectation:\n\\begin{align}\n\\nu^k_t&=E_t\\{\\widetilde\\Lambda_{t,t+1}\n(R^k_{t+1}-R_{t+1})\\},\\label{eq:reader-p23-capital-excess-value}\\\\\n\\nu^b_t&=E_t\\{\\widetilde\\Lambda_{t,t+1}\n(R^b_{t+1}-R_{t+1})\\},\\\\\n\\eta_t&=E_t\\{\\widetilde\\Lambda_{t,t+1}R_{t+1}\\}.\n\\label{eq:reader-p23-excess-values}\n\\end{align}\nThe three lines are not three unrelated definitions.  They are the discounted\nversions of the three derivatives just above: private claims, bonds, and the\nbank's own funds, in that order.  A quick check is useful.  If the risky asset\nand the deposit have the same payoff, its excess-value line is zero.  If the\nbank's own funds earn the safe return, the last line remains positive because\nit is a return on internal finance rather than a risky spread.\nWe can now justify, rather than merely announce, the form of the franchise\nvalue.  Conjecture that, conditional on the date-$t$ aggregate state and\nprices, bank value is linear in the three balance-sheet positions:\n\\begin{equation}\nV_t=\\nu^k_t\\mathcal A^k_t+\\nu^b_t\\mathcal A^b_t+\\eta_tn_t.\n\\label{eq:reader-p23-linear-value}\n\\end{equation}\nWhy is this more than a convenient guess?  Scale\n$(\\mathcal A^k_t,\\mathcal A^b_t,n_t,d_t)$ by any positive number $c$ while\nholding returns and the aggregate state fixed.  The funding identity, next-\nperiod net-worth equation, and diversion payoff all scale by $c$; there is no\nfixed cost or position-squared term in this bank problem.  The feasible set and\nevery continuation payoff therefore scale by $c$, so\n$V_t(c\\mathcal A^k_t,c\\mathcal A^b_t,cn_t)=cV_t(\\mathcal A^k_t,\n\\mathcal A^b_t,n_t)$.  Homogeneity by itself would not yet rule out a nonlinear\ndegree-one function.  The additional step is that, for this atomistic bank,\nthe augmented discount factor is fixed by the aggregate state and does not\nchange with the bank's own position.  Substitute the linear net-worth law\ndirectly into the recursive value:\n\\begin{align}\nV_t\n&=E_t\\!\\left\\{\\widetilde\\Lambda_{t,t+1}n_{t+1}\\right\\}\\notag\\\\\n&=E_t\\!\\left\\{\\widetilde\\Lambda_{t,t+1}\n  (R^k_{t+1}-R_{t+1})\\right\\}\\mathcal A^k_t\\notag\\\\\n&\\quad+E_t\\!\\left\\{\\widetilde\\Lambda_{t,t+1}\n  (R^b_{t+1}-R_{t+1})\\right\\}\\mathcal A^b_t\\notag\\\\\n&\\quad+E_t\\!\\left\\{\\widetilde\\Lambda_{t,t+1}R_{t+1}\\right\\}n_t\\notag\\\\\n&=\\nu^k_t\\mathcal A^k_t+\\nu^b_t\\mathcal A^b_t+\\eta_tn_t.\n\\label{eq:reader-p23-linear-value-verification}\n\\end{align}\nThe second equality uses the fact that date-$t$ positions are known when the\nconditional expectation is taken, so they can be pulled outside it.  The final\nline uses exactly the three coefficients in\n\\eqref{eq:reader-p23-capital-excess-value}--\\eqref{eq:reader-p23-excess-values}.\nThis verifies the conjecture recursively\nrather than inferring additivity from scale alone."
+  },
+  {
+    "index": 10,
+    "file": "bgs_mathematical_economic_teaching_reconstruction.tex",
+    "line": 5199,
+    "text": "BGS extends the compact benchmark at precisely that open propagation margin.\nThe GK2013 study copy supplies the constrained-bank QE spine: household SDF,\nbank net worth, incentive constraint, spread FOCs, central-bank purchases,\ndirect household holdings, long-yield interpretation, and minimal DSGE\nclosure. BGS retains those mechanisms and relations while adding Smets--Wouters-style\npropagation, a lower-bound policy environment, central-bank liquidity and\nbalance-sheet observables, richer shock processes, and estimation machinery.\n\\end{minipage}\\par\\medskip"
+  },
+  {
+    "index": 11,
+    "file": "bgs_mathematical_economic_teaching_reconstruction.tex",
+    "line": 10195,
+    "text": "The concrete remedy is to evaluate derived steady-state formulas after the\nparameter transform and before forming each model or observation matrix.\nCompare the derived quantities and likelihoods at the common point and at\nadmissible perturbations in each affected primitive parameter. A missing\nresponse in one program identifies a stale coefficient. The existing\none-point comparison cannot pass this check, and the current evidence does\nnot certify a region-wide corrected bridge. Thus the suspected recomputation\nmismatch remains a targeted implementation question rather than a proven\nupstream defect."
+  },
+  {
+    "index": 12,
+    "file": "bgs_mathematical_economic_teaching_reconstruction.tex",
+    "line": 10453,
+    "text": "These numbers should not be collapsed into a claim that pydsge is faster or\nslower than Dynare. The correct conclusion is narrower: the repository already\ncontains useful runtime timing evidence, but a formal pydsge--Dynare benchmark\nwould need repeated measurements of the same operation, with startup,\npreprocessor, cache/JIT warmup, data loading, likelihood evaluation, and MCMC\nsampling separated.  Runtime evidence has now done its limited job: it tells us\nwhich same-model checks are feasible to repeat, but it cannot establish that\nthe pydsge implementation is correct.  That comparison requires an independent implementation of the same\nequations, observables, data, parameter transformations, covariance matrices,\nand lower-bound solution."
+  },
+  {
+    "index": 13,
+    "file": "bgs_mathematical_economic_teaching_reconstruction.tex",
+    "line": 10972,
+    "text": "One early\nmechanics pass showed that a Dynare bridge could enter a bounded\nMetropolis-Hastings loop after a synthetic start/mode scaffold was built. It\nproduced 120 finite draws and finite log-kernel values. That was a mechanics\npass, not posterior convergence."
+  },
+  {
+    "index": 14,
+    "file": "bgs_mathematical_economic_teaching_reconstruction.tex",
+    "line": 12672,
+    "text": "One early Dynare bridge entered a Metropolis-Hastings loop after a synthetic\nstart/mode scaffold was created. It wrote a chain array of size \\(120\\times52\\),\nwith all \\(6240\\) entries finite, and a finite log-kernel array of length 120.\nThe acceptance ratio was about \\(33.3333\\) percent. This is useful: it proves\nthe bridge can execute a short MH loop and write outputs. It is not enough for\nconvergence, because it used a synthetic mechanics scaffold, one short chain,\nand a convenience proposal covariance."
+  },
+  {
+    "index": 15,
+    "file": "bgs_mathematical_economic_teaching_reconstruction.tex",
+    "line": 13671,
+    "text": "The next question is whether we can regenerate comparable quantities from the\nlocal reconstructed pipeline rather than from the stored public author result\ndictionary. A bounded regeneration test does now exist. It takes four\nsource-faithful extracted B16 paths, applies the official cumulative masks,\nsimulates the paths again, computes observables, and applies the same\nheadline-style formula as the author-output replay: the all-LSAP effect is the\nbaseline path minus the path with CBL, QE-bond, and QE-capital shocks switched\noff."
+  },
+  {
+    "index": 16,
+    "file": "bgs_mathematical_economic_teaching_reconstruction.tex",
+    "line": 16294,
+    "text": "Third, the strongest structural counterfactual claim remains blocked. The\nofficial policy masks have not passed exact lower-bound regime validation, the\nfresh regeneration pipeline remains on a flagged lower-bound path, and no\naccepted approximation-error bound has been supplied for the reported effect\nsizes. Therefore the report can defend a stored-output replay claim and a\nrestricted code-bridge claim. It cannot yet defend a full independent\nstructural replication claim."
+  },
+  {
+    "index": 17,
+    "file": "technical_evidence_archive.tex",
+    "line": 918,
+    "text": "One early Dynare bridge entered a Metropolis-Hastings loop after a synthetic\nstart/mode scaffold was created. It wrote a chain array of size \\(120\\times52\\),\nwith all \\(6240\\) entries finite, and a finite log-kernel array of length 120.\nThe acceptance ratio was about \\(33.3333\\) percent. This is useful: it proves\nthe bridge can execute a short MH loop and write outputs. It is not enough for\nconvergence, because it used a synthetic mechanics scaffold, one short chain,\nand a convenience proposal covariance."
+  },
+  {
+    "index": 18,
+    "file": "technical_evidence_archive.tex",
+    "line": 2132,
+    "text": "The next question is whether we can regenerate comparable quantities from the\nlocal reconstructed pipeline rather than from the stored public author result\ndictionary. A bounded regeneration test does now exist. It takes four\nsource-faithful extracted B16 paths, applies the official cumulative masks,\nsimulates the paths again, computes observables, and applies the same\nheadline-style formula as the author-output replay: the all-LSAP effect is the\nbaseline path minus the path with CBL, QE-bond, and QE-capital shocks switched\noff."
+  },
+  {
+    "index": 19,
+    "file": "bgs_forensic_opening_repaired_main.tex",
+    "line": 4337,
+    "text": "BGS should be read as an extension of this source model, not as a substitute\nfor it. The GK2013 study copy supplies the constrained-bank QE spine:\nhousehold SDF, bank net worth, incentive constraint, spread FOCs, central-bank\npurchases, direct household holdings, long-yield interpretation, and minimal\nDSGE closure. BGS can then add Smets--Wouters-style propagation, a lower-bound\npolicy environment, central-bank liquidity and balance-sheet observables,\nricher shock processes, and estimation machinery."
+  },
+  {
+    "index": 20,
+    "file": "bgs_forensic_opening_repaired_main.tex",
+    "line": 8644,
+    "text": "One early\nmechanics pass showed that a Dynare bridge could enter a bounded\nMetropolis-Hastings loop after a synthetic start/mode scaffold was built. It\nproduced 120 finite draws and finite log-kernel values. That was a mechanics\npass, not posterior convergence."
+  },
+  {
+    "index": 21,
+    "file": "bgs_forensic_opening_repaired_main.tex",
+    "line": 10188,
+    "text": "One early Dynare bridge entered a Metropolis-Hastings loop after a synthetic\nstart/mode scaffold was created. It wrote a chain array of size \\(120\\times52\\),\nwith all \\(6240\\) entries finite, and a finite log-kernel array of length 120.\nThe acceptance ratio was about \\(33.3333\\) percent. This is useful: it proves\nthe bridge can execute a short MH loop and write outputs. It is not enough for\nconvergence, because it used a synthetic mechanics scaffold, one short chain,\nand a convenience proposal covariance."
+  },
+  {
+    "index": 22,
+    "file": "bgs_forensic_opening_repaired_main.tex",
+    "line": 11187,
+    "text": "The next question is whether we can regenerate comparable quantities from the\nlocal reconstructed pipeline rather than from the stored public author result\ndictionary. A bounded regeneration test does now exist. It takes four\nsource-faithful extracted B16 paths, applies the official cumulative masks,\nsimulates the paths again, computes observables, and applies the same\nheadline-style formula as the author-output replay: the all-LSAP effect is the\nbaseline path minus the path with CBL, QE-bond, and QE-capital shocks switched\noff."
+  },
+  {
+    "index": 23,
+    "file": "bgs_forensic_opening_repaired_main.tex",
+    "line": 13810,
+    "text": "Third, the strongest structural counterfactual claim remains blocked. The\nofficial policy masks have not passed exact lower-bound regime validation, the\nfresh regeneration pipeline remains on a flagged lower-bound path, and no\naccepted approximation-error bound has been supplied for the reported effect\nsizes. Therefore the report can defend a stored-output replay claim and a\nrestricted code-bridge claim. It cannot yet defend a full independent\nstructural replication claim."
+  },
+  {
+    "index": 24,
+    "file": "errors_and_gaps_linear_synthesis.tex",
+    "line": 46,
+    "text": "Let $b_i=\\beta\\gamma^{1-\\sigma_c}$ be the discount coefficient in the\ninvestment first-order condition. Here $\\beta$ is household time discounting,\n$\\gamma$ is gross trend growth, and $\\sigma_c$ is the consumption-curvature\nparameter. The primitive efficiency disturbance\n$v_{i,t}$ and the disturbance $\\varepsilon^i_t$ in the divided investment\nequation satisfy\n\\[\nv_{i,t}=(1+b_i)\\gamma^2S''\\varepsilon^i_t.\n\\]\nChapter 15 used the source symbol $v_{i,t}$ for the normalized disturbance;\nin this section that disturbance is $\\varepsilon^i_t$, while $v_{i,t}$\ndenotes primitive efficiency. The displayed conversion fixes their relation.\nRecall both complete capital laws. Lowercase $k_t$ and $i_t$ are proportional\ndeviations of detrended installed capital and investment from their steady\nvalues; they are not physical units of machines. With $a_K=(1-\\delta)/\\gamma$,\nthe source law in equation~\\eqref{eq:reader-branch-investment-bgs} and the\ncomparator in equation~\\eqref{eq:reader-branch-investment-sw} become\n\\begin{align*}\nk^A_t&=a_Kk_{t-1}+(1-a_K)i_t\n +(1-a_K)(1+b_i)\\gamma^2S''\\varepsilon^i_t,\\\\\nk^B_t&=a_Kk_{t-1}+(1-a_K)i_t\n +(1-a_K)\\gamma^2S''\\varepsilon^i_t.\n\\end{align*}\nThe inherited stock and current investment are the same in this comparison.\nTheir terms cancel, so the difference at a fixed written disturbance is\n\\begin{equation}\nk^A_t-k^B_t\n=\\left(1-\\frac{1-\\delta}{\\gamma}\\right)\nb_i\\gamma^2S''\\varepsilon^i_t.\n\\label{eq:audit-summary-investment-difference}\n\\end{equation}\nThe symbols have a physical job.  The depreciation rate is $\\delta$, trend\ngrowth is $\\gamma$, $S''$ is the local curvature of installation costs, and\n$\\varepsilon^i_t$ is the normalized investment disturbance. The superscripts\n$A$ and $B$ name two equations evaluated at that same written disturbance."
+  }
+]

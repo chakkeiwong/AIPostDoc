@@ -1,0 +1,33 @@
+seed	object	action	old	new	status
+appendix_j_1983q1_2008q2	equation:cbl_incentive_term	replace	~ (LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb + bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n +n) + (lamb_cbl+NU_CBL)*cbl	~ (LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb + bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n +n) # D306 Appendix J: no central-bank liquidity provision	patched
+appendix_j_1983q1_2008q2	equation:cbl_cashflow_term	replace	~ n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N	~ n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N # D306 Appendix J: no lagged CBL cashflow	patched
+appendix_j_1983q1_2008q2	equation:cbl_state	replace	~ cbl          = rho_cbl*cbl(-1) + e_cbl # central bank liquidity injection	~ cbl          = 0 # D306 Appendix J: central-bank liquidity provision not considered	patched
+appendix_j_1983q1_2008q2	equation:qe_all	replace	~ qe_all    = eps_qe_b_GDP + eps_qe_k_GDP + cbl	~ qe_all    = eps_qe_b_GDP + eps_qe_k_GDP # D306 Appendix J: no CBL component	patched
+appendix_j_1983q1_2008q2	parafunc:NU_CBL	replace	NU_CBL  : betabar*theta*rho_cbl*(MU*lamb_cbl+OM*R)/(1-betabar*theta*rho_cbl*(1+MU)) #shadow value of central bank liquidities	NU_CBL  : 0 # D306 Appendix J: no central-bank liquidity provision	patched
+appendix_j_1983q1_2008q2	parameter:lamb_cbl	set	lamb_cbl  : 2	lamb_cbl  : 0	Appendix J excludes lambda_cbl from estimation
+appendix_j_1983q1_2008q2	parameter:rho_cbl	set	rho_cbl  : 0.5	rho_cbl  : 0	Appendix J no CBL process
+appendix_j_1983q1_2008q2	parameter:sig_cbl	set	sig_cbl     : 10	sig_cbl     : 0	Appendix J no CBL shock
+appendix_j_1983q1_2008q2	parameter:rootb1	set	rootb1  : 0.95	rootb1  : 0.95	Appendix J fixed purchase root1
+appendix_j_1983q1_2008q2	parameter:rootb2	set	rootb2  : 0.55	rootb2  : 0.85	Appendix J fixed purchase root2
+appendix_j_1983q1_2008q2	parameter:rootk1	set	rootk1  : 0.95	rootk1  : 0.95	Appendix J fixed purchase root1
+appendix_j_1983q1_2008q2	parameter:rootk2	set	rootk2  : 0.55	rootk2  : 0.85	Appendix J fixed purchase root2
+appendix_j_1983q1_2008q2	observable:CB_Bonds_10Y	remove_line	CB_Bonds_10Y  : 0 + eps_qe_b_GDP		patched_all_sections
+appendix_j_1983q1_2008q2	observable:CBL	remove_line	CBL       : 0 + cbl		patched_all_sections
+appendix_j_1983q1_2008q2	observable:CB_Loans	remove_line	CB_Loans  : 0 + eps_qe_k_GDP		patched_all_sections
+appendix_j_1983q1_2008q2	covariance:e_cbl	remove_line	e_cbl  : sig_cbl		patched_all_sections
+appendix_j_1983q1_2008q3	equation:cbl_incentive_term	replace	~ (LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb + bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n +n) + (lamb_cbl+NU_CBL)*cbl	~ (LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb + bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n +n) # D306 Appendix J: no central-bank liquidity provision	patched
+appendix_j_1983q1_2008q3	equation:cbl_cashflow_term	replace	~ n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N	~ n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N # D306 Appendix J: no lagged CBL cashflow	patched
+appendix_j_1983q1_2008q3	equation:cbl_state	replace	~ cbl          = rho_cbl*cbl(-1) + e_cbl # central bank liquidity injection	~ cbl          = 0 # D306 Appendix J: central-bank liquidity provision not considered	patched
+appendix_j_1983q1_2008q3	equation:qe_all	replace	~ qe_all    = eps_qe_b_GDP + eps_qe_k_GDP + cbl	~ qe_all    = eps_qe_b_GDP + eps_qe_k_GDP # D306 Appendix J: no CBL component	patched
+appendix_j_1983q1_2008q3	parafunc:NU_CBL	replace	NU_CBL  : betabar*theta*rho_cbl*(MU*lamb_cbl+OM*R)/(1-betabar*theta*rho_cbl*(1+MU)) #shadow value of central bank liquidities	NU_CBL  : 0 # D306 Appendix J: no central-bank liquidity provision	patched
+appendix_j_1983q1_2008q3	parameter:lamb_cbl	set	lamb_cbl  : 2	lamb_cbl  : 0	Appendix J excludes lambda_cbl from estimation
+appendix_j_1983q1_2008q3	parameter:rho_cbl	set	rho_cbl  : 0.5	rho_cbl  : 0	Appendix J no CBL process
+appendix_j_1983q1_2008q3	parameter:sig_cbl	set	sig_cbl     : 10	sig_cbl     : 0	Appendix J no CBL shock
+appendix_j_1983q1_2008q3	parameter:rootb1	set	rootb1  : 0.95	rootb1  : 0.95	Appendix J fixed purchase root1
+appendix_j_1983q1_2008q3	parameter:rootb2	set	rootb2  : 0.55	rootb2  : 0.85	Appendix J fixed purchase root2
+appendix_j_1983q1_2008q3	parameter:rootk1	set	rootk1  : 0.95	rootk1  : 0.95	Appendix J fixed purchase root1
+appendix_j_1983q1_2008q3	parameter:rootk2	set	rootk2  : 0.55	rootk2  : 0.85	Appendix J fixed purchase root2
+appendix_j_1983q1_2008q3	observable:CB_Bonds_10Y	remove_line	CB_Bonds_10Y  : 0 + eps_qe_b_GDP		patched_all_sections
+appendix_j_1983q1_2008q3	observable:CBL	remove_line	CBL       : 0 + cbl		patched_all_sections
+appendix_j_1983q1_2008q3	observable:CB_Loans	remove_line	CB_Loans  : 0 + eps_qe_k_GDP		patched_all_sections
+appendix_j_1983q1_2008q3	covariance:e_cbl	remove_line	e_cbl  : sig_cbl		patched_all_sections

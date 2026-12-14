@@ -1,0 +1,5 @@
+# D335 Node 001: Prefix Strict Residual Localizer
+
+Verdict: `D335_PREFIX_NUMERICAL_ALIGNMENT_ACCEPTED_STRICT_EXACTNESS_NONCLAIM`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d335_prefix_strict_residual_localizer_2026_07_02/run/d335_prefix_strict_residual_localizer_result.json`.

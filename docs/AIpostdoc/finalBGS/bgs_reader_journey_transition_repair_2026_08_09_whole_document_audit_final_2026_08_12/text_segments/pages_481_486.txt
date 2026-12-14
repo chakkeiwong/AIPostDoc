@@ -1,0 +1,184 @@
+Technical Verification Record                                                                                 466
+
+    The same run also regenerates the Figure 2 and Figure 3 graph files using the author plotting
+path. The right interpretation is “author-path graph regeneration with limits.” It is stronger than
+a table of three numbers because the plotting code and stored arrays are exercised. It is weaker
+than a final published-figure replication because the official-rendered comparison is a documented
+side-by-side object-level check rather than coordinate extraction or exact visual overlay. Small
+plotting differences, font differences, line weights, and color-versus-grayscale choices are still not
+treated as scientific discrepancies.
+
+
+
+
+Figure 29.7. Author-path regeneration of the main-paper Figure 2 counterfactual simulation panels using the public
+stored author-output objects and the author counterfactual plotting semantics. This is graph regeneration from the
+author path, not independent Dynare validation and not exact lower-bound structural validation.
+Technical Verification Record                                                                                 467
+
+
+
+
+Figure 29.8. Author-path regeneration of the main-paper Figure 3 cumulative counterfactual effects using the public
+stored author-output objects and the author counterfactual plotting semantics. The embedded graph makes the replay
+visible in the monograph, while the formal rendered-figure comparison and exact structural OBC validation remains a
+limitation.
+
+
+29.7       The Lower-Bound Qualification
+
+why do visually faithful paths not prove exact OBC validity?
+
+                                                             binding/slack
+                   official mask        notional rate           margin               violated dates
+
+
+
+
+Visual. plotted outcomes and structural regime consistency are different evidence.
+
+    The counterfactual graph regeneration must be read together with the lower-bound diagnostics
+from the earlier chapters. The current author-output simulation replay contains simulation flags on
+some paths. In the central counterfactual run, the baseline path has no flags, the “no monetary
+shock after 2007Q4” path has eight flags, the “no central-bank liquidity” path has eight flags, and
+the two paths removing liquidity plus QE purchases have no flags.
+    Those flags do not make the graph files useless. They do mean that the graph files cannot be
+promoted automatically into exact structural occasionally-binding-constraint evidence. The reason
+is conceptual. At the lower bound, the path is not just a linear simulation. It also depends on which
+regime is selected and whether the constrained and unconstrained inequalities are satisfied along the
+Technical Verification Record                                                                    468
+
+path. If a policy-mask counterfactual is flagged by the OBC machinery, a finite plotted path can
+still exist, but the committee cannot yet treat it as an exact lower-bound structural path without
+an accepted regime proof or an accepted approximation standard.
+     This qualification explains why the chapter does not say “the published counterfactual has
+been independently validated.” The supported claim is narrower: the public author-output path
+regenerates the published headline counterfactual magnitudes and graph objects. Exact structural
+lower-bound validation remains open.
+
+
+29.8     Tables 1 And 2: Posterior Estimates
+Tables 1 and 2 report the baseline posterior estimates. These tables are a different replication
+problem from Figures 2 and 3. The author table script calls a sampler-summary routine. The
+exact author-table route requires the large sampler file bgs_final0_sampler.h5. D270 captured
+that author-listed public HDF file, verified its expected 445,401,808-byte size, recorded its hash,
+inspected the HDF backend, and reran the original author mcmc_summary() path. The resulting exact
+sampler-backed table comparison matches the printed entries in Tables 1 and 2 at three decimals
+for all 35 compared rows.
+    The earlier stored-draw comparison remains useful as a weaker provenance check, but it is
+no longer the strongest table evidence. The strongest table evidence is the D270 exact sampler-
+backed route. For most rows the exact sampler-backed comparison is close to the printed table by
+construction: the discount-factor transformation, habit, price and wage indexation, capital share,
+Taylor-rule parameters, leverage, banker survival rate, liquidity persistence, QE shock standard
+deviations, and spread constants all compare in the expected local neighborhood. This supports the
+view that the public stored result object and the printed table are mostly aligned.
+    The most visible exception is the portfolio-adjustment-cost row in Table 2. The official rendered
+table reports a posterior mean of 0.572, but prints a 5%–95% interval of 0.027–0.152. The mean
+lies outside the printed interval. The stored 2,000 draws instead give a mean of about 0.534 and a
+95% quantile of about 0.975. This is an internal published-table consistency issue. It should be
+documented because a reader checking the table should not be asked to ignore a mean that falls
+outside its own reported interval.
+    The issue should not be overinterpreted. It is not by itself evidence that the economic model is
+wrong. It is not by itself evidence that the posterior was invalid. D270 downloaded and hashed the
+author-listed public sampler file, then reran the exact author mcmc_summary() route. The resulting
+sampler-backed summary matches the printed Tables 1 and 2 at three decimals for all 35 compared
+rows. The portfolio-adjustment-cost row remains a reader-warning row because the posterior mean
+is outside the reported HPD interval, but the exact sampler-backed rerun shows that this is a
+property of the author summary route for a highly skewed posterior rather than a failure to access
+the official sampler.
+
+
+29.9     Figures 4 And 5: Impulse Responses
+Figures 4 and 5 are closer to the model mechanism than Figure 1. Figure 4 in the official main
+paper reports impulse responses to private-security purchases. Figure 5 reports impulse responses
+to capital-security purchases under an alternative value of the household portfolio-adjustment
+parameter σc . A committee reader should therefore not treat these figures as decorations. They are
+part of the paper’s evidence about how asset purchases move macro variables through the bank
+balance-sheet and portfolio channels.
+Technical Verification Record                                                                                   469
+
+    The current pass exercises the captured author impulse-response plotting semantics for both
+figures in three stages. The first stage used small subsets from the public stored result object. D270
+then captured the author-listed sampler file and reran bounded sampler-backed diagnostics from
+the same last-tune sampler window used by the exact table summary. D288 finally reruns the
+author-style plotting routes at the draw counts stated in the official RES captions. For Figure 4,
+D288 uses 2,000 prior draws and 2,000 posterior draws from the captured sampler. For Figure 5,
+D288 uses 2,000 posterior draws and the author-style comparison in which σc is changed to the
+alternative value used for the plotted response.
+    This is stronger than the earlier stored-draw-only and bounded-sampler diagnostics. It establishes
+the draw counts for Figures 4 and 5. It still does not establish exact visual identity with the journal-
+rendered Figures 4 and 5. D288 does not compare extracted plotted coordinates or pixels against the
+RES PDF, and it is not an independent Dynare validation of the same impulse responses. The right
+claim is therefore full published-draw-count author-style sampler evidence, not final published-figure
+identity.
+
+
+
+
+Figure 29.9. Full published-draw-count author-style regeneration of the main-paper Figure 4 private-security-purchase
+impulse responses. The D288 run uses the captured author plotting semantics, 2,000 prior draws, and 2,000 posterior
+draws from the author-listed sampler. It is sampler-backed impulse-response evidence at the published draw count; it
+is not pixel identity, coordinate-level matching, exact-OBC validation, or independent Dynare validation.
+Technical Verification Record                                                                                   470
+
+
+
+
+Figure 29.10. Full published-draw-count author-style regeneration of the main-paper Figure 5 capital-security-
+purchase impulse responses under the portfolio-adjustment comparison. The D288 run uses 2,000 posterior draws
+from the author-listed sampler and the author-style σc alternative. It is sampler-backed impulse-response evidence at
+the published draw count, not pixel identity, coordinate-level matching, exact-OBC validation, or independent Dynare
+validation.
+
+    The sampler file now matters in a different way than it did in the previous draft. It is no longer
+absent from the D270 evidence package. It was captured from the author-listed public URL, hashed,
+inspected as an HDF sampler backend, and used for exact table regeneration. D288 then uses
+that captured sampler for the full published-draw-count Figure 4–5 impulse-response routes. The
+remaining limitation is not sampler access or draw count. The remaining limitation is claim scope:
+the Figure 4–5 diagnostics are not formal published-coordinate or pixel-identity comparisons and
+are not independent Dynare IRF validations.
+
+29.9.1     Appendix Table D.1 And Appendix N
+The appendix posterior analysis is now better understood. Appendix Table D.1 is the shock-process
+counterpart to main-paper Tables 1 and 2. It reports the autoregressive and moving-average
+shock parameters and the standard deviations for the fiscal, monetary, technology, investment,
+markup, risk-premium, and financial shocks. Using the same captured author sampler and exact
+mcmc_summary() route, the D270 continuation compares each printed Table D.1 row with the exact
+sampler summary. All 19 rows match the printed RES appendix values at three decimals for the
+prior mean, prior standard deviation, posterior mean, posterior standard deviation, lower HPD
+endpoint, and upper HPD endpoint. This closes the Appendix D.1 table-replication check at the
+same level as main-paper Tables 1 and 2.
+    Appendix N is different. The official appendix says that the baseline estimation uses 5,000 total
+samples, keeps the last 500, and displays the 200 DE-MCMC chains in seven traceplot figures. The
+captured public HDF backend contains a chain of shape 4500 × 199 × 54, a log-probability array of
+shape 4500 × 199, and an acceptance array of length 199. The D270 continuation therefore generates
+seven sampler-backed trace dossiers for N.18–N.24 from the captured backend, but it does not call
+them exact published traceplot reproductions. The discrepancy matters: it is small enough that the
+captured sampler can explain the printed posterior tables, but it is large enough that a scientific
+report should not silently claim exact identity with the appendix’s sampling description.
+    The convergence reading is also cautious. The appendix states that convergence is checked using
+integrated autocorrelation time with window size c = 50. Applying an IAT-style diagnostic to the
+captured retained window gives a small range, roughly 7.6 to 8.3, for the 54 parameters. That is
+consistent with the appendix’s stated style of diagnostic. D289 makes this comparison more explicit.
+Technical Verification Record                                                                     471
+
+It reruns the posterior/convergence dossier directly from the captured author HDF sampler, without
+new MCMC. In the last-500 retained window the captured object has 99,500 draws, not the 100,000
+draws implied by 500 draws times 200 chains. The mean acceptance fraction is about 0.0664, with
+walker-level fractions ranging from about 0.0396 to 0.0856. The author-style emcee integrated-time
+diagnostic with c = 50 has a maximum of about 8.30, so that particular diagnostic does not create a
+convergence veto. But a separate split-chain diagnostic gives large values for all 54 parameters in the
+retained window, with the largest value about 13.22 for the portfolio-adjustment-cost parameter pac.
+A stricter positive-sequence autocorrelation diagnostic also gives much larger IAT-style numbers.
+These extra checks are not the same diagnostic reported in Appendix N, so they should not be
+reported as a direct refutation of the appendix. They should be reported as an additional warning
+that the ensemble walker geometry remains nontrivial and that the traceplots are useful scientific
+evidence rather than ceremonial pictures.
+    Thus the posterior/convergence result is now clearer. The captured author sampler strongly
+supports exact printed-table reproduction and supports sampler-backed convergence diagnostics
+with the same broad convention as the appendix. It does not support an exact Appendix N identity
+claim, because the public HDF structure has 4,500 stored iterations and 199 chains while the
+appendix describes 5,000 total samples and 200 chains. It also does not support a publication-
+grade convergence evidence under a conservative structure-plus-diagnostics criterion, because the
+split-chain and stricter autocorrelation checks remain adverse.
+

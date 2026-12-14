@@ -1,0 +1,51 @@
+source	line	role	matched_terms	text
+source_yaml	9	other	eps_qe_b_GDP,eps_qe_b	variables: [excessreturnkb, wh, dy, dc, di, dw, rd, mu, kh, bh, kb, bb, nu_n, rr, w, mc, cap, mpk, r, rn, keff, q, c, c_h2m, c_r, i, y, l, l_h2m, l_r, Pi, k, z, u, g, eps_p, eps_w, eps_r, eps_i, rk, eps_qe_b, eps_qe_b_GDP, eps_qe_k, eps_qe_k_GDP, rb, n, nn, nu_k, nu_b, b, omeg, qb,  excess_return_k, excess_return_b, lev, cbl, qe_all, wf, lf, lf_h2m, lf_r, keff_f, mpkf, capf, i_f, qf, rkf, yf, kf, cf, cf_h2m, cf_r, rrf, y_gap, lamb_k]
+source_yaml	77	other	eps_qe_b	~ b = BH/B*bh + BB/B*bb + eps_qe_b
+source_yaml	131	other	eps_qe_b_GDP,eps_qe_b	~ eps_qe_b_GDP = QB*B_Y/4*eps_qe_b # share of CB holdings of gov. bonds relative to annualized GDP
+source_yaml	136	other	eps_qe_b_GDP,eps_qe_b	~ qe_all    = eps_qe_b_GDP + eps_qe_k_GDP + cbl
+source_yaml	140	qe_bond_ar2_process	rho_qe_b1,rho_qe_b2,eps_qe_b_GDP,eps_qe_b,e_qe_b,phi_qeb	~ eps_qe_b_GDP = phi_qeb/(1-phi_qeb)*(1-rho_qe_b1-rho_qe_b2)*((r - rn) - rho*(r(-1) - rn(-1)))/(1-rho) + rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b # share of CB holdings of gov. bonds relative to all bonds
+source_yaml	154	cb_bonds_measurement	eps_qe_b_GDP,eps_qe_b,CB_Bonds_10Y	CB_Bonds_10Y  : 0 + eps_qe_b_GDP
+source_yaml	215	root_to_ar1_transform	rootb1,rootb2,rho_qe_b1	rho_qe_b1 : rootb1 + rootb2
+source_yaml	217	root_to_ar2_transform	rootb1,rootb2,rho_qe_b2	rho_qe_b2 : -rootb1*rootb2
+source_yaml	262	other	phi_qeb	phi_qeb : 0.
+source_yaml	275	root_calibration_or_prior	rootb1	rootb1  : 0.95
+source_yaml	276	root_calibration_or_prior	rootb2	rootb2  : 0.55
+source_yaml	292	other	sig_qe_b	sig_qe_b    : 10
+source_yaml	305	other	sig_qe_b,e_qe_b	e_qe_b : sig_qe_b
+source_yaml	345	root_calibration_or_prior	rootb1	rootb1  : [beta, 0.5, 0.2 ]
+source_yaml	346	root_calibration_or_prior	rootb2	rootb2  : [beta, 0.5, 0.2 ]
+source_yaml	363	other	sig_qe_b	sig_qe_b : [inv_gamma,0.1,.25]
+d90_dynare_bridge	73	other	CB_Bonds_10Y	GDP Cons Inv Lab Infl Wage FFR CB_Bonds_10Y CBL CB_Loans GZSpread
+d90_dynare_bridge	76	other	eps_qe_b_GDP,eps_qe_b	rk eps_qe_b eps_qe_b_GDP eps_qe_k eps_qe_k_GDP rb n nn nu_k nu_b b omeg qb
+d90_dynare_bridge	81	other	e_qe_b	e_z e_u e_g e_i e_r e_p e_w e_lk e_qe_b e_qe_k e_cbl;
+d90_dynare_bridge	87	other	rho_qe_b1,rho_qe_b2	x_bar Y C N B K BB KB BH KH rho_qe_b1 rho_qe_k1 rho_qe_b2 rho_qe_k2
+d90_dynare_bridge	91	other	phi_qeb	phi_dy phi_sprd phi_qeb phi_qek rho rho_z rho_u rho_g rho_i rho_r rho_p
+d90_dynare_bridge	92	other	rootb1,rootb2	rho_w rho_lk rho_cbl rootb1 rootb2 rootk1 rootk2 mu_w mu_p rho_gz sig_z
+d90_dynare_bridge	93	other	sig_qe_b	sig_u sig_g sig_i sig_r sig_p sig_w sig_lk sig_qe_b sig_cbl sig_qe_k;
+d90_dynare_bridge	133	other	phi_qeb	phi_qeb = 0;
+d90_dynare_bridge	145	other	rootb1	rootb1 = 0.95;
+d90_dynare_bridge	146	other	rootb2	rootb2 = 0.55;
+d90_dynare_bridge	160	other	sig_qe_b	sig_qe_b = 10;
+d90_dynare_bridge	222	root_to_ar1_transform	rootb1,rootb2,rho_qe_b1	rho_qe_b1 = rootb1 + rootb2;
+d90_dynare_bridge	224	root_to_ar2_transform	rootb1,rootb2,rho_qe_b2	rho_qe_b2 = -rootb1*rootb2;
+d90_dynare_bridge	284	root_to_ar1_transform	rootb1,rootb2,rho_qe_b1	#DYN_rho_qe_b1 = rootb1 + rootb2;
+d90_dynare_bridge	286	root_to_ar2_transform	rootb1,rootb2,rho_qe_b2	#DYN_rho_qe_b2 = -rootb1*rootb2;
+d90_dynare_bridge	402	other	eps_qe_b	b = DYN_BH/DYN_B*bh + DYN_BB/DYN_B*bb + eps_qe_b;
+d90_dynare_bridge	506	other	eps_qe_b_GDP,eps_qe_b	eps_qe_b_GDP = DYN_QB*B_Y/4*eps_qe_b;
+d90_dynare_bridge	515	other	eps_qe_b_GDP,eps_qe_b	qe_all = eps_qe_b_GDP + eps_qe_k_GDP + cbl;
+d90_dynare_bridge	522	qe_bond_ar2_process	rho_qe_b1,rho_qe_b2,eps_qe_b_GDP,eps_qe_b,phi_qeb	eps_qe_b_GDP = phi_qeb/(1-phi_qeb)*(1-DYN_rho_qe_b1-DYN_rho_qe_b2)
+d90_dynare_bridge	524	qe_bond_ar2_process	rho_qe_b1,rho_qe_b2,eps_qe_b_GDP,eps_qe_b	+ DYN_rho_qe_b1*eps_qe_b_GDP(-1) + DYN_rho_qe_b2*eps_qe_b_GDP(-2)
+d90_dynare_bridge	525	other	e_qe_b	+ e_qe_b;
+d90_dynare_bridge	558	other	CB_Bonds_10Y	[name='D56A measurement CB_Bonds_10Y']
+d90_dynare_bridge	559	cb_bonds_measurement	eps_qe_b_GDP,eps_qe_b,CB_Bonds_10Y	CB_Bonds_10Y = eps_qe_b_GDP;
+d90_dynare_bridge	582	cb_bonds_measurement	eps_qe_b_GDP,eps_qe_b,CB_Bonds_10Y	//   CB_Bonds_10Y = 0 + eps_qe_b_GDP
+d90_dynare_bridge	630	other	eps_qe_b	eps_qe_b = 0;
+d90_dynare_bridge	631	other	eps_qe_b_GDP,eps_qe_b	eps_qe_b_GDP = 0;
+d90_dynare_bridge	673	other	e_qe_b	e_qe_b = 0;
+d90_dynare_bridge	698	other	e_qe_b	var e_qe_b;
+d90_dynare_bridge	699	measurement_or_shock_stderr	sig_qe_b	stderr sig_qe_b;
+d90_dynare_bridge	720	measurement_or_shock_stderr	CB_Bonds_10Y	var CB_Bonds_10Y;
+d90_dynare_bridge	746	measurement_or_shock_stderr	e_qe_b	stderr e_qe_b,0.1,0.0001,100,INV_GAMMA_PDF,0.1,.25;
+d90_dynare_bridge	775	other	rootb1	rootb1,0.5,0.01,0.999,BETA_PDF,0.5,0.2;
+d90_dynare_bridge	776	other	rootb2	rootb2,0.5,0.01,0.999,BETA_PDF,0.5,0.2;
+d90_dynare_bridge	796	other	CB_Bonds_10Y	varobs GDP Cons Inv Lab Infl Wage FFR CB_Bonds_10Y CBL CB_Loans GZSpread;

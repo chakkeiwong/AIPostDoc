@@ -1,0 +1,311 @@
+CHAPTER 10. OCCBIN REGIME SYSTEMS AND BACKWARD RULES                                             154
+
+Substituting (10.12) into the date-t equilibrium condition gives
+
+                       (Aσt Pt+1 + Bσt ) Xt + Cσt Xt−1 + Aσt Rt+1 + Dσt = 0.                  (10.13)
+
+If the bracketed matrix is nonsingular, then
+
+                            Pt = − (Aσt Pt+1 + Bσt )−1 Cσt ,                                  (10.14)
+                                                       −1
+                           Rt = − (Aσt Pt+1 + Bσt )         (Aσt Rt+1 + Dσt ) .               (10.15)
+
+This is the general form of (10.7). OccBin’s algorithm is therefore a finite-horizon backward
+induction conditional on a guessed regime path, followed by a forward verification of that same
+path.
+    The verification step evaluates the slackness indicator. In a ZLB model with notional gross
+policy rate Zt and actual gross rate Rt = max{Zt , 1}, the reference regime is valid at t if Zt ≥ 1.
+The binding regime is valid if Zt < 1. Equality is assigned to the reference regime by convention; the
+constrained and reference rate coincide at that knife-edge. More abstractly, with a constraint index
+
+                                       χt = g(Et Xt+1 , Xt , Xt−1 ),
+
+the guessed path is accepted only if
+
+                              σt = 1 ⇒ χt ≥ 0,          σt = 2 ⇒ χt < 0.                      (10.16)
+
+The equilibrium path determines the regime sequence; the sequence is not an extra shock.
+Chapter 11
+
+Efficient OBC Representation
+
+how do the inherited state, current controls, and invertible equation block jointly
+determine the next state?
+
+                                inherited state                        current controls
+
+
+
+
+                                invertible block                          next state
+
+
+Visual. the efficient representation preserves the economic regime conditions while reorganizing repeated
+path algebra.
+
+OccBin has supplied the source regime equations and their sign test. This chapter keeps the same
+economic path but stores each candidate start date and duration as a finite map. The state–control
+partition, terminal manifold, and rank conditions below are the computational form needed before the
+map can be attached to BGS household, bank, liquidity, and observation rows.
+
+
+11.1       Generic Max-Constraint System
+
+what are the state, control, forcing, and constraint objects before algebraic compression?
+
+                               state and controls                      normal equations
+
+
+
+
+                               binding equations                        max constraint
+
+
+
+Visual. the efficient method starts from the same piecewise economic system.
+
+    OccBin has given us the correct experiment, but BGS estimation may have to perform it for
+many latent states, parameter proposals, and data dates. Repeatedly rebuilding and solving a
+complete time-varying system becomes the bottleneck. Boehl [10] asks whether the conditional
+solutions for possible spell lengths can be represented by reusable affine maps. The answer is yes
+under the stated linear-algebra conditions.
+
+
+                                                         155
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                                 156
+
+The scalar feedback inside the vector notation.                    Begin with one forward-looking equation:
+
+                      qt = aEt qt+1 + bqt−1 − σrtn + ut ,            rtn = max{r̄, ϕqt }.
+
+The max selects the actual rate, but the selected rate feeds back into the same equation that
+determines qt . A vector model applies this dependency to many variables at once. Its matrices
+collect the already-derived equations for household demand, capital valuation, bank net worth,
+pricing, and policy. This scalar feedback gives the economic meaning of the abstract notation.
+    The full system combines four elements: an ordinary linear model, a scalar expression for the
+notional constrained quantity, a maximum that substitutes the bound when necessary, and an
+impact vector identifying which equation uses the selected value. For one or more constraints,
+                                                                                               
+                                        nc
+    Et Azt+1 + Bzt + Czt−1 + Dϵt +           hj max{aj zt+1 + bj zt + cj zt−1 + dj ϵt , r̄j } = 0.   (11.1)
+                                        X
+
+                                        j=1
+
+The variables zt are the model variables and ϵt are shocks. Each constraint has a scalar expression,
+a lower bound r̄j , and an impact vector hj identifying the equations in which the selected value
+enters.
+    If zt ∈ Rnz and there are nc constraints, then hj is an nz × 1 selector and aj , bj , cj are row
+vectors selecting the scalar constrained expression. Thus hj max{· · · } is a vector correction to the
+equilibrium equations, not a second state variable. For the BGS rate floor, the selected scalar is the
+notional rate and hj places the feasible rate in the household, bank, and measurement equations
+that use it. This dimension check also explains the Kronecker products in the slack representation:
+they expand a scalar constraint expression into the coordinates of the full equation vector.
+    For the BGS interest-rate constraint, the scalar inside the maximum is the notional policy rate,
+the bound is the admissible actual rate, and hj places the selected rate in the equations that use it.
+The matrices around the sum contain the household, firm, bank, and expectation equations already
+derived. Equation (11.1) therefore computes the notional scalar, compares it with the threshold,
+and inserts the selected rate into the larger linear system.
+    Boehl then augments the state so that shocks can be folded into the variable vector:
+
+                                              yt = (zt , ϵt+1 ).                                       (11.2)
+
+The system becomes
+                                                                                           
+                                           nc
+             Et Ayt+1 + Byt + Cyt−1 +           hj max{aj yt+1 + bj yt + cj yt−1 , r̄j } = 0.        (11.3)
+                                           X
+
+                                           j=1
+
+The unconstrained system replaces every max term by its slack expression:
+                                     b t+1 + By
+                                     Ay      b t + Cy
+                                                   b t−1 = 0,                                          (11.4)
+
+with
+
+                                        Ab = A +                                                       (11.5)
+                                                     X
+                                                           hj ⊗ aj ,
+                                                       j
+                                        b=B+                                                           (11.6)
+                                                      X
+                                        B                  hj ⊗ bj ,
+                                                       j
+
+                                        Cb = C +                                                       (11.7)
+                                                     X
+                                                           hj ⊗ c j .
+                                                       j
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                               157
+
+11.2       What efficient OBC changes and what it preserves
+
+what differs between OccBin path iteration and efficient spell maps?
+
+                  entry and             precomputed
+                                                               candidate path     same sign test
+                   duration                 map
+
+
+
+Visual. efficiency changes representation, not the equilibrium test.
+
+    Boehl contributes a more efficient representation and computation, not a new economic theory of
+the lower bound. The underlying economy is the same as in the OccBin chapter: a forward-looking
+system whose equations switch when a constraint binds. Efficient OBC changes how a candidate
+spell is encoded and evaluated.
+    The computational contrast is:
+
+       OccBin                       guess a regime path and solve a sequence of time-varying linear
+                                    systems
+       Efficient OBC                index candidate spells and use closed-form transition objects to
+                                    evaluate them
+
+Both approaches still need the same inequality check. If a candidate spell says the lower bound
+binds from date l through date l + k − 1, the implied notional rate must be below the bound on
+exactly those dates and above the bound outside the spell. No algebraic shortcut removes that
+equilibrium selection condition.
+
+Why BGS needs the state-control partition. The OccBin source block has already established
+the binding and slack equations and the notional-rate inequality. The remaining BGS question is
+which inherited states and current controls parameterize a dated spell, because bank net worth,
+asset holdings, shocks, and policy instruments do not all enter at the same date. Writing
+                                                         "      #
+                                                        s
+                                                   xt = t−1
+                                                          ct
+
+is therefore the smallest timing object that lets the finite map answer that question. The vector
+st−1 carries what the economy brings into date t; ct contains the controls that adjust now. The
+partition does not add a new economic mechanism or reopen the generic lower-bound lesson.
+
+What the BGS receiver map must preserve. The later BGS rows need three inherited facts:
+
+   1. the notional policy rate and the actual constrained rate are separate quantities;
+
+   2. an expected lower-bound spell changes today’s equilibrium through forward-looking equations;
+
+   3. a candidate spell must be verified by the notional-rate inequalities it implies.
+
+The rest of the chapter keeps the notation close to Boehl so the later Boehl–Strobel and BGS
+discussion has a precise spell language.
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                              158
+
+11.3       State-Control Form
+
+why and how are variables partitioned into states and controls?
+
+                               inherited state                          current controls
+
+
+
+
+                               invertible block                            next state
+
+
+
+Visual. the closed form depends on a declared coordinate partition, not on discarding equations.
+
+   The generic system still hides timing inside one vector. The state-control partition separates
+what date t inherits from what date t must choose. Predetermined states st−1 include stocks and
+shock states already fixed when the period opens. Controls ct include consumption, prices, and
+other variables that adjust now while respecting expectations. This partition does not change
+the economy. It supplies the timing coordinates needed to solve current controls as a function of
+inherited conditions and a proposed spell.
+   To derive the spell representation, write the model in state-control form:
+                                                   nc
+                           P Et xt+1 = M xt +            hj max{pj Et xt+1 + mj xt , r̄j },         (11.8)
+                                                   X
+
+                                                   j=1
+
+where                                                      "     #
+                                                        s
+                                                   xt = t−1 .
+                                                          ct
+The vector ct contains forward-looking controls and st−1 contains predetermined states. The slack
+system is
+                                        Pb Et xt+1 = M
+                                                     cxt .                                 (11.9)
+    The partition has a concrete economic meaning. A capital stock or a bank’s previous net worth
+is known when period t opens, so it belongs in st−1 . Consumption, prices, and the current policy
+rate adjust to satisfy expectations and the lower-bound condition, so they belong in ct . The matrix
+P maps expected next-period variables into today’s equations; M carries today’s state and control
+terms. The inverse in the next display is therefore an inverse of an equation block after this timing
+choice, not an inverse of the whole economy without regard to which variables are predetermined.
+    For one constraint and invertible matrices, the system can be written as
+
+                                                          p0 Et xt+1 + m0 xt − r̄ ≥ 0,
+                                        (
+                                            N
+                                            b xt ,
+                           Et xt+1 =                                                               (11.10)
+                                            N xt + q0 r̄, p0 Et xt+1 + m0 xt − r̄ < 0,
+
+where N b = Pb −1 M
+                  c and q0 = P −1 h0 . This is the same economic split as OccBin: slack law versus
+binding law. Boehl’s contribution is a closed-form way to evaluate expected paths conditional on
+the spell length.
+     Given today’s full vector xt , the slack law propagates it with N
+                                                                     b . The binding law uses a different
+transition N and adds the constant effect q0 r̄ of fixing the constrained quantity at its bound. The
+inequality in (11.10) determines which law is valid. The solution cannot choose a law merely because
+it is convenient to invert.
+CHAPTER 11. EFFICIENT OBC REPRESENTATION                                                                 159
+
+11.4      Closed-Form Spell Solution
+
+how do entry time l, duration k, initial state, and shocks combine in the spell solution?
+
+                                                                     propagated      accumulated
+                   entry time l             duration k               entry state        forcing
+
+
+
+Visual. one reusable map represents each candidate spell, but each map still corresponds to a dated
+path.
+
+    The computational saving comes from a familiar identity. If a binding law is xt+1 = N xt + q0 r̄,
+then two binding periods give xt+2 = N 2 xt + (I + N )q0 r̄; k periods give a matrix power plus a
+geometric sum. We therefore do not need to rediscover the whole conditional path one date at a
+time for every evaluation. We need the initial controls, the proposed length k, and the terminal
+condition saying that the economy returns to the ordinary solution after the spell.
+    Let k be the expected number of periods for which the constraint binds. Let ct = f (k, st−1 ) be
+the rational-expectations solution for controls given the state. In the unconstrained system the
+solution is
+                           ct = Ωst−1     when the constraint is slack.                     (11.11)
+The symbol Ω has changed jobs at this point in the report. In the bank chapters, Ωt was the
+marginal value of future intermediary net worth. Here it is a matrix mapping inherited states into
+ordinary-regime controls; there is no economic connection between the two objects. Likewise, the Ψ
+introduced next is a terminal-condition row matrix, not the long-bond excess-return wedge denoted
+Ψt in the yield chapter. Define
+                                           Ψ = (−Ω I),                                     (11.12)
+so that the ordinary solution at the first slack date, t + k, can be written
+                                                         "       #
+                                                     s
+                                                Et Ψ t+k−1 = 0.                                       (11.13)
+                                                       ct+k
+
+If the constraint binds for exactly k periods, from t through t + k − 1, iterating the constrained law
+forward gives                  "        #
+                                 st+k−1
+                            Et            = N k xt + (I − N )−1 (I − N k )q0 r̄.                (11.14)
+                                  ct+k
+Combining the terminal condition with the forward iteration yields
+                                                     "       #
+                                                         st−1
+                      f (k, st−1 ) = ct :     ΨN k            = −Ψ(I − N )−1 (I − N k )q0 r̄.         (11.15)
+                                                          ct
+
+For fixed k, the right-hand side is known. Solving for ct is therefore a linear algebra problem rather
+than a full repeated simulation problem. Boehl’s published display shifts the terminal state-control
+vector one date beyond its own N k xt iteration; the indices above follow the paper’s definition of k
+as the number of constrained periods and its equilibrium conditions, which place the first slack date
+at t + k.
+    The algebra behind (11.15) is just iteration of an affine law plus the terminal unrestricted
+solution. Under a binding spell, write
+
+                                                 xt+1 = N xt + q0 r̄.
+

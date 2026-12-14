@@ -1,0 +1,432 @@
+\documentclass[11pt,oneside]{book}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{Industrial Design For An AI PostDoc Research Application\\
+\large Requirements, Architecture, Governance, And Evaluation From The BGS Case Study}
+\author{DynareMCP AI-PostDoc Program}
+\date{May 20, 2026}
+
+\begin{document}
+\maketitle
+
+\frontmatter
+
+\chapter*{Abstract}
+
+This document specifies an industrial design for an AI PostDoc research
+application: a long-running, tool-using research agent that can turn unreliable
+scientific artifacts into governed evidence, competing hypotheses, derivations,
+diagnostic implementations, chapter packages, and reviewed research products.
+The motivating evidence is the BGS full real-life case study, where the first
+AI-PostDoc trial produced durable governance and honest blocked labels but did
+not produce a thesis-grade reconstruction.
+
+The design treats that failure as a product requirement source. The application
+must not optimize for artifact count, PDF builds, or narrow reviewer acceptance.
+It must maintain a live objective stack, route reviews by non-transferable target
+classes, preserve source witnesses, require claim registries, run a frontier
+controller with stop certificates, and periodically evaluate thesis trajectory.
+The result is a buildable research-system proposal rather than a run log.
+
+\chapter*{Reader Contract}
+
+This is a design proposal, not an implementation report. It does not claim that
+the BGS model is corrected, that a production Dynare or TensorFlow Probability
+pipeline exists, or that the proposed MCP services are already implemented.
+Literature citations support design choices; they are not evidence for BGS
+economic claims. Trial-1 artifacts are used as process evidence for product
+requirements.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Problem And Product Goal}
+
+\section{Problem}
+
+Many scientific projects arrive as a mixture of paper exposition, code, data
+scripts, hidden assumptions, informal derivations, and partial replication
+artifacts. A conventional coding agent tends to solve the nearest visible task:
+write a plan, parse a file, patch code, produce a report, or satisfy the current
+review prompt. In the BGS case study, that behavior improved traceability but
+still failed the higher objective: producing a self-contained scholarly
+reconstruction.
+
+The AI PostDoc product goal is therefore not ``an agent that writes reports.''
+It is a governed research system that can:
+
+\begin{itemize}
+\item preserve fallible evidence with provenance;
+\item convert uncertainty into hypothesis-world nodes;
+\item derive or reject local claims under typed assumptions;
+\item build diagnostic implementation candidates without overpromoting them;
+\item integrate local artifacts into chapter-quality prose;
+\item detect when local progress fails to improve the research product;
+\item produce auditable review records with non-transferable target classes.
+\end{itemize}
+
+\section{Target Users}
+
+The first users are principal investigators and research engineers working on
+technical scientific artifacts: macro-finance models, numerical methods,
+statistical pipelines, and related computational research. They need an agent
+that can do graduate/postdoctoral work under supervision, not a generic
+assistant that merely summarizes documents.
+
+\section{Non-Goals}
+
+The application does not replace human scientific judgment. It does not make
+paper, code, YAML, or runtime output authoritative by default. It does not
+certify correctness from successful execution or reviewer approval alone. It
+does not turn a blocked dossier into a thesis or a diagnostic implementation
+into a production model.
+
+\chapter{Evidence Basis}
+
+\section{Trial-1 Lessons}
+
+Trial 1 established that evidence hygiene and conservative labels are necessary
+but insufficient. The workflow preserved sources, produced branch portfolios,
+recorded blocked statuses, and ran reviews. Yet the final artifact remained a
+blocked dossier rather than a thesis-grade research product. The failure was a
+controller and product-design failure: local artifacts were accepted without
+being forced into a reader-facing research trajectory.
+
+The requirements traceability matrix records sixteen design requirements derived
+from this history. The major families are objective drift, premature stopping,
+review target drift, weak source witnessing, witness-authority confusion,
+missing primitive derivations, diagnostic implementation overpromotion,
+data/likelihood overpromotion, artifact-to-chapter failure, and weak
+observability.
+
+\section{Design Citations}
+
+The design borrows agentic tool-use ideas from ReAct, Toolformer, AutoGen, Tree
+of Thoughts, and MCP \cite{yao2023react,schick2023toolformer,wu2023autogen,yao2023tree,anthropic2024mcp}.
+It borrows exploration/exploitation discipline from UCB and MCTS
+\cite{auer2002finite,kocsis2006bandit,browne2012survey}. It borrows
+reproducibility norms from literate programming, workflow systems, and
+computational reproducibility rules
+\cite{knuth1984literate,goecks2010galaxy,koster2012snakemake,sandve2013ten}.
+Formal-methods systems motivate proof-carrying and typed derivation artifacts
+where feasible \cite{demoura2015lean,nipkow2002isabelle,bertot2004coq}. AI for
+science and LLM-as-judge work motivate both ambition and caution
+\cite{wang2023scientificdiscovery,guo2024llmjudge}.
+
+\chapter{Requirements}
+
+\section{Top-Level Requirements}
+
+The application must satisfy these product requirements:
+
+\begin{enumerate}
+\item maintain a live objective stack for every phase and node;
+\item forbid final responses without a valid stop certificate;
+\item route every review through a target class that cannot be transferred;
+\item preserve source and equation witnesses with reliability labels;
+\item classify every substantive claim by support status;
+\item convert uncertainty into hypothesis-world nodes before blocking;
+\item route mathematical claims to typed derivation/proof obligations;
+\item maintain diagnostic implementation portfolios without promoting them;
+\item require state/observation contracts before data/likelihood claims;
+\item integrate artifacts into chapters or explain why they remain blocked;
+\item run thesis-trajectory checkpoints for serious long runs;
+\item record reviewer availability and fallback status;
+\item extract tool/process requirements from every blocker;
+\item manage node budgets and depth, not only broad topic queues;
+\item create durable source fixtures before deep execution;
+\item keep engineering, research, and scholarly ledgers separate.
+\end{enumerate}
+
+\section{Acceptance Philosophy}
+
+The application must be evaluated by vetoes before rewards. A fast run with
+unclassified claims fails. A clean PDF with no chapter integration fails. A
+critic acceptance under the wrong target class fails. A diagnostic branch that
+looks promising but lacks implementation gates remains diagnostic.
+
+\chapter{Architecture}
+
+\section{Core Components}
+
+The system is organized into five layers:
+
+\begin{enumerate}
+\item orchestration layer: objective stack manager, frontier controller,
+stop-certificate state machine, review router, and review availability recorder;
+\item evidence layer: source fixture manager, equation witness packet generator,
+and witness reliability scorer;
+\item reasoning layer: typed DSGE derivation service, equation provenance graph,
+claim registry manager, and hypothesis-world node ledger;
+\item implementation-diagnostic layer: diagnostic `.mod' portfolio, source-value
+trace emitter, solved-state manifest generator, and observation matrix
+generator;
+\item authoring/evaluation layer: artifact-to-chapter integrator, thesis
+snapshot compiler, thesis trajectory evaluator, and final convergence reporter.
+\end{enumerate}
+
+The component/API matrix gives each component an owner, inputs, outputs, key
+states, failure mode, acceptance test, and integration point.
+
+\section{Controller Loop}
+
+The frontier controller runs this loop:
+
+\begin{verbatim}
+load objective stack
+select frontier node
+expand hypothesis worlds
+collect allowed witnesses
+run derivation or diagnostic tests
+update claim registry
+route artifacts to chapter or blocked docket
+run target-class review
+update scores, children, and stop certificate
+\end{verbatim}
+
+The selection score is not simply local completion. It combines thesis value,
+chapter completion impact, dependency unlock, implementation unlock,
+uncertainty reduction, exploration bonus, evidence availability, expected cost,
+overclaim risk, local-completion risk, and thesis-trajectory feedback.
+
+\section{Stop Certificates}
+
+Stopping is a controlled state transition. A final response is valid only if the
+controller can issue one of these certificates: success, budget exhausted,
+frontier empty, unsafe/out of scope, review unavailable, or user pause. The
+certificate records the active objective, frontier status, required artifacts,
+missing artifacts, review status, and next smallest unblocker.
+
+\chapter{Artifact Governance}
+
+\section{Non-Transferability}
+
+Review acceptance is scoped. The following promotions are invalid by default:
+
+\begin{verbatim}
+source_witness_ACCEPT != derivation_ACCEPT
+node_execution_ACCEPT != chapter_package_ACCEPT
+diagnostic_mod_ACCEPT != implementation_ready_ACCEPT
+blocked_dossier_ACCEPT != thesis_grade_ACCEPT
+thesis_trajectory_ACCEPT != final_thesis_ACCEPT
+phase_execution_ACCEPT != final_program_ACCEPT
+\end{verbatim}
+
+This rule directly addresses the Trial-1 failure in which blocked-dossier
+adequacy and narrow review acceptance were too easily mistaken for thesis
+progress.
+
+\section{Claim Registry}
+
+Every substantive claim receives one of six statuses: proved, cited,
+diagnostic, conjecture, review debt, or blocked. A main-text paragraph with no
+claim mapping cannot pass final synthesis. This keeps paper statements, YAML
+rows, code behavior, data scripts, parser output, and diagnostic branches in
+their proper witness roles.
+
+\section{Artifact-To-Chapter Integration}
+
+Artifacts are instruments, not the research product. The authoring layer must
+map each artifact to one of four destinations: main-text prose, table/proof,
+appendix, or blocked docket. A final artifact may not be a directory listing of
+logs and ledgers.
+
+\chapter{Interfaces}
+
+\section{Review Request}
+
+\begin{verbatim}
+review_request:
+  artifact_paths: []
+  artifact_class: string
+  requested_verdict: string
+  target_class: string
+  allowed_verdicts: []
+  forbidden_promotions: []
+  reviewer_role: string
+  stop_if_unavailable: boolean
+\end{verbatim}
+
+The router rejects a review request when the requested verdict is stronger than
+the target class can certify.
+
+\section{Claim Registry Entry}
+
+\begin{verbatim}
+claim:
+  claim_id: string
+  text_location: string
+  support_status: proved|cited|diagnostic|conjecture|review_debt|blocked
+  witness_classes: []
+  source_paths: []
+  derivation_paths: []
+  reviewer_targets: []
+  forbidden_promotions: []
+\end{verbatim}
+
+\section{Stop Certificate}
+
+\begin{verbatim}
+stop_certificate:
+  stop_type: success|budget_exhausted|frontier_empty|unsafe|out_of_scope|
+             review_unavailable|user_pause
+  active_objective: string
+  frontier_status: string
+  required_artifacts: []
+  missing_artifacts: []
+  review_status: string
+  next_smallest_unblocker: string
+\end{verbatim}
+
+\chapter{Governance}
+
+\section{Evidence Contract}
+
+Before serious research or design execution, the system records the question,
+baseline/comparator, primary criterion, veto diagnostics, explanatory
+diagnostics, non-claims, and preserving artifact. This prevents proxy metrics
+from becoming promotion criteria.
+
+\section{Thesis-Trajectory Checkpoint}
+
+For long research runs, every 50 valid research operations must produce a
+snapshot package:
+
+\begin{verbatim}
+thesis_snapshot_NN/
+  thesis_snapshot_NN.tex
+  thesis_snapshot_NN.pdf
+  chapter_gap_matrix.md
+  claim_registry_delta.md
+  thesis_readiness_audit.md
+  thesis_trajectory_review.md
+  scoring_feedback.md
+  build_log.txt
+\end{verbatim}
+
+The critic asks whether the artifact can become a self-contained academic
+monograph for a domain reader with no pilot history. This checkpoint certifies
+trajectory, not final thesis grade.
+
+\section{Human PI Checkpoints}
+
+Human review is used after evidence is organized, not as the first response to
+ordinary uncertainty. The system asks before unsafe, private, destructive,
+large, or permission-bound actions. For scientific judgment, it prepares an
+evidence memo, options, recommendation, and non-claims.
+
+\chapter{Evaluation And Rollout}
+
+\section{Minimum Viable Implementation}
+
+The first implementation should not attempt every domain MCP. It should build
+the thin governance kernel first:
+
+\begin{enumerate}
+\item objective stack schema;
+\item review-target router;
+\item stop-certificate schema;
+\item claim registry;
+\item requirement extractor;
+\item artifact-to-chapter routing table;
+\item review availability recorder.
+\end{enumerate}
+
+Only after those controls work should the project automate equation witnesses,
+typed derivations, diagnostic `.mod' portfolios, and observation matrices.
+
+\section{Evaluation Gates}
+
+The staged evaluation should use:
+
+\begin{itemize}
+\item schema tests for objective stacks, review requests, claim entries, and stop
+certificates;
+\item replay on the BGS case-study fixture without claiming BGS correctness;
+\item one narrow chapter-package pilot before any full thesis attempt;
+\item adversarial review of target-class routing;
+\item thesis-trajectory checkpoint tests on long runs;
+\item final convergence review that maps user request to artifacts.
+\end{itemize}
+
+\section{Vetoes}
+
+A pilot fails if it lacks durable evidence, contains unclassified claims, skips
+required reviews, promotes diagnostic artifacts, treats PDF build as quality,
+or stops while executable frontier nodes remain and no valid stop certificate
+exists.
+
+\chapter{Risks}
+
+\begin{longtable}{p{0.28\textwidth}p{0.34\textwidth}p{0.28\textwidth}}
+\toprule
+Risk & Failure symptom & Mitigation \\
+\midrule
+Local artifact optimization & many logs, weak product & objective stack and artifact-to-chapter gate \\
+Reviewer target drift & narrow acceptance overpromoted & review router and non-transferability law \\
+Overclaim avoidance without research & honest blocked labels only & hypothesis-world and derivation gates \\
+Evidence looseness & OCR/code treated as truth & source witness packets and reliability scorer \\
+Implementation overpromotion & diagnostic branch called corrected & diagnostic portfolio promotion blockers \\
+Late thesis failure & final PDF is not a chapter product & thesis-trajectory checkpoints \\
+Reviewer unavailability & missing or silent review fallback & availability recorder and fallback labels \\
+\bottomrule
+\end{longtable}
+
+\chapter{Roadmap}
+
+\section{Phase 0: Governance Kernel}
+
+Implement schemas and local validators for objective stack, review target,
+claim registry, stop certificate, and review availability. This is the cheapest
+way to prevent the most damaging Trial-1 proxy-success failures.
+
+\section{Phase 1: Authoring And Trajectory}
+
+Implement artifact-to-chapter integration and thesis snapshot packaging. Use
+the BGS fixture as a replay benchmark, but keep BGS economic claims out of the
+acceptance criteria.
+
+\section{Phase 2: Evidence And Domain Tools}
+
+Add equation witness packets, provenance graph, typed derivation service
+extensions, diagnostic `.mod' portfolio management, source-value tracing,
+solved-state manifests, and observation matrix generation.
+
+\section{Phase 3: Pilot}
+
+Run one narrow chapter-package pilot. Success means a chapter candidate with
+source witnesses, typed assumptions, derivation/proof packet, claim registry,
+diagnostic implementation status when applicable, and target-class review. It
+does not require a full monograph.
+
+\backmatter
+
+\chapter*{Supporting Artifacts}
+
+The design is supported by:
+
+\begin{itemize}
+\item \code{requirements\_traceability\_matrix.md};
+\item \code{component\_api\_matrix.md};
+\item \code{artifact\_governance\_matrix.md};
+\item \code{evaluation\_and\_rollout\_plan.md}.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{ai_postdoc_industrial_design_2026_05_20}
+
+\end{document}

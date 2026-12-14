@@ -1,0 +1,58 @@
+# D19 Close Record
+
+Date: 2026-06-18
+
+## Verdict
+
+```text
+CLOSED_PASS_WITH_LIMITS_D19_ALL_EIGHT_OCCBIN_INTERACTION_LADDER_L64_HOTSPOT
+D19_ALL_16_PARSER_PREFLIGHTS_EXIT_0
+D19_ALL_16_DYNARE_OCCBIN_RUNS_EXIT_0
+D19_L64_HOTSPOT_PERSISTS_ACROSS_L68_EQ8_CORNERS
+D19_L64B_LARGER_MU_SMALLER_N_BINDING_UNCHANGED
+D19_EQ8_STILL_NOT_DISCRIMINATED_BY_E_R_ONLY_DIAGNOSTIC
+D19_NEXT_BOUNDARY_DEBUG_REPORT_UPDATE_OR_EQ8_TARGETED_SHOCK_DISCRIMINATOR
+ALL_EIGHT_FINITE_CANDIDATES_RETAINED
+L64C_REMAINS_SOURCE_BOUNDARY_NOT_EXECUTABLE_CANDIDATE
+NO_POLICY_IRF_VALIDATION
+NO_QE_TRANSMISSION_VALIDATION
+NO_PYDSGE_VALIDATION
+NO_BRANCH_TRUTH
+NO_FINAL_BGS_MODEL
+NO_BGS_CORRECTNESS_CLAIM
+```
+
+## Close Summary
+
+D19 confirms that the L64 financial hotspot is not an artifact of the
+one-branch-away D17 setup. Across all L68/EQ8 corners, L64-B consistently has
+much larger `mu/abs(shock)`, smaller `n/abs(shock)`, and unchanged binding
+counts relative to the corresponding L64-A candidate.
+
+The next boundary is a decision between:
+
+```text
+BGS_D20_DEBUG_REPORT_UPDATE_WITH_D17_D19_BRANCH_SIGNATURES
+BGS_D20_EQ8_TARGETED_SHOCK_DISCRIMINATOR
+```
+
+D19 recommends the report update first if the goal is final-report progress,
+because we now have a coherent source-to-runtime L64 story. It recommends the
+EQ8 targeted shock discriminator first if the goal is continuing runtime
+debugging, because EQ8 remains silent under `e_r`-only shocks.
+
+## Non-Claims
+
+```text
+NO_SOURCE_MOD_EDIT
+NO_YAML_EDIT
+NO_CANDIDATE_FAMILY_PRUNING
+ALL_EIGHT_FINITE_CANDIDATES_RETAINED
+L64C_REMAINS_SOURCE_BOUNDARY_NOT_EXECUTABLE_CANDIDATE
+NO_POLICY_IRF_VALIDATION
+NO_QE_TRANSMISSION_VALIDATION
+NO_PYDSGE_VALIDATION
+NO_BRANCH_TRUTH
+NO_FINAL_BGS_MODEL
+NO_BGS_CORRECTNESS_CLAIM
+```

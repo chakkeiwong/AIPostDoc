@@ -1,0 +1,5 @@
+# Senior PI Readout D218
+
+D218 narrows but does not close the independent synthetic-data/known-truth committee blocker. The important positive change is that D213 now provides a clean Dynare selected-point replay: all twelve selected synthetic likelihood points return code 0, have Dynare info0=0, and keep the pydsge-Dynare likelihood residual below 1e-3. Together with D198/D210, this supports a limited-B16 accepted-amplitude code bridge. It still cannot certify committee validation because D215 says no final BGS candidate surface is selected, the evidence is selected-point rather than end-to-end final-surface regeneration, and posterior or accepted-equivalent known-truth validation remains absent.
+
+Plain-English status: pydsge and Dynare now agree cleanly on the limited-B16 selected synthetic likelihood points, so the old Dynare dirty-teardown concern should not be used against those selected-point checks. The blocker still does not close because the tested surface is not the selected final BGS candidate and no posterior or accepted-equivalent known-truth validation has passed.

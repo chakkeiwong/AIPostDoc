@@ -1,0 +1,300 @@
+Technical Verification Record                                                                    388
+
+calculation. An internally consistent program can still implement the wrong source branch; a source
+typo need not invalidate every nearby computation. The comparison is informative only when the
+candidate surface is explicit and the claim is attached to the object actually computed.
+    Let a candidate model be summarized by a parameter vector θ, a data matrix Y , a vector
+of observables Zt , a state transition system, a measurement equation, and a prior density. A
+likelihood-based implementation computes a posterior kernel of the form
+
+                                  K(θ; Y ) = ℓ(Y | θ, M) + log p(θ | M),                       (23.1)
+
+where M is the candidate model surface. A cross-implementation check is meaningful only if both
+implementations use the same M: the same equations, the same observed variables, the same data
+window, the same parameter transformation, the same shock and measurement conventions, and
+the same prior support. If those objects differ, a numerical discrepancy may be a useful clue, but it
+is not a contradiction.
+    This posterior kernel is the object needed for the first inherited check: can the leading local
+candidate be represented in pydsge and Dynare without changing the likelihood? The stored-path
+construction is a different object: it asks whether the public author output reproduces the paper’s
+headline counterfactual magnitudes. The following comparison therefore begins by making the word
+“same” precise.
+
+
+23.5      What A Software Comparison Actually Compares
+
+What must match when comparing likelihood, posterior, and counterfactual outputs
+across software?
+
+                 economic                                                    posterior
+                                      measurement             likelihood
+                 transition
+
+
+
+Visual. Agreement at one layer does not imply agreement at the next.
+
+    A reader who has not debugged DSGE software may think that “pydsge and Dynare agree”
+means the paper has been replicated. That is too strong. A software comparison is a conditional
+statement:
+                    if both programs are given the same candidate surface,
+then they should compute the same likelihood or posterior kernel up to known differences in
+constants, transformations, and numerical tolerances. The word “same” is doing most of the work.
+It includes:
+Technical Verification Record                                                                              389
+
+   Object that must match       What it means                       How mismatch can fool the
+                                                                    reader
+   Equations                    same transition, measurement,       two programs can run different
+                                constraint, and steady-state rows   models with similar variable
+                                                                    names
+   Observable map               same data columns,                  likelihood differences can be
+                                transformations, scaling, and       measurement differences, not
+                                sample window                       economic disagreements
+   Parameter map                same ordering, transformations,     a mode vector can be read into
+                                calibrations, and fixed values      the wrong structural parameters
+   Prior support and density    same admissible region and          posterior kernels can differ while
+                                log-prior contribution up to        likelihoods agree
+                                constants
+   Solution/filter convention   same lower-bound handling and       numerical disagreement can
+                                state-space update object           reflect a different solver or filter
+                                                                    surface
+
+Likelihood versus posterior. The likelihood asks how probable the observed data are under
+the model and parameters:
+                               ℓ(θ) = log p(Y | θ, M).
+The posterior kernel adds the prior:
+
+                                        K(θ) = ℓ(θ) + log p(θ).
+
+Two implementations can have the same likelihood but different posterior kernels if the prior
+constants, parameter transformations, or support checks are handled differently. Conversely, two
+posterior kernels can appear close at one parameter vector while the likelihood surfaces differ
+elsewhere. A same-surface bridge is therefore strongest when it documents which part is being
+compared: likelihood, prior contribution, posterior kernel, mode point, covariance, or simulated
+counterfactual path.
+
+Mode, covariance, and posterior samples. A mode is a high-posterior parameter point. A
+covariance matrix near the mode describes local curvature of the posterior surface. Posterior samples
+describe a distribution over parameters after seeing data. These are related but not identical:
+
+                     mode ̸= full posterior ̸= reported economic counterfactual.
+
+For BGS, this distinction matters because a repaired restricted candidate can have a coherent mode
+and covariance without yet proving that it reproduces the paper’s posterior distribution. A stored
+author-output replay can reproduce a headline counterfactual without proving that an independent
+reconstruction generated the same posterior from scratch. The scientific claim must be matched to
+the object actually checked.
+
+Counterfactuals require one more layer. A counterfactual path changes some shocks or policy
+tools and then simulates the model under that changed history. Even if the likelihood surface is
+matched, the counterfactual claim also needs a shock extraction or state history and a policy-change
+rule. In BGS language, the question is not only “can we evaluate the posterior kernel?” It is
+also “which historical states, shocks, QE paths, liquidity paths, and lower-bound spells generate
+the reported LSAP experiment?” That is why the monograph treats same-surface agreement and
+author-output replay as separate checks rather than merging them into one replication claim.
+Technical Verification Record                                                                            390
+
+23.6      Same-Surface Likelihood Bridge
+
+What exact objects enter both programs and where is the residual measured?
+
+                       same candidate and datacompare the same object Dynare likelihood
+                          pydsge likelihood                          likelihood/prior residual
+
+
+
+Visual. The local likelihood bridge is strong implementation evidence at one parameter point.
+
+    The same-surface bridge asks whether the restricted source-led interpretation of the BGS model
+is merely a one-stack numerical accident. The candidate surface fixes central-bank liquidity intensity
+near the defensible boundary and uses the source-favored branch choices described earlier in the
+monograph. It is not the full unique BGS model. It is not a proof of all published claims. It is
+a test of whether one carefully specified local surface has a consistent likelihood representation in
+pydsge and Dynare.
+    The experimental question is: if two independent software languages receive the same equations,
+data, observables, parameter vector, prior convention, and solution rule, do they assign nearly the
+same likelihood to the historical data at the declared point? A large unexplained residual would
+reopen the translation. A small residual makes a one-stack implementation accident less plausible,
+while leaving source selection and posterior exploration open.
+    Write the pydsge posterior kernel as
+
+                                            KP (θ) = ℓP (θ) + πP (θ)
+
+and the Dynare posterior kernel as
+
+                                           KD (θ) = ℓD (θ) + πD (θ).
+
+At a common raw-mode point, the accounting identity is
+
+                         KP (θ) − KD (θ) = {ℓP (θ) − ℓD (θ)} + {πP (θ) − πD (θ)}.                      (23.2)
+
+This decomposition is useful because likelihood disagreement and prior normalization disagreement
+have different meanings. A likelihood residual is evidence about the state-space model, the data
+window, the observables, and the solution/measurement conventions. A prior-normalization resid-
+ual is evidence about how the two stacks account for prior constants, supports, and parameter
+transformations.
+    The displayed identity is an accounting decomposition at one common parameter vector, not a
+proof that two independently written likelihood functions are identical for every θ. The present
+comparison therefore establishes agreement at the matched point only. Establishing agreement
+as functions would require repeating the comparison over a scientifically relevant region of the
+parameter space. A structural code check reaches the same conclusion because the available numerical
+calculation contains values at a point, not an abstract input θ; this is a useful implementation
+observation, but the mathematical limitation is already visible from the experiment itself.
+    For the matched restricted raw-mode surface, the numerical decomposition is:
+
+   1. The pydsge decomposition is
+
+         KP = −992.0206707582074,            ℓP = −952.7910998947327,             πP = −39.22957086347467.
+Technical Verification Record                                                                         391
+
+   2. The Dynare decomposition is
+               KD = −993.8438,        ℓD = −952.8445861069526,         πD = −40.9992138930474.
+
+   3. The residual accounting is
+                                       KP − KD = 1.8231292417925715,
+                                         ℓP − ℓD = 0.05348621221992289,
+                                        πP − πD = 1.7696430295727268.
+
+The important scientific result is not that every displayed number is identical. The important result
+is that almost all of the posterior-kernel difference is accounted for by the prior-normalization term.
+The likelihood residual, about 0.0535 log units, is small at the scale of the raw objective. That is
+strong evidence that the pydsge and Dynare representations are computing essentially the same
+state-space likelihood for this candidate surface.
+    This check narrows one class of alternative explanations. If the restricted surface later behaves
+differently from another candidate, it is less plausible that the difference is simply "pydsge did
+something mysterious" or "Dynare could not represent the same equations." But the bridge is still
+only a same-surface check. It does not repair the active liquidity coefficient. It does not restore a full
+54-parameter surface. It does not produce shock decompositions. It does not prove the published
+counterfactual. It says that one derived candidate can be carried across two computational systems
+without losing its likelihood identity.
+
+
+23.7      Author-Output Counterfactual Check
+
+What is replayed from the public package?
+
+                stored draws        states and shocks      replay formula         headline path
+
+
+Visual. The check validates the released construction, not independent estimation or exact regime
+selection.
+    The second check asks a different question. BGS reports a counterfactual in which large-scale
+asset purchases lowered annual inflation by about 0.9 percentage point, raised investment by nearly 8
+percent, and lowered consumption by about 1.2 percent. The relevant object is not the restricted local
+likelihood kernel in (23.1); it is the author’s stored posterior-output and counterfactual simulation
+path.
+    This experiment takes the public stored draws, states, shocks, masks, and counterfactual
+construction as given, and asks whether applying that released construction returns the paper’s
+three memorable numbers. The result tests arithmetic and public-object continuity. It does not ask
+whether an independent reconstruction would estimate the same draws or whether the imposed
+masks are an exact lower-bound equilibrium.
+    Let x0t denote the simulated path under the baseline author-output experiment and x4t denote the
+simulated path after the author’s sequential removal of the central-bank liquidity, government-bond
+purchase, and capital-claim purchase shocks. For a reported variable x, the headline counterfactual
+is an average window difference
+                                                          T
+                                                 1        1
+                                     ∆x =                   (x0 − x4t ),                            (23.3)
+                                                         X
+                                            T1 − T0 + 1 t=T t
+                                                              0
+Technical Verification Record                                                                       392
+
+with the inflation object annualized by multiplying the quarterly inflation difference by four. In the
+public author-output path, the window begins in 2004Q4 and runs through the end of the stored
+sample, locally 2019Q4.
+   Applying the public author counterfactual construction to all stored draws gives:
+   1. an annual inflation effect of −0.89652922667113, matching the reported value of about −0.9;
+
+   2. an investment effect of 7.944702638945252, matching the reported value of nearly 8;
+
+   3. a consumption effect of −1.1551950065782763, matching the reported value of about −1.2.
+This is a different kind of evidence from the same-surface likelihood bridge. It is strong evidence that
+the public author-output path reproduces the headline counterfactual magnitudes. It is therefore not
+scientifically defensible, on the current evidence, to say that these published headline numbers are
+simply unreproducible. The more careful conclusion is that the author-output path reproduces them,
+while the independent local reconstruction still has unresolved model-design and surface-matching
+boundaries.
+    There are two caveats. The first is numerical and narrow: a few no-policy-shock paths report
+nonlinear simulation flags in the author-output computation. The headline paths nevertheless
+reproduce the reported magnitudes, and the author’s own counterfactual construction does not treat
+those flags as a headline veto. This caveat should make the reader cautious about over-interpreting
+the simulation path, but it does not support a claim that the published counterfactual table is
+wrong.
+    The second caveat is more structural. Replaying the author-output arrays is not the same as
+validating the official cumulative policy masks as exact OBC counterfactuals. That distinction is
+the subject of the next section.
+
+
+23.8       Exact OBC Validation Of The Official Counterfactual Masks
+
+At which dates do the official masks fail binding or slack inequalities?
+
+                       official
+                    regime mask        notional-rate path    inequality margin   violated dates
+
+
+
+
+Visual. No accepted exact spell currently supports the official full path.
+
+    The lower-bound problem adds one more validation step beyond ordinary finite simulation. In a
+linear model without occasionally binding constraints, a counterfactual path can often be judged by
+whether the state recursion and measurement equations produce finite arrays. In an OBC model,
+that is not enough. The path must also be consistent with the lower-bound regime that the solver
+says is active.
+    Here the scientific outcome is a sign pattern, not visual similarity. For every date labelled
+binding, the path must imply a notional rate on the binding side of the threshold; for every date
+labelled slack, it must imply the opposite. A finite path that violates those signs is like a trajectory
+that crosses a physical boundary while the reported phase label says it did not. The numbers still
+exist, but they are not a solution of the claimed regime sequence.
+    Let i⋆t denote the notional policy rate and ī the lower bound. A constrained period must satisfy
+
+                                                it = ī,     i⋆t ≤ ī,
+Technical Verification Record                                                                      393
+
+while an unconstrained period must satisfy
+                                             it = i⋆t ,        i⋆t > ī.
+Efficient OBC methods search over regime pairs. In the notation used in the diagnostics, l is the
+number of current constrained periods and k is the number of future anticipated constrained periods.
+A structurally validated counterfactual needs an accepted pair whose inequalities hold along the
+counterfactual path. If no accepted pair is found, a fallback approximation can still produce numbers,
+but those numbers are not the solution of an accepted exact regime sequence.
+     This is precisely where the BGS counterfactual evidence now stands. We first inspected the
+official cumulative policy masks used by the public counterfactual replay. The pydsge OBC flag for
+those masks was code 1. That flag does not mean a catastrophic nonlinear failure: it is not the
+more severe flag 2. But it also does not mean exact OBC acceptance. It means that no exact (l, k)
+pair was accepted and that the calculation used a fallback approximation. Therefore the official
+cumulative-mask effect sizes should be described as author-output approximation outputs unless
+and until an exact regime pair is found.
+     The next calculation asked whether forcing nearby regime paths could remove this concern. The
+forced paths were finite, which is useful, but they were not numerically equivalent to the official-mask
+path. The maximum all-state difference across the forced-regime diagnostic was
+                                            645.7162202379069,
+and the largest plotted-variable difference was roughly 102.26, occurring for investment. This is not
+a harmless display-rounding difference. It says that the choice between the official approximation
+and the closest forced regime path materially changes the counterfactual object.
+   The search was then widened. The strongest tested horizon used
+                                                (l, k) = (6, 64).
+Even at that horizon, sixteen official masked rows were still flagged, no accepted BGS Dynare/OccBin
+counterfactual comparator was found, and the maximum source-versus-stronger plotted-variable
+difference remained
+                                          99.46808934573954.
+    The next question is whether this flag evidence is just an indexing or selector error in pydsge.
+The event-level calculations answer that question more directly. The official-mask runs generated
+145 lower-bound flag events. Those events can fail for different reasons, because the efficient OBC
+selector is checking a family of inequalities. The dominant reason in the current evidence is the
+binding inequality itself: 74 of the 145 events are binding-dominant events. In ordinary language, the
+candidate spell asks the model to be at the lower bound, but the notional-rate inequality evaluated
+at the event says that the candidate is not an accepted exact lower-bound spell.
+    For a candidate pair (l, k), write the five diagnostic margins as
+                       mj (l, k, qt ) = bj (l, k)qt + b0j (l, k) − ī,     j = 0, . . . , 4,
+where qt is the state-and-shock vector used by the OBC selector. The selector does not use all five
+margins in all cases. Its accepted-candidate logic is:
+                                   m0 (l, k, qt )   ≥     0,    only if l > 0,
+                                   m1 (l, k, qt )   ≥     0,    only if l > 1,
+                                   m4 (l, k, qt )   ≥     0,    always,
+                                   m2 (l, k, qt )   ≤     0,    always,
+                                   m3 (l, k, qt )   ≤     0,    only if k > 1.
+

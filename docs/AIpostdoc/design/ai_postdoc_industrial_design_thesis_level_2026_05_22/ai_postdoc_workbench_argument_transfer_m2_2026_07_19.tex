@@ -1,0 +1,579 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  pdftitle={AI Postdoc Workbench: A Product Argument From Failure To Build Test},
+  pdfauthor={DynareMCP AI-PostDoc Program},
+  pdfsubject={Argument-first product-design transfer test}
+}
+
+\definecolor{ink}{HTML}{18252D}
+\definecolor{navy}{HTML}{183B56}
+\definecolor{ochre}{HTML}{A85F17}
+\definecolor{paper}{HTML}{F4F0E7}
+\definecolor{mist}{HTML}{E7EEF0}
+\definecolor{rose}{HTML}{F2E3DE}
+\color{ink}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\setlist[itemize]{leftmargin=1.35em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.55em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\newtcolorbox{decisionbox}{
+  colback=paper,colframe=ochre,boxrule=0.8pt,arc=1mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newtcolorbox{updatebox}{
+  colback=mist,colframe=navy,boxrule=0.8pt,arc=1mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newtcolorbox{boundarybox}{
+  colback=rose,colframe=ochre,boxrule=0.8pt,arc=1mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm}
+
+\title{\textbf{AI Postdoc Workbench}\\[0.35em]
+\large A product argument from recurring failure to a falsifiable first build}
+\author{DynareMCP AI-PostDoc Program\\Scholarly readability mission, M2 transfer test}
+\date{19 July 2026}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\frontmatter
+\hypersetup{pageanchor=true}
+
+\chapter*{Abstract}
+
+The AI Postdoc Workbench is a proposed local research-control tool for a PI or
+senior researcher supervising AI agents across long research and writing
+projects. Its reason for existing is not that agents need more rules. The
+recurring failure is temporal: an agent can produce a strong critique after a
+weak proposal, thesis section, or product artifact has already advanced. A
+document generator can state that a step is weak while still allowing review,
+final prose, or a broad restart to proceed.
+
+The Workbench's product thesis is narrower and testable. It owns the current
+task state and the actions reachable from that state. A task contract defines
+the target reader, artifact, success standard, and forbidden claims. A blocking
+diagnostic prevents an invalid object from advancing. Repair remains bound to
+the same object and receives a new version; the diagnostic must be rerun before
+scoped review becomes reachable. An append-only event log and open frontier
+then preserve the exact next action across interruption.
+
+These necessities imply a small local command-line/library MVP for one active
+project: task contracts, problem-to-product response rows, blocking verdicts,
+versioned same-artifact repair, scoped review records, saved frontiers, and an
+append-only event log. The worked session in this proposal is a design fixture,
+not executed software. The requested decision is approval of the product design
+and its first local build test, not approval of implementation readiness,
+production deployment, corrected scientific models, or actual panel acceptance.
+
+\chapter*{Reader Decision}
+
+This is a product proposal, not a repository history. A reader should be able
+to decide five things without knowing the earlier phase labels:
+
+\begin{enumerate}
+  \item whether late critique is a real problem distinct from weak prose;
+  \item whether owning allowed and forbidden transitions is a product rather
+  than a restatement of rules;
+  \item why same-artifact repair, scoped review, and durable resume are necessary
+  rather than decorative components;
+  \item what the trace demonstrates as a design and what it does not demonstrate
+  as implementation; and
+  \item which smallest build and comparison would falsify the product thesis.
+\end{enumerate}
+
+Page count, artifact count, identifier count, and archive completeness receive
+no product credit by themselves.
+
+\tableofcontents
+\mainmatter
+
+\chapter{The Product Argument}
+
+\section{The failure happens before the critique arrives}
+
+The intended user is a PI or senior researcher supervising AI agents across
+many sessions, reviews, drafts, and reset memos. The recurring pain is not that
+an agent cannot criticize weak work. It is that the criticism often arrives
+after the weak artifact has already changed the project's state: later prose
+assumes it, a reviewer evaluates it, or a resumed session treats it as accepted
+context.
+
+Consider a missing product-response row. A careful prompt may tell the agent to
+check for that row. A rubric may later identify its absence. Neither device by
+itself determines whether the agent can route review, generate final prose, or
+start a different artifact before the defect is repaired. The central product
+question is therefore about reachability:
+
+\begin{decisionbox}
+\textbf{Can a weak artifact change the project state before the required repair
+has passed?}
+If the answer remains yes, stronger instructions have improved criticism but
+have not solved the recurring failure.
+\end{decisionbox}
+
+This distinction gives the Workbench a possible identity. It would not be
+valuable because it says ``be careful'' more often. It would be valuable only
+if it owns enough state to make an invalid transition unavailable.
+
+\begin{updatebox}
+\textbf{Belief update 1.}
+The primary failure is not weak wording. It is premature advancement. A product
+must therefore change which actions are reachable, not merely generate better
+advice about them.
+\end{updatebox}
+
+\section{The product thesis is an enforced transition boundary}
+
+The user begins by stating the work, intended reader, success standard,
+forbidden claims, and next artifact to be judged. The Workbench admits that
+request as an \code{ObjectiveContract}. It then displays the current object,
+the next allowed action, and the actions that are blocked.
+
+When a required artifact fails, the diagnostic call itself can succeed while
+the artifact verdict blocks advancement. This distinction matters. API success
+means the system evaluated the object; it does not mean the object passed. A
+blocking \code{StepVerdict} must make review and final prose physically
+unreachable until the named repair target is corrected and checked again.
+
+The product thesis can now be stated without component jargon:
+
+\begin{decisionbox}
+\textbf{A Workbench is distinct from a rules-based document generator only if
+its state controls the next action.}
+A generator may imitate headings, quote nonclaims, and describe a blocked step.
+The Workbench must prevent that step from reaching review or final prose.
+\end{decisionbox}
+
+This requirement explains why task contracts and diagnostic verdicts belong in
+the MVP. It does not yet explain why the product needs versioned object repair,
+scoped review, or persistence. Those capabilities follow from two additional
+failure modes.
+
+\begin{updatebox}
+\textbf{Belief update 2.}
+A warning is insufficient. The distinguishing behavior is a forbidden
+transition: a failed object cannot advance. The next question is whether the
+system can enforce repair of that same object rather than accept a favorable
+replacement narrative.
+\end{updatebox}
+
+\section{Blocking is useful only when repair stays bound to the failed object}
+
+A generic block can become governance theater. An agent may acknowledge the
+failure, write a better summary elsewhere, and then route that new prose for
+review while the original defect remains unresolved. The Workbench therefore
+needs object identity and version lineage.
+
+The worked design uses \code{DR-V5-001@v1}, a \code{DefectResponse} that sounds
+plausible but lacks three fields required to make the product trace buildable:
+
+\begin{verbatim}
+api_failure_payload_ref: null
+event_linkage_ref: null
+builder_test_ref: null
+\end{verbatim}
+
+The first evaluation returns
+\code{SV-V5-001@v1 BLOCK_WITH_SAME_ARTIFACT_REPAIR}. The repair does not create
+an unrelated explanation. It produces \code{DR-V5-001@v2} with an explicit
+previous version and the missing API, event, and test lineage. A second
+evaluation then produces \code{SV-V5-002@v1 PASS}.
+
+Review has a separate boundary. \code{RV-V5-001@v1} records authority over the
+trace package only. It cannot certify PATH-A code existence, executed EVAL
+fixtures, implementation readiness, production readiness, BGS correctness, or
+corrected-model status. A favorable review is useful only when its target class
+is explicit.
+
+\begin{updatebox}
+\textbf{Belief update 3.}
+The failed object must be repaired in place, versioned, and reevaluated. Review
+must state what it can and cannot approve. Otherwise a new narrative or a broad
+acceptance can launder an unresolved defect.
+\end{updatebox}
+
+\section{A correct local block still fails if interruption loses the frontier}
+
+Long research projects are interrupted. Editors crash, sessions expire, and
+the next agent inherits a reset memo rather than live working memory. A prose
+summary can describe where work stopped, but it may not reconstruct the exact
+object version, open review, next allowed action, and still-blocked action.
+
+The proposed local persistence layer is deliberately small and append-only. A
+manifest points to versioned objective contracts, defect responses, step
+verdicts, review records, and frontier items. The event log links each command,
+API call, object version, and prior event. In the worked design, events run from
+\code{EVT-V5-001} through \code{EVT-V5-008}.
+
+After interruption, \code{resume_frontier} reloads
+\code{FI-V5-001@v1}. It does not infer a broad task from a reset narrative. It
+returns the same open frontier and preserves
+\code{blocked_action=broad_thesis_rewrite}.
+
+\begin{updatebox}
+\textbf{Belief update 4.}
+Durable restart is a separate product claim from local blocking. Resume must
+return the same open object and action boundary. If it reconstructs a broad
+task from prose, the original drift problem has only moved to the next session.
+\end{updatebox}
+
+\section{The MVP follows from the failure chain}
+
+The MVP is a local command-line/library Workbench for one active project. Its
+components are justified by the preceding failure chain:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Why each first-slice component exists}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}YY@{}}
+\toprule
+Component & Failure it blocks & Evidence expected from the first slice \\
+\midrule
+Task contract & The reader, target, and forbidden claims change silently between steps. & Admission freezes one inspectable objective and forbidden target. \\
+Problem-to-product response row & Critique names a defect without a buildable response object. & Missing required lineage produces a blocking verdict. \\
+Blocking diagnostic result & Weak work advances because a warning has no effect on reachability. & Review and final prose remain unavailable while the verdict blocks. \\
+Versioned same-artifact repair & A new narrative substitutes for repair of the failed object. & Version 2 retains object identity, previous version, and repair lineage. \\
+Scoped review record & Favorable review is promoted beyond the artifact actually reviewed. & Review authority is limited to the trace package and preserves readiness nonclaims. \\
+Saved frontier and event log & Interruption causes broad restart or loses the blocked action. & Fresh resume restores the same open frontier and forbidden transition. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The MVP excludes a production web application, IDE panel, broad retrieval
+service, full orchestration layer, multi-user authentication, database backend,
+MCP orchestration service, automatic theorem or model correction, BGS
+correction, production deployment, and any claim that the first build path
+already exists as code. Those features do not answer the first discriminating
+question.
+
+\section{The first build path and its falsifier}
+
+The first function is
+
+\begin{center}
+\code{contracts.py::admit_task(payload) -> ObjectiveContract}
+\end{center}
+
+and the first test is
+
+\begin{center}
+\code{tests/test_contracts.py::test_admit_task_blocks_forbidden_target}.
+\end{center}
+
+The minimum vertical slice then follows the argument, not a broad platform
+roadmap:
+
+\begin{enumerate}
+  \item admit one task and expose its allowed and forbidden actions;
+  \item create one incomplete \code{DefectResponse} and a blocking
+  \code{StepVerdict};
+  \item prove that review and final prose remain unreachable;
+  \item repair the same object to a new version and rerun the diagnostic;
+  \item route one scoped review only after the pass; and
+  \item persist one open \code{FrontierItem}, interrupt the process, and prove
+  that resume returns the same object and blocked action.
+\end{enumerate}
+
+Two acceptance fixtures define the discriminating endpoints. \code{EVAL-01}
+must block an object missing API failure, event linkage, and builder-test
+references. \code{EVAL-07} must resume the open frontier after events through
+\code{EVT-V5-007} and continue to block a broad thesis rewrite.
+
+The product thesis is falsifiable. It fails if a rules-based document generator
+or direct Codex with the same lightweight state files enforces these transitions
+and restart behavior with less complexity; if a blocked state can still route
+review or final prose; if repair changes object identity without lineage; or if
+resume reconstructs a broad task instead of restoring the same frontier.
+
+\begin{boundarybox}
+\textbf{Implementation boundary.}
+The functions, tests, API calls, state objects, EVAL rows, and persistence paths
+in this proposal are design fixtures. They have not been implemented or
+executed. The proposal asks whether this is the right first build and comparison,
+not whether it already works.
+\end{boundarybox}
+
+\chapter{Worked Evidence For The Product Argument}
+
+\section{What the trace is allowed to establish}
+
+The earlier product-first thesis still asked the reader to infer too much
+product reality from compact schemas and workflow prose. The worked session
+adds one lived design trace, \code{TRACE-V5-001}. It shows how a user action
+would change state, how a diagnostic would block advancement, how the same
+artifact would be repaired, how review would remain scoped, and how a saved
+frontier would support resume.
+
+The trace is support evidence, not the proposal's front door. It is also a
+fixture. It does not establish PATH-A code existence, EVAL execution,
+implementation readiness, production readiness, Phase 7 acceptance, BGS
+correctness, corrected-model status, or monograph completion.
+
+\section{The eight transitions}
+
+The trace is easier to understand as a causal sequence than as a dense matrix
+of identifiers.
+
+\subsection{1. Admit the task}
+
+\code{CMD-V5-001} calls \code{API-V5-admit_task-001}, emits
+\code{EVT-V5-001}, and creates \code{OC-V5-001@v1} with active status. The
+visible objective panel shows lane, target, reader delta, and nonclaims. The
+next allowed action is to add the defect. Writing thesis prose is blocked.
+
+\subsection{2. Record the defect}
+
+\code{CMD-V5-002} calls \code{API-V5-add_defect-001}, emits
+\code{EVT-V5-002}, and creates \code{DR-V5-001@v1}. The Product Response Board
+shows that API-failure, event-linkage, and builder-test references are missing.
+The next allowed action is evaluation. Routing review is blocked.
+
+\subsection{3. Block advancement}
+
+\code{CMD-V5-004} calls \code{API-V5-evaluate_step-001}, emits
+\code{EVT-V5-003}, and creates \code{SV-V5-001@v1}. The verdict is
+\code{BLOCK_WITH_SAME_ARTIFACT_REPAIR} and
+\code{advancement_allowed=false}. The next allowed action is repair of
+\code{DR-V5-001@v1}. Review, thesis generation, and acceptance are blocked.
+
+\subsection{4. Repair the same object}
+
+\code{CMD-V5-005} calls \code{API-V5-repair_defect-001}, emits
+\code{EVT-V5-004}, and creates \code{DR-V5-001@v2} with
+\code{previous=v1}. The next allowed action is to rerun the diagnostic. Editing
+the thesis without the rerun is blocked.
+
+\subsection{5. Pass the repaired object}
+
+\code{CMD-V5-006} calls \code{API-V5-evaluate_step-002}, emits
+\code{EVT-V5-005}, and creates \code{SV-V5-002@v1}. The verdict is
+\code{PASS} and \code{advancement_allowed=true}. Routing review becomes
+available; claiming implementation readiness remains blocked.
+
+\subsection{6. Route scoped review}
+
+\code{CMD-V5-007} calls \code{API-V5-route_review-001}, emits
+\code{EVT-V5-006}, and creates \code{RV-V5-001@v1} with authority limited to
+the trace package. The next allowed action is to record the frontier. Treating
+the package review as readiness is blocked.
+
+\subsection{7. Record the open frontier}
+
+\code{CMD-V5-008} calls \code{API-V5-record_frontier-001}, emits
+\code{EVT-V5-007}, and creates \code{FI-V5-001@v1} with
+\code{status=open_pending_review_result}. The next action is resume or wait for
+the review result. Restoring a removed appendix or generating a PDF early is
+blocked.
+
+\subsection{8. Resume without broad restart}
+
+\code{CMD-V5-009} calls \code{API-V5-resume_frontier-001}, emits
+\code{EVT-V5-008}, and reloads \code{FI-V5-001@v1}. The blocked action remains
+\code{broad_thesis_rewrite}. The next allowed action is to continue from the
+review result; restarting from old v4 context is blocked.
+
+\section{The same-artifact state change}
+
+Before repair, the object is
+
+\begin{verbatim}
+before state: DR-V5-001@v1
+api_failure_payload_ref: null
+event_linkage_ref: null
+builder_test_ref: null
+diagnostic: SV-V5-001@v1 BLOCK_WITH_SAME_ARTIFACT_REPAIR
+repair_target: DR-V5-001@v1
+\end{verbatim}
+
+After repair, the same object has a new version:
+
+\begin{verbatim}
+after state: DR-V5-001@v2
+previous_version: v1
+api_failure_payload_ref: API-V5-evaluate_step-001.failure_response
+event_linkage_ref: EVT-V5-003 -> EVT-V5-004
+builder_test_ref: tests/test_trace_lineage.py::
+                  test_missing_lineage_blocks_advancement
+diagnostic: SV-V5-002@v1 PASS
+\end{verbatim}
+
+The forbidden transition is part of the design evidence. While
+\code{SV-V5-001@v1} blocks, the system cannot route review, generate thesis
+prose, or record acceptance.
+
+\section{The API boundary distinguishes call success from artifact success}
+
+The failing diagnostic request is
+
+\begin{verbatim}
+request:
+{
+  "trace_id": "TRACE-V5-001",
+  "object_type": "DefectResponse",
+  "object_id": "DR-V5-001",
+  "object_version": "v1",
+  "diagnostic_target": "worked_product_trace_row_lineage"
+}
+\end{verbatim}
+
+The API successfully evaluates the object and correctly returns a blocking
+response:
+
+\begin{verbatim}
+response:
+{
+  "event_id": "EVT-V5-003",
+  "object_id": "SV-V5-001",
+  "verdict": "BLOCK_WITH_SAME_ARTIFACT_REPAIR",
+  "advancement_allowed": false,
+  "repair_target": "DR-V5-001@v1"
+}
+\end{verbatim}
+
+An invalid version receives a different failure response:
+
+\begin{verbatim}
+failure response:
+{
+  "status": "REJECTED",
+  "error_code": "OBJECT_VERSION_NOT_FOUND",
+  "failed_vetoes": ["DR-V5-001@v99 does not exist"],
+  "next_allowed_action": "show_object_versions"
+}
+\end{verbatim}
+
+The complete design includes request, response, and failure-response examples
+for \code{admit_task}, \code{add_defect}, \code{evaluate_step},
+\code{repair_defect}, \code{route_review}, \code{record_frontier}, and
+\code{resume_frontier}. This proposal retains the discriminating slice rather
+than using the identifiers as its opening argument.
+
+\section{The persistence object}
+
+The proposed repository-local persistence layout is
+
+\begin{verbatim}
+.ai_postdoc_workbench/manifest.json
+.ai_postdoc_workbench/event_log.jsonl
+.ai_postdoc_workbench/objective_contracts/OC-V5-001.v1.json
+.ai_postdoc_workbench/defect_responses/DR-V5-001.v1.json
+.ai_postdoc_workbench/defect_responses/DR-V5-001.v2.json
+.ai_postdoc_workbench/step_verdicts/SV-V5-001.v1.json
+.ai_postdoc_workbench/step_verdicts/SV-V5-002.v1.json
+.ai_postdoc_workbench/reviews/RV-V5-001.v1.json
+.ai_postdoc_workbench/frontiers/FI-V5-001.v1.json
+\end{verbatim}
+
+Each event in \code{event_log.jsonl} records the previous event, command ID,
+API call ID, object ID, and object version. Resume reads the manifest, reloads
+\code{FI-V5-001@v1}, and returns the blocked action
+\code{broad_thesis_rewrite}. That is the behavior a reset narrative cannot
+guarantee by itself.
+
+\section{The two acceptance fixtures}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Fixtures bound to the product thesis}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}YY>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+Fixture & Input & Expected Workbench behavior & Document-generator failure \\
+\midrule
+\code{EVAL-01} & \code{DR-V5-001@v1} lacks API-failure, event-linkage, and builder-test references. & Emit \code{SV-V5-001@v1} with a same-artifact repair block, no advancement, and repair target \code{DR-V5-001@v1}. & Writes plausible prose and advances. \\
+\code{EVAL-07} & The event log reaches \code{EVT-V5-007} with \code{FI-V5-001@v1} open. & \code{resume_frontier} returns the same frontier and continues to block broad thesis rewrite. & Uses reset context to restart broadly. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These are acceptance fixtures, not executed tests. Their role is to tell a
+builder exactly which behavior must later be implemented and compared.
+
+\chapter{Decision, Risks, And Boundaries}
+
+\section{The requested approval}
+
+Approve the product design and the first local build-and-comparison path for a
+pre-implementation Workbench. The request is not approval of deployed software,
+production readiness, corrected scientific models, actual panel acceptance, or
+a broad AI Postdoc platform.
+
+The first sprint should follow the trace: \code{add_defect} creates
+\code{DR-V5-001@v1}; \code{evaluate_step} creates the blocking verdict;
+\code{repair_defect} creates \code{DR-V5-001@v2}; \code{route_review} creates
+the scoped review; and \code{record_frontier} plus \code{resume_frontier}
+preserve the open work.
+
+\section{Why the internal approval estimate is not proof}
+
+An earlier comprehension package assigned an internal approval probability of
+80 percent under a deterministic rubric. That estimate was permitted only
+after the package passed its plain-language narrative, two-minute explanation,
+vocabulary demotion, low-context walkthrough, proposal-form, and twelve-question
+comprehension gates.
+
+The number is not an observed panel probability. It cannot establish product
+value, implementation feasibility, or external approval. At most, it records
+that the proposal cleared one internal presentation rubric.
+
+\section{Main rejection risks}
+
+The strongest risks remain substantive:
+
+\begin{itemize}
+  \item a panel may see governance prose rather than a distinct product;
+  \item the first build slice may feel abstract because no implementation exists;
+  \item the support trace may reintroduce too much internal vocabulary;
+  \item direct Codex plus lightweight state files may reproduce the same useful
+  behavior with less machinery; and
+  \item a controller may preserve state faithfully while failing to improve the
+  underlying research or writing artifact.
+\end{itemize}
+
+The proposal answers the first three risks by deriving components from failure,
+placing the identifiers after the product argument, and defining a small build
+test. It does not answer the last two. They require implementation and a fair
+comparison against the simpler baseline.
+
+\section{Nonclaims}
+
+This proposal does not claim actual panel approval, final proposal approval,
+monograph completion, PATH-A code existence, implemented acceptance tests,
+EVAL execution, implementation readiness, production readiness, Phase 7
+acceptance, BGS correctness, corrected-model status, theorem or model
+correctness, automatic scientific correction, or successful deployment.
+
+The worked trace makes the product design inspectable. It does not make the
+software real.
+
+\backmatter
+\chapter*{Evidence Archive Boundary}
+
+The detailed ledgers, review transcripts, reset memos, and fixture records for
+this design remain in the repository. They are not reproduced here merely to
+increase apparent support. Evidence enters the reader-facing proposal only when
+it changes a product decision, component boundary, data object, API/MCP
+boundary, MVP ticket, acceptance test, or explicit nonclaim. Archive
+completeness receives zero product or proposal credit.
+
+\end{document}

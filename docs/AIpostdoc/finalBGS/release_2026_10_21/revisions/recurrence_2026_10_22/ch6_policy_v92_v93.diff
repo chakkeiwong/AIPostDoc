@@ -1,0 +1,319 @@
+--- v92/source/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v93/source/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -3266,10 +3266,27 @@
+ constraint still limits asset demand.
+ 
+ \paragraph{GK2013 eq. (19): central-bank balance sheet.}
++The superscript $g$ identifies public holdings: $S^g_t$ and $B^g_t$ are
++quantities of private securities and long government bonds; $D^g_t$ is the
++real value of the short safe debt issued to pay for them. Thus the two asset
++values on the left have the same units as the liability on the right:
+ \begin{equation}
+ Q_tS^g_t+q_tB^g_t=D^g_t .
+ \label{eq:s08-gk-eq19-cb-balance-sheet}
+ \end{equation}
++Initially households hold this public debt directly. It earns the same safe
++real gross return $R_{t+1}$ as bank deposits, so both belong in the household's
++safe saving $D^h_t$. The earlier safe Euler equation therefore prices both
++claims. The Treasury receives central-bank profits and covers losses;
++credible public repayment permits this funding without the private bank's
++diversion constraint (GK2013, section~2.3, p.~20).
++
++This funding advantage is distinct from efficiency in managing the acquired
++assets. GK allows real intermediation costs, with coefficients $\tau_s$ for
++private securities and $\tau_b$ for government bonds. These costs enter the
++resource constraint later in the chapter. Releasing private capacity may
++reduce financing distortions, but a welfare gain must also cover those real
++costs. The capacity calculation below alone cannot establish that gain.
+ 
+ \paragraph{GK2013 eq. (20): asset-market identities before household holdings.}
+ \begin{equation}
+@@ -3278,6 +3295,22 @@
+ B_t=B^p_t+B^g_t .
+ \label{eq:s08-gk-eq20-market-clearing-simple}
+ \end{equation}
++Before direct household holdings of long assets are introduced, safe-claim
++market clearing completes this account. Recall that $D^p_t$ denotes aggregate
++private-bank deposits. Then
++\[
++\begin{aligned}
++D^h_t&=D^p_t+D^g_t,\\
++D^p_t&=Q_tS^p_t+q_tB^p_t-N_t,\\
++D^h_t&=Q_t(S^p_t+S^g_t)+q_t(B^p_t+B^g_t)-N_t
++      =Q_tS_t+q_tB_t-N_t.
++\end{aligned}
++\]
++This retrieves the earlier bank funding identity and adds the public holder.
++At fixed prices, total supplies and net worth, a purchase financed by public
++safe debt can replace private deposits one for one. Households exchange one
++safe issuer for another while the central bank takes over the long asset.
++No new bank equity is created by that accounting exchange.
+ 
+ \paragraph{Annotation.}
+ Substitute $S^p_t=S_t-S^g_t$ and $B^p_t=B_t-B^g_t$ into
+@@ -3343,7 +3376,8 @@
+ \end{equation}
+ 
+ \paragraph{Annotation.}
+-Equation~\eqref{eq:s08-gk-eq22-relative-spreads} combines the two conditions
++For positive bank holdings of both assets,
++equation~\eqref{eq:s08-gk-eq22-relative-spreads} combines the two conditions
+ in equations~\eqref{eq:s08-gk-eq12-eq13-spreads}. It gives the visible
+ asset-composition restriction on discounted one-period excess returns.
+ It does not rank yield responses of assets with different cash-flow timing,
+@@ -3399,7 +3433,7 @@
+ private-security capacity constraint through the GK adjusted-asset channel.
+ 
+ \paragraph{Spread relation as an asset-composition diagnostic.}
+-Combining the two spread FOCs gives
++Combining the two spread FOCs for positive holdings gives
+ \[
+ \nu^b_t=\Delta\nu^k_t.
+ \]
+@@ -3411,10 +3445,12 @@
+ This relation is not a statement that bond and private-security yields move
+ in unrelated markets. It is the opposite: when both assets are held by the
+ same constrained intermediary, their excess returns are tied together by the
+-relative divertibility parameter. The lower bond spread comes from weaker
+-limits to arbitrage in the bond market. A reconstruction that lets the bond
+-spread move independently from the private-security spread has left the GK
+-two-asset bank mechanism unless it introduces a new friction and says so.
++relative divertibility parameter. With a positive bank shadow value and
++$\Delta<1$, the lower discounted bond excess value comes from its smaller
++capacity cost. At a zero-holding corner the earlier inequalities replace
++one of these equalities, so the proportionality need not hold. Within the
++positive-holdings region, a reconstruction that permits independent discounted
++excess values must explain which assumption or friction it changes.
+ 
+ \paragraph{QE potency requires the constraint to bind.}
+ The purchase inequality alone does not make asset purchases powerful. It only
+@@ -3422,11 +3458,12 @@
+ \[
+ Q_tS^p_t+\Delta q_tB^p_t<\phi_tN_t,
+ \]
+-the multiplier on the constraint is zero. Then equations
+-\eqref{eq:s08-gk-eq12-eq13-spreads} imply zero discounted excess returns, and
+-central-bank purchases merely change who intermediates the assets. The
+-private sector can absorb the remaining positions without requiring a price
+-change. If the constraint binds, by contrast,
++the multiplier on the constraint is zero. For positive holdings, equations
++\eqref{eq:s08-gk-eq12-eq13-spreads} then imply zero discounted excess values.
++The capacity channel places no local premium on freeing another unit of
++balance sheet. In GK's frictionless-arbitrage comparison, central-bank
++purchases can therefore displace private intermediation without requiring
++an asset-price change. The real intermediation costs still matter for welfare. If the constraint binds, by contrast,
+ \[
+ Q_tS^p_t+\Delta q_tB^p_t=\phi_tN_t,
+ \]
+@@ -3447,6 +3484,34 @@
+ yield. For example, a bond purchase has no direct capacity effect when
+ $\Delta=0$. Equilibrium prices, net worth and portfolio substitution determine
+ the size of the response.
++
++\paragraph{Why reserves can finance the same purchase.}
++The illustration retired deposits because households bought public debt
++directly. GK also considers banks holding that same short public debt as
++interest-bearing reserves (section~2.3, pp.~22--23). Write $\mathcal R_t$
++for the real value of those reserve assets. In this alternative arrangement,
++$\mathcal R_t=D^g_t$, and households hold bank deposits, $D^h_t=D^p_t$.
++The banking-sector funding identity becomes
++\[
++Q_tS^p_t+q_tB^p_t+\mathcal R_t=N_t+D^p_t.
++\]
++If reserves and deposits earn the same safe return, substituting this identity
++into next period's net earnings cancels their matched funding:
++\[
++\begin{aligned}
++&R^k_{t+1}Q_tS^p_t+R^b_{t+1}q_tB^p_t
++  +R_{t+1}\mathcal R_t-R_{t+1}D^p_t\\
++&\quad=(R^k_{t+1}-R_{t+1})Q_tS^p_t
++ +(R^b_{t+1}-R_{t+1})q_tB^p_t+R_{t+1}N_t.
++\end{aligned}
++\]
++This is the same excess-payoff decomposition used in bank aggregation.
++Under GK's additional assumption that reserves carry no diversion burden or
++added intermediation cost, they also add nothing to adjusted bank capacity.
++A bank can then replace a sold long asset with reserves instead of shrinking
++its deposits, while the constraint on its remaining long assets is the same.
++The equivalence relies on those safe-return and agency assumptions; an
++interest differential or a reserve-specific constraint would change it.
+ 
+ \section{GK2013 Section 2.4: Direct Household Securities Holdings}
+ % BGS-VISUAL-P110 (D119)
+@@ -3460,8 +3525,8 @@
+ respond strongly to a small spread change, this substitution can leave bank
+ scarcity and the required return almost unchanged.
+ GK2013 therefore assigns a marginal cost to moving direct household holdings
+-away from their normal level. Its curvature $\kappa$ measures how difficult
+-that substitution is.
++above their costless capacity level. Its curvature $\kappa>0$ measures how
++steeply the marginal holding cost rises in that region.
+ 
+ The limiting cases isolate the trade-off. When the cost is almost flat,
+ household arbitrage is elastic and QE has little power through bank scarcity.
+@@ -3470,8 +3535,22 @@
+ measure this substitution response.
+ 
+ GK2013 next relaxes the assumption that only banks hold long securities.
+-Households can hold private securities and long bonds directly, but they face
+-convex transaction costs around capacity levels $S^h$ and $B^h$.
++Households can hold private securities and long bonds directly. The constants
++$S^h$ and $B^h$, without a time subscript, are their costless capacities;
++$S^h_t$ and $B^h_t$ are the quantities actually held at date $t$. Above the
++capacities, holding additional securities incurs a convex cost. For private
++claims, GK states the cost as a fraction of the portfolio's market value.
++Multiplying that fraction by the value, for positive $S^h_t\geq S^h$, gives
++\[
++\underbrace{\frac{\kappa(S^h_t-S^h)^2}{2S^h_t}}_{\text{cost fraction}}
++\underbrace{Q_tS^h_t}_{\text{portfolio value}}
++=\frac{Q_t\kappa}{2}(S^h_t-S^h)^2.
++\]
++The factor $S^h_t$ cancels; the cost in goods is quadratic, not cubic, in the
++holding deviation. Adding the purchase cost $Q_tS^h_t$ gives the private-claim
++term in the budget below. The bond calculation replaces $Q_t,S^h_t,S^h$ with
++$q_t,B^h_t,B^h$. These are costs of carrying direct positions; the household's
++safe deposits continue to have no such holding cost.
+ 
+ \paragraph{Source budget extension before GK2013 eq. (23).}
+ \begin{equation}
+@@ -3493,9 +3572,10 @@
+ $R^k,R^b$ are gross returns on their market values; it also omits $X$.
+ Those terms are restored here. The source applies the quadratic cost on
+ $S^h_t\geq S^h$ and $B^h_t\geq B^h$; the following interior equalities
+-apply in that cost region. The quadratic terms charge households for moving private-security and bond
+-holdings away from the costless capacity levels. Direct household arbitrage is
+-therefore no longer frictionless once either position departs from its capacity.
++apply in the interior of that cost region. The quadratic terms charge for
++holdings above the costless capacities. The displayed equality is not a
++prescription to charge the same cost below those capacities or to extrapolate
++the demand formula to a different portfolio region.
+ 
+ \paragraph{GK2013 eq. (23): household demands for securities.}
+ \begin{equation}
+@@ -3516,14 +3596,24 @@
+ to fixed capacity levels.
+ 
+ \paragraph{Source-compressed fill-in: household security-demand FOCs.}
+-GK2013 again skips the elementary FOC. For private securities, the household
+-pays the current marginal cost
+-$Q_t[1+\kappa(S^h_t-S^h)]$ for an additional unit of holdings and receives the
+-date-$(t+1)$ payoff $Q_tR^k_{t+1}$. Its discounted value is
+-$Q_tE_t[\Lambda_{t,t+1}R^k_{t+1}]$, since $Q_t$ is known at $t$. The safe
+-deposit alternative costs $Q_t$ in current goods and earns the safe return, so
+-subtracting the safe Euler leaves the excess-return term. In first-year
+-notation, divide the private-security FOC by the current price $Q_t$:
++Retrieve the saving perturbation from Chapter~1 and the direct-holding
++calculation from Chapter~4, now using this household's internal-habit marginal
++utility $u_{C,t}$. At fixed current price, differentiating purchase plus holding
++cost gives
++\[
++\frac{\partial}{\partial S^h_t}
++\left[Q_tS^h_t+\frac{Q_t\kappa}{2}(S^h_t-S^h)^2\right]
++=Q_t\bigl[1+\kappa(S^h_t-S^h)\bigr].
++\]
++An extra security sacrifices that many goods today and pays
++$Q_tR^k_{t+1}$ goods tomorrow. At an interior optimum, the utility loss and
++expected discounted utility gain balance:
++\[
++u_{C,t}Q_t\bigl[1+\kappa(S^h_t-S^h)\bigr]
++=\beta E_t\!\left[u_{C,t+1}Q_tR^k_{t+1}\right].
++\]
++Current $Q_t$ is known, and $u_{C,t}Q_t>0$. Divide by that product and use
++$\Lambda_{t,t+1}=\beta u_{C,t+1}/u_{C,t}$ to obtain
+ \[
+ 1+\kappa(S^h_t-S^h)
+ =E_t\Lambda_{t,t+1}R^k_{t+1}.
+@@ -3542,6 +3632,23 @@
+ Thus $\kappa$ is cost curvature and $1/\kappa$ is the holdings slope
+ with respect to the discounted excess return. An elasticity would additionally
+ scale that slope by the return and holdings levels.
++
++The household uses $\Lambda$, whereas the bank uses
++$\widetilde\Lambda=\Lambda\Omega$. The distinction retrieves the bank's
++continuation argument: a payoff can finance future bank operations as well as
++ultimately fund household consumption. To compare the two valuations, write
++$e^h_{k,t}\equiv E_t[\Lambda_{t,t+1}(R^k_{t+1}-R_{t+1})]$ for the
++household's discounted excess value. Then
++\[
++\nu^k_t=e^h_{k,t}
+++E_t\!\left[\Lambda_{t,t+1}(\Omega_{t+1}-1)
++                    (R^k_{t+1}-R_{t+1})\right].
++\]
++The extra term depends on how the payoff and the value of continuing a bank
++vary together across future states. Without further restrictions it has no
++fixed sign. In particular, the bank relation $\nu^b_t=\Delta\nu^k_t$ cannot
++be substituted directly into household demand as if both used the same
++valuation. The bond demand is priced with the household discount factor too.
+ 
+ \paragraph{Tiny $\kappa$ comparison.}
+ Suppose the discounted excess return on private securities is $0.02$. If
+@@ -3623,10 +3730,45 @@
+ because they are another non-bank holder that can absorb assets when spreads
+ are attractive.
+ 
++\paragraph{How a household sale offsets a public purchase.}
++Keep total security supply fixed and compare two allocations at date $t$.
++Write $\mathrm d$ for a small change between them, not for another time
++period. Market clearing implies
++\[
++\mathrm dS^p_t=-\mathrm dS^g_t-\mathrm dS^h_t
++             =-\mathrm dS^g_t-\frac{\mathrm de^h_{k,t}}{\kappa},
++\]
++where the second equality uses fixed capacity and cost curvature within the
++household's interior cost region. A public purchase has
++$\mathrm dS^g_t>0$. If it lowers the household's discounted excess value,
++$\mathrm de^h_{k,t}<0$, household holdings fall. The second term is then
++positive and offsets part of the decline in bank holdings. This accounting
++identity explains the direction of the offset; equilibrium determines the
++change in the discounted excess value.
++
++Recall the completed allocation in Chapters~1 and~3: supply was $120$ units,
++banks held $80$, and households held $40$. After a public purchase of $20$,
++banks still held $80$ while households held $20$:
++\[
++120=80+40+0=80+20+20.
++\]
++That simple market illustrated a spread adjustment that induced household
++sales. It differs from the fixed-price $80$-private/$60$-bond illustration
++above, where banks sell immediately and retire deposits. One comparison fixes
++prices to expose capacity relief; the other lets prices and household demand
++complete the allocation. Neither permits total holdings to exceed supply, and
++the first does not dictate who ultimately supplies the public purchase.
++
+ \paragraph{Source-compressed fill-in: household-arbitrage limiting cases.}
+ Equation~\eqref{eq:s08-gk-eq23-household-demands} makes the limiting cases
+-transparent. If transaction costs become very large, household holdings remain
+-near their capacity levels:
++explicit. For a bounded household discounted excess value,
++$|e^h_{k,t}|\leq M$ with a finite constant $M$ independent of $\kappa$,
++the demand condition gives
++\[
++|S^h_t-S^h|=\frac{|e^h_{k,t}|}{\kappa}\leq\frac{M}{\kappa}.
++\]
++Thus, when cost curvature becomes very large, household holdings approach
++capacity. Applying the same bound to bonds gives
+ \[
+ \kappa\to\infty
+ \quad\Longrightarrow\quad
+@@ -3634,11 +3776,16 @@
+ \qquad
+ B^h_t\to B^h .
+ \]
+-Then the active arbitrageurs are mainly the banks, so a binding bank
+-constraint makes asset purchases more potent. If transaction costs become
+-small, even tiny excess returns induce large household portfolio shifts.
+-Along an equilibrium sequence with bounded feasible holdings, the same
+-equation then implies:
++Households then provide little additional arbitrage; the price response
++depends mainly on the banks and the shadow value of their constraint. For
++the opposite limit, a fixed positive excess value would imply unbounded
++household demand as $\kappa$ falls. That cannot describe equilibrium with
++bounded feasible holdings. If $|S^h_t-S^h|\leq M_S$ along the equilibrium
++sequence, for a bound $M_S$ independent of $\kappa$, then
++\[
++|e^h_{k,t}|=\kappa|S^h_t-S^h|\leq\kappa M_S\longrightarrow0.
++\]
++The corresponding bond argument yields
+ \[
+ \kappa\to 0
+ \quad\Longrightarrow\quad

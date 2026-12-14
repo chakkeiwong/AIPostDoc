@@ -1,0 +1,5 @@
+# D297 Node 001: Active-Lambda Recovery/Profile Localizer
+
+Verdict: `D297_ACTIVE_LAMBDA_RECOVERY_PROFILE_GEOMETRY_OPEN`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d297_active_lambda_synthetic_recovery_profile_localizer_2026_07_02/run/d297_active_lambda_recovery_profile_result.json`.

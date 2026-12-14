@@ -1,0 +1,8 @@
+# D209 Node 001: Accepted-Amplitude Known-Truth Protocol
+
+Hypothesis: the D207 recovery-criterion row can be made protocol-ready
+without running posterior/MCMC.
+
+Verdict: `D209_PROTOCOL_READY_FOR_BOUNDED_RUNTIME_PREFLIGHT_NOT_VALIDATION_CLOSURE`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d209_accepted_amplitude_known_truth_protocol_2026_06_29/accepted_amplitude_known_truth_protocol.md`, `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d209_accepted_amplitude_known_truth_protocol_2026_06_29/run/d209_protocol_completeness_matrix.tsv`, and `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d209_accepted_amplitude_known_truth_protocol_2026_06_29/run/d209_accepted_amplitude_known_truth_protocol_result.json`.

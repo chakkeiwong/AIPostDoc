@@ -1,0 +1,384 @@
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                 250
+
+The remaining terms are
+
+                                deposit-rate movement:         − Rd D rt−1
+                                                                       d
+                                                                           ,
+                            lagged net-worth quantity:         Rd N nt−1 ,
+                                        liquidity spread:      (R − RL )Lqt−1 .
+
+The liquidity term appears because liquidity reduces deposits but must itself be repaid at RL . The
+factor γθ is the source’s balanced-growth scaling and survival probability. C.77 then adds new
+bankers’ startup funds, which are proportional to last period’s bank-held asset base.
+    The new-bank equation is a crucial forensic anchor. It uses bank-held asset bases Kb and Bb ,
+not total economy-wide capital and bond stocks. If a candidate implementation replaces these with
+total stocks, it may still be a useful comparator branch, but it is not the literal BGS Appendix C
+equation.
+
+14.12.2    A Row-By-Row Ladder For C.69–C.77
+Detailed derivation of the bank-capacity block. The source-first guide has already identified the
+financial mechanism and the literal new-bank asset base. The material below derives every transition
+in C.69–C.77 in source order so that the consequential branches can be compared without reopening
+the mechanism.
+    C.69–C.74 turn asset values and the incentive multiplier into shadow prices; C.75–C.77 turn
+those shadows into surviving-bank earnings, entrant capitalization, and aggregate net worth. The
+reader should leave this family able to answer not just whether a row is printed, but whether a
+proposed ambiguity changes the bank’s capacity to hold capital and bonds.
+    The financial linear block is the part of Appendix C where small notation choices become
+large model choices. It is therefore useful to write the row ladder in source order. C.69 and C.70
+linearize the two asset FOCs. C.71 linearizes the binding incentive constraint or, equivalently, the
+capital-demand equation. C.72–C.74 linearize the shadow values of capital, bonds, and net worth.
+C.75 linearizes the intermediary stochastic discount factor. C.76 and C.77 then move from values
+and spreads to the law of motion for aggregate intermediary net worth.
+
+C.69: capital-asset shadow FOC.           The level condition is
+                                                           µt
+                                           νk,t = λk,t          .                                (14.255)
+                                                         1 + µt
+Let lower-case hats denote proportional movements for positive steady-state objects. Then
+
+                                      νbk,t = λ
+                                              b +µ
+                                                k,t bt − (1\
+                                                           + µt ).                               (14.256)
+
+Since
+                                                          µ
+                                         (1\
+                                           + µt ) =          µ
+                                                             bt ,
+                                                         1+µ
+we get
+                                                b =       1
+                                        νbk,t − λ k,t        µ
+                                                             bt .                                (14.257)
+                                                         1+µ
+The steady-state FOC implies
+                                            1    λk − ν k
+                                               =          ,
+                                           1+µ     λk
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                  251
+
+so (14.257) becomes
+                                          λk
+                                                 (νbk,t − λ
+                                                          b )=µ
+                                                           k,t bt .                                 (14.258)
+                                        λk − ν k
+This row says that the incentive multiplier rises when the shadow value of holding capital claims rises
+relative to the divertibility of those claims. If λk,t rises because depositors perceive capital assets
+as more divertible, the same νk,t is not enough to support the old asset position. The multiplier
+tightens.
+
+C.70: bond shadow FOC.            The bond FOC is
+                                                             µt
+                                              νb,t = λb           .                                 (14.259)
+                                                           1 + µt
+Because λb is constant in the source row,
+                                                          1
+                                               νbb,t =       µ
+                                                             bt .
+                                                         1+µ
+
+Using (14.257) gives
+                                              νbb,t = νbk,t − λ
+                                                              b .
+                                                                k,t                                 (14.260)
+C.70 is therefore not an independent bond-pricing equation. It is the portfolio-composition implica-
+tion of having one incentive multiplier and two asset classes, one with time-varying divertibility and
+one with constant divertibility.
+
+C.71: incentive constraint and capital demand.                     The source level condition behind C.71 is
+
+                            νn,t Nt + (λL + νL,t )Lqt = (λk,t − νk,t )Qt Kb,t
+                                                             + (λb − νb,t )Qbt Bb,t .               (14.261)
+
+Move the bond term to the other side and expand the capital side:
+
+                             (λk,t − νk,t )Qt Kb,t = νn,t Nt + (λL + νL,t )Lqt
+                                                         − (λb − νb,t )Qbt Bb,t .                   (14.262)
+
+The capital-side first-order movement is
+
+                          d[(λk,t − νk,t )Qt Kb,t ] = Kb d(λk,t − νk,t )
+                                                         + (λk − νk )Kb (qt + kb,t ),               (14.263)
+
+where Q = 1 under the local price normalization. In the source’s hat notation, this is written as
+
+                               Kb (λ
+                                   b − νb ) + (λ − ν )K (qt + k ).
+                                     k,t k,t    k   k  b       b,t
+
+The net-worth movement is
+                                       d(νn,t Nt ) = νn N (νbn,t + nt ).                            (14.264)
+The bond term is
+
+                          d[(νb,t − λb )Qbt Bb,t ] = Qb Bb νb νbb,t
+                                                     + Qb Bb (νb − λb )(qtb + bb,t ).               (14.265)
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                                       252
+
+The liquidity term is not a proportional movement:
+
+                                  d[(νL,t + λL )Lqt ] = (νL + λL )Lqt                                    (14.266)
+
+because the steady-state liquidity stock is zero. Combining these pieces gives the C.71 row displayed
+above. The important lesson is that C.71 mixes three types of movement: proportional movements
+for positive asset stocks, value-normalized movements for shadow values, and an absolute movement
+for liquidity. A code or derivation that forces all three into the same log-deviation convention
+changes the equation.
+
+C.72 and C.73: shadow values of risky intermediary assets.                               The level capital-shadow
+equation is
+                           νk,t = βEt Ωt+1 (Rt+1
+                                             k
+                                                 − Rtd ).                                                (14.267)
+The first-order expansion has a discount-factor piece and an excess-return piece:
+                                       h                                             i
+                         dνk,t = βEt dΩt+1 (Rk − Rd ) + Ω d(Rt+1
+                                                             k
+                                                                 − Rtd )
+                                           h                                     i
+                               = βΩEt (Rk − Rd )Ω
+                                                b t+1 + Rk r k − Rd r d .
+                                                            t+1      t                                   (14.268)
+
+With dνk,t = νk νbk,t this is C.72. The bond shadow row is identical:
+                                           h                                     i
+                         νb νbb,t = βΩEt (Rb − Rd )Ω
+                                                   b t+1 + Rb r b − Rd r d .
+                                                               t+1      t                                (14.269)
+
+The two rows show why capital-return and bond-return ambiguities propagate directly into the
+bank block. The capital-return convention determines rt+1 k , which is the payoff on bank-held capital
+
+claims in the capital shadow-value equation. The long-bond convention determines rt+1 b , which is the
+
+payoff on bank-held government bonds in the bond shadow-value equation. The bank discount-factor
+convention determines Ω  b t+1 , which enters both asset-shadow equations.
+
+
+C.74: shadow value of net worth.                The level row for net worth is
+
+                                               νn,t = βEt Ωt+1 Rtd .                                     (14.270)
+
+Since the steady-state equation is νn = βΩRd , the normalized first-order row is
+
+                                               νbn,t = Et Ω
+                                                          b t+1 + r d .
+                                                                   t                                     (14.271)
+
+There is no excess-return spread here. The marginal value of net worth is the discounted value of
+one extra internal unit earning the deposit return. This is why C.74 is often a useful diagnostic row:
+if the model makes νbn,t respond to a risky return spread directly, something has been moved from
+the asset-shadow rows into the net-worth row.
+
+C.75: intermediary SDF sign and timing.                    The level object is
+
+                                        Λt
+                                Ωt =        [(1 − θ) + θ(1 + µt )νn,t ] .                                (14.272)
+                                       Λt−1
+
+Define
+                                   Λt
+                           Mt =        ,           Ht = (1 − θ) + θ(1 + µt )νn,t .
+                                  Λt−1
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                            253
+
+Then
+                              ΩΩ
+                               b t = ΩM
+                                      ct + M θ ((1 + µ)νn νbn,t + νn µµ
+                                                                      bt ) .                 (14.273)
+The factor M is the steady-state household multiplier ratio supplied by the product rule; it is
+not normalized away here. The second term is not ambiguous. It is simply the derivative of the
+continuing-bank value bracket. The ambiguity is entirely in M
+                                                            ct . The source states the deposit-pricing
+normalization
+                                          Λt d
+                                               R     = 1.                                     (14.274)
+                                         Λt−1 t−1
+Log-linearizing (14.274) gives
+                                              ct = −r d .
+                                              M                                              (14.275)
+                                                     t−1
+
+Substituting this into (14.273) gives the standard log-discounting branch:
+                             ΩΩ
+                              b t = −Ωr d + M θ ((1 + µ)νn νbn,t + νn µµ
+                                       t−1                             bt ) .                (14.276)
+The printed Appendix C row instead displays the first term with a positive sign:
+                             ΩΩ
+                              b t = +Ωr d + M θ ((1 + µ)νn νbn,t + νn µµ
+                                       t−1                             bt ) .                (14.277)
+Both readings keep the same continuation-value derivative. They differ only in the sign/timing
+translation of the household discount-factor component. That difference is not cosmetic, because
+Ω
+b t+1 is the bank valuation object used to price capital claims, government bonds, and internal
+bank funds. A candidate using the positive printed reading and a candidate using the negative
+deposit-Euler reading are different financial-transition systems even if all other rows are identical.
+The official RES online appendix is the source for the positive printed C.75 branch. The negative
+row is the local log-discounting check implied by applying the stated normalization literally. The
+report therefore preserves both rows as alternative mathematical readings unless later evidence
+from the source, the code, or the surrounding economics supports choosing one for a specific model
+reconstruction.
+
+C.76: surviving and aggregate bank net worth. The source level row for surviving bankers is
+                         h                                                             i
+                Ne,t = θ Rtk Qt−1 Kb,t−1 + Rtb Qbt−1 Bb,t−1 − Rt−1
+                                                               d           L
+                                                                   Dt−1 − Rt−1 Lqt−1 .       (14.278)
+
+Use the lagged balance sheet to replace deposits:
+                         Dt−1 = Qt−1 Kb,t−1 + Qbt−1 Bb,t−1 − Nt−1 − Lqt−1 .                  (14.279)
+Substituting (14.279) into (14.278) gives
+                    Ne,t = θ{(Rtk − Rt−1
+                                     d
+                                         )Qt−1 Kb,t−1 + (Rtb − Rt−1
+                                                                d
+                                                                    )Qbt−1 Bb,t−1
+                                 + (Rt−1
+                                     d      L
+                                         − Rt−1 )Lqt−1 + Rt−1
+                                                          d
+                                                              Nt−1 }.                        (14.280)
+This form is the easiest one to linearize because every term has a clear economic role. The capital
+and bond terms are excess-return payoffs on lagged bank-held assets. The liquidity term is a
+funding-spread saving from borrowing from the central bank rather than deposits. The final term is
+the safe return on inherited net worth. After balanced-growth scaling, C.76 is the linear row
+                   N nt = γθ{(Rk − R)Kb (qt−1 + kb,t−1 ) + Rk Kb rtk
+                               + (Rb − R)Qb Bb (qt−1
+                                                 b
+                                                     + bb,t−1 ) + Qb Bb Rb rtb
+                               + (R − RL )Lqt−1 − Rd Drt−1
+                                                       d
+                                                           + Rd N nt−1 } + Nn nn,t .         (14.281)
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                           254
+
+The last Nn nn,t term means the displayed row is aggregate bank net worth after entry. If one wants
+the surviving-bank law alone, that entrant term must be omitted. This distinction matters because
+the new-bank asset-base interpretation changes aggregate net worth through exactly that entrant
+term.
+
+C.77: new-bank starting asset base.              The source level row states
+                                                                        
+                                Nn,t = ω Qt−1 Kb,t−1 + Qbt−1 Bb,t−1 .                        (14.282)
+
+The linear source-favored row is therefore
+                                    ωh                                             i
+                        Nn nn,t =      Kb (qt−1 + kb,t−1 ) + Qb Bb (qt−1
+                                                                     b
+                                                                         + bb,t−1 ) .        (14.283)
+                                    γ
+The phrase “bank-held” is doing real work. The source row uses Kb,t−1 and Bb,t−1 , not total Kt−1
+and Bt−1 . A total-asset comparator would instead be
+                                      ωh                                         i
+                         Nn nTn,t =      Kb (qt−1 + kt−1 ) + Qb Bb (qt−1
+                                                                     b
+                                                                         + bt−1 ) .          (14.284)
+                                      γ
+
+The D264 official-source pass verified that (14.283), rather than the total-asset comparator, is the
+published RES online appendix row. The bank-held reading is therefore not merely a legacy extract
+or a local YAML convention. Subtracting (14.283) from (14.284) gives
+                                         ωh                                             i
+                  Nn (nTn,t − nB
+                               n,t ) =      Kb (kt−1 − kb,t−1 ) + Qb Bb (bt−1 − bb,t−1 ) .   (14.285)
+                                         γ
+The difference is zero only if total asset stocks move one-for-one with bank-held asset stocks. Under
+QE and direct household holdings that is not generally true. The bank-held interpretation means
+new bankers enter with a fraction of the previous banking sector’s asset base. The total-asset
+interpretation means new bankers also inherit movements in household or central-bank asset positions.
+Those are economically distinct transition laws.
+
+How financial-block choices travel through bank valuation. The financial block can now
+be read as a directed sequence:
+
+            λk,t , µt   =⇒     νk,t , νb,t   =⇒capital demand and incentive tightness
+                                                   ⇓
+                Ωt , rt , rt , rt =⇒ νk,t , νb,t , νn,t =⇒ future bank demand
+                      k    b    d
+
+                                                   ⇓
+                        surviving net worth + new banker entry =⇒ Nt .
+
+This sequence explains why the live ambiguities are not isolated typos. The deposit-return term in
+the bank discount factor changes how the bank values future net worth, and that valuation enters
+the capital, bond, and net-worth shadow values. The asset base used to capitalize entering bankers
+changes new banker net worth and therefore aggregate bank net worth. The liquidity unit choice
+changes both the bank capacity constraint and retained-earnings law. The capital-return timing
+choice changes the payoff on bank-held capital claims. The long-bond payoff convention changes
+the return on bank-held government bonds. A defensible BGS reconstruction must therefore state
+these choices as a connected financial-transition system, using Appendix C row numbers as source
+addresses rather than as the explanation itself.
+CHAPTER 14. SOURCE-LED BGS DERIVATIONS                                                            255
+
+14.12.3     A Local Test For Discount-Factor And Entrant-Net-Worth Choices
+
+How can the two disputed branch choices be tested independently and jointly?
+
+                         printed positive sign compare the same object   future bank payoff
+                      level-derived negative sign                        opposite valuation
+
+
+Visual. Local perturbations identify which branch an implementation encodes.
+
+    The row-by-row ladder identifies where the source leaves more than one coherent reading. The
+next question is how much of the system is affected by those readings. A clean way to see this is to
+write perturbation equations around a common candidate path. Let ∆Ω,t denote the difference in
+the intermediary discount factor produced by two readings of the deposit-return term, and let ∆N n,t
+denote the difference in entrant net worth produced by two readings of the new-bank capitalization
+row:
+
+                                           ∆Ω,t ≡ ΩΩ
+                                                   b A − ΩΩ
+                                                     t
+                                                          b B,
+                                                            t                                 (14.286)
+                                          ∆N n,t ≡ Nn nA         B
+                                                       n,t − Nn nn,t .                        (14.287)
+
+If the only C.75 difference is the sign of the lagged deposit-return term, then
+
+                                                ∆Ω,t = −2Ωrt−1
+                                                           d
+                                                                                              (14.288)
+
+when interpretation A is the standard log-discounting row and interpretation B is the printed-
+positive row. If the difference is timing, with one interpretation using rtd and the other using rt−1
+                                                                                                   d ,
+
+then for a common sign s
+                                        ∆Ω,t = sΩ(rtd − rt−1
+                                                          d
+                                                             ).                               (14.289)
+Equations (14.288) and (14.289) are not final model choices. They are local difference equations.
+They show exactly what has to propagate after the bank discount-factor interpretation changes.
+    The first downstream objects are the shadow values. Holding return rows fixed for the purpose
+of isolating the SDF channel, the C.72–C.74 perturbations are
+                                                         h                   i
+                                    νk ∆νbk,t = βEt (Rk − Rd )∆Ω,t+1 ,                        (14.290)
+                                                         h                   i
+                                     νb ∆νbb,t = βEt (Rb − Rd )∆Ω,t+1 ,                       (14.291)
+                                                         ∆Ω,t+1
+                                                              
+                                       ∆νbn,t = Et              .                             (14.292)
+                                                          Ω
+The capital and bond effects are scaled by steady-state excess returns; the net-worth effect is a
+direct movement in the bank’s valuation of future net worth. Thus a sign or timing choice in the
+bank discount factor does not stay inside one printed equation. It changes the shadow prices that
+determine bank demand for capital and bonds, and it changes the value of internal bank funds.
+    Now isolate the entrant asset-base channel. For the bank-held reading B and a total-asset
+reading T ,
+
+                          ∆TN−B        T         B
+                             n,t ≡ Nn nn,t − Nn nn,t
+                                   ωh                                         i
+                                 =    K(kt−1 − kb,t−1 ) + Qb B(bt−1 − bb,t−1 )
+                                   γ
+                                     ωh                                        i
+                                   +    (K − Kb )(qt−1 ) + Qb (B − Bb )(qt−1
+                                                                         b
+                                                                             ) ,              (14.293)
+                                     γ
+

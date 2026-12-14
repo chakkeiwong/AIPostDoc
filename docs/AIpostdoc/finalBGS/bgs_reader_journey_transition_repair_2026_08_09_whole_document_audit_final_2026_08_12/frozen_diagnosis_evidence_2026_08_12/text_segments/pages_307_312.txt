@@ -1,0 +1,326 @@
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                                292
+
+The main source issues in human language. For the current reconstruction, the live issues
+should be introduced as economic questions about the paper’s own equations, not as row-number
+puzzles:
+
+   What the paper says            Human-readable issue                     What changes economically
+   The paper writes the           The reader must know whether the         The value the bank assigns to
+   intermediary discount          bank is valuing future net worth         future net worth changes. That
+   factor with a lagged           with a deposit return inherited from     changes the shadow value of
+   deposit-return term.           last period or with a current funding    holding capital claims and
+                                  object, and whether the sign follows     bonds, and therefore changes
+                                  the log-discounting derivation.          bank asset demand.
+   The paper says entering        A different implementation may use       New banker net worth changes.
+   bankers receive startup        total economy-wide assets instead.       Since bank net worth limits
+   funds proportional to last     That is a different economic             leverage, the future
+   period’s bank-held capital     statement, because households and        balance-sheet capacity of the
+   and bond positions.            the central bank may also hold           financial sector changes.
+                                  assets.
+   The paper defines a long       The printed linear row has a sign        The expected bond return
+   government-bond payoff         and coefficient-name ambiguity. The      changes. That changes
+   using last period’s bond       reader needs to know which               household bond demand, bank
+   price and the current          coefficient is the bond-price payoff     valuation of bonds, measured
+   continuation value.            coefficient and which is a fiscal        capital-minus-bond spreads,
+                                  feedback coefficient.                    and fiscal debt accounting.
+   The paper notes that           A zero-steady-state stock cannot be      Liquidity support changes bank
+   central-bank liquidity has     logged. The bank-equation object is      balance-sheet capacity and
+   zero steady-state level and    level liquidity, while the observed or   retained earnings only after the
+   therefore enters in absolute   policy-process object is GDP-scaled      unit conversion is correct.
+   deviations.                    liquidity.
+   The paper allows both          These are different policy               The asset quantities removed
+   exogenous asset purchases      experiments, not two labels for the      from private balance sheets and
+   and                            same object.                             the counterfactual policy path
+   lower-bound-responsive                                                  change.
+   purchase rules.
+
+A candidate is a complete economic interpretation. Choosing one answer to only one issue
+is not yet a candidate model. For example, suppose a reconstruction reads the paper literally and
+lets entering bankers receive startup funds from the previous banking sector’s own asset holdings.
+Then the same bank-held asset concept has to appear in the accounting identities, the leverage
+measure, and the steady-state ratios that determine aggregate bank net worth. If a reconstruction
+instead makes entrant funds depend on total economy-wide assets, it must explain why household
+and central-bank portfolio movements are now part of new banker capitalization.
+    The same discipline applies to the long bond. Once the model chooses a long-bond return
+convention, that convention must be used wherever the bond return is priced by households, valued
+by banks, paid by the fiscal authority, or converted into an observed spread. A candidate is therefore
+a complete economic interpretation of the paper, not a single equation edit.
+
+Why computation cannot choose the tree by itself. A numerical run can tell us that a
+candidate is unstable, singular, has a non-positive covariance, or fails a likelihood comparison. It
+cannot by itself tell us whether an unexamined branch was the source-consistent one. If a candidate
+fails, the next question is not “what arbitrary parameter patch makes it run?” The next question
+is whether the failure points to a branch choice that is inconsistent with the source equations,
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                               293
+
+predecessor models, units, timing, or measurement. This is why the tree is built from derivation
+before numerical debugging.
+
+What resolves an ambiguity. An ambiguity is resolved when one reading follows from the
+source and its predecessor model, or when a reading fails a precise mathematical or economic
+condition. Giving the alternatives names does not resolve them. For each issue, we therefore need:
+
+   1. the original paper’s statement in prose and equations;
+
+   2. the level equation behind each interpretation;
+
+   3. the linearized consequence;
+
+   4. the connected economic objects;
+
+   5. the economic interpretation of the choice.
+
+Only after those five items exist does a numerical result have a clear meaning.
+
+
+16.4      What Is Inherited
+BGS says its model combines SW2007 and GK2013. Therefore a disciplined reconstruction should
+start with inherited blocks:
+
+   Inherited source               What BGS borrows                       Where it appears in this document
+   GK2013                         banker net worth, incentive            Chapter 3
+                                  constraint, asset spreads, QE
+                                  portfolio balance
+   SW2007                         habit consumption, investment          Chapter 4
+                                  adjustment, utilization, Calvo
+                                  price and wage setting, observables
+   GI2015 OccBin                  two-regime piecewise-linear            Chapter 5
+                                  lower-bound logic
+   Boehl 2021                     efficient spell-duration               Chapter 6
+                                  representation for OBCs
+   Boehl–Strobel 2020             applied ZLB estimation                 Chapter 7
+                                  architecture and EnKF boundary
+
+The BGS delta should be derived only after these sources are understood. Otherwise ambiguous
+BGS equations are too easy to misread as standalone truths.
+
+
+16.5      Notation Harmonization For The Delta
+
+How are source, local-reader, YAML, and Dynare symbols translated without changing
+objects?
+
+                           source notation   compare the same object same economic object
+                            local notation                           declared conversion
+
+
+Visual. Harmonization translates notation but does not settle an ambiguity.
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                       294
+
+    The BGS paper uses level equations, log-linear equations, and implementation notation. The
+predecessor papers do not use identical symbols. The following table fixes the harmonization used
+in this document:
+
+  Economic object       GK/SW notation      BGS notation here       Reconstruction rule
+  Safe household        GK Rt+1 ; SW        Rtd , rtd , rrt         deposits are the BGS
+  return                rt − Et πt+1                                safe/intermediary baseline;
+                                                                    distinguish nominal and real
+                                                                    timing
+  Capital-claim price   GK Qt ; SW qt       Qt , qtk                level price Qt and
+                                                                    log-deviation qtk must not be
+                                                                    confused
+  Government-bond       GK qt               Qbt , qtb               use superscript b in BGS
+  price                                                             chapters to avoid conflict with
+                                                                    SW Tobin’s q
+  Bank-held capital     GK Stp as private   Kb,t , kb,t             BGS uses physical capital
+                        bank holdings                               claims rather than GK’s
+                                                                    generic security supply
+                                                                    notation
+  Household-held        GK Sth              Kh,t , kh,t             direct household holdings are
+  capital                                                           arbitrage limits, not bank
+                                                                    balance-sheet assets
+  Bank net worth        GK Nt               Nt , n t                same economic object; BGS
+                                                                    adds surviving and new
+                                                                    banker components
+  Incentive tightness   GK θ, ∆, λt         λk,t , λb , µt          BGS has asset-specific
+                                                                    divertibility and a multiplier
+                                                                    µt
+  Central-bank          GK Stg , Btg        e cb,t , B
+                                            K        ecb,t          BGS observables scale
+  purchases                                                         purchases by GDP
+  Liquidity support     absent in GK2013    Lqt , L
+                                                  et                new BGS channel that relaxes
+                        baseline                                    the incentive constraint
+  Lower-bound           absent in GK2013;   Rtn = max{R̄, Rts }     keep notional and actual
+  object                OccBin                                      nominal rates separate
+                        Rt = max{Zt , 1}
+
+   This table is not decorative. It prevents the most common reconstruction mistake: reading a
+BGS log-linear symbol as if it were a GK level variable, or reading a total stock as if it were a
+bank-held stock.
+
+
+16.6      Coherence Rules That The Delta Must Preserve
+The preceding chapters use several source notations at once. The following rules are not new model
+equations. They are the consistency conditions that prevent a BGS reconstruction from silently
+changing the model while moving between GK, SW, OccBin, Boehl, and BGS notation.
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                                      295
+
+    Object                        Coherence rule                            Why it matters for BGS
+    Notional and actual           rts is the Taylor-rule or shadow-rate     The OBC spell is verified with the
+    policy rates                  object; rtn is the lower-bound actual     notional object, but the
+                                  rate.                                     Euler/Fisher rows use the actual
+                                                                            policy rate.
+    Gross and net rates           Gross-rate lower bound Rtn ≥ R̄           Mixing gross and net conventions
+                                  becomes a zero lower bound in net         changes the sign and intercept of
+                                  log-deviation notation only after         the constraint.
+                                  normalization.
+    Bank-held and total           Kb,t , Bb,t are intermediary holdings;    C.76–C.77 and the incentive
+    assets                        Kt , Bt are aggregate stocks;             constraint use bank-held bases;
+                                  Kcb,t , Bcb,t are central-bank            purchase identities use aggregate
+                                  holdings.                                 clearing.
+    Level and log deviations      Positive steady-state quantities can      Logging Lqt when its steady state
+                                  use log deviations; zero-steady-state     is zero makes the model algebra
+                                  liquidity must enter as an absolute       ill-defined.
+                                  deviation.
+    Observed QE shares and        Ke cb,t and Becb,t are GDP-scaled         The 4Y denominator belongs to
+    model quantities              observables; xk,t , xb,t are model        measurement, not to bank
+                                  purchase residuals.                       optimization.
+    Deposit-return timing         Deposit rates are predetermined for       This is the source of the C.75
+                                  old-bank payoffs but current policy       timing/sign ambiguity; it cannot
+                                  objects price new household Euler         be hidden by renaming variables.
+                                  choices.
+
+   Each rule is a consistency condition. A candidate model may deliberately choose an alternative
+convention, but then it must record the corresponding translation. Otherwise the candidate is not a
+BGS delta over the source sequence; it is a different model written with similar symbols.
+
+
+16.7       BGS-Specific Additions
+
+What does BGS add beyond GK, SW, and OBC?
+
+               GK bank friction       SW macro carrier       OBC regime path          BGS assembly
+
+
+
+Visual. The additions are identifiable extensions to a stable foundation.
+
+    The main BGS additions over the predecessor spine are:
+
+   1. Central-bank liquidity Lqt in the bank balance sheet and incentive constraint.
+
+   2. Time-varying capital-asset divertibility λk,t .
+
+   3. Separate central-bank purchases of capital claims and government bonds.
+
+   4. A notional policy rate with a lower-bound max operator.
+
+   5. A credit-spread term in the policy rule.
+
+   6. QE and liquidity observables scaled by GDP.
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                                                  296
+
+   7. A larger shock system including risk-premium, TFP, spending, monetary, investment, markup,
+      divertibility, QE, bond-purchase, and liquidity shocks.
+These are real model changes. They should not be hidden inside a generic “SW plus GK” phrase.
+
+
+16.8     Delta Equations
+The BGS bank balance sheet changes GK by adding liquidity:
+
+                      Qt Kb,t + Qbt Bb,t =            N t + Dt           +            Lq
+                                                                                       t              .                   (16.1)
+                      |          {z          }        |   {z   }                     |{z}
+                          bank-held assets       ordinary bank funding       central-bank liquidity
+
+The incentive constraint changes GK by subtracting the liquidity support term:
+
+                                  Vt − λk,t Qt Kb,t − λb Qbt Bb,t + λcbl Lqt ≥ 0.                                         (16.2)
+
+The capital-demand relation then becomes
+                                                              L q
+                                      Qt Kb,t = aB
+                                                 t Qt Bb,t + at Lt + at Nt ,
+                                                    b                 N
+                                                                                                                          (16.3)
+
+where
+                                                         νb,t − λb
+                                                   t =
+                                                  aB                ,                                                     (16.4)
+                                                        λk,t − νk,t
+                                                        νL,t + λL
+                                                  aLt =             ,                                                     (16.5)
+                                                        λk,t − νk,t
+                                                            νn,t
+                                                   t =
+                                                  aN                .                                                     (16.6)
+                                                        λk,t − νk,t
+This display is useful because it separates the three forces that determine bank capital demand:
+bond holdings, liquidity, and net worth. A candidate BGS model that does not preserve this
+decomposition is not a faithful reconstruction of Appendix C.
+   The policy-rate delta is
+                             h                                                                           i
+    rts = ρrt−1
+            s
+                + (1 − ρ) ϕπ πt + ϕy (yt − yt∗ ) + ϕ∆y ∆(yt − yt∗ ) − ϕs Et rt+1
+                                                                             k
+                                                                                 − rtd                         + vr,t ,   (16.7)
+    rtn = max{0, rts }.                                                                                                   (16.8)
+
+The first line is the notional rule. The second line is the lower-bound constraint. In a reconstruction,
+these two equations should stay distinct: the notional rate can be negative even when the actual
+nominal rate is at the bound. These displayed deltas identify what BGS adds to the inherited spine.
+They do not resolve places where the printed row, its level ancestor, and the implementation supply
+nonequivalent signs, dates, units, or asset definitions. Those unresolved interfaces are the only ones
+that remain as branches.
+
+
+16.9     Ambiguities That Must Stay Visible
+The branch tree has reduced the problem to a small set of unresolved interfaces. They remain visible
+here because each can change a payoff, capacity condition, observable, or regime test downstream.
+   The BGS source has enough compressed notation and source/code tension that a single corrected
+model should not be asserted from this document alone. An ambiguity remains in the main path
+CHAPTER 16. ALTERNATIVE BGS SPECIFICATIONS                                                                      297
+
+only when it changes the model or the interpretation of evidence. A different symbol that translates
+exactly is a notation issue and should be harmonized. A sign, date, asset base, shock unit, or
+domain choice that changes a downstream equation is a candidate branch. This rule keeps caution
+proportional to consequence and avoids turning every source wrinkle into legal fine print. The main
+ambiguities are:
+
+  Ambiguity                   Why it matters                              Current reconstruction stance
+  Deposit-rate timing in      The timing of Rtd versus Rt−1
+                                                        d
+                                                                          Keep the source timing visible; do
+  the banker SDF              changes the linearized shadow-value         not collapse it into one candidate.
+                              equation.
+  New-bankers asset base      BGS text uses bank-held assets in           Treat bank-held assets as
+                              the new-bankers equation; some local        source-favored and total assets as a
+                              code witnesses may use total assets.        comparator branch.
+  Capital accumulation        BGS and code witnesses may differ           Derive from SW first, then compare
+  factor                      in growth and discount factors              each BGS expression as a delta.
+                              around the investment shock term.
+  Liquidity sign and          The liquidity term relaxes the              Preserve the level equation sign,
+  scaling                     incentive constraint but may be             then derive the linear scaling before
+                              scaled differently in linearized            editing any candidate model.
+                              equations.
+  QE observable scaling       Purchases are represented as                Treat this as measurement, not as an
+                              fractions of GDP and annualized             asset-pricing condition.
+                              with 4Y .
+  Lower-bound method          A max rule is not the whole solution.       Use OccBin/Boehl spell logic before
+                                                                          interpreting ZLB rows.
+
+
+16.10       How Ambiguities Generate Economic Interpretations
+
+How does each ambiguity alter a different economic mechanism?
+
+                         bank-held asset base compare the same object same holder swap
+                          economy-wide base                           different persistence
+
+
+
+Visual. Source differences matter because they change named economic receivers.
+
+    An ambiguity matters only when it changes a quantity the mechanism uses. We therefore carry
+each live reading to its first altered receiver instead of letting the discussion restart as a general
+source catalogue.
+    The ambiguities above are not all equal. Some are notation issues; others change equilib-
+rium restrictions. A disciplined reconstruction turns only the second type into candidate-model
+interpretations.
+
+16.10.1      Plain-Language Map Of Live Economic Issues
+The live interpretations can be described without shorthand labels:
+

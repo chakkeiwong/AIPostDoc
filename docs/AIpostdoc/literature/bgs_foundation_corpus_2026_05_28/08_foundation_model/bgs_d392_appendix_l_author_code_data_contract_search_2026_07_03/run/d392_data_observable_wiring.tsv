@@ -1,0 +1,6 @@
+object	status	evidence	implication
+BAASpread data column	present	BGS_est_data.csv header includes BAASpread	Raw data column exists; measurement equation still must be wired in the Appendix L YAML/model.
+GZSpread YAML observable	present	captured YAML observables include GZSpread : mean_spread + excessreturnkb	Benchmark spread measurement is present but not source-equivalent to Appendix L BAA/private-loan measurement by itself.
+BAASpread YAML observable	missing	captured YAML text search for BAASpread	Appendix L measurement wiring is absent from captured model spec.
+estimation script uses all dataframe columns through model observables	present	script loads full CSV then `mod.load_data(d0, start='1998Q1')`; pydsge selects declared observables from YAML	BAASpread can exist in CSV without affecting likelihood unless YAML declares it as observable.
+counterfactual plotted spread object	benchmark_gz_only	counterfactual script line uses `o = ['Infl', 'GZSpread']` in captured file	Captured counterfactual scripts do not reveal Appendix L BAA plotting/output route.

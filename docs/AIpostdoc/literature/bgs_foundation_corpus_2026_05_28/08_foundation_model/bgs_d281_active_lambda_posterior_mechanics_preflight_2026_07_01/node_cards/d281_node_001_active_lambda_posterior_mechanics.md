@@ -1,0 +1,5 @@
+# D281 Node 001: Active-Lambda Posterior Mechanics
+
+Verdict: `D281_ACTIVE_LAMBDA_POSTERIOR_MECHANICS_PASS_WITH_LIMITS`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d281_active_lambda_posterior_mechanics_preflight_2026_07_01/run/d281_active_lambda_posterior_mechanics_result.json`.

@@ -1,0 +1,229 @@
+--- v15/source/chapter_8_appendix_family_derivations.tex
++++ v73/source/chapter_8_appendix_family_derivations.tex
+@@ -43,7 +43,7 @@
+ 
+ \subsubsection{Household timing test: feasible returns and the capital clock}
+ 
+-\emph{Ambiguity tested and first receiver.} The first test asks whether the
++The first test asks whether the
+ feasible deposit return, rather than the notional policy rate, prices household
+ saving and whether newly installed capital affects production only next period.
+ Those choices first reach the BGS deposit and capital-payoff rows, then the
+@@ -67,7 +67,24 @@
+ for the incentive constraint and use several $\lambda$ symbols for asset
+ divertibility. Here $R^k_t/P_t$ is the real rental price of capital services.
+ It must not be confused with the gross capital-claim return also denoted $R^k$
+-in the bank block. The two auxiliary constraints are
++in the bank block.
++
++The budget uses the price level $P_t$ to convert nominal payments into real
++goods. The wage $W_t$ is nominal, while profits $\Pi_t$ and taxes $T_t$
++are already measured in goods. A bond position $B_t$ promises its face value
++next period; its date-$t$ price is $1/(\varepsilon^b_tR_t)$ per unit of that
++nominal payoff. Here $R_t$ is the feasible gross nominal rate and
++$\varepsilon^b_t>0$ is the financing wedge. This convention explains both
++the current acquisition cost and tomorrow's repayment in the budget.
++
++For capital, $Z_t$ is utilization and $a(Z_t)$ its real cost per inherited
++unit. The fraction $\delta$ depreciates each period. The positive efficiency
++factor $\varepsilon^i_t$ multiplies new investment, while
++$S(I_t/I_{t-1})$ reduces installation when investment changes rapidly.
++These two $\varepsilon$ terms are multiplicative levels in this auxiliary
++exercise, not the mean-zero innovations used in the later shock processes.
++As before, $h$ measures external habit in consumption. The two auxiliary
++constraints are
+ \begin{align*}
+ \text{date-}t\text{ budget:}\quad
+ &\frac{B_{t-1}}{P_t}+\frac{W_t}{P_t}L_t
+@@ -100,15 +117,25 @@
+ this term present, varying inherited capital changes next period's resources by
+ rental income net of utilization cost.
+ 
+-The auxiliary bond derivative gives
++Varying $B_t$ changes today's acquisition cost and tomorrow's face-value
++payment. The two contributions to the derivative are
++\[
++-\frac{\lambda_t}{\varepsilon^b_tR_tP_t}
+++\beta E_t\!\left[\frac{\lambda_{t+1}}{P_{t+1}}\right]=0.
++\]
++The date-$t$ price is known when the household chooses the bond. Multiplying
++through by $\varepsilon^b_tR_tP_t$ gives
+ \begin{equation}
+ \lambda_t=\beta E_t\left[\lambda_{t+1}
+  \frac{\varepsilon^b_tR_tP_t}{P_{t+1}}\right],
+ \label{eq:reader-bgs-c1-bond-foc}
+ \end{equation}
+ so this exercise prices the return a household can actually trade, not a
+-notional rate used only to test the lower-bound inequality. Its capital
+-derivative gives
++notional rate used only to test the lower-bound inequality. For capital,
++one extra unit of $K_t$ costs $\mu_t$ in today's accumulation constraint.
++Next period it earns rental income net of utilization cost, valued at
++$\lambda_{t+1}$, and leaves $1-\delta$ units of capital, valued at
++$\mu_{t+1}$. Equating today's cost to those discounted benefits gives
+ \begin{equation}
+ \mu_t=\beta E_t\left[\lambda_{t+1}
+  \left(\frac{R^k_{t+1}}{P_{t+1}}Z_{t+1}-a(Z_{t+1})\right)
+@@ -147,8 +174,9 @@
+ 
+ This local block checks the receiver of the capital-clock ambiguity: the rental
+ service and resale terms that enter the capital return valued by households and
+-banks.  For an intermediate firm with effective capital services $K^s_t$ and labor
+-$L_t$, write net output as
++banks. For an intermediate firm, let $K^s_t$ denote effective capital services,
++$L_t$ labor and $A_t$ productivity. The gross-output elasticity of capital is
++$\alpha$, and $\Phi$ is the fixed cost in units of output. Write net output as
+ $Y_t=A_t(K^s_t)^\alpha L_t^{1-\alpha}-\Phi$ and real marginal cost as
+ $MC_t$. The nominal wage and service rental price from the auxiliary budget
+ then satisfy
+@@ -179,6 +207,7 @@
+ that substitution may be smooth, but it belongs to a different capital-timing
+ model.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \subsubsection{Propagation test: price and wage rows receive the dated payoff}
+ % BGS-VISUAL-P045 (D051)
+ \BGSVisualPlacement{P045}
+@@ -186,15 +215,42 @@
+ The remaining test is how the dated real-side payoff reaches marginal cost,
+ inflation, and wages before any BGS measurement equation records it. A price
+ setter that can reset while other prices remain fixed solves a
+-discounted problem. In a no-indexation benchmark, let $x_t$ denote the
+-reset-price gap, $mc_t$ the log deviation of real marginal cost, and
+-$b_p\in(0,1)$ the effective discount factor. The local recursion is
++discounted problem. Return to the simple Calvo argument: a reset price matters
++today and at every later date on which the firm cannot reset again. The
++probability of remaining with the old price is $\xi_p\in(0,1)$; the share
++resetting is $1-\xi_p$. To isolate this mechanism, use a constant desired
++markup, no indexation and a zero-inflation steady state.
++\end{minipage}\par\smallskip
++
++Here $x_t$ is the reset-price gap, not the vector of hidden states used in the
++filter. Let $p_t^*$ and $p_t$ be the reset and aggregate log-price deviations,
++so $x_t=p_t^*-p_t$ and $\pi_t=p_t-p_{t-1}$. Let $mc_t$ be the log deviation
++of real marginal cost and $b_p\in(0,1)$ the effective discount factor. The
++product $b_p\xi_p$ discounts a future period and weights the chance that
++today's reset price still applies. The local recursion is
+ \begin{equation}
+ x_t=(1-b_p\xi_p)mc_t+b_p\xi_pE_t(x_{t+1}+\pi_{t+1}).
+ \label{eq:reader-bgs-c1-price-recursion}
+ \end{equation}
+-The corresponding price-index relation is
+-$x_t=\xi_p\pi_t/(1-\xi_p)$. Substitution gives
++The linearized price index averages the old and newly reset prices:
++\[
++p_t=\xi_p p_{t-1}+(1-\xi_p)p_t^*,
++\qquad
++\xi_p(p_t-p_{t-1})=(1-\xi_p)(p_t^*-p_t).
++\]
++Thus $x_t=\xi_p\pi_t/(1-\xi_p)$. Apply the same identity next period:
++\[
++E_t(x_{t+1}+\pi_{t+1})
++=\left(\frac{\xi_p}{1-\xi_p}+1\right)E_t\pi_{t+1}
++=\frac{E_t\pi_{t+1}}{1-\xi_p}.
++\]
++Substituting both expressions into the reset recursion yields
++\[
++\frac{\xi_p}{1-\xi_p}\pi_t
++=(1-b_p\xi_p)mc_t
+++\frac{b_p\xi_p}{1-\xi_p}E_t\pi_{t+1}.
++\]
++Multiplication by $(1-\xi_p)/\xi_p$ gives
+ \begin{equation}
+ \pi_t=b_pE_t\pi_{t+1}
+  +\frac{(1-\xi_p)(1-b_p\xi_p)}{\xi_p}mc_t.
+@@ -241,13 +297,19 @@
+ 
+ \subsubsection{Bank-capacity test: binding status and seller allocation}
+ 
+-\emph{Ambiguity tested and first receiver.} This auxiliary comparison asks
++This auxiliary comparison asks
+ whether a sale changes a binding bank capacity constraint or merely shifts
+ ownership outside the constrained balance sheet.  Its first BGS receivers are
+ the bank-held asset positions, the incentive multiplier, and the shadow values
+ in C.22--C.38.  The following two-asset system is an auxiliary
+ no-liquidity illustration. Let $A^k_t=Q_tS_t$ and $A^b_t=q_tB_t$ denote
+-bank-held market values. Its balance sheet and financing restriction are
++bank-held market values. Return here to the GK notation of the two-asset
++teaching example: $\theta$ is the divertible fraction of capital claims,
++and $\Delta\theta$ is the divertible fraction of bonds. Thus this auxiliary
++$\theta$ has a different meaning from the banker-survival probability in
++BGS C.38 above. Let $\lambda^b_t\geq0$ be the multiplier on the financing
++restriction; it plays the role assigned to $\mu_t$ in the BGS notation.
++The balance sheet and financing restriction are
+ \begin{align}
+ A^k_t+A^b_t&=N_t+D_t,\\
+ V_t&\geq\theta A^k_t+\Delta\theta A^b_t.
+@@ -255,8 +317,12 @@
+ \end{align}
+ Using its net-worth law, one extra unit of $A^k_t$ contributes
+ $R^k_{t+1}-R_{t+1}$ to next period's net worth, while one extra unit of $A^b_t$
+-contributes $R^b_{t+1}-R_{t+1}$. Multiplication by the household discount
+-factor and the marginal value of bank net worth gives
++contributes $R^b_{t+1}-R_{t+1}$. Here $R_{t+1}$ is the deposit funding
++return, and $\widetilde\Lambda_{t,t+1}$ combines household discounting
++with the marginal value of future bank net worth. Recall the earlier
++first-order condition: $(1+\hbox{multiplier})$ times the asset's shadow
++value equals the multiplier times its divertible fraction. Dividing by
++$1+\lambda^b_t$ and inserting each discounted excess return gives
+ \begin{align}
+ E_t\{\widetilde\Lambda_{t,t+1}(R^k_{t+1}-R_{t+1})\}
+  &=\frac{\lambda^b_t}{1+\lambda^b_t}\theta,\\
+@@ -291,6 +357,7 @@
+ impulse response therefore cannot identify the capacity channel unless the
+ seller allocation, constraint, and multiplier are reported.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \subsubsection{Liquidity must be carried through every receiver}
+ % BGS-VISUAL-P046 (D052)
+ \BGSVisualPlacement{P046}
+@@ -299,6 +366,7 @@
+ $L_t=L^q_t/P_t$ be the real funding quantity used in the earlier bank balance
+ sheet. If its steady state is zero, its deviation is an absolute level rather
+ than a log deviation. A quarterly-GDP-scaled observation is defined separately:
++\end{minipage}\par\smallskip
+ \begin{equation}
+ \widetilde L^{pp}_t=100\frac{L^q_t}{P_tY_t},
+ \qquad \bar L^q=0.
+@@ -365,7 +433,11 @@
+ distinct from the unconstrained steady gross rate used in our log deviations.
+ 
+ Fiscal accounts, policy quantities, and asset holdings must retain their own
+-units. Market clearing gives the stock identities
++units. Let $S_t$ denote outstanding capital claims and $B_t$ outstanding long
++bonds; the superscripts $h$, $b$ and $cb$ identify households, private banks and
++the central bank. Here $S$ names the financial claims on capital; the timing
++example used $K_t$ for the underlying physical stock. Market clearing gives
++the stock identities
+ \begin{align}
+ S_t&=S^h_t+S^b_t+S^{cb}_t,\\
+ B_t&=B^h_t+B^b_t+B^{cb}_t.
+@@ -419,7 +491,11 @@
+ deviations. Parameters remain fixed during this expansion; a parameter
+ comparative static would be an additional, separately defined perturbation.
+ 
+-The household equation has the C.52 structure
++Recall that lower-case $c_t$ and $l_t$ denote consumption and labor deviations.
++The feasible nominal-rate deviation is $r^n_t$, expected inflation is
++$E_t\pi_{t+1}$, and $v_{u,t}$ is the wedge added to the real deposit return.
++With $c_1$, $c_2$ and $c_3$ denoting the coefficients on habit, labor changes
++and the deposit return, the household equation has the C.52 structure
+ \begin{equation}
+ c_t=c_1c_{t-1}+(1-c_1)E_tc_{t+1}
+  +c_2(l_t-E_tl_{t+1})
+@@ -440,6 +516,7 @@
+ Until one of those routes supplies the missing relation and units, the
+ coefficient's provenance is unsupported.
+ 
++\par\bigskip\noindent\begin{minipage}{\textwidth}
+ \subsubsection{C.69--C.85 carry valuation into aggregates and data}
+ % BGS-VISUAL-P047 (D053)
+ \BGSVisualPlacement{P047}
+@@ -454,6 +531,7 @@
+ to net worth and spreads. Changing only the C.84--C.85 GDP conversion changes
+ the recorded representation unless that quantity is also substituted back
+ into a structural equation.
++\end{minipage}\par\smallskip
+ 
+ Pricing, holdings, and measurement are separate relations. The same asset
+ can appear in all three with different dates, units, and owners. A code equation

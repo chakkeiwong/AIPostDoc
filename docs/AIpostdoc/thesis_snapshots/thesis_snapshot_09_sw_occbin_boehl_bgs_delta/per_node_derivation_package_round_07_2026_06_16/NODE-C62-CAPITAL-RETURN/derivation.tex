@@ -1,0 +1,84 @@
+\section*{Node: \texttt{NODE-C62-CAPITAL-RETURN}}
+
+\subsection*{Question}
+
+The node asks whether BGS C.62 has been derived with enough timing and
+notation discipline to feed the bank shadow-value equations. Round 5 added a
+same-TeX derivation, but the row remains branch-sensitive because the printed
+BGS notation reuses \(k_t\) for objects that must be distinguished as
+installed capital and effective capital services.
+
+\subsection*{Level Payoff Identity}
+
+One unit of installed capital bought at the end of period \(t-1\) has gross
+payoff at \(t\)
+\begin{equation}
+R^k_t Q_{t-1}
+=MC_t\,MPK_t+(1-\delta)Q_t.
+\label{eq:r7-c62-level}
+\end{equation}
+The left side contains the realized capital return and the lagged purchase
+price. The right side contains the rental/marginal-product payoff and the
+undepreciated resale value.
+
+\subsection*{First-Order Expansion}
+
+Linearize the left side:
+\begin{equation}
+R^k_tQ_{t-1}
+=R^k\{1+r^k_t+q_{t-1}\}+o(1).
+\label{eq:r7-c62-left}
+\end{equation}
+Linearize the rental payoff:
+\begin{equation}
+MC_tMPK_t
+=MC^*MPK\{1+mct+mpk_t\}+o(1).
+\label{eq:r7-c62-payoff}
+\end{equation}
+For a Cobb-Douglas production block, the marginal-product movement can be
+written in BGS shorthand as
+\begin{equation}
+mpk_t=y_t-k^s_t,
+\label{eq:r7-c62-mpk}
+\end{equation}
+where \(k^s_t\) is effective capital services. This is the notation guard:
+the \(k_t\) in C.62 must be read as the effective-capital object entering
+production, not mechanically as current installed capital.
+
+\subsection*{Collected Linear Row}
+
+Subtract the steady-state identity
+\begin{equation}
+R^k=MC^*MPK+(1-\delta)
+\end{equation}
+from \eqref{eq:r7-c62-level}, collect first-order terms, and obtain
+\begin{equation}
+R^k(r^k_t+q_{t-1})
+=MC^*MPK(mct+y_t-k^s_t)+(1-\delta)q_t.
+\label{eq:r7-c62-collect}
+\end{equation}
+Rearrangement gives the BGS row:
+\begin{equation}
+R^k r^k_t
+=MC^*MPK(mct+y_t-k^s_t)+(1-\delta)q_t-R^k q_{t-1}.
+\label{eq:r7-c62-derived}
+\end{equation}
+
+\subsection*{Timing Consequence}
+
+The lagged price appears with \(R^k\) because the return is realized on a
+claim purchased at \(Q_{t-1}\). This timing must match C.55 direct household
+capital holdings and C.72 bank shadow values. A candidate that shifts
+\(q_{t-1}\) to \(q_t\), or reads \(k^s_t\) as current installed capital
+without the utilization bridge, changes the capital-return object passed to
+the bank block.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+C62_LEVEL_PAYOFF_DERIVATION_CONFIRMS_RK_Q_LAG_TERM
+C62_EFFECTIVE_CAPITAL_NOTATION_REMAINS_MANDATORY
+C62_TIMING_MUST_MATCH_C55_AND_C72
+C62_NOT_A_STANDALONE_EXECUTABLE_CERTIFICATE
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+\end{verbatim}

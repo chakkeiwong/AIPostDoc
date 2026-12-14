@@ -1,0 +1,7522 @@
+{
+  "artifacts": {
+    "analysis_dir": null,
+    "dynare_json": {},
+    "dynare_json_dir": null,
+    "macro_expanded_mod": null,
+    "model_ir": null,
+    "model_ir_v2": null,
+    "stderr_log": null,
+    "stdout_log": null
+  },
+  "declarations": {
+    "deterministic_exogenous": [],
+    "endogenous": [
+      "mu",
+      "nu_b",
+      "q",
+      "kb",
+      "qb",
+      "bb",
+      "cbl",
+      "nu_k",
+      "lamb_k",
+      "nu_n",
+      "n",
+      "omeg",
+      "rd",
+      "rk",
+      "rb",
+      "nn",
+      "kh",
+      "bh",
+      "k",
+      "b",
+      "eps_qe_k",
+      "eps_qe_b",
+      "eps_qe_k_GDP",
+      "eps_qe_b_GDP",
+      "rr",
+      "r",
+      "rn",
+      "Pi",
+      "y_gap",
+      "g",
+      "u",
+      "i",
+      "keff",
+      "mc",
+      "mpk",
+      "cap",
+      "eps_p",
+      "eps_i",
+      "eps_w",
+      "z",
+      "y",
+      "w",
+      "l",
+      "c",
+      "c_r",
+      "c_h2m",
+      "l_r",
+      "l_h2m",
+      "wh",
+      "yf",
+      "qf",
+      "rkf",
+      "i_f",
+      "kf",
+      "keff_f",
+      "capf",
+      "mpkf",
+      "wf",
+      "lf",
+      "rrf"
+    ],
+    "exogenous": [
+      "e_lk",
+      "e_cbl",
+      "e_qe_b",
+      "e_qe_k",
+      "e_i",
+      "e_p",
+      "e_u",
+      "e_g",
+      "e_z",
+      "e_r",
+      "e_cap",
+      "e_qf",
+      "e_wf",
+      "e_lf",
+      "e_capf",
+      "e_w"
+    ],
+    "observables": [],
+    "parameters": [
+      "LAMB_K",
+      "NU_K",
+      "NU_B",
+      "NU_N",
+      "NU_CBL",
+      "MU",
+      "OM",
+      "betabar",
+      "theta",
+      "gamma",
+      "RK",
+      "R",
+      "RB",
+      "QB",
+      "BB_Y",
+      "KB_Y",
+      "RCBL",
+      "Y",
+      "D_Y",
+      "N_Y",
+      "N_N",
+      "omega",
+      "lamb_cbl",
+      "lamb_b",
+      "pac",
+      "KH",
+      "BH",
+      "K",
+      "B",
+      "KB",
+      "BB",
+      "G_Y",
+      "B_Y",
+      "kap_tau",
+      "mat",
+      "rho_lk",
+      "rho_cbl",
+      "rho_qe_b1",
+      "rho_qe_b2",
+      "rho_qe_k1",
+      "rho_qe_k2",
+      "K_Y",
+      "rho",
+      "phi_pi",
+      "phi_y",
+      "phi_dy",
+      "phi_sprd",
+      "rho_u",
+      "rho_g",
+      "rho_gz",
+      "rho_i",
+      "rho_p",
+      "rho_z",
+      "rho_w",
+      "mu_p",
+      "mu_w",
+      "phiss",
+      "MC",
+      "MPK",
+      "delta",
+      "psi",
+      "kappa",
+      "i_p",
+      "k_1",
+      "alpha",
+      "Phi_p",
+      "C_Y",
+      "I_Y",
+      "rkky",
+      "h",
+      "sig_c",
+      "c_2",
+      "sig_l",
+      "lamda",
+      "i_w",
+      "kappa_w"
+    ]
+  },
+  "diagnostics": {
+    "errors": [],
+    "limitations": [
+      "source parsing is conservative and does not replace Dynare AST/JSON artifacts",
+      "model_ir.v1 is a coding-agent bridge and not a full Dynare semantic model"
+    ]
+  },
+  "dynare_json": {
+    "artifacts": {},
+    "available": false,
+    "requested": false,
+    "summary": {}
+  },
+  "equations": [
+    {
+      "id": "eq_001",
+      "lead_lag_usage": {},
+      "lhs": "cap",
+      "residual_form": "cap - (e_cap)",
+      "rhs": "e_cap",
+      "source_text": "cap = e_cap",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "cap"
+        ],
+        "exogenous": [
+          "e_cap"
+        ],
+        "parameters": []
+      },
+      "tags": {
+        "name": "driver_utilization_boundary"
+      }
+    },
+    {
+      "id": "eq_002",
+      "lead_lag_usage": {
+        "Pi": [
+          1
+        ],
+        "c_r": [
+          -1,
+          1
+        ],
+        "l_r": [
+          1
+        ]
+      },
+      "lhs": "c_r",
+      "residual_form": "c_r - ((h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u))",
+      "rhs": "(h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u)",
+      "source_text": "c_r = (h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "Pi",
+          "c_r",
+          "l_r",
+          "r",
+          "u"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "c_2",
+          "gamma",
+          "h",
+          "sig_c"
+        ]
+      },
+      "tags": {
+        "name": "C52_consumption_euler_ricardian"
+      }
+    },
+    {
+      "id": "eq_003",
+      "lead_lag_usage": {},
+      "lhs": "c_h2m",
+      "residual_form": "c_h2m - (w + l_h2m)",
+      "rhs": "w + l_h2m",
+      "source_text": "c_h2m = w + l_h2m",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "c_h2m",
+          "l_h2m",
+          "w"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "C52_h2m_consumption_rule"
+      }
+    },
+    {
+      "id": "eq_004",
+      "lead_lag_usage": {
+        "c_r": [
+          -1
+        ]
+      },
+      "lhs": "wh",
+      "residual_form": "wh - (1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r)",
+      "rhs": "1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r",
+      "source_text": "wh = 1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "c_r",
+          "l_r",
+          "wh"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "gamma",
+          "h",
+          "sig_l"
+        ]
+      },
+      "tags": {
+        "name": "C57_wage_mrs_ricardian"
+      }
+    },
+    {
+      "id": "eq_005",
+      "lead_lag_usage": {
+        "c_h2m": [
+          -1
+        ]
+      },
+      "lhs": "wh",
+      "residual_form": "wh - (1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m)",
+      "rhs": "1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m",
+      "source_text": "wh = 1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "c_h2m",
+          "l_h2m",
+          "wh"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "gamma",
+          "h",
+          "sig_l"
+        ]
+      },
+      "tags": {
+        "name": "C57_wage_mrs_h2m"
+      }
+    },
+    {
+      "id": "eq_006",
+      "lead_lag_usage": {},
+      "lhs": "l",
+      "residual_form": "l - (lamda*l_h2m + (1-lamda)*l_r)",
+      "rhs": "lamda*l_h2m + (1-lamda)*l_r",
+      "source_text": "l = lamda*l_h2m + (1-lamda)*l_r",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "l",
+          "l_h2m",
+          "l_r"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "lamda"
+        ]
+      },
+      "tags": {
+        "name": "HH_labor_aggregation"
+      }
+    },
+    {
+      "id": "eq_007",
+      "lead_lag_usage": {},
+      "lhs": "c",
+      "residual_form": "c - (lamda*c_h2m + (1-lamda)*c_r)",
+      "rhs": "lamda*c_h2m + (1-lamda)*c_r",
+      "source_text": "c = lamda*c_h2m + (1-lamda)*c_r",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "c",
+          "c_h2m",
+          "c_r"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "lamda"
+        ]
+      },
+      "tags": {
+        "name": "HH_consumption_aggregation"
+      }
+    },
+    {
+      "id": "eq_008",
+      "lead_lag_usage": {},
+      "lhs": "mc",
+      "residual_form": "mc - (w - z + alpha*(l-keff))",
+      "rhs": "w - z + alpha*(l-keff)",
+      "source_text": "mc = w - z + alpha*(l-keff)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "keff",
+          "l",
+          "mc",
+          "w",
+          "z"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "alpha"
+        ]
+      },
+      "tags": {
+        "name": "C60_marginal_cost_actual_side"
+      }
+    },
+    {
+      "id": "eq_009",
+      "lead_lag_usage": {
+        "i": [
+          -1,
+          1
+        ]
+      },
+      "lhs": "i",
+      "residual_form": "i - ((1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i)",
+      "rhs": "(1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i",
+      "source_text": "i = (1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_i",
+          "i",
+          "q"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "betabar",
+          "gamma",
+          "phiss"
+        ]
+      },
+      "tags": {
+        "name": "C58_investment_euler_actual_side"
+      }
+    },
+    {
+      "id": "eq_010",
+      "lead_lag_usage": {},
+      "lhs": "mpk",
+      "residual_form": "mpk - (w + l - keff)",
+      "rhs": "w + l - keff",
+      "source_text": "mpk = w + l - keff",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "keff",
+          "l",
+          "mpk",
+          "w"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "C60_marginal_product_actual_side"
+      }
+    },
+    {
+      "id": "eq_011",
+      "lead_lag_usage": {
+        "k": [
+          -1
+        ]
+      },
+      "lhs": "keff",
+      "residual_form": "keff - (k(-1) + cap)",
+      "rhs": "k(-1) + cap",
+      "source_text": "keff = k(-1) + cap",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "cap",
+          "k",
+          "keff"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "C61_effective_capital_actual_side"
+      }
+    },
+    {
+      "id": "eq_012",
+      "lead_lag_usage": {
+        "q": [
+          -1
+        ]
+      },
+      "lhs": "RK*rk",
+      "residual_form": "RK*rk - (MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1))",
+      "rhs": "MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1)",
+      "source_text": "RK*rk = MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "keff",
+          "mc",
+          "q",
+          "rk",
+          "y"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "MC",
+          "MPK",
+          "RK",
+          "delta"
+        ]
+      },
+      "tags": {
+        "name": "C62_real_return_on_capital_actual_side"
+      }
+    },
+    {
+      "id": "eq_013",
+      "lead_lag_usage": {
+        "k": [
+          -1
+        ]
+      },
+      "lhs": "k",
+      "residual_form": "k - ((1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i)",
+      "rhs": "(1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+      "source_text": "k = (1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_i",
+          "i",
+          "k"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "betabar",
+          "gamma",
+          "k_1",
+          "phiss"
+        ]
+      },
+      "tags": {
+        "name": "C64_capital_accumulation_actual_side"
+      }
+    },
+    {
+      "id": "eq_014",
+      "lead_lag_usage": {
+        "Pi": [
+          -1,
+          1
+        ]
+      },
+      "lhs": "Pi",
+      "residual_form": "Pi - ((1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p)",
+      "rhs": "(1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p",
+      "source_text": "Pi = (1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "Pi",
+          "eps_p",
+          "mc"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "betabar",
+          "gamma",
+          "i_p",
+          "kappa"
+        ]
+      },
+      "tags": {
+        "name": "C67_nk_phillips_curve_actual_side"
+      }
+    },
+    {
+      "id": "eq_015",
+      "lead_lag_usage": {
+        "Pi": [
+          -1,
+          1
+        ],
+        "w": [
+          -1,
+          1
+        ]
+      },
+      "lhs": "w",
+      "residual_form": "w - ((1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w)",
+      "rhs": "(1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w",
+      "source_text": "w = (1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "Pi",
+          "eps_w",
+          "w",
+          "wh"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "betabar",
+          "gamma",
+          "i_w",
+          "kappa_w"
+        ]
+      },
+      "tags": {
+        "name": "C68_wage_phillips_curve_actual_side"
+      }
+    },
+    {
+      "id": "eq_016",
+      "lead_lag_usage": {},
+      "lhs": "y",
+      "residual_form": "y - (C_Y*c + I_Y*i + g + rkky*cap)",
+      "rhs": "C_Y*c + I_Y*i + g + rkky*cap",
+      "source_text": "y = C_Y*c + I_Y*i + g + rkky*cap",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "c",
+          "cap",
+          "g",
+          "i",
+          "y"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "C_Y",
+          "I_Y",
+          "rkky"
+        ]
+      },
+      "tags": {
+        "name": "C66_resource_constraint_actual_side"
+      }
+    },
+    {
+      "id": "eq_017",
+      "lead_lag_usage": {},
+      "lhs": "y",
+      "residual_form": "y - (Phi_p*(alpha*keff + (1-alpha)*l + z))",
+      "rhs": "Phi_p*(alpha*keff + (1-alpha)*l + z)",
+      "source_text": "y = Phi_p*(alpha*keff + (1-alpha)*l + z)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "keff",
+          "l",
+          "y",
+          "z"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "Phi_p",
+          "alpha"
+        ]
+      },
+      "tags": {
+        "name": "C65_production_actual_side"
+      }
+    },
+    {
+      "id": "eq_018",
+      "lead_lag_usage": {
+        "z": [
+          -1
+        ]
+      },
+      "lhs": "z",
+      "residual_form": "z - (rho_z*z(-1) + e_z)",
+      "rhs": "rho_z*z(-1) + e_z",
+      "source_text": "z = rho_z*z(-1) + e_z",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "z"
+        ],
+        "exogenous": [
+          "e_z"
+        ],
+        "parameters": [
+          "rho_z"
+        ]
+      },
+      "tags": {
+        "name": "C87_technology_process"
+      }
+    },
+    {
+      "id": "eq_019",
+      "lead_lag_usage": {
+        "e_p": [
+          -1
+        ],
+        "eps_p": [
+          -1
+        ]
+      },
+      "lhs": "eps_p",
+      "residual_form": "eps_p - (rho_p*eps_p(-1) + e_p - mu_p*e_p(-1))",
+      "rhs": "rho_p*eps_p(-1) + e_p - mu_p*e_p(-1)",
+      "source_text": "eps_p = rho_p*eps_p(-1) + e_p - mu_p*e_p(-1)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_p"
+        ],
+        "exogenous": [
+          "e_p"
+        ],
+        "parameters": [
+          "mu_p",
+          "rho_p"
+        ]
+      },
+      "tags": {
+        "name": "C89_price_markup_shock"
+      }
+    },
+    {
+      "id": "eq_020",
+      "lead_lag_usage": {
+        "e_w": [
+          -1
+        ],
+        "eps_w": [
+          -1
+        ]
+      },
+      "lhs": "eps_w",
+      "residual_form": "eps_w - (rho_w*eps_w(-1) + e_w - mu_w*e_w(-1))",
+      "rhs": "rho_w*eps_w(-1) + e_w - mu_w*e_w(-1)",
+      "source_text": "eps_w = rho_w*eps_w(-1) + e_w - mu_w*e_w(-1)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_w"
+        ],
+        "exogenous": [
+          "e_w"
+        ],
+        "parameters": [
+          "mu_w",
+          "rho_w"
+        ]
+      },
+      "tags": {
+        "name": "C90_wage_markup_shock"
+      }
+    },
+    {
+      "id": "eq_021",
+      "lead_lag_usage": {
+        "eps_i": [
+          -1
+        ]
+      },
+      "lhs": "eps_i",
+      "residual_form": "eps_i - (rho_i*eps_i(-1) + e_i)",
+      "rhs": "rho_i*eps_i(-1) + e_i",
+      "source_text": "eps_i = rho_i*eps_i(-1) + e_i",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_i"
+        ],
+        "exogenous": [
+          "e_i"
+        ],
+        "parameters": [
+          "rho_i"
+        ]
+      },
+      "tags": {
+        "name": "C91_investment_efficiency_shock"
+      }
+    },
+    {
+      "id": "eq_022",
+      "lead_lag_usage": {},
+      "lhs": "qf",
+      "residual_form": "qf - (e_qf)",
+      "rhs": "e_qf",
+      "source_text": "qf = e_qf",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "qf"
+        ],
+        "exogenous": [
+          "e_qf"
+        ],
+        "parameters": []
+      },
+      "tags": {
+        "name": "driver_flexible_capital_price_boundary"
+      }
+    },
+    {
+      "id": "eq_023",
+      "lead_lag_usage": {},
+      "lhs": "wf",
+      "residual_form": "wf - (e_wf)",
+      "rhs": "e_wf",
+      "source_text": "wf = e_wf",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "wf"
+        ],
+        "exogenous": [
+          "e_wf"
+        ],
+        "parameters": []
+      },
+      "tags": {
+        "name": "driver_flexible_wage_boundary"
+      }
+    },
+    {
+      "id": "eq_024",
+      "lead_lag_usage": {},
+      "lhs": "lf",
+      "residual_form": "lf - (e_lf)",
+      "rhs": "e_lf",
+      "source_text": "lf = e_lf",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "lf"
+        ],
+        "exogenous": [
+          "e_lf"
+        ],
+        "parameters": []
+      },
+      "tags": {
+        "name": "driver_flexible_labor_boundary"
+      }
+    },
+    {
+      "id": "eq_025",
+      "lead_lag_usage": {},
+      "lhs": "capf",
+      "residual_form": "capf - (e_capf)",
+      "rhs": "e_capf",
+      "source_text": "capf = e_capf",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "capf"
+        ],
+        "exogenous": [
+          "e_capf"
+        ],
+        "parameters": []
+      },
+      "tags": {
+        "name": "driver_flexible_utilization_boundary"
+      }
+    },
+    {
+      "id": "eq_026",
+      "lead_lag_usage": {
+        "kf": [
+          -1
+        ]
+      },
+      "lhs": "keff_f",
+      "residual_form": "keff_f - (kf(-1) + capf)",
+      "rhs": "kf(-1) + capf",
+      "source_text": "keff_f = kf(-1) + capf",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "capf",
+          "keff_f",
+          "kf"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "F1_flexible_effective_capital"
+      }
+    },
+    {
+      "id": "eq_027",
+      "lead_lag_usage": {},
+      "lhs": "mpkf",
+      "residual_form": "mpkf - (psi/(1-psi)*capf)",
+      "rhs": "psi/(1-psi)*capf",
+      "source_text": "mpkf = psi/(1-psi)*capf",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "capf",
+          "mpkf"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "psi"
+        ]
+      },
+      "tags": {
+        "name": "F2_flexible_mpk_utilization"
+      }
+    },
+    {
+      "id": "eq_028",
+      "lead_lag_usage": {},
+      "lhs": "mpkf",
+      "residual_form": "mpkf - (wf + lf - keff_f)",
+      "rhs": "wf + lf - keff_f",
+      "source_text": "mpkf = wf + lf - keff_f",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "keff_f",
+          "lf",
+          "mpkf",
+          "wf"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "F3_flexible_mpk_production"
+      }
+    },
+    {
+      "id": "eq_029",
+      "lead_lag_usage": {
+        "i_f": [
+          -1,
+          1
+        ]
+      },
+      "lhs": "i_f",
+      "residual_form": "i_f - ((1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i)",
+      "rhs": "(1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i",
+      "source_text": "i_f = (1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_i",
+          "i_f",
+          "qf"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "betabar",
+          "gamma",
+          "phiss"
+        ]
+      },
+      "tags": {
+        "name": "F4_flexible_investment_euler"
+      }
+    },
+    {
+      "id": "eq_030",
+      "lead_lag_usage": {
+        "qf": [
+          -1
+        ]
+      },
+      "lhs": "RK*rkf",
+      "residual_form": "RK*rkf - (MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1))",
+      "rhs": "MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1)",
+      "source_text": "RK*rkf = MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "keff_f",
+          "qf",
+          "rkf",
+          "yf"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "MC",
+          "MPK",
+          "RK",
+          "delta"
+        ]
+      },
+      "tags": {
+        "name": "F5_flexible_capital_return"
+      }
+    },
+    {
+      "id": "eq_031",
+      "lead_lag_usage": {
+        "kf": [
+          -1
+        ]
+      },
+      "lhs": "kf",
+      "residual_form": "kf - ((1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i)",
+      "rhs": "(1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+      "source_text": "kf = (1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_i",
+          "i_f",
+          "kf"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "betabar",
+          "gamma",
+          "k_1",
+          "phiss"
+        ]
+      },
+      "tags": {
+        "name": "F6_flexible_capital_accumulation"
+      }
+    },
+    {
+      "id": "eq_032",
+      "lead_lag_usage": {
+        "rkf": [
+          1
+        ]
+      },
+      "lhs": "rrf + u",
+      "residual_form": "rrf + u - (rkf(+1))",
+      "rhs": "rkf(+1)",
+      "source_text": "rrf + u = rkf(+1)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "rkf",
+          "rrf",
+          "u"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "F7_flexible_return_link"
+      }
+    },
+    {
+      "id": "eq_033",
+      "lead_lag_usage": {},
+      "lhs": "y_gap",
+      "residual_form": "y_gap - (y - yf)",
+      "rhs": "y - yf",
+      "source_text": "y_gap = y - yf",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "y",
+          "y_gap",
+          "yf"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "F8_output_gap_definition"
+      }
+    },
+    {
+      "id": "eq_034",
+      "lead_lag_usage": {
+        "g": [
+          -1
+        ]
+      },
+      "lhs": "g",
+      "residual_form": "g - (rho_g*g(-1) + e_g + rho_gz*e_z)",
+      "rhs": "rho_g*g(-1) + e_g + rho_gz*e_z",
+      "source_text": "g = rho_g*g(-1) + e_g + rho_gz*e_z",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "g"
+        ],
+        "exogenous": [
+          "e_g",
+          "e_z"
+        ],
+        "parameters": [
+          "rho_g",
+          "rho_gz"
+        ]
+      },
+      "tags": {
+        "name": "C88_government_spending_ar1"
+      }
+    },
+    {
+      "id": "eq_035",
+      "lead_lag_usage": {
+        "u": [
+          -1
+        ]
+      },
+      "lhs": "u",
+      "residual_form": "u - (rho_u*u(-1) + e_u)",
+      "rhs": "rho_u*u(-1) + e_u",
+      "source_text": "u = rho_u*u(-1) + e_u",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "u"
+        ],
+        "exogenous": [
+          "e_u"
+        ],
+        "parameters": [
+          "rho_u"
+        ]
+      },
+      "tags": {
+        "name": "C92_risk_premium_ar1"
+      }
+    },
+    {
+      "id": "eq_036",
+      "lead_lag_usage": {
+        "rk": [
+          1
+        ]
+      },
+      "lhs": "pac*KH*kh",
+      "residual_form": "pac*KH*kh - ((RK/R)*(rk(+1)-rd))",
+      "rhs": "(RK/R)*(rk(+1)-rd)",
+      "source_text": "pac*KH*kh = (RK/R)*(rk(+1)-rd)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "kh",
+          "rd",
+          "rk"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "KH",
+          "R",
+          "RK",
+          "pac"
+        ]
+      },
+      "tags": {
+        "name": "HH_capital_share"
+      }
+    },
+    {
+      "id": "eq_037",
+      "lead_lag_usage": {
+        "rb": [
+          1
+        ]
+      },
+      "lhs": "pac*BH*bh",
+      "residual_form": "pac*BH*bh - ((RB/R)*(rb(+1)-rd))",
+      "rhs": "(RB/R)*(rb(+1)-rd)",
+      "source_text": "pac*BH*bh = (RB/R)*(rb(+1)-rd)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "bh",
+          "rb",
+          "rd"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "BH",
+          "R",
+          "RB",
+          "pac"
+        ]
+      },
+      "tags": {
+        "name": "HH_bond_share"
+      }
+    },
+    {
+      "id": "eq_038",
+      "lead_lag_usage": {},
+      "lhs": "mu",
+      "residual_form": "mu - (LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k))",
+      "rhs": "LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k)",
+      "source_text": "mu = LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "lamb_k",
+          "mu",
+          "nu_k"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "LAMB_K",
+          "NU_K"
+        ]
+      },
+      "tags": {
+        "name": "C69_incentive_multiplier_foc"
+      }
+    },
+    {
+      "id": "eq_039",
+      "lead_lag_usage": {},
+      "lhs": "nu_b",
+      "residual_form": "nu_b - (nu_k - lamb_k)",
+      "rhs": "nu_k - lamb_k",
+      "source_text": "nu_b = nu_k - lamb_k",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "lamb_k",
+          "nu_b",
+          "nu_k"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "C70_bond_shadow_value_relative_to_capital"
+      }
+    },
+    {
+      "id": "eq_040",
+      "lead_lag_usage": {},
+      "lhs": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k",
+      "residual_form": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k - (QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl)",
+      "rhs": "QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl",
+      "source_text": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "bb",
+          "cbl",
+          "kb",
+          "lamb_k",
+          "n",
+          "nu_b",
+          "nu_k",
+          "nu_n",
+          "q",
+          "qb"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "BB_Y",
+          "KB_Y",
+          "LAMB_K",
+          "NU_B",
+          "NU_CBL",
+          "NU_K",
+          "NU_N",
+          "N_Y",
+          "QB",
+          "lamb_b",
+          "lamb_cbl"
+        ]
+      },
+      "tags": {
+        "name": "C71_bank_asset_supply_or_incentive_foc"
+      }
+    },
+    {
+      "id": "eq_041",
+      "lead_lag_usage": {
+        "omeg": [
+          1
+        ],
+        "rk": [
+          1
+        ]
+      },
+      "lhs": "nu_k*NU_K",
+      "residual_form": "nu_k*NU_K - (betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R))",
+      "rhs": "betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R)",
+      "source_text": "nu_k*NU_K = betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "nu_k",
+          "omeg",
+          "rd",
+          "rk"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "NU_K",
+          "OM",
+          "R",
+          "RK",
+          "betabar"
+        ]
+      },
+      "tags": {
+        "name": "C72_shadow_value_capital_assets"
+      }
+    },
+    {
+      "id": "eq_042",
+      "lead_lag_usage": {
+        "omeg": [
+          1
+        ],
+        "rb": [
+          1
+        ]
+      },
+      "lhs": "nu_b*NU_B",
+      "residual_form": "nu_b*NU_B - (betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R))",
+      "rhs": "betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R)",
+      "source_text": "nu_b*NU_B = betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "nu_b",
+          "omeg",
+          "rb",
+          "rd"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "NU_B",
+          "OM",
+          "R",
+          "RB",
+          "betabar"
+        ]
+      },
+      "tags": {
+        "name": "C73_shadow_value_government_bonds"
+      }
+    },
+    {
+      "id": "eq_043",
+      "lead_lag_usage": {
+        "omeg": [
+          1
+        ]
+      },
+      "lhs": "nu_n",
+      "residual_form": "nu_n - (omeg(+1) + rd)",
+      "rhs": "omeg(+1) + rd",
+      "source_text": "nu_n = omeg(+1) + rd",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "nu_n",
+          "omeg",
+          "rd"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "C74_shadow_value_net_worth"
+      }
+    },
+    {
+      "id": "eq_044",
+      "lead_lag_usage": {
+        "rd": [
+          -1
+        ]
+      },
+      "lhs": "omeg*OM",
+      "residual_form": "omeg*OM - (-rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu))",
+      "rhs": "-rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu)",
+      "source_text": "omeg*OM = -rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "mu",
+          "nu_n",
+          "omeg",
+          "rd"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "MU",
+          "NU_N",
+          "OM",
+          "theta"
+        ]
+      },
+      "tags": {
+        "name": "C75_banker_sdf_yaml_sign_world"
+      }
+    },
+    {
+      "id": "eq_045",
+      "lead_lag_usage": {
+        "bb": [
+          -1
+        ],
+        "cbl": [
+          -1
+        ],
+        "kb": [
+          -1
+        ],
+        "n": [
+          -1
+        ],
+        "q": [
+          -1
+        ],
+        "qb": [
+          -1
+        ],
+        "rd": [
+          -1
+        ]
+      },
+      "lhs": "n*N_Y",
+      "residual_form": "n*N_Y - (theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N)",
+      "rhs": "theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N",
+      "source_text": "n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "bb",
+          "cbl",
+          "kb",
+          "n",
+          "nn",
+          "q",
+          "qb",
+          "rb",
+          "rd",
+          "rk"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "BB_Y",
+          "D_Y",
+          "KB_Y",
+          "N_N",
+          "N_Y",
+          "QB",
+          "R",
+          "RB",
+          "RCBL",
+          "RK",
+          "Y",
+          "gamma",
+          "theta"
+        ]
+      },
+      "tags": {
+        "name": "C76_old_banker_networth_law"
+      }
+    },
+    {
+      "id": "eq_046",
+      "lead_lag_usage": {
+        "bb": [
+          -1
+        ],
+        "kb": [
+          -1
+        ],
+        "q": [
+          -1
+        ],
+        "qb": [
+          -1
+        ]
+      },
+      "lhs": "nn*N_N",
+      "residual_form": "nn*N_N - (omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1))))",
+      "rhs": "omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1)))",
+      "source_text": "nn*N_N = omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1)))",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "bb",
+          "kb",
+          "nn",
+          "q",
+          "qb"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "BB_Y",
+          "KB_Y",
+          "N_N",
+          "QB",
+          "gamma",
+          "omega"
+        ]
+      },
+      "tags": {
+        "name": "C77_new_banker_entry_paper_bank_held_world"
+      }
+    },
+    {
+      "id": "eq_047",
+      "lead_lag_usage": {
+        "b": [
+          -1
+        ],
+        "qb": [
+          -1
+        ]
+      },
+      "lhs": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma",
+      "residual_form": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma - (QB*B_Y*(qb+b))",
+      "rhs": "QB*B_Y*(qb+b)",
+      "source_text": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma = QB*B_Y*(qb+b)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "b",
+          "g",
+          "qb",
+          "rb"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "B_Y",
+          "G_Y",
+          "QB",
+          "RB",
+          "gamma",
+          "kap_tau"
+        ]
+      },
+      "tags": {
+        "name": "C78_government_budget_constraint"
+      }
+    },
+    {
+      "id": "eq_048",
+      "lead_lag_usage": {
+        "qb": [
+          -1
+        ]
+      },
+      "lhs": "RB*(rb+qb(-1))",
+      "residual_form": "RB*(rb+qb(-1)) - (mat*qb)",
+      "rhs": "mat*qb",
+      "source_text": "RB*(rb+qb(-1)) = mat*qb",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "qb",
+          "rb"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "RB",
+          "mat"
+        ]
+      },
+      "tags": {
+        "name": "C79_long_bond_return_yaml_primitive_world"
+      }
+    },
+    {
+      "id": "eq_049",
+      "lead_lag_usage": {},
+      "lhs": "k",
+      "residual_form": "k - (KH/K*kh + KB/K*kb + eps_qe_k)",
+      "rhs": "KH/K*kh + KB/K*kb + eps_qe_k",
+      "source_text": "k = KH/K*kh + KB/K*kb + eps_qe_k",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_qe_k",
+          "k",
+          "kb",
+          "kh"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "K",
+          "KB",
+          "KH"
+        ]
+      },
+      "tags": {
+        "name": "C82_capital_market_clearing"
+      }
+    },
+    {
+      "id": "eq_050",
+      "lead_lag_usage": {},
+      "lhs": "b",
+      "residual_form": "b - (BH/B*bh + BB/B*bb + eps_qe_b)",
+      "rhs": "BH/B*bh + BB/B*bb + eps_qe_b",
+      "source_text": "b = BH/B*bh + BB/B*bb + eps_qe_b",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "b",
+          "bb",
+          "bh",
+          "eps_qe_b"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "B",
+          "BB",
+          "BH"
+        ]
+      },
+      "tags": {
+        "name": "C83_bond_market_clearing"
+      }
+    },
+    {
+      "id": "eq_051",
+      "lead_lag_usage": {},
+      "lhs": "eps_qe_k_GDP",
+      "residual_form": "eps_qe_k_GDP - (K_Y/4*eps_qe_k)",
+      "rhs": "K_Y/4*eps_qe_k",
+      "source_text": "eps_qe_k_GDP = K_Y/4*eps_qe_k",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_qe_k",
+          "eps_qe_k_GDP"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "K_Y"
+        ]
+      },
+      "tags": {
+        "name": "C84_qe_capital_gdp_transform"
+      }
+    },
+    {
+      "id": "eq_052",
+      "lead_lag_usage": {},
+      "lhs": "eps_qe_b_GDP",
+      "residual_form": "eps_qe_b_GDP - (QB*B_Y/4*eps_qe_b)",
+      "rhs": "QB*B_Y/4*eps_qe_b",
+      "source_text": "eps_qe_b_GDP = QB*B_Y/4*eps_qe_b",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_qe_b",
+          "eps_qe_b_GDP"
+        ],
+        "exogenous": [],
+        "parameters": [
+          "B_Y",
+          "QB"
+        ]
+      },
+      "tags": {
+        "name": "C85_qe_bond_gdp_transform"
+      }
+    },
+    {
+      "id": "eq_053",
+      "lead_lag_usage": {
+        "lamb_k": [
+          -1
+        ]
+      },
+      "lhs": "lamb_k",
+      "residual_form": "lamb_k - (rho_lk*lamb_k(-1) + 10*e_lk)",
+      "rhs": "rho_lk*lamb_k(-1) + 10*e_lk",
+      "source_text": "lamb_k = rho_lk*lamb_k(-1) + 10*e_lk",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "lamb_k"
+        ],
+        "exogenous": [
+          "e_lk"
+        ],
+        "parameters": [
+          "rho_lk"
+        ]
+      },
+      "tags": {
+        "name": "C93_divertibility_shock"
+      }
+    },
+    {
+      "id": "eq_054",
+      "lead_lag_usage": {
+        "cbl": [
+          -1
+        ]
+      },
+      "lhs": "cbl",
+      "residual_form": "cbl - (rho_cbl*cbl(-1) + e_cbl)",
+      "rhs": "rho_cbl*cbl(-1) + e_cbl",
+      "source_text": "cbl = rho_cbl*cbl(-1) + e_cbl",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "cbl"
+        ],
+        "exogenous": [
+          "e_cbl"
+        ],
+        "parameters": [
+          "rho_cbl"
+        ]
+      },
+      "tags": {
+        "name": "C96_cbl_ar1"
+      }
+    },
+    {
+      "id": "eq_055",
+      "lead_lag_usage": {
+        "eps_qe_k_GDP": [
+          -2,
+          -1
+        ]
+      },
+      "lhs": "eps_qe_k_GDP",
+      "residual_form": "eps_qe_k_GDP - (rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k)",
+      "rhs": "rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k",
+      "source_text": "eps_qe_k_GDP = rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_qe_k_GDP"
+        ],
+        "exogenous": [
+          "e_qe_k"
+        ],
+        "parameters": [
+          "rho_qe_k1",
+          "rho_qe_k2"
+        ]
+      },
+      "tags": {
+        "name": "C94_qe_capital_ar2_exogenous_world"
+      }
+    },
+    {
+      "id": "eq_056",
+      "lead_lag_usage": {
+        "eps_qe_b_GDP": [
+          -2,
+          -1
+        ]
+      },
+      "lhs": "eps_qe_b_GDP",
+      "residual_form": "eps_qe_b_GDP - (rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b)",
+      "rhs": "rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b",
+      "source_text": "eps_qe_b_GDP = rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "eps_qe_b_GDP"
+        ],
+        "exogenous": [
+          "e_qe_b"
+        ],
+        "parameters": [
+          "rho_qe_b1",
+          "rho_qe_b2"
+        ]
+      },
+      "tags": {
+        "name": "C95_qe_bond_ar2_exogenous_world"
+      }
+    },
+    {
+      "id": "eq_057",
+      "lead_lag_usage": {
+        "Pi": [
+          1
+        ]
+      },
+      "lhs": "rr",
+      "residual_form": "rr - (r - Pi(+1))",
+      "rhs": "r - Pi(+1)",
+      "source_text": "rr = r - Pi(+1)",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "Pi",
+          "r",
+          "rr"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "Fisher_real_rate"
+      }
+    },
+    {
+      "id": "eq_058",
+      "lead_lag_usage": {},
+      "lhs": "rd",
+      "residual_form": "rd - (rr + u)",
+      "rhs": "rr + u",
+      "source_text": "rd = rr + u",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "rd",
+          "rr",
+          "u"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "Deposit_return"
+      }
+    },
+    {
+      "id": "eq_059",
+      "lead_lag_usage": {
+        "rk": [
+          1
+        ],
+        "rn": [
+          -1
+        ],
+        "y_gap": [
+          -1
+        ]
+      },
+      "lhs": "rn",
+      "residual_form": "rn - (rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r)",
+      "rhs": "rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r",
+      "source_text": "rn = rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "Pi",
+          "rd",
+          "rk",
+          "rn",
+          "y_gap"
+        ],
+        "exogenous": [
+          "e_r"
+        ],
+        "parameters": [
+          "phi_dy",
+          "phi_pi",
+          "phi_sprd",
+          "phi_y",
+          "rho"
+        ]
+      },
+      "tags": {
+        "name": "Taylor_shadow_rate"
+      }
+    },
+    {
+      "id": "eq_060",
+      "lead_lag_usage": {},
+      "lhs": "r",
+      "residual_form": "r - (rn)",
+      "rhs": "rn",
+      "source_text": "r = rn",
+      "symbols": {
+        "deterministic_exogenous": [],
+        "endogenous": [
+          "r",
+          "rn"
+        ],
+        "exogenous": [],
+        "parameters": []
+      },
+      "tags": {
+        "name": "OBC_source_constraint_placeholder"
+      }
+    }
+  ],
+  "estimation": {
+    "estimated_params": []
+  },
+  "evidence_sources": [
+    "source_heuristic",
+    "macro_expanded_source",
+    "dynare_json"
+  ],
+  "macro_expansion": {
+    "artifact": null,
+    "available": false,
+    "requested": false
+  },
+  "model": {
+    "entry_file": "/tmp/dynaremcp_bgs_real_test/05_dynare_model/branches/bgs-branch-iter07-a/diagnostic_candidate_mod.mod",
+    "entry_filename": "diagnostic_candidate_mod.mod",
+    "source_root": "/tmp/dynaremcp_bgs_real_test/05_dynare_model/branches/bgs-branch-iter07-a"
+  },
+  "model_ir": {
+    "artifacts": {
+      "dynare_json": {},
+      "dynare_json_dir": null,
+      "macro_expanded_mod": null,
+      "model_ir": null
+    },
+    "diagnostics": {
+      "dynare_json_requested": false,
+      "equation_count": 60,
+      "limitations": [
+        "minimal_model_ir_v1",
+        "equation parsing is conservative and does not replace Dynare AST/JSON artifacts"
+      ],
+      "macro_expansion_requested": false
+    },
+    "dynare_json": {
+      "artifacts": {},
+      "available": false,
+      "requested": false,
+      "summary": {}
+    },
+    "equations": [
+      {
+        "id": "eq_001",
+        "lead_lag_usage": {},
+        "lhs": "cap",
+        "residual_form": "cap - (e_cap)",
+        "rhs": "e_cap",
+        "source_text": "cap = e_cap",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "cap"
+          ],
+          "exogenous": [
+            "e_cap"
+          ],
+          "parameters": []
+        },
+        "tags": {
+          "name": "driver_utilization_boundary"
+        }
+      },
+      {
+        "id": "eq_002",
+        "lead_lag_usage": {
+          "Pi": [
+            1
+          ],
+          "c_r": [
+            -1,
+            1
+          ],
+          "l_r": [
+            1
+          ]
+        },
+        "lhs": "c_r",
+        "residual_form": "c_r - ((h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u))",
+        "rhs": "(h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u)",
+        "source_text": "c_r = (h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "Pi",
+            "c_r",
+            "l_r",
+            "r",
+            "u"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "c_2",
+            "gamma",
+            "h",
+            "sig_c"
+          ]
+        },
+        "tags": {
+          "name": "C52_consumption_euler_ricardian"
+        }
+      },
+      {
+        "id": "eq_003",
+        "lead_lag_usage": {},
+        "lhs": "c_h2m",
+        "residual_form": "c_h2m - (w + l_h2m)",
+        "rhs": "w + l_h2m",
+        "source_text": "c_h2m = w + l_h2m",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "c_h2m",
+            "l_h2m",
+            "w"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "C52_h2m_consumption_rule"
+        }
+      },
+      {
+        "id": "eq_004",
+        "lead_lag_usage": {
+          "c_r": [
+            -1
+          ]
+        },
+        "lhs": "wh",
+        "residual_form": "wh - (1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r)",
+        "rhs": "1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r",
+        "source_text": "wh = 1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "c_r",
+            "l_r",
+            "wh"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "gamma",
+            "h",
+            "sig_l"
+          ]
+        },
+        "tags": {
+          "name": "C57_wage_mrs_ricardian"
+        }
+      },
+      {
+        "id": "eq_005",
+        "lead_lag_usage": {
+          "c_h2m": [
+            -1
+          ]
+        },
+        "lhs": "wh",
+        "residual_form": "wh - (1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m)",
+        "rhs": "1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m",
+        "source_text": "wh = 1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "c_h2m",
+            "l_h2m",
+            "wh"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "gamma",
+            "h",
+            "sig_l"
+          ]
+        },
+        "tags": {
+          "name": "C57_wage_mrs_h2m"
+        }
+      },
+      {
+        "id": "eq_006",
+        "lead_lag_usage": {},
+        "lhs": "l",
+        "residual_form": "l - (lamda*l_h2m + (1-lamda)*l_r)",
+        "rhs": "lamda*l_h2m + (1-lamda)*l_r",
+        "source_text": "l = lamda*l_h2m + (1-lamda)*l_r",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "l",
+            "l_h2m",
+            "l_r"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "lamda"
+          ]
+        },
+        "tags": {
+          "name": "HH_labor_aggregation"
+        }
+      },
+      {
+        "id": "eq_007",
+        "lead_lag_usage": {},
+        "lhs": "c",
+        "residual_form": "c - (lamda*c_h2m + (1-lamda)*c_r)",
+        "rhs": "lamda*c_h2m + (1-lamda)*c_r",
+        "source_text": "c = lamda*c_h2m + (1-lamda)*c_r",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "c",
+            "c_h2m",
+            "c_r"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "lamda"
+          ]
+        },
+        "tags": {
+          "name": "HH_consumption_aggregation"
+        }
+      },
+      {
+        "id": "eq_008",
+        "lead_lag_usage": {},
+        "lhs": "mc",
+        "residual_form": "mc - (w - z + alpha*(l-keff))",
+        "rhs": "w - z + alpha*(l-keff)",
+        "source_text": "mc = w - z + alpha*(l-keff)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "keff",
+            "l",
+            "mc",
+            "w",
+            "z"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "alpha"
+          ]
+        },
+        "tags": {
+          "name": "C60_marginal_cost_actual_side"
+        }
+      },
+      {
+        "id": "eq_009",
+        "lead_lag_usage": {
+          "i": [
+            -1,
+            1
+          ]
+        },
+        "lhs": "i",
+        "residual_form": "i - ((1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i)",
+        "rhs": "(1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i",
+        "source_text": "i = (1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_i",
+            "i",
+            "q"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "betabar",
+            "gamma",
+            "phiss"
+          ]
+        },
+        "tags": {
+          "name": "C58_investment_euler_actual_side"
+        }
+      },
+      {
+        "id": "eq_010",
+        "lead_lag_usage": {},
+        "lhs": "mpk",
+        "residual_form": "mpk - (w + l - keff)",
+        "rhs": "w + l - keff",
+        "source_text": "mpk = w + l - keff",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "keff",
+            "l",
+            "mpk",
+            "w"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "C60_marginal_product_actual_side"
+        }
+      },
+      {
+        "id": "eq_011",
+        "lead_lag_usage": {
+          "k": [
+            -1
+          ]
+        },
+        "lhs": "keff",
+        "residual_form": "keff - (k(-1) + cap)",
+        "rhs": "k(-1) + cap",
+        "source_text": "keff = k(-1) + cap",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "cap",
+            "k",
+            "keff"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "C61_effective_capital_actual_side"
+        }
+      },
+      {
+        "id": "eq_012",
+        "lead_lag_usage": {
+          "q": [
+            -1
+          ]
+        },
+        "lhs": "RK*rk",
+        "residual_form": "RK*rk - (MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1))",
+        "rhs": "MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1)",
+        "source_text": "RK*rk = MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "keff",
+            "mc",
+            "q",
+            "rk",
+            "y"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "MC",
+            "MPK",
+            "RK",
+            "delta"
+          ]
+        },
+        "tags": {
+          "name": "C62_real_return_on_capital_actual_side"
+        }
+      },
+      {
+        "id": "eq_013",
+        "lead_lag_usage": {
+          "k": [
+            -1
+          ]
+        },
+        "lhs": "k",
+        "residual_form": "k - ((1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i)",
+        "rhs": "(1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+        "source_text": "k = (1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_i",
+            "i",
+            "k"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "betabar",
+            "gamma",
+            "k_1",
+            "phiss"
+          ]
+        },
+        "tags": {
+          "name": "C64_capital_accumulation_actual_side"
+        }
+      },
+      {
+        "id": "eq_014",
+        "lead_lag_usage": {
+          "Pi": [
+            -1,
+            1
+          ]
+        },
+        "lhs": "Pi",
+        "residual_form": "Pi - ((1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p)",
+        "rhs": "(1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p",
+        "source_text": "Pi = (1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "Pi",
+            "eps_p",
+            "mc"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "betabar",
+            "gamma",
+            "i_p",
+            "kappa"
+          ]
+        },
+        "tags": {
+          "name": "C67_nk_phillips_curve_actual_side"
+        }
+      },
+      {
+        "id": "eq_015",
+        "lead_lag_usage": {
+          "Pi": [
+            -1,
+            1
+          ],
+          "w": [
+            -1,
+            1
+          ]
+        },
+        "lhs": "w",
+        "residual_form": "w - ((1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w)",
+        "rhs": "(1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w",
+        "source_text": "w = (1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "Pi",
+            "eps_w",
+            "w",
+            "wh"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "betabar",
+            "gamma",
+            "i_w",
+            "kappa_w"
+          ]
+        },
+        "tags": {
+          "name": "C68_wage_phillips_curve_actual_side"
+        }
+      },
+      {
+        "id": "eq_016",
+        "lead_lag_usage": {},
+        "lhs": "y",
+        "residual_form": "y - (C_Y*c + I_Y*i + g + rkky*cap)",
+        "rhs": "C_Y*c + I_Y*i + g + rkky*cap",
+        "source_text": "y = C_Y*c + I_Y*i + g + rkky*cap",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "c",
+            "cap",
+            "g",
+            "i",
+            "y"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "C_Y",
+            "I_Y",
+            "rkky"
+          ]
+        },
+        "tags": {
+          "name": "C66_resource_constraint_actual_side"
+        }
+      },
+      {
+        "id": "eq_017",
+        "lead_lag_usage": {},
+        "lhs": "y",
+        "residual_form": "y - (Phi_p*(alpha*keff + (1-alpha)*l + z))",
+        "rhs": "Phi_p*(alpha*keff + (1-alpha)*l + z)",
+        "source_text": "y = Phi_p*(alpha*keff + (1-alpha)*l + z)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "keff",
+            "l",
+            "y",
+            "z"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "Phi_p",
+            "alpha"
+          ]
+        },
+        "tags": {
+          "name": "C65_production_actual_side"
+        }
+      },
+      {
+        "id": "eq_018",
+        "lead_lag_usage": {
+          "z": [
+            -1
+          ]
+        },
+        "lhs": "z",
+        "residual_form": "z - (rho_z*z(-1) + e_z)",
+        "rhs": "rho_z*z(-1) + e_z",
+        "source_text": "z = rho_z*z(-1) + e_z",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "z"
+          ],
+          "exogenous": [
+            "e_z"
+          ],
+          "parameters": [
+            "rho_z"
+          ]
+        },
+        "tags": {
+          "name": "C87_technology_process"
+        }
+      },
+      {
+        "id": "eq_019",
+        "lead_lag_usage": {
+          "e_p": [
+            -1
+          ],
+          "eps_p": [
+            -1
+          ]
+        },
+        "lhs": "eps_p",
+        "residual_form": "eps_p - (rho_p*eps_p(-1) + e_p - mu_p*e_p(-1))",
+        "rhs": "rho_p*eps_p(-1) + e_p - mu_p*e_p(-1)",
+        "source_text": "eps_p = rho_p*eps_p(-1) + e_p - mu_p*e_p(-1)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_p"
+          ],
+          "exogenous": [
+            "e_p"
+          ],
+          "parameters": [
+            "mu_p",
+            "rho_p"
+          ]
+        },
+        "tags": {
+          "name": "C89_price_markup_shock"
+        }
+      },
+      {
+        "id": "eq_020",
+        "lead_lag_usage": {
+          "e_w": [
+            -1
+          ],
+          "eps_w": [
+            -1
+          ]
+        },
+        "lhs": "eps_w",
+        "residual_form": "eps_w - (rho_w*eps_w(-1) + e_w - mu_w*e_w(-1))",
+        "rhs": "rho_w*eps_w(-1) + e_w - mu_w*e_w(-1)",
+        "source_text": "eps_w = rho_w*eps_w(-1) + e_w - mu_w*e_w(-1)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_w"
+          ],
+          "exogenous": [
+            "e_w"
+          ],
+          "parameters": [
+            "mu_w",
+            "rho_w"
+          ]
+        },
+        "tags": {
+          "name": "C90_wage_markup_shock"
+        }
+      },
+      {
+        "id": "eq_021",
+        "lead_lag_usage": {
+          "eps_i": [
+            -1
+          ]
+        },
+        "lhs": "eps_i",
+        "residual_form": "eps_i - (rho_i*eps_i(-1) + e_i)",
+        "rhs": "rho_i*eps_i(-1) + e_i",
+        "source_text": "eps_i = rho_i*eps_i(-1) + e_i",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_i"
+          ],
+          "exogenous": [
+            "e_i"
+          ],
+          "parameters": [
+            "rho_i"
+          ]
+        },
+        "tags": {
+          "name": "C91_investment_efficiency_shock"
+        }
+      },
+      {
+        "id": "eq_022",
+        "lead_lag_usage": {},
+        "lhs": "qf",
+        "residual_form": "qf - (e_qf)",
+        "rhs": "e_qf",
+        "source_text": "qf = e_qf",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "qf"
+          ],
+          "exogenous": [
+            "e_qf"
+          ],
+          "parameters": []
+        },
+        "tags": {
+          "name": "driver_flexible_capital_price_boundary"
+        }
+      },
+      {
+        "id": "eq_023",
+        "lead_lag_usage": {},
+        "lhs": "wf",
+        "residual_form": "wf - (e_wf)",
+        "rhs": "e_wf",
+        "source_text": "wf = e_wf",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "wf"
+          ],
+          "exogenous": [
+            "e_wf"
+          ],
+          "parameters": []
+        },
+        "tags": {
+          "name": "driver_flexible_wage_boundary"
+        }
+      },
+      {
+        "id": "eq_024",
+        "lead_lag_usage": {},
+        "lhs": "lf",
+        "residual_form": "lf - (e_lf)",
+        "rhs": "e_lf",
+        "source_text": "lf = e_lf",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "lf"
+          ],
+          "exogenous": [
+            "e_lf"
+          ],
+          "parameters": []
+        },
+        "tags": {
+          "name": "driver_flexible_labor_boundary"
+        }
+      },
+      {
+        "id": "eq_025",
+        "lead_lag_usage": {},
+        "lhs": "capf",
+        "residual_form": "capf - (e_capf)",
+        "rhs": "e_capf",
+        "source_text": "capf = e_capf",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "capf"
+          ],
+          "exogenous": [
+            "e_capf"
+          ],
+          "parameters": []
+        },
+        "tags": {
+          "name": "driver_flexible_utilization_boundary"
+        }
+      },
+      {
+        "id": "eq_026",
+        "lead_lag_usage": {
+          "kf": [
+            -1
+          ]
+        },
+        "lhs": "keff_f",
+        "residual_form": "keff_f - (kf(-1) + capf)",
+        "rhs": "kf(-1) + capf",
+        "source_text": "keff_f = kf(-1) + capf",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "capf",
+            "keff_f",
+            "kf"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "F1_flexible_effective_capital"
+        }
+      },
+      {
+        "id": "eq_027",
+        "lead_lag_usage": {},
+        "lhs": "mpkf",
+        "residual_form": "mpkf - (psi/(1-psi)*capf)",
+        "rhs": "psi/(1-psi)*capf",
+        "source_text": "mpkf = psi/(1-psi)*capf",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "capf",
+            "mpkf"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "psi"
+          ]
+        },
+        "tags": {
+          "name": "F2_flexible_mpk_utilization"
+        }
+      },
+      {
+        "id": "eq_028",
+        "lead_lag_usage": {},
+        "lhs": "mpkf",
+        "residual_form": "mpkf - (wf + lf - keff_f)",
+        "rhs": "wf + lf - keff_f",
+        "source_text": "mpkf = wf + lf - keff_f",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "keff_f",
+            "lf",
+            "mpkf",
+            "wf"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "F3_flexible_mpk_production"
+        }
+      },
+      {
+        "id": "eq_029",
+        "lead_lag_usage": {
+          "i_f": [
+            -1,
+            1
+          ]
+        },
+        "lhs": "i_f",
+        "residual_form": "i_f - ((1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i)",
+        "rhs": "(1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i",
+        "source_text": "i_f = (1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_i",
+            "i_f",
+            "qf"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "betabar",
+            "gamma",
+            "phiss"
+          ]
+        },
+        "tags": {
+          "name": "F4_flexible_investment_euler"
+        }
+      },
+      {
+        "id": "eq_030",
+        "lead_lag_usage": {
+          "qf": [
+            -1
+          ]
+        },
+        "lhs": "RK*rkf",
+        "residual_form": "RK*rkf - (MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1))",
+        "rhs": "MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1)",
+        "source_text": "RK*rkf = MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "keff_f",
+            "qf",
+            "rkf",
+            "yf"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "MC",
+            "MPK",
+            "RK",
+            "delta"
+          ]
+        },
+        "tags": {
+          "name": "F5_flexible_capital_return"
+        }
+      },
+      {
+        "id": "eq_031",
+        "lead_lag_usage": {
+          "kf": [
+            -1
+          ]
+        },
+        "lhs": "kf",
+        "residual_form": "kf - ((1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i)",
+        "rhs": "(1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+        "source_text": "kf = (1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_i",
+            "i_f",
+            "kf"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "betabar",
+            "gamma",
+            "k_1",
+            "phiss"
+          ]
+        },
+        "tags": {
+          "name": "F6_flexible_capital_accumulation"
+        }
+      },
+      {
+        "id": "eq_032",
+        "lead_lag_usage": {
+          "rkf": [
+            1
+          ]
+        },
+        "lhs": "rrf + u",
+        "residual_form": "rrf + u - (rkf(+1))",
+        "rhs": "rkf(+1)",
+        "source_text": "rrf + u = rkf(+1)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "rkf",
+            "rrf",
+            "u"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "F7_flexible_return_link"
+        }
+      },
+      {
+        "id": "eq_033",
+        "lead_lag_usage": {},
+        "lhs": "y_gap",
+        "residual_form": "y_gap - (y - yf)",
+        "rhs": "y - yf",
+        "source_text": "y_gap = y - yf",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "y",
+            "y_gap",
+            "yf"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "F8_output_gap_definition"
+        }
+      },
+      {
+        "id": "eq_034",
+        "lead_lag_usage": {
+          "g": [
+            -1
+          ]
+        },
+        "lhs": "g",
+        "residual_form": "g - (rho_g*g(-1) + e_g + rho_gz*e_z)",
+        "rhs": "rho_g*g(-1) + e_g + rho_gz*e_z",
+        "source_text": "g = rho_g*g(-1) + e_g + rho_gz*e_z",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "g"
+          ],
+          "exogenous": [
+            "e_g",
+            "e_z"
+          ],
+          "parameters": [
+            "rho_g",
+            "rho_gz"
+          ]
+        },
+        "tags": {
+          "name": "C88_government_spending_ar1"
+        }
+      },
+      {
+        "id": "eq_035",
+        "lead_lag_usage": {
+          "u": [
+            -1
+          ]
+        },
+        "lhs": "u",
+        "residual_form": "u - (rho_u*u(-1) + e_u)",
+        "rhs": "rho_u*u(-1) + e_u",
+        "source_text": "u = rho_u*u(-1) + e_u",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "u"
+          ],
+          "exogenous": [
+            "e_u"
+          ],
+          "parameters": [
+            "rho_u"
+          ]
+        },
+        "tags": {
+          "name": "C92_risk_premium_ar1"
+        }
+      },
+      {
+        "id": "eq_036",
+        "lead_lag_usage": {
+          "rk": [
+            1
+          ]
+        },
+        "lhs": "pac*KH*kh",
+        "residual_form": "pac*KH*kh - ((RK/R)*(rk(+1)-rd))",
+        "rhs": "(RK/R)*(rk(+1)-rd)",
+        "source_text": "pac*KH*kh = (RK/R)*(rk(+1)-rd)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "kh",
+            "rd",
+            "rk"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "KH",
+            "R",
+            "RK",
+            "pac"
+          ]
+        },
+        "tags": {
+          "name": "HH_capital_share"
+        }
+      },
+      {
+        "id": "eq_037",
+        "lead_lag_usage": {
+          "rb": [
+            1
+          ]
+        },
+        "lhs": "pac*BH*bh",
+        "residual_form": "pac*BH*bh - ((RB/R)*(rb(+1)-rd))",
+        "rhs": "(RB/R)*(rb(+1)-rd)",
+        "source_text": "pac*BH*bh = (RB/R)*(rb(+1)-rd)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "bh",
+            "rb",
+            "rd"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "BH",
+            "R",
+            "RB",
+            "pac"
+          ]
+        },
+        "tags": {
+          "name": "HH_bond_share"
+        }
+      },
+      {
+        "id": "eq_038",
+        "lead_lag_usage": {},
+        "lhs": "mu",
+        "residual_form": "mu - (LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k))",
+        "rhs": "LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k)",
+        "source_text": "mu = LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "lamb_k",
+            "mu",
+            "nu_k"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "LAMB_K",
+            "NU_K"
+          ]
+        },
+        "tags": {
+          "name": "C69_incentive_multiplier_foc"
+        }
+      },
+      {
+        "id": "eq_039",
+        "lead_lag_usage": {},
+        "lhs": "nu_b",
+        "residual_form": "nu_b - (nu_k - lamb_k)",
+        "rhs": "nu_k - lamb_k",
+        "source_text": "nu_b = nu_k - lamb_k",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "lamb_k",
+            "nu_b",
+            "nu_k"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "C70_bond_shadow_value_relative_to_capital"
+        }
+      },
+      {
+        "id": "eq_040",
+        "lead_lag_usage": {},
+        "lhs": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k",
+        "residual_form": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k - (QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl)",
+        "rhs": "QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl",
+        "source_text": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "bb",
+            "cbl",
+            "kb",
+            "lamb_k",
+            "n",
+            "nu_b",
+            "nu_k",
+            "nu_n",
+            "q",
+            "qb"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "BB_Y",
+            "KB_Y",
+            "LAMB_K",
+            "NU_B",
+            "NU_CBL",
+            "NU_K",
+            "NU_N",
+            "N_Y",
+            "QB",
+            "lamb_b",
+            "lamb_cbl"
+          ]
+        },
+        "tags": {
+          "name": "C71_bank_asset_supply_or_incentive_foc"
+        }
+      },
+      {
+        "id": "eq_041",
+        "lead_lag_usage": {
+          "omeg": [
+            1
+          ],
+          "rk": [
+            1
+          ]
+        },
+        "lhs": "nu_k*NU_K",
+        "residual_form": "nu_k*NU_K - (betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R))",
+        "rhs": "betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R)",
+        "source_text": "nu_k*NU_K = betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "nu_k",
+            "omeg",
+            "rd",
+            "rk"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "NU_K",
+            "OM",
+            "R",
+            "RK",
+            "betabar"
+          ]
+        },
+        "tags": {
+          "name": "C72_shadow_value_capital_assets"
+        }
+      },
+      {
+        "id": "eq_042",
+        "lead_lag_usage": {
+          "omeg": [
+            1
+          ],
+          "rb": [
+            1
+          ]
+        },
+        "lhs": "nu_b*NU_B",
+        "residual_form": "nu_b*NU_B - (betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R))",
+        "rhs": "betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R)",
+        "source_text": "nu_b*NU_B = betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "nu_b",
+            "omeg",
+            "rb",
+            "rd"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "NU_B",
+            "OM",
+            "R",
+            "RB",
+            "betabar"
+          ]
+        },
+        "tags": {
+          "name": "C73_shadow_value_government_bonds"
+        }
+      },
+      {
+        "id": "eq_043",
+        "lead_lag_usage": {
+          "omeg": [
+            1
+          ]
+        },
+        "lhs": "nu_n",
+        "residual_form": "nu_n - (omeg(+1) + rd)",
+        "rhs": "omeg(+1) + rd",
+        "source_text": "nu_n = omeg(+1) + rd",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "nu_n",
+            "omeg",
+            "rd"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "C74_shadow_value_net_worth"
+        }
+      },
+      {
+        "id": "eq_044",
+        "lead_lag_usage": {
+          "rd": [
+            -1
+          ]
+        },
+        "lhs": "omeg*OM",
+        "residual_form": "omeg*OM - (-rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu))",
+        "rhs": "-rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu)",
+        "source_text": "omeg*OM = -rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "mu",
+            "nu_n",
+            "omeg",
+            "rd"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "MU",
+            "NU_N",
+            "OM",
+            "theta"
+          ]
+        },
+        "tags": {
+          "name": "C75_banker_sdf_yaml_sign_world"
+        }
+      },
+      {
+        "id": "eq_045",
+        "lead_lag_usage": {
+          "bb": [
+            -1
+          ],
+          "cbl": [
+            -1
+          ],
+          "kb": [
+            -1
+          ],
+          "n": [
+            -1
+          ],
+          "q": [
+            -1
+          ],
+          "qb": [
+            -1
+          ],
+          "rd": [
+            -1
+          ]
+        },
+        "lhs": "n*N_Y",
+        "residual_form": "n*N_Y - (theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N)",
+        "rhs": "theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N",
+        "source_text": "n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "bb",
+            "cbl",
+            "kb",
+            "n",
+            "nn",
+            "q",
+            "qb",
+            "rb",
+            "rd",
+            "rk"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "BB_Y",
+            "D_Y",
+            "KB_Y",
+            "N_N",
+            "N_Y",
+            "QB",
+            "R",
+            "RB",
+            "RCBL",
+            "RK",
+            "Y",
+            "gamma",
+            "theta"
+          ]
+        },
+        "tags": {
+          "name": "C76_old_banker_networth_law"
+        }
+      },
+      {
+        "id": "eq_046",
+        "lead_lag_usage": {
+          "bb": [
+            -1
+          ],
+          "kb": [
+            -1
+          ],
+          "q": [
+            -1
+          ],
+          "qb": [
+            -1
+          ]
+        },
+        "lhs": "nn*N_N",
+        "residual_form": "nn*N_N - (omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1))))",
+        "rhs": "omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1)))",
+        "source_text": "nn*N_N = omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1)))",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "bb",
+            "kb",
+            "nn",
+            "q",
+            "qb"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "BB_Y",
+            "KB_Y",
+            "N_N",
+            "QB",
+            "gamma",
+            "omega"
+          ]
+        },
+        "tags": {
+          "name": "C77_new_banker_entry_paper_bank_held_world"
+        }
+      },
+      {
+        "id": "eq_047",
+        "lead_lag_usage": {
+          "b": [
+            -1
+          ],
+          "qb": [
+            -1
+          ]
+        },
+        "lhs": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma",
+        "residual_form": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma - (QB*B_Y*(qb+b))",
+        "rhs": "QB*B_Y*(qb+b)",
+        "source_text": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma = QB*B_Y*(qb+b)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "b",
+            "g",
+            "qb",
+            "rb"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "B_Y",
+            "G_Y",
+            "QB",
+            "RB",
+            "gamma",
+            "kap_tau"
+          ]
+        },
+        "tags": {
+          "name": "C78_government_budget_constraint"
+        }
+      },
+      {
+        "id": "eq_048",
+        "lead_lag_usage": {
+          "qb": [
+            -1
+          ]
+        },
+        "lhs": "RB*(rb+qb(-1))",
+        "residual_form": "RB*(rb+qb(-1)) - (mat*qb)",
+        "rhs": "mat*qb",
+        "source_text": "RB*(rb+qb(-1)) = mat*qb",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "qb",
+            "rb"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "RB",
+            "mat"
+          ]
+        },
+        "tags": {
+          "name": "C79_long_bond_return_yaml_primitive_world"
+        }
+      },
+      {
+        "id": "eq_049",
+        "lead_lag_usage": {},
+        "lhs": "k",
+        "residual_form": "k - (KH/K*kh + KB/K*kb + eps_qe_k)",
+        "rhs": "KH/K*kh + KB/K*kb + eps_qe_k",
+        "source_text": "k = KH/K*kh + KB/K*kb + eps_qe_k",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_qe_k",
+            "k",
+            "kb",
+            "kh"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "K",
+            "KB",
+            "KH"
+          ]
+        },
+        "tags": {
+          "name": "C82_capital_market_clearing"
+        }
+      },
+      {
+        "id": "eq_050",
+        "lead_lag_usage": {},
+        "lhs": "b",
+        "residual_form": "b - (BH/B*bh + BB/B*bb + eps_qe_b)",
+        "rhs": "BH/B*bh + BB/B*bb + eps_qe_b",
+        "source_text": "b = BH/B*bh + BB/B*bb + eps_qe_b",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "b",
+            "bb",
+            "bh",
+            "eps_qe_b"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "B",
+            "BB",
+            "BH"
+          ]
+        },
+        "tags": {
+          "name": "C83_bond_market_clearing"
+        }
+      },
+      {
+        "id": "eq_051",
+        "lead_lag_usage": {},
+        "lhs": "eps_qe_k_GDP",
+        "residual_form": "eps_qe_k_GDP - (K_Y/4*eps_qe_k)",
+        "rhs": "K_Y/4*eps_qe_k",
+        "source_text": "eps_qe_k_GDP = K_Y/4*eps_qe_k",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_qe_k",
+            "eps_qe_k_GDP"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "K_Y"
+          ]
+        },
+        "tags": {
+          "name": "C84_qe_capital_gdp_transform"
+        }
+      },
+      {
+        "id": "eq_052",
+        "lead_lag_usage": {},
+        "lhs": "eps_qe_b_GDP",
+        "residual_form": "eps_qe_b_GDP - (QB*B_Y/4*eps_qe_b)",
+        "rhs": "QB*B_Y/4*eps_qe_b",
+        "source_text": "eps_qe_b_GDP = QB*B_Y/4*eps_qe_b",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_qe_b",
+            "eps_qe_b_GDP"
+          ],
+          "exogenous": [],
+          "parameters": [
+            "B_Y",
+            "QB"
+          ]
+        },
+        "tags": {
+          "name": "C85_qe_bond_gdp_transform"
+        }
+      },
+      {
+        "id": "eq_053",
+        "lead_lag_usage": {
+          "lamb_k": [
+            -1
+          ]
+        },
+        "lhs": "lamb_k",
+        "residual_form": "lamb_k - (rho_lk*lamb_k(-1) + 10*e_lk)",
+        "rhs": "rho_lk*lamb_k(-1) + 10*e_lk",
+        "source_text": "lamb_k = rho_lk*lamb_k(-1) + 10*e_lk",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "lamb_k"
+          ],
+          "exogenous": [
+            "e_lk"
+          ],
+          "parameters": [
+            "rho_lk"
+          ]
+        },
+        "tags": {
+          "name": "C93_divertibility_shock"
+        }
+      },
+      {
+        "id": "eq_054",
+        "lead_lag_usage": {
+          "cbl": [
+            -1
+          ]
+        },
+        "lhs": "cbl",
+        "residual_form": "cbl - (rho_cbl*cbl(-1) + e_cbl)",
+        "rhs": "rho_cbl*cbl(-1) + e_cbl",
+        "source_text": "cbl = rho_cbl*cbl(-1) + e_cbl",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "cbl"
+          ],
+          "exogenous": [
+            "e_cbl"
+          ],
+          "parameters": [
+            "rho_cbl"
+          ]
+        },
+        "tags": {
+          "name": "C96_cbl_ar1"
+        }
+      },
+      {
+        "id": "eq_055",
+        "lead_lag_usage": {
+          "eps_qe_k_GDP": [
+            -2,
+            -1
+          ]
+        },
+        "lhs": "eps_qe_k_GDP",
+        "residual_form": "eps_qe_k_GDP - (rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k)",
+        "rhs": "rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k",
+        "source_text": "eps_qe_k_GDP = rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_qe_k_GDP"
+          ],
+          "exogenous": [
+            "e_qe_k"
+          ],
+          "parameters": [
+            "rho_qe_k1",
+            "rho_qe_k2"
+          ]
+        },
+        "tags": {
+          "name": "C94_qe_capital_ar2_exogenous_world"
+        }
+      },
+      {
+        "id": "eq_056",
+        "lead_lag_usage": {
+          "eps_qe_b_GDP": [
+            -2,
+            -1
+          ]
+        },
+        "lhs": "eps_qe_b_GDP",
+        "residual_form": "eps_qe_b_GDP - (rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b)",
+        "rhs": "rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b",
+        "source_text": "eps_qe_b_GDP = rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "eps_qe_b_GDP"
+          ],
+          "exogenous": [
+            "e_qe_b"
+          ],
+          "parameters": [
+            "rho_qe_b1",
+            "rho_qe_b2"
+          ]
+        },
+        "tags": {
+          "name": "C95_qe_bond_ar2_exogenous_world"
+        }
+      },
+      {
+        "id": "eq_057",
+        "lead_lag_usage": {
+          "Pi": [
+            1
+          ]
+        },
+        "lhs": "rr",
+        "residual_form": "rr - (r - Pi(+1))",
+        "rhs": "r - Pi(+1)",
+        "source_text": "rr = r - Pi(+1)",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "Pi",
+            "r",
+            "rr"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "Fisher_real_rate"
+        }
+      },
+      {
+        "id": "eq_058",
+        "lead_lag_usage": {},
+        "lhs": "rd",
+        "residual_form": "rd - (rr + u)",
+        "rhs": "rr + u",
+        "source_text": "rd = rr + u",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "rd",
+            "rr",
+            "u"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "Deposit_return"
+        }
+      },
+      {
+        "id": "eq_059",
+        "lead_lag_usage": {
+          "rk": [
+            1
+          ],
+          "rn": [
+            -1
+          ],
+          "y_gap": [
+            -1
+          ]
+        },
+        "lhs": "rn",
+        "residual_form": "rn - (rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r)",
+        "rhs": "rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r",
+        "source_text": "rn = rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "Pi",
+            "rd",
+            "rk",
+            "rn",
+            "y_gap"
+          ],
+          "exogenous": [
+            "e_r"
+          ],
+          "parameters": [
+            "phi_dy",
+            "phi_pi",
+            "phi_sprd",
+            "phi_y",
+            "rho"
+          ]
+        },
+        "tags": {
+          "name": "Taylor_shadow_rate"
+        }
+      },
+      {
+        "id": "eq_060",
+        "lead_lag_usage": {},
+        "lhs": "r",
+        "residual_form": "r - (rn)",
+        "rhs": "rn",
+        "source_text": "r = rn",
+        "symbols": {
+          "deterministic_exogenous": [],
+          "endogenous": [
+            "r",
+            "rn"
+          ],
+          "exogenous": [],
+          "parameters": []
+        },
+        "tags": {
+          "name": "OBC_source_constraint_placeholder"
+        }
+      }
+    ],
+    "estimation": {
+      "estimated_params": [],
+      "observable_count": 0
+    },
+    "schema_version": "model_ir.v1",
+    "source": {
+      "entry_file": "/tmp/dynaremcp_bgs_real_test/05_dynare_model/branches/bgs-branch-iter07-a/diagnostic_candidate_mod.mod",
+      "entry_filename": "diagnostic_candidate_mod.mod",
+      "source_files": [
+        "diagnostic_candidate_mod.mod"
+      ],
+      "source_root": "/tmp/dynaremcp_bgs_real_test/05_dynare_model/branches/bgs-branch-iter07-a"
+    },
+    "symbols": {
+      "deterministic_exogenous": [],
+      "endogenous": [
+        "mu",
+        "nu_b",
+        "q",
+        "kb",
+        "qb",
+        "bb",
+        "cbl",
+        "nu_k",
+        "lamb_k",
+        "nu_n",
+        "n",
+        "omeg",
+        "rd",
+        "rk",
+        "rb",
+        "nn",
+        "kh",
+        "bh",
+        "k",
+        "b",
+        "eps_qe_k",
+        "eps_qe_b",
+        "eps_qe_k_GDP",
+        "eps_qe_b_GDP",
+        "rr",
+        "r",
+        "rn",
+        "Pi",
+        "y_gap",
+        "g",
+        "u",
+        "i",
+        "keff",
+        "mc",
+        "mpk",
+        "cap",
+        "eps_p",
+        "eps_i",
+        "eps_w",
+        "z",
+        "y",
+        "w",
+        "l",
+        "c",
+        "c_r",
+        "c_h2m",
+        "l_r",
+        "l_h2m",
+        "wh",
+        "yf",
+        "qf",
+        "rkf",
+        "i_f",
+        "kf",
+        "keff_f",
+        "capf",
+        "mpkf",
+        "wf",
+        "lf",
+        "rrf"
+      ],
+      "exogenous": [
+        "e_lk",
+        "e_cbl",
+        "e_qe_b",
+        "e_qe_k",
+        "e_i",
+        "e_p",
+        "e_u",
+        "e_g",
+        "e_z",
+        "e_r",
+        "e_cap",
+        "e_qf",
+        "e_wf",
+        "e_lf",
+        "e_capf",
+        "e_w"
+      ],
+      "observables": [],
+      "parameters": [
+        "LAMB_K",
+        "NU_K",
+        "NU_B",
+        "NU_N",
+        "NU_CBL",
+        "MU",
+        "OM",
+        "betabar",
+        "theta",
+        "gamma",
+        "RK",
+        "R",
+        "RB",
+        "QB",
+        "BB_Y",
+        "KB_Y",
+        "RCBL",
+        "Y",
+        "D_Y",
+        "N_Y",
+        "N_N",
+        "omega",
+        "lamb_cbl",
+        "lamb_b",
+        "pac",
+        "KH",
+        "BH",
+        "K",
+        "B",
+        "KB",
+        "BB",
+        "G_Y",
+        "B_Y",
+        "kap_tau",
+        "mat",
+        "rho_lk",
+        "rho_cbl",
+        "rho_qe_b1",
+        "rho_qe_b2",
+        "rho_qe_k1",
+        "rho_qe_k2",
+        "K_Y",
+        "rho",
+        "phi_pi",
+        "phi_y",
+        "phi_dy",
+        "phi_sprd",
+        "rho_u",
+        "rho_g",
+        "rho_gz",
+        "rho_i",
+        "rho_p",
+        "rho_z",
+        "rho_w",
+        "mu_p",
+        "mu_w",
+        "phiss",
+        "MC",
+        "MPK",
+        "delta",
+        "psi",
+        "kappa",
+        "i_p",
+        "k_1",
+        "alpha",
+        "Phi_p",
+        "C_Y",
+        "I_Y",
+        "rkky",
+        "h",
+        "sig_c",
+        "c_2",
+        "sig_l",
+        "lamda",
+        "i_w",
+        "kappa_w"
+      ]
+    },
+    "timing": {
+      "forward_looking": [
+        "Pi",
+        "c_r",
+        "i",
+        "i_f",
+        "l_r",
+        "omeg",
+        "rb",
+        "rk",
+        "rkf",
+        "w"
+      ],
+      "states": [
+        "Pi",
+        "b",
+        "bb",
+        "c_h2m",
+        "c_r",
+        "cbl",
+        "e_p",
+        "e_w",
+        "eps_i",
+        "eps_p",
+        "eps_qe_b_GDP",
+        "eps_qe_k_GDP",
+        "eps_w",
+        "g",
+        "i",
+        "i_f",
+        "k",
+        "kb",
+        "kf",
+        "lamb_k",
+        "n",
+        "q",
+        "qb",
+        "qf",
+        "rd",
+        "rn",
+        "u",
+        "w",
+        "y_gap",
+        "z"
+      ],
+      "variable_offsets": {
+        "Pi": [
+          -1,
+          1
+        ],
+        "b": [
+          -1
+        ],
+        "bb": [
+          -1
+        ],
+        "c_h2m": [
+          -1
+        ],
+        "c_r": [
+          -1,
+          1
+        ],
+        "cbl": [
+          -1
+        ],
+        "e_p": [
+          -1
+        ],
+        "e_w": [
+          -1
+        ],
+        "eps_i": [
+          -1
+        ],
+        "eps_p": [
+          -1
+        ],
+        "eps_qe_b_GDP": [
+          -2,
+          -1
+        ],
+        "eps_qe_k_GDP": [
+          -2,
+          -1
+        ],
+        "eps_w": [
+          -1
+        ],
+        "g": [
+          -1
+        ],
+        "i": [
+          -1,
+          1
+        ],
+        "i_f": [
+          -1,
+          1
+        ],
+        "k": [
+          -1
+        ],
+        "kb": [
+          -1
+        ],
+        "kf": [
+          -1
+        ],
+        "l_r": [
+          1
+        ],
+        "lamb_k": [
+          -1
+        ],
+        "n": [
+          -1
+        ],
+        "omeg": [
+          1
+        ],
+        "q": [
+          -1
+        ],
+        "qb": [
+          -1
+        ],
+        "qf": [
+          -1
+        ],
+        "rb": [
+          1
+        ],
+        "rd": [
+          -1
+        ],
+        "rk": [
+          1
+        ],
+        "rkf": [
+          1
+        ],
+        "rn": [
+          -1
+        ],
+        "u": [
+          -1
+        ],
+        "w": [
+          -1,
+          1
+        ],
+        "y_gap": [
+          -1
+        ],
+        "z": [
+          -1
+        ]
+      }
+    }
+  },
+  "model_ir_v2": {
+    "artifacts": {
+      "dynare_json": {},
+      "dynare_json_dir": null,
+      "macro_expanded_mod": null,
+      "model_ir": null,
+      "model_ir_v2": null
+    },
+    "derivatives": {
+      "available": false,
+      "dynamic": {},
+      "evidence_source": null,
+      "static": {}
+    },
+    "diagnostics": {
+      "dynare_json_available": false,
+      "dynare_json_equation_count": null,
+      "dynare_json_requested": false,
+      "limitations": [
+        "model_ir.v2 normalizes a bounded subset of Dynare JSON",
+        "full Dynare AST expression trees are not yet exposed as canonical Python expression objects"
+      ],
+      "macro_expansion_available": false,
+      "macro_expansion_requested": false,
+      "source_equation_count": 60
+    },
+    "discrepancies": [
+      {
+        "kind": "dynare_json_unavailable",
+        "message": "Dynare JSON was not available, so model_ir.v2 is source-evidence only.",
+        "status": "not_checked"
+      }
+    ],
+    "equations": [
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "cap - (e_cap)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_001",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "cap - (e_cap)"
+        },
+        "source_text": "cap = e_cap",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "cap"
+            ],
+            "exogenous": [
+              "e_cap"
+            ],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "driver_utilization_boundary"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "c_r - ((h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_002",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "Pi": [
+              1
+            ],
+            "c_r": [
+              -1,
+              1
+            ],
+            "l_r": [
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "c_r - ((h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u))"
+        },
+        "source_text": "c_r = (h/gamma)/(1+h/gamma)*c_r(-1) + (1/(1+h/gamma))*c_r(+1) + ((sig_c-1)*c_2/(sig_c*(1+h/gamma)))*(l_r-l_r(+1)) - (1-h/gamma)/(sig_c*(1+h/gamma))*(r-Pi(+1)+u)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "Pi",
+              "c_r",
+              "l_r",
+              "r",
+              "u"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "c_2",
+              "gamma",
+              "h",
+              "sig_c"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C52_consumption_euler_ricardian"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "c_h2m - (w + l_h2m)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_003",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "c_h2m - (w + l_h2m)"
+        },
+        "source_text": "c_h2m = w + l_h2m",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "c_h2m",
+              "l_h2m",
+              "w"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C52_h2m_consumption_rule"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "wh - (1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_004",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "c_r": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "wh - (1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r)"
+        },
+        "source_text": "wh = 1/(1-h/gamma)*(c_r-h/gamma*c_r(-1)) + sig_l*l_r",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "c_r",
+              "l_r",
+              "wh"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "gamma",
+              "h",
+              "sig_l"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C57_wage_mrs_ricardian"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "wh - (1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_005",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "c_h2m": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "wh - (1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m)"
+        },
+        "source_text": "wh = 1/(1-h/gamma)*(c_h2m-h/gamma*c_h2m(-1)) + sig_l*l_h2m",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "c_h2m",
+              "l_h2m",
+              "wh"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "gamma",
+              "h",
+              "sig_l"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C57_wage_mrs_h2m"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "l - (lamda*l_h2m + (1-lamda)*l_r)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_006",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "l - (lamda*l_h2m + (1-lamda)*l_r)"
+        },
+        "source_text": "l = lamda*l_h2m + (1-lamda)*l_r",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "l",
+              "l_h2m",
+              "l_r"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "lamda"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "HH_labor_aggregation"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "c - (lamda*c_h2m + (1-lamda)*c_r)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_007",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "c - (lamda*c_h2m + (1-lamda)*c_r)"
+        },
+        "source_text": "c = lamda*c_h2m + (1-lamda)*c_r",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "c",
+              "c_h2m",
+              "c_r"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "lamda"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "HH_consumption_aggregation"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "mc - (w - z + alpha*(l-keff))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_008",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "mc - (w - z + alpha*(l-keff))"
+        },
+        "source_text": "mc = w - z + alpha*(l-keff)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "keff",
+              "l",
+              "mc",
+              "w",
+              "z"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "alpha"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C60_marginal_cost_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "i - ((1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_009",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "i": [
+              -1,
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "i - ((1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i)"
+        },
+        "source_text": "i = (1/(1+betabar*gamma))*(i(-1) + betabar*gamma*i(+1) + (1/(gamma^2*phiss))*q) + eps_i",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_i",
+              "i",
+              "q"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "betabar",
+              "gamma",
+              "phiss"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C58_investment_euler_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "mpk - (w + l - keff)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_010",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "mpk - (w + l - keff)"
+        },
+        "source_text": "mpk = w + l - keff",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "keff",
+              "l",
+              "mpk",
+              "w"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C60_marginal_product_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "keff - (k(-1) + cap)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_011",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "k": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "keff - (k(-1) + cap)"
+        },
+        "source_text": "keff = k(-1) + cap",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "cap",
+              "k",
+              "keff"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C61_effective_capital_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "RK*rk - (MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_012",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "q": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "RK*rk - (MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1))"
+        },
+        "source_text": "RK*rk = MC*MPK*(mc+y-keff) + (1-delta)*q - RK*q(-1)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "keff",
+              "mc",
+              "q",
+              "rk",
+              "y"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "MC",
+              "MPK",
+              "RK",
+              "delta"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C62_real_return_on_capital_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "k - ((1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_013",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "k": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "k - ((1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i)"
+        },
+        "source_text": "k = (1-k_1)*k(-1) + k_1*i + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_i",
+              "i",
+              "k"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "betabar",
+              "gamma",
+              "k_1",
+              "phiss"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C64_capital_accumulation_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "Pi - ((1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_014",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "Pi": [
+              -1,
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "Pi - ((1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p)"
+        },
+        "source_text": "Pi = (1/(1+betabar*gamma*i_p))*(betabar*gamma*Pi(+1) + i_p*Pi(-1) + kappa*mc) + eps_p",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "Pi",
+              "eps_p",
+              "mc"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "betabar",
+              "gamma",
+              "i_p",
+              "kappa"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C67_nk_phillips_curve_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "w - ((1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_015",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "Pi": [
+              -1,
+              1
+            ],
+            "w": [
+              -1,
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "w - ((1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w)"
+        },
+        "source_text": "w = (1/(1+betabar*gamma))*w(-1) + (betabar*gamma/(1+betabar*gamma))*w(+1) + (i_w/(1+betabar*gamma))*Pi(-1) - (1+betabar*gamma*i_w)/(1+betabar*gamma)*Pi + (betabar*gamma)/(1+betabar*gamma)*Pi(+1) + kappa_w*(wh-w) + eps_w",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "Pi",
+              "eps_w",
+              "w",
+              "wh"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "betabar",
+              "gamma",
+              "i_w",
+              "kappa_w"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C68_wage_phillips_curve_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "y - (C_Y*c + I_Y*i + g + rkky*cap)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_016",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "y - (C_Y*c + I_Y*i + g + rkky*cap)"
+        },
+        "source_text": "y = C_Y*c + I_Y*i + g + rkky*cap",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "c",
+              "cap",
+              "g",
+              "i",
+              "y"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "C_Y",
+              "I_Y",
+              "rkky"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C66_resource_constraint_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "y - (Phi_p*(alpha*keff + (1-alpha)*l + z))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_017",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "y - (Phi_p*(alpha*keff + (1-alpha)*l + z))"
+        },
+        "source_text": "y = Phi_p*(alpha*keff + (1-alpha)*l + z)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "keff",
+              "l",
+              "y",
+              "z"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "Phi_p",
+              "alpha"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C65_production_actual_side"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "z - (rho_z*z(-1) + e_z)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_018",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "z": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "z - (rho_z*z(-1) + e_z)"
+        },
+        "source_text": "z = rho_z*z(-1) + e_z",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "z"
+            ],
+            "exogenous": [
+              "e_z"
+            ],
+            "parameters": [
+              "rho_z"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C87_technology_process"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "eps_p - (rho_p*eps_p(-1) + e_p - mu_p*e_p(-1))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_019",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "e_p": [
+              -1
+            ],
+            "eps_p": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "eps_p - (rho_p*eps_p(-1) + e_p - mu_p*e_p(-1))"
+        },
+        "source_text": "eps_p = rho_p*eps_p(-1) + e_p - mu_p*e_p(-1)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_p"
+            ],
+            "exogenous": [
+              "e_p"
+            ],
+            "parameters": [
+              "mu_p",
+              "rho_p"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C89_price_markup_shock"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "eps_w - (rho_w*eps_w(-1) + e_w - mu_w*e_w(-1))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_020",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "e_w": [
+              -1
+            ],
+            "eps_w": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "eps_w - (rho_w*eps_w(-1) + e_w - mu_w*e_w(-1))"
+        },
+        "source_text": "eps_w = rho_w*eps_w(-1) + e_w - mu_w*e_w(-1)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_w"
+            ],
+            "exogenous": [
+              "e_w"
+            ],
+            "parameters": [
+              "mu_w",
+              "rho_w"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C90_wage_markup_shock"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "eps_i - (rho_i*eps_i(-1) + e_i)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_021",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "eps_i": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "eps_i - (rho_i*eps_i(-1) + e_i)"
+        },
+        "source_text": "eps_i = rho_i*eps_i(-1) + e_i",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_i"
+            ],
+            "exogenous": [
+              "e_i"
+            ],
+            "parameters": [
+              "rho_i"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C91_investment_efficiency_shock"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "qf - (e_qf)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_022",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "qf - (e_qf)"
+        },
+        "source_text": "qf = e_qf",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "qf"
+            ],
+            "exogenous": [
+              "e_qf"
+            ],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "driver_flexible_capital_price_boundary"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "wf - (e_wf)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_023",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "wf - (e_wf)"
+        },
+        "source_text": "wf = e_wf",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "wf"
+            ],
+            "exogenous": [
+              "e_wf"
+            ],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "driver_flexible_wage_boundary"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "lf - (e_lf)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_024",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "lf - (e_lf)"
+        },
+        "source_text": "lf = e_lf",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "lf"
+            ],
+            "exogenous": [
+              "e_lf"
+            ],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "driver_flexible_labor_boundary"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "capf - (e_capf)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_025",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "capf - (e_capf)"
+        },
+        "source_text": "capf = e_capf",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "capf"
+            ],
+            "exogenous": [
+              "e_capf"
+            ],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "driver_flexible_utilization_boundary"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "keff_f - (kf(-1) + capf)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_026",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "kf": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "keff_f - (kf(-1) + capf)"
+        },
+        "source_text": "keff_f = kf(-1) + capf",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "capf",
+              "keff_f",
+              "kf"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "F1_flexible_effective_capital"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "mpkf - (psi/(1-psi)*capf)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_027",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "mpkf - (psi/(1-psi)*capf)"
+        },
+        "source_text": "mpkf = psi/(1-psi)*capf",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "capf",
+              "mpkf"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "psi"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "F2_flexible_mpk_utilization"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "mpkf - (wf + lf - keff_f)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_028",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "mpkf - (wf + lf - keff_f)"
+        },
+        "source_text": "mpkf = wf + lf - keff_f",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "keff_f",
+              "lf",
+              "mpkf",
+              "wf"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "F3_flexible_mpk_production"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "i_f - ((1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_029",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "i_f": [
+              -1,
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "i_f - ((1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i)"
+        },
+        "source_text": "i_f = (1/(1+betabar*gamma))*(i_f(-1) + betabar*gamma*i_f(+1) + (1/(gamma^2*phiss))*qf) + eps_i",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_i",
+              "i_f",
+              "qf"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "betabar",
+              "gamma",
+              "phiss"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "F4_flexible_investment_euler"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "RK*rkf - (MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_030",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "qf": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "RK*rkf - (MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1))"
+        },
+        "source_text": "RK*rkf = MC*MPK*(yf-keff_f) + (1-delta)*qf - RK*qf(-1)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "keff_f",
+              "qf",
+              "rkf",
+              "yf"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "MC",
+              "MPK",
+              "RK",
+              "delta"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "F5_flexible_capital_return"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "kf - ((1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_031",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "kf": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "kf - ((1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i)"
+        },
+        "source_text": "kf = (1-k_1)*kf(-1) + k_1*i_f + (1+betabar*gamma)*k_1*gamma^2*phiss*eps_i",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_i",
+              "i_f",
+              "kf"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "betabar",
+              "gamma",
+              "k_1",
+              "phiss"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "F6_flexible_capital_accumulation"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "rrf + u - (rkf(+1))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_032",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "rkf": [
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "rrf + u - (rkf(+1))"
+        },
+        "source_text": "rrf + u = rkf(+1)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "rkf",
+              "rrf",
+              "u"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "F7_flexible_return_link"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "y_gap - (y - yf)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_033",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "y_gap - (y - yf)"
+        },
+        "source_text": "y_gap = y - yf",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "y",
+              "y_gap",
+              "yf"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "F8_output_gap_definition"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "g - (rho_g*g(-1) + e_g + rho_gz*e_z)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_034",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "g": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "g - (rho_g*g(-1) + e_g + rho_gz*e_z)"
+        },
+        "source_text": "g = rho_g*g(-1) + e_g + rho_gz*e_z",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "g"
+            ],
+            "exogenous": [
+              "e_g",
+              "e_z"
+            ],
+            "parameters": [
+              "rho_g",
+              "rho_gz"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C88_government_spending_ar1"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "u - (rho_u*u(-1) + e_u)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_035",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "u": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "u - (rho_u*u(-1) + e_u)"
+        },
+        "source_text": "u = rho_u*u(-1) + e_u",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "u"
+            ],
+            "exogenous": [
+              "e_u"
+            ],
+            "parameters": [
+              "rho_u"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C92_risk_premium_ar1"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "pac*KH*kh - ((RK/R)*(rk(+1)-rd))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_036",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "rk": [
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "pac*KH*kh - ((RK/R)*(rk(+1)-rd))"
+        },
+        "source_text": "pac*KH*kh = (RK/R)*(rk(+1)-rd)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "kh",
+              "rd",
+              "rk"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "KH",
+              "R",
+              "RK",
+              "pac"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "HH_capital_share"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "pac*BH*bh - ((RB/R)*(rb(+1)-rd))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_037",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "rb": [
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "pac*BH*bh - ((RB/R)*(rb(+1)-rd))"
+        },
+        "source_text": "pac*BH*bh = (RB/R)*(rb(+1)-rd)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "bh",
+              "rb",
+              "rd"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "BH",
+              "R",
+              "RB",
+              "pac"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "HH_bond_share"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "mu - (LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_038",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "mu - (LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k))"
+        },
+        "source_text": "mu = LAMB_K/(LAMB_K-NU_K)*(nu_k-lamb_k)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "lamb_k",
+              "mu",
+              "nu_k"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "LAMB_K",
+              "NU_K"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C69_incentive_multiplier_foc"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "nu_b - (nu_k - lamb_k)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_039",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "nu_b - (nu_k - lamb_k)"
+        },
+        "source_text": "nu_b = nu_k - lamb_k",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "lamb_k",
+              "nu_b",
+              "nu_k"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C70_bond_shadow_value_relative_to_capital"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k - (QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_040",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k - (QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl)"
+        },
+        "source_text": "(LAMB_K-NU_K)*KB_Y*(q+kb) - KB_Y*nu_k*NU_K + KB_Y*LAMB_K*lamb_k = QB*BB_Y*((NU_B-lamb_b)*(qb+bb) + nu_b*NU_B) + NU_N*N_Y*(nu_n+n) + (lamb_cbl+NU_CBL)*cbl",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "bb",
+              "cbl",
+              "kb",
+              "lamb_k",
+              "n",
+              "nu_b",
+              "nu_k",
+              "nu_n",
+              "q",
+              "qb"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "BB_Y",
+              "KB_Y",
+              "LAMB_K",
+              "NU_B",
+              "NU_CBL",
+              "NU_K",
+              "NU_N",
+              "N_Y",
+              "QB",
+              "lamb_b",
+              "lamb_cbl"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C71_bank_asset_supply_or_incentive_foc"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "nu_k*NU_K - (betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_041",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "omeg": [
+              1
+            ],
+            "rk": [
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "nu_k*NU_K - (betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R))"
+        },
+        "source_text": "nu_k*NU_K = betabar*OM*((RK-R)*omeg(+1) + rk(+1)*RK - rd*R)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "nu_k",
+              "omeg",
+              "rd",
+              "rk"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "NU_K",
+              "OM",
+              "R",
+              "RK",
+              "betabar"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C72_shadow_value_capital_assets"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "nu_b*NU_B - (betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_042",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "omeg": [
+              1
+            ],
+            "rb": [
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "nu_b*NU_B - (betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R))"
+        },
+        "source_text": "nu_b*NU_B = betabar*OM*((RB-R)*omeg(+1) + rb(+1)*RB - rd*R)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "nu_b",
+              "omeg",
+              "rb",
+              "rd"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "NU_B",
+              "OM",
+              "R",
+              "RB",
+              "betabar"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C73_shadow_value_government_bonds"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "nu_n - (omeg(+1) + rd)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_043",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "omeg": [
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "nu_n - (omeg(+1) + rd)"
+        },
+        "source_text": "nu_n = omeg(+1) + rd",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "nu_n",
+              "omeg",
+              "rd"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C74_shadow_value_net_worth"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "omeg*OM - (-rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_044",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "rd": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "omeg*OM - (-rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu))"
+        },
+        "source_text": "omeg*OM = -rd(-1)*OM + theta*NU_N*((1+MU)*nu_n + MU*mu)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "mu",
+              "nu_n",
+              "omeg",
+              "rd"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "MU",
+              "NU_N",
+              "OM",
+              "theta"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C75_banker_sdf_yaml_sign_world"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "n*N_Y - (theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_045",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "bb": [
+              -1
+            ],
+            "cbl": [
+              -1
+            ],
+            "kb": [
+              -1
+            ],
+            "n": [
+              -1
+            ],
+            "q": [
+              -1
+            ],
+            "qb": [
+              -1
+            ],
+            "rd": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "n*N_Y - (theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N)"
+        },
+        "source_text": "n*N_Y = theta/gamma*(RK*KB_Y*rk +(RK-R)*KB_Y*(q(-1) + kb(-1)) + RB*QB*BB_Y*rb + (RB-R)*QB*BB_Y*(qb(-1) + bb(-1)) + (R-RCBL)/Y*cbl(-1) - R*D_Y*rd(-1)+ n(-1)*R*N_Y) + nn*N_N",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "bb",
+              "cbl",
+              "kb",
+              "n",
+              "nn",
+              "q",
+              "qb",
+              "rb",
+              "rd",
+              "rk"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "BB_Y",
+              "D_Y",
+              "KB_Y",
+              "N_N",
+              "N_Y",
+              "QB",
+              "R",
+              "RB",
+              "RCBL",
+              "RK",
+              "Y",
+              "gamma",
+              "theta"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C76_old_banker_networth_law"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "nn*N_N - (omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1))))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_046",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "bb": [
+              -1
+            ],
+            "kb": [
+              -1
+            ],
+            "q": [
+              -1
+            ],
+            "qb": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "nn*N_N - (omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1))))"
+        },
+        "source_text": "nn*N_N = omega/gamma*(KB_Y*(q(-1)+kb(-1)) + QB*BB_Y*(qb(-1)+bb(-1)))",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "bb",
+              "kb",
+              "nn",
+              "q",
+              "qb"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "BB_Y",
+              "KB_Y",
+              "N_N",
+              "QB",
+              "gamma",
+              "omega"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C77_new_banker_entry_paper_bank_held_world"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma - (QB*B_Y*(qb+b))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_047",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "b": [
+              -1
+            ],
+            "qb": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma - (QB*B_Y*(qb+b))"
+        },
+        "source_text": "RB*QB*B_Y/gamma*(rb+qb(-1)+b(-1)) + G_Y*g - kap_tau*b(-1)*B_Y/gamma = QB*B_Y*(qb+b)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "b",
+              "g",
+              "qb",
+              "rb"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "B_Y",
+              "G_Y",
+              "QB",
+              "RB",
+              "gamma",
+              "kap_tau"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C78_government_budget_constraint"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "RB*(rb+qb(-1)) - (mat*qb)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_048",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "qb": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "RB*(rb+qb(-1)) - (mat*qb)"
+        },
+        "source_text": "RB*(rb+qb(-1)) = mat*qb",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "qb",
+              "rb"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "RB",
+              "mat"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C79_long_bond_return_yaml_primitive_world"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "k - (KH/K*kh + KB/K*kb + eps_qe_k)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_049",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "k - (KH/K*kh + KB/K*kb + eps_qe_k)"
+        },
+        "source_text": "k = KH/K*kh + KB/K*kb + eps_qe_k",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_qe_k",
+              "k",
+              "kb",
+              "kh"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "K",
+              "KB",
+              "KH"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C82_capital_market_clearing"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "b - (BH/B*bh + BB/B*bb + eps_qe_b)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_050",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "b - (BH/B*bh + BB/B*bb + eps_qe_b)"
+        },
+        "source_text": "b = BH/B*bh + BB/B*bb + eps_qe_b",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "b",
+              "bb",
+              "bh",
+              "eps_qe_b"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "B",
+              "BB",
+              "BH"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C83_bond_market_clearing"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "eps_qe_k_GDP - (K_Y/4*eps_qe_k)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_051",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "eps_qe_k_GDP - (K_Y/4*eps_qe_k)"
+        },
+        "source_text": "eps_qe_k_GDP = K_Y/4*eps_qe_k",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_qe_k",
+              "eps_qe_k_GDP"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "K_Y"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C84_qe_capital_gdp_transform"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "eps_qe_b_GDP - (QB*B_Y/4*eps_qe_b)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_052",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "eps_qe_b_GDP - (QB*B_Y/4*eps_qe_b)"
+        },
+        "source_text": "eps_qe_b_GDP = QB*B_Y/4*eps_qe_b",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_qe_b",
+              "eps_qe_b_GDP"
+            ],
+            "exogenous": [],
+            "parameters": [
+              "B_Y",
+              "QB"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C85_qe_bond_gdp_transform"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "lamb_k - (rho_lk*lamb_k(-1) + 10*e_lk)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_053",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "lamb_k": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "lamb_k - (rho_lk*lamb_k(-1) + 10*e_lk)"
+        },
+        "source_text": "lamb_k = rho_lk*lamb_k(-1) + 10*e_lk",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "lamb_k"
+            ],
+            "exogenous": [
+              "e_lk"
+            ],
+            "parameters": [
+              "rho_lk"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C93_divertibility_shock"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "cbl - (rho_cbl*cbl(-1) + e_cbl)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_054",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "cbl": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "cbl - (rho_cbl*cbl(-1) + e_cbl)"
+        },
+        "source_text": "cbl = rho_cbl*cbl(-1) + e_cbl",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "cbl"
+            ],
+            "exogenous": [
+              "e_cbl"
+            ],
+            "parameters": [
+              "rho_cbl"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C96_cbl_ar1"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "eps_qe_k_GDP - (rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_055",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "eps_qe_k_GDP": [
+              -2,
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "eps_qe_k_GDP - (rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k)"
+        },
+        "source_text": "eps_qe_k_GDP = rho_qe_k1*eps_qe_k_GDP(-1) + rho_qe_k2*eps_qe_k_GDP(-2) + e_qe_k",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_qe_k_GDP"
+            ],
+            "exogenous": [
+              "e_qe_k"
+            ],
+            "parameters": [
+              "rho_qe_k1",
+              "rho_qe_k2"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C94_qe_capital_ar2_exogenous_world"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "eps_qe_b_GDP - (rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_056",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "eps_qe_b_GDP": [
+              -2,
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "eps_qe_b_GDP - (rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b)"
+        },
+        "source_text": "eps_qe_b_GDP = rho_qe_b1*eps_qe_b_GDP(-1) + rho_qe_b2*eps_qe_b_GDP(-2) + e_qe_b",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "eps_qe_b_GDP"
+            ],
+            "exogenous": [
+              "e_qe_b"
+            ],
+            "parameters": [
+              "rho_qe_b1",
+              "rho_qe_b2"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "C95_qe_bond_ar2_exogenous_world"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "rr - (r - Pi(+1))"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_057",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "Pi": [
+              1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "rr - (r - Pi(+1))"
+        },
+        "source_text": "rr = r - Pi(+1)",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "Pi",
+              "r",
+              "rr"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "Fisher_real_rate"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "rd - (rr + u)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_058",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "rd - (rr + u)"
+        },
+        "source_text": "rd = rr + u",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "rd",
+              "rr",
+              "u"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "Deposit_return"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "rn - (rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_059",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "rk": [
+              1
+            ],
+            "rn": [
+              -1
+            ],
+            "y_gap": [
+              -1
+            ]
+          }
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "rn - (rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r)"
+        },
+        "source_text": "rn = rho*rn(-1) + (1-rho)*(phi_pi*Pi + phi_y*y_gap + phi_dy*(y_gap-y_gap(-1)) + phi_sprd*(rd-rk(+1))) + e_r",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "Pi",
+              "rd",
+              "rk",
+              "rn",
+              "y_gap"
+            ],
+            "exogenous": [
+              "e_r"
+            ],
+            "parameters": [
+              "phi_dy",
+              "phi_pi",
+              "phi_sprd",
+              "phi_y",
+              "rho"
+            ]
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "Taylor_shadow_rate"
+        }
+      },
+      {
+        "canonical_residual_form": {
+          "evidence_source": "source_heuristic",
+          "lhs": null,
+          "rhs": null,
+          "source": "source",
+          "text": "r - (rn)"
+        },
+        "dynare_json": {},
+        "evidence_sources": [
+          "source_heuristic"
+        ],
+        "id": "eq_060",
+        "lead_lag_usage": {
+          "evidence_source": "source_heuristic",
+          "value": {}
+        },
+        "residual_form": {
+          "evidence_source": "source_heuristic",
+          "text": "r - (rn)"
+        },
+        "source_text": "r = rn",
+        "symbols": {
+          "evidence_source": "source_heuristic",
+          "value": {
+            "deterministic_exogenous": [],
+            "endogenous": [
+              "r",
+              "rn"
+            ],
+            "exogenous": [],
+            "parameters": []
+          }
+        },
+        "tags": {
+          "evidence_source": "source_heuristic",
+          "name": "OBC_source_constraint_placeholder"
+        }
+      }
+    ],
+    "estimation": {
+      "estimated_params": [],
+      "evidence_source": "source_heuristic",
+      "observable_count": 0
+    },
+    "evidence_tiers": [
+      "source_heuristic",
+      "macro_expanded_source",
+      "dynare_json",
+      "dynare_results_mat"
+    ],
+    "primary_evidence_source": "source_heuristic",
+    "schema_version": "model_ir.v2",
+    "source": {
+      "entry_file": "/tmp/dynaremcp_bgs_real_test/05_dynare_model/branches/bgs-branch-iter07-a/diagnostic_candidate_mod.mod",
+      "entry_filename": "diagnostic_candidate_mod.mod",
+      "evidence_source": "source_heuristic",
+      "source_files": [
+        "diagnostic_candidate_mod.mod"
+      ],
+      "source_root": "/tmp/dynaremcp_bgs_real_test/05_dynare_model/branches/bgs-branch-iter07-a"
+    },
+    "symbols": {
+      "deterministic_exogenous": {
+        "dynare_json_values": [],
+        "evidence_source": "source_heuristic",
+        "source_heuristic_values": [],
+        "values": []
+      },
+      "endogenous": {
+        "dynare_json_values": [],
+        "evidence_source": "source_heuristic",
+        "source_heuristic_values": [
+          "mu",
+          "nu_b",
+          "q",
+          "kb",
+          "qb",
+          "bb",
+          "cbl",
+          "nu_k",
+          "lamb_k",
+          "nu_n",
+          "n",
+          "omeg",
+          "rd",
+          "rk",
+          "rb",
+          "nn",
+          "kh",
+          "bh",
+          "k",
+          "b",
+          "eps_qe_k",
+          "eps_qe_b",
+          "eps_qe_k_GDP",
+          "eps_qe_b_GDP",
+          "rr",
+          "r",
+          "rn",
+          "Pi",
+          "y_gap",
+          "g",
+          "u",
+          "i",
+          "keff",
+          "mc",
+          "mpk",
+          "cap",
+          "eps_p",
+          "eps_i",
+          "eps_w",
+          "z",
+          "y",
+          "w",
+          "l",
+          "c",
+          "c_r",
+          "c_h2m",
+          "l_r",
+          "l_h2m",
+          "wh",
+          "yf",
+          "qf",
+          "rkf",
+          "i_f",
+          "kf",
+          "keff_f",
+          "capf",
+          "mpkf",
+          "wf",
+          "lf",
+          "rrf"
+        ],
+        "values": [
+          "mu",
+          "nu_b",
+          "q",
+          "kb",
+          "qb",
+          "bb",
+          "cbl",
+          "nu_k",
+          "lamb_k",
+          "nu_n",
+          "n",
+          "omeg",
+          "rd",
+          "rk",
+          "rb",
+          "nn",
+          "kh",
+          "bh",
+          "k",
+          "b",
+          "eps_qe_k",
+          "eps_qe_b",
+          "eps_qe_k_GDP",
+          "eps_qe_b_GDP",
+          "rr",
+          "r",
+          "rn",
+          "Pi",
+          "y_gap",
+          "g",
+          "u",
+          "i",
+          "keff",
+          "mc",
+          "mpk",
+          "cap",
+          "eps_p",
+          "eps_i",
+          "eps_w",
+          "z",
+          "y",
+          "w",
+          "l",
+          "c",
+          "c_r",
+          "c_h2m",
+          "l_r",
+          "l_h2m",
+          "wh",
+          "yf",
+          "qf",
+          "rkf",
+          "i_f",
+          "kf",
+          "keff_f",
+          "capf",
+          "mpkf",
+          "wf",
+          "lf",
+          "rrf"
+        ]
+      },
+      "exogenous": {
+        "dynare_json_values": [],
+        "evidence_source": "source_heuristic",
+        "source_heuristic_values": [
+          "e_lk",
+          "e_cbl",
+          "e_qe_b",
+          "e_qe_k",
+          "e_i",
+          "e_p",
+          "e_u",
+          "e_g",
+          "e_z",
+          "e_r",
+          "e_cap",
+          "e_qf",
+          "e_wf",
+          "e_lf",
+          "e_capf",
+          "e_w"
+        ],
+        "values": [
+          "e_lk",
+          "e_cbl",
+          "e_qe_b",
+          "e_qe_k",
+          "e_i",
+          "e_p",
+          "e_u",
+          "e_g",
+          "e_z",
+          "e_r",
+          "e_cap",
+          "e_qf",
+          "e_wf",
+          "e_lf",
+          "e_capf",
+          "e_w"
+        ]
+      },
+      "observables": {
+        "dynare_json_values": [],
+        "evidence_source": "source_heuristic",
+        "source_heuristic_values": [],
+        "values": []
+      },
+      "parameters": {
+        "dynare_json_values": [],
+        "evidence_source": "source_heuristic",
+        "source_heuristic_values": [
+          "LAMB_K",
+          "NU_K",
+          "NU_B",
+          "NU_N",
+          "NU_CBL",
+          "MU",
+          "OM",
+          "betabar",
+          "theta",
+          "gamma",
+          "RK",
+          "R",
+          "RB",
+          "QB",
+          "BB_Y",
+          "KB_Y",
+          "RCBL",
+          "Y",
+          "D_Y",
+          "N_Y",
+          "N_N",
+          "omega",
+          "lamb_cbl",
+          "lamb_b",
+          "pac",
+          "KH",
+          "BH",
+          "K",
+          "B",
+          "KB",
+          "BB",
+          "G_Y",
+          "B_Y",
+          "kap_tau",
+          "mat",
+          "rho_lk",
+          "rho_cbl",
+          "rho_qe_b1",
+          "rho_qe_b2",
+          "rho_qe_k1",
+          "rho_qe_k2",
+          "K_Y",
+          "rho",
+          "phi_pi",
+          "phi_y",
+          "phi_dy",
+          "phi_sprd",
+          "rho_u",
+          "rho_g",
+          "rho_gz",
+          "rho_i",
+          "rho_p",
+          "rho_z",
+          "rho_w",
+          "mu_p",
+          "mu_w",
+          "phiss",
+          "MC",
+          "MPK",
+          "delta",
+          "psi",
+          "kappa",
+          "i_p",
+          "k_1",
+          "alpha",
+          "Phi_p",
+          "C_Y",
+          "I_Y",
+          "rkky",
+          "h",
+          "sig_c",
+          "c_2",
+          "sig_l",
+          "lamda",
+          "i_w",
+          "kappa_w"
+        ],
+        "values": [
+          "LAMB_K",
+          "NU_K",
+          "NU_B",
+          "NU_N",
+          "NU_CBL",
+          "MU",
+          "OM",
+          "betabar",
+          "theta",
+          "gamma",
+          "RK",
+          "R",
+          "RB",
+          "QB",
+          "BB_Y",
+          "KB_Y",
+          "RCBL",
+          "Y",
+          "D_Y",
+          "N_Y",
+          "N_N",
+          "omega",
+          "lamb_cbl",
+          "lamb_b",
+          "pac",
+          "KH",
+          "BH",
+          "K",
+          "B",
+          "KB",
+          "BB",
+          "G_Y",
+          "B_Y",
+          "kap_tau",
+          "mat",
+          "rho_lk",
+          "rho_cbl",
+          "rho_qe_b1",
+          "rho_qe_b2",
+          "rho_qe_k1",
+          "rho_qe_k2",
+          "K_Y",
+          "rho",
+          "phi_pi",
+          "phi_y",
+          "phi_dy",
+          "phi_sprd",
+          "rho_u",
+          "rho_g",
+          "rho_gz",
+          "rho_i",
+          "rho_p",
+          "rho_z",
+          "rho_w",
+          "mu_p",
+          "mu_w",
+          "phiss",
+          "MC",
+          "MPK",
+          "delta",
+          "psi",
+          "kappa",
+          "i_p",
+          "k_1",
+          "alpha",
+          "Phi_p",
+          "C_Y",
+          "I_Y",
+          "rkky",
+          "h",
+          "sig_c",
+          "c_2",
+          "sig_l",
+          "lamda",
+          "i_w",
+          "kappa_w"
+        ]
+      }
+    },
+    "timing": {
+      "dynare_incidence": {},
+      "evidence_source": "source_heuristic",
+      "forward_looking": [
+        "Pi",
+        "c_r",
+        "i",
+        "i_f",
+        "l_r",
+        "omeg",
+        "rb",
+        "rk",
+        "rkf",
+        "w"
+      ],
+      "limitations": [
+        "lead_lag_usage remains source-derived until Dynare JSON incidence is available"
+      ],
+      "source_heuristic": {
+        "forward_looking": [
+          "Pi",
+          "c_r",
+          "i",
+          "i_f",
+          "l_r",
+          "omeg",
+          "rb",
+          "rk",
+          "rkf",
+          "w"
+        ],
+        "states": [
+          "Pi",
+          "b",
+          "bb",
+          "c_h2m",
+          "c_r",
+          "cbl",
+          "e_p",
+          "e_w",
+          "eps_i",
+          "eps_p",
+          "eps_qe_b_GDP",
+          "eps_qe_k_GDP",
+          "eps_w",
+          "g",
+          "i",
+          "i_f",
+          "k",
+          "kb",
+          "kf",
+          "lamb_k",
+          "n",
+          "q",
+          "qb",
+          "qf",
+          "rd",
+          "rn",
+          "u",
+          "w",
+          "y_gap",
+          "z"
+        ],
+        "variable_offsets": {
+          "Pi": [
+            -1,
+            1
+          ],
+          "b": [
+            -1
+          ],
+          "bb": [
+            -1
+          ],
+          "c_h2m": [
+            -1
+          ],
+          "c_r": [
+            -1,
+            1
+          ],
+          "cbl": [
+            -1
+          ],
+          "e_p": [
+            -1
+          ],
+          "e_w": [
+            -1
+          ],
+          "eps_i": [
+            -1
+          ],
+          "eps_p": [
+            -1
+          ],
+          "eps_qe_b_GDP": [
+            -2,
+            -1
+          ],
+          "eps_qe_k_GDP": [
+            -2,
+            -1
+          ],
+          "eps_w": [
+            -1
+          ],
+          "g": [
+            -1
+          ],
+          "i": [
+            -1,
+            1
+          ],
+          "i_f": [
+            -1,
+            1
+          ],
+          "k": [
+            -1
+          ],
+          "kb": [
+            -1
+          ],
+          "kf": [
+            -1
+          ],
+          "l_r": [
+            1
+          ],
+          "lamb_k": [
+            -1
+          ],
+          "n": [
+            -1
+          ],
+          "omeg": [
+            1
+          ],
+          "q": [
+            -1
+          ],
+          "qb": [
+            -1
+          ],
+          "qf": [
+            -1
+          ],
+          "rb": [
+            1
+          ],
+          "rd": [
+            -1
+          ],
+          "rk": [
+            1
+          ],
+          "rkf": [
+            1
+          ],
+          "rn": [
+            -1
+          ],
+          "u": [
+            -1
+          ],
+          "w": [
+            -1,
+            1
+          ],
+          "y_gap": [
+            -1
+          ],
+          "z": [
+            -1
+          ]
+        }
+      },
+      "states": [
+        "Pi",
+        "b",
+        "bb",
+        "c_h2m",
+        "c_r",
+        "cbl",
+        "e_p",
+        "e_w",
+        "eps_i",
+        "eps_p",
+        "eps_qe_b_GDP",
+        "eps_qe_k_GDP",
+        "eps_w",
+        "g",
+        "i",
+        "i_f",
+        "k",
+        "kb",
+        "kf",
+        "lamb_k",
+        "n",
+        "q",
+        "qb",
+        "qf",
+        "rd",
+        "rn",
+        "u",
+        "w",
+        "y_gap",
+        "z"
+      ],
+      "variable_offsets": {
+        "Pi": [
+          -1,
+          1
+        ],
+        "b": [
+          -1
+        ],
+        "bb": [
+          -1
+        ],
+        "c_h2m": [
+          -1
+        ],
+        "c_r": [
+          -1,
+          1
+        ],
+        "cbl": [
+          -1
+        ],
+        "e_p": [
+          -1
+        ],
+        "e_w": [
+          -1
+        ],
+        "eps_i": [
+          -1
+        ],
+        "eps_p": [
+          -1
+        ],
+        "eps_qe_b_GDP": [
+          -2,
+          -1
+        ],
+        "eps_qe_k_GDP": [
+          -2,
+          -1
+        ],
+        "eps_w": [
+          -1
+        ],
+        "g": [
+          -1
+        ],
+        "i": [
+          -1,
+          1
+        ],
+        "i_f": [
+          -1,
+          1
+        ],
+        "k": [
+          -1
+        ],
+        "kb": [
+          -1
+        ],
+        "kf": [
+          -1
+        ],
+        "l_r": [
+          1
+        ],
+        "lamb_k": [
+          -1
+        ],
+        "n": [
+          -1
+        ],
+        "omeg": [
+          1
+        ],
+        "q": [
+          -1
+        ],
+        "qb": [
+          -1
+        ],
+        "qf": [
+          -1
+        ],
+        "rb": [
+          1
+        ],
+        "rd": [
+          -1
+        ],
+        "rk": [
+          1
+        ],
+        "rkf": [
+          1
+        ],
+        "rn": [
+          -1
+        ],
+        "u": [
+          -1
+        ],
+        "w": [
+          -1,
+          1
+        ],
+        "y_gap": [
+          -1
+        ],
+        "z": [
+          -1
+        ]
+      }
+    }
+  },
+  "operation": "analyze_model_source",
+  "request": {
+    "include_dynare_json": false,
+    "include_macro_expansion": false,
+    "model_path": "/tmp/dynaremcp_bgs_real_test/05_dynare_model/branches/bgs-branch-iter07-a/diagnostic_candidate_mod.mod",
+    "output_root": "runs",
+    "run_label": null
+  },
+  "schema_version": "tool_output.v1",
+  "source_observability": {
+    "dependency_hints": {
+      "datafile_hints": [],
+      "helper_function_hints": [],
+      "include_hints": [],
+      "load_hints": [],
+      "referenced_path_hints": []
+    },
+    "policy": "entry_parent_source_root",
+    "source_files": [
+      "diagnostic_candidate_mod.mod"
+    ]
+  },
+  "status": "ok",
+  "suggested_next_tools": [
+    "analyze_translation_gaps",
+    "inspect_timing",
+    "draft_python_model"
+  ],
+  "support_level": "diagnostic_only"
+}

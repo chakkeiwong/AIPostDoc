@@ -1,0 +1,303 @@
+--- v60/bgs_mathematical_economic_teaching_reconstruction.tex
++++ v61/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -10049,14 +10049,19 @@
+ \wherebox{The mathematical reconstruction has produced a finite list of candidate
+ interpretations; exhaustiveness is not established. The numerical task is now to ask one question at a time: does the
+ declared implementation match across software, is its posterior interpretable,
+-do public author objects reproduce the published outputs, and do the official
+-lower-bound paths pass the stronger structural test?}
+-
++do public author objects reproduce the published outputs, and do the tested
++local lower-bound reconstructions pass the stronger structural test?}
++
++\Needspace{33\baselineskip}
+ \section*{Five Distinct Computational Checks}
+ % BGS-VISUAL-P212 (D222)
+ \BGSVisualPlacement{P212}
+ 
+-The numerical record is easiest to read when each check keeps its own verb.
++Recall the distinction made in Chapters 20 and 24. A program can evaluate a
++likelihood at a supplied parameter vector before a sampler has explored the
++posterior. Likewise, a saved counterfactual can reproduce a figure before its
++regime path has been checked independently. The table keeps these questions
++separate so that a positive answer to one cannot silently answer another.
+ 
+ \begin{center}
+ \begin{tabular}{p{0.22\textwidth}p{0.31\textwidth}p{0.35\textwidth}}
+@@ -10081,28 +10086,53 @@
+ \end{tabular}
+ \end{center}
+ 
+-These checks answer different scientific questions. The checks point in different
+-directions in the current evidence, and that difference determines the
+-committee conclusion reached after the diagnosis.
++The findings therefore need not all have the same sign. The two programs can
++agree at a tested point, stored output can reproduce a headline, and a short
++chain can still fail to explore the posterior. The following comparisons
++explain why those results coexist in the BGS evidence.
+ 
+ \section*{The Declared Restricted Surface And Cross-Software Result}
+ % BGS-VISUAL-RECALL-D223
+ \typeout{BGS-VISUAL-RECALL-RENDER:D223}
+ \BGSVisualRecall{P205}{}{The positive result belongs to the declared restricted surface at tested points.}
+ 
+-The current report uses the \emph{active-lambda source-led} candidate model.
+-It keeps the source-led interpretation of central-bank liquidity, restores a
+-positive direct liquidity coefficient, and sets out the remaining liquidity
+-contract explicitly. The older D246 source-led and limited-B16 surfaces are
+-predecessor evidence; results on those surfaces do not transfer automatically
+-to the current one.
+-
+-The current multipoint bridge evaluates the active-lambda surface in pydsge and
++The later numerical comparisons use the historical \emph{active-lambda
++source-led} candidate selected in D283. This name describes a particular
++46-parameter reconstruction. It retains the direct liquidity term
++\(\lambda_{CBL}L_t^q\) in the incentive constraint and estimates its positive
++coefficient under the restored source gamma prior. It sets the additional
++historical \code{NU_CBL} shadow-value propagation to zero. That restriction
++must not be confused with deriving a zero shadow value from the corrected
++source equations.
++
++Recall the contrast with Chapter 24's limited-B16 example. B16 fixes the
++direct coefficient at \(0.149\), estimates 45 parameters, and keeps the
++historical YAML shadow-value helper. The older D246 source-led and limited-B16
++surfaces are predecessor evidence; their results do not transfer automatically
++to the active-lambda comparison. Neither historical implementation silently
++incorporates all the equation repairs in Chapters 18--19. Stating which
++liquidity terms are present is therefore part of stating the numerical result.
++
++The D285 multipoint bridge evaluates the active-lambda surface in pydsge and
+ Dynare at four declared points: the mode, two posterior-diagnostic points, and a
+-pooled coordinate median. All four pass the inherited likelihood-residual
++pooled coordinate median. All four pass the inherited one-log-unit likelihood-residual
+ tolerance; the worst absolute residual is about $0.326$ log units. This is
+ bounded but real implementation evidence. It makes a one-software accident a
+ less plausible explanation of the restricted result.
++
++The calculation repeats the accounting lesson in Chapter 24. At each named
++parameter point \(\vartheta_j\), subtract the log prior from each program's
++log posterior kernel, then compare the resulting log likelihoods for the
++same data \(y\) and declared model \(M\):
++\[
++\Delta_j=\ell_{P}(\vartheta_j;y,M)-\ell_{D}(\vartheta_j;y,M),
++\qquad |\Delta_j|\leq1.
++\]
++The subscripts name pydsge and Dynare. The bound is the historical diagnostic
++screen, not a theorem about acceptable likelihood error. The inherited mode
++label identifies one supplied point; the two posterior-diagnostic points and
++coordinate-wise median supply three others. Four passing evaluations do not
++establish equality throughout parameter space.
+ 
+ In plain terms, four probes at meaningfully different locations give closely
+ matching likelihood readings in the two programs. That weakens the
+@@ -10111,29 +10141,69 @@
+ admissible reconstruction,'' because both programs were deliberately given
+ that same surface.
+ 
+-It does not settle the
+-five-object liquidity specification or establish the surface as final full BGS.
+-
++It does not settle the five-object liquidity specification or establish the
++surface as final full BGS. Recall the five linked choices: the direct
++incentive coefficient, the continuation shadow value, retained earnings,
++liquidity persistence, and measurement. The level and units of liquidity must
++make those relations consistent. Agreement between two programs cannot choose
++between economically different specifications given to both of them.
++
++\Needspace{16\baselineskip}
+ \section*{Posterior Evidence: A Live Ridge, Not A Clean Peak}
+ 
+ The captured author sampler is strong enough to reproduce the printed baseline
+ tables and to support bounded diagnostic summaries. Its stored structure is
+-$4500\times199\times54$, whereas the appendix describes 5,000 samples and 200
+-chains. The author-style integrated-autocorrelation diagnostic is small under
++$4500\times199\times54$: 4,500 stored iterations, 199 walkers in the sampling
++ensemble, and 54 parameter coordinates. A walker contributes a sequence of
++draws; this array size does not count independent posterior observations. The
++appendix instead describes 5,000 samples and 200 chains. The author-style integrated-autocorrelation diagnostic is small under
+ its stated convention, but conservative split-chain diagnostics are adverse;
+-the largest reported split statistic is about $13.22$. The sampler therefore
++the largest reported split statistic is about $13.22$. Splitting the stored
++sequences asks whether their parts explore comparable distributions. A value
++far above one indicates much greater between-part than within-part variation
++under that diagnostic; it is not an economic coefficient. The sampler therefore
+ supports table reproduction and diagnostic interpretation, not
+ publication-grade evidence of convergence.
+ 
+-The active-lambda synthetic and posterior work identifies the economically
+-important weak direction. Along the monitored ridge, banker continuation
+-$\theta$ rises while the investment- and monetary-policy-shock scales fall.
++The next evidence concerns the separate 46-parameter active-lambda
++reconstruction, not that captured 54-parameter author sampler. Its synthetic
++profiles and posterior diagnostics identify an economically important local
++weak direction. Along the monitored ridge, banker survival probability
++$\theta$ rises while the investment- and monetary-policy-shock standard
++deviations, $\sigma_i$ and $\sigma_r$, fall. Survival is the probability that
++a banker remains in business next period. It is distinct from the persistence
++coefficient of a shock process.
++
++To interpret the reported ridge numbers, recall the coordinate used in
++Chapter 21. Let $(\theta_0,\sigma_{i,0},\sigma_{r,0})$ be the supplied
++active-lambda reference point. D384 selects the approximately unit direction
++$u\simeq(0.404,-0.532,-0.744)'$ in \emph{fractional} parameter changes;
++D386 projects each draw onto it:
++\[
++\zeta=u'\begin{pmatrix}
++\theta/\theta_0-1\\
++\sigma_i/\sigma_{i,0}-1\\
++\sigma_r/\sigma_{r,0}-1
++\end{pmatrix}.
++\]
++Positive $\zeta$ points toward greater survival and smaller shock scales.
++Negative $\zeta$ points the other way; it is not a negative survival
++probability. A displacement of $0.1u$ is an illustrative increase of about
++$4.04\%$ in survival together with decreases of about $5.32\%$ and
++$7.44\%$ in the two scales, relative to their reference values. This example
++explains the coordinate, not a new estimate or a full-equilibrium response.
+ Short inherited chains move along this direction without collapsing. More
+ decisively, chains deliberately started at negative, central, and positive
+ ridge locations remain separated: their final ridge medians are approximately
+ $-0.099$, $-0.004$, and $0.099$, about $8.28$ pooled standard deviations apart,
+ while their best posterior values remain comparable. The corresponding rough
+-ridge split diagnostic is about $3.82$.
++ridge split diagnostic is about $3.82$. The separation divides the largest
++minus the smallest final-half median by the root-mean-square of the three
++runs' ridge-coordinate standard deviations. Thus $8.28$ describes how far
++apart the runs remain relative to their own movement; it is not a confidence
++level. The split statistic compares dispersion between and within split
++groups. The earlier $13.22$ belongs to the author-sampler analysis, not to
++these local ridge-start runs.
+ 
+ The 92-walker, 16-step ridge-start runs failed to mix under the tested
+ protocol. That is an exploration result, not by itself proof of global
+@@ -10141,14 +10211,19 @@
+ direction; longer, better-designed chains remain necessary to assess the mass
+ and reach of the posterior ridge.
+ 
+-Why does this matter for the economic interpretation? Along the ridge, stronger persistence of banker
+-continuation can be offset by smaller investment- and policy-shock variances
+-without a decisive loss of fit. Those alternatives attribute the observed
+-history differently: one gives more work to financial amplification, the
+-other to exogenous disturbances. A counterfactual decomposition can move even
+-when the likelihood scarcely does. The ridge limits how confidently the model
+-can assign the headline path to the bank and policy mechanism.
+-
++Why does this matter for the economic interpretation? Recall the bank
++valuation equations: survival weights future continuation value. Raising that
++probability changes how the bank carries value forward, while changing a
++shock standard deviation changes the size of primitive disturbances. Along
++the inspected direction, these changes can compensate in fit. The associated
++variances are the squares of the scales, as in Chapter 24. Different parameter
++combinations can consequently assign different roles to financial propagation
++and exogenous disturbances. That creates uncertainty about a counterfactual
++decomposition even when fit changes little. The short runs do not themselves
++measure that counterfactual uncertainty or prove global non-identification;
++they show why a single local peak is insufficient for the interpretation.
++
++\Needspace{27\baselineskip}
+ \section*{Synthetic Checks: Two Invalid Experimental Definitions And The Correct Result}
+ % BGS-VISUAL-P213 (D224)
+ \BGSVisualPlacement{P213}
+@@ -10161,13 +10236,19 @@
+ vector declaring full $\sigma_j$. Both were wrong relative to the intended
+ known-truth experiment.
+ 
+-These failures are stated directly because their meaning is direct. The
+-generator and evaluator did not use the same shock-scale object, so the early
+-comparison was wrong relative to its claimed known truth. Once the
+-data-generating definition is repaired, the remaining ridge becomes more
+-informative: it survives after the
+-implementation mismatch is removed and therefore points to identification
+-rather than a mere coding discrepancy.
++The generator and evaluator therefore did not use the same probability law.
++The scale error has the same squared effect on variance as the example in
++Chapter 24. If $u_j$ has unit variance, the generated innovation and declared
++innovation have variances
++\[
++\operatorname{Var}(0.15\sigma_j u_j)=0.0225\sigma_j^2,
++\qquad \operatorname{Var}(\sigma_j u_j)=\sigma_j^2.
++\]
++Even with identical transition equations, the filter predicts different
++uncertainty through $GQG'$. It then assigns different densities to the same
++observations. Correcting the lookup and scale definitions removes these
++specific mismatches; it does not by itself prove that the parameters can be
++recovered from a finite sample.
+ 
+ After repairing the shock map, measurement-covariance definition, and declared
+ shock scale, pydsge and Dynare evaluate the same active-lambda generated-data
+@@ -10175,7 +10256,16 @@
+ nonzero paths, the worst residual is about $3.83\times10^{-11}$. This is strong
+ same-object implementation parity. It is not clean known-truth recovery: the
+ same $\theta$--shock-variance ridge persists across bounded profiles, longer
+-samples, and limited holdout tests. The valid current conclusion is therefore
++samples, and limited holdout tests. A known generating vector tells us where
++the simulated data came from; it does not force that vector to maximize the
++likelihood of every finite realization. Recovery concerns how estimation
++behaves over those realizations. The later profiles vary survival and shock
++scales, and the holdout exercise chooses a point on the first half of a
++simulated path before scoring it on the second half. Their repeated local
++ridge pattern motivates a weak-identification diagnosis for the inspected
++candidate, while the bounded samples, grids and holdout design limit that
++inference. Evaluating the same likelihood in two programs answers an earlier
++implementation question. The valid current conclusion is therefore
+ ``likelihood parity with a ridge/identification unresolved issue,'' not either ``the
+ synthetic test failed catastrophically'' or ``synthetic validation passed.''
+ 
+@@ -10185,7 +10275,15 @@
+ \BGSVisualRecall{P058}{}{Author-output replay is positive evidence at its own object level.}
+ 
+ The public author-output construction reproduces the three memorable
+-counterfactual magnitudes:
++counterfactual magnitudes. Recall their direction from Chapter 20: take the
++baseline path minus the final path with the cumulative liquidity and
++asset-purchase shocks removed. Average that difference across the 2,000
++draws at each date in 2004Q4--2019Q4, then take the minimum over dates for
++inflation and consumption and the maximum for investment. This order matters:
++an average of draw-specific extrema would combine different dates and answer
++a different question. Inflation is annualized by multiplying its quarterly
++percentage-point difference by four; investment and consumption are reported
++in percent. With those definitions, the replay gives:
+ 
+ \begin{center}
+ \begin{tabular}{lrr}
+@@ -10221,13 +10319,28 @@
+ the last standard non-periodic prefix, period 101, but the full 185-period
+ periodic-cycle path differs materially. Its largest headline error relative to
+ the pydsge path scale is about $2.11$, against a five-percent diagnostic rule.
++Here $2.11$ is a dimensionless discrepancy divided by the pydsge path scale;
++it is about $211\%$ of that scale, compared with the rule $0.05$. The pydsge
++path is the comparator, not an independently known true solution. Matching
++its first 101 periods cannot bound disagreement over the full 185 periods.
++Nor would passing a path-distance screen establish exact regime consistency.
++
++Recall the lower-bound lesson. With notional rate $i_t^*$ and floor $\bar i$,
++a binding date requires the actual rate to equal $\bar i$ and the notional
++rate to lie below it; a slack date requires the actual and notional rates to
++coincide at or above the floor. Equality is assigned to slack in that
++expository convention. Historical tests retain their own equality and
++numerical-tolerance rules. At an exit-to-slack failure, the proposed spell
++ends while the notional rate still calls for binding. Finite output does not
++repair that wrong-sign margin, and the remaining model equations and terminal
++conditions must also hold.
+ 
+ The failed sign test blocks exact acceptance of the tested local
+ reconstructions. It does not transfer that verdict to the D140 author output.
+ In B16 the selected headline-style extrema lie near its failed dates, so the
+ regime problem directly affects interpretation of that regeneration.
+ 
+-The fresh headline-style quantities do not provide an approximation-error
++The local B16 headline-style quantities do not provide an approximation-error
+ rescue. Their selected extrema occur on or within one quarter of lower-bound
+ failure dates, and no same-object quantitative error bound shows that the
+ fallback is harmless there. Exact structural effect-size validation is
+@@ -10242,8 +10355,8 @@
+ 
+ \section*{Numerical Findings And Their Scope}
+ 
+-The numerical evidence supports a restricted reconstruction with unusually
+-clear boundaries. Cross-software likelihood parity is positive on the declared
++The numerical evidence supports specific results on the declared restricted
++reconstructions. Cross-software likelihood parity is positive on the declared
+ surface. Captured author output reproduces the headline quantities. Posterior
+ and synthetic work expose local ridge geometry and incomplete exploration. Exact structural OBC
+ effect sizes are not established. These findings are compatible because they

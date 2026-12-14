@@ -1,0 +1,291 @@
+\chapter{The Equation Chain Behind One QE Purchase}
+
+\readerbox{\textbf{How to read this chapter.} The earlier route gave the
+economic story and the later record preserves the source equations. This
+chapter is the missing middle: it follows one purchase through the equations
+in the order in which a reader needs them. At every step we name the object in
+ordinary language, write the smallest useful equation, and only then show the
+compact form used by the paper.}
+
+The report studies a physical event. At date $t$ the central bank buys a long
+asset from a private bank. The asset pays at $t+1$, the bank has funded part of
+its position with deposits, and the household values the payoff because it
+changes future consumption possibilities. The complete question is not simply
+whether the purchase moves a price. It is which constraint changes, which
+return changes, and through which dated choice that return reaches investment,
+inflation, and consumption.
+
+\section{Start with dates, not subscripts}
+
+At $t-1$ the economy enters with installed capital and bank net worth. At $t$,
+a household chooses consumption, saving, and investment; a bank chooses its
+portfolio; and the central bank may purchase an asset. Production uses capital
+inherited at the start of $t$. At $t+1$ the asset pays, the deposit is repaid,
+and the machine installed at the end of $t$ first supplies productive services.
+This timing is the source of several apparent one-period errors in the paper
+and code.
+
+Let $A^k_t=Q_tS_t$ be the market value of capital claims held by banks,
+$A^b_t=q_tB_t$ the value of long bonds, $D_t$ deposits, and $N_t$ bank net
+worth. The balance sheet is an identity:
+\begin{equation}
+A^k_t+A^b_t=D_t+N_t.
+\label{eq:bridge-balance-sheet}
+\end{equation}
+It says how the position is financed. It does not yet say whether the bank is
+willing or able to expand it; that is a choice problem and will produce the
+spread.
+
+The same discipline separates stocks from flows. $A^k_t$, $A^b_t$, and $N_t$
+are values carried into the period; investment $I_t$ is a current goods flow;
+$K_t$ is the installed stock available next period; and $R^k_{t+1}$ is a
+gross payoff between dates. A row that substitutes $I_t$ for $K_t$, or a
+date-$t$ return for a date-$t+1$ payoff, can be dimensionally tidy and still
+describe a different economy.
+
+\section{The household supplies the discount factor}
+
+The bank cannot value an asset until we know how one unit of a future payoff is
+valued by the household. A deposit $D_t$ costs one unit of date-$t$ goods and
+returns $R^d_{t+1}D_t$ tomorrow. If $\Lambda_t$ is the marginal value of
+date-$t$ goods, the relevant Lagrangian terms are
+\[
+-\Lambda_tD_t+\beta E_t[\Lambda_{t+1}R^d_{t+1}D_t].
+\]
+Differentiation gives
+\begin{equation}
+-\Lambda_t+\beta E_t[\Lambda_{t+1}R^d_{t+1}]=0.
+\label{eq:bridge-deposit-foc}
+\end{equation}
+The first term is the marginal cost of giving up goods now. The second is the
+discounted marginal value of tomorrow's payoff. Rearranging,
+\begin{equation}
+1=E_t\left[\underbrace{\beta\frac{\Lambda_{t+1}}{\Lambda_t}}
+_{\text{household discount factor}}R^d_{t+1}\right].
+\label{eq:bridge-sdf-pricing}
+\end{equation}
+This is the stochastic discount-factor relation implied by the saving choice,
+not an extra preference parameter.
+
+If a nominal deposit pays $R^n_t$ and the price level changes from $P_t$ to
+$P_{t+1}$, its real payoff is
+\begin{equation}
+R^d_{t+1}=R^n_t\frac{P_t}{P_{t+1}}.
+\label{eq:bridge-real-return}
+\end{equation}
+In log-deviation notation this is the real-rate difference
+$r^n_t-E_t\pi_{t+1}$, with any declared deposit wedge added separately. At a
+binding lower bound the nominal rate is fixed while expected inflation can
+move, so the real return is not fixed. That is the precise route from expected
+inflation to current consumption.
+
+If two claims have the same payoff in every state, equation
+\eqref{eq:bridge-sdf-pricing} gives them the same price. If one pays more in
+states where $\Lambda_{t+1}$ is high, it is more valuable even when its mean
+payoff is the same. A spread is therefore a statement about dated,
+state-contingent payoffs, not just average returns.
+
+\section{The bank turns a balance sheet into a spread}
+
+Substitute $D_t=A^k_t+A^b_t-N_t$ into the bank's next-period net-worth
+identity:
+\begin{align}
+N_{t+1}
+&=R^k_{t+1}A^k_t+R^b_{t+1}A^b_t
+ -R_{t+1}(A^k_t+A^b_t-N_t)\notag\\
+&=\underbrace{(R^k_{t+1}-R_{t+1})A^k_t}_{\text{capital payoff after funding}}
+ +\underbrace{(R^b_{t+1}-R_{t+1})A^b_t}_{\text{bond payoff after funding}}
+ +\underbrace{R_{t+1}N_t}_{\text{return on own funds}}.
+\label{eq:bridge-net-worth}
+\end{align}
+This line is still accounting. The first term is not the whole capital return:
+it is the part left after the deposit used to finance the position is repaid.
+
+Suppose a banker exits with probability $1-\sigma$ and continues with
+probability $\sigma$. The value of the franchise is
+\begin{equation}
+V_t=E_t\left[\Lambda_{t,t+1}
+\{(1-\sigma)N_{t+1}+\sigma V_{t+1}\}\right].
+\label{eq:bridge-bank-value}
+\end{equation}
+One extra dollar of future net worth is paid out in the exit branch and remains
+inside the bank in the continuation branch. Define
+\begin{equation}
+\Omega_{t+1}=(1-\sigma)+\sigma
+\frac{\partial V_{t+1}}{\partial N_{t+1}},
+\qquad
+\widetilde\Lambda_{t,t+1}=\Lambda_{t,t+1}\Omega_{t+1}.
+\label{eq:bridge-augmented-sdf}
+\end{equation}
+The household factor prices time and states; $\Omega$ prices the special use of
+net worth inside a constrained bank.
+
+The incentive condition says that the banker must prefer preserving the
+franchise to diverting assets:
+\begin{equation}
+V_t\geq\theta A^k_t+\Delta\theta A^b_t,
+\qquad 0<\Delta\leq1.
+\label{eq:bridge-incentive}
+\end{equation}
+From equation~\eqref{eq:bridge-net-worth}, the two portfolio experiments have
+derivatives
+\[
+\frac{\partial N_{t+1}}{\partial A^k_t}=R^k_{t+1}-R_{t+1},
+\qquad
+\frac{\partial N_{t+1}}{\partial A^b_t}=R^b_{t+1}-R_{t+1}.
+\]
+Multiplying by the augmented discount factor and attaching the multiplier to
+the incentive condition gives
+\begin{align}
+E_t[\widetilde\Lambda_{t,t+1}(R^k_{t+1}-R_{t+1})]
+&=\frac{\lambda_t}{1+\lambda_t}\theta,\notag\\
+E_t[\widetilde\Lambda_{t,t+1}(R^b_{t+1}-R_{t+1})]
+&=\Delta\frac{\lambda_t}{1+\lambda_t}\theta.
+\label{eq:bridge-bank-spreads}
+\end{align}
+If $\lambda_t=0$, both excess-return wedges vanish. If the constraint binds, an
+extra asset uses pledgeable capacity and must compensate the bank with a larger
+discounted excess payoff. The spread has now been derived rather than named.
+
+\section{QE changes the holder before it changes the macroeconomy}
+
+Suppose the central bank buys $20$ units of capital claims from the bank. Total
+asset supply is unchanged, but bank holdings fall from $A^k_t$ to
+$A^k_t-20Q_t$. Under the declared settlement convention the associated
+deposits are retired, so net worth is unchanged while the balance-sheet
+position becomes less demanding. In the binding case the multiplier can fall,
+which permits a smaller required capital excess return in
+\eqref{eq:bridge-bank-spreads}.
+
+That is only the financial leg. Let $q_t$ be the price of installed capital. A
+firm compares the cost of installing one more unit today with the rental payoff
+and resale value it receives tomorrow. Without adjustment costs, the teaching
+version is
+\begin{equation}
+q_t=E_t\left[\Lambda_{t,t+1}
+\left(R^k_{t+1}+ (1-\delta)q_{t+1}\right)\right].
+\label{eq:bridge-capital-price}
+\end{equation}
+The return $R^k_{t+1}$ is generated by capital services supplied by the stock
+inherited at $t$, while the newly installed unit becomes productive at $t+1$.
+An increase in $q_t$ makes installation more attractive, but does not put a
+new machine into current production.
+
+The supply-side route is sequential:
+\begin{align}
+K^s_t&=U_tK_{t-1},\notag\\
+R^k_t&=MC_t\,\alpha\frac{Y_t}{K^s_t},\notag\\
+\pi_t&=\beta E_t\pi_{t+1}+\kappa mc_t.
+\label{eq:bridge-supply-chain}
+\end{align}
+The first line distinguishes services from the installed stock. The second
+turns those services into a rental payoff. The third is a compact Phillips
+relation: marginal cost moves inflation gradually because price setters may be
+unable to reset immediately. A financial spread therefore cannot be read as a
+direct inflation equation; it travels through $q$, investment, services,
+marginal cost, and price setting.
+
+\section{The lower bound changes a path, not one row}
+
+Let $r^s_t$ be the notional policy rate and $r^n_t$ the feasible rate:
+\begin{equation}
+r^n_t=\max\{\bar r,r^s_t\}.
+\label{eq:bridge-two-rates}
+\end{equation}
+At one date this identifies the traded rate. It does not solve a
+forward-looking model because consumption, prices, and asset values depend on
+expected future rates. Consider
+\begin{equation}
+q_t=aE_tq_{t+1}+\rho q_{t-1}-\sigma r^n_t+u_t.
+\label{eq:bridge-scalar-obc}
+\end{equation}
+If the bound binds today and the ordinary solution resumes tomorrow, write
+$E_tq_{t+1}=s_1q_t+s_0$. Substitution, before division, gives
+\begin{align}
+q_t-a(s_1q_t+s_0)&=\rho q_{t-1}-\sigma\bar r+u_t,\notag\\
+(1-as_1)q_t&=\rho q_{t-1}-\sigma\bar r+u_t+as_0.
+\label{eq:bridge-one-period-collection}
+\end{align}
+The denominator appears because today's variable and tomorrow's expected value
+are linked. If the bound lasts two periods, tomorrow's binding equation must be
+solved first and substituted back. The current answer changes because expected
+duration changes, even though today's actual rate is the same.
+
+\section{Why the efficient representation uses matrices}
+
+The efficient OBC method does not add a new economic mechanism. It avoids
+re-solving the same linear algebra for every candidate spell. Separate the
+inherited state $s_{t-1}$ from current controls $c_t$:
+\begin{equation}
+x_t=\begin{bmatrix}s_{t-1}\\c_t\end{bmatrix}.
+\label{eq:bridge-state-control}
+\end{equation}
+For a binding transition $x_{t+1}=Nx_t+d$, two steps are
+\[
+x_{t+2}=N^2x_t+(I+N)d.
+\]
+The $k$-period expression follows by induction:
+\begin{equation}
+x_{t+k}=N^kx_t+\sum_{i=0}^{k-1}N^id.
+\label{eq:bridge-finite-spell}
+\end{equation}
+Since $(I-N)\sum_{i=0}^{k-1}N^i=I-N^k$, the finite sum can be evaluated as
+$(I-N)^{-1}(I-N^k)d$ when $I-N$ is invertible. The finite-sum form remains
+valid without that inverse. The inverse is a computational convenience with a
+condition, not a new economic assumption.
+
+Here $\Omega$ is the ordinary OBC solution matrix, not the intermediary value
+object denoted $\Omega_t$ in the bank model.  Similarly, the following $\Psi$
+is a terminal selector, not the long-bond yield wedge.  If controls satisfy
+$c=\Omega s$ after the bound, define
+$\Psi=(-\Omega\ \ I)$. The terminal condition is $\Psi x_{t+k}=0$. Combining
+it with equation~\eqref{eq:bridge-finite-spell} gives a linear system for
+today's controls for each proposed duration. The matrix product is read from
+right to left: the inherited state travels through the proposed dates, then
+the terminal condition checks whether it belongs to the ordinary solution
+manifold.
+
+\section{The filter connects a candidate economy to observations}
+
+Before the ensemble equation, consider one hidden state $x_t$ and one observed
+variable $z_t=hx_t+e_t$. A scalar update is
+\begin{equation}
+x^+_t=x^-_t+K_t(z_t-z^-_t),
+\qquad
+K_t=\frac{\operatorname{Cov}(x_t,z_t)}{\operatorname{Var}(z_t)}.
+\label{eq:bridge-scalar-filter}
+\end{equation}
+The innovation is the data's surprise; the gain says which hidden states move
+with that surprise. In an ensemble, $X\in\mathbb R^{n_x\times J}$ contains
+$J$ candidate states and $Z\in\mathbb R^{n_z\times J}$ their predicted
+observables. The update
+\begin{equation}
+X^+=X^-+\bar X\bar Z'(\bar Z\bar Z')^{-1}(z\mathbf 1'-Z)
+\label{eq:bridge-ensemble-filter}
+\end{equation}
+is the same scalar idea with sample cross-covariances. It is conditional on the
+transition and measurement equations supplied by the economic candidate. A
+filter can improve inference for a specified model; it cannot decide whether
+the bank constraint, capital clock, or policy-rate object was specified
+correctly in the first place.
+
+\section{How this prepares the Appendix C rows}
+
+The source appendix prints compact receivers. The reader should ask what each
+family receives:
+\begin{enumerate}
+\item C.1--C.21 receive household pricing, capital services, investment,
+      marginal cost, inflation, wages, and resource objects.
+\item C.22--C.38 receive bank value, diversion weights, net worth, and
+      liquidity; these rows turn payoffs into constrained asset demand.
+\item C.39--C.51 receive policy, fiscal, clearing, and lower-bound objects.
+\item C.52--C.68 receive steady-state expansion and linearization of the
+      nonfinancial carrier.
+\item C.69--C.85 receive financial wedges, entrant wealth, direct holdings,
+      and measurement conventions.
+\item C.86--C.96 receive shocks and policy-tool states, which must enter the
+      economic equations named by their interpretation.
+\end{enumerate}
+When the detailed record begins, read each row backward to its parent choice or
+identity and forward to the receiver it changes. If either link is missing,
+the local derivation is incomplete even when the row is copied correctly.

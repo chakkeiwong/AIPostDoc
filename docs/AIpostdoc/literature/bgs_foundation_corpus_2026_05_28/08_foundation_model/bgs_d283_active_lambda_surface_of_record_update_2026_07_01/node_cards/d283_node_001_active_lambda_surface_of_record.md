@@ -1,0 +1,5 @@
+# D283 Node 001: Active-Lambda Surface-Of-Record Update
+
+Verdict: `D283_ACTIVE_LAMBDA_SURFACE_OF_RECORD_ACCEPTED_WITH_FINAL_BLOCKERS`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d283_active_lambda_surface_of_record_update_2026_07_01/run/d283_active_lambda_surface_of_record_result.json`.

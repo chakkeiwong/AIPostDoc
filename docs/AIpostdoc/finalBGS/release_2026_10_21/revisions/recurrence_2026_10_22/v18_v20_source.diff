@@ -1,0 +1,665 @@
+--- docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v18/source/bgs_mathematical_economic_teaching_reconstruction.tex
++++ docs/AIpostdoc/finalBGS/release_2026_10_21/source/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -2073,9 +2073,11 @@
+ Here $U_t$ is lifetime utility evaluated at date $t$, $E_t$ averages over
+ future states using date-$t$ information, and $i$ counts how many periods ahead
+ a term lies.  The discount factor $0<\beta<1$ gives later utility less weight.
+-$C_t$ is consumption, $h$ measures consumption habit, $L_t$ is labor, $\chi$
+-sets the relative weight on labor effort, and $\varphi$ controls how rapidly
+-the marginal discomfort of labor rises.
++$C_t$ is consumption, $0\leq h<1$ measures consumption habit, $L_t\geq0$
++is labor, $\chi>0$ sets the relative weight on effort, and $\varphi\geq0$
++controls how rapidly its marginal discomfort rises. The logarithm requires
++$C_{t+i}-hC_{t+i-1}>0$ along the consumption path. We consider an interior
++choice with positive total marginal utility of current consumption.
+ \begin{equation}
+ U_t
+ =
+@@ -2090,8 +2092,7 @@
+ \paragraph{Annotation.}
+ The household chooses its own consumption path, so this is internal habit:
+ current consumption also changes next period's utility through its habit stock.
+-We require $C_t-hC_{t-1}>0$ and positive total marginal utility for the interior
+-conditions below. Smets--Wouters instead holds aggregate lagged consumption
++Smets--Wouters instead holds aggregate lagged consumption
+ fixed in each household's choice; that external-habit distinction changes the
+ consumption derivative. No financial friction has entered here.
+ 
+@@ -2117,6 +2118,11 @@
+ earnings; entrants receive startup funds from the household.
+ 
+ \paragraph{GK2013 eqs. (3)--(4): labor supply and safe Euler equation.}
++Write $u_{C,t}>0$ for the marginal value of current consumption, including its
++effect on next period's internal habit. It is the lifetime-utility derivative
++expressed in date-$t$ utility units; the full derivative is expanded below.
++The stochastic discount factor $\Lambda_{t,t+1}$ compares that value across
++dates. Labor income and saving must then satisfy
+ \begin{equation}
+ u_{C,t}W_t=\chi L_t^\varphi,
+ \qquad
+@@ -2259,6 +2265,16 @@
+ holdings are funded; the incentive constraint will tell us why the funding is
+ limited.
+ 
++Before writing those returns, keep the objects and their dates separate. The
++real price $Q_t>0$ buys one private capital claim at date $t$; $Z_{t+1}$ is its
++next-period rental payoff, $0\leq\delta\leq1$ is the depreciation rate, and
++$\xi_{t+1}>0$ is the capital-quality shock. The long bond has real price
++$q_t>0$ and pays one nominal coupon at the next date. The price level $P_t>0$
++measures currency units per consumption good, so a nominal unit received at
++$t+1$ buys $1/P_{t+1}$ goods. These are prices and
++quantities of positions chosen today, not the returns already realized on
++yesterday's positions.
++
+ \paragraph{GK2013 eq. (5): return on private securities.}
+ \begin{equation}
+ R^k_{t+1}
+@@ -2275,6 +2291,9 @@
+ determines $Z_t$ and $Q_t$ given the exogenous quality process.
+ 
+ \paragraph{GK2013 eq. (6): return on long-term government bonds.}
++GK2013's printed equation (6) uses $1/P_t$ for the next coupon. Following the
++payoff clock in Chapter 4, we use $1/P_{t+1}$ below: the coupon is converted
++into goods at its payment date. This is an explicit local timing correction.
+ \begin{equation}
+ R^b_{t+1}
+ =
+@@ -2287,9 +2306,9 @@
+ It pays one nominal unit at $t+1$, so the coupon buys $1/P_{t+1}$ goods when
+ it is received. Deflating it by $P_t$ would mix a date-$t$ goods conversion
+ with a date-$t+1$ payoff. This timing also agrees with the later nominal-price
+-identity $P_tq_t$ and the nominal-to-real return conversion. Private capital
+-claims use price $Q_t$; long bonds use price $q_t$. Confusing the two symbols
+-would therefore conflate assets with different prices and payoffs.
++identity $P_tq_t$ and the nominal-to-real return conversion. Private capital claims use price
++$Q_t$; long bonds use price $q_t$. Confusing the two symbols would therefore
++conflate assets with different prices and payoffs.
+ 
+ \subsection{GK2013 Section 2.2.1: The Bank's Maximization Problem}
+ 
+@@ -2322,6 +2341,9 @@
+ is price times quantity.
+ 
+ \paragraph{GK2013 eq. (7): individual bank balance sheet.}
++Let $n_t$ be the bank's net worth after inherited payoffs are received, and
++$d_t$ its deposits raised for the new portfolio. Both are measured in
++consumption goods. The two asset values must equal these two funding sources:
+ \begin{equation}
+ Q_t s_t+q_t b_t=n_t+d_t .
+ \label{eq:s08-gk-eq07-bank-balance}
+@@ -2348,6 +2370,13 @@
+ therefore reduce its net worth and asset capacity next period.
+ 
+ \paragraph{GK2013 eq. (9): banker value.}
++A banker continues for another period with probability $0\leq\sigma<1$ and
++returns wealth to the household upon exit. Survival is independent of asset
++returns conditional on aggregate information. The household discounts a payout
++$i$ periods ahead by
++$\Lambda_{t,t+i}=\prod_{j=1}^i\Lambda_{t+j-1,t+j}$. Assume expected absolute
++discounted exit payouts are summable and the discounted surviving continuation
++value vanishes at an infinite horizon. The value of operating the bank is then
+ \begin{equation}
+ V_t
+ =
+@@ -2357,12 +2386,8 @@
+ \end{equation}
+ 
+ \paragraph{Annotation.}
+-Here $0\leq\sigma<1$, survival is independent of asset returns conditional
+-on aggregate information, and
+-$\Lambda_{t,t+i}=\prod_{j=1}^i\Lambda_{t+j-1,t+j}$. We assume the expected
+-absolute discounted exit payouts are summable and the discounted surviving
+-continuation value vanishes at an infinite horizon. These conditions permit
+-the sum and recursive value to agree. The weights
++The summability and terminal conditions let this payout sum agree with the
++recursive value used below. The weights
+ $(1-\sigma)\sigma^{i-1}$ are exit probabilities. A continuing
+ banker keeps earnings inside the intermediary because extra net worth relaxes
+ future constraints; an exiting banker pays wealth back to the household.
+@@ -2384,6 +2409,10 @@
+ require its own payout and terminal conditions.
+ 
+ \paragraph{GK2013 eq. (10): incentive constraint.}
++A banker can divert a fraction $0<\theta\leq1$ of private claims. Government
++bonds are less divertible: their fraction is $\Delta\theta$, with
++$0\leq\Delta<1$. Depositors require the value lost by abandoning the bank to
++cover the value available from diversion:
+ \begin{equation}
+ V_t\geq \theta Q_t s_t+\Delta\theta q_t b_t,
+ \qquad 0\leq \Delta<1.
+@@ -2466,13 +2495,15 @@
+ The augmented discount factor in GK2013 eq. (11) is the asset-pricing version
+ of that envelope logic. The household SDF $\Lambda_{t,t+1}$ converts future
+ resources into date-$t$ household value. The extra factor $\Omega_{t+1}$
+-converts future resources into date-$t$ bank-franchise value, because future
+-bank net worth relaxes future balance-sheet constraints. Thus
++values one unit of bank net worth at date $t+1$, combining payout on exit
++with franchise value on continuation. The household SDF then discounts that
++next-date value to $t$. Their product, rather than $\Omega_{t+1}$ alone,
++therefore prices future bank resources today. Thus
+ $\widetilde{\Lambda}_{t,t+1}$ is not a second household preference. It is the
+ household SDF multiplied by the marginal continuation value of a unit of bank
+ net worth.
+ 
+-\subsubsection*{The bank's constrained choice before the five-line summary}
++\subsubsection*{The bank's constrained choice before the compact solution summary}
+ 
+ \paragraph{What is being chosen?}
+ At date $t$, the bank takes its net worth $n_t$, prices, and expected returns
+@@ -2491,7 +2522,8 @@
+ A binding incentive constraint may be weakly binding, with $\lambda_t=0$;
+ strictly positive shadow value is a further condition.
+ 
+-The optimized continuation value has only one bank-specific state, net worth.
++Assume the optimized continuation value is finite and differentiable for
++positive net worth. It has only one bank-specific state, net worth.
+ At fixed aggregate prices and states, scaling net worth and every feasible
+ position by $a>0$ scales both the objective and the incentive constraint.
+ Thus $V_t(an)=aV_t(n)$, and differentiability gives
+@@ -2562,7 +2594,7 @@
+ bank's private shadow value of capacity.
+ 
+ \medskip
+-\noindent\textbf{The five-line summary, now derived.}
++\noindent\textbf{The compact bank solution summary, now derived.}
+ \par\smallskip
+ \readerbox{
+ \begin{align*}
+@@ -2616,7 +2648,7 @@
+  \eta_t=E_t\Lambda_{t,t+1}\Omega_{t+1}R_{t+1}.
+ \]
+ With $\widetilde{\Lambda}_{t,t+1}=\Lambda_{t,t+1}\Omega_{t+1}$, this is
+-exactly the five-line value form above. The economic content is simple:
++exactly the compact bank value representation above. The economic content is simple:
+ after deposits are substituted out, an extra dollar of risky assets matters
+ only through its excess return over the safe deposit cost, while an extra
+ dollar of net worth matters through the safe return it saves the banker from
+@@ -2731,6 +2763,14 @@
+ source model.
+ 
+ \paragraph{One bad-return shock walkthrough.}
++The following sign chain is conditional. Hold the inherited portfolio and the
++current settlement convention fixed for the first net-worth movement; assume
++the bank constraint is binding or close enough to binding that a loss raises
++its shadow value; and hold fixed the other responses that could offset the
++capacity change. Household portfolio substitution, asset-supply changes, and
++general-equilibrium price movements can weaken or reverse later links, so the
++chain is a mechanism diagnostic rather than an unconditional equilibrium
++comparative static.
+ Consider a negative capital-quality or asset-return shock. First, a low
+ realized $R^k_t$ reduces $n_t$ in
+ equation~\eqref{eq:s08-gk-eq08-bank-net-worth}. Second, lower $n_t$ makes the
+@@ -2739,12 +2779,25 @@
+ multiplier $\lambda_t$ rises if banks still want to hold more assets than
+ depositors will finance. Fourth, equations~\eqref{eq:s08-gk-eq12-eq13-spreads}
+ say that higher $\lambda_t$ requires higher discounted excess returns on
+-bank-held assets. Fifth, higher required returns show up as lower current
+-asset prices, especially lower $Q_t$ for private capital claims. Sixth, lower
+-$Q_t$ depresses investment through the capital-producer FOC in section 3; the
+-remaining equilibrium conditions transmit that financial tightening to
+-output, inflation, and policy variables. This is the financial accelerator
+-channel that LSAPs try to lean against.
++bank-held assets. The fifth link, from the required spread to the current
++price $Q_t$, needs one further condition. Denote the next private-claim payoff
++by $X^k_{t+1}=[Z_{t+1}+(1-\delta)Q_{t+1}]\xi_{t+1}$. Substituting its return
++into the definition of $\nu^k_t$ gives
++\[
++\nu^k_t
++=\frac{E_t[\widetilde\Lambda_{t,t+1}X^k_{t+1}]}{Q_t}-\eta_t,
++\qquad
++Q_t=\frac{E_t[\widetilde\Lambda_{t,t+1}X^k_{t+1}]}{\nu^k_t+\eta_t}.
++\]
++Hold the positive discounted payoff in the numerator and the funding valuation
++$\eta_t$ fixed, with $\nu^k_t+\eta_t>0$. A higher required excess value then
++lowers $Q_t$. This conditional comparison isolates the financing effect from
++changes in future rents, resale prices and discounting. Sixth, a lower $Q_t$
++reduces the incentive to install capital through the capital-producer FOC in
++section 3. The remaining equilibrium conditions determine the responses of
++investment, output, inflation and policy. This is the financial accelerator
++channel that LSAPs try to lean against; its equilibrium size requires those
++other responses as well.
+ 
+ \subsubsection*{Bad-return sign table}
+ % BGS-VISUAL-P107 (D116)
+@@ -2946,9 +2999,11 @@
+ the individual value and leverage relations must now be summed without losing
+ the return timing or the startup funds of entering banks.
+ 
++\begin{samepage}
+ \subsection{GK2013 Section 2.2.3: Aggregation}
+ % BGS-VISUAL-P108 (D117)
+ \BGSVisualPlacement{P108}
++\end{samepage}
+ 
+ Aggregation carries the individual bank result into the market-level object
+ that QE can relax.  Common leverage capacity makes the individual constraint
+@@ -2969,6 +3024,10 @@
+ aggregate private-bank holdings.
+ 
+ \paragraph{GK2013 eq. (18): aggregate net worth.}
++Write $N_t$ for net worth summed across banks. For $N_{t-1}>0$, the inherited
++asset values divided by $N_{t-1}$ are leverage ratios. The surviving fraction
++$\sigma$ retains its earnings, and entering banks receive the household
++transfer $X$ already present in the household budget:
+ \begin{equation}
+ N_t
+ =
+@@ -2981,9 +3040,11 @@
+ \end{equation}
+ 
+ \paragraph{Annotation.}
+-Asset-return losses are magnified by leverage ratios. Lower $N_t$ tightens
+-equation~\eqref{eq:s08-gk-eq17-aggregate-bank-capacity}; tighter capacity
+-raises spreads; higher spreads depress capital values and investment.
++Asset-return losses are magnified by leverage ratios. At a given $\phi_t$,
++lower $N_t$ reduces the capacity in
++\eqref{eq:s08-gk-eq17-aggregate-bank-capacity}. The preceding bad-return
++walkthrough explains the additional conditions under which that reduction
++raises spreads and lowers capital prices and investment.
+ 
+ \paragraph{Source-compressed fill-in: aggregate net-worth law.}
+ Equation~\eqref{eq:s08-gk-eq18-aggregate-net-worth} is the individual
+@@ -3086,17 +3147,23 @@
+ 
+ \subsubsection*{Toy QE reallocation example}
+ \readerbox{
++For this illustrative accounting comparison, hold prices, net worth $N_t$ and
++leverage capacity $\phi_t$ fixed. The central bank buys from banks at those
++prices; banks use the proceeds to retire deposits. Assets and deposit debt
++therefore fall by the same amount, leaving bank equity unchanged.
++
+ Suppose aggregate adjusted bank capacity is $\phi_tN_t=110$, $\Delta=0.5$,
+-and the private sector initially must hold private securities worth $80$ and
++and banks initially hold private securities worth $80$ and
+ long bonds worth $60$. At the pre-purchase prices, the adjusted private-bank load is
+ $80+0.5(60)=110$, so the constraint binds exactly. If the central bank buys $20$ of
+ private securities and households do not offset the purchase, the bank load
+ falls to $60+0.5(60)=90$, relaxing the constraint. If instead households
+ quickly buy fewer securities or bonds when spreads fall, the private-bank load
+-can move back toward the original $110$. In the model, high $\kappa$ makes
+-household holdings sluggish, so the central-bank purchase has more bite. Low
+-$\kappa$ makes households elastic arbitrageurs, so they undo more of the
+-balance-sheet reallocation.
++can move back toward the original $110$. The next section introduces
++$\kappa>0$, the curvature of the cost of changing direct household holdings.
++High $\kappa$ makes those holdings less responsive to spreads, so more of the
++initial capacity relief remains. Low $\kappa$ makes households elastic
++arbitrageurs, so they undo more of the balance-sheet reallocation.
+ 
+ The same-sized bond purchase has a smaller direct effect because $\Delta<1$.
+ If the central bank buys $20$ of long bonds instead, the adjusted bank load
+@@ -3138,8 +3205,9 @@
+ 
+ \paragraph{Why private-security purchases are mechanically stronger.}
+ Equation~\eqref{eq:s08-gk-eq21-purchase-effect} lets us compare two purchases
+-that have the same market value. Hold $N_t$, $\phi_t$, $S_t$, and $B_t$ fixed
+-for the moment. A marginal private-security purchase changes the right-hand
++that have the same market value. Hold prices $Q_t,q_t$, net worth $N_t$,
++leverage capacity $\phi_t$, total supplies $S_t,B_t$, and $\Delta$ fixed
++for this partial comparison, using the deposit-retirement settlement above. A marginal private-security purchase changes the right-hand
+ side by
+ \begin{equation}
+ \frac{\partial}{\partial (Q_tS^g_t)}
+@@ -3426,8 +3494,10 @@
+ % BGS-VISUAL-P111 (D120)
+ \BGSVisualPlacement{P111}
+ 
+-The model produces a one-period expected excess return on a long bond, while
+-empirical panels report yields rather than the symbol $\Psi_t$. A stream of
++The bank conditions determine a discounted expected excess return on a long
++bond, while empirical panels report yields. The realized return ratio $\Psi$
++introduced below is a third quantity: it separates the realized long-bond
++return from a frictionless comparison return. A stream of
+ coupon-like payoffs and resale prices can be represented by the single
+ yield-to-maturity that gives it the same present value. This translation adds
+ no bank friction. It asks what constant discount rate would price the same
+@@ -3443,10 +3513,12 @@
+ policy discussions often report yields. GK2013 uses both languages. The price
+ $P_tq_t$ is the present value of future coupons. The yield $i^n_{bt}$ is the
+ single constant rate that would produce that same present value if every
+-future coupon were discounted at that rate. Thus a lower required excess
+-return raises the price of the coupon stream and mechanically lowers its
+-constant-yield representation. Equations (26)--(28) provide this unit
+-conversion and no-arbitrage pricing relation. The QE mechanism remains the
++future coupon were discounted at that rate. A higher price of the same
++positive coupon stream corresponds to a lower yield. To connect that price
++change to financing relief, we must also specify which future returns and
++payoffs are held fixed. Equations (26)--(28) provide the source's pricing
++representation and yield conversion; the stochastic expectation convention
++is examined explicitly below. The QE mechanism remains the
+ balance-sheet wedge derived above.
+ 
+ \paragraph{GK2013 eq. (26): nominal price of the consol.}
+@@ -3491,8 +3563,11 @@
+ pricing in this chapter uses the expectation-of-reciprocal identity just derived.
+ 
+ \paragraph{GK2013 eq. (27): separating frictionless and excess-return parts.}
+-Define the frictionless nominal return $R^{bn*}_{t+j}$ and
+-$\Psi_{t+j}=R^{bn}_{t+j}/R^{bn*}_{t+j}$. Then
++Let $R^{bn*}_{t+j}>0$ be the comparison nominal return without the market
++friction, and define the realized-return ratio
++$\Psi_{t+j}=R^{bn}_{t+j}/R^{bn*}_{t+j}$. As in Chapter 4, this ratio differs
++from $\nu^b_t=E_t[\widetilde\Lambda_{t,t+1}(R^b_{t+1}-R_{t+1})]$ in the
++bank's portfolio condition. Factoring each realized return gives the source form
+ \begin{equation}
+ P_tq_t
+ =
+@@ -3527,42 +3602,41 @@
+ yield number.
+ 
+ \paragraph{Annotation.}
+-The yield can move because the expected frictionless nominal-rate path moves
+-or because the excess-return component $\Psi$ moves. LSAPs in GK2013 work by
+-compressing the excess-return component generated by limits to arbitrage.
+-That is a cleaner bridge to empirical yield evidence than saying simply that
+-the central bank ``lowers yields.''
++GK2013's first-order discussion separates movements in the expected
++frictionless nominal-return path from the financing component. Relieving
++limits to arbitrage can reduce that financing component. At the same time,
++stronger activity and inflation can raise expected future policy rates and
++offset part of the yield decline (GK2013, section 2.5, p.\ 27).
+ 
+ \paragraph{Price-yield interpretation.}
+-Hold fixed, as a thought experiment, the expected frictionless nominal-return
+-sequence $R^{bn*}_{t+j}$. Then the only moving part in
+-equation~\eqref{eq:s08-gk-eq27-consol-price-frictions} is the wedge
+-$\Psi_{t+j}$. If LSAPs relax constrained private balance sheets, the required
+-excess return on the long bond falls, so the relevant $\Psi$ terms fall
+-toward one. Lower required future returns make the denominator in the coupon
+-pricing expression smaller and the current consol price $P_tq_t$ higher. A
+-higher price for the same stream of unit coupons corresponds, by
+-equation~\eqref{eq:s08-gk-eq28-yield-to-maturity}, to a lower constant yield
+-$i^n_{bt}$. This is the precise sense in which QE can lower observed long
+-yields even if the expected frictionless short-rate path is not the moving
+-piece.
++Return to Chapter 4's conditional comparison. Consider two deterministic
++positive return paths with the same frictionless sequence $R^{bn*}_{t+j}$,
++the same unit coupons, and convergent coupon-price sums. Suppose financing
++relief weakly lowers each ratio $\Psi_{t+j}$, with a strict fall at least once.
++Every coupon denominator then weakly falls, at least one discounted coupon
++rises, and the consol price $P_tq_t$ rises. The equivalent yield falls because
++$i^n_{bt}=1/(P_tq_t)$. Certainty makes the two expectation conventions agree
++in this comparison.
++
++Under uncertainty, a lower discounted expected excess value $\nu^b_t$ alone
++does not order the realized-return ratios $\Psi_{t+j}$. Nor does holding the
++expected frictionless path fixed hold fixed its joint distribution with
++those ratios. The price ordering therefore requires the stated path
++comparison; it is not an automatic consequence of a lower bank spread.
+ 
+ \paragraph{Yield bridge in one line.}
+-Holding the frictionless return path or distribution fixed, and conditional
+-on the capacity and arbitrage assumptions above, the mechanism is
+-\begin{align*}
+-\text{LSAP relaxes bank capacity}
+-&\Longrightarrow
+-\text{required long-bond spread falls}
+-\Longrightarrow
+-\Psi \text{ moves toward }1,\\
+-&\Longrightarrow
+-\text{bond price rises}
+-\Longrightarrow
+-\text{constant yield falls}.
+-\end{align*}
+-The infinite sums define the price formally; this chain gives its economic
+-translation.
++For those two deterministic paths, the price-to-yield step is
++\[
++\begin{gathered}
++\text{same frictionless path and coupons; each }\Psi_{t+j}
++\text{ weakly lower, one strictly lower}\\
++\Longrightarrow\quad
++\text{consol price higher}\quad\Longrightarrow\quad
++\text{constant yield lower}.
++\end{gathered}
++\]
++The bank mechanism explains why financing relief can motivate this comparison.
++The additional path assumptions establish its sign.
+ 
+ \subsubsection*{Two-coupon arithmetic example}
+ \readerbox{
+@@ -3575,7 +3649,7 @@
+ +\frac{1}{(1.02\cdot1.04)^2}
+ \approx 1.831.
+ \]
+-If LSAPs compress the wedge to $\Psi=1.00$, the same toy price becomes
++If the comparison path has $\Psi=1.00$, the same toy price becomes
+ \[
+ \frac{1}{1.04}+\frac{1}{1.04^2}\approx 1.886.
+ \]
+@@ -3603,20 +3677,21 @@
+ movements.
+ 
+ \paragraph{Source-compressed fill-in: why $\Psi$ is the QE object.}
+-GK2013's eq. (27) keeps the decomposition inside the coupon-pricing product:
+-each future nominal return is written as the product
+-$\Psi_{t+j}R^{bn*}_{t+j}$. This source decomposition separates two objects.
+-The frictionless nominal return sequence $R^{bn*}_{t+j}$ carries the usual
+-expected short-rate component. The wedge $\Psi_{t+j}$ carries the excess
+-return created by limits to arbitrage. Equation (28) then asks which constant
+-yield $i^n_{bt}$ prices the same coupon stream. The statement that QE simply
+-``lowers long rates'' is therefore too broad. GK2013's narrower claim is that
+-LSAPs can lower yields when relieving balance-sheet limits compresses the
+-$\Psi$ component inside the source's pricing equation.
+-
++GK2013's eq. (27) factors each future nominal return as
++$\Psi_{t+j}R^{bn*}_{t+j}$. The factorization makes room for both financing
++relief and the response of frictionless rates. Its first-order interpretation
++connects bank limits to the financing component of the long yield; the exact
++realized-return ratio remains distinct from the bank's discounted expected
++excess value. Equation (28) translates the resulting coupon price into a yield.
++To infer a yield decline from an LSAP, we must establish that financing relief
++outweighs any offsetting rate response, rather than infer the sign from the
++purchase alone.
++
++\begin{samepage}
+ \section{GK2013 Section 3: Production Sector, Government, And Equilibrium}
+ % BGS-VISUAL-P112 (D121)
+ \BGSVisualPlacement{P112}
++\end{samepage}
+ 
+ The financial mechanism is now complete but not yet a macroeconomic model.
+ It tells us why a constrained bank may require an excess return and how a
+@@ -3628,8 +3703,9 @@
+ market clearing makes every claimed position belong to someone.
+ 
+ The decisive link between finance and production is Tobin's $Q$, the market
+-value of another installed unit of capital. A lower required return raises
+-that value, which gives capital producers a reason to invest. BGS preserves
++value of another installed unit of capital. Under the fixed-payoff comparison
++above, a lower required return raises that value and gives capital producers
++a reason to invest. BGS preserves
+ this transmission from asset values to installation while embedding it in a
+ richer Smets--Wouters propagation system than GK2013's compact closure.
+ 
+@@ -3643,12 +3719,20 @@
+ \BGSVisualPlacement{P113}
+ 
+ \paragraph{GK2013 eq. (29): production.}
++Let $Y_t$ be intermediate output, $A_t>0$ total factor productivity, $K_t>0$
++capital services available after the quality shock, and $L_t>0$ labor. The
++capital elasticity $0<\alpha<1$ fixes capital's share in the Cobb--Douglas
++technology:
+ \begin{equation}
+ Y_t=A_tK_t^\alpha L_t^{1-\alpha}.
+ \label{eq:s08-gk-eq29-production}
+ \end{equation}
+ 
+ \paragraph{GK2013 eqs. (30)--(31): factor prices and capital payoff.}
++The competitive firm sells output at relative price $P^m_t>0$, measured in
++final goods. It pays wage $W_t$ per unit of labor and rental payoff $Z_t$ per
++unit of capital services. At an interior input choice, each payment equals
++the corresponding marginal product valued at $P^m_t$:
+ \begin{equation}
+ W_t=P^m_t(1-\alpha)\frac{Y_t}{L_t},
+ \qquad
+@@ -3657,6 +3741,9 @@
+ \end{equation}
+ 
+ \paragraph{GK2013 eq. (32): capital accumulation with quality shock.}
++Investment $I_t$ adds new capital at the end of $t$. Undepreciated old capital
++and this new investment both face quality shock $\xi_{t+1}$ before they
++supply services at $t+1$:
+ \begin{equation}
+ K_{t+1}=\xi_{t+1}\left[I_t+(1-\delta)K_t\right].
+ \label{eq:s08-gk-eq32-capital-accumulation}
+@@ -3716,6 +3803,12 @@
+ adjustment cost.
+ 
+ \paragraph{GK2013 eq. (33): capital producer objective.}
++For positive investment, $I_\tau/I_{\tau-1}$ measures its growth relative to
++inherited investment. The differentiable function $f$ adds an installation
++cost per unit, so producing $I_\tau$ costs
++$[1+f(I_\tau/I_{\tau-1})]I_\tau$ final goods. We consider an interior optimum
++with well-defined expected discounted marginal payoffs. Capital producers
++belong to households and use their discount factor, with $\Lambda_{t,t}=1$:
+ \begin{equation}
+ \max_{\{I_\tau\}_{\tau\geq t}}
+ E_t\sum_{\tau=t}^{\infty}
+@@ -3786,9 +3879,14 @@
+ that follow are GK2013's retail block.
+ 
+ \paragraph{GK2013 eqs. (35)--(37): CES aggregation and Calvo pricing.}
+-Here GK uses $\gamma$ for the probability that a price is not reset, and
+-$\epsilon$ for the elasticity of demand. This $\gamma$ is distinct from the
+-gross growth factor in Chapter 5. With that notation, the retail block is
++Retailer $f\in[0,1]$ supplies variety $Y_{f,t}$ at nominal price $P_{f,t}$;
++$Y_t$ is the final CES composite and $P_t$ its price index. Demand elasticity
++$\epsilon>1$ gives desired markup $\mu=\epsilon/(\epsilon-1)$. A retailer
++can reset to price $P^*_t$ with probability $1-\gamma$, where $0\leq\gamma<1$;
++otherwise its own nominal price remains fixed. This $\gamma$ is distinct from
++the gross growth factor in Chapter 5. Intermediate inputs cost $P^m_t$ per
++unit in final goods, so $P^m_t$ is also real retail marginal cost. With those
++conventions, the source retail block is
+ \begin{equation}
+ \begin{aligned}
+ Y_t
+@@ -3870,9 +3968,9 @@
+ =(1-\gamma)(P^*_t)^{1-\epsilon}
+ +\gamma P_{t-1}^{1-\epsilon}.
+ \]
+-The printed GK2013 eq. (37) has a minus sign before the nonresetter term.
+-The plus sign here is an explicit correction derived from the price-power
+-integral, which adds the two disjoint groups.
++GK2013, p.\ 31, equation (37), already prints a plus between these two
++groups. Raising its price-index expression to the power $1-\epsilon$ gives
++the relation above: the integral adds resetters and nonresetters.
+ 
+ A Calvo firm that can reset its price at $t$ chooses one price $P^*_t$ while
+ knowing that, with probability $\gamma^i$, the same reset price may still be in
+@@ -3920,6 +4018,14 @@
+ baseline, while LSAPs move the balance-sheet wedge around that baseline.
+ 
+ \paragraph{GK2013 eqs. (38)--(40): fiscal budget, Taylor rule, Fisher relation.}
++Government purchases $G$ are fixed, $\bar B$ is the fixed supply of long
++bonds, and $T_t$ is lump-sum tax revenue. Public intermediation costs
++$\tau_s,\tau_b\geq0$ apply per unit of inherited private-claim and bond value.
++In the monetary rule, $i_t$ is the net nominal policy rate and $i$ its steady
++value; $\pi_t$ is inflation, $Y^*_t>0$ the flexible-price output level, and
++$\varepsilon^i_t$ an exogenous policy shock. Coefficients $\kappa_\pi$ and
++$\kappa_y$ govern the responses to inflation and the log output gap; they are
++distinct from the household portfolio-cost parameter $\kappa$. The source writes
+ \begin{equation}
+ \begin{aligned}
+ G+(R^b_t-1)\bar B
+@@ -3993,6 +4099,8 @@
+ move the wedge between risky long returns and this safe-return baseline.
+ 
+ \paragraph{GK2013 eq. (41): LSAP purchase shares.}
++The purchase fractions $\varphi^s_t$ and $\varphi^b_t$ specify how much of each
++outstanding asset the central bank holds:
+ \begin{equation}
+ S^g_t=\varphi^s_tS_t,
+ \qquad
+@@ -4020,6 +4128,10 @@
+ partial-equilibrium asset-pricing story.
+ 
+ \paragraph{GK2013 eqs. (42)--(45): resource constraint and market clearing.}
++Write $\Phi_t$ for the final goods used in public intermediation. Adding those
++costs to consumption, installation costs and government purchases gives the
++resource relation; the remaining rows assign securities to their underlying
++capital, fix bond supply, and equate labor demand with household supply:
+ \begin{equation}
+ \begin{aligned}
+ Y_t
+--- docs/AIpostdoc/finalBGS/release_2026_10_21/build_evidence/recurrence_exec_v18/source/visual_master_catalog.tex
++++ docs/AIpostdoc/finalBGS/release_2026_10_21/source/visual_master_catalog.tex
+@@ -841,37 +841,49 @@
+ % P106 / D115 / bank_value_recursion
+ \expandafter\def\csname bgsvisual@P106\endcsname{%
+   \BGSVisualQuestion{how do augmented discounting, the multiplier, asset shadow values, adjusted leverage, and marginal net-worth value follow from the choice?}%
+-  \BGSVisualCycle{portfolio today}{payoffs tomorrow}{bank net worth}{continuation value}{the five-line source solution is a chain, not five independent definitions.}%
++  \BGSVisualCycle{fund an extra asset}{earn its excess payoff}{value extra net worth}{price scarce capacity}{the compact bank solution connects the portfolio margin to the marginal value of net worth.}%
+ }
+ 
+ % P107 / D116 / bad_return_steps
+ \expandafter\def\csname bgsvisual@P107\endcsname{%
+   \BGSVisualQuestion{What changes first, and how does that change reach economic response?}%
+-  \BGSVisualFlow{level payoff}{net-worth return}{linear sign}{economic response}{a bad return propagates through scarce bank capacity.}%
++  \BGSVisualFlow{lower asset payoff}{lower bank net worth}{scarcer bank capacity}{higher required spread}{with inherited positions fixed, losses reduce net worth; the later spread response requires the binding-capacity conditions in the text.}%
+ }
+ 
+ % P108 / D117 / entrant_base
+ \expandafter\def\csname bgsvisual@P108\endcsname{%
+   \BGSVisualQuestion{how do individual banker balance sheets, survival, entrant transfers, and asset holdings become aggregate bank net worth?}%
+-  \BGSVisualCompare{bank-held asset base}{economy-wide base}{same holder swap}{different persistence}{turnover and the entrant asset base determine persistence.}%
++  \begin{center}
++  \begin{tikzpicture}[>=Latex]
++  \node[bgsflow,text width=3.0cm] (earnings)
++    {Surviving banks\\Retained earnings from inherited positions};
++  \node[right=3mm of earnings,font=\large] (plus) {$+$};
++  \node[bgsflow,text width=2.6cm,right=3mm of plus] (entry)
++    {Entering banks\\Household transfer $X$};
++  \node[bgsemphasis,text width=2.5cm,right=12mm of entry] (total)
++    {Aggregate bank net worth\\$N_t$};
++  \draw[bgsarrow] (entry)--(total);
++  \end{tikzpicture}
++  \end{center}
++  \BGSVisualAfter{Surviving banks retain their share of realized earnings; new banks add the transfer $X$. Their sum funds the sector's next portfolio.}%
+ }
+ 
+ % P109 / D118 / qe_balance_swap
+ \expandafter\def\csname bgsvisual@P109\endcsname{%
+   \BGSVisualQuestion{how does a central-bank purchase change private adjusted capacity through market clearing?}%
+-  \BGSVisualCompare{bank holds long asset}{central bank holds it}{total asset unchanged}{private capacity released}{purchases remove differently weighted assets from constrained banks while total supply still clears.}%
++  \BGSVisualCompare{Before the purchase}{bank holds long assets financed partly by deposits}{After the purchase}{central bank holds the purchased assets; selling bank retires deposits}{at fixed prices, the transfer leaves total asset supply and bank equity unchanged while reducing the selling bank\textquotesingle s weighted asset load.}%
+ }
+ 
+ % P110 / D119 / household_absorption
+ \expandafter\def\csname bgsvisual@P110\endcsname{%
+   \BGSVisualQuestion{when do households undo the bank-capacity effect of QE?}%
+-  \BGSVisualCompare{easy direct absorption}{costly direct absorption}{bank holdings}{spread response}{QE potency requires incomplete non-bank arbitrage as well as constrained banks.}%
++  \BGSVisualCompare{Households readily adjust}{lower spreads induce offsetting household sales}{Household adjustment is costly}{more of the initial bank-capacity relief remains}{QE potency requires incomplete non-bank arbitrage as well as constrained banks.}%
+ }
+ 
+ % P111 / D120 / bond_yield_bridge
+ \expandafter\def\csname bgsvisual@P111\endcsname{%
+   \BGSVisualQuestion{how do coupon payments, continuation value, price, one-period return, and yield to maturity differ?}%
+-  \BGSVisualFlow{cash-flow payoff}{required return}{bond price}{reported yield}{return and yield summarize the same cash-flow price in different ways.}%
++  \BGSVisualFlow{coupon stream}{pricing relation}{bond price today}{constant yield}{the yield summarizes today\textquotesingle s price of all coupons. A one-period holding return also depends on the next resale price.}%
+ }
+ 
+ % P112 / D121 / macro_closure
+@@ -883,19 +895,19 @@
+ % P113 / D122 / factor_payments
+ \expandafter\def\csname bgsvisual@P113\endcsname{%
+   \BGSVisualQuestion{how do capital services and labor produce the rental payoff priced by banks?}%
+-  \BGSVisualFlow{labor + capital services}{production}{factor payments}{marginal product}{the capital claim's payoff comes from productive services.}%
++  \BGSVisualFlow{labor + capital services}{production}{marginal product}{rental payoff}{the capital claim's payoff comes from productive services.}%
+ }
+ 
+ % P114 / D123 / capital_clock
+ \expandafter\def\csname bgsvisual@P114\endcsname{%
+-  \BGSVisualQuestion{how does q turn current investment into future installed capital?}%
++  \BGSVisualQuestion{how does $Q$ connect the value of capital to current investment?}%
+   \BGSVisualTimeline{investment at t}{installation}{capital at t+1}{services and payoff}{valuation affects installation before it affects productive services.}%
+ }
+ 
+ % P115 / D124 / price_vintages
+ \expandafter\def\csname bgsvisual@P115\endcsname{%
+   \BGSVisualQuestion{how do staggered reset prices aggregate into inflation?}%
+-  \BGSVisualTimeline{old price cohorts}{firms resetting now}{expected future resets}{aggregate inflation}{current marginal cost affects the aggregate price gradually.}%
++  \BGSVisualCompare{Resetters: fraction $1-\gamma$}{choose the common price $P^*_t$}{Nonresetters: fraction $\gamma$}{keep their own previous prices}{the price index combines both groups. Expected future costs affect the price chosen by today\textquotesingle s resetters.}%
+ }
+ 
+ % P116 / D125 / source_mapping

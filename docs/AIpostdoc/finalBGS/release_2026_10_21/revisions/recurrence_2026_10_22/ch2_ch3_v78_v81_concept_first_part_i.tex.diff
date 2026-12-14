@@ -1,0 +1,218 @@
+--- v78/concept_first_part_i.tex
++++ v81/concept_first_part_i.tex
+@@ -195,11 +195,19 @@
+ while moving from values in goods or currency to local proportional movements.
+ That step is where component shares and zero steady states become unavoidable.
+ 
++\par\addvspace{\baselineskip}\noindent\begin{minipage}{\textwidth}
+ \section{Levels, local movements, and units}
+ % BGS-VISUAL-P018 (D020)
+ \BGSVisualPlacement{P018}
+ 
+-Now let the bank hold two assets. It owns $K_{b,t}$ physical units of capital
++Recall Chapter~1's composition example: 80 in capital claims and 20 in
++bonds were \emph{asset values}, with prices held fixed. We now separate each
++value into a price and a physical holding, so that a valuation change can be
++distinguished from a purchase. In the notation of this section,
++$K_{b,t}$ and $B_{b,t}$ are quantities, not the asset values denoted by
++$K_b$ and $B_b$ in that earlier example.
++
++The bank owns $K_{b,t}$ physical units of capital
+ at price $Q_t$ and $B_{b,t}$ units of bonds at price $Q^b_t$. Express both
+ prices in goods per unit and deposits and net worth in goods. The balance
+ sheet in levels is
+@@ -208,6 +216,7 @@
+ Q_tK_{b,t}+Q^b_tB_{b,t}=N_t+D_t.
+ \label{eq:reader-level-balance-sheet}
+ \end{equation}
++\end{minipage}\par\addvspace{0.6\baselineskip}
+ 
+ Every term is a value: price times quantity on the left, sources of funds on
+ the right. Around a steady state where these prices, holdings and funding
+@@ -215,7 +224,10 @@
+ the steady value. Let lowercase letters denote log deviations, for example
+ $q_t=\log(Q_t/\bar Q)$, so that, to first order,
+ $\mathrm dQ_t=\bar Qq_t$ and $\mathrm dK_{b,t}=\bar K_bk_{b,t}$.
+-A change in the value of capital has two sources: its price can change while
++Similarly, $q^b_t$ and $b_{b,t}$ describe the bond price and quantity,
++while $n_t=\log(N_t/\bar N)$ and $d_t=\log(D_t/\bar D)$ describe
++net worth and deposits. The same log convention applies to each positive
++reference level. A change in the value of capital has two sources: its price can change while
+ the quantity stays fixed, or the quantity can change while its price stays
+ fixed. The product rule keeps both:
+ \[
+@@ -256,10 +268,23 @@
+ The small funding share $\omega_N=0.2$ is why the same absolute change is
+ a larger proportional movement in bank wealth.
+ 
++The 80/20 asset composition supplies a useful second calculation. Let the
++capital price rise by one percent, with both asset quantities and the bond
++price fixed. The capital claims rise in value from 80 to 80.8; total assets
++rise from 100 to 100.8. With deposits still 80, net worth rises from 20 to
++20.8, a four-percent gain. To first order, the weighted equation reads
++\[
++0.8(0.01+0)+0.2(0+0)=0.2(0.04)+0.8(0).
++\]
++The left side retrieves the asset-share calculation from Chapter~1; the
++right side shows who absorbs that valuation gain. No new capital has been
++installed in this example. It is the price of the existing claims that moved.
++
+ This approximation is valid only near its stated reference point.  If normal
+-central-bank liquidity is zero, no log deviation exists.  The appropriate local
+-object may be an absolute movement $L^q_t-0$ or a scaled value such as
+-$L^q_t/\bar Y$.  Those two transformations have different units.  Substituting
++central-bank liquidity is zero, no log deviation exists. Write $L^q_t$ for
++that liquidity in goods and $\bar Y>0$ for reference quarterly output.
++The appropriate local variable may be an absolute movement $L^q_t-0$ or a
++scaled value such as $L^q_t/\bar Y$.  Those two transformations have different units.  Substituting
+ one for the other without changing coefficients is wrong relative to the
+ claimed equation.
+ 
+@@ -267,8 +292,11 @@
+ dimensionless payoff ratio.  A net rate is $R_t-1=0.01$.  A log movement around
+ a normal gross return is approximately a proportional change in that gross
+ return.  An annualized percentage-point observable applies an additional
+-scaling convention.  The symbol ``rate'' does not decide which of these is
+-present.
++scaling convention. For example, simple annualization of a quarterly net
++rate uses $400(R_t-1)$, giving 4 when $R_t=1.01$; compounding instead gives
++$100(R_t^4-1)$, about 4.06. These are two stated reporting conventions for
++the same quarterly return, not different payoffs. The symbol ``rate'' alone
++does not decide which convention is present.
+ 
+ \section{What a linearized row can and cannot establish}
+ 
+@@ -291,7 +319,7 @@
+ predicts changes the distribution assigned to the observations. To see how,
+ we first need to follow one noisy measurement through the calculation.
+ 
+-\section{Learning About An Economy We Cannot Observe Directly}
++\section{Learning about an economy we cannot observe directly}
+ 
+ The equations distinguish quantities such as bank net worth and the policy
+ rate that the central bank would choose without a floor. A database does not
+@@ -396,9 +424,54 @@
+ are competing recorded specifications; a checked level derivative can establish
+ which sign follows under its stated dates and units. Choosing one sign
+ changes the value of future bank net worth.  That changes shadow values,
+-expected spreads, portfolio choices, and possibly the likelihood.  One cannot
+-repair the sign locally and leave downstream rows untouched, because the
+-downstream rows would then belong to the other candidate economy.
++expected spreads, portfolio choices, and possibly the likelihood.  Every equation that depends on that valuation must then use the same choice.
++Some downstream equations retain their written form because they already
++refer to the corrected coefficient or price; their values and the resulting
++solution must nevertheless be recomputed. A second formula that embeds the
++old sign explicitly must be corrected as well. The task is to trace the
++economic consequence through the model, not to change every equation by hand.
++
++The return example from Chapter~2 lets us follow one such consequence without
++first solving a large model. A capital claim costs 100 today and pays
++$6+98=104$ tomorrow, where 98 already includes depreciation. For this
++one-period illustration, let the bank finance that single claim with 20 of
++net worth and 80 of deposits. Let deposits promise the gross return 1.01,
++so repayment tomorrow is $80\times1.01=80.8$. With no other assets,
++liabilities, transfers or payouts, tomorrow's net worth is the payoff left
++after repaying depositors:
++\[
++R^k=\frac{104}{100}=1.04,\qquad
++N'=100R^k-80(1.01)=104-80.8=23.2.
++\]
++Here the prime denotes tomorrow's net worth, not a derivative. The 3.2 gain
++belongs to the bank's owners. It is the difference between the four-unit
++asset gain and the 0.8 deposit interest payment.
++
++Now consider the deliberately inconsistent replacement
++$\widetilde R^k=104/98$, obtained by putting tomorrow's resale value in the
++denominator. If the net-worth equation still multiplies this rate by today's
++100-unit asset value, it credits the bank with
++\[
++\widetilde N'=100\left(\frac{104}{98}\right)-80(1.01)
++=25.3224\ldots,
++\qquad
++\widetilde N'-N'=100\left(\frac{104}{98}\right)-104
++=2.1224\ldots.
++\]
++The tilde marks the inconsistent calculation. The claim pays 104 in both
++accounts, yet the second account invents more than two units of net worth.
++The ratio $104/98$ can describe payoff relative to resale value, but it is
++not the return on the 100 paid for the claim. Multiplying that ratio by 98
++would recover 104; it would not justify calling the ratio the acquisition
++return or changing the initial financing requirement.
++
++Two programs can agree exactly on the inconsistent calculation if both use
++the same denominator. The original dated cash flows expose the error. In a
++dynamic bank model, the overstated net worth would also change subsequent
++financing capacity, asset demand and the state path used by the filter. Those
++later effects must be solved in that model; the one-period arithmetic alone
++does not determine their size. This illustration demonstrates the propagation
++problem, not a newly established defect in the BGS historical computation.
+ 
+ A candidate model must resolve every consequential branch consistently: timing,
+ signs, units, asset identities, state transitions, measurement equations,
+@@ -457,18 +530,54 @@
+ 
+ \section{Why bank optimization must come next}
+ 
+-The small bank combined the hard cap $A_b\leq\phi N_b$, complementary
+-slackness $s(\phi N_b-A_b)=0$, and household demand $H=\kappa s$.
+-Together with market clearing they gave
+-$s=\max\{0,(S-G-\phi N_b)/\kappa\}$. This feasible capacity example
+-explains its own ownership arithmetic, but it has not derived $\phi$ or the
+-household demand slope from the BGS choices. The explanation must now begin
+-where a household
+-chooses a safe deposit: derive the ordinary intertemporal price, give the
+-banker an explicit continuation value and diversion option, and show how the
+-financing multiplier produces an excess-return condition.  Firms, capital,
+-marginal cost, and inflation can be introduced once that spread has been
+-derived.
++Return to the capacity example from Chapter~1 before replacing its simple
++rules with bank optimization. The asset price is fixed at one, so holdings
++also measure value in goods. Total asset supply is $S$, the central bank
++holds $G$, households hold $H$, and banks hold $A_b$. Bank net worth is
++$N_b$ and the positive coefficient $\phi$ limits assets to $\phi N_b$.
++The nonnegative spread $s$ is the excess return required in this teaching
++example. Household demand is $H=\kappa s$, with $\kappa>0$: a larger
++spread induces households to absorb more assets.
++
++The three restrictions that determine the allocation are
++\[
++A_b\leq\phi N_b,\qquad s(\phi N_b-A_b)=0,\qquad
++S=G+A_b+\kappa s.
++\]
++The middle condition says that a positive scarcity spread accompanies full
++use of bank capacity. If the spread is positive, set $A_b=\phi N_b$ in
++market clearing and solve:
++\[
++\kappa s=S-G-\phi N_b,\qquad
++s=\frac{S-G-\phi N_b}{\kappa}>0.
++\]
++This case applies when private supply $S-G$ exceeds bank capacity. If instead
++$0\leq S-G\leq\phi N_b$, banks can hold the whole remaining supply:
++$A_b=S-G$, $H=0$ and $s=0$. At equality capacity is exactly used but the
++scarcity spread is still zero. The two cases give the earlier result
++\[
++s=\max\!\left\{0,\frac{S-G-\phi N_b}{\kappa}\right\},
++\qquad 0\leq G\leq S.
++\]
++
++Recall its numerical implication: $S=120$, $N_b=20$ and $\phi=4$ give
++capacity 80. With $\kappa=10$, a purchase that raises $G$ from 0 to 20
++lowers the spread from 4 to 2 in the example's chosen spread units. Banks
++continue to hold 80, while household holdings fall from 40 to 20. Both
++allocations use bank capacity fully. The purchase changes the amount that
++households must be induced to hold; it need not make banks sell or leave
++capacity idle. These numbers are the original local illustration, not an
++estimate of the effect of a BGS purchase.
++
++What remains unexplained is why bank capacity takes this form and what
++preferences or costs determine household demand. The cap $\phi$ and demand
++slope $\kappa$ were imposed to make the ownership mechanism visible. We now
++need the choices that generate a financing constraint and the asset values
++that enter it. Start with a household choosing a safe deposit, derive its
++intertemporal price, then give the banker an explicit continuation value and
++a diversion option. The financing multiplier can then produce an
++excess-return condition. Firms, capital, marginal cost and inflation carry
++that return into the rest of the economy once it has been derived.
+ 
+ Gertler--Karadi and Smets--Wouters now answer consecutive parts of one economic
+ question.  Household equations compare a current sacrifice with a future

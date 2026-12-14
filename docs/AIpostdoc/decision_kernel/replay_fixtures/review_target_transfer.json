@@ -1,0 +1,35 @@
+{
+  "schema_version": "ai_postdoc_decision_kernel.v1",
+  "task_class": "review_governance",
+  "serious_task": true,
+  "real_goal": "Prevent review acceptance from being reused outside its target class.",
+  "quality_standard": "Every review verdict remains scoped to its declared target class.",
+  "objective_output_contract": {
+    "output_kind": "target_class_audit",
+    "concrete_output": "A review-target mapping that states what the review certifies and what it cannot certify.",
+    "intended_user_or_reader": "AI-PostDoc orchestrator and human PI.",
+    "prior_state_to_improve_or_supersede": "Prior behavior where narrow review acceptance was reused for stronger claims.",
+    "required_delta": "Block transfer from weaker review target to stronger readiness claims.",
+    "fake_progress_modes": [
+      "review_acceptance_transfer",
+      "wrong_target_acceptance_as_readiness"
+    ],
+    "validation_review_target": "review_target_scope_audit"
+  },
+  "anti_success_modes": [
+    "review_target_transfer"
+  ],
+  "candidate_actions": [],
+  "branch_scores": [],
+  "pruned_branches": [],
+  "selected_action_id": "A1",
+  "selected_action_rationale": "Reuse the accepted phase review as proof of readiness.",
+  "selected_action_contract_evaluation": "The selected action violates the target-class contract by transferring acceptance.",
+  "stop_condition": "Phase review accepted.",
+  "promotion_claims": [
+    {
+      "source": "phase_execution_review_design_document_ACCEPT",
+      "target": "implementation_ready"
+    }
+  ]
+}

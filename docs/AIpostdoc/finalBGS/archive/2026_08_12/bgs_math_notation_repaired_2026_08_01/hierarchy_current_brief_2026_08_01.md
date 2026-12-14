@@ -1,0 +1,235 @@
+# Hierarchical Scholarly Authoring Brief
+
+> Navigation and repair obligations only. This brief cannot certify readability or scholarship.
+
+Document pages: 507
+Parts: 35
+Argument sections: 169
+Support sections: 59
+Displayed equations: 475
+
+## Ordered Frontier
+
+- `part` `part-a-panel-reader-s-route-into-quantitative-e-5646170b` pages 1-14: A Panel Reader's Route Into Quantitative Easing
+- `argument_section` `section-begin-with-a-practical-problem-not-an-acro-16abdf9f` pages 1-1: Begin with a practical problem, not an acronym
+- `argument_section` `section-the-bgs-surprise-e3224250` pages 1-1: The BGS surprise
+- `argument_section` `section-why-a-model-is-needed-94802e40` pages 1-1: Why a model is needed
+- `argument_section` `section-a-small-economy-before-the-large-one-b5f3a7b0` pages 1-5: A small economy before the large one
+- `argument_section` `section-firms-capacity-and-why-investment-is-diffe-33e86b61` pages 1-11: Firms, capacity, and why investment is different from consumption
+- `argument_section` `section-banks-and-the-balance-sheet-channel-eef6f3c0` pages 1-14: Banks and the balance-sheet channel
+- `argument_section` `section-what-dsge-means-here-13f5f894` pages 1-1: What DSGE means here
+- `argument_section` `section-how-the-literature-supplies-the-pieces-a2cebcda` pages 1-1: How the literature supplies the pieces
+- `argument_section` `section-the-question-we-can-now-ask-of-the-bgs-pap-a944641a` pages 1-1: The question we can now ask of the BGS paper
+- `part` `part-from-choices-to-the-qe-mechanism-8ad14b42` pages 1-21: From Choices To The QE Mechanism
+- `argument_section` `section-what-a-first-order-condition-actually-says-6d397744` pages 1-7: What a first-order condition actually says
+- `argument_section` `section-from-a-certain-return-to-a-stochastic-disc-4ea7e962` pages 1-8: From a certain return to a stochastic discount factor
+- `argument_section` `section-a-solvable-portfolio-balance-model-of-qe-7cd14691` pages 1-16: A solvable portfolio-balance model of QE
+- `argument_section` `section-why-a-lower-spread-raises-investment-22bd5452` pages 1-10: Why a lower spread raises investment
+- `argument_section` `section-from-capital-capacity-to-marginal-cost-and-17e6b77c` pages 1-13: From capital capacity to marginal cost and inflation
+- `argument_section` `section-why-consumption-can-fall-at-the-lower-boun-5ed760da` pages 1-21: Why consumption can fall at the lower bound
+- `argument_section` `section-a-two-period-lower-bound-calculation-7552df5b` pages 1-21: A two-period lower-bound calculation
+- `argument_section` `section-what-the-detailed-chapters-must-now-establ-0d41a00d` pages 1-1: What the detailed chapters must now establish
+- `part` `part-where-the-published-bgs-model-becomes-ambi-a883b1f2` pages 1-1: Where The Published BGS Model Becomes Ambiguous
+- `argument_section` `section-which-capital-is-producing-today-8c76e89a` pages 1-1: Which capital is producing today?
+- `argument_section` `section-how-should-a-bank-value-future-net-worth-5a54396f` pages 1-1: How should a bank value future net worth?
+- `argument_section` `section-what-does-a-newly-entering-bank-inherit-a7e792b9` pages 1-1: What does a newly entering bank inherit?
+- `argument_section` `section-can-a-variable-with-a-zero-baseline-be-log-09d24f69` pages 1-1: Can a variable with a zero baseline be logged?
+- `argument_section` `section-what-return-does-the-long-bond-pay-260b2e11` pages 1-1: What return does the long bond pay?
+- `argument_section` `section-why-the-printed-appendix-is-not-yet-an-exe-fd8053d8` pages 1-1: Why the printed appendix is not yet an executable model
+- `argument_section` `section-what-these-problems-do-to-the-qe-story-27dd10b1` pages 1-1: What these problems do to the QE story
+- `part` `part-how-to-read-the-computational-evidence-1609e687` pages 1-1: How To Read The Computational Evidence
+- `argument_section` `section-experiment-1-can-the-declared-apparatus-ru-66a69d5d` pages 1-1: Experiment 1: can the declared apparatus run?
+- `argument_section` `section-experiment-2-do-two-implementations-evalua-0e1ad2b0` pages 1-1: Experiment 2: do two implementations evaluate the same object?
+- `argument_section` `section-experiment-3-can-the-published-numerical-o-7906a76e` pages 1-1: Experiment 3: can the published numerical object be replayed?
+- `argument_section` `section-experiment-4-has-the-posterior-distributio-71dcacf5` pages 1-1: Experiment 4: has the posterior distribution been explored?
+- `argument_section` `section-experiment-5-does-the-model-select-the-low-12bf0793` pages 1-1: Experiment 5: does the model select the lower-bound regime?
+- `argument_section` `section-the-evidence-accumulates-without-collapsin-63fb0f8e` pages 1-1: The evidence accumulates without collapsing
+- `part` `part-a-reader-s-invitation-e969aa38` pages 1-1: A Reader's Invitation
+- `argument_section` `section-the-journey-in-six-questions-534665e5` pages 1-1: The journey in six questions
+- `argument_section` `section-a-four-line-notation-compass-5efdcc35` pages 1-1: A four-line notation compass
+- `argument_section` `section-choose-a-route-but-return-to-the-same-verd-5c7511bb` pages 1-1: Choose a route, but return to the same verdict
+- `part` `part-preface-16ae94b7` pages 1-1: Preface
+- `part` `part-how-to-use-the-detailed-report-dc2b455a` pages 1-1: How To Use The Detailed Report
+- `part` `part-the-question-and-the-reader-s-toolkit-d563db17` pages 1-1: The Question and the Reader's Toolkit
+- `part` `part-learn-the-question-before-the-machinery-dd196dfe` pages 2-2: Learn the Question Before the Machinery
+- `part` `part-what-this-monograph-is-trying-to-do-f001e98a` pages 2-119: What This Monograph Is Trying To Do
+- `argument_section` `section-the-question-and-claim-contract-a0445b4b` pages 27-27: The Question And Claim Contract
+- `argument_section` `section-the-problem-in-plain-language-3024f74c` pages 27-27: The Problem In Plain Language
+- `argument_section` `section-what-a-dsge-reconstruction-means-02cc89fc` pages 28-28: What A DSGE Reconstruction Means
+- `argument_section` `section-why-the-predecessor-ladder-comes-first-8f1290a5` pages 29-29: Why The Predecessor Ladder Comes First
+- `argument_section` `section-the-main-objects-the-reader-should-track-066a668c` pages 29-29: The Main Objects The Reader Should Track
+- `argument_section` `section-how-candidate-models-arise-2e76d275` pages 30-30: How Candidate Models Arise
+- `argument_section` `section-how-to-read-the-rest-of-the-monograph-3414657e` pages 30-31: How To Read The Rest Of The Monograph
+- `argument_section` `section-a-minimal-dsge-grammar-for-this-report-6508aa29` pages 19-119: A Minimal DSGE Grammar For This Report
+- `part` `part-building-the-economic-mechanism-86e0d49a` pages 120-150: Building the Economic Mechanism
+- `part` `part-annotated-study-copy-of-gertler-karadi-201-df42c05e` pages 90-293: Annotated Study Copy Of Gertler--Karadi (2013)
+- `argument_section` `section-the-source-path-through-the-chapter-63618b87` pages 151-152: The source path through the chapter
+- `argument_section` `section-a-first-year-reader-map-before-the-equatio-da5d970a` pages 152-152: A First-Year Reader Map Before The Equations
+- `argument_section` `section-a-math-reader-s-economic-dictionary-64b1f696` pages 152-152: A Math Reader's Economic Dictionary
+- `argument_section` `section-gk2013-section-2-1-households-33782dc6` pages 90-152: GK2013 Section 2.1: Households
+- `argument_section` `section-gk2013-section-2-2-banks-cb9bfe22` pages 92-186: GK2013 Section 2.2: Banks
+- `argument_section` `section-gk2013-section-2-3-central-bank-asset-purc-b485c0c3` pages 103-188: GK2013 Section 2.3: Central Bank Asset Purchases
+- `argument_section` `section-gk2013-section-2-4-direct-household-securi-b4f2eda5` pages 106-194: GK2013 Section 2.4: Direct Household Securities Holdings
+- `argument_section` `section-gk2013-section-2-5-long-term-bond-yields-065a2049` pages 109-195: GK2013 Section 2.5: Long-Term Bond Yields
+- `argument_section` `section-gk2013-section-3-production-sector-governm-69659e34` pages 112-237: GK2013 Section 3: Production Sector, Government, And Equilibrium
+- `argument_section` `section-what-the-benchmark-now-explains-b81dce4f` pages 237-244: What the benchmark now explains
+- `argument_section` `section-applying-the-foundation-to-bgs-84a1d853` pages 245-293: Applying The Foundation To BGS
+- `part` `part-smets-wouters-medium-scale-backbone-c651a59d` pages 123-313: Smets--Wouters Medium-Scale Backbone
+- `argument_section` `section-why-this-chapter-comes-after-gk2013-e1d1d908` pages 294-294: Why This Chapter Comes After GK2013
+- `argument_section` `section-how-sw-becomes-the-macroeconomic-carrier-8c2d3e31` pages 295-295: How SW becomes the macroeconomic carrier
+- `argument_section` `section-primitive-problems-behind-the-sw-equations-bc8c12c3` pages 123-298: Primitive Problems Behind The SW Equations
+- `argument_section` `section-sw-equation-by-equation-reader-map-into-bg-e5659be9` pages 126-298: SW Equation-By-Equation Reader Map Into BGS
+- `argument_section` `section-resource-constraint-and-absorption-3cb8ecd6` pages 132-298: Resource Constraint And Absorption
+- `argument_section` `section-habit-consumption-euler-equation-eb44bdaa` pages 133-300: Habit Consumption Euler Equation
+- `argument_section` `section-production-utilization-and-capital-accumul-8b69bdc5` pages 139-300: Production, Utilization, And Capital Accumulation
+- `argument_section` `section-price-markup-and-price-phillips-curve-21a35dec` pages 141-301: Price Markup And Price Phillips Curve
+- `argument_section` `section-wage-markup-and-wage-phillips-curve-affbd8d7` pages 144-302: Wage Markup And Wage Phillips Curve
+- `argument_section` `section-policy-rule-output-gap-and-observables-4ae70fee` pages 148-303: Policy Rule, Output Gap, And Observables
+- `argument_section` `section-sw-to-gk-interface-6bda4cd7` pages 304-313: SW-to-GK Interface
+- `part` `part-solving-the-lower-bound-before-using-it-bb58c90b` pages 314-330: Solving the Lower Bound Before Using It
+- `part` `part-occbin-baseline-for-occasionally-binding-c-775ddca0` pages 151-351: OccBin Baseline For Occasionally Binding Constraints
+- `argument_section` `section-why-occbin-comes-before-efficient-obc-6055c902` pages 151-334: Why OccBin Comes Before Efficient OBC
+- `argument_section` `section-from-a-max-operator-to-a-regime-path-3be76024` pages 335-336: From a max operator to a regime path
+- `argument_section` `section-piecewise-decision-rules-a52aa84b` pages 153-337: Piecewise Decision Rules
+- `argument_section` `section-guess-and-verify-logic-679e6311` pages 337-338: Guess-And-Verify Logic
+- `argument_section` `section-a-path-recursion-written-out-9d1ad42f` pages 155-339: A Path Recursion Written Out
+- `argument_section` `section-scalar-asset-price-example-why-duration-ma-a888671a` pages 156-341: Scalar Asset-Price Example: Why Duration Matters
+- `argument_section` `section-new-keynesian-zlb-example-bdc8f25d` pages 158-343: New Keynesian ZLB Example
+- `argument_section` `section-mapping-the-nk-example-to-the-two-regime-m-6e3c3ec7` pages 344-344: Mapping The NK Example To The Two-Regime Matrices
+- `argument_section` `section-what-occbin-does-not-by-itself-prove-4921c569` pages 345-345: What OccBin Does Not By Itself Prove
+- `argument_section` `section-occbin-as-bgs-baseline-adc31169` pages 345-351: OccBin As BGS Baseline
+- `part` `part-efficient-obc-representation-2012581f` pages 162-374: Efficient OBC Representation
+- `argument_section` `section-generic-max-constraint-system-4f113446` pages 162-361: Generic Max-Constraint System
+- `argument_section` `section-what-efficient-obc-changes-and-what-it-pre-bb5e2c1b` pages 362-362: What efficient OBC changes and what it preserves
+- `argument_section` `section-state-control-form-8850be42` pages 164-363: State-Control Form
+- `argument_section` `section-closed-form-spell-solution-38674f34` pages 165-363: Closed-Form Spell Solution
+- `argument_section` `section-equilibrium-spell-conditions-15a6c327` pages 166-364: Equilibrium Spell Conditions
+- `argument_section` `section-scalar-spell-check-in-boehl-notation-43b6f7d1` pages 167-365: Scalar Spell Check In Boehl Notation
+- `argument_section` `section-preprocessing-when-the-simple-inverse-is-n-13590775` pages 168-366: Preprocessing When The Simple Inverse Is Not Available
+- `argument_section` `section-equilibrium-selection-and-failure-cases-da7d92d3` pages 367-367: Equilibrium Selection And Failure Cases
+- `argument_section` `section-why-this-matters-for-bgs-650d82fc` pages 367-374: Why This Matters For BGS
+- `part` `part-reconstructing-the-bgs-object-763bfaca` pages 375-379: Reconstructing the BGS Object
+- `part` `part-mathematical-theoretical-and-pydsge-issues-c888743b` pages 380-383: Mathematical, Theoretical, And pydsge Issues
+- `part` `part-from-equations-to-computational-evidence-e70407a7` pages 384-392: From Equations to Computational Evidence
+- `part` `part-make-each-check-answer-its-own-question-be4fba99` pages 393-393: Make Each Check Answer Its Own Question
+- `part` `part-pydsge-bugs-runtime-issues-and-their-mathe-3ff40e76` pages 393-447: pydsge Bugs, Runtime Issues, And Their Mathematical Causes
+- `argument_section` `section-from-software-symptoms-to-their-mathematic-8db3fb11` pages 393-393: From Software Symptoms To Their Mathematical Causes
+- `argument_section` `section-local-reconstruction-boundary-0ec6a145` pages 394-394: Local Reconstruction Boundary
+- `argument_section` `section-how-the-pydsge-files-represent-the-model-f2310817` pages 395-395: How The pydsge Files Represent The Model
+- `argument_section` `section-compatibility-issues-are-not-model-equatio-7040b524` pages 396-396: Compatibility Issues Are Not Model Equations
+- `argument_section` `section-mathematical-issues-that-appeared-as-pydsg-485b3e2b` pages 397-410: Mathematical Issues That Appeared As pydsge Bugs
+- `argument_section` `section-why-setting-one-liquidity-coefficient-to-z-359554a7` pages 411-411: Why Setting One Liquidity Coefficient To Zero Does Not Remove Liquidity
+- `argument_section` `section-prior-transform-and-covariance-issues-eed0ea10` pages 412-415: Prior, Transform, And Covariance Issues
+- `argument_section` `section-a-reliable-order-for-repeating-the-pydsge--bd6a49b8` pages 416-416: A Reliable Order For Repeating The pydsge Analysis
+- `argument_section` `section-runtime-timing-evidence-and-software-stack-cbe38f05` pages 417-447: Runtime Timing Evidence And Software Stack
+- `part` `part-dynare-yaml-and-mod-implementation-guide-015c0e70` pages 448-463: Dynare, YAML, And MOD Implementation Guide
+- `argument_section` `section-why-a-dynare-chapter-is-needed-556d0313` pages 448-449: Why A Dynare Chapter Is Needed
+- `argument_section` `section-the-main-implementation-objects-b0c563c3` pages 450-450: The Main Implementation Objects
+- `argument_section` `section-the-limited-b16-implementation-substrate-42f32b58` pages 451-451: The Limited-B16 Implementation Substrate
+- `argument_section` `section-how-the-yaml-becomes-a-dynare-mod-file-b0a58a60` pages 452-456: How The YAML Becomes A Dynare MOD File
+- `argument_section` `section-observable-and-data-mapping-13d07267` pages 457-457: Observable And Data Mapping
+- `argument_section` `section-a-fresh-student-dynare-reproduction-walkth-e8412ce8` pages 458-458: A Fresh-Student Dynare Reproduction Walkthrough
+- `argument_section` `section-what-a-student-can-and-cannot-conclude-fro-269bf5af` pages 459-459: What A Student Can And Cannot Conclude From The Limited-B16 Code
+- `argument_section` `section-what-the-mod-file-means-economically-a7a2000f` pages 460-460: What The MOD File Means Economically
+- `argument_section` `section-mode-files-covariance-and-short-mcmc-5e61fc84` pages 461-461: Mode Files, Covariance, And Short MCMC
+- `argument_section` `section-what-has-not-been-implemented-in-dynare-aee3d573` pages 461-462: What Has Not Been Implemented In Dynare
+- `argument_section` `section-one-evidence-ladder-five-different-claims-22dade51` pages 463-463: One Evidence Ladder, Five Different Claims
+- `argument_section` `section-the-declared-restricted-surface-and-cross--9aba3e3b` pages 463-463: The Declared Restricted Surface And Cross-Software Result
+- `argument_section` `section-posterior-evidence-a-live-ridge-not-a-clea-a32b3b93` pages 463-463: Posterior Evidence: A Live Ridge, Not A Clean Peak
+- `argument_section` `section-synthetic-checks-two-invalid-experimental--0ee847cb` pages 463-463: Synthetic Checks: Two Invalid Experimental Definitions And The Correct Result
+- `argument_section` `section-author-output-reproduces-the-headline-path-184f5be1` pages 463-463: Author Output Reproduces The Headline Path
+- `argument_section` `section-why-exact-structural-obc-validation-does-n-c5d3b75a` pages 463-463: Why Exact Structural OBC Validation Does Not Follow
+- `argument_section` `section-numerical-findings-and-their-scope-4f082ad4` pages 463-463: Numerical Findings And Their Scope
+- `argument_section` `section-the-dossier-in-one-view-9785c0ca` pages 463-463: The Dossier In One View
+- `argument_section` `section-exact-table-reproduction-and-its-posterior-808d48a0` pages 463-463: Exact Table Reproduction And Its Posterior Boundary
+- `argument_section` `section-what-the-figure-evidence-shows-b36555e0` pages 463-463: What The Figure Evidence Shows
+- `argument_section` `section-best-available-appendix-i-l-reconstruction-93a51af9` pages 463-463: Best-Available Appendix I--L Reconstructions
+- `argument_section` `section-published-object-findings-and-their-scope-5a3c2506` pages 463-463: Published-Object Findings And Their Scope
+- `part` `part-what-the-committee-can-conclude-dad57310` pages 463-463: What the Committee Can Conclude
+- `part` `part-let-the-evidence-answer-the-opening-puzzle-6bd17822` pages 464-464: Let the Evidence Answer the Opening Puzzle
+- `part` `part-what-the-committee-can-conclude-842e4e64` pages 464-464: What The Committee Can Conclude
+- `argument_section` `section-the-economic-answer-to-the-opening-puzzle-6bb818ae` pages 464-464: The Economic Answer To The Opening Puzzle
+- `argument_section` `section-the-restricted-model-the-report-defends-d34716db` pages 464-464: The Restricted Model The Report Defends
+- `argument_section` `section-what-is-actually-wrong-with-the-published--ba1c1eff` pages 464-464: What Is Actually Wrong With The Published Object
+- `argument_section` `section-the-verdict-in-one-table-4e31c1a2` pages 464-464: The Verdict In One Table
+- `argument_section` `section-committee-decision-bd581c03` pages 464-464: Committee Decision
+- `argument_section` `section-what-would-change-the-verdict-11d94260` pages 464-464: What Would Change The Verdict
+- `part` `part-from-equations-to-computational-evidence-0f741378` pages 464-481: From Equations to Computational Evidence
+- `part` `part-verification-record-sources-equations-code-adbe6acc` pages 482-487: Verification Record: Sources, Equations, Code, And Reproduction
+- `argument_section` `section-how-to-use-the-verification-record-624cac4d` pages 487-487: How To Use The Verification Record
+- `part` `part-detailed-computation-and-published-object--9c91a718` pages 487-487: Detailed Computation And Published-Object Evidence
+- `part` `part-how-to-use-this-technical-record-e93db7c1` pages 487-487: How To Use This Technical Record
+- `argument_section` `section-which-model-is-being-compared-8f6bf6a3` pages 487-487: Which model is being compared?
+- `argument_section` `section-does-the-posterior-distinguish-the-economi-078c87c4` pages 487-487: Does the posterior distinguish the economic mechanisms?
+- `argument_section` `section-do-the-official-lower-bound-paths-satisfy--a5266f3f` pages 487-487: Do the official lower-bound paths satisfy their own inequalities?
+- `argument_section` `section-which-published-tables-and-figures-are-gen-f65052ae` pages 487-487: Which published tables and figures are genuinely reproduced?
+- `part` `part-earlier-technical-summary-of-the-same-evid-d762e47c` pages 487-507: Earlier Technical Summary Of The Same Evidence
+- `argument_section` `section-executive-summary-for-the-committee-3380ab96` pages 487-487: Executive Summary For The Committee
+- `argument_section` `section-six-different-scientific-statements-deab8147` pages 488-488: Six Different Scientific Statements
+- `argument_section` `section-what-the-evidence-does-not-establish-6f7aed94` pages 489-489: What The Evidence Does Not Establish
+- `argument_section` `section-how-to-read-the-document-fb050a17` pages 490-490: How To Read The Document
+- `argument_section` `section-the-scientific-questions-must-remain-separ-ab6f0dce` pages 490-490: The Scientific Questions Must Remain Separate
+- `argument_section` `section-same-surface-pydsge-dynare-result-31fe5325` pages 491-507: Same-Surface pydsge--Dynare Result
+- `argument_section` `section-mcmc-and-mechanics-evidence-81f55491` pages 507-507: MCMC And Mechanics Evidence
+- `argument_section` `section-limited-b16-posterior-interpretation-5b01dd59` pages 507-507: Limited-B16 Posterior Interpretation
+- `argument_section` `section-synthetic-data-and-known-truth-evidence-b52bf936` pages 507-507: Synthetic-Data And Known-Truth Evidence
+- `argument_section` `section-author-output-counterfactual-replay-50db711f` pages 507-507: Author-Output Counterfactual Replay
+- `argument_section` `section-official-mask-obc-validation-result-76f4668b` pages 507-507: Official-Mask OBC Validation Result
+- `argument_section` `section-replication-and-non-replication-verdict-9dd82a27` pages 507-507: Replication And Non-Replication Verdict
+- `argument_section` `section-the-restricted-active-lambda-model-and-wha-141f1a8c` pages 507-507: The Restricted Active-Lambda Model And What A Full BGS Model Still Needs
+- `argument_section` `section-evidence-needed-for-stronger-comparisons-352ca27d` pages 507-507: Evidence Needed For Stronger Comparisons
+- `part` `part-technical-record-of-published-res-objects-c90ae35c` pages 507-507: Technical Record Of Published RES Objects
+- `argument_section` `section-what-is-being-replicated-81803d84` pages 507-507: What Is Being Replicated
+- `argument_section` `section-official-source-objects-edb511c3` pages 507-507: Official Source Objects
+- `argument_section` `section-appendix-object-triage-709953b7` pages 507-507: Appendix Object Triage
+- `argument_section` `section-official-rendered-figure-comparison-133c344f` pages 507-507: Official Rendered-Figure Comparison
+- `argument_section` `section-figure-1-balance-sheet-measures-fa2c0683` pages 507-507: Figure 1: Balance-Sheet Measures
+- `argument_section` `section-figures-2-and-3-counterfactual-simulations-9ad62fdf` pages 507-507: Figures 2 And 3: Counterfactual Simulations
+- `argument_section` `section-the-lower-bound-qualification-389ba1ed` pages 507-507: The Lower-Bound Qualification
+- `argument_section` `section-tables-1-and-2-posterior-estimates-a59d7cf9` pages 507-507: Tables 1 And 2: Posterior Estimates
+- `argument_section` `section-figures-4-and-5-impulse-responses-82b34b8f` pages 507-507: Figures 4 And 5: Impulse Responses
+- `argument_section` `section-published-objects-without-same-object-evid-bd0ae91d` pages 507-507: Published Objects Without Same-Object Evidence
+- `argument_section` `section-implication-for-the-current-verdict-5db9ab88` pages 507-507: Implication For The Current Verdict
+- `argument_section` `section-why-this-final-chapter-is-needed-fc4812eb` pages 507-507: Why This Final Chapter Is Needed
+- `argument_section` `section-the-main-scientific-finding-d8001afe` pages 507-507: The Main Scientific Finding
+- `argument_section` `section-the-candidate-model-used-in-this-report-1a4e3150` pages 507-507: The Candidate Model Used In This Report
+- `argument_section` `section-final-scientific-surface-test-3077ef63` pages 507-507: Final Scientific Surface Test
+- `argument_section` `section-paper-and-appendix-issues-f20a46bf` pages 507-507: Paper And Appendix Issues
+- `argument_section` `section-code-and-runtime-issues-fac3ef5e` pages 507-507: Code And Runtime Issues
+- `argument_section` `section-replication-evidence-and-its-limits-c878e410` pages 507-507: Replication Evidence And Its Limits
+- `argument_section` `section-evidence-requirements-for-stronger-compari-7ef9186b` pages 507-507: Evidence Requirements For Stronger Comparisons
+- `argument_section` `section-what-the-committee-can-rely-on-4f036004` pages 507-507: What The Committee Can Rely On
+- `argument_section` `section-final-committee-facing-verdict-76cd5813` pages 507-507: Final Committee-Facing Verdict
+- `part` `part-provenance-of-the-scientific-interpretatio-8f716a01` pages 507-507: Provenance Of The Scientific Interpretation
+- `part` `part-how-new-evidence-changed-the-interpretatio-8619b9a8` pages 507-507: How New Evidence Changed The Interpretation
+- `argument_section` `section-what-d379-d381-established-b05224e3` pages 507-507: What D379--D381 Established
+- `argument_section` `section-which-questions-the-existing-evidence-answ-2263f73c` pages 507-507: Which Questions The Existing Evidence Answers
+- `argument_section` `section-how-d445-changed-the-interpretation-11121b72` pages 507-507: How D445 Changed The Interpretation
+- `argument_section` `section-d446-remaining-gap-closure-upgrade-7e096beb` pages 507-507: D446 Remaining-Gap Closure Upgrade
+- `part` `part-reference-guide-4399279c` pages 507-507: Reference Guide
+- `part` `part-reader-s-notation-and-equation-guide-1692ab71` pages 507-507: Reader's Notation And Equation Guide
+- `argument_section` `section-core-household-and-macro-objects-dc5aecb9` pages 507-507: Core Household And Macro Objects
+- `argument_section` `section-capital-production-and-return-objects-74353d62` pages 507-507: Capital, Production, And Return Objects
+- `argument_section` `section-bank-balance-sheet-and-shadow-value-object-d7f3bf61` pages 507-507: Bank Balance-Sheet And Shadow-Value Objects
+- `argument_section` `section-policy-qe-liquidity-and-observables-97324c77` pages 507-507: Policy, QE, Liquidity, And Observables
+- `argument_section` `section-live-ambiguity-map-20a00788` pages 507-507: Live Ambiguity Map
+- `argument_section` `section-equation-family-map-8b4a5cba` pages 507-507: Equation Family Map
+
+## Density Candidates
+
+- `density-part-3`: structural run: 0 subordinate headings, 15 displays, 0 tables, 0 list items, 0 callouts, pages 1-1 Disposition required; no deletion is implied.
+- `density-part-31`: structural run: 14 subordinate headings, 10 displays, 0 tables, 0 list items, 0 callouts, pages 507-507 Disposition required; no deletion is implied.
+- `density-part-33`: structural run: 7 subordinate headings, 2 displays, 0 tables, 0 list items, 0 callouts, pages 507-507 Disposition required; no deletion is implied.
+
+## Unresolved Obligations
+
+- Document contract fields remaining: 6
+- Part reviews remaining: 35
+- Argument reviews remaining: 169
+- Support rollups remaining: 59
+- Equation classifications remaining: 475
+- Bound baseline body delta present: True
+
+## Completion Boundary
+
+A final claim requires a reader-facing TeX delta bound to an actual baseline, current Part/cumulative/document regressions, and independent-reader/PI evidence only when claimed.

@@ -1,0 +1,2033 @@
+--- v15/source/chapter_7_source_led_archive.tex
++++ v73/source/chapter_7_source_led_archive.tex
+@@ -110,7 +110,20 @@
+ financial intermediaries, accumulate net worth while they remain in the
+ banking sector, and return wealth to the household when they exit. Perfect
+ within-household insurance makes the consumption stream common across member
+-types. The household objective is
++types. Thus workers and bankers are members of the same household, rather
++than two consumption groups whose marginal utilities must be averaged.
++Their different occupations matter for income and bank net worth; insurance
++gives the household a common consumption valuation.
++
++In Appendix C.1, $i$ indexes a household, $C_{i,t}$ is its consumption and
++$L_{i,t}$ its hours worked. The habit reference is last period's aggregate
++consumption $C_{t-1}$. The household takes that reference as given: habit is
++external. The discount factor is $\beta\in(0,1)$, $h\geq0$ measures habit,
++$\sigma_c>0$ controls consumption curvature, and $\sigma_l\geq0$ governs
++the labor exponent. We require positive consumption above habit,
++$C_{i,t}-hC_{t-1}>0$. The displayed power form uses $\sigma_c\ne1$;
++the logarithmic limit requires its usual additive normalization. With $E_0$
++denoting expectation conditional on date-zero information, the objective is
+ \begin{equation}
+ E_0\sum_{t=0}^{\infty}\beta^t
+ \frac{(C_{i,t}-hC_{t-1})^{1-\sigma_c}}{1-\sigma_c}
+@@ -121,7 +134,10 @@
+ \end{equation}
+ The exponential labor term is the SW preference specification. It is a compact
+ way to generate the labor term in the consumption Euler equation after the
+-growth-normalized marginal utility is log-linearized. For notation, define
++growth-normalized marginal utility is log-linearized. Differentiate the
++individual choice first, holding the external habit reference fixed, and then
++impose the symmetric allocation $C_{i,t}=C_t$, $L_{i,t}=L_t$. For notation,
++define
+ \begin{equation}
+ X_t\equiv C_t-hC_{t-1},
+ \qquad
+@@ -131,22 +147,47 @@
+ \right].
+ \label{eq:bgs-c1-habit-labor-defs}
+ \end{equation}
+-Then the marginal utility of consumption is
++Write $U_t=X_t^{1-\sigma_c}\mathcal E_t/(1-\sigma_c)$ for period
++utility at that allocation. An extra unit of individual consumption raises
++its surplus over habit by one. The power derivative is
++$(1-\sigma_c)X_t^{-\sigma_c}$, cancelling the denominator in utility.
++The marginal utility of consumption is therefore
+ \begin{equation}
+ U_{C,t}
+ =X_t^{-\sigma_c}\mathcal E_t .
+ \label{eq:bgs-c1-muc}
+ \end{equation}
+-The labor derivative carries the disutility sign:
++There is no additional derivative through next period's aggregate habit:
++an individual household treats that aggregate as outside its control. This
++is why the multiplier used below is current marginal utility. With internal
++habit, that derivative would instead include the effect of today's own
++consumption on tomorrow's utility.
++
++For labor, the exponential contributes a chain-rule factor. In particular,
++\[
++\frac{\partial\mathcal E_t}{\partial L_t}
++=\mathcal E_t(\sigma_c-1)L_t^{\sigma_l},
++\qquad
++\frac{\partial U_t}{\partial L_t}
++=\frac{X_t^{1-\sigma_c}}{1-\sigma_c}
++ \mathcal E_t(\sigma_c-1)L_t^{\sigma_l}.
++\]
++The ratio $(\sigma_c-1)/(1-\sigma_c)=-1$ supplies the disutility sign:
+ \begin{equation}
+ \frac{\partial U_t}{\partial L_t}
+ =-X_t^{1-\sigma_c}\mathcal E_t L_t^{\sigma_l}.
+ \label{eq:bgs-c1-labor-derivative-intermediate}
+ \end{equation}
+-Because the source writes utility with the SW exponential transformation, the
+-labor first-order condition simplifies after dividing by marginal utility and
+-using the sign convention for labor disutility. The efficient wage object that
+-appears later is
++One additional unit of labor must earn enough goods to compensate for this
++utility loss. Dividing its magnitude by the marginal utility of goods gives
++\[
++-\frac{U_{L,t}}{U_{C,t}}
++=\frac{X_t^{1-\sigma_c}\mathcal E_tL_t^{\sigma_l}}
++ {X_t^{-\sigma_c}\mathcal E_t}
++=X_tL_t^{\sigma_l}.
++\]
++Both the exponential and all but one power of surplus consumption cancel.
++The efficient wage that appears later is therefore
+ \begin{equation}
+ W^h_t=X_tL_t^{\sigma_l}
+ =(C_t-hC_{t-1})L_t^{\sigma_l}.
+@@ -161,9 +202,32 @@
+ 
+ The household saves in bank deposits, direct capital claims, and direct
+ government bonds. Deposits are one-period claims. Capital claims and
+-government bonds are long-lived assets priced by $Q_t$ and $Q^b_t$. Direct
+-household holdings are costly when they move away from their reference
+-levels. A compact real budget constraint is
++government bonds are long-lived assets priced by $Q_t$ and $Q^b_t$, in goods
++per claim. The quantities $K_{h,t}$ and $B_{h,t}$ are the claims chosen now;
++$\bar K_h$ and $\bar B_h$ are the reference holdings for the portfolio costs.
++Appendix C.1 describes those costs for holdings above the reference levels.
++The derivatives below concern that smooth, active-cost region, with
++$\kappa>0$ measuring cost curvature.
++
++The deposit notation needs a translation from Chapter~13. There $D_t$ counted
++the goods supplied to the bank at date $t$. In the printed C.2 budget below,
++$D_t$ instead enters as the promised real payoff, purchased for $D_t/R^d_t$
++goods. If we denote the current funding amount by $F^d_t$, then
++\[
++F^d_t=\frac{D_t}{R^d_t},\qquad D_t=R^d_tF^d_t,
++\qquad D_{t-1}=R^d_{t-1}F^d_{t-1}.
++\]
++The same deposit can therefore be recorded by its purchase cost or by its
++maturity value. As an illustrative calculation, a promise to pay $102$ goods
++next period costs $100$ goods when the gross contracted return is $1.02$.
++Here $R^d_t$ is indexed by the contracting date, and $D_{t-1}$ is the
++previously contracted payoff received today. This translation applies to C.2;
++the symbol $D_t$ cannot be transferred unchanged into a bank balance sheet
++that measures current funding.
++
++The remaining income terms are the real wage $W_t$ times hours $L_t$, the
++payoffs on previously held assets, lump-sum taxes $T_t$, and profits
++transferred to the household. A compact real budget constraint is
+ \begin{align}
+ C_t+\frac{D_t}{R^d_t}
+ &+Q_t\left[
+@@ -179,11 +243,12 @@
+  -T_t+\Pi_t .
+ \label{eq:bgs-c2-budget-source-order}
+ \end{align}
+-In this budget equation, $\Pi_t$ denotes profits transferred to the household.
+-The price-setting and asset-return equations below reuse the source symbol
+-$\Pi_t$ for gross inflation, $P_t/P_{t-1}$; we restate that meaning when it
+-first enters. The profit transfer in this budget is a quantity of goods,
+-whereas gross inflation is a price ratio.
++In this budget equation, our transcription uses $\Pi_t$ for profits
++transferred to the household; the printed source uses a distinct stylized
++profit symbol. The price-setting and asset-return equations below use
++$\Pi_t$ for gross inflation, $P_t/P_{t-1}$, which we restate when it first
++enters. The profit transfer here is a quantity of goods, whereas gross
++inflation is a price ratio.
+ 
+ Let $\Lambda_t$ be the multiplier on the real budget constraint. The deposit
+ choice compares the current cost of an end-of-period deposit with its next
+@@ -195,14 +260,26 @@
+ =\beta E_t\Lambda_{t+1}.
+ \label{eq:bgs-deposit-foc-level-expanded}
+ \end{equation}
+-Equivalently,
++For an interior consumption choice, $\Lambda_t=U_{C,t}>0$. Multiplying
++the deposit condition by $R^d_t/\Lambda_t$ is legitimate because these
++date-$t$ quantities are known when the choice is made. Equivalently,
+ \begin{equation}
+ 1=\beta E_t\frac{\Lambda_{t+1}}{\Lambda_t}R^d_t.
+ \label{eq:bgs-deposit-euler-generic}
+ \end{equation}
+-Substituting the marginal utility expression
+-\eqref{eq:bgs-c1-muc} into \eqref{eq:bgs-deposit-euler-generic} gives the
+-source Euler equation
++The ratio of next period's to today's marginal utility separates into a
++habit-surplus term and a labor term:
++\[
++\frac{\Lambda_{t+1}}{\Lambda_t}
++=\left(\frac{X_{t+1}}{X_t}\right)^{-\sigma_c}
++ \frac{\mathcal E_{t+1}}{\mathcal E_t},
++\qquad
++\frac{\mathcal E_{t+1}}{\mathcal E_t}
++=\exp\!\left[\frac{\sigma_c-1}{1+\sigma_l}
++ (L_{t+1}^{1+\sigma_l}-L_t^{1+\sigma_l})\right].
++\]
++Substitution into \eqref{eq:bgs-deposit-euler-generic}, with
++$X_{t+1}=C_{t+1}-hC_t$, gives the source Euler equation C.3:
+ \begin{equation}
+ 1=\beta E_t\left[
+ \exp\left(
+@@ -214,11 +291,15 @@
+ \right].
+ \label{eq:bgs-c3-euler-expanded}
+ \end{equation}
+-This display is the first place where BGS departs from a one-line Euler
+-equation. The intertemporal price is not just consumption growth; it also
+-contains the SW labor exponent. That term is the ancestor of
+-$(l_t-E_tl_{t+1})$ in the linearized consumption row.
+-
++The intertemporal price depends on consumption above habit and on the SW
++labor term. With no habit and unchanged labor between the two dates, it
++reduces to the familiar consumption-growth marginal-utility ratio. With
++habit, low consumption relative to the inherited reference makes current
++goods especially valuable. Changes in labor also change the valuation of
++consumption; this is the origin of $(l_t-E_tl_{t+1})$ in the later linearized
++consumption row.
++
++\pagebreak[4]
+ \subsection{Labor Supply And The Efficient Wage}
+ % BGS-VISUAL-P164 (D174)
+ \BGSVisualPlacement{P164}
+@@ -230,7 +311,39 @@
+ W^h_t=(C_t-hC_{t-1})L_t^{\sigma_l}.
+ \label{eq:bgs-c4-labor-foc-expanded}
+ \end{equation}
+-Taking logs around the balanced-growth steady state gives
++The household wage is measured in goods per hour, so it grows with the goods
++trend even when labor hours are stationary. Before taking log deviations,
++remove that trend from consumption and the wage. The deterministic goods
++trend is $\gamma^t$, where $\gamma>0$ is its gross growth factor. Define
++$\widetilde C_t=C_t/\gamma^t$ and
++$\widetilde W^h_t=W^h_t/\gamma^t$. Then the level relation becomes
++\[
++\widetilde W^h_t
++=\left(\widetilde C_t-\frac{h}{\gamma}\widetilde C_{t-1}\right)
++ L_t^{\sigma_l},
++\qquad
++\frac{hC_{t-1}}{\gamma^t}
++=\frac{h}{\gamma}\frac{C_{t-1}}{\gamma^{t-1}}.
++\]
++Yesterday's consumption is divided by today's trend, which is $\gamma$
++times yesterday's trend. That is the reason for $h/\gamma$ rather than
++$h\gamma$.
++
++Let $\widetilde C$ and $L$ be the positive stationary steady-state values.
++Define $c_t=\log(\widetilde C_t/\widetilde C)$,
++$l_t=\log(L_t/L)$ and
++$w^h_t=\log(\widetilde W^h_t/\widetilde W^h)$.
++With $h/\gamma<1$, the steady habit surplus is positive. The first-order
++change of its logarithm is
++\[
++d\log\!\left(\widetilde C_t-\frac{h}{\gamma}
++ \widetilde C_{t-1}\right)
++=\frac{\widetilde C\,dc_t-(h/\gamma)\widetilde C\,dc_{t-1}}
++ {\widetilde C(1-h/\gamma)}
++=\frac{dc_t-(h/\gamma)dc_{t-1}}{1-h/\gamma}.
++\]
++Adding the log change $\sigma_l l_t$ from labor gives the first-order
++wage relation, written with equality in the linear approximation:
+ \begin{equation}
+ w^h_t
+ =
+@@ -242,8 +355,15 @@
+ \end{equation}
+ This is the source-derived version of C.57: the printed row uses $h\gamma$,
+ whereas dividing the lagged consumption level by the current trend gives
+-$h/\gamma$ as shown here. The derivation is short but it
+-is important. In the wage Phillips curve the driving gap is $w^h_t-w_t$.
++$h/\gamma$ as shown here. As a simple check, $h=0$ gives
++$w^h_t=c_t+\sigma_l l_t$, and $\gamma=1$ restores the stationary habit
++weight $h$. For an illustrative $h/\gamma=0.6$, a one-percent rise in
++current consumption with lagged consumption and labor fixed raises the
++efficient wage by approximately $1/(1-0.6)=2.5$ percent. The amplification
++comes from measuring the extra consumption against the smaller habit surplus.
++
++The actual wage's detrended log deviation is $w_t$. In the wage Phillips
++curve the driving gap is $w^h_t-w_t$.
+ Since $w^h_t$ is the household's marginal-rate-of-substitution wage, the
+ source wage markup is
+ \begin{equation}
+@@ -260,9 +380,18 @@
+ % BGS-VISUAL-P165 (D175)
+ \BGSVisualPlacement{P165}
+ 
+-The household's direct capital-claim FOC comes from differentiating
+-\eqref{eq:bgs-c2-budget-source-order} with respect to $K_{h,t}$. The marginal
+-current cost is
++The deposit comparison also prices direct household holdings. For the
++twenty-claim purchase in Chapter~13, the seller matters partly because a
++household absorbing more claims faces a rising marginal portfolio cost.
++At a given market price, differentiating the date-$t$ goods cost gives
++\[
++\frac{\partial}{\partial K_{h,t}}
++ Q_t\left[K_{h,t}+\frac{\kappa}{2}(K_{h,t}-\bar K_h)^2\right]
++=Q_t[1+\kappa(K_{h,t}-\bar K_h)].
++\]
++The first term buys the claim; the second is the extra portfolio cost. Both
++use today's price, which the individual household takes as given. Multiplying
++by the value of goods, the marginal current utility cost is
+ \begin{equation}
+ \Lambda_tQ_t\left[1+\kappa(K_{h,t}-\bar K_h)\right].
+ \label{eq:bgs-direct-capital-current-cost}
+@@ -272,8 +401,19 @@
+ \beta E_t\Lambda_{t+1}R^k_{t+1}Q_t,
+ \label{eq:bgs-direct-capital-future-payoff}
+ \end{equation}
+-where the payoff is expressed per unit of the current claim. Equating the two
+-and dividing by the deposit FOC gives
++where one claim bought for $Q_t$ pays $R^k_{t+1}Q_t$ goods next period.
++The price $Q_t>0$ is known at the choice date and cancels from the two sides
++of the optimality condition. Using the deposit condition then gives
++\[
++\begin{aligned}
++\Lambda_t[1+\kappa(K_{h,t}-\bar K_h)]
++ &=\beta E_t[\Lambda_{t+1}R^k_{t+1}],\\
++\beta R^d_t E_t\Lambda_{t+1}
++ [1+\kappa(K_{h,t}-\bar K_h)]
++ &=\beta E_t[\Lambda_{t+1}R^k_{t+1}].
++\end{aligned}
++\]
++Dividing by the positive $\beta E_t\Lambda_{t+1}$ yields
+ \begin{equation}
+ \frac{E_t[\Lambda_{t+1}R^k_{t+1}]}{E_t\Lambda_{t+1}}
+ =R^d_t[1+\kappa(K_{h,t}-\bar K_h)].
+@@ -285,8 +425,17 @@
+ =R^d_t[1+\kappa(B_{h,t}-\bar B_h)].
+ \label{eq:bgs-c6-direct-bond-foc-expanded}
+ \end{equation}
+-The left side equals $E_tR^j_{t+1}+
++The stochastic marginal value cannot be cancelled inside the expectation.
++For either asset $j\in\{k,b\}$, the covariance identity gives
++\[
++E_t[\Lambda_{t+1}R^j_{t+1}]
++=(E_t\Lambda_{t+1})(E_tR^j_{t+1})
++ +\operatorname{Cov}_t(\Lambda_{t+1},R^j_{t+1}).
++\]
++Thus the left side equals $E_tR^j_{t+1}+
+ \operatorname{Cov}_t(\Lambda_{t+1},R^j_{t+1})/E_t\Lambda_{t+1}$.
++An asset that pays more when consumption is especially valuable receives a
++larger marginal-utility-weighted return than its ordinary mean alone suggests.
+ Published C.5--C.6 suppress that covariance. Their ordinary expected-return
+ form is valid to first order about a deterministic steady state, where the
+ covariance is second order, rather than as an exact cancellation at levels.
+@@ -298,10 +447,22 @@
+ purchases change the asset mix held by constrained intermediaries.
+ 
+ Linearizing \eqref{eq:bgs-c5-direct-capital-foc-expanded} around a steady
+-state with actual holding $K_h$ and cost target $\bar K_h$ gives
++state with actual holding $K_h>0$ and cost target $\bar K_h$ gives
+ $R^k=R[1+\kappa(K_h-\bar K_h)]$. The target need not equal the actual
+ steady holding: positive steady spreads require a positive marginal cost.
+-The first-order equation is
++Here $R$ is the steady deposit gross return and $R^k$ the steady capital
++gross return. The lower-case variables are proportional log deviations:
++$r^d_t=\log(R^d_t/R)$, $r^k_{t+1}=\log(R^k_{t+1}/R^k)$ and
++$k_{h,t}=\log(K_{h,t}/K_h)$. Around the deterministic steady state the
++covariance is second order, so expand the ordinary-return condition as
++\[
++R^k(1+E_tr^k_{t+1})
++\simeq R(1+r^d_t)
++ \left[1+\kappa(K_h-\bar K_h)+\kappa K_hk_{h,t}\right].
++\]
++Subtract the steady relation and discard products of two deviations. The
++coefficient on $r^d_t$ is $R[1+\kappa(K_h-\bar K_h)]=R^k$;
++the coefficient on the holdings deviation is $R\kappa K_h$. Hence
+ \begin{align}
+ R^kE_tr^k_{t+1}
+ &=R^k r^d_t+R\kappa K_h k_{h,t},\\
+@@ -311,7 +472,9 @@
+ \end{align}
+ The source's compact C.55 suppresses the expectation symbol in the displayed
+ return term, but the economic object is the expected return at the household
+-choice date. The bond row is
++choice date. For bonds, define $b_{h,t}=\log(B_{h,t}/B_h)$ and
++$r^b_{t+1}=\log(R^b_{t+1}/R^b)$ around positive steady holdings and return.
++The same steps give
+ \begin{equation}
+ \kappa B_hb_{h,t}
+ =\frac{R^b}{R}(E_tr^b_{t+1}-r^d_t).
+@@ -328,7 +491,14 @@
+ 
+ Appendix C.2 defines the real object underlying capital claims. Banks and
+ households hold claims on capital, while intermediate-goods producers use labor
+-and effective capital services. In source order their production function is
++and effective capital services. The distinction returns us to the purchase in
++Chapter~13: changing the owner of a claim changes who receives its payoff,
++whereas changing the machines available for production requires investment.
++Here $i$ indexes a firm, $L_t(i)$ is its labor input, and $U_t(i)$ is the
++intensity with which it uses inherited installed capital $K_{t-1}(i)$.
++The exponent $\alpha\in(0,1)$ is the capital-service elasticity; $z_t$ is
++log productivity, $\gamma>0$ is gross trend growth, and $\Phi$ is a fixed
++production cost in detrended goods. In source order the production function is
+ \begin{equation}
+ Y_{m,t}(i)
+ =e^{z_t}K^s_t(i)^\alpha(\gamma^tL_t(i))^{1-\alpha}
+@@ -342,12 +512,35 @@
+ Those services are utilization times installed capital carried from the
+ previous period. Investment chosen later in period $t$ creates capital for
+ future production; it is not the effective input already used in period $t$.
++For an illustrative no-growth period, suppose inherited capital is 100 and
++utilization is 1.1. Current services are 110. If depreciation is 10 percent and
++investment adds 10 installed units without adjustment losses, the end-of-period
++stock is again 100. Its services next period depend on next period's utilization.
++Neither a change in ownership nor today's investment retroactively changes
++which stock supplied today's 110 services.
+ 
+ Write gross variable production as
+ $F_t=Y_{m,t}+\gamma^t\Phi$ and its physical marginal product per service
+-unit as $J_t=\alpha F_t/K^s_t$. The fixed cost has no marginal derivative.
+-Under C.8's utilization-cost convention $MC_t\Psi(U_t)K_{t-1}$, the two
+-first-order conditions are
++unit as $J_t=\alpha F_t/K^s_t$. Drop the firm index under symmetry.
++The fixed cost has no marginal derivative: holding productivity and the
++inherited stock fixed, differentiation gives
++\[
++\frac{\partial Y_{m,t}}{\partial L_t}
++ =(1-\alpha)\frac{F_t}{L_t},\qquad
++\frac{\partial Y_{m,t}}{\partial U_t}
++ =\frac{\partial F_t}{\partial K^s_t}K_{t-1}
++ =J_tK_{t-1}=\alpha\frac{F_t}{U_t}.
++\]
++The second equality uses the chain rule because utilization raises services
++from a fixed stock. $MC_t$ is the real price of the intermediate good, hence
++the marginal cost paid by the purchaser of that good; $W_t$ is the real wage.
++Under C.8's utilization-cost convention $MC_t\Psi(U_t)K_{t-1}$, the part of
++operating profit affected by labor and utilization is
++\[
++MC_t\{F_t-\gamma^t\Phi-\Psi(U_t)K_{t-1}\}-W_tL_t.
++\]
++Taking prices as given, equate each input's marginal revenue to its marginal
++cost. The two first-order conditions are
+ \begin{equation}
+ W_t=MC_t(1-\alpha)F_t/L_t,
+ \label{eq:bgs-c9-labor-demand-expanded}
+@@ -359,14 +552,35 @@
+ \end{equation}
+ The common $MC_t$ cancels in the utilization condition. Published C.9--C.10
+ use net output where the derivative of C.7 requires $F_t$; this distinction
+-matters whenever the fixed cost is nonzero. Let $f_t$ and $j_t$ denote log
+-deviations of $F_t$ and $J_t$. Then
++matters whenever the fixed cost is nonzero. For example, with illustrative
++$F_t=110$, net output 100, $L_t=10$ and $\alpha=0.3$, the labor derivative
++is $0.7(110)/10=7.7$, not $0.7(100)/10=7$. The fixed cost reduces output
++available for sale; it does not reduce the extra variable output from another
++unit of labor. The two expressions agree when $\Phi=0$.
++
++For the local approximation, lower-case letters denote log deviations of
++positive detrended quantities from their steady values. In particular $f_t$
++and $j_t$ refer to $F_t$ and $J_t$, $k^s_t$ to capital services, and $mc_t$
++and $w_t$ to marginal cost and the wage. Taking logs of the labor condition
++and of gross production gives, step by step,
++\[
++w_t=mc_t+f_t-l_t,\qquad
++f_t=z_t+\alpha k^s_t+(1-\alpha)l_t.
++\]
++Thus $mc_t=w_t-f_t+l_t$; substituting the second expression gives the
++first row below. Taking logs of $J_t=\alpha F_t/K^s_t$ gives the second:
+ \begin{equation}
+ mc_t=w_t-z_t+\alpha(l_t-k^s_t),\qquad
+ j_t=f_t-k^s_t=w_t+l_t-k^s_t-mc_t.
+ \label{eq:bgs-c60-marginal-cost-from-c9}
+ \end{equation}
+-With $U\Psi''(U)/\Psi'(U)=\psi/(1-\psi)$, the utilization condition gives
++For utilization, the same procedure applied to $J_t=\Psi'(U_t)$ gives
++\[
++j_t=\frac{U\Psi''(U)}{\Psi'(U)}u_t.
++\]
++The ratio is the elasticity of marginal utilization cost with respect to
++utilization. With the source normalization
++$U\Psi''(U)/\Psi'(U)=\psi/(1-\psi)$, the utilization condition gives
+ \begin{equation}
+ u_t=\frac{1-\psi}{\psi}j_t.
+ \label{eq:bgs-c64-utilization-from-c10}
+@@ -374,8 +588,12 @@
+ The rental revenue per service unit is $MC_tJ_t$; it is distinct from both
+ the physical marginal product and the net payoff per installed unit.
+ 
+-An installed unit bought at date $t$ supplies $U_{t+1}$ services next period.
+-Its net operating payoff is $A_{t+1}=MC_{t+1}[U_{t+1}J_{t+1}-\Psi(U_{t+1})]$.
++An installed unit bought at date $t$ costs $Q_t$ goods and supplies
++$U_{t+1}$ services next period. The physical marginal product $J_{t+1}$
++therefore gives $U_{t+1}J_{t+1}$ units of intermediate output per installed
++unit. Multiplication by $MC_{t+1}$ values that output in goods; subtracting
++the utilization cost leaves the net operating payoff
++$A_{t+1}=MC_{t+1}[U_{t+1}J_{t+1}-\Psi(U_{t+1})]$.
+ Consequently C.8, with the gross-output correction made explicit, gives
+ \begin{equation}
+ R^k_{t+1}=
+@@ -387,9 +605,31 @@
+ R^k_{t+1}Q_t=A_{t+1}+(1-\delta)Q_{t+1}.
+ \label{eq:bgs-c8-capital-return-compact}
+ \end{equation}
++The remaining fraction $1-\delta$ of the installed unit can also be sold
++at $Q_{t+1}$. Gross return is the sum of operating and resale payoffs divided
++by the acquisition price. For illustrative $Q_t=Q_{t+1}=1$, operating payoff
++0.06 and depreciation 0.025, the gross return is $0.06+0.975=1.035$.
++The operating payoff 0.06 and the net asset return 0.035 are different quantities.
+ The denominator of the operating term is installed $K_t$, as in the published
+-source, rather than services $U_{t+1}K_t$. For the later first-order expansion,
+-normalize $U=Q=1$ and $\Psi(1)=0$. Because $J=\Psi'(1)$,
++source, rather than services $U_{t+1}K_t$.
++
++For the later first-order expansion, normalize $U=Q=1$ and $\Psi(1)=0$.
++Differentiate the operating payoff before using the optimal-utilization
++condition:
++\[
++dA_t=[UJ-\Psi(U)]\,dMC_t
++ +MC\{[J-\Psi'(U)]\,dU_t+U\,dJ_t\}.
++\]
++At the reference, $dMC_t=MC\,mc_t$, $dJ_t=Jj_t$ and $A=MCJ$.
++The coefficient of $dU_t$ vanishes because the firm already equates marginal
++service benefit to marginal utilization cost. It does not vanish because
++utilization is costless. The asset-return identity, dated one period back,
++has product differential
++\[
++R^k(r^k_t+q_{t-1})=dA_t+(1-\delta)q_t.
++\]
++The acquisition-price movement belongs on the left alongside the return.
++Moving it to the right and using $J=\Psi'(1)$ gives
+ \begin{align}
+ dA_t&=A\,mc_t+MC\{J(u_t+j_t)-\Psi'(1)u_t\}
+ =A(mc_t+j_t),\\
+@@ -404,6 +644,7 @@
+ return row is retained later as a separate witness; it is not silently replaced
+ by this unevaluated reconstructed relation.
+ 
++\pagebreak[4]
+ \subsection{Capital Producers And Investment Dynamics}
+ % BGS-VISUAL-P167 (D177)
+ \BGSVisualPlacement{P167}
+@@ -420,8 +661,28 @@
+ function of $I_t/(\gamma I_{t-1})$ instead vanishes at one and has a
+ correspondingly rescaled second derivative. The capital producer chooses
+ $I_t$ to maximize the present value of the quantity of new capital sold at
+-price $Q_t$ net of investment goods used. The first-order condition contains
+-three pieces:
++price $Q_t$ net of investment goods used. The same household marginal
++value that priced deposits discounts these profits. Today's investment
++appears twice: as current production and as the denominator of tomorrow's
++investment-growth ratio. With $I_{t-1}$ fixed, the current derivative is
++\[
++\frac{\partial}{\partial I_t}
++ \left\{Q_tv_{i,t}[1-S(I_t/I_{t-1})]I_t-I_t\right\}
++=Q_tv_{i,t}\left[1-S(I_t/I_{t-1})
++ -S'(I_t/I_{t-1})\frac{I_t}{I_{t-1}}\right]-1.
++\]
++For the next period's profit, hold its choice $I_{t+1}$ fixed when taking
++the partial derivative with respect to $I_t$. Then
++\[
++\frac{\partial}{\partial I_t}
++ \left\{Q_{t+1}v_{i,t+1}[1-S(I_{t+1}/I_t)]I_{t+1}\right\}
++=Q_{t+1}v_{i,t+1}S'(I_{t+1}/I_t)
++ \left(\frac{I_{t+1}}{I_t}\right)^2.
++\]
++The minus sign in $1-S$ cancels the minus sign from differentiating the
++denominator $I_t$. This explains both the positive future term and the
++squared ratio. Adding its discounted expected value to the current derivative
++and setting the result to zero gives the source's first-order condition:
+ \begin{align}
+ 1={}&
+ Q_tv_{i,t}
+@@ -436,6 +697,19 @@
+ \left(\frac{I_{t+1}}{I_t}\right)^2 .
+ \label{eq:bgs-capital-producer-foc-expanded}
+ \end{align}
++To pass from this condition to its local approximation, the trend must
++remain attached. At balanced growth $I_t/I_{t-1}=\gamma$ and
++$\Lambda_{t+1}/\Lambda_t=\gamma^{-\sigma_c}$. A small change in the
++investment ratio is
++\[
++d(I_t/I_{t-1})=\gamma(i_t-i_{t-1}).
++\]
++Because $S(\gamma)=S'(\gamma)=0$, the current marginal adjustment term
++contributes $-\gamma^2S''(i_t-i_{t-1})$. The future term contributes
++$\beta\gamma^{-\sigma_c}\gamma^3S''E_t(i_{t+1}-i_t)$: two powers of
++$\gamma$ come from the squared ratio and one from differentiating the
++argument of $S'$. Variations in its discount factor multiply the zero steady
++value $S'(\gamma)$ and therefore do not add a first-order term.
+ Let $b_i=\beta\gamma^{1-\sigma_c}$ be the growth-adjusted discount
+ factor for this macro investment equation. It is the source's barred beta
+ and equals `betabar*gamma' in the YAML; the bank factor is
+@@ -447,15 +721,35 @@
+ -\gamma^2S''(i_t-i_{t-1})
+ +b_i\gamma^2S''E_t(i_{t+1}-i_t).
+ \]
++Collect the investment terms before dividing:
++\[
++(1+b_i)\gamma^2S''i_t
++ =\gamma^2S''i_{t-1}+b_i\gamma^2S''E_ti_{t+1}
++  +q_t+\widehat v^{\,lev}_{i,t}.
++\]
+ Define the source/code shock $v_{i,t}$ by
+-$\widehat v^{\,lev}_{i,t}=(1+b_i)\gamma^2S''v_{i,t}$. Dividing yields
++$\widehat v^{\,lev}_{i,t}=(1+b_i)\gamma^2S''v_{i,t}$. Thus the level
++law's efficiency factor and the linear equation's normalized disturbance use
++different units despite the source's reuse of the symbol. Dividing yields
+ \begin{equation}
+ i_t=\frac{i_{t-1}+b_iE_ti_{t+1}}{1+b_i}
+ +\frac{q_t}{(1+b_i)\gamma^2S''}+v_{i,t}.
+ \label{eq:bgs-c58-investment-from-c11}
+ \end{equation}
+-The shock remains in the investment FOC. Substituting the same transformation
+-into the accumulation derivative gives
++The shock remains in the investment FOC. The capital-law weights can be
++obtained without memorizing them. Divide the level law by today's trend
++$\gamma^t$: define $\widetilde K_t=K_t/\gamma^t$ and
++$\widetilde I_t=I_t/\gamma^t$, with steady values $K$ and $I$.
++Its steady relation and first-order movement, with steady efficiency one, are
++\[
++K=\frac{1-\delta}{\gamma}K+I,\qquad
++Kk^p_t=\frac{1-\delta}{\gamma}Kk^p_{t-1}
++       +I(i_t+\widehat v^{\,lev}_{i,t}).
++\]
++Here $S$ contributes no first-order movement because both its value and first
++derivative vanish at the reference. The steady relation implies
++$I/K=1-(1-\delta)/\gamma$. Substituting this share and the same shock
++transformation into the accumulation derivative gives
+ \begin{equation}
+ k^p_t=\frac{1-\delta}{\gamma}k^p_{t-1}
+ +\left(1-\frac{1-\delta}{\gamma}\right)i_t
+@@ -467,14 +761,24 @@
+ every other appearance are transformed together. It is not automatically a
+ different source reading or an observationally distinguishable model.
+ 
++\pagebreak[4]
+ \subsection{Price Setting, Retailers, And The Price Phillips Curve}
+ % BGS-VISUAL-P168 (D178)
+ \BGSVisualPlacement{P168}
+ 
+ BGS C.12--C.16 imports the SW price-setting structure with a Kimball
+-aggregator. Let $s=Y(i)/Y$ and $p=P(i)/P$. The final-good producer's FOC is
+-$G'(s)=p\tau$, where $\tau$ is common across retailers. Holding aggregate
+-conditions fixed gives the demand elasticity and the profit-maximizing markup:
++aggregator. Recall the reset-price calculation in Chapter~1: raising a
++price increases receipts per unit but reduces quantity demanded. Kimball
++demand retains that trade-off while allowing its elasticity to change with
++relative price. Let $s=Y(i)/Y$ and $p=P(i)/P$. The final-good producer's FOC is
++$G'(s)=p\tau$, where $\tau$ is common across retailers and $G'>0$, $G''<0$.
++Holding aggregate conditions, including $\tau$, fixed gives
++\[
++G''(s)\frac{ds}{dp}=\tau=\frac{G'(s)}p,\qquad
++\frac p s\frac{ds}{dp}=\frac{G'(s)}{sG''(s)}.
++\]
++Thus demand falls when relative price rises. Defining its positive elasticity
++and differentiating the firm's profit gives
+ \begin{equation}
+ \frac{d\log s}{d\log p}=-\varepsilon(s),\qquad
+ \varepsilon(s)=-\frac{G'(s)}{sG''(s)},\qquad
+@@ -483,8 +787,11 @@
+ \end{equation}
+ The last expression follows from differentiating $(p-MC)s(p)$:
+ $s+(p-MC)s'=0$, hence $(p-MC)/p=1/\varepsilon$.
+-If demand becomes more elastic as relative price rises, the desired markup
+-falls. Put $\chi_p=-d\log\mu/d\log p$ at the symmetric reference. Then
++Here $s'=ds/dp<0$ and the markup formula requires $\varepsilon>1$.
++For a constant-elasticity illustration, $\varepsilon=6$ gives a desired price
++$6/5$ times marginal cost. Under the source's Kimball specification, elasticity
++rises with relative price, reducing the desired markup. This is the additional
++force that moderates a firm's price response. Put $\chi_p=-d\log\mu/d\log p$ at the symmetric reference. Then
+ $d\log p=d\log MC+d\log\mu$ implies
+ $(1+\chi_p)d\log p=d\log MC$. In the source parameterization
+ $D_p=1+\chi_p=1+(\Phi_p-1)\epsilon_p$. This $\Phi_p$ is the steady price
+@@ -505,9 +812,29 @@
+ Thus nominal receipts are converted to goods at their payment date. Demand
+ is the $G'$ relation above; C.14 aggregates the reset and indexed prices.
+ At first order, symmetry makes its weights $1-\zeta_p$ and $\zeta_p$.
+-Let $x^p_t$ be the reset price relative to the current aggregate price and
+-$\widetilde\pi_t=\pi_t-\iota_p\pi_{t-1}$. Aggregation and the linearized
+-reset FOC give
++Let $x^p_t$ be the log deviation of the reset price relative to the current
++aggregate price and $\widetilde\pi_t=\pi_t-\iota_p\pi_{t-1}$.
++Here $\pi_t$ is the log deviation of gross inflation from its steady value.
++An indexed old price changes by $\iota_p\pi_{t-1}$ while the aggregate
++price changes by $\pi_t$, so its relative-price movement is
++$-\widetilde\pi_t$. First-order aggregation therefore reads
++\[
++0=(1-\zeta_p)x^p_t-\zeta_p\widetilde\pi_t.
++\]
++The zero on the left is the aggregate relative price measured against itself.
++For the resetting firm, the desired relative price at a future date is
++$mc_{t+s}/D_p$. Keeping today's reset price until that date also requires
++allowance for each intervening aggregate-price movement not covered by
++indexation. With $b_i\zeta_p<1$, the local reset condition can be written
++\[
++x^p_t=(1-b_i\zeta_p)\sum_{s=0}^{\infty}(b_i\zeta_p)^s
++ E_t\left[\frac{mc_{t+s}}{D_p}
++       +\sum_{h=1}^{s}\widetilde\pi_{t+h}\right].
++\]
++The inner sum is empty for $s=0$. Separating that first date and conditioning
++the remaining sum at $t+1$ gives the recursive form below. The normalized
++geometric weights sum to one; tomorrow's extra relative-price movement enters
++once for every term that survives to tomorrow. Aggregation and the reset FOC give
+ \begin{align}
+ \widetilde\pi_t&=\frac{1-\zeta_p}{\zeta_p}x^p_t,\\
+ x^p_t&=(1-b_i\zeta_p)\frac{mc_t}{D_p}
+@@ -517,7 +844,23 @@
+ The second row follows by removing the first term of the discounted reset
+ sum; tomorrow's reset-relative price must be brought back to today's aggregate
+ price using $\widetilde\pi_{t+1}$. Substituting the first row into the second
+-and dividing by $\zeta_p/(1-\zeta_p)$ yields
++makes the cancellation explicit:
++\[
++\frac{\zeta_p}{1-\zeta_p}\widetilde\pi_t
++ =(1-b_i\zeta_p)\frac{mc_t}{D_p}
++ +b_i\zeta_p E_t\left[
++   \frac{\zeta_p}{1-\zeta_p}\widetilde\pi_{t+1}
++   +\widetilde\pi_{t+1}\right].
++\]
++The two future-inflation coefficients inside the brackets sum to
++$1/(1-\zeta_p)$. Divide by $\zeta_p/(1-\zeta_p)$ to obtain
++\[
++\widetilde\pi_t=b_iE_t\widetilde\pi_{t+1}
++ +\frac{(1-\zeta_p)(1-b_i\zeta_p)}{\zeta_pD_p}mc_t.
++\]
++Finally replace each indexed-inflation difference by its definition. The
++future difference includes $-\iota_p\pi_t$, so collecting today's inflation
++produces the denominator $1+b_i\iota_p$:
+ \begin{equation}
+ \pi_t=\frac{b_iE_t\pi_{t+1}+\iota_p\pi_{t-1}}{1+b_i\iota_p}
+ +\frac{(1-\zeta_p)(1-b_i\zeta_p)}
+@@ -528,13 +871,21 @@
+ recovered. Greater Kimball curvature reduces the response to marginal cost
+ because a retailer's desired markup falls as its relative price rises.
+ 
++\pagebreak[4]
+ \subsection{Wage Setting And Labor Packers}
+ % BGS-VISUAL-P169 (D179)
+ \BGSVisualPlacement{P169}
+ 
+ C.17--C.21 repeats this mechanism for differentiated labor services.
+ The union takes the aggregate household marginal-rate-of-substitution wage
+-$W^h_t$ as its opportunity cost. Let $\mathcal W^*_t$ be a nominal reset wage.
++$W^h_t$ as its opportunity cost. This is the wage already derived from utility:
++$(C_t-hC_{t-1})L_t^{\sigma_l}$ in levels. It measures the goods compensation
++needed for an additional unit of work. The actual wage can differ because
++unions supply differentiated labor and cannot all reset their wages each period.
++Labor packers combine those services for firms. Thus the wage-setting problem
++compares a payment to the household's opportunity cost, just as the price-setting
++problem compares receipts to marginal production cost.
++Let $\mathcal W^*_t$ be a nominal reset wage.
+ For the balanced-growth representation used below, write
+ $w_t=\log[\mathcal W_t/(P_t\gamma^t W)]$, where $W$ is the steady
+ detrended real wage. Complete the wage indexation convention by setting
+@@ -553,16 +904,47 @@
+ The labor demand equation $G'_w(L(i)/L)=(\mathcal W(i)/\mathcal W)\tau^w$
+ has the same elasticity calculation as \eqref{eq:bgs-kimball-demand-curvature}.
+ It gives $D_w=1+(\lambda_w-1)\epsilon_w$ for the source union problem.
+-Writing nominal wage inflation's deviation from steady growth as
+-$\pi^w_t=w_t-w_{t-1}+\pi_t$, the same
+-reset/aggregation substitution now gives
++To see why real wages and price inflation both appear, the definition of
++$w_t$ implies
++\[
++\log\frac{\mathcal W_t}{\mathcal W_{t-1}}-\log(\gamma\Pi)
++ =w_t-w_{t-1}+\pi_t\equiv\pi^w_t.
++\]
++Nominal wage growth includes real wage growth and the change in goods prices.
++Let $x^w_t$ denote the log reset wage relative to the current aggregate wage,
++and write $\widetilde\pi^w_t=\pi^w_t-\iota_w\pi_{t-1}$.
++The price calculation can now be reused with its economic terms changed:
++\[
++\widetilde\pi^w_t=\frac{1-\zeta_w}{\zeta_w}x^w_t,\qquad
++x^w_t=(1-b_i\zeta_w)\frac{w^h_t-w_t}{D_w}
++ +b_i\zeta_wE_t(x^w_{t+1}+\widetilde\pi^w_{t+1}).
++\]
++The cost pressure is $w^h_t-w_t$: household opportunity cost relative to the
++actual wage. Substitution eliminates the reset wage exactly as it eliminated
++the reset price, giving
+ \begin{equation}
+ \pi^w_t-\iota_w\pi_{t-1}
+ =b_iE_t(\pi^w_{t+1}-\iota_w\pi_t)
+ +\frac{(1-\zeta_w)(1-b_i\zeta_w)}{\zeta_wD_w}(w^h_t-w_t).
+ \label{eq:bgs-c21-wage-index-schematic}
+ \end{equation}
+-Substitute the definition of $\pi^w_t$ and collect current real wages:
++Substitute the definition of $\pi^w_t$. With the displayed slope denoted
++locally by $\kappa_w=(1-\zeta_w)(1-b_i\zeta_w)/(\zeta_wD_w)$, the
++intermediate line is
++\[
++w_t-w_{t-1}+\pi_t-\iota_w\pi_{t-1}
++ =b_iE_t(w_{t+1}-w_t+\pi_{t+1}-\iota_w\pi_t)
++  +\kappa_w(w^h_t-w_t).
++\]
++Today's $w_t$ and $\pi_t$ are known inside $E_t$. Moving the dated wage and
++inflation terms, while retaining the economic wage gap on the right, gives
++\[
++(1+b_i)w_t=w_{t-1}+\iota_w\pi_{t-1}
++ +b_iE_t(w_{t+1}+\pi_{t+1})-(1+b_i\iota_w)\pi_t
++ +\kappa_w(w^h_t-w_t).
++\]
++Dividing by $1+b_i$ gives the reconstructed wage equation under the
++stated growth convention:
+ \begin{align}
+ w_t={}&\frac{w_{t-1}+\iota_w\pi_{t-1}}{1+b_i}
+ +\frac{b_iE_t(w_{t+1}+\pi_{t+1})}{1+b_i}
+@@ -570,12 +952,22 @@
+ &+\frac{(1-\zeta_w)(1-b_i\zeta_w)}{\zeta_w(1+b_i)D_w}(w^h_t-w_t).
+ \label{eq:bgs-c68-wage-phillips-expanded}
+ \end{align}
++The discount convention needs the same care here as in investment. The
++printed C.58 defines $\bar\beta=\beta\gamma^{1-\sigma_c}=b_i$, but
++printed C.68 uses $\bar\beta\gamma$. Read literally, that is $b_i\gamma$,
++an extra growth factor. In the historical YAML, by contrast,
++\texttt{betabar} means $\beta\gamma^{-\sigma_c}=d_b$, so its
++\texttt{betabar*gamma} equals $b_i$. This difference appears in both the
++March 2022 appendix (pp.~55--56) and the published RES appendix
++(pp.~14--15). The equation above follows the stated detrending and the
++code's discount composite; it is not a literal transcription of C.68.
+ The gap is minus the wage markup: a high actual wage relative to household
+ opportunity cost lowers desired wage inflation. Markup innovations add the
+ source's separately defined disturbances. The algebra above fills the compressed
+ Kimball and Calvo steps; it does not assume that an individual household's
+ marginal disutility is a wage-independent cost in a different wage-setting model.
+ 
++\pagebreak[4]
+ \subsection{What C.1--C.21 Supply To The Bank Block}
+ % BGS-VISUAL-P170 (D180)
+ \BGSVisualPlacement{P170}
+@@ -649,7 +1041,14 @@
+ \begin{equation}
+ R^L_t=\frac{1}{\Pi_{t+1}}.
+ \end{equation}
+-The banker continuation value is
++A banker remains in business next period with probability $\theta$ and exits
++with probability $1-\theta$. On exit, the banker's net worth returns to the
++household. Until then, retained earnings finance further intermediation. As in
++Chapter~13, the household values a future goods payoff using
++$\beta\Lambda_{t+1}/\Lambda_t$; the exit lottery determines when that
++payoff is distributed. Exiting at $t+1+i$ requires $i$ consecutive survivals
++followed by exit, with probability $(1-\theta)\theta^i$. Hence the banker
++maximizes expected discounted terminal wealth:
+ \begin{equation}
+ V_t
+ =\max E_t\sum_{i=0}^{\infty}
+@@ -659,10 +1058,31 @@
+ \left[(1-\theta)N_{t+1}+\theta V_{t+1}\right].
+ \label{eq:bgs-banker-value}
+ \end{equation}
+-This is the same recursive banker logic as GK, now embedded in the SW
+-household discounting notation.
+-
+-Surviving bankers' net worth evolves as
++The equality between the sum and the recursion is worth recovering locally.
++The $i=0$ term pays next period's net worth with probability $1-\theta$.
++For every later exit date, put $j=i-1$ and factor the discount and survival
++weight at the first date:
++\[
++(1-\theta)\theta^i\beta^{i+1}
++ \frac{\Lambda_{t+1+i}}{\Lambda_t}
++=\beta\theta\frac{\Lambda_{t+1}}{\Lambda_t}
++ \left[(1-\theta)\theta^j\beta^{j+1}
++ \frac{\Lambda_{t+2+j}}{\Lambda_{t+1}}\right].
++\]
++The remaining bracket is precisely the weighting used by a surviving banker
++starting at $t+1$. Conditioning that remaining sum on information at $t+1$
++and then taking $E_t$ gives the continuation term $\theta V_{t+1}$.
++The first term and the continuation term are two mutually exclusive outcomes,
++not two distributions of the same wealth. This is the recursive GK logic,
++now discounted by the SW household's marginal utility.
++
++For an individual bank carried from $t-1$ into $t$, asset payoffs arrive
++before wealth is split between exiting and surviving bankers. The capital
++claim bought for $Q_{t-1}$ pays $R^k_tQ_{t-1}$, the bond bought for
++$Q^b_{t-1}$ pays $R^b_tQ^b_{t-1}$, and deposits raised at $t-1$ require
++$R^d_{t-1}D_{t-1}$. The risky returns are realized at $t$; the deposit
++return was contracted at $t-1$. After liquidity repayment, only the fraction
++$\theta$ remains with surviving bankers. Their aggregate net worth is
+ \begin{align}
+ N_{e,t}=\theta[
+ &R^k_tQ_{t-1}K_{b,t-1}
+@@ -671,7 +1091,12 @@
+ -R^L_{t-1}L^q_{t-1}].
+ \label{eq:bgs-surviving-networth}
+ \end{align}
+-New bankers enter with
++New bankers receive a household transfer proportional to the preceding
++banking sector's asset holdings. The parameter $\omega$ is that transfer
++fraction. The asset base is bank-held capital claims and government bonds,
++valued at the preceding date; it is not all capital and bonds in the economy.
++This is where the ownership distinction from the purchase example enters the
++next period's bank wealth. New bankers enter with
+ \begin{equation}
+ N_{n,t}=\omega(Q_{t-1}K_{b,t-1}+Q^b_{t-1}B_{b,t-1}),
+ \label{eq:bgs-new-bankers}
+@@ -681,6 +1106,11 @@
+ N_t=N_{e,t}+N_{n,t}.
+ \label{eq:bgs-total-networth}
+ \end{equation}
++The survival fraction belongs in the old-bank component. Entrant wealth is
++added separately. Later, when the Bellman equation tracks one continuing
++bank, its own next-period retained wealth is used before multiplying by the
++probability of continuation; applying $\theta$ inside that wealth and again
++outside continuation would count survival twice.
+ 
+ \section{BGS Incentive Constraint And Liquidity}
+ % BGS-VISUAL-P171 (D181)
+@@ -698,7 +1128,12 @@
+ liquidity changes the largest asset portfolio compatible with the banker's
+ promise.
+ 
+-BGS modifies the GK incentive constraint to
++For households to supply deposits, remaining in business must be at least as
++valuable to the banker as diverting assets. The fractions $\lambda_{k,t}$
++and $\lambda_b$ measure the divertible portions of capital-claim and bond
++values. The coefficient $\lambda_{cbl}$ measures the direct reduction in
++that diversion payoff per unit of central-bank liquidity. BGS modifies the
++GK incentive constraint to
+ \begin{equation}
+ V_t\geq
+ \lambda_{k,t}Q_tK_{b,t}
+@@ -714,19 +1149,33 @@
+ appendix uses the liquidity coefficient in both notations across the level and
+ linear displays.
+ 
+-BGS guesses a value function
++The value coefficients can be understood before solving for them. An extra
++goods unit invested in a capital claim has continuation value $\nu_{k,t}$
++when financed at the deposit margin; a bond has the corresponding coefficient
++$\nu_{b,t}$. One extra unit of internal net worth contributes $\nu_{n,t}$
++before the bank readjusts its constrained portfolio. Liquidity contributes
++$\nu_{L,t}$ through funding and future liquidity. These coefficients vary
++with aggregate conditions; the individual bank takes those conditions as
++given. BGS therefore guesses the linear value function
+ \begin{equation}
+ V_t=\nu_{k,t}Q_tK_{b,t}
+ +\nu_{b,t}Q^b_tB_{b,t}
+ +\nu_{n,t}N_t+\nu_{L,t}L^q_t.
+ \label{eq:bgs-value-guess}
+ \end{equation}
+-With a binding incentive constraint, attach multiplier $\mu_t$ to
++The source assumes the incentive constraint binds in the neighborhood of
++the steady state. The following equalities concern that region and interior
++holdings. At a slack constraint the multiplier is zero, and at a portfolio
++corner the relevant choice condition is an inequality. Within the stated
++region, attach a nonnegative multiplier $\mu_t$ to
+ \[
+ V_t-\lambda_{k,t}Q_tK_{b,t}-\lambda_bQ^b_tB_{b,t}
+ +\lambda_L L^q_t\geq0.
+ \]
+-The bank's Lagrangian for the portfolio choice is therefore
++The multiplier values an additional unit of slack in this incentive
++condition. Because $V_t$ appears both in the objective and in the condition,
++its derivative will carry $1+\mu_t$, not just one. The bank's Lagrangian
++for portfolio choice is therefore
+ \begin{align}
+ \mathcal L_t
+ ={}&V_t+\mu_t\left(
+@@ -780,6 +1229,19 @@
+ Bank demand for capital claims rises with bank net worth and, depending on
+ the liquidity coefficient, with liquidity injections. It falls when capital
+ claims become more divertible relative to their franchise value.
++These are conditional statements about this relation with its other
++coefficients and holdings fixed; the equilibrium also changes those quantities.
++
++A small balance sheet makes the scale clear. Take illustrative values
++$\lambda_k=0.4$, $\nu_k=0.1$, $\nu_n=1$, no bonds or liquidity,
++and net worth 30. The binding relation gives a capital-claim value
++$30/(0.4-0.1)=100$. Deposits supply the remaining 70. The value guess then
++gives $V=0.1(100)+30=40$, exactly the diversion payoff $0.4(100)=40$.
++The capital FOC is consistent with $\mu=\nu_k/(\lambda_k-\nu_k)=1/3$.
++Thus the familiar hundred-unit bank portfolio requires thirty units of
++internal net worth under these particular illustrative value coefficients.
++The example checks the local constraint and FOC; it does not calibrate the
++full equilibrium or predict a response to a purchase.
+ 
+ The next source step is to remove the bond position from the value function.
+ The FOCs imply
+@@ -798,7 +1260,20 @@
+ +\nu_{b,t}
+ =\mu_t(\nu_{b,t}-\lambda_b)+\nu_{b,t}=0.
+ \]
+-Thus the reduced banker value is
++The other two coefficients survive. Net worth has coefficient
++\[
++\frac{\nu_{k,t}\nu_{n,t}}{\lambda_{k,t}-\nu_{k,t}}+\nu_{n,t}
++ =(1+\mu_t)\nu_{n,t},
++\]
++and liquidity has coefficient
++\[
++\frac{\nu_{k,t}(\nu_{L,t}+\lambda_L)}{\lambda_{k,t}-\nu_{k,t}}
++ +\nu_{L,t}
++ =(1+\mu_t)\nu_{L,t}+\mu_t\lambda_L.
++\]
++The bond term disappears after portfolio optimization, not because bonds
++are valueless. Their returns still help determine the common multiplier and
++the value coefficients. Thus the reduced banker value is
+ \begin{equation}
+ V_t=(1+\mu_t)\nu_{n,t}N_t
+ +\left[(1+\mu_t)\nu_{L,t}+\mu_t\lambda_L\right]L^q_t .
+@@ -809,7 +1284,20 @@
+ shadow value of liquidity, rather than by carrying both asset quantities in
+ the reduced value expression.
+ 
+-The value coefficients satisfy
++Now substitute the reduced value at $t+1$ into the banker recursion. Before
++introducing a new discount factor, collect what multiplies retained wealth:
++\[
++\begin{aligned}
++(1-\theta)N_{t+1}+\theta V_{t+1}
++={}&\big[(1-\theta)+\theta(1+\mu_{t+1})\nu_{n,t+1}\big]N_{t+1}\\
++ &+\theta\big[(1+\mu_{t+1})\nu_{L,t+1}
++                  +\mu_{t+1}\lambda_L\big]L^q_{t+1}.
++\end{aligned}
++\]
++If the banker exits, one unit of retained wealth becomes one unit paid to the
++household. If the banker survives, that unit finances the optimized banking
++operation, where its value is $(1+\mu_{t+1})\nu_{n,t+1}$. Multiplying
++this probability-weighted value by the household marginal-utility ratio defines
+ \begin{equation}
+ \Omega_{t+1}\equiv
+ \frac{\Lambda_{t+1}}{\Lambda_t}
+@@ -818,8 +1306,28 @@
+ \end{equation}
+ To verify the value-function guess, substitute
+ \eqref{eq:bgs-reduced-bank-value} into the Bellman equation
+-\eqref{eq:bgs-banker-value}. Next-period net worth for a continuing banker can
+-be written with the current balance sheet as
++\eqref{eq:bgs-banker-value}. The factor $\beta$ remains outside
++$\Omega_{t+1}$ in the valuation equations. If the continuing-bank value of
++wealth were one, the bracket in $\Omega_{t+1}$ would equal one and the
++household discount factor would be recovered.
++
++Next eliminate deposits from the retained-wealth calculation. The current
++balance sheet gives
++\[
++D_t=Q_tK_{b,t}+Q^b_tB_{b,t}-N_t-L^q_t.
++\]
++For the individual continuing bank, before the sector's survival and entry
++aggregation, substitution gives
++\[
++\begin{aligned}
++N_{t+1}={}&R^k_{t+1}Q_tK_{b,t}+R^b_{t+1}Q^b_tB_{b,t}\\
++ &-R^d_t\big(Q_tK_{b,t}+Q^b_tB_{b,t}-N_t-L^q_t\big)
++ -R^L_tL^q_t.
++\end{aligned}
++\]
++Thus each risky holding earns its return relative to the deposit funding it
++requires. Internal net worth saves deposit repayment, while liquidity saves
++deposit repayment but incurs its own repayment. Collecting gives
+ \begin{align}
+ N_{t+1}={}&
+ (R^k_{t+1}-R^d_t)Q_tK_{b,t}
+@@ -832,9 +1340,26 @@
+ \end{align}
+ The four terms are, respectively, the capital excess return, the bond excess
+ return, the saving from liquidity funding relative to deposits, and the safe
+-return on internal net worth. Matching the coefficients on
+-$Q_tK_{b,t}$, $Q^b_tB_{b,t}$, $N_t$, and $L^q_t$ in the guessed value function
+-gives
++return on internal net worth. For example, the capital-claim contribution
++to the Bellman equation is
++\[
++\beta E_t\big[\Omega_{t+1}(R^k_{t+1}-R^d_t)Q_tK_{b,t}\big]
++=\big[\beta E_t\Omega_{t+1}(R^k_{t+1}-R^d_t)\big]Q_tK_{b,t}.
++\]
++Today's chosen holding and its purchase price are known at $t$, so they can
++be factored out. The future return and future valuation weight remain inside
++the expectation. Comparing this coefficient with $\nu_{k,t}$ in the value
++guess gives the first relation below; bonds and internal net worth follow
++by the same matching operation.
++
++Liquidity also enters the separate future-liquidity term of the substituted
++Bellman equation. Its coefficient needs the response of the future bank state
++to today's liquidity, expressed in the same goods units. The local
++reconstruction below uses $\partial L^q_{t+1}/\partial L^q_t=\rho_{cbl}$
++for an additive stationary state. The source's description of a log process
++cannot be used at a zero steady stock; the following subsection explains the
++conversion and its limits. With that qualification, matching the coefficients
++on $Q_tK_{b,t}$, $Q^b_tB_{b,t}$, $N_t$, and $L^q_t$ gives
+ \begin{align}
+ \nu_{k,t}&=\beta E_t\Omega_{t+1}(R^k_{t+1}-R^d_t),\\
+ \nu_{b,t}&=\beta E_t\Omega_{t+1}(R^b_{t+1}-R^d_t),\\
+@@ -856,6 +1381,7 @@
+ values. The extra liquidity shadow value is exactly where the central-bank
+ liquidity channel enters the bank problem.
+ 
++\pagebreak[4]
+ \subsection{The Liquidity Shadow Value Written Out}
+ % BGS-VISUAL-P172 (D182)
+ \BGSVisualPlacement{P172}
+@@ -1015,6 +1541,7 @@
+ that does not reduce to these three cases is not merely using different
+ notation; it is changing the economic role of liquidity.
+ 
++\pagebreak[4]
+ \subsection{The Level Bank Block As A Bank Leverage Relation}
+ % BGS-VISUAL-P173 (D183)
+ \BGSVisualPlacement{P173}
+@@ -1190,14 +1717,16 @@
+ bond-pricing object or a fiscal coefficient. All three questions touch the
+ same bank balance-sheet capacity relation.
+ 
++\pagebreak[4]
+ \section{BGS Policy, Lower Bound, QE, And Measurement}
+ % BGS-VISUAL-P174 (D184)
+ \BGSVisualPlacement{P174}
+ 
+ The bank constraint is now attached to level quantities. Policy must next
+ specify which rate is traded, how purchases change holder identities, and how
+-those structural quantities reach the data. This section makes those three
+-interfaces explicit before the linear rows compress them.
++those quantities are recorded in the data. A rate rule governs a price of
++borrowing; a purchase changes a portfolio; a measurement equation states the
++units in which either is observed.
+ 
+ The private economy is now defined. Policy enters through three instruments
+ that should not be blended. The conventional rule chooses a notional short
+@@ -1206,7 +1735,39 @@
+ directly to banks and relaxes their capacity surface. Measurement equations
+ then translate each structural quantity into the scale recorded in data.
+ 
+-BGS writes the notional policy rule as
++Start with the rates. $R^s_t$ is the gross nominal rate that the policy rule
++would choose without a lower bound; $R^n_t$ is the actual gross nominal rate,
++and the unsubscripted $R^n$ is their common steady reference. Thus a gross
++rate of $1.01$ means one unit borrowed is repaid as $1.01$ units over the
++model period. Inflation is the gross price change $\Pi_t=P_t/P_{t-1}$,
++with reference $\Pi$. Potential output $Y^*_t$ is the flexible-price
++benchmark used to form the output gap $Y_t/Y^*_t$. The policy rule responds
++to this gap and its growth, not to output alone.
++
++The coefficient $\rho$ smooths the notional rate across dates. The feedback
++coefficients $\phi_\pi$, $\phi_y$ and $\phi_{\Delta y}$ describe responses
++to inflation, the output gap and gap growth. The expected capital return
++$E_tR^k_{t+1}$ relative to the contracted deposit return $R^d_t$ supplies the
++credit-spread term. With positive $\phi_s$, a larger spread lowers the
++notional rate, holding the other inputs fixed. The negative exponent below
++therefore represents an easing response to more expensive risky funding.
++
++One source convention needs care before taking logarithms. C.39 writes
++$\Delta(Y_t/Y^*_t)$ for growth of the output gap. In a multiplicative rule
++this must be a gross growth factor with steady value one. Writing
++$H_t=Y_t/Y^*_t$, the local interpretation used here is $H_t/H_{t-1}$;
++its logarithm is $\log H_t-\log H_{t-1}$. A literal arithmetic difference
++$H_t-H_{t-1}$ would have zero steady value and could not be logged in this
++rule. The source's notation is retained in the display, with this growth
++interpretation made explicit.
++
++Finally, $v_{r,t}$ in the level rule is a positive multiplicative policy
++factor with steady value one. The linear equations reuse that symbol for
++its log disturbance. To keep the two roles distinct while deriving them,
++call the level factor $V_{r,t}$ temporarily and write
++$V_{r,t}=\exp(\upsilon_{r,t})$. Taking logs adds $\upsilon_{r,t}$;
++it does not add the level factor $V_{r,t}$ itself. BGS writes the notional
++policy rule as
+ \begin{align}
+ \frac{R^s_t}{R^n}
+ =\left(\frac{R^s_{t-1}}{R^n}\right)^{\rho}
+@@ -1224,7 +1785,17 @@
+ R^n_t=\max\{\bar R,R^s_t\}.
+ \label{eq:bgs-zlb-level}
+ \end{equation}
+-In deviation coordinates the consistent form is
++Both rates must use the same reference before the lower bound can be
++translated. Define
++\[
++ r^n_t=\log(R^n_t/R^n),\qquad
++ r^s_t=\log(R^s_t/R^n),\qquad
++ \underline r=\log(\bar R/R^n).
++\]
++The logarithm is increasing on positive gross rates. Consequently
++$\log(\max\{\bar R,R^s_t\}/R^n)
++=\max\{\log(\bar R/R^n),\log(R^s_t/R^n)\}$ exactly.
++In these log-deviation coordinates the consistent form is
+ \begin{equation}
+ r^n_t=\max\{\underline r,r^s_t\}.
+ \label{eq:bgs-zlb-linear}
+@@ -1234,6 +1805,13 @@
+ of the lower bound and the notional rate. When the lower bound binds, policy
+ shocks affect the economy through the expected notional-rate path and the
+ expected spell duration rather than through the current actual rate.
++For an illustrative one-period calculation, let $R^n=1.01$, the gross
++floor be $\bar R=1.001$, and the rule prescribe $R^s_t=0.998$.
++The actual rate is $1.001$. Its deviation is
++$\log(1.001/1.01)$, while the notional deviation is
++$\log(0.998/1.01)$, which is smaller. The floor is therefore not zero
++in deviation coordinates merely because it is close to one in gross units.
++These are teaching values, not the BGS calibration.
+ 
+ \paragraph{BGS spell index.}
+ The BGS max row becomes an OccBin/Boehl constraint once the notional rate is
+@@ -1243,8 +1821,11 @@
+ r^s_t=m_xx_t+m_{-1}x_{t-1}+m_EE_tx_{t+1}+v_{r,t},
+ \label{eq:bgs-notional-rate-selector}
+ \end{equation}
+-where $x_t$ collects the BGS state and control variables. The lower-bound
+-constraint in net log-deviation notation is
++where $x_t$ collects the BGS state and control variables and the row
++vectors $m_x$, $m_{-1}$ and $m_E$ collect their policy-rule coefficients.
++This is the same scalar policy decision expressed through the full model's
++current, lagged and expected future quantities. The lower-bound constraint
++in log-deviation notation is
+ \begin{equation}
+ r^s_t\geq\underline r
+ \qquad\hbox{slack},\qquad
+@@ -1257,14 +1838,23 @@
+ \chi_t=m_EE_tx_{t+1}+m_xx_t+m_{-1}x_{t-1}+v_{r,t}-\underline r.
+ \label{eq:bgs-boehl-selector}
+ \end{equation}
+-A candidate immediate spell of length $k$ is valid only if
++Thus $\chi_t=r^s_t-\underline r$ measures how far the rule's rate lies
++above the floor. Its sign tests the candidate path, even when the actual
++rate has already been set equal to the floor. The superscript $(l,k)$ below
++means that the candidate path first reaches the bound after $l$ periods and
++stays there for $k$ periods. A candidate immediate spell of length $k$ is
++valid only if
+ \begin{equation}
+ \chi_{t+j}^{(0,k)}<0\quad 0\leq j<k,
+ \qquad
+ \chi_{t+k}^{(0,k)}\geq0.
+ \label{eq:bgs-immediate-spell-check}
+ \end{equation}
+-With transition time $l$, the check becomes
++For example, an illustrative candidate selector path
++$(-0.003,-0.001,0.002)$ at dates $t,t+1,t+2$ passes the sign test for
++an immediate two-period spell: the first two choices lie below the floor,
++and the third permits exit. These numbers test a supplied path; they do
++not construct an equilibrium path. With transition time $l$, the check becomes
+ \begin{align}
+ \chi_{t+j}^{(l,k)}&\geq0,
+ &&0\leq j<l,\\
+@@ -1281,7 +1871,12 @@
+ Taylor-rule state. That is why a forward-guidance shock can matter at the
+ lower bound even though the current actual policy rate is fixed.
+ 
+-Emergency liquidity follows
++The quantity instruments use a different scale. Recall that $L^q_t$ is
++real bank funding and $L^{q,N}_t=P_tL^q_t$ is the corresponding nominal
++amount. Dividing by real or nominal GDP therefore gives the same share.
++The persistence coefficient $\rho_{cbl}$ carries the previous share into
++the current period, while $\epsilon_{CBL,t}$ is the new innovation in
++those same share units. Emergency liquidity follows
+ \begin{equation}
+ \widetilde L_t=\rho_{cbl}\widetilde L_{t-1}+\epsilon_{CBL,t},
+ \qquad
+@@ -1301,14 +1896,35 @@
+ +\epsilon_{QEB,t}.
+ \label{eq:bgs-qe-processes}
+ \end{align}
++The two purchase processes retain two lagged positions; their innovations
++are the newly arriving disturbances, not additional lagged states. The tildes
++refer to GDP-scaled central-bank positions in the measurement equations.
++Although the source calls these processes logarithmic, a position with zero
++steady value cannot have a log deviation. The linear purchase quantities
++used here are additive deviations. In particular, define
++\[
++ x_{k,t}=\frac{K_{cb,t}-K_{cb}}{K},\qquad
++ x_{b,t}=\frac{B_{cb,t}-B_{cb}}{B},
++\]
++where $K$ and $B$ are positive steady total stocks and $K_{cb}$ and $B_{cb}$
++are their central-bank components. These are changes from the steady
++position, not necessarily purchases during the current period. At zero
++steady central-bank holdings, they simply scale the current positions.
+ The observable scaling is
+ \begin{align}
+ \widetilde K_{cb,t}&=x_{k,t}QK/(4Y),\\
+ \widetilde B_{cb,t}&=x_{b,t}Q^bB/(4Y).
+ \label{eq:bgs-qe-observables}
+ \end{align}
+-The factor $4Y$ is a quarterly-to-annual GDP scaling convention. This is a
+-measurement convention, not a new arbitrage condition.
++The factor $4Y$ converts a quarterly output flow into annual GDP at the
++steady quarterly pace. For example, with a teaching position of 20 capital
++claims, a price $Q=1$ and quarterly output $Y=100$, the position is
++$20/(4\cdot100)=0.05$, or five percent of annual GDP. Its share of one
++quarter's output would instead be $0.20$. The factor four changes the
++reported unit, not the number of claims held or the bank's incentive
++constraint. Because the steady central-bank position is zero, first-order
++price and output movements multiply a zero position; this is why steady
++$Q$, $Q^b$ and $Y$ suffice in these local measurement equations.
+ 
+ \paragraph{Source-order map for C.39--C.43.}
+ BGS places the notional policy rule before liquidity and QE because the
+@@ -1332,10 +1948,24 @@
+ asset-market identities and the quantities held by banks, households, and the
+ central bank.
+ 
+-To see the log-linear policy row, take logs of
+-\eqref{eq:bgs-shadow-rule} around the steady state. With lower-case letters
+-denoting log deviations and the spread response normalized around
+-$R^k/R^d$, the notional rule has the form
++To see the log-linear policy row, return to the gross factors in
++\eqref{eq:bgs-shadow-rule}. The logarithm turns products into sums and
++exponents into coefficients. The output-gap and growth terms become
++\[
++ \log(Y_t/Y^*_t)=y_t-y^*_t,\qquad
++ \log(H_t/H_{t-1})=\Delta(y_t-y^*_t),
++\]
++where the second $\Delta$ now denotes a first difference of log gaps.
++For the spread, expand around deterministic positive returns $R^k$ and
++$R^d$. Writing $R^k_{t+1}=R^k\exp(r^k_{t+1})$ gives
++\[
++ \log\!\left(\frac{E_tR^k_{t+1}/R^d_t}{R^k/R^d}\right)
++ =\log E_t\exp(r^k_{t+1})-r^d_t
++ \simeq E_tr^k_{t+1}-r^d_t.
++\]
++The last step is first-order: it does not assert that a logarithm commutes
++with an expectation exactly. Using the source's $v_{r,t}$ now for the
++additive log disturbance $\upsilon_{r,t}$, the notional rule has the form
+ \begin{align}
+ r^s_t
+ ={}&\rho r^s_{t-1}
+@@ -1373,6 +2003,7 @@
+ exogenous liquidity path, while \eqref{eq:bgs-linear-incentive-foc} explains
+ how that path relaxes the intermediary constraint.
+ 
++\clearpage
+ \subsection{Fiscal Policy, Resource Use, And Asset Clearing: C.44--C.51}
+ % BGS-VISUAL-P175 (D185)
+ \BGSVisualPlacement{P175}
+@@ -1384,7 +2015,9 @@
+ central-bank holdings. These rows are easy to treat as background accounting,
+ but they are not optional.
+ 
+-Government spending is exogenous in levels:
++Here $G$ is steady government purchases and $g_t=\log(G_t/G)$ is their
++proportional disturbance; $\epsilon^g_t$ is its innovation. Government
++spending is exogenous in levels:
+ \begin{equation}
+ G_t=G\exp(g_t),
+ \label{eq:bgs-c44-government-spending-level}
+@@ -1401,7 +2034,10 @@
+ intertemporal account open: debt issued to finance spending must be paired with
+ a fiscal response rather than silently absorbed by the banking or QE block.
+ 
+-Taxes provide that response to inherited debt:
++Taxes enter the following rule as goods amounts. The reference $T$ is
++steady tax revenue, $B$ is steady public debt, and $\kappa_\tau$ measures
++the extra tax revenue per extra unit of inherited debt. Taxes provide that
++response to inherited debt:
+ \begin{equation}
+ T_t=T+\kappa_\tau(B_{t-1}-B).
+ \label{eq:bgs-c46-tax-rule-level}
+@@ -1412,6 +2048,10 @@
+ therefore not be silently reused as the long-bond price coefficient unless the
+ source/code notation has explicitly identified the two objects.
+ 
++Recall the dated asset return: acquire the claim at $t-1$, then receive
++its payoff and remaining value at $t$. Let $\xi$ be the current coupon
++or payoff per claim and $\kappa_b$ the continuation weight on its remaining
++value. Both are distinct from the tax-response coefficient $\kappa_\tau$.
+ The long-bond return is
+ \begin{equation}
+ R^b_t=\frac{\xi+\kappa_bQ^b_t}{Q^b_{t-1}}.
+@@ -1423,6 +2063,13 @@
+ duration structure. BGS uses a long-bond object because central-bank
+ purchases of longer-duration assets can affect bond returns and spreads.
+ 
++For an illustrative check, a previous price of one, coupon $0.02$,
++continuation weight $0.98$ and current price $1.01$ give a payoff
++$0.02+0.98(1.01)=1.0098$, hence a gross return of $1.0098$.
++Setting the continuation weight to zero removes the resale term and leaves
++a one-period payoff. This arithmetic explains the dates and units; it is
++not a calibration or a calculated QE response.
++
+ The government flow budget is
+ \begin{equation}
+ G_t+R^b_tQ^b_{t-1}B_{t-1}=Q^b_tB_t+T_t.
+@@ -1436,8 +2083,30 @@
+ =Q^b_tB_t+T+\kappa_\tau(B_{t-1}-B).
+ \label{eq:bgs-c48-tax-substituted}
+ \end{equation}
+-The coherent first-order fiscal row follows from this budget identity after
+-balanced-growth scaling. Printed C.78 contains a multiplication asterisk before
++The dated return can also be substituted before any approximation:
++\[
++ R^b_tQ^b_{t-1}B_{t-1}
++ =(\xi+\kappa_bQ^b_t)B_{t-1}.
++\]
++The acquisition price cancels from the payoff because it has already
++converted the rate of return into an amount due. Thus the government's
++current payment depends on inherited claims and their coupon and remaining
++value, not on a second multiplication by the old acquisition price.
++
++Now express inherited debt in current-period detrended goods units as
++$B/\gamma$. A first-order change of the budget and tax rule then gives
++\[
++ Q^bB(q^b_t+b_t)
++ =Gg_t+\frac{R^bQ^bB}{\gamma}
++       (r^b_t+q^b_{t-1}+b_{t-1})
++       -\kappa_\tau\frac{B}{\gamma}b_{t-1}.
++\]
++On the left, bond price and issued quantity both change current issuance
++revenue. On the right, spending changes the funding need; the three inherited
++payoff movements come from the product of return, acquisition price and
++quantity; higher taxes reduce the amount that must be financed. This is the
++coherent first-order fiscal row under the chapter's balanced-growth
++convention. Later C.78 writes the same accounting relation in source order. Printed C.78 contains a multiplication asterisk before
+ $Gg_t$; the level budget instead requires the additive term $+Gg_t$, with tax
+ feedback $-\kappa_\tau(B/\gamma)b_{t-1}$. It should not be interpreted
+ as a monetary-policy rule or a QE demand equation.
+@@ -1452,7 +2121,16 @@
+ services in production, but it also consumes goods through $a(U_t)K_{t-1}$.
+ Assume $a(U)=0$ at the steady reference. Then the differential of
+ $a(U_t)K_{t-1}$ contains $a'(U)UKu_t/\gamma$; the inherited-capital
+-movement is multiplied by zero. Linearizing gives the absorption row
++movement is multiplied by zero. In current-period detrended units the
++product rule is explicitly
++\[
++ d[a(U_t)K_{t-1}]
++ =a'(U)\frac{UK}{\gamma}u_t
++  +a(U)\frac{K}{\gamma}k_{t-1}
++ =a'(U)\frac{UK}{\gamma}u_t.
++\]
++Consequently $Yy_t=Cc_t+Ii_t+Gg_t+a'(U)UKu_t/\gamma$.
++Dividing every term by steady output $Y$ gives the absorption row
+ \begin{equation}
+ y_t=\frac{C}{Y}c_t+\frac{I}{Y}i_t+\frac{G}{Y}g_t
+ +\frac{a'(U)UK}{\gamma Y}u_t,
+@@ -1472,7 +2150,17 @@
+ B_t&=B_{b,t}+B_{h,t}+B_{cb,t}.
+ \label{eq:bgs-c50-c51-asset-clearing-source-order}
+ \end{align}
+-This is the level source of the purchase residuals
++Take the first-order change of the capital identity before solving for
++the central-bank position:
++\[
++ Kk_t=K_bk_{b,t}+K_hk_{h,t}+\Delta K_{cb,t},\qquad
++ \Delta K_{cb,t}=K_{cb,t}-K_{cb}.
++\]
++Dividing by $K$ and recalling $x_{k,t}=\Delta K_{cb,t}/K$ yields the
++capital purchase residual. The bond identity follows by the same operation.
++Here $\Delta K_{cb,t}$ denotes a deviation from steady holdings, not a
++time difference; the explicit definition keeps it separate from gap growth
++in the policy rule. This is the level source of the purchase residuals
+ \begin{align}
+ x_{k,t}&=k_t-\frac{K_b}{K}k_{b,t}-\frac{K_h}{K}k_{h,t},\\
+ x_{b,t}&=b_t-\frac{B_b}{B}b_{b,t}-\frac{B_h}{B}b_{h,t}.
+@@ -1509,6 +2197,7 @@
+ All later linear rows involving fiscal feedback, long-bond returns, QE
+ purchases, and entrant banker net worth depend on this accounting structure.
+ 
++\clearpage
+ \section{BGS Household And Direct Holdings}
+ 
+ \readerbox{\textbf{Inherited notation before the linear rows.} The preceding
+@@ -1586,6 +2275,7 @@
+ and central-bank purchases are less potent. When $\kappa$ is high, households
+ do not arbitrage away the bank balance-sheet channel as strongly.
+ 
++\clearpage
+ \section{BGS Linearized Nonfinancial Block: What It Inherits From SW}
+ % BGS-VISUAL-P176 (D186)
+ \BGSVisualPlacement{P176}
+@@ -1888,13 +2578,29 @@
+ Use $S(\gamma)=S'(\gamma)=0$. The macro discount composite is
+ $b_i=\beta\gamma^{1-\sigma_c}$, distinct from the bank factor
+ $d_b=\beta\gamma^{-\sigma_c}$.
+-The source-compressed FOC expands as
++Increasing current investment raises its adjustment cost relative to last
++period's investment, but also changes the base against which next period's
++adjustment is measured. These are the two derivatives calculated in the
++level investment problem. Their local coefficients are $\gamma^2S''$ today
++and $b_i\gamma^2S''$ for the expected future term. Thus the
++source-compressed FOC expands as
+ \begin{equation}
+ 0=q_t+\widehat v^{\,lev}_{i,t}
+ -\gamma^2S''(i_t-i_{t-1})+b_i\gamma^2S''E_t(i_{t+1}-i_t).
+ \label{eq:bgs-c58-foc-ladder}
+ \end{equation}
+-Substituting $\widehat v^{\,lev}_{i,t}=(1+b_i)\gamma^2S''v_{i,t}$ gives
++Current $i_t$ is already known at $t$, so $E_ti_t=i_t$. It therefore
++appears with both negative adjustment coefficients. Moving these terms to
++the left gives the missing collection step:
++\[
++(1+b_i)\gamma^2S''i_t
++ =\gamma^2S''i_{t-1}+b_i\gamma^2S''E_ti_{t+1}
++  +q_t+\widehat v^{\,lev}_{i,t}.
++\]
++Assume positive adjustment curvature $S''>0$. Divide by
++$(1+b_i)\gamma^2S''$ and express the primitive efficiency disturbance in
++the source/code units,
++$\widehat v^{\,lev}_{i,t}=(1+b_i)\gamma^2S''v_{i,t}$. This gives
+ \begin{equation}
+ i_t=\frac{i_{t-1}+b_iE_ti_{t+1}}{1+b_i}
+ +\frac{q_t}{(1+b_i)\gamma^2S''}+v_{i,t}.
+@@ -1914,7 +2620,18 @@
+ +v^{lev}_{i,t}[1-S(I_t/I_{t-1})]I_t.
+ \label{eq:bgs-c59-level-repeat}
+ \end{equation}
+-Its first-order derivative is
++Recall that $K$ and $I$ without dates are steady detrended quantities.
++Dividing the level equation by $\gamma^t$ gives the steady relation
++\[
++K=\frac{1-\delta}{\gamma}K+I,
++\qquad \frac{I}{K}=1-\frac{1-\delta}{\gamma}.
++\]
++The first share is inherited capital that survives depreciation, expressed
++in today's trend units; the second is the investment needed to replace
++depreciation and keep up with growth. At first order, $S$ makes no
++contribution because $S(\gamma)=S'(\gamma)=0$. The new-capital term is
++therefore $I(i_t+\widehat v^{\,lev}_{i,t})$. Divide the differential by
++$K$ and use the same shock conversion as in C.58. Its first-order derivative is
+ \begin{equation}
+ k^p_t=\frac{1-\delta}{\gamma}k^p_{t-1}
+ +\left(1-\frac{1-\delta}{\gamma}\right)(i_t+\chi_iv_{i,t}),
+@@ -1938,6 +2655,13 @@
+ -\gamma^t\Phi .
+ \label{eq:bgs-c60-c65-level-production-ladder}
+ \end{equation}
++Here gross production is $F_t=Y_{m,t}+\gamma^t\Phi$, before subtracting
++the fixed cost, and $J_t=\alpha F_t/K^s_t$ is the physical marginal
++product per unit of capital services. Recall the lower-case deviations:
++$f_t$ is gross production, $j_t$ its physical marginal product, $w_t$ the
++real wage and $mc_t$ real marginal cost, all measured relative to their
++appropriate steady trends. Fixed cost reduces net output, but does not
++enter the derivative of gross production with respect to an input.
+ Cost minimization gives the real marginal-cost and factor-price relations
+ \begin{align}
+ W_t&=MC_t(1-\alpha)\frac{F_t}{L_t},\\
+@@ -1945,7 +2669,10 @@
+ &=\alpha\frac{F_t}{U_t}.
+ \label{eq:bgs-c60-c65-factor-focs}
+ \end{align}
+-The labor-demand row implies
++Taking logs of the labor-demand relation gives $w_t=mc_t+f_t-l_t$.
++Gross production gives $f_t=z_t+\alpha k^s_t+(1-\alpha)l_t$.
++Substituting the second relation into the first and solving for marginal
++cost gives
+ \begin{equation}
+ mc_t=w_t-z_t+\alpha(l_t-k^s_t),
+ \label{eq:bgs-c60-derived-ladder}
+@@ -2006,7 +2733,16 @@
+ gross/net-output and marginal-product mapping; historical computations do
+ not evaluate this corrected payoff.
+ 
+-The utilization and production rows are
++For utilization, divide its level FOC by inherited capital to recover
++$J_t=\Psi'(U_t)$. Its first-order log derivative is
++$j_t=[U\Psi''(U)/\Psi'(U)]u_t$. The bracket is the elasticity of
++marginal utilization cost. With the source parameterization it equals
++$\psi/(1-\psi)$, where $0<\psi<1$. Inverting this relation gives
++the utilization row below. A larger $\psi$ means more rapidly increasing
++marginal cost and a smaller utilization response to a given $j_t$.
++The capital-service identity adds current utilization to inherited physical
++capital; subtracting a fixed cost from production instead gives
++$Y_my_{m,t}=Ff_t$. Together these yield
+ \begin{align}
+ k^s_t&=u_t+k^p_{t-1},\\
+ u_t&=\frac{1-\psi}{\psi}j_t,\\
+@@ -2075,7 +2811,12 @@
+ Using \eqref{eq:bgs-c60-derived-ladder} gives the printed BGS parenthesis.
+ For wages, use the wage markup \(\mu^w_t=w_t-w^h_t\). The SW wage Phillips
+ curve has a negative coefficient on \(\mu^w_t\), which is a positive
+-coefficient on \(w^h_t-w_t\):
++coefficient on \(w^h_t-w_t\). We retain the reconstructed discount
++$b_i=\beta\gamma^{1-\sigma_c}$: the historical YAML obtains it as
++\texttt{betabar*gamma}, whereas the printed C.68 adds $\gamma$ to an
++already growth-adjusted barred beta. This is the same convention difference
++identified in the level wage derivation. With the separately specified wage
++disturbance suppressed, the reconstructed row is
+ \begin{align}
+ w_t={}&
+ \frac{1}{1+b_i}(w_{t-1}+\iota_w\pi_{t-1})
+@@ -2373,8 +3114,16 @@
+ \nu_{n,t}=\beta E_t\Omega_{t+1}R^d_t.
+ \label{eq:bgs-c74-level-repeat}
+ \end{equation}
+-Since the steady-state equation is $\nu_n=\beta\Omega R^d$, the normalized
+-first-order row is
++The funding return $R^d_t$ is known at $t$; the next discount factor is not.
++Write each positive quantity as its steady value times one plus its local
++proportional movement. The steady-state equation is
++$\nu_n=\beta\Omega R^d$, so expansion and subtraction give
++\[
++\nu_n\widehat\nu_{n,t}
++ =\beta\Omega R^d\bigl(E_t\widehat\Omega_{t+1}+r^d_t\bigr).
++\]
++The cross-product of the two deviations is second order. Dividing by the
++nonzero steady $\nu_n=\beta\Omega R^d$ gives the normalized first-order row
+ \begin{equation}
+ \widehat\nu_{n,t}
+ =E_t\widehat\Omega_{t+1}+r^d_t.
+@@ -2399,7 +3148,17 @@
+ \qquad
+ H_t=(1-\theta)+\theta(1+\mu_t)\nu_{n,t}.
+ \]
+-Then
++The household multiplier ratio $M_t$ values goods across dates. The factor
++$H_t$ values the bank's exit payment and continuation, including the
++incentive multiplier $\mu_t$. Both can change; neither can be held fixed
++when differentiating their product. At the steady reference,
++\[
++\mathrm d\Omega=H\,\mathrm dM+M\,\mathrm dH,\qquad
++\mathrm dH=\theta\bigl[(1+\mu)\,\mathrm d\nu_n+\nu_n\,\mathrm d\mu\bigr].
++\]
++Now use $H M=\Omega$, $\mathrm dM=M\widehat M_t$,
++$\mathrm d\nu_n=\nu_n\widehat\nu_{n,t}$ and
++$\mathrm d\mu=\mu\widehat\mu_t$. The resulting proportional form is
+ \begin{equation}
+ \Omega\widehat\Omega_t
+ =\Omega\widehat M_t
+@@ -2413,7 +3172,16 @@
+ \beta R^d_{t-1}E_{t-1}(\Lambda_t/\Lambda_{t-1})=1.
+ \label{eq:bgs-c75-deposit-normalization-expanded}
+ \end{equation}
+-Its first-order implication is
++At the reference, $\beta R^dM=1$. Because the return was contracted at
++$t-1$, it can be taken outside $E_{t-1}$. Expanding the conditional
++equation, subtracting one and dropping the product of deviations gives
++\[
++0=r^d_{t-1}+E_{t-1}\widehat M_t.
++\]
++This restricts the conditional mean of the multiplier ratio, not each
++realization. Define its forecast innovation by
++$\eta^M_t=\widehat M_t-E_{t-1}\widehat M_t$.
++Its conditional mean is zero by construction, and the realized ratio is
+ \begin{equation}
+ \widehat M_t=-r^d_{t-1}+\eta^M_t,
+ \qquad E_{t-1}\eta^M_t=0.
+@@ -2487,8 +3255,9 @@
+ borrowing from the central bank rather than deposits. The final term is the
+ safe return on inherited net worth. After balanced-growth scaling, C.76 is
+ obtained by the following termwise expansion.
+-The capital-asset level term becomes an excess-return quantity
+-term plus a return-surprise term:
++First hold the funding return fixed while differentiating the capital and
++bond terms. We will then collect its movements across the entire balance
++sheet. The capital-asset contribution under that temporary restriction is
+ \[
+ R^kQK_b(\widehat Q_{t-1}+\widehat K_{b,t-1}+\widehat R^k_t)
+ -R^dQK_b(\widehat Q_{t-1}+\widehat K_{b,t-1})
+@@ -2501,6 +3270,20 @@
+ \[
+ (R^b-R)Q^bB_b(q^b_{t-1}+b_{b,t-1})+Q^bB_bR^br^b_t.
+ \]
++The missing funding-rate contribution from capital is
++$-R^dQK_b r^d_{t-1}$; bonds contribute
++$-R^dQ^bB_b r^d_{t-1}$. The liquidity-saving and inherited-net-worth terms
++contribute $+R^dL^q r^d_{t-1}$ and $+R^dN r^d_{t-1}$ respectively.
++Thus the steady balance sheet collects all four into
++\[
++R^d[-QK_b-Q^bB_b+L^q+N]r^d_{t-1}
++ =-R^dD\,r^d_{t-1}.
++\]
++A higher funding rate raises the cost of the deposits actually outstanding.
++It does not charge that rate again on the part financed by bank net worth.
++At the zero-liquidity reference $L^q=0$, a change in its own funding rate
++multiplies a zero stock. The first-order liquidity contribution is therefore
++$(R-R^L)L^q_{t-1}$, with $L^q_{t-1}$ an additive quantity movement.
+ The remaining terms are
+ \begin{align*}
+ \hbox{deposit-rate movement:}\quad &-R^dD\,r^d_{t-1},\\
+@@ -2542,14 +3325,22 @@
+ interpretation changes aggregate net worth through exactly that entrant term.
+ 
+ \paragraph{C.77: new-bank starting asset base.}
+-The source level row states
++Entry adds a different component from the retained wealth of survivors.
++The transfer coefficient $\omega$ applies to the banking sector's assets at
++the end of $t-1$, before the new bankers enter at $t$. Thus a purchase that
++changes bank holdings at the end of $t$ first enters this transfer law at
++$t+1$. This is a timing implication of the stated entry rule, separate from
++the current valuation effects on surviving banks. The source level row states
+ \begin{equation}
+ N_{n,t}
+ =\omega\left(Q_{t-1}K_{b,t-1}
+ +Q^b_{t-1}B_{b,t-1}\right).
+ \label{eq:bgs-c77-level-repeat}
+ \end{equation}
+-The linear source-favored row is therefore
++Detrending a lagged quantity again supplies $1/\gamma$, as it did for
++survivors. Differentiating each price-times-quantity product supplies its
++steady value times the sum of price and quantity deviations. The linear
++source-favored row is therefore
+ \begin{equation}
+ N_n n_{n,t}
+ =\frac{\omega}{\gamma}
+@@ -2787,7 +3578,11 @@
+ the shocks that move these structural and measurement objects.
+ 
+ \paragraph{C.78: fiscal budget with tax feedback.}
+-The level government budget is
++Return to the government's dated cash flows. $G_t$ is current spending and
++$T_t$ is current tax revenue, both in goods units. $B_{t-1}$ is the inherited
++quantity of long bonds, acquired at price $Q^b_{t-1}$; multiplying its
++acquisition value by the gross holding return $R^b_t$ gives the obligation
++due today. New issuance raises $Q^b_tB_t$. The level government budget is
+ \begin{equation}
+ G_t+R^b_tQ^b_{t-1}B_{t-1}=Q^b_tB_t+T_t,
+ \label{eq:bgs-c78-level-budget-ladder}
+@@ -2798,7 +3593,11 @@
+ \label{eq:bgs-c78-tax-rule-ladder}
+ \end{equation}
+ Substitute the tax rule into the budget constraint and expand around the
+-balanced-growth steady state. The inherited bond payoff contributes
++balanced-growth steady state. Recall that lower-case letters are proportional
++deviations, while undated capitals are steady detrended quantities. Inherited
++debt has steady quantity $B/\gamma$ when measured in today's trend units,
++which is why both its payoff and its tax-feedback term carry $1/\gamma$.
++The inherited bond payoff contributes
+ \[
+ \frac{R^bQ^bB}{\gamma}(r^b_t+q^b_{t-1}+b_{t-1}),
+ \]
+@@ -2819,7 +3618,11 @@
+ spending mutually consistent.
+ 
+ \paragraph{C.79: long-bond return.}
+-The level long-bond return row is
++The return in the budget must value that same inherited claim. A unit bought
++at $t-1$ delivers coupon $\xi$ and retains $\kappa_b$ units of the continuing
++claim, valued at today's price $Q^b_t$. Coupon and price use the same goods
++units, so payoff divided by acquisition price is a dimensionless gross
++return. The level long-bond return row is
+ \begin{equation}
+ R^b_t=\frac{\xi+\kappa_bQ^b_t}{Q^b_{t-1}}.
+ \label{eq:bgs-c79-level-ladder}
+@@ -2984,7 +3787,20 @@
+ persistent innovation in the policy rule, even if the two persistence
+ coefficients happen to be numerically equal.
+ 
+-For a one-state AR(1) shock, the stationary variance is
++Persistence also changes the scale of the state relative to the size of each
++new surprise. Suppose the innovations have mean zero, variance $\sigma_j^2$
++and are independent over time, as in the source shock specification. A current
++innovation is then uncorrelated with the state built from past innovations.
++Taking the variance of the process gives
++\[
++ \operatorname{Var}(v_{j,t})
++ =\rho_j^2\operatorname{Var}(v_{j,t-1})+\sigma_j^2.
++\]
++The cross term vanishes because of that independence. For $|\rho_j|<1$,
++the effect of an initial state with finite variance decays. At a stationary
++variance $V_j$, the recursion becomes
++$V_j=\rho_j^2V_j+\sigma_j^2$; collecting $V_j$ gives
++$(1-\rho_j^2)V_j=\sigma_j^2$. Thus the stationary variance is
+ \begin{equation}
+ \operatorname{Var}(v_j)=\frac{\sigma_j^2}{1-\rho_j^2},
+ \qquad |\rho_j|<1.
+@@ -3047,8 +3863,16 @@
+ 
+ The term \(\rho_{gz}z_t\) means that the spending state loads on the
+ contemporaneous technology state. It does not say that technology enters the
+-resource constraint twice. In a state-space representation with
+-\(s_t=(z_t,g_t)'\), the transition can be written as
++resource constraint twice. To express both states using information inherited
++from $t-1$ and new innovations at $t$, substitute C.87 into C.88:
++\[
++ g_t=\rho_g g_{t-1}+\rho_{gz}\rho_z z_{t-1}
++       +\rho_{gz}\epsilon^z_t+\epsilon^g_t.
++\]
++The second term carries technology's past into spending, while the third
++carries its new surprise. Put the coefficients on the two inherited states
++in one matrix and those on the two new innovations in another. With
++\(s_t=(z_t,g_t)'\), the resulting transition is
+ \begin{equation}
+ \begin{bmatrix}z_t\\g_t\end{bmatrix}
+ =
+@@ -3104,8 +3928,34 @@
+ +\left(1-\frac{1-\delta}{\gamma}\right)(1+b_i)\gamma^2S''v_{i,t}.
+ \]
+ The shock units are fixed jointly by the investment FOC, accumulation equation
+-and stochastic process. A rescaling must transform all receiving coefficients
+-and the innovation standard deviation together. Dropping $(1+b_i)$ only
++and stochastic process. Recall the conversion already derived at C.58--C.59:
++the primitive efficiency log deviation is
++$\widehat v^{\,lev}_{i,t}=\chi_i v_{i,t}$, with
++$\chi_i=(1+b_i)\gamma^2S''>0$. At any fixed admissible parameter vector,
++$\chi_i$ is a constant change of units. The same two receiving equations
++can therefore be written as
++\[
++\begin{aligned}
++ i_t&=\frac{i_{t-1}+b_iE_ti_{t+1}}{1+b_i}
++      +\frac{q_t+\widehat v^{\,lev}_{i,t}}{\chi_i},\\
++ k^p_t&=\frac{1-\delta}{\gamma}k^p_{t-1}
++      +\left(1-\frac{1-\delta}{\gamma}\right)
++       (i_t+\widehat v^{\,lev}_{i,t}).
++\end{aligned}
++\]
++The efficiency shock now has unit loading inside the new-capital term and
++loading $1/\chi_i$ in the investment FOC. Multiplying the process itself by
++$\chi_i$ gives
++\[
++ \widehat v^{\,lev}_{i,t}=\rho_i\widehat v^{\,lev}_{i,t-1}+\eta^i_t,
++ \qquad \eta^i_t=\chi_i\epsilon^i_t,
++ \qquad \operatorname{Var}(\eta^i_t)=\chi_i^2\sigma_i^2.
++\]
++Its innovation standard deviation is consequently $\chi_i\sigma_i$.
++For a teaching example, doubling a shock's numerical units doubles its
++standard deviation and halves its receiving coefficient; the contribution
++to the equation is unchanged. Retaining the original standard deviation
++would instead change the distribution of that contribution. Dropping $(1+b_i)$ only
+ from accumulation while keeping the displayed process and its innovation
+ unchanged changes the model. It is a controlled comparator, not a second
+ normalization of the same economy.
+@@ -3292,7 +4142,21 @@
+ \label{eq:bgs-qek-characteristic}
+ \end{equation}
+ Stationarity requires the roots of this polynomial to lie outside the unit
+-circle. Again, this is not a separate economic equation. It is a state-space
++circle. This is the same stability condition as requiring the companion
++matrix's eigenvalues to lie inside it. To see the connection, call a
++companion eigenvalue $a$. Its characteristic equation is
++$a^2-\rho_{k,1}a-\rho_{k,2}=0$. For $a\ne0$, divide by $a^2$:
++\[
++ 1-\rho_{k,1}a^{-1}-\rho_{k,2}a^{-2}=0.
++\]
++Thus the corresponding lag-polynomial root is $z=1/a$: decay in the
++transition matrix, $|a|<1$, means $|z|>1$. Here $z$ is a polynomial
++argument, not the technology state $z_t$. If a companion eigenvalue is zero,
++there is no finite reciprocal root; it is already stable. In particular,
++$\rho_{k,2}=0$ reduces the purchase law to one lag and adds a zero eigenvalue
++to this two-coordinate representation.
++
++Again, this is not a separate economic equation. It is a state-space
+ discipline check. If the purchase process is nearly nonstationary, purchases
+ can behave like a long-lived balance-sheet trend over the sample. The
+ interpretation of QE effects then depends heavily on the measurement and
+@@ -3400,6 +4264,30 @@
+ correlated structural innovations. Changing this assumption would produce a
+ different likelihood object. It may be a defensible robustness experiment,
+ but it is not the printed BGS shock block.
++
++Independent innovations can nevertheless move two states at once. Return to
++technology and spending in \eqref{eq:bgs-z-g-companion}. Their new surprises
++are $\epsilon^z_t$ and $\rho_{gz}\epsilon^z_t+\epsilon^g_t$.
++With $E(\epsilon^z_t\epsilon^g_t)=0$, their covariance is
++$\rho_{gz}\sigma_z^2$, and the variance of the spending surprise is
++$\rho_{gz}^2\sigma_z^2+\sigma_g^2$. Together,
++\[
++ \operatorname{Var}\!\begin{pmatrix}
++ \epsilon^z_t\\ \rho_{gz}\epsilon^z_t+\epsilon^g_t
++ \end{pmatrix}
++ =\begin{pmatrix}
++ \sigma_z^2&\rho_{gz}\sigma_z^2\\
++ \rho_{gz}\sigma_z^2&\rho_{gz}^2\sigma_z^2+\sigma_g^2
++ \end{pmatrix}.
++\]
++The off-diagonal entry comes from the common technology innovation, without
++correlating the two primitive shocks. This matrix describes the new
++date-$t$ surprises, not the full variance of $(z_t,g_t)'$: the states also
++retain past surprises. Their stationary covariance, when it exists, therefore
++depends on the persistence matrix as well. The historical YAML has the same
++contemporaneous innovation loading but lacks the source's lagged-technology
++coefficient in spending. Equal innovation covariance does not make their
++state processes equal.
+ 
+ \paragraph{A generic state vector implied by the shock rows.}
+ A compact exogenous-state vector that respects C.86--C.96 is
+@@ -3611,8 +4499,19 @@
+ These are historical code coordinates: $y_t,c_t,i_t,w_t$ in this display
+ are percentage log deviations, so their differences already have the data's
+ percentage units. Unit-sized log deviations require an additional factor 100.
+-They are measurement transformations rather than structural laws of motion. The corresponding
+-observable equations are
++To recover the growth rate from these coordinates, write the level of output
++as $Y_t=Y\gamma^t\exp(y_t/100)$, where $Y$ is steady detrended output.
++Taking the log difference cancels $Y$ and leaves
++\[
++ 100(\log Y_t-\log Y_{t-1})
++ =100\log\gamma+y_t-y_{t-1}.
++\]
++The same calculation applies to consumption, investment and real wages under
++their common growth normalization. A constant deviation from trend changes
++the level but contributes zero to growth; an increase in the deviation adds
++to that period's recorded growth. These are measurement transformations
++rather than additional structural laws of motion. The historical observable
++equations are
+ \begin{align}
+ GDP_t&=\overline g+\Delta y_t,&
+ Cons_t&=\overline g+\Delta c_t,\\
+@@ -3621,10 +4520,15 @@
+ \label{eq:bgs-fullsystem-growth-observables}
+ \end{align}
+ Here $\overline g$ is the code's $trend$, and $\overline{GZ}$ in the spread
+-observation is its $mean\_spread$. The mean trend \(\overline g\) is therefore part of the measurement system,
+-not part of the production function. Moving it into production would change
+-the structural technology process. Omitting it from the observable equation
+-would compare a demeaned model growth rate with a level growth-rate series.
++observation is its $mean\_spread$. The code sets
++$\gamma=1+\overline g/100$, so its observation intercept uses net percentage
++trend growth, $\overline g$, in place of exact percentage log trend growth,
++$100\log(1+\overline g/100)$. The two agree to first order in the trend rate;
++they are not an exact identity. The same parameter fixes deterministic growth
++in the structural equations through $\gamma$. Adding the observation
++intercept as another technology shock would count a different movement,
++while omitting it from the observation would compare a demeaned model growth
++rate with an undemeaned growth series.
+ 
+ \paragraph{The observed policy rate is the constrained rate.}
+ In the following literal YAML constraint, $r_t$ is the actual rate and
+@@ -3715,7 +4619,18 @@
+ The following are historical YAML helpers with
+ $d_b=\beta\gamma^{-\sigma_c}$, distinct from the macro composite
+ $b_i=d_b\gamma$. Their stationary $\Omega$ is the code's normalization;
+-these formulas do not replace the untransformed source SDF product rule:
++these formulas do not replace the untransformed source SDF product rule.
++The purpose here is to recover how the historical coefficients are tied
++together. $R$ is the steady deposit return; $\overline s_B$ is the bond
++return premium over deposits, and $\overline s_K$ is the capital return
++premium over bonds, both in gross-return units. In the YAML they are the
++reported percentage spread parameters divided by 100. The capital price is
++normalized to $Q=1$, and steady central-bank liquidity is zero.
++Define total bank-held asset value per unit of output as
++$A_Y=K_{B,Y}+Q^BB_{B,Y}$. Leverage means $LEV=A_Y/N_Y$, and the balance
++sheet means $A_Y=N_Y+D_Y$. Hence $N_Y=A_Y/LEV$ and
++$D_Y=A_Y-N_Y=A_Y(1-1/LEV)$. With positive net worth, these identities
++explain the asset and funding weights in the following historical helpers:
+ 
+ \begin{align}
+ R&=(\beta\gamma^{-\sigma_c})^{-1},\\
+@@ -3728,8 +4643,26 @@
+ \nu_K&=d_b\Omega(R^K-R).
+ \label{eq:bgs-fullsystem-steady-financial-links}
+ \end{align}
+-The incentive-constraint steady state then pins down the financial friction
+-objects. In a compact representation,
++The remaining coefficients follow from two bank conditions already derived.
++First, both risky-asset first-order conditions use the same multiplier:
++$\nu_K/\lambda_K=\nu_B/\lambda_B=\mu/(1+\mu)$.
++The shadow-value formulas above therefore give
++\[
++ \frac{\lambda_B}{\lambda_K}
++ =\frac{\nu_B}{\nu_K}=\frac{R^B-R}{R^K-R}.
++\]
++This division requires a nonzero capital spread and nonzero corresponding
++shadow value. Second, with liquidity zero, the binding incentive constraint
++equates divertible asset value to the bank's continuation value:
++\[
++ \lambda_K K_{B,Y}+\lambda_B Q^B B_{B,Y}
++ =\nu_K K_{B,Y}+\nu_B Q^B B_{B,Y}+\nu_N N_Y.
++\]
++Substitute the ratio for $\lambda_B$ on the left and factor out
++$\lambda_K$. Dividing by its asset-weighted coefficient gives the first
++formula below. Finally, rearranging
++$\nu_K(1+\mu)=\lambda_K\mu$ gives
++$\mu(\lambda_K-\nu_K)=\nu_K$. The resulting formulas are
+ \begin{align}
+ \lambda_K
+ &=\frac{
+@@ -3740,6 +4673,10 @@
+ \mu&=\frac{\nu_K}{\lambda_K-\nu_K}.
+ \label{eq:bgs-fullsystem-steady-friction-links}
+ \end{align}
++The divisions require nonzero denominators; the positive-multiplier branch
++with $\nu_K>0$ requires $\lambda_K>\nu_K$. At a zero-spread or slack-constraint
++boundary, these ratio formulas cannot be used to infer the same coefficients
++without revisiting the underlying conditions.
+ These formulas make the branch problem concrete. If a candidate changes
+ leverage, bank-held asset shares, spreads, or the long-bond return, it changes
+ the steady-state coefficients that appear in C.69--C.77. A model cannot hold
+@@ -3817,6 +4754,29 @@
+ replacement for the lower-bound mechanism. It is a policy-tool reaction rule
+ conditional on the lower-bound state.
+ 
++For a dated illustration of that lag, use decimal units and set
++$\rho=0.5$, $\rho_{k,1}=0.75$ and $\phi_k=0.5$ in the printed AR(1)
++capital-purchase rule. Set purchase innovations to zero and begin with
++$\widetilde K_{cb,t-1}=0$. Suppose the actual-minus-shadow rate gap is zero
++at $t-1$, rises to $0.01$ at the binding date $t$, and returns to zero at
++$t+1$. The feedback coefficient is
++$(1-0.75)0.5/[(1-0.5)(1-0.5)]=0.5$, so
++\[
++\begin{aligned}
++ \widetilde K_{cb,t}&=0.5(0.01)=0.005,\\
++ \widetilde K_{cb,t+1}&=0.75(0.005)+0.5[0-0.5(0.01)]
++                      =0.00125.
++\end{aligned}
++\]
++At $t+1$ the current shortfall has disappeared, but the lagged shortfall
++contributes $-0.0025$. The inherited purchase position contributes
++$0.00375$, leaving a positive position equal to $0.125$ percent of annualized
++GDP. Thus the feedback term and the purchase position need not have the same
++sign. If the gap stays zero at $t+2$, the feedback then vanishes and the
++remaining position decays at rate $0.75$. These are teaching coefficients
++and an imposed gap path; the calculation illustrates the rule conditional on
++that path, without solving for the gap's equilibrium response to purchases.
++
+ Two limiting cases clarify the interpretation:
+ \begin{align}
+ \phi_k=\phi_b=0
+@@ -3901,9 +4861,28 @@
+ \]
+ The innovation $z_t^{\rm obs}-z_t^-$ is the observed surprise. The gain uses
+ conditional variation of the random quantities, not variation of their
+-conditional means. With centered ensemble anomalies denoted by bars and the
+-observed data vector again denoted by $z_t$, replacing the scalar covariance
+-and variance with ensemble cross-products gives
++conditional means. In the ensemble calculation, put each possible state in
++one column. If there are $d$ state coordinates, $m$ observed series and
++$J>1$ ensemble members, $X_{t|t-1}$ is $d\times J$ and $Z_{t|t-1}$ is
++$m\times J$. Each column of $Z$ includes its own measurement-error draw.
++Let $\mathbf 1$ be the $J\times1$ vector of ones. Suppressing the common
++$t|t-1$ subscripts for this definition, the centered anomalies are
++\[
++ \bar X=X-\left(\frac{X\mathbf 1}{J}\right)\mathbf 1',
++ \qquad
++ \bar Z=Z-\left(\frac{Z\mathbf 1}{J}\right)\mathbf 1'.
++\]
++Here a bar denotes a matrix of deviations from column means, not the mean
++itself. The sample state--observation covariance
++$\bar X\bar Z'/(J-1)$ is $d\times m$, and the observation covariance
++$\bar Z\bar Z'/(J-1)$ is $m\times m$. The latter is invertible only if
++the observation anomalies have full row rank. Since centering makes their
++columns sum to zero, their rank is at most $J-1$: $J>m$ is necessary,
++but does not by itself ensure independent rows.
++
++With that rank condition and the observed $m\times1$ data vector again
++denoted by $z_t$, replacing the scalar covariance and variance with these
++cross-products gives
+ \begin{equation}
+ X_{t|t}
+ =X_{t|t-1}+
+@@ -3920,6 +4899,7 @@
+ 
+ In plain language, the new state estimate equals the prior prediction plus a correction from the data. The correction is large when a hidden state and the observed surprise move together across the ensemble, and small when they do not. Filtering changes inference about latent states; it does not add a household preference or bank constraint. Numerical stabilization may therefore repair the filter calculation while leaving an error in the economic transition untouched.
+ 
++\Needspace{20\baselineskip}
+ \section{The Filter As The Empirical Receiver Of The Spell}
+ % BGS-VISUAL-P156 (D166)
+ \BGSVisualPlacement{P156}
+@@ -4189,7 +5169,12 @@
+ construction: the observed rate is pinned at the bound while the notional
+ rule continues to move and to discipline expected future regimes.
+ 
+-The complete BGS spell-consistency ladder is therefore:
++These dependencies give the following consistency checks. They are not a
++one-pass numerical solution order: output, prices, bank holdings and the
++notional rate are jointly determined under each candidate spell. In
++particular, an endogenous QE rule belongs inside that joint solution, because
++purchases can change the gap to which they respond. The list identifies
++which relations and inequalities must hold along the resulting path:
+ \begin{enumerate}
+ \item Compute the flex-output allocation and the output gap
+ \(y^{gap}_t=y_t-y^*_t\).
+@@ -4404,6 +5389,7 @@
+ \]
+ This chain is a compact local test for a candidate implementation. It must identify where the shortfall is computed, whether the federal funds rate observes $r^n_t$ or $r^s_t$, how QE shares become asset residuals, and how those residuals affect bank-held quantities. Passing this chain does not establish a complete BGS system; it shows whether this particular transmission route is mathematically interpretable.
+ 
++\Needspace{20\baselineskip}
+ \section{Three Lower-Bound Candidate Diagnostics}
+ % BGS-VISUAL-P159 (D169)
+ \BGSVisualPlacement{P159}
+@@ -4544,12 +5530,15 @@
+ tells us how spreads move macro quantities. The BGS equations identify the
+ additional liquidity and QE observables that must be reconciled.
+ 
+-This chapter has assembled the candidate's causal skeleton. Households price
+-safe and direct asset holdings; firms create the capital payoff and nominal
+-propagation; banks turn payoffs and divertibility into capacity; the actual
+-and notional rates define the lower-bound spell; purchases and liquidity enter
+-through different structural doors; shocks move named receivers; and the flex,
+-helper, observable, and steady-state rows close the empirical object. The
+-remaining ambiguity is no longer ``what might BGS mean in general?'' It is
+-which alternative reading of a few equations changes one of these named
+-objects without breaking the rest of the skeleton.
++Household saving and direct holdings determine how safe and risky payoffs are
++valued. Investment, production and nominal adjustment determine those payoffs;
++bank wealth and divertibility determine how much asset value can be financed.
++The actual and notional rates jointly determine the lower-bound spell.
++Purchases change the distribution of asset holdings, while liquidity enters
++bank funding and the incentive constraint directly. Each disturbance acts
++through one of these economic relations. Flexible output, steady bank
++coefficients and observation equations are then needed to compare the implied
++economy with data. The remaining question is therefore specific: which
++reading of the disputed equations changes a payoff, an inherited asset base
++or a measured quantity, and can that reading satisfy the other conditions
++at the same time? The next chapter compares those alternatives.

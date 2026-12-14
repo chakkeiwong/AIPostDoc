@@ -1,0 +1,75 @@
+\section*{Node: \texttt{NODE-LIQ-LEVEL-LOG-MEASUREMENT}}
+
+\subsection*{Question}
+
+The node asks how to reconcile BGS's statement that emergency liquidity
+follows an AR(1) process in logs with the linearized bank equations where the
+steady-state stock of central-bank liquidity is zero and the source explicitly
+says \(L^q_t\) is an absolute deviation.
+
+\subsection*{Three Liquidity Objects}
+
+The source uses three related but non-identical objects:
+\begin{align}
+L^q_t &:\quad \hbox{the level liquidity object in the bank balance sheet},\\
+\widetilde L_t&=\frac{L^q_t}{P_tY_t}:\quad
+\hbox{GDP-scaled measurement/process object},\\
+cbl_t&:\quad \hbox{YAML variable used for the central-bank liquidity shock}.
+\label{eq:r7-liq-three-objects}
+\end{align}
+The bank equations use \(L^q_t\). The observable/process rows use
+\(\widetilde L_t\) or the YAML variable \(cbl_t\).
+
+\subsection*{Why A Mechanical Log Is Not Allowed}
+
+If the steady-state liquidity stock is zero, a log deviation
+\(\log L^q_t-\log L^q\) is undefined. The first-order bank block must instead
+use an absolute deviation:
+\begin{equation}
+L^q_t-L^q=L^q_t
+\qquad\hbox{when}\qquad L^q=0.
+\label{eq:r7-liq-absolute}
+\end{equation}
+The source's note after C.71 makes this point for the linearized bank block.
+
+\subsection*{Measurement Bridge}
+
+The GDP-scaled process can still be used as the observed policy tool:
+\begin{equation}
+\widetilde L_t=\rho_{cbl}\widetilde L_{t-1}+\epsilon^{CBL}_t,
+\qquad
+\widetilde L_t=\frac{L^q_t}{P_tY_t}.
+\label{eq:r7-liq-process}
+\end{equation}
+Around a zero liquidity stock and fixed steady-state \(PY\), the bridge is
+\begin{equation}
+L^q_t \approx PY\,\widetilde L_t .
+\label{eq:r7-liq-level-bridge}
+\end{equation}
+This is a measurement conversion, not a license to put a log of \(L^q_t\)
+inside the bank incentive constraint.
+
+\subsection*{Bank-Equation Consequence}
+
+In the bank FOC and net-worth rows, liquidity appears as a balance-sheet
+support object:
+\begin{align}
+(\nu_L+\lambda_L)L^q_t
+&\quad\hbox{in the incentive/loan-supply block},\\
+(R-R^L)L^q_{t-1}
+&\quad\hbox{in old-bank retained earnings}.
+\label{eq:r7-liq-bank-terms}
+\end{align}
+Substituting \(\widetilde L_t\) without the measurement bridge would change
+units. Logging \(L^q_t\) would be mathematically undefined at the stated
+steady state.
+
+\subsection*{Node Verdict}
+
+\begin{verbatim}
+LIQ_LEVEL_OBJECT_ABSOLUTE_DEVIATION_IN_BANK_EQUATIONS
+LIQ_GDP_SCALED_OBJECT_MEASUREMENT_AND_PROCESS_VARIABLE
+LIQ_LOG_LANGUAGE_APPLIES_ONLY_AFTER_MEASUREMENT_CONVENTION
+NO_MECHANICAL_LOG_OF_ZERO_STEADY_STATE_LIQUIDITY
+NO_RUNTIME_OR_MODEL_EDIT_AUTHORIZED
+\end{verbatim}

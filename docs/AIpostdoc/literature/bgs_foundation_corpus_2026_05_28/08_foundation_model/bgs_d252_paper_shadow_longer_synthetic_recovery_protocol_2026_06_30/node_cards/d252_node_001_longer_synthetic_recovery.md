@@ -1,0 +1,5 @@
+# D252 Node 001: Longer Synthetic Recovery
+
+Verdict: `D252_LONGER_SYNTHETIC_RECOVERY_PRESSURE_PERSISTS`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d252_paper_shadow_longer_synthetic_recovery_protocol_2026_06_30/run/d252_longer_synthetic_recovery_result.json`.

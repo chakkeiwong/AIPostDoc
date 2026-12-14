@@ -1,0 +1,575 @@
+[
+  {
+    "derived_name": "MC",
+    "dynamic_name": "DYN_MC",
+    "expression": "(epsilon-1)/epsilon",
+    "dynamic_expression": "(epsilon-1)/epsilon",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "gamma",
+    "dynamic_name": "DYN_gamma",
+    "expression": "trend/100+1",
+    "dynamic_expression": "trend/100+1",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "lamb_p",
+    "dynamic_name": "DYN_lamb_p",
+    "expression": "Phi_p",
+    "dynamic_expression": "Phi_p",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "beta",
+    "dynamic_name": "DYN_beta",
+    "expression": "100/(tpr_beta+100)",
+    "dynamic_expression": "100/(tpr_beta+100)",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "PI",
+    "dynamic_name": "DYN_PI",
+    "expression": "mean_Pi/100+1",
+    "dynamic_expression": "mean_Pi/100+1",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "betabar",
+    "dynamic_name": "DYN_betabar",
+    "expression": "beta*gamma^(-sig_c)",
+    "dynamic_expression": "DYN_beta*DYN_gamma^(-sig_c)",
+    "derived_dependencies": [
+      "beta",
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "RN",
+    "dynamic_name": "DYN_RN",
+    "expression": "PI/(beta*gamma^(-sig_c))",
+    "dynamic_expression": "DYN_PI/(DYN_beta*DYN_gamma^(-sig_c))",
+    "derived_dependencies": [
+      "PI",
+      "beta",
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "RCBL",
+    "dynamic_name": "DYN_RCBL",
+    "expression": "1/PI",
+    "dynamic_expression": "1/DYN_PI",
+    "derived_dependencies": [
+      "PI"
+    ]
+  },
+  {
+    "derived_name": "R",
+    "dynamic_name": "DYN_R",
+    "expression": "1/(beta*gamma^(-sig_c))",
+    "dynamic_expression": "1/(DYN_beta*DYN_gamma^(-sig_c))",
+    "derived_dependencies": [
+      "beta",
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "RB",
+    "dynamic_name": "DYN_RB",
+    "expression": "R + mean_term_spread/100",
+    "dynamic_expression": "DYN_R + mean_term_spread/100",
+    "derived_dependencies": [
+      "R"
+    ]
+  },
+  {
+    "derived_name": "RK",
+    "dynamic_name": "DYN_RK",
+    "expression": "RB + mean_spread/100",
+    "dynamic_expression": "DYN_RB + mean_spread/100",
+    "derived_dependencies": [
+      "RB"
+    ]
+  },
+  {
+    "derived_name": "MPK",
+    "dynamic_name": "DYN_MPK",
+    "expression": "RK - (1-delta)",
+    "dynamic_expression": "DYN_RK - (1-delta)",
+    "derived_dependencies": [
+      "RK"
+    ]
+  },
+  {
+    "derived_name": "W",
+    "dynamic_name": "DYN_W",
+    "expression": "(alpha^alpha*(1-alpha)^(1-alpha)/(lamb_p*MPK^alpha))^(1/(1-alpha))",
+    "dynamic_expression": "(alpha^alpha*(1-alpha)^(1-alpha)/(DYN_lamb_p*DYN_MPK^alpha))^(1/(1-alpha))",
+    "derived_dependencies": [
+      "MPK",
+      "lamb_p"
+    ]
+  },
+  {
+    "derived_name": "k_1",
+    "dynamic_name": "DYN_k_1",
+    "expression": "(1-(1-delta)/gamma)",
+    "dynamic_expression": "(1-(1-delta)/DYN_gamma)",
+    "derived_dependencies": [
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "I_K",
+    "dynamic_name": "DYN_I_K",
+    "expression": "(1-(1-delta)/gamma)*gamma",
+    "dynamic_expression": "(1-(1-delta)/DYN_gamma)*DYN_gamma",
+    "derived_dependencies": [
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "L_K",
+    "dynamic_name": "DYN_L_K",
+    "expression": "(1-alpha)/alpha*MPK/W",
+    "dynamic_expression": "(1-alpha)/alpha*DYN_MPK/DYN_W",
+    "derived_dependencies": [
+      "MPK",
+      "W"
+    ]
+  },
+  {
+    "derived_name": "K_Y",
+    "dynamic_name": "DYN_K_Y",
+    "expression": "Phi_p*(L_K)^(alpha-1)",
+    "dynamic_expression": "Phi_p*(DYN_L_K)^(alpha-1)",
+    "derived_dependencies": [
+      "L_K"
+    ]
+  },
+  {
+    "derived_name": "I_Y",
+    "dynamic_name": "DYN_I_Y",
+    "expression": "I_K*K_Y",
+    "dynamic_expression": "DYN_I_K*DYN_K_Y",
+    "derived_dependencies": [
+      "I_K",
+      "K_Y"
+    ]
+  },
+  {
+    "derived_name": "C_Y",
+    "dynamic_name": "DYN_C_Y",
+    "expression": "1-G_Y-I_K*K_Y",
+    "dynamic_expression": "1-G_Y-DYN_I_K*DYN_K_Y",
+    "derived_dependencies": [
+      "I_K",
+      "K_Y"
+    ]
+  },
+  {
+    "derived_name": "rkky",
+    "dynamic_name": "DYN_rkky",
+    "expression": "MPK*K_Y",
+    "dynamic_expression": "DYN_MPK*DYN_K_Y",
+    "derived_dependencies": [
+      "K_Y",
+      "MPK"
+    ]
+  },
+  {
+    "derived_name": "c_2",
+    "dynamic_name": "DYN_c_2",
+    "expression": "(1/lamb_w)*(1-alpha)/alpha*MPK*K_Y/C_Y",
+    "dynamic_expression": "(1/lamb_w)*(1-alpha)/alpha*DYN_MPK*DYN_K_Y/DYN_C_Y",
+    "derived_dependencies": [
+      "C_Y",
+      "K_Y",
+      "MPK"
+    ]
+  },
+  {
+    "derived_name": "wly",
+    "dynamic_name": "DYN_wly",
+    "expression": "1-MPK*K_Y",
+    "dynamic_expression": "1-DYN_MPK*DYN_K_Y",
+    "derived_dependencies": [
+      "K_Y",
+      "MPK"
+    ]
+  },
+  {
+    "derived_name": "conster",
+    "dynamic_name": "DYN_conster",
+    "expression": "(RN-1)*100",
+    "dynamic_expression": "(DYN_RN-1)*100",
+    "derived_dependencies": [
+      "RN"
+    ]
+  },
+  {
+    "derived_name": "kappa",
+    "dynamic_name": "DYN_kappa",
+    "expression": "((1-zeta_p)*(1-betabar*gamma*zeta_p)/zeta_p)/((lamb_p-1)*epsilon+1)",
+    "dynamic_expression": "((1-zeta_p)*(1-DYN_betabar*DYN_gamma*zeta_p)/zeta_p)/((DYN_lamb_p-1)*epsilon+1)",
+    "derived_dependencies": [
+      "betabar",
+      "gamma",
+      "lamb_p"
+    ]
+  },
+  {
+    "derived_name": "kappa_w",
+    "dynamic_name": "DYN_kappa_w",
+    "expression": "(1-zeta_w)*(1-betabar*gamma*zeta_w)/((1+betabar*gamma)*zeta_w)*(1/((lamb_w-1)*epsilon+1))",
+    "dynamic_expression": "(1-zeta_w)*(1-DYN_betabar*DYN_gamma*zeta_w)/((1+DYN_betabar*DYN_gamma)*zeta_w)*(1/((lamb_w-1)*epsilon+1))",
+    "derived_dependencies": [
+      "betabar",
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "QB",
+    "dynamic_name": "DYN_QB",
+    "expression": "r_c/(RB-mat)",
+    "dynamic_expression": "r_c/(DYN_RB-mat)",
+    "derived_dependencies": [
+      "RB"
+    ]
+  },
+  {
+    "derived_name": "BH_Y",
+    "dynamic_name": "DYN_BH_Y",
+    "expression": "B_Y*0.75",
+    "dynamic_expression": "B_Y*0.75",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "BB_Y",
+    "dynamic_name": "DYN_BB_Y",
+    "expression": "B_Y*0.25",
+    "dynamic_expression": "B_Y*0.25",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "KH_Y",
+    "dynamic_name": "DYN_KH_Y",
+    "expression": "K_Y*0.5",
+    "dynamic_expression": "DYN_K_Y*0.5",
+    "derived_dependencies": [
+      "K_Y"
+    ]
+  },
+  {
+    "derived_name": "KB_Y",
+    "dynamic_name": "DYN_KB_Y",
+    "expression": "K_Y*0.5",
+    "dynamic_expression": "DYN_K_Y*0.5",
+    "derived_dependencies": [
+      "K_Y"
+    ]
+  },
+  {
+    "derived_name": "N_Y",
+    "dynamic_name": "DYN_N_Y",
+    "expression": "(KB_Y + QB*BB_Y)/LEV",
+    "dynamic_expression": "(DYN_KB_Y + DYN_QB*DYN_BB_Y)/LEV",
+    "derived_dependencies": [
+      "BB_Y",
+      "KB_Y",
+      "QB"
+    ]
+  },
+  {
+    "derived_name": "D_Y",
+    "dynamic_name": "DYN_D_Y",
+    "expression": "(KB_Y+QB*BB_Y)*(1-1/LEV)",
+    "dynamic_expression": "(DYN_KB_Y+DYN_QB*DYN_BB_Y)*(1-1/LEV)",
+    "derived_dependencies": [
+      "BB_Y",
+      "KB_Y",
+      "QB"
+    ]
+  },
+  {
+    "derived_name": "N_O",
+    "dynamic_name": "DYN_N_O",
+    "expression": "theta/gamma*(RK*KB_Y+RB*QB*BB_Y-R*D_Y)",
+    "dynamic_expression": "theta/DYN_gamma*(DYN_RK*DYN_KB_Y+DYN_RB*DYN_QB*DYN_BB_Y-DYN_R*DYN_D_Y)",
+    "derived_dependencies": [
+      "BB_Y",
+      "D_Y",
+      "KB_Y",
+      "QB",
+      "R",
+      "RB",
+      "RK",
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "N_N",
+    "dynamic_name": "DYN_N_N",
+    "expression": "N_Y-N_O",
+    "dynamic_expression": "DYN_N_Y-DYN_N_O",
+    "derived_dependencies": [
+      "N_O",
+      "N_Y"
+    ]
+  },
+  {
+    "derived_name": "omega",
+    "dynamic_name": "DYN_omega",
+    "expression": "N_N/(KB_Y/gamma+QB*BB_Y/gamma)",
+    "dynamic_expression": "DYN_N_N/(DYN_KB_Y/DYN_gamma+DYN_QB*DYN_BB_Y/DYN_gamma)",
+    "derived_dependencies": [
+      "BB_Y",
+      "KB_Y",
+      "N_N",
+      "QB",
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "asset_growth",
+    "dynamic_name": "DYN_asset_growth",
+    "expression": "((RK-R)*KB_Y+(RB-R)*QB*BB_Y+R*N_Y)/N_Y*gamma",
+    "dynamic_expression": "((DYN_RK-DYN_R)*DYN_KB_Y+(DYN_RB-DYN_R)*DYN_QB*DYN_BB_Y+DYN_R*DYN_N_Y)/DYN_N_Y*DYN_gamma",
+    "derived_dependencies": [
+      "BB_Y",
+      "KB_Y",
+      "N_Y",
+      "QB",
+      "R",
+      "RB",
+      "RK",
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "OM",
+    "dynamic_name": "DYN_OM",
+    "expression": "(1-theta)/(1-betabar*theta*asset_growth)",
+    "dynamic_expression": "(1-theta)/(1-DYN_betabar*theta*DYN_asset_growth)",
+    "derived_dependencies": [
+      "asset_growth",
+      "betabar"
+    ]
+  },
+  {
+    "derived_name": "NU_N",
+    "dynamic_name": "DYN_NU_N",
+    "expression": "betabar*OM*R",
+    "dynamic_expression": "DYN_betabar*DYN_OM*DYN_R",
+    "derived_dependencies": [
+      "OM",
+      "R",
+      "betabar"
+    ]
+  },
+  {
+    "derived_name": "NU_B",
+    "dynamic_name": "DYN_NU_B",
+    "expression": "betabar*OM*(RB-R)",
+    "dynamic_expression": "DYN_betabar*DYN_OM*(DYN_RB-DYN_R)",
+    "derived_dependencies": [
+      "OM",
+      "R",
+      "RB",
+      "betabar"
+    ]
+  },
+  {
+    "derived_name": "NU_K",
+    "dynamic_name": "DYN_NU_K",
+    "expression": "betabar*OM*(RK-R)",
+    "dynamic_expression": "DYN_betabar*DYN_OM*(DYN_RK-DYN_R)",
+    "derived_dependencies": [
+      "OM",
+      "R",
+      "RK",
+      "betabar"
+    ]
+  },
+  {
+    "derived_name": "LAMB_K",
+    "dynamic_name": "DYN_LAMB_K",
+    "expression": "(NU_K*KB_Y+NU_B*QB*BB_Y+NU_N*N_Y)/(KB_Y+(RB-R)/(RK-R)*QB*BB_Y)",
+    "dynamic_expression": "(DYN_NU_K*DYN_KB_Y+DYN_NU_B*DYN_QB*DYN_BB_Y+DYN_NU_N*DYN_N_Y)/(DYN_KB_Y+(DYN_RB-DYN_R)/(DYN_RK-DYN_R)*DYN_QB*DYN_BB_Y)",
+    "derived_dependencies": [
+      "BB_Y",
+      "KB_Y",
+      "NU_B",
+      "NU_K",
+      "NU_N",
+      "N_Y",
+      "QB",
+      "R",
+      "RB",
+      "RK"
+    ]
+  },
+  {
+    "derived_name": "lamb_b",
+    "dynamic_name": "DYN_lamb_b",
+    "expression": "(RB-R)/(RK-R)*LAMB_K",
+    "dynamic_expression": "(DYN_RB-DYN_R)/(DYN_RK-DYN_R)*DYN_LAMB_K",
+    "derived_dependencies": [
+      "LAMB_K",
+      "R",
+      "RB",
+      "RK"
+    ]
+  },
+  {
+    "derived_name": "MU",
+    "dynamic_name": "DYN_MU",
+    "expression": "NU_K/(LAMB_K-NU_K)",
+    "dynamic_expression": "DYN_NU_K/(DYN_LAMB_K-DYN_NU_K)",
+    "derived_dependencies": [
+      "LAMB_K",
+      "NU_K"
+    ]
+  },
+  {
+    "derived_name": "NU_CBL",
+    "dynamic_name": "DYN_NU_CBL",
+    "expression": "betabar*theta*rho_cbl*(MU*lamb_cbl+OM*R)/(1-betabar*theta*rho_cbl*(1+MU))",
+    "dynamic_expression": "DYN_betabar*theta*rho_cbl*(DYN_MU*lamb_cbl+DYN_OM*DYN_R)/(1-DYN_betabar*theta*rho_cbl*(1+DYN_MU))",
+    "derived_dependencies": [
+      "MU",
+      "OM",
+      "R",
+      "betabar"
+    ]
+  },
+  {
+    "derived_name": "x_bar",
+    "dynamic_name": "DYN_x_bar",
+    "expression": "-(PI/((beta)*(gamma)^(-sig_c))-1)*100 + elb_level",
+    "dynamic_expression": "-(DYN_PI/((DYN_beta)*(DYN_gamma)^(-sig_c))-1)*100 + elb_level",
+    "derived_dependencies": [
+      "PI",
+      "beta",
+      "gamma"
+    ]
+  },
+  {
+    "derived_name": "Y",
+    "dynamic_name": "DYN_Y",
+    "expression": "(L_K*K_Y)^(-1)*L",
+    "dynamic_expression": "(DYN_L_K*DYN_K_Y)^(-1)*L",
+    "derived_dependencies": [
+      "K_Y",
+      "L_K"
+    ]
+  },
+  {
+    "derived_name": "C",
+    "dynamic_name": "DYN_C",
+    "expression": "C_Y*Y",
+    "dynamic_expression": "DYN_C_Y*DYN_Y",
+    "derived_dependencies": [
+      "C_Y",
+      "Y"
+    ]
+  },
+  {
+    "derived_name": "N",
+    "dynamic_name": "DYN_N",
+    "expression": "N_Y*Y",
+    "dynamic_expression": "DYN_N_Y*DYN_Y",
+    "derived_dependencies": [
+      "N_Y",
+      "Y"
+    ]
+  },
+  {
+    "derived_name": "B",
+    "dynamic_name": "DYN_B",
+    "expression": "B_Y*Y",
+    "dynamic_expression": "B_Y*DYN_Y",
+    "derived_dependencies": [
+      "Y"
+    ]
+  },
+  {
+    "derived_name": "K",
+    "dynamic_name": "DYN_K",
+    "expression": "K_Y*Y",
+    "dynamic_expression": "DYN_K_Y*DYN_Y",
+    "derived_dependencies": [
+      "K_Y",
+      "Y"
+    ]
+  },
+  {
+    "derived_name": "BB",
+    "dynamic_name": "DYN_BB",
+    "expression": "BB_Y*Y",
+    "dynamic_expression": "DYN_BB_Y*DYN_Y",
+    "derived_dependencies": [
+      "BB_Y",
+      "Y"
+    ]
+  },
+  {
+    "derived_name": "KB",
+    "dynamic_name": "DYN_KB",
+    "expression": "KB_Y*Y",
+    "dynamic_expression": "DYN_KB_Y*DYN_Y",
+    "derived_dependencies": [
+      "KB_Y",
+      "Y"
+    ]
+  },
+  {
+    "derived_name": "BH",
+    "dynamic_name": "DYN_BH",
+    "expression": "BH_Y*Y",
+    "dynamic_expression": "DYN_BH_Y*DYN_Y",
+    "derived_dependencies": [
+      "BH_Y",
+      "Y"
+    ]
+  },
+  {
+    "derived_name": "KH",
+    "dynamic_name": "DYN_KH",
+    "expression": "KH_Y*Y",
+    "dynamic_expression": "DYN_KH_Y*DYN_Y",
+    "derived_dependencies": [
+      "KH_Y",
+      "Y"
+    ]
+  },
+  {
+    "derived_name": "rho_qe_b1",
+    "dynamic_name": "DYN_rho_qe_b1",
+    "expression": "rootb1 + rootb2",
+    "dynamic_expression": "rootb1 + rootb2",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "rho_qe_k1",
+    "dynamic_name": "DYN_rho_qe_k1",
+    "expression": "rootk1 + rootk2",
+    "dynamic_expression": "rootk1 + rootk2",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "rho_qe_b2",
+    "dynamic_name": "DYN_rho_qe_b2",
+    "expression": "-rootb1*rootb2",
+    "dynamic_expression": "-rootb1*rootb2",
+    "derived_dependencies": []
+  },
+  {
+    "derived_name": "rho_qe_k2",
+    "dynamic_name": "DYN_rho_qe_k2",
+    "expression": "-rootk1*rootk2",
+    "dynamic_expression": "-rootk1*rootk2",
+    "derived_dependencies": []
+  }
+]

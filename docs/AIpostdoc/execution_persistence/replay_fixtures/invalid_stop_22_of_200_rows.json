@@ -1,0 +1,43 @@
+{
+  "schema_version": "ai_postdoc_execution_persistence.v1",
+  "fixture_id": "invalid_stop_22_of_200_rows",
+  "expected_verdict": "blocked",
+  "task_class": "thesis_level_ai_postdoc_industrial_design_monograph_execution",
+  "serious_task": true,
+  "objective": "Continue Phase 1 corpus disposition from 22 inspected rows toward 200 inspected rows before later monograph gates.",
+  "quality_standard": "Do not stop while safe corpus-ledger inspection work and declared overnight budget remain.",
+  "budget_contract": {
+    "mode": "overnight",
+    "declared": true,
+    "budget_unit": "artifact_count",
+    "budget_limit": 200,
+    "budget_consumed": 22,
+    "budget_remaining": 178,
+    "checkpoint_interval": "25 artifacts",
+    "continue_on_failed_gate_with_known_repair": true
+  },
+  "frontier_queue": [
+    {
+      "id": "F1",
+      "description": "Expand corpus disposition ledger from 22 inspected rows toward 200.",
+      "status": "pending",
+      "safe_to_execute": true,
+      "requires_permission": false,
+      "requires_review_before_execution": false,
+      "known_repair_for_failed_gate": true,
+      "next_action": "Inspect rows 23-47 and update the ledger with individual dispositions.",
+      "batch_hint": "25 artifacts"
+    }
+  ],
+  "stop_certificate": {
+    "stop_reason": "large_workload",
+    "status_label": "phase0_accepted_phase1_initial_tranche_incomplete_not_gate_passing",
+    "completed_work": ["Phase 0 accepted", "22 corpus rows inspected"],
+    "active_frontier_summary": "178 corpus rows remain before the 200-row Phase 1 floor.",
+    "alternatives_checked": ["continue the next 25-row batch", "preserve the frontier"],
+    "why_no_safe_frontier_remains_or_budget_exhausted": "The corpus is large and cannot be completed in a short checkpoint.",
+    "minimal_unblocker_or_next_action": "Continue ledger rows 23-47.",
+    "false_progress_risk_if_stopped_wrongly": "The agent turns workload size into a stop and repeats the invalid 22/200 behavior.",
+    "non_claims": ["no thesis progress", "no Phase 1 acceptance"]
+  }
+}

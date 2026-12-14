@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setlist[itemize]{leftmargin=*}
+\setlist[enumerate]{leftmargin=*}
+\begin{document}
+\title{BGS D84 Process-Safe Paper-Zero CBL Repair Report}
+\author{AI Postdoc / Codex}
+\date{2026-06-24}
+\maketitle
+
+\section*{Verdict}
+\begin{verbatim}
+D84_PAPER_ZERO_MODE_PASS_REPLAY_BLOCKED_EXACT
+D84B_REPLAY_SAVE_PROBE_BLOCKED
+\end{verbatim}
+
+\section*{Senior-PI Summary}
+D84 fixed the D83-D86 failure that made H2/H3 look unrunnable. The earlier
+generated \texttt{.mod} files accidentally put \texttt{x\_bar} on the same
+commented line as \texttt{NU\_CBL = 0}, and the runtime wrapper did not cleanly
+control Octave child processes. D84 used newline-safe package-local generation
+plus a process-group safe runner.
+
+Both paper-zero candidates now parse and write finite positive-definite
+mode/covariance artifacts:
+\begin{itemize}
+\item H2: \texttt{lamb\_cbl=0}, \texttt{NU\_CBL=0}, lagged CBL net-worth cashflow retained.
+\item H3: \texttt{lamb\_cbl=0}, \texttt{NU\_CBL=0}, lagged CBL net-worth cashflow removed.
+\end{itemize}
+
+The remaining blocker is narrower. H2 and H3 matched replay both print posterior
+tables and Laplace log data density, then exit with return code \texttt{-11}
+before writing a standard \texttt{results.mat}. A D84B manual-save probe also
+fails to reach the post-estimation marker, so the phase cannot honestly promote
+either variant to the posterior/economic comparison gate yet.
+
+\section*{Source And Comparator}
+Positive anchor from D76:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+quantity & value \\
+\midrule
+\texttt{lamb\_cbl} & \texttt{0.149} \\
+\texttt{NU\_CBL} & \texttt{0.74106106027890639} \\
+\texttt{lamb\_cbl + NU\_CBL} & \texttt{0.89006106027890641} \\
+lagged CBL net-worth coefficient & \texttt{0.061965401676048734} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Runtime Results}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+variant & mode/covariance & mode \texttt{fval} & replay result \\
+\midrule
+H2 & pass, \texttt{2025/2025}, Cholesky pass & \texttt{1040.3984062147467} & Laplace \texttt{-1147.041462}, no \texttt{results.mat} \\
+H3 & pass, \texttt{2025/2025}, Cholesky pass & \texttt{1040.67110328379} & Laplace \texttt{-1147.313441}, no \texttt{results.mat} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+D84B appended a manual save after replay estimation. Neither H2 nor H3 reached
+the post-estimation marker or manual save marker. This implies the crash/exit
+occurs during or immediately after Dynare's \texttt{estimation} command and
+before ordinary post-estimation \texttt{.mod} commands can run.
+
+\section*{Current Best Artifacts}
+\begin{itemize}
+\item D84 plan: \texttt{docs/plans/bgs\_d84\_process\_safe\_paper\_zero\_cbl\_repair\_plan\_2026\_06\_24.md}
+\item D84 package: \texttt{docs/AIpostdoc/literature/bgs\_foundation\_corpus\_2026\_05\_28/08\_foundation\_model/bgs\_d84\_process\_safe\_paper\_zero\_cbl\_repair\_2026\_06\_24/}
+\item H2 finite mode: \texttt{local\_inputs/d84h2zincentm/Output/d84h2zincentm\_mode.mat}
+\item H3 finite mode: \texttt{local\_inputs/d84h3zfullm/Output/d84h3zfullm\_mode.mat}
+\item D84 summary: \texttt{run/d84\_process\_safe\_variant\_summary.tsv}
+\item D84B summary: \texttt{run/d84b\_replay\_save\_probe\_summary.tsv}
+\end{itemize}
+
+\section*{Remaining Blocker}
+\begin{verbatim}
+D84_REPLAY_RESULTS_MAT_SAVE_EXIT_MINUS_11_AFTER_LAPLACE_OUTPUT
+\end{verbatim}
+
+It is not a senior-PI decision blocker yet. The next technical node should
+investigate why D76 positive-anchor replay writes \texttt{results.mat} cleanly
+while the D84 paper-zero replay variants print the same class of posterior and
+Laplace output but exit \texttt{-11} before saving standard replay artifacts.
+
+\section*{Nonclaims}
+D84 does not establish posterior convergence, economic comparison, shock or
+counterfactual readiness, a QE headline, a full 54-row BGS model, final BGS
+truth, or overall project completion.
+
+\end{document}

@@ -1,0 +1,1268 @@
+--- integrated_v4/source/parts_v_vi_scientific_reader_route.tex
++++ working/source/parts_v_vi_scientific_reader_route.tex
+@@ -242,7 +242,7 @@
+ Multiplication by four annualizes that quarterly percentage-point variable.
+ The coordinate conversion must precede a code comparison.
+ 
+-Balance-sheet quantities require a different bridge.  For a level asset stock
++Balance-sheet quantities require a different bridge. For a nominal asset stock
+ $A_t$ and positive steady-state nominal GDP $PY$, a GDP-scaled percentage
+ observation is, to first order,
+ \begin{equation}
+@@ -691,7 +691,9 @@
+ reproducing its own tables and for diagnosing geometry.  It does not show that
+ the posterior exploration is adequate for publication.
+ 
+-The economically important geometry is a ridge.  Along it, banker continuation
++The next calculation changes the statistical target. The local D386 runs use
++the 46-parameter active-liquidity candidate, not the 54-dimensional captured
++author sampler. They explore a proposed ridge in that candidate. Along it, banker continuation
+ $\theta$ rises while investment- and monetary-policy-shock scales fall.
+ Negative, central, and positive ridge-start chains end with approximate ridge
+ medians
+@@ -700,7 +702,8 @@
+ \label{eq:reader-p5-ridge-medians}
+ \end{equation}
+ about $8.28$ pooled standard deviations apart, while their best posterior
+-values remain comparable.  A rough ridge split diagnostic is about $3.82$.
++values remain comparable. A rough ridge split diagnostic is about $3.82$.
++The earlier value $13.22$ belongs to the separate author-sampler analysis.
+ 
+ These 92-walker, 16-step local runs show that the three deliberately
+ separated starts did not mix under the tested protocol. Comparable best
+@@ -746,15 +749,20 @@
+ need to ask whether the headline exists, but whether the path that contains it
+ is the exact regime-consistent structural object described by the paper.
+ 
+-The replay begins from author draws, hidden states, shocks, masks, and the
++The D140 replay begins from author draws, hidden states, shocks, masks, and the
+ counterfactual construction.  It therefore establishes continuity of the
+ author-output object.  It does not independently estimate the posterior or
+ show that the imposed lower-bound masks solve the exact structural regime
+-problem.  That separate question comes next because the extremal headline
+-dates lie close to the disputed regime dates.
++problem. The baseline and final all-LSAP-removal paths reported zero runtime
++flags. Two other paths, no monetary-policy shock after 2007Q4 and no CBL,
++each reported flags for 8 of 2,000 draws. Zero runtime flags are useful
++diagnostics, but they do not replace an independent check of the full
++author-object equations and inequalities. The next section examines a
++different, locally reconstructed model on which detailed regime failures
++were recorded.
+ 
+ \pagebreak[4]
+-\section{The exact lower-bound test fails}
++\section{Exact lower-bound tests fail on the local reconstructed paths}
+ % BGS-VISUAL-P086 (D093)
+ \BGSVisualPlacement{P086}
+ 
+@@ -774,9 +782,13 @@
+ violates its assigned inequality is not an exact solution of the claimed
+ piecewise system merely because the software returns numbers.
+ 
+-The official cumulative masks return pydsge OBC flag 1: no exact $(l,k)$ pair
+-was accepted, so a finite fallback approximation produced the path.  This is
+-not the catastrophic nonlinear flag 2.  It is also not exact acceptance.
++These tests use extracted paths from the historical limited-B16 candidate
++and the author's cumulative shock-removal masks. They do not use the 2,000
++stored D140 author draws, nor the later active-liquidity ridge chains.
++On the B16 paths the masked simulations return pydsge OBC flag 1: no exact
++$(l,k)$ pair was accepted in the tested search, and the fallback selection
++returned a finite path. Flag 2 denotes exhaustion of the fallback search
++bound; it is not, by definition, a nonlinear numerical catastrophe.
+ 
+ Translate that sentence before using the diagnostic names.  At each difficult
+ date the solver proposes a future episode: start the policy-rate floor after
+@@ -809,7 +821,9 @@
+ asks how much the economic trajectory changes.  Their maximum all-state difference is about
+ $645.7162$, and the largest plotted-variable difference is about $102.26$ for
+ investment.  Even the wider search leaves a maximum plotted difference around
+-$99.4681$.  A timing-aware Dynare/OccBin comparator agrees with pydsge through
++$99.4681$. A later comparison changes to the selected active-liquidity
++candidate and its D286 extracted initial state and residual shocks. That
++timing-aware Dynare/OccBin comparator agrees with pydsge through
+ the last standard non-periodic prefix, period 101, but the full 185-period
+ periodic cycle differs materially.  Its largest headline error relative to the
+ pydsge path scale is about $2.11$, against the five-percent diagnostic rule
+@@ -817,23 +831,25 @@
+ stored scales, not percentage welfare losses, but they rule out describing the
+ tested paths as differing only by display rounding.
+ 
+-These discrepancies are not safely remote from the headline effect.  The
+-selected extrema occur on or within one quarter of lower-bound failure dates,
+-and no same-object quantitative error bound shows that the fallback is
+-harmless there.  The direct verdict is therefore:
++For the selected B16 regeneration paths, the headline-style extrema occur on
++or within one quarter of their lower-bound failure dates. No quantitative
++bound establishes that fallback error is harmless for those quantities.
++This diagnoses the local reconstruction; it does not transfer its flags,
++failure dates, or numerical differences to D140's author-output paths.
++The combined verdict is therefore:
+ \begin{equation}
+ \begin{gathered}
+-\text{the public author-output magnitudes are reproduced, but they are not}\\
+-\text{independently validated as exact structural OBC effect sizes.}
++\text{the public author-output magnitudes are reproduced;}\\
++\text{the tested B16 regeneration fails exact regime acceptance.}
+ \end{gathered}
+ \label{eq:reader-p5-obc-verdict}
+ \end{equation}
+ 
+-This distinction is scientifically relevant.  It tells the committee whether
+-the numbers may be described as the response of a self-consistent exact
+-lower-bound equilibrium, or more narrowly as outputs of the released accepted
+-approximation method.  It is not a small-print warning appended because all
+-models are imperfect.
++An independently checked, source-complete regeneration of the exact author
++headline remains unestablished. That conclusion concerns missing
++author-object verification; the demonstrated regime failure concerns B16.
++Neither the failure of B16 nor the absence of D140 flags supplies the missing
++same-object proof.
+ 
+ \section{The published tables and figures are not all the same object}
+ % BGS-VISUAL-P087 (D094)
+@@ -929,12 +945,12 @@
+ objects.
+ \item The captured sampler and public author outputs reproduce central tables,
+ graph routes, and the three headline magnitudes.
+-\item The posterior has a live economically important ridge; current evidence
++\item The local active-liquidity candidate has an economically important ridge; current evidence
+ does not cleanly allocate the episode between financial amplification and
+ shock variances.
+-\item The official lower-bound masks fail the available exact spell tests, and
+-no quantitative bound shows that the fallback error is harmless at the
+-headline dates.
++\item The local reconstructed paths under the author's masks fail the available exact spell tests, and
++no quantitative bound shows that the fallback error is harmless at their
++selected headline-style dates. These are not D140's author-output paths.
+ \end{enumerate}
+ 
+ These are not five endings or a balance between praise and criticism.  They
+@@ -1028,14 +1044,14 @@
+ IV is the correct response: preserve source-supported interpretations and test
+ the consequences.
+ 
+-The strongest computational problem is more direct.  The public author-output
+-route reproduces the headline values, but the official lower-bound masks do not
+-pass the exact binding/slack inequalities under current independent checks.
+-There are no accepted exact candidates for the 74 binding-dominated exported
+-events, forced alternatives differ materially, and the headline extrema are
+-near failed dates.  It is therefore wrong relative to the evidence to describe
+-the replayed magnitudes as independently validated exact structural OBC
+-effects.  This failed stronger reading does not erase the objects that passed
++The computational targets must also remain distinct. The public D140
++author-output route reproduces the headline values and reports no flags for
++its baseline and final all-LSAP-removal paths. On extracted local B16 paths,
++the 74 family-4 exit-to-slack events have no accepted exact candidate in the
++tested finite domain; forced alternatives differ materially, and selected
++B16 extrema occur near failed dates. These failures do not establish failure
++of the author paths. Independent exact author-object regeneration is still
++unestablished. This limitation does not erase the objects that passed
+ their own tests.  It tells us exactly how the affirmative conclusion must be
+ bounded: a coherent mechanism, a declared cross-software candidate, and
+ replayable public outputs, without an independently validated exact regime
+@@ -1050,8 +1066,9 @@
+ than a unique full BGS model.
+ % BGS-VISUAL-RECALL-D256
+ \typeout{BGS-VISUAL-RECALL-RENDER:D256}
+-That boundary controls the evidence: every later technical result is tied to
+-this declared candidate.
++That boundary controls the evidence: each technical result retains its own
++generating model. Author-output replay, B16 and D246 diagnostics, and the
++later active-liquidity comparisons cannot exchange their results.
+ 
+ The failed exact-regime reading narrows the claim; it does not remove the
+ positive results that passed their own tests.  Those restricted claims are the
+@@ -1065,8 +1082,9 @@
+ object with bounded multipoint likelihood support;
+ \item central tables and public author-output headline quantities are
+ reproducible from the captured public objects; and
+-\item all major unresolved source questions have been reduced to finite
+-branches, unit/timing guards, or falsifiable reconstruction targets.
++\item the inspected source questions are stated as candidate branches,
++unit and timing discrepancies, or falsifiable reconstruction targets; the
++listed family is not exhaustive.
+ \end{enumerate}
+ 
+ The posterior ridge and exact-regime failure limit how far those findings can
+@@ -1114,7 +1132,7 @@
+ 
+ Until such evidence appears, the committee can use the mechanism and the
+ restricted reproduction, but it should report the headline magnitudes as
+-replayed author-approximation outputs rather than independently validated exact
++replayed author outputs, with independent exact validation still unestablished for
+ structural QE effects.
+ 
+ \gentleaside{The final answer is not that the glass is half full or half empty.
+--- integrated_v4/source/paper_appendix_mathematical_issues_reader_chapter.tex
++++ working/source/paper_appendix_mathematical_issues_reader_chapter.tex
+@@ -197,9 +197,11 @@
+ \subsubsection{What differs}
+ 
+ The printed C.77 row capitalizes entrants from assets previously held by banks.
+-A code comparator uses total economy-wide capital and bonds.  These are not two
+-notations for one base: the difference is exactly the value held by households
+-and the central bank.
++A pure total-asset comparator changes both steady weights and quantity
++deviations to economy-wide capital and bonds. The historical YAML has a third,
++hybrid law: bank-held steady weights multiply total-quantity deviations.
++These are three capitalization laws, with different responses to asset growth
++and ownership transfers.
+ 
+ \subsubsection{The twenty-unit holder swap}
+ 
+@@ -208,7 +210,10 @@
+ $\omega/\gamma=.1$, entrant net worth is $17$ under the total-asset reading but
+ falls from $10$ to $8$ under the bank-held reading.  The second reading lets a
+ holder swap reduce future bank capacity; the first makes it insensitive to that
+-swap.  Hence the subscript changes persistence in the QE mechanism.
++swap. The historical hybrid is also insensitive to this fixed-price transfer
++when total quantities stay fixed, but its bank-held weights distinguish it
++from the pure total-asset comparator when total quantities change. Hence the
++subscript changes persistence in the QE mechanism.
+ 
+ \subsubsection{Where to check it}
+ 
+@@ -281,9 +286,10 @@
+ 
+ \subsubsection{The two objects}
+ 
+-Emergency liquidity can have a zero model steady state.  Its model equation is
+-then a level deviation, $L^q_t-L^q=L^q_t$, while a reported balance-sheet
+-series may be GDP-scaled, $\widetilde L_t=L^q_t/(P_tY_t)$.  The latter is a
++Emergency liquidity can have a zero model steady state. Its real model
++quantity is then a level deviation, $L^q_t-L^q=L^q_t$. The corresponding
++nominal stock is $L^{q,nom}_t=P_tL^q_t$, so a reported GDP ratio is
++$\widetilde L_t=L^q_t/Y_t=L^{q,nom}_t/(P_tY_t)$. The latter is a
+ measurement transformation, not a logarithm of a zero baseline.
+ 
+ \subsubsection{Why the unit distinction matters}
+--- integrated_v4/source/part_iv_candidate_and_evidence_archive.tex
++++ working/source/part_iv_candidate_and_evidence_archive.tex
+@@ -230,13 +230,13 @@
+ Inherited source & What BGS borrows & Where it appears in this document \\
+ \midrule
+ GK2013 & banker net worth, incentive constraint, asset spreads, QE portfolio
+-balance & Chapter 3 \\
++balance & Chapter 6 \\
+ SW2007 & habit consumption, investment adjustment, utilization, Calvo price
+-and wage setting, observables & Chapter 4 \\
+-GI2015 OccBin & two-regime piecewise-linear lower-bound logic & Chapter 5 \\
+-Boehl 2021 & efficient spell-duration representation for OBCs & Chapter 6 \\
++and wage setting, observables & Chapter 7 \\
++GI2015 OccBin & two-regime piecewise-linear lower-bound logic & Chapters 8 and 10 \\
++Boehl 2021 & efficient spell-duration representation for OBCs & Chapters 9 and 11 \\
+ Boehl--Strobel 2020 & applied ZLB estimation architecture and EnKF boundary &
+-Chapter 7 \\
++Section 14.1 \\
+ \bottomrule
+ \end{tabular}
+ \end{center}
+@@ -260,9 +260,9 @@
+ \toprule
+ Economic object & GK/SW notation & BGS notation here & Reconstruction rule \\
+ \midrule
+-Safe household return & GK $R_{t+1}$; SW $r_t-E_t\pi_{t+1}$ &
+-$R^d_t$, $r^d_t$, $rr_t$ & deposits are the BGS safe/intermediary baseline;
+-distinguish nominal and real timing \\
++Household funding return & GK $R_{t+1}$; SW $r_t-E_t\pi_{t+1}$ &
++$R^d_t$, $r^d_t$, $rr_t$ & distinguish a nominally safe payoff from its
++realized real payoff and first-order expected real return \\
+ Capital-claim price & GK $Q_t$; SW $q_t$ & $Q_t$, $q^k_t$ & level price
+ $Q_t$ and log-deviation $q^k_t$ must not be confused \\
+ Government-bond price & GK $q_t$ & $Q^b_t$, $q^b_t$ & use superscript $b$ in
+@@ -397,7 +397,8 @@
+ a^L_t&=\frac{\nu_{L,t}+\lambda_L}{\lambda_{k,t}-\nu_{k,t}},\\
+ a^N_t&=\frac{\nu_{n,t}}{\lambda_{k,t}-\nu_{k,t}}.
+ \end{align}
+-This display is useful because it separates the three forces that determine
++The displayed capacity form assumes $\lambda_{k,t}>\nu_{k,t}$ and
++interior holdings, as in the bank FOCs. This display separates the three forces that determine
+ bank capital demand: bond holdings, liquidity, and net worth. A candidate BGS
+ model that does not preserve this decomposition is not a faithful
+ reconstruction of Appendix C.
+@@ -996,7 +997,7 @@
+ stock. In Appendix C numbering this is the capital law C.59:
+ \begin{equation}
+ k_t=\frac{1-\delta}{\gamma}k_{t-1}
+-+\left(1-\frac{1-\delta}{\gamma}\right)\hat i_t
+++\left(1-\frac{1-\delta}{\gamma}\right)i_t
+ +\left(1-\frac{1-\delta}{\gamma}\right)(1+b_i)\gamma^2S''v_{i,t}.
+ \label{eq:branch-eq8a}
+ \end{equation}
+@@ -1006,7 +1007,7 @@
+ \begin{equation}
+ \text{SW/Pfeifer comparator:}\qquad
+ k_t=\frac{1-\delta}{\gamma}k_{t-1}
+-+\left(1-\frac{1-\delta}{\gamma}\right)\hat i_t
+++\left(1-\frac{1-\delta}{\gamma}\right)i_t
+ +\left(1-\frac{1-\delta}{\gamma}\right)\gamma^2S''v_{i,t}.
+ \label{eq:branch-eq8b}
+ \end{equation}
+@@ -1522,13 +1523,16 @@
+ % BGS-VISUAL-P197 (D207)
+ \BGSVisualPlacement{P197}
+ 
+-The same-surface bridge asks whether the restricted source-led interpretation
+-of the BGS model is merely a one-stack numerical accident. The candidate
+-surface fixes central-bank liquidity intensity near the defensible boundary
+-and uses the source-favored branch choices described earlier in the monograph.
+-It is not the full unique BGS model. It is not a proof of all published
+-claims. It is a test of whether one carefully specified local surface has a
+-consistent likelihood representation in pydsge and Dynare.
++The same-surface bridge compares the historical limited-B16 implementation
++in pydsge and Dynare. The D139A input fixes central-bank liquidity intensity
++at $\lambda_{cbl}=0.149$. It retains the YAML investment-capital loading
++$k_1\gamma^2S''\epsilon^i_t$, without the additional $1+b_i$ implied by
++the primitive shock under the normalized investment Euler equation. It also
++retains the YAML liquidity-value helper described earlier. These are the
++historical implementation choices being compared, not newly endorsed
++source corrections. The test asks whether this specified local model has a
++consistent likelihood representation in the two programs; it does not select
++the full BGS model or settle the source discrepancies.
+ 
+ The experimental question is: if two independent software languages receive
+ the same equations, data, observables, parameter vector, prior convention, and
+@@ -1660,28 +1664,28 @@
+ author-output path reproduces them, while the independent local reconstruction
+ still has unresolved model-design and surface-matching boundaries.
+ 
+-There are two caveats. The first is numerical and narrow: a few
+-no-policy-shock paths report nonlinear simulation flags in the author-output
+-computation. The headline paths nevertheless reproduce the reported
+-magnitudes, and the author's own counterfactual construction does not treat
+-those flags as a headline veto. This caveat should make the reader cautious
+-about over-interpreting the simulation path, but it does not support a claim
+-that the published counterfactual table is wrong.
+-
+-The second caveat is more structural. Replaying the author-output arrays is
+-not the same as validating the official cumulative policy masks as exact OBC
+-counterfactuals. That distinction is the subject of the next section.
++The D140 replay reports zero runtime flags for the baseline and the final
++all-LSAP-removal path. The no-monetary-policy-shock and no-CBL paths each
++report flags for 8 of 2,000 draws. Those intermediate flags do not establish
++failure of the headline comparison. Conversely, zero runtime flags alone do
++not independently verify every equation and regime inequality of the full
++author object.
++
++The next section changes target to extracted paths from the historical
++limited-B16 reconstruction. Its detailed regime failures concern that local
++model under the author's cumulative masks, not D140's stored author draws.
+ 
+ \section{Exact OBC Validation Of The Official Counterfactual Masks}
+ % BGS-VISUAL-P199 (D209)
+ \BGSVisualPlacement{P199}
+ 
+-The lower-bound problem adds one more validation step beyond ordinary finite
+-simulation. In a linear model without occasionally binding constraints, a
+-counterfactual path can often be judged by whether the state recursion and
+-measurement equations produce finite arrays. In an OBC model, that is not
+-enough. The path must also be consistent with the lower-bound regime that the
+-solver says is active.
++A linear counterfactual already requires the declared state and measurement
++equations, the initial conditions, and any terminal continuation to hold
++within stated residual tolerances. Finite arrays alone do not establish any
++of those requirements. An OBC counterfactual additionally requires the path
++to satisfy the inequalities of the lower-bound regime that the solver says
++is active. The following tests concern the historical B16 reconstruction
++under the author's cumulative masks.
+ 
+ Here the scientific outcome is a sign pattern, not visual similarity. For
+ every date labelled binding, the path must imply a notional rate on the
+@@ -1709,15 +1713,13 @@
+ still produce numbers, but those numbers are not the solution of an accepted
+ exact regime sequence.
+ 
+-This is precisely where the BGS counterfactual evidence now stands. We first
+-inspected the official cumulative policy masks used by the public
+-counterfactual replay. The pydsge OBC flag for those masks was code \(1\). That flag
+-does not mean a catastrophic nonlinear failure: it is not the more severe flag
+-\(2\). But it also does not mean exact OBC acceptance. It means that no exact
+-\((l,k)\) pair was accepted and that the calculation used a fallback
+-approximation. Therefore the official cumulative-mask effect sizes should be
+-described as author-output approximation outputs unless and until an exact
+-regime pair is found.
++For the tested B16 paths, applying the author's cumulative masks returned
++pydsge OBC flag \(1\). No exact \((l,k)\) pair was accepted in the tested
++domain, and the selector returned a fallback path. Flag \(2\) marks
++exhaustion of the fallback search bound; it does not by definition mean a
++nonlinear numerical catastrophe. The B16 quantities therefore lack exact
++regime acceptance. This is a failure of the tested reconstruction, not a
++demonstration that the D140 author headline fails its own regime test.
+ 
+ The next calculation asked whether forcing nearby regime paths could remove
+ this concern.
+@@ -1822,13 +1824,12 @@
+ family-4 exit margins match, all their signs match, all active best-pair margins
+ match, and the independent scan finds zero exact candidates.
+ 
+-The conclusion is narrow but important. The public author-output path is
+-reproducible as a runtime and stored-output object. The official cumulative
+-policy-mask effect sizes are not yet validated as exact structural OBC
+-counterfactuals. The latest event-level evidence strengthens the lower-bound
+-warning rather than removing it: the current official-mask paths are best
+-described as author-output approximation objects, not as independently
+-validated exact lower-bound counterfactual paths.
++The public author-output path is reproducible as a stored-output object.
++The event-level evidence instead shows failed exact regime acceptance for the
++tested B16 reconstruction. Its masked paths are local fallback outputs, not
++author-output arrays. Independent exact regeneration of the author headline
++remains unestablished; the B16 failure is not a proof that the author path
++fails the same test.
+ 
+ This does not establish that the paper is wrong. The direct scientific wording
+ is: the public output reproduces the headline
+@@ -1849,19 +1850,15 @@
+ bind the lower bound. Therefore they cannot decide whether the official
+ cumulative policy masks are exact lower-bound counterfactuals.
+ 
+-For a committee reader, the distinction is simple. The Dynare OccBin adapter
+-shows that the lower-bound machinery can be made to work in a diagnostic
+-model copy. It does not show that the official BGS policy masks choose an
+-accepted exact lower-bound regime path. The official-mask evidence still says
+-that all 145 flagged official-mask events have zero accepted exact candidate,
+-that all sixteen official-mask rows in the independent quantity calculation are
+-OBC-flagged, and that no accepted approximation-error bound is available for
+-the headline quantities. That evidence keeps exact structural OBC validation
+-and structural effect-size validation outside what the present evidence
+-establishes. This limitation matters because it prevents the reader from
+-mistaking a reproducible finite calculation for an exact lower-bound
+-equilibrium; it does not weaken the separate result that the released arrays
+-reproduce the headline numbers.
++The Dynare OccBin adapter shows that the lower-bound machinery works in a
++diagnostic model copy. For the separate B16 masked-path test, all 145 flagged
++events have zero accepted candidate in the tested regime family, and all
++sixteen rows in the independent quantity calculation are OBC-flagged. No
++accepted approximation-error bound was established for those local effects.
++Those findings prevent exact structural interpretation of the B16 fallback
++paths. They do not transfer that failure to D140, whose stored author arrays
++reproduce the published headline numbers. Independent exact regeneration of
++the author object remains a separate uncompleted task.
+ 
+ \section{Why Active Liquidity Is Still A Model-Design Problem}
+ 
+@@ -1899,9 +1896,12 @@
+ L^q_t-L^q=L^q_t.
+ \label{eq:liquidity-zero-steady-state-repeat}
+ \end{equation}
+-The measurement equation may still report a GDP-scaled object,
+-\[
+-\widetilde L_t=\frac{L^q_t}{P_tY_t},
++The measurement equation may still report a GDP-scaled object. With real
++liquidity $L^q_t$ in the balance sheet above and nominal liquidity
++$L^{q,\mathrm{nom}}_t=P_tL^q_t$, the same ratio is
++\[
++\widetilde L_t=\frac{L^q_t}{Y_t}
++             =\frac{L^{q,\mathrm{nom}}_t}{P_tY_t}.
+ \]
+ but this is not a license to substitute a logged observable directly into the
+ bank incentive constraint. Therefore a posterior difficulty near
+@@ -1959,15 +1959,17 @@
+ \]
+ An OccBin solver, and the author-style lower-bound solver in this project,
+ both work by guessing \(s_{1:T}\), solving the conditional linear system, and
+-then checking whether the guessed path is self-consistent. If the guessed path
+-is self-consistent, the method has found an exact lower-bound path. If not, the
+-method can still return a finite fallback path, but that path is only an
+-approximation object.
++then checking whether the guessed path is self-consistent. If the equations,
++inequalities and terminal continuation all hold, this is a solution of the
++declared piecewise-linear, anticipated-path problem. It does not thereby
++solve the original nonlinear stochastic economy exactly. If acceptance fails,
++the method can still return a finite fallback path whose error remains to be
++assessed.
+ 
+ That distinction is the core of the unresolved issue. The model may be perfectly
+ reasonable, and the method may be perfectly standard, but exactness requires
+-an accepted regime path. The current BGS evidence says the official masks do
+-not deliver one. In the report notation, the selector margins
++an accepted regime path. On the tested B16 reconstruction the author's masks
++do not deliver one. In the report notation, the selector margins
+ \[
+ m_j(l,k,q_t)=b_j(l,k)q_t+b_j^0(l,k)-\bar i
+ \]
+@@ -2002,13 +2004,15 @@
+ test. But similarity of outputs is not proof of exactness. Exactness requires
+ the regime inequalities to hold everywhere on the claimed path.
+ 
+-This also explains the h185 failure. The 185-period periodic-cycle path is not
+-wildly different from pydsge at every point, but its full-path diagnostic still
++The h185 comparison concerns a different model: the later active-liquidity
++candidate and its D286 extracted inputs, not the B16 or D140 arrays. Its
++185-period periodic-cycle path is not different from pydsge at every point,
++but its full-path diagnostic still
+ has a maximum common-variable difference of about \(166.41\), a headline
+ difference of about \(22.44\), and a path-scale ratio of about \(2.11\),
+ against a \(0.05\) rule. Thus the full-path comparison fails that quantitative
+-approximation screen. Separately, the regime-inequality failures prevent an
+-exact structural counterfactual claim.
++approximation screen. Separately, that candidate's regime-inequality failures
++prevent an exact structural counterfactual claim for its tested paths.
+ 
+ The mathematical lesson is therefore subtle but simple:
+ \[
+@@ -2018,8 +2022,9 @@
+ applicable regime inequality to hold on the claimed path, with the terminal
+ continuation checked. A nonzero error bound can instead justify a controlled
+ approximation to specified quantities. It cannot make the approximate path
+-exact. The present official-mask evidence supports neither exact acceptance
+-nor an accepted full-path quantitative approximation bound.
++exact. The B16 and later active-liquidity tests support neither exact
++acceptance nor an accepted full-path quantitative approximation bound for
++their respective local paths.
+ 
+ \section{Author Method Versus OccBin}
+ % BGS-VISUAL-P201 (D211)
+@@ -2044,19 +2049,21 @@
+ OccBin gives a clean canonical baseline for lower-bound regime logic. It is the
+ right comparison method because it asks the same mathematical question:
+ which regime sequence satisfies the inequalities? In the current evidence, the
+-Dynare/OccBin adapter passes the diagnostic smoke test and the prefix/boundary
+-check, but the full path still fails the acceptance bound. So OccBin confirms
+-the same blockage at the level of method.
++Dynare/OccBin adapter passes the diagnostic smoke test. The later
++active-liquidity comparator agrees on a 101-period prefix and selected
++boundary checks, but its 185-period full path fails the approximation screen.
++These are results for that reconstructed candidate; they do not invalidate
++OccBin as a method or establish a failure of the stored author output.
+ 
+ \paragraph{What is missing in both.}
+ An accepted exact regime path would support exact validation. A separate
+ error analysis could support a quantitatively controlled approximation to the
+ headline effects, with its uncertainty reported. These are different outcomes.
+ 
+-The practical conclusion is that the author approximation is a serious
+-candidate in the restricted sense that it reproduces the official output and
+-the same-surface diagnostic bridge. It is not an exact lower-bound validation,
+-because the official path still fails the regime-inequality test.
++The author-output replay and the local B16 comparison remain separate
++positive and negative results. The first recovers the headline arithmetic;
++the second fails exact regime acceptance on the tested reconstructed paths.
++An independent exact regeneration of the author object remains unestablished.
+ 
+ \section{Why These Methods Must Be Inexact When The Regime Test Fails}
+ 
+@@ -2073,9 +2080,10 @@
+ a change of regime does not by itself prove discontinuity. Large path
+ changes, cycles, or nonexistence require evidence from the particular system.
+ 
+-Third, replay and regime acceptance ask different questions. The official
+-calculation can reproduce stored quantities while failing its assigned
+-inequalities. Finally, an unresolved source convention must be declared in
++Third, replay and regime acceptance ask different questions. D140 recovers
++the stored author headline, whereas the historical B16 masked paths fail
++their tested regime inequalities. Those are different inputs and models.
++Finally, an unresolved source convention must be declared in
+ the model before any solver can test it. No search method supplies missing
+ economic assumptions. These facts explain the limits of the returned paths;
+ they do not prove that all regime-search methods must fail on this model.
+@@ -2135,10 +2143,10 @@
+ the stored output.
+ 
+ \paragraph{Exact structural OBC counterfactual validation.}
+-This is the claim that the official cumulative policy masks correspond to an
+-accepted lower-bound regime path. The current evidence does not support that
+-upgrade. The official masks reproduce the author-output numbers, but D153
+-found OBC flag \(1\), meaning that no exact \((l,k)\) pair was accepted and a
++This is the claim that a specified model and its cumulative policy masks
++produce an accepted lower-bound regime path. D140 recovers the author-output
++numbers. D153 instead tests the historical B16 reconstruction and
++finds OBC flag \(1\), meaning that no exact \((l,k)\) pair was accepted and a
+ fallback approximation was used. D155 and D157 show that moving toward stronger
+ or forced regime paths changes the counterfactual arrays materially rather
+ than only cosmetically. D160--D165 add event-level evidence: the dominant
+@@ -2146,15 +2154,15 @@
+ 74 binding-dominant exported event vectors finds zero exact candidates. The
+ only full-vector diagnostic mismatches found in that scan are inactive
+ family-1 entries at \(l=0\), where the selector guard does not use family 1.
+-Therefore the supported statement is
+-\[
+-\Delta x^{official\ masks}
++For that B16 diagnostic, the supported statement is
++\[
++\Delta x^{B16,\,masks}
+ =
+-\hbox{author-output approximation replay},
++\hbox{local fallback output},
+ \]
+ not
+ \[
+-\Delta x^{official\ masks}
++\Delta x^{B16,\,masks}
+ =
+ \hbox{validated exact structural OBC effect}.
+ \]
+@@ -2231,13 +2239,11 @@
+ author-output path reproduces the paper's headline LSAP
+ counterfactual magnitudes for inflation, investment, and consumption. That
+ result blocks a careless accusation that the headline numbers cannot be
+-reproduced as stored author-output objects. But the latest exact-OBC
+-validation checks also show that the official cumulative masks have not been
+-established as exact structural lower-bound counterfactuals. The replayed effect
+-sizes are therefore best described as author-output approximation outputs
+-until an accepted regime path or independent exact comparator is available.
+-The replay success and regime-test failure together determine what remains open
+-in the source-level reconstruction.
++reproduced as stored author-output objects. Separate exact-OBC checks on
++the local B16 reconstruction fail within the tested regime domain. Those
++failures do not determine the exactness of D140's paths. The replayed effect
++sizes retain their author-output interpretation; independent exact
++regeneration of that same object remains unestablished.
+ 
+ The fourth conclusion is therefore not a restart from the equations: it names
+ the mathematical boundaries that prevent the preceding computational evidence
+--- integrated_v4/source/errors_and_gaps_linear_synthesis.tex
++++ working/source/errors_and_gaps_linear_synthesis.tex
+@@ -101,49 +101,54 @@
+ marginal cost.  Two findings affect this sequence before it ever reaches a
+ bank or a likelihood.
+ 
+-\subsection{The investment disturbance is normalized in two incompatible ways}
++\subsection{The investment disturbance must retain one normalization}
+ % BGS-VISUAL-RECALL-D097
+ \typeout{BGS-VISUAL-RECALL-RENDER:D097}
+ \BGSVisualRecall{P052}{The normalization choice is economically visible:}{The two readings create different future capital services.}
+ 
+ \subsubsection{Where the two readings first separate}
+ 
+-The BGS capital law and a retained Smets--Wouters comparator attach different
+-coefficients to the investment-specific disturbance.  In the BGS reading,
+-equation~\eqref{eq:reader-branch-investment-bgs} contains
+-$(1+\beta)\gamma^2S''$; in the comparator,
+-equation~\eqref{eq:reader-branch-investment-sw} omits $(1+\beta)$.  Subtracting
+-the two laws gives
++Let $b_i=\beta\gamma^{1-\sigma_c}$ be the discount coefficient in the
++investment first-order condition. The primitive efficiency disturbance
++$v_{i,t}$ and the disturbance $\varepsilon^i_t$ in the divided investment
++equation satisfy
++\[
++v_{i,t}=(1+b_i)\gamma^2S''\varepsilon^i_t.
++\]
++The same primitive disturbance must enter accumulation. The source law in
++equation~\eqref{eq:reader-branch-investment-bgs} and the retained comparator
++in equation~\eqref{eq:reader-branch-investment-sw} differ by $(1+b_i)$
++when the written normalized disturbance is held fixed. In the notation just
++defined, their difference is
+ \begin{equation}
+ k^A_t-k^B_t
+ =\left(1-\frac{1-\delta}{\gamma}\right)
+-\beta\gamma^2S''v_{i,t}.
++b_i\gamma^2S''\varepsilon^i_t.
+ \label{eq:audit-summary-investment-difference}
+ \end{equation}
+ The symbols have a physical job.  The depreciation rate is $\delta$, trend
+ growth is $\gamma$, $S''$ is the local curvature of installation costs, and
+-$v_{i,t}$ is the investment disturbance.  The superscripts $A$ and $B$ do not
+-name better and worse economies; they name the two normalization conventions.
+-
+-Both conventions can be coherent.  Under one, $v_{i,t}$ is a primitive
+-investment-efficiency disturbance.  Under the other, it is already scaled
+-into the divided investment equation.  The error occurs when the definition
+-from one convention is combined with the coefficient from the other.  The
+-same numerical shock is then counted too much or too little.
+-
+-With $\beta=.99$, $\gamma=1$, $\delta=.025$, $S''=1$, and $v_{i,t}=.10$,
+-the capital contribution is $0.004975$ under the BGS normalization and
+-$0.0025$ under the comparator.  The $0.002475$ difference is not trapped in
++$\varepsilon^i_t$ is the normalized investment disturbance. The superscripts
++$A$ and $B$ name two equations evaluated at that same written disturbance.
++
++A consistent normalization changes the disturbance in both investment and
++accumulation and rescales its standard deviation. It then describes the same
++economy. The error occurs when the disturbance definition from one convention
++is combined with the coefficient from the other.
++
++With $\beta=.99$, $\gamma=1$, $\delta=.025$, $S''=1$, and $\varepsilon^i_t=.10$,
++the capital contribution is $0.004975$ with the full loading and
++$0.0025$ after its factor $(1+b_i)$ is dropped. These are different shock
++processes at the fixed written innovation. The $0.002475$ difference is not trapped in
+ one row.  It moves future capital services, the rental payoff, Tobin's $q$,
+ and the bank's valuation of a capital claim.  It can therefore change both the
+ size and the timing of the reported QE response.
+ 
+ \subsubsection{What the evidence supports}
+ 
+-The public materials preserve both conventions but do not justify mixing
+-them.  The correct reconstruction therefore treats the normalization as an
+-explicit candidate choice and keeps the disturbance definition beside its
+-coefficient.  The full investment first-order condition, adjustment-cost
++The public materials do not justify mixing the two disturbance definitions.
++The reconstruction therefore keeps the primitive-to-normalized conversion
++beside its coefficient. The full investment first-order condition, adjustment-cost
+ derivation, and the two candidate laws appear where
+ equations~\eqref{eq:reader-branch-investment-bgs} and
+ \eqref{eq:reader-branch-investment-sw} were introduced.  A decisive resolution
+@@ -161,15 +166,20 @@
+ stock, where $U_t$ is utilization.  A claim bought at the end of $t-1$ earns
+ the date-$t$ payoff
+ \begin{equation}
+-R^k_tQ_{t-1}=MC_tMPK_t+(1-\delta)Q_t.
++R^k_tQ_{t-1}=MC_t[U_tJ_t-\Psi(U_t)]+(1-\delta)Q_t,
++\qquad J_t=\frac{\alpha F_t}{K^s_t}.
+ \label{eq:audit-summary-capital-payoff}
+ \end{equation}
+ The left side is the gross return times yesterday's purchase price.  On the
+-right, the inherited machine supplies today's marginal product $MPK_t$, while
+-the undepreciated machine is worth $(1-\delta)Q_t$ at the end of today.
++right, $F_t=Y_{m,t}+\gamma^t\Phi$ is gross production before fixed costs,
++and $J_t$ is the output gained from one more capital-service unit. Each
++inherited installed unit supplies $U_t$ service units and bears the source's
++utilization cost $MC_t\Psi(U_t)$. The undepreciated machine is worth
++$(1-\delta)Q_t$ at the end of today. The operating payoff in source C.8 is
++net of utilization costs; $R^k_t$ is the total gross return.
+ 
+ Using $K^p_t$ directly in current production lets a newly installed machine
+-produce before installation is complete.  That changes $MPK_t$, the direct
++produce before installation is complete. That changes $J_t$, the direct
+ household asset-pricing condition, the bank's capital shadow value, and the
+ date at which investment can lower marginal cost.  Unlike the shock
+ normalization, this is not a surviving economic branch once the level payoff
+@@ -193,7 +203,6 @@
+ scaled before the investment, inflation, and consumption magnitudes can be
+ interpreted structurally.
+ 
+-\pagebreak[4]
+ \section{Second Break: Bank Valuation, Entrant Funds, and the Long Bond}
+ % BGS-VISUAL-P090 (D098)
+ \BGSVisualPlacement{P090}
+@@ -218,41 +227,52 @@
+ H_t=(1-\theta)+\theta(1+\mu_t)\nu_{n,t}.
+ \label{eq:audit-summary-c75-product}
+ \end{equation}
+-$M_t$ is the household stochastic discount factor between $t-1$ and $t$;
++$M_t$ is the household marginal-utility ratio between $t-1$ and $t$, with
++the constant time discount kept outside this ratio;
+ $H_t$ adjusts the value of bank net worth for banker survival and continuation.
+ The product-rule expansion in equation~\eqref{eq:reader-branch-sdf-product} is
+-not controversial.  The conflict appears when the household discount factor
+-is translated into a dated deposit return.  Ordinary denominator logic gives
+-\begin{equation}
+-\widehat M_t=-r^d_{t-1},
++not controversial. The conflict appears when a conditional pricing relation
++is identified with a realized multiplier ratio. Under the safe-real-return
++normalization used for this local comparison, the first-order household Euler
++condition gives
++\begin{equation}
++E_{t-1}\widehat M_t=-r^d_{t-1},\qquad
++\widehat M_t=-r^d_{t-1}+\xi^M_t,\qquad E_{t-1}\xi^M_t=0,
+ \label{eq:audit-summary-c75-minus}
+ \end{equation}
+-whereas the printed linear C.75 row carries a positive lagged deposit-return
+-term.
+-
+-Under the two readings, the same positive deposit-return movement pushes the
+-reported bank discount factor in opposite directions.  It then changes the
+-present value of capital, government-bond, and internal-fund payoffs.  Moving
+-the date also changes information: $r^d_{t-1}$ is known when old-bank net worth
+-is realized, while a current return is determined with current choices.
++where $\xi^M_t$ is valuation news. A pathwise equality without this innovation
++requires perfect foresight or an explicit suppression of that news. A
++nominally safe deposit instead requires the realized inflation conversion as
++well. The printed linear C.75 row carries a positive lagged deposit-return
++term, in conflict with this conditional negative contribution.
++
++The positive and negative conditional contributions push expected bank
++valuation in opposite directions. Realized valuation also contains
++$\xi^M_t$ and banker-continuation news. These terms change the present value
++of capital, government-bond, and internal-fund payoffs. Moving the date also
++changes the conditioning information.
+ Consequently, one cannot flip the sign in C.75 while leaving the bank
+ shadow-value and net-worth equations untouched.
+ 
+-The level derivation favors the conventional negative log-discounting sign.
+-The printed positive row remains genuine source evidence, so the report does
+-not quietly call it a typographical error.  It preserves two candidate
+-economies and propagates each sign through the first bank-value equations.  An
+-author correction or a level-to-linear derivation that reconciles the printed
+-sign would settle the branch.
++The checked conditional Euler relation supports the negative contribution.
++The printed positive row remains source evidence. A sign flip alone does not
++define two complete stochastic economies: both still require consistent
++valuation innovations and information sets. An author correction or a full
++level-to-linear derivation reconciling the printed sign would settle the
++source discrepancy.
+ 
+ \subsection{C.77 asks whether new bankers inherit bank-held or economy-wide assets}
+ 
+ The printed entrant-net-worth row capitalizes new bankers from assets
+-previously held by banks.  A code comparator instead uses total economy-wide
+-capital and bonds.  Equations~\eqref{eq:reader-branch-entrant-bank-assets} and
+-\eqref{eq:reader-branch-entrant-total-assets} state those readings; their
+-difference, equation~\eqref{eq:reader-branch-entrant-difference}, is precisely
+-the value held by households and the central bank.
++previously held by banks. Three laws must be distinguished. Equation
++\eqref{eq:reader-branch-entrant-bank-assets} uses bank-held steady weights and
++bank-held quantity deviations. The total-economy comparator in
++\eqref{eq:reader-branch-entrant-total-assets} uses total weights and total
++deviations. The historical YAML hybrid in
++\eqref{eq:reader-branch-entrant-historical-hybrid} uses bank-held weights with
++total quantity deviations. Equation~\eqref{eq:reader-branch-entrant-difference}
++compares the first two laws; it is not the difference between the source and
++the historical hybrid.
+ 
+ The twenty-unit purchase makes the distinction visible without advanced
+ algebra.  Suppose total valued assets remain $170$ while bank-held assets fall
+@@ -261,6 +281,9 @@
+ $10$ to $8$ under the bank-held reading.  The first economy makes entrant
+ capitalization insensitive to a fixed-price holder swap.  The second lets the
+ purchase reduce the asset base from which future bank net worth is rebuilt.
++The hybrid also has no response to this fixed-price, fixed-total-quantity
++transfer, but that observation does not make it the pure total-asset law.
++Its responses to changing total quantities retain the bank-held weights.
+ 
+ That difference changes persistence in the QE mechanism.  Entrant funds feed
+ aggregate bank net worth, future leverage, and future excess returns.  The
+@@ -329,8 +352,9 @@
+ L^q_t-L^q=L^q_t\qquad\hbox{when }L^q=0.
+ \label{eq:audit-summary-liquidity-level}
+ \end{equation}
+-The recorded policy series may instead be scaled by nominal GDP,
+-$\widetilde L_t=L^q_t/(P_tY_t)$.  This ratio is a measurement transformation;
++Here $L^q_t$ is real liquidity. Its GDP ratio is
++$\widetilde L_t=L^q_t/Y_t=L^{q,nom}_t/(P_tY_t)$, where
++$L^{q,nom}_t=P_tL^q_t$. This ratio is a measurement transformation;
+ it is not the logarithm of a zero baseline.
+ 
+ Taking a log deviation from zero is undefined.  Inserting the GDP ratio
+@@ -346,27 +370,38 @@
+ 
+ Liquidity enters the bank balance sheet, incentive constraint, continuation
+ value, old-bank retained earnings, state process, and observation equation.
+-Its steady-state continuation shadow value satisfies
+-\begin{equation}
+-\nu_L=
+-\frac{\beta\theta\rho_{cbl}(\mu\lambda_L+\Omega R)}
+-{1-\beta\theta\rho_{cbl}(1+\mu)},
++The historical YAML helper, with
++$\bar\beta=\beta\gamma^{-\sigma_c}$, uses the fixed point
++\begin{equation}
++\nu_L^{YAML}=
++\frac{\bar\beta\theta\rho_{cbl}(\mu\lambda_L+\Omega R)}
++{1-\bar\beta\theta\rho_{cbl}(1+\mu)},
+ \label{eq:audit-summary-liquidity-shadow}
+ \end{equation}
+-which follows by collecting $\nu_L$ in
+-\begin{equation}
+-\nu_L=\beta\theta\rho_{cbl}
+-\left[(1+\mu)\nu_L+\mu\lambda_L+\Omega R\right].
++which follows by collecting $\nu_L^{YAML}$ in
++\begin{equation}
++\nu_L^{YAML}=\bar\beta\theta\rho_{cbl}
++\left[(1+\mu)\nu_L^{YAML}+\mu\lambda_L+\Omega R\right].
+ \label{eq:audit-summary-liquidity-fixed-point}
+ \end{equation}
+ $\lambda_L$ is the direct relaxation of the incentive constraint,
+ $\rho_{cbl}$ is liquidity persistence, $\Omega R$ is the retained-value term,
+-and $\nu_L$ is the value today of one more unit carried forward.
+-
+-Setting $\lambda_L=0$ does not set $\nu_L=0$ when persistence and retained
+-value remain.  Nor does it remove the lagged liquidity cash flow from old-bank
+-net worth.  By contrast, $\rho_{cbl}=0$ removes the continuation value while
+-leaving a possible one-period direct effect.  Thus a ``no-liquidity''
++and $\nu_L^{YAML}$ is its continuation shadow value. A nonzero denominator
++permits the algebraic solution. A convergent continuation sum further
++requires $|\bar\beta\theta\rho_{cbl}(1+\mu)|<1$.
++
++The source C.38 relation is a distinct specification:
++\[
++\nu_L=\frac{\beta\Omega(R^d-R^L)
++ +\beta\theta\bar M\rho_{cbl}\mu\lambda_L}
++ {1-\beta\theta\bar M\rho_{cbl}(1+\mu)},
++\qquad \bar M=\Lambda_{t+1}/\Lambda_t.
++\]
++It retains the current funding benefit $\beta\Omega(R^d-R^L)$ at
++$\rho_{cbl}=0$, whereas the historical helper becomes zero. Its denominator
++and continuation sum require the corresponding nonzero and absolute-feedback
++conditions. Setting $\lambda_L=0$ need not remove either shadow value, nor
++does it remove lagged liquidity cash flow from old-bank net worth. Thus a ``no-liquidity''
+ counterfactual must define all six affected equations together.  A covariance change or
+ a longer posterior run cannot answer this economic-definition question.
+ 
+@@ -374,16 +409,21 @@
+ 
+ The notional rate $r^s_t$ records what the ordinary policy rule would choose.
+ The actual rate $r^n_t$ is the instrument agents can trade after the lower
+-bound is imposed.  The observed federal-funds series measures that actual
+-instrument plus its steady-state level.  The core distinction is
+-\begin{equation}
+-r^n_t=\max\{0,r^s_t\},
++bound is imposed. Define both as gross-rate log deviations from $\bar R$,
++and let $R_{\min}$ be the gross floor. The observed federal-funds series
++measures the actual net nominal rate. The core distinction is
++\begin{equation}
++r^n_t=\max\{\log(R_{\min}/\bar R),r^s_t\},
+ \qquad
+-r^d_t=r^n_t-E_t\pi_{t+1}+v_{u,t}.
++r^{real}_{t+1}=r^n_t-\pi_{t+1}.
+ \label{eq:audit-summary-rate-roles}
+ \end{equation}
+-Using $r^s_t$ in household and bank pricing lets agents trade at an infeasible
+-negative instrument rate.  Using $r^n_t$ in the regime selector erases the
++Here $r^{real}_{t+1}$ is the realized real-return log deviation and
++$\pi_{t+1}$ is the inflation log deviation. Taking $E_t$ produces the ex
++ante real return. A preference or risk-premium term $v_{u,t}$ belongs to its
++declared pricing condition, not to this realized cash-flow identity.
++Using $r^s_t$ in household and bank pricing lets agents trade below the
++floor. Using $r^n_t$ in the regime selector erases the
+ negative notional distance that tells the lower-bound solver why the floor
+ should bind.  Using $r^s_t$ in the federal-funds observation says that the data
+ record an instrument that was never traded.  The same scalar cannot perform
+@@ -397,15 +437,22 @@
+ 
+ \subsection{The wage-setting row needs the household wage before it can use a gap}
+ 
+-The household's marginal-rate-of-substitution wage is
++BGS's nonseparable household utility in C.1 gives the level relation
++$W^h_t=(C_t-hC_{t-1})L_t^{\sigma_l}$ in C.4. Dividing consumption and
++the real wage by trend growth and taking log deviations therefore gives
+ \begin{equation}
+ w^h_t=\sigma_l l_t+\frac{1}{1-h/\gamma}
+ \left(c_t-\frac{h}{\gamma}c_{t-1}\right),
+ \label{eq:audit-summary-c57-wage}
+ \end{equation}
+-and the wage markup is $\mu^w_t=w_t-w^h_t$.  A union that cannot reset every
++where $\sigma_l$ is labor curvature and $h/\gamma<1$. The consumption
++coefficient is one because the common exponential factor in marginal
++utilities cancels in their ratio. The wage markup
++is $\mu^w_t=w_t-w^h_t$. A union that cannot reset every
+ period chooses a stream of future wage markups.  Aggregating reset and
+-non-reset contracts gives
++non-reset contracts gives the following relation, with
++$b_w=\beta\gamma^{1-\sigma_c}$ and $\kappa_w$ defined by the source wage
++reset and Kimball-curvature coefficients:
+ \begin{align}
+ w_t={}&\frac{1}{1+b_w}(w_{t-1}+\iota_w\pi_{t-1})
+  +\frac{b_w}{1+b_w}E_t(w_{t+1}+\pi_{t+1})\notag\\
+@@ -429,15 +476,21 @@
+ \subsection{Observed data are transformations of the model, not renamed states}
+ 
+ The hidden economy does not report itself in the units used by a statistical
+-release.  Three representative transformations are
++release. Let $\bar\gamma$ be quarterly log trend growth, $y_t$ the output
++log deviation, and $\bar\pi+\pi_t$ quarterly log inflation. In the
++gross-rate log coordinates just declared, three transformations are
+ \begin{align}
+ g^{Y,obs}_t&=100[\bar\gamma+y_t-y_{t-1}],\\
+ \pi^{obs}_t&=400(\bar\pi+\pi_t),\\
+-FFR^{obs}_t&=400(\bar r+r^n_t).
++FFR^{obs}_t&=400(\bar R e^{r^n_t}-1)
++ \simeq400(\bar R-1)+400\bar R r^n_t.
+ \label{eq:audit-summary-observation-transformations}
+ \end{align}
+ Output growth is a difference plus trend, inflation and the traded policy rate
+ are annualized, and balance-sheet stocks need their own level-to-GDP maps.
++The rate formula uses simple annualization of a quarterly net rate; the
++historical YAML's rate variable is already in quarterly percentage points,
++so that variable receives only a factor of four after its net-rate intercept.
+ Flexible output is yet another model allocation, obtained by removing nominal
+ rigidities and markup shocks; it is not a trend fitted after inspecting the
+ data.
+@@ -682,45 +735,60 @@
+ the remaining full-path lower-bound discrepancy can no longer be dismissed as
+ an unmapped starting state.
+ 
+-\subsection{The posterior contains an economically important ridge}
+-
+-The likelihood can fit similar observations by assigning different shares of
+-the episode to persistent bank amplification and to investment or policy
+-disturbances.  Separated chains begun on negative, central, and positive parts
++\subsection{The local candidate has ridge evidence; the author sampler has separate mixing concerns}
++
++The local 46-parameter active-liquidity candidate can fit similar observations
++by assigning different shares of the episode to persistent bank amplification
++and to investment or policy disturbances. The D386 runs use 92 walkers and
++16 steps per start. Separated chains begun on negative, central, and positive parts
+ of that trade-off end with approximate ridge medians $-0.099$, $-0.004$, and
+ $0.099$, about $8.28$ pooled standard deviations apart, while retaining
+-comparable high-posterior points.  The largest reported split statistic is
+-about $13.22$.
++comparable high-posterior points. Their rough ridge split diagnostic is about
++$3.82$. These short runs demonstrate lack of mixing between the tested starts;
++the local profile calculations supply separate likelihood evidence for the
++ridge. They do not establish global non-identification.
++
++The captured author sampler is a different, 54-dimensional statistical
++object. Its largest reported conservative split statistic is about $13.22$.
++That diagnostic concerns the author draws; it is not a statistic of D386.
+ 
+ This is not merely a request for a longer undirected chain.  A chain may travel
+ farther along the ridge without telling us which mechanism produced the
+ historical episode.  The missing evidence is a ridge-aware analysis of
+ mechanism-relevant posterior functions, stable across separated starts, or new
+ observations that discriminate financial persistence from shock size.  Until
+-then, the captured sampler can reproduce its own summaries and reveal
+-geometry, but does not establish publication-grade posterior exploration.
+-
+-\subsection{The public output reproduces the headline result but not an exact lower-bound equilibrium}
++then, the local runs reveal a live exploration problem. The captured author
++sampler separately reproduces its own summaries, but its convergence evidence
++does not establish adequate exploration either.
++
++\subsection{Author-output replay and local regime failure concern different paths}
+ 
+ The released route reproduces annual inflation of $-0.8965292$ percentage
+ point, investment of $+7.9447026$ percent, and consumption of $-1.1551950$
+-percent.  This is an affirmative result: the three-sign mystery is genuinely
+-present in the public numerical object.
+-
+-The separate regime test fails.  The official masks return pydsge OBC flag 1,
++percent. This D140 replay uses 2,000 stored author draws. The baseline and
++final all-LSAP-removal paths have zero runtime flags; the no-monetary-shock
++and no-CBL paths each have flags for 8 of 2,000 draws. The three-sign mystery
++is present in the public numerical object.
++
++The separate regime test uses extracted paths from the historical limited-B16
++candidate. Applying the author's cumulative masks there returns pydsge OBC flag 1,
+ meaning that no exact candidate spell was accepted and a finite fallback path
+ was returned.  A wider $(l,k)=(6,64)$ search still leaves flagged rows.  An
+-independent scan of 74 binding-dominated exported events finds zero exact
+-accepted candidates, and replaying those events reproduces the runtime
+-selector decisions.  A timing-aware Dynare/OccBin comparison agrees on the
++independent scan of 74 family-4 exit-to-slack events, historically called
++``binding-dominant'', finds zero exact accepted candidates in the tested
++finite one-spell domain, and replaying those events reproduces the runtime
++selector decisions. A later timing-aware Dynare/OccBin comparison uses the
++active-liquidity candidate and D286 extracted inputs. It agrees on the
+ standard non-periodic prefix but differs materially on the full periodic path.
+ 
+-Returning a finite fallback is not itself a software error.  Calling its
+-effect sizes independently validated exact lower-bound responses would be
+-wrong relative to the available evidence.  The headline extrema are on or
+-near failed regime dates, and no quantitative same-object error bound shows
+-that the approximation is harmless there.  Exact acceptance, a full-path
+-same-object bound, or a source-backed corrected mask would change this result.
++Returning a finite fallback is not itself a software error. The selected
++B16 headline-style extrema are on or near that reconstruction's failed regime
++dates, and no quantitative bound establishes harmless approximation error
++there. These failures do not demonstrate that the D140 author headline paths
++fail the same test. Independent exact regeneration of the author object
++remains unestablished; zero runtime flags alone do not provide it. An accepted
++same-object path would establish exact regime consistency, while an error
++bound would support a stated approximation.
+ 
+ \subsection{Tables, figures, stored paths, and structural regeneration answer different questions}
+ 
+@@ -751,8 +819,9 @@
+ 
+ The figure results are likewise positive but specific.  Figure 1 has a local
+ data-and-plotting reconstruction.  Figures 2--3 reproduce the six-panel public
+-counterfactual and inherit both its successful headline replay and its
+-lower-bound limitation.  Figures 4--5 reproduce the author-style draw routes,
++counterfactual and inherit its successful headline replay. Their independent
++exact structural validation remains unestablished; the B16 failures cannot
++be transferred to those author figures. Figures 4--5 reproduce the author-style draw routes,
+ not pixel identity or an independent Dynare impulse-response experiment.  A
+ graph can faithfully draw the object it receives; it cannot determine whether
+ that object came from the structural experiment named in the caption.
+@@ -863,8 +932,10 @@
+ identified, exactly validated structural counterfactual.  Some relations admit
+ finite candidate branches; some unit and timing combinations are wrong
+ relative to the declared level equations; several connected equation families are
+-missing from the printed appendix; the posterior has a live ridge; and the
+-official lower-bound path has not passed the available exact tests.
++missing from the printed appendix; the local candidate has a live ridge;
++the author sampler has separate exploration concerns; and the tested local
++lower-bound regeneration fails exact acceptance. The author headline itself
++has not been independently regenerated and verified as the same full model.
+ 
+ That is why the final conclusion can be direct rather than defensive.  The
+ mechanism and public reproduction are real achievements.  The exact headline
+--- integrated_v4/source/technical_evidence_archive.tex
++++ working/source/technical_evidence_archive.tex
+@@ -175,7 +175,7 @@
+ % BGS-VISUAL-P219 (D236)
+ \BGSVisualPlacement{P219}
+ 
+-\readerbox{\textbf{Earlier conclusion supported.} Part V found an economically
++\readerbox{\textbf{Earlier conclusion supported.} Part VI found an economically
+ important ridge: bank persistence and shock variances can share the work of
+ explaining the observations.  The next paragraphs preserve the generated-data,
+ longer-sample, holdout, and actual-data checks behind that finding.  The reader
+@@ -191,14 +191,17 @@
+ current model merely because their file formats look similar.  Nor is the
+ current restricted candidate a final full-BGS reconstruction.
+ 
+-The lower-bound result has a different boundary.  The author method and the
+-Dynare/OccBin comparator both search perfect-foresight regime paths, and both
+-show inexact behavior on the official policy masks.  For this report, the
+-stored policy-mask quantities are therefore outputs of the published method
+-and comparable lower-bound approximations.  They are not independently
+-validated exact equilibria of the occasionally binding constraint.  This is a
+-scientific limit on the reported effect sizes, not an unfinished software
+-debugging task.
++The lower-bound evidence concerns two local reconstructions. The B16 model
++produces flagged fallback paths under the author's cumulative policy masks.
++The later pydsge--Dynare/OccBin comparison instead uses the active-liquidity
++candidate and the D286 extracted inputs; its complete path does not pass
++exact validation or the stated approximation screen. Those failures limit
++the corresponding local reconstructions. They do not establish failure of
++the stored D140 author-output path: its baseline and final all-LSAP-removal
++paths have zero runtime flags, while two intermediate masks each flag 8 of
++2,000 draws. Zero flags do not independently establish the full author-object
++equations and regime inequalities, but failures on B16 or D286 cannot supply
++that missing author-object test either.
+ 
+ The posterior evidence must likewise remain attached to the model that
+ generated it.  Two early chains describe only the early restricted candidate
+@@ -269,22 +272,23 @@
+ % BGS-VISUAL-P220 (D237)
+ \BGSVisualPlacement{P220}
+ 
+-\readerbox{\textbf{Earlier conclusion supported.} Part V reproduced the public
+-three-sign counterfactual but found that the official policy masks fail the
+-available exact binding and slack tests.  The next block asks the natural
++\readerbox{\textbf{Earlier conclusion supported.} Part VI reproduced the public
++three-sign counterfactual from author output. Separate tests of the local B16
++reconstruction under the author's masks fail exact binding and slack
++acceptance. The next block asks the natural
+ alternative explanations in order: search horizon, event alignment, initial
+ state, shock units, independent OccBin construction, and quantitative path
+ error.  Look for which explanation each diagnostic removes.  A working solver
+-or a close early prefix is not evidence that the complete official path is an
++or a close early prefix is not evidence that the complete reconstructed path is an
+ exact lower-bound equilibrium.}
+ 
+ The lower-bound counterfactual unresolved issue moved in the opposite direction. The
+-public author-output path reproduces the headline counterfactual numbers, but
+-the official cumulative policy masks still do not validate as exact
+-structural occasionally-binding-constraint counterfactuals. In plain language,
+-the stored output can reproduce the table, while the lower-bound regime tests
+-still prevent us from saying that the reported effect sizes have been
+-independently regenerated as exact structural OBC objects. A bounded
++public author-output path reproduces the headline counterfactual numbers.
++D140 reports no runtime flags for its baseline and final all-LSAP-removal
++paths, and flags for 8 of 2,000 draws in each of two other masks. The local
++B16 failures described next do not contradict that record: they concern
++different parameter draws, extracted states, and a restricted model.
++Independent exact author-object regeneration remains unestablished. A bounded
+ independent regeneration route now computes fresh headline-style quantities
+ from extracted B16 paths and official masks, but all official masked rows in
+ that diagnostic remain OBC-flagged. A follow-up date-localization check then
+@@ -398,7 +402,7 @@
+ % BGS-VISUAL-RECALL-D238
+ \typeout{BGS-VISUAL-RECALL-RENDER:D238}\BGSVisualRecall{P089}{}{Exact table arithmetic, visual replay, and structural regeneration are distinct.}
+ 
+-\readerbox{\textbf{Earlier conclusion supported.} Part V separated four
++\readerbox{\textbf{Earlier conclusion supported.} Part VI separated four
+ different achievements: reproducing arithmetic from stored draws, recreating a
+ plot from public objects, regenerating a result from an independently checked
+ model, and validating posterior or lower-bound claims.  The next block records
+@@ -703,13 +707,12 @@
+ \item The author-output replay check asks whether the public author output
+ files reproduce the headline LSAP counterfactual numbers. They do, with the
+ limits described below.
+-\item The exact-OBC validation test asks whether the official cumulative policy
+-masks satisfy an accepted exact lower-bound regime path. The current evidence
+-does not establish this result, so the restricted report uses the
+-author-output/OccBin-family route as accepted-method approximation evidence.
+-Exact structural validation remains unavailable; that distinction prevents
+-the replayed effect sizes from being read as independently regenerated
+-equilibrium effects.
++\item The exact-OBC validation test asks whether a named model under the
++author's cumulative policy masks yields an accepted regime path. Tested
++local B16 and active-liquidity paths fail the required checks. The separate
++D140 author-output replay has not been independently regenerated and verified
++as the same full model; failures on the local candidates cannot establish
++failure of its headline paths.
+ \item The independent paper-replication check asks whether we can regenerate
+ the paper's posterior and counterfactuals from an independent implementation
+ using model, data, posterior objects, shocks, and policy masks. This result is
+@@ -1876,14 +1879,15 @@
+ % BGS-VISUAL-P227 (D247)
+ \BGSVisualPlacement{P227}
+ 
+-The replay establishes that the numbers belong to the released path. It leaves
+-one more causal question open: does that path satisfy the same lower-bound
+-inequalities used to interpret the numbers as an exact regime-consistent
+-counterfactual?
+-
+-The latest OBC diagnostics add a sharper boundary to the author-output replay.
+-The public counterfactual path is replayable, but the official cumulative
+-policy masks did not clear the exact-regime validation test.
++The replay establishes that the headline numbers belong to the released
++author output. The tests in this section instead concern the local B16
++reconstruction described immediately above. The question is whether its
++masked paths satisfy their declared lower-bound inequalities. Later
++active-liquidity checks are identified separately when introduced.
++
++The B16 masked paths did not clear the exact-regime validation test. This
++blocks promotion of that reconstruction to an exact counterfactual; it does
++not transfer a failure verdict to the D140 author paths.
+ 
+ The important distinction is the lower-bound regime. A counterfactual path in
+ an OBC model should be associated with an accepted constrained/unconstrained
+@@ -1892,9 +1896,10 @@
+ cannot find an accepted \((l,k)\) pair, then the path may still be finite, but
+ it is an approximation rather than an exact structural OBC path.
+ 
+-For the official cumulative masks, D153 found pydsge OBC flag \(1\). That is
+-not the severe flag \(2\), but it is also not exact OBC acceptance. It means no
+-accepted \((l,k)\) pair was found and the fallback approximation path was used.
++For the B16 paths with the author's cumulative masks, D153 found pydsge OBC
++flag \(1\): no accepted \((l,k)\) pair was found in the tested domain and a
++fallback path was used. Flag \(2\) instead marks exhaustion of the fallback
++search bound; neither flag denotes exact acceptance.
+ D155 showed that finite forced-regime paths are materially different from the
+ official-mask path: the maximum all-state delta was
+ \[
+@@ -1947,12 +1952,12 @@
+ \[
+ \hbox{author-output runtime reproduction: yes,}
+ \qquad
+-\hbox{exact structural OBC validation: not yet.}
++\hbox{tested B16 exact regime acceptance: no.}
+ \]
+ This is not a contradiction and not an accusation. It is the correct claim
+-boundary. The stored author-output object reproduces the reported table; the
+-official cumulative-mask effect sizes should not yet be presented as
+-independently validated exact structural OBC counterfactuals.
++boundary. The stored author-output object reproduces the reported table. The
++B16 failure concerns a different reconstructed economy. Independent exact
++verification of the full author object remains unestablished.
+ 
+ The scientific interpretation is now explicit. The stored public output
+ reproduces the headline LSAP counterfactual magnitudes, and a bounded fresh
+@@ -2022,11 +2027,13 @@
+ about \(0.50\) and \(0.60\). Finally, the available approximation comparisons
+ are not the required same-object exact-versus-approximation error bound, and
+ their diagnostic ratios are far too large to support a harmless-error story.
+-This makes the current OBC finding stronger than a missing-paperwork issue.
+-Under the evidence now in hand, the local exactness rescue routes have been
+-exhausted; an exact structural upgrade would require a genuinely new object,
+-such as an accepted exact replay, a timing-aware independent comparator, or a
+-source-backed corrected mask object.
++These checks reject the particular timing shifts, extractions, search domains,
++and approximation comparisons reviewed in D294. They do not exhaust every
++possible local reconstruction or establish failure of the D140 author path.
++An exact structural claim would require an accepted path for its declared
++model, inputs, equations, and regime inequalities. A timing-aware independent
++comparator or a source-backed corrected mask could provide new evidence;
++repeating the failed finite checks would not.
+ 
+ A later same-surface pydsge--Dynare path audit narrows this statement further.
+ Using the active-lambda surface and the same shock prefix, the timing-aware
+@@ -2053,9 +2060,9 @@
+ candidate spell among those flagged fallback events and material violations
+ beginning at period \(138\). The scientific implication is therefore precise:
+ prefix and boundary-local alignment can be cited as limited cross-software
+-evidence. Full-path exact OBC validation is not claimed; the evidence used for
+-the restricted report is the author-output/OccBin-family approximation route,
+-with explicit limits.
++evidence. Full-path exact OBC validation of that active-liquidity candidate
++fails the tested conditions. This is separate from the D140 author-output
++replay and from the earlier B16 diagnostics.
+ 
+ D388 asks whether this is merely an unfinished debugging analysis. Under the
+ current evidence it is not. The four legitimate reopening routes would be a
+@@ -2065,9 +2072,9 @@
+ source-backed OBC interpretation that changes the object being evaluated.
+ None is available in the current package. Therefore structural QE/CBL
+ effect-size validation remains unsupported, rather than being an ordinary
+-debugging task. The OBC evidence defines a precise accepted-approximation
+-boundary and motivates the next scientific question; the official policy-mask
+-effects are not independently validated exact structural effects.
++debugging task. The OBC evidence defines the limits of the tested local
++approximations; it does not provide an accepted quantitative error bound or
++an independent exact regeneration of the author headline.
+ 
+ % Executive decision prose is retained in the source history but not rendered:
+ % Part VI is the single scientific landing. The numerical sections above and

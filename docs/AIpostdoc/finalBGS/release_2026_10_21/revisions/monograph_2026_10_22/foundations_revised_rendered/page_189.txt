@@ -1,0 +1,66 @@
+CHAPTER 11. EFFICIENT OBC REPRESENTATION
+174
+Thus the inherited state determines today’s control through f and propagates to tomorrow through
+g. The lower-bound inequalities can then be checked on the resulting path rather than assumed. Let
+the notional margin be χt = 0.30st−1+0.10ct−¯r. At st−1 = −0.10, the recursion gives ct ≃−0.00204
+and χt ≃−0.0102 < 0, so the binding equation is consistent today. It gives st ≃−0.0551, and the
+terminal slack map gives ct+1 ≃−0.0276, so χt+1 ≃0.0007 ≥0. The candidate therefore passes
+the binding-date and first-exit checks in this toy system. Calling it a valid one-period spell would
+additionally require the margin to remain nonnegative at every later slack date; the illustrative blocks
+do not specify that continuation. The calculation still shows what QL preprocessing contributes:
+it turns a proposed duration into explicit affine maps, after which the economic binding/slack
+inequalities decide whether that duration is an equilibrium. It does not replace those inequalities.
+11.7
+Equilibrium Selection And Failure Cases
+how do no spell, one spell, multiple spells, matrix singularity, and a constraint index
+tied to the wrong economic rate differ?
+candidate spell
+inequalities fail
+one valid spell
+multiple or
+mapping failure
+Visual. these outcomes and failures require different diagnoses and conclusions.
+The spell search can find no equilibrium, one equilibrium, or multiple candidate spell pairs. In
+the applied ZLB setting Boehl reports an active selection convention: if several pairs satisfy the
+equilibrium conditions, the algorithm chooses the pair with the lowest transition time l. Economically,
+that means the earliest-starting lower-bound episode is selected among multiple consistent paths.
+This matters for BGS because a large estimated model can fail for several different reasons:
+Failure mode
+Mathematical meaning
+Reconstruction implication
+No spell found
+no (l, k) satisfies the binding/slack
+inequalities over the searched grid
+do not call the candidate solved;
+inspect policy rule, steady state,
+and shock size
+Multiple spells
+several (l, k) pairs satisfy the
+inequalities
+record the selection convention
+before interpreting dynamics
+Redundant representation
+dependent rows obstruct a naive
+inverse but independent restrictions
+determine the controls
+reduce the rows and retain the
+recovery map
+Inconsistent conditional
+system
+augmented rank exceeds coefficient
+rank
+reject this conditional solve;
+inspect the equations and
+terminal restriction
+Indeterminate conditional
+system
+consistent equations have insufficient
+control rank
+report the missing restrictions; do
+not select arbitrary controls
+Wrong constrained object
+the vector m or (p, m) does not
+extract the notional rate used in the
+economic ZLB condition
+fix the economic mapping before
+blaming the numerical method

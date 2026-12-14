@@ -1,0 +1,207 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{lesson}{Lesson}[chapter]
+
+\newcommand{\status}[1]{\textsc{#1}}
+
+\title{Canonical Foundation For The BGS Quantitative Easing Reconstruction}
+\author{DynareMCP AI-PostDoc Foundation Pilot}
+\date{May 23, 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter*{Reader Contract}
+
+This document is a foundation layer, not a completed thesis and not a corrected BGS model. It
+teaches a canonical macro-finance spine before project-specific evidence is introduced. The BGS
+paper, YAML source, diagnostic Dynare branches, and Snapshot 06 research packets are treated as
+extensions or witnesses relative to the foundation.
+
+The intended reader is a macro-finance reader with no pilot history. The reader should first learn
+the baseline New Keynesian object, the meaning of a ZLB/occasionally binding policy constraint, and
+the financial-intermediary extension. Only after that can the BGS QE mechanism be interpreted as a
+variation.
+
+\chapter{The Baseline New Keynesian Spine}
+
+\section{Why the foundation starts here}
+
+The BGS model contains many moving parts: habit, investment adjustment costs, price and wage
+rigidities, bank balance sheets, central-bank asset purchases, a lower-bound constraint, and a data
+layer. Snapshot 06 began from the research packet pile and therefore made the reader learn the
+project-specific disputes before learning the canonical model. This foundation reverses the order.
+
+The first layer is a New Keynesian DSGE model. It is not yet QE. It is the no-QE macroeconomic
+environment in which households choose consumption and saving, firms set prices with nominal
+rigidity, investment reacts to Tobin's \(q\), and monetary policy follows a Taylor rule.
+
+\section{Household Euler equation}
+
+Let \(c_t\) be log consumption, \(r_t\) the nominal policy rate, and \(\pi_{t+1}\) next-period
+inflation. A stripped-down Euler equation is
+\[
+  c_t = \mathbb{E}_t c_{t+1} - \frac{1}{\sigma}\left(r_t-\mathbb{E}_t\pi_{t+1}\right).
+\]
+The BGS Appendix C.5 equation C.52 adds habit, labor-scale terms, and a preference shock. Those are
+project refinements. The foundation claim is simpler: intertemporal substitution links consumption
+growth to the expected real return on deposits.
+
+\begin{lesson}[Baseline before variation]
+The BGS household block should be read as an enriched Euler system, not as the first object a reader
+must decode.
+\end{lesson}
+
+\section{Investment, capital, and marginal cost}
+
+The canonical investment block uses Tobin's \(q_t\). A reduced expression is
+\[
+  i_t = \frac{1}{1+\beta}\left(i_{t-1}+\beta\mathbb{E}_t i_{t+1}+\chi_q q_t\right)+\varepsilon^i_t.
+\]
+Capital evolves as
+\[
+  k_t=(1-\delta)k_{t-1}+\delta i_t.
+\]
+Production and marginal cost can be summarized by
+\[
+  y_t=\alpha k_{t-1}+(1-\alpha)\ell_t+z_t,\qquad
+  mc_t=w_t-z_t+\alpha(\ell_t-k_{t-1}).
+\]
+BGS C.58--C.66 contain the medium-scale version: utilization, adjustment costs, trend growth, and
+resource costs. Snapshot 07 should explain those as extensions of this baseline block.
+
+\section{Nominal rigidity}
+
+The baseline New Keynesian Phillips curve is
+\[
+  \pi_t=\beta \mathbb{E}_t\pi_{t+1}+\kappa mc_t.
+\]
+BGS C.67 adds indexation, Kimball curvature, and markup parameters. The economic interpretation is
+unchanged: inflation responds to expected inflation and real marginal cost. This is the equation
+that makes a QE cost channel meaningful. If QE lowers the cost of capital enough to reduce marginal
+cost, inflation can fall even when demand is stimulated.
+
+\chapter{The ZLB And Occasionally Binding Constraint Layer}
+
+\section{Notional and constrained rates}
+
+Let \(r^n_t\) be the notional Taylor-rule rate:
+\[
+  r^n_t=\rho r^n_{t-1}+(1-\rho)(\phi_\pi \pi_t+\phi_y y_t)+\varepsilon^r_t.
+\]
+The observed policy rate respects a lower bound:
+\[
+  r_t=\max\{\bar r,r^n_t\}.
+\]
+This is the foundation for BGS C.40/C.80. Away from the lower bound, monetary policy follows the
+notional rule. At the lower bound, the constraint changes the mapping from shocks to outcomes.
+
+\section{Complementarity discipline}
+
+The max rule can be represented by inequalities and a complementarity condition:
+\[
+  r_t\geq \bar r,\qquad r_t\geq r^n_t,\qquad
+  (r_t-\bar r)(r_t-r^n_t)=0.
+\]
+The product equation alone is not enough. Without the inequalities, the product equation admits
+wrong branches. This matters for Snapshot 07 because earlier BGS packets identified product-zero
+shortcuts as rejected worlds.
+
+\begin{proposition}[Constraint semantics]
+A ZLB/OBC representation must preserve both the equality/complementarity relation and the regime
+inequalities. A product-zero equation by itself is not a valid lower-bound model.
+\end{proposition}
+
+\chapter{Financial Intermediaries And QE As An Extension}
+
+\section{Bank balance sheets}
+
+The intermediary extension begins from a balance sheet:
+\[
+  Q_tK_{b,t}+Q^b_tB_{b,t}=N_t+D_t+L^q_t.
+\]
+Bank-held capital \(K_{b,t}\), bank-held bonds \(B_{b,t}\), net worth \(N_t\), deposits \(D_t\),
+and central-bank liquidity \(L^q_t\) must remain distinct. A QE model changes who holds which
+claims. Therefore asset-domain notation is economics, not bookkeeping.
+
+\section{Incentive constraint}
+
+A Gertler-Karadi-style friction says depositors fund the bank only when continuation value exceeds
+divertible assets:
+\[
+  V_t \geq \lambda_{k,t}Q_tK_{b,t}+\lambda_b Q^b_tB_{b,t}-\lambda_{cbl}L^q_t.
+\]
+This is the canonical foundation for the BGS banking block. BGS C.27--C.38 derive shadow values
+and a banker stochastic discount factor; C.69--C.77 are linearized versions of the same mechanism.
+
+\section{QE variation}
+
+In the foundation, QE enters by changing the asset-domain decomposition:
+\[
+  K_t=K_{h,t}+K_{b,t}+K_{cb,t},\qquad
+  B_t=B_{h,t}+B_{b,t}+B_{cb,t}.
+\]
+When central-bank holdings change, aggregate and bank-held asset quantities are no longer
+interchangeable. This is exactly why Snapshot 06's C.77 residual is economically meaningful: a
+generic aggregate alias can erase the QE object.
+
+\begin{proposition}[QE is an asset-domain variation]
+In a banking-QE model, replacing bank-held assets by aggregate assets is valid only under explicit
+closure restrictions. With household, bank, and central-bank holdings all active, the replacement is
+not generically valid.
+\end{proposition}
+
+\chapter{How BGS Maps Onto The Foundation}
+
+\section{Real and nominal core}
+
+BGS Appendix C.5 says the non-financial equations mostly follow the Smets-Wouters model, except for
+named deviations. Snapshot 07 should therefore teach C.52--C.68 as medium-scale refinements of the
+foundation: habit in the Euler equation, utilization and adjustment costs in investment, Kimball
+curvature in the Phillips curve, and wage rigidity in the labor block.
+
+\section{Banking block}
+
+BGS C.71--C.77 are not isolated disputes. They are the linearized intermediary extension:
+\[
+\text{incentive constraint}\rightarrow
+\text{shadow values}\rightarrow
+\text{banker SDF}\rightarrow
+\text{old and new banker net worth}.
+\]
+The Snapshot 07 banking chapter should begin with the balance sheet and incentive constraint, then
+explain C.71, C.75, C.76, and C.77 as local variations and blockers relative to that foundation.
+
+\section{Data, diagnostics, and non-claims}
+
+The foundation does not certify a likelihood, posterior, solved OBC system, or implementation-ready
+Dynare model. BGS YAML and diagnostic `.mod` files are witnesses. They can map project equations to
+code-like expressions, but they cannot become the canonical foundation by themselves.
+
+\chapter{Snapshot 07 Writing Instructions}
+
+Snapshot 07 must satisfy three writing rules:
+
+\begin{enumerate}
+\item State the canonical baseline before BGS-specific disputes.
+\item Use the notation contract in \texttt{notation\_contract.md}.
+\item Map every important BGS claim to a foundation equation, source equation, code block,
+observation contract, constraint, or explicit extension gap.
+\end{enumerate}
+
+Logbook prose should move to appendices or audit files. The main chapters should read as:
+
+\[
+\text{foundation} \rightarrow \text{BGS variation} \rightarrow \text{surviving claim or blocker}.
+\]
+
+\end{document}

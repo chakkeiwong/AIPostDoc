@@ -1,0 +1,285 @@
+CHAPTER 18. MATHEMATICAL AND THEORETICAL ISSUES                                                    328
+
+Appendix I changes the QE rule
+Appendix I makes QE endogenous. The purchase path is no longer only an imposed counterfactual;
+it responds within the model to the lower-bound shortfall. A finite source-near candidate and
+linear no-QE and decomposition comparisons exist. On the recoverable likelihood surface, the
+capital-purchase shock scale favored by the local calculation lies above the printed Table I.3 interval.
+That is a tension between a reconstructed surface and a reported interval, not proof that the
+interval is wrong. The first affected objects are the purchase state, asset clearing, and the bank’s
+balance-sheet load.
+    The later section “Best-available reconstruction of Appendices I–L” gives the numerical evidence.
+A same-variant posterior and output route, or an official transformation between primitive and
+reported shock units, would decide whether normalization explains the tension.
+
+Appendix J does not select one sample endpoint
+The prose and table captions imply different final dates for the pre-crisis sample. The 2008Q2
+endpoint follows the captions; 2008Q3 follows the prose. Changing one quarter changes the
+observations, balance-sheet data, and policy state entering the likelihood. The two choices are
+therefore different statistical experiments, not a harmless typographical variation.
+   Both finite seeds remain useful reconstructions. The later Appendix I–L evidence section
+compares them. A same-endpoint author estimation object or a published correction would select
+one; absent that evidence, neither should be called the unique Appendix J posterior.
+
+Appendix K is finite but remains ridge-like
+After a stale search predicate in the local reconstruction was repaired, a finite extended-sample
+candidate exists. Its persistence and central-bank liquidity directions remain weakly identified:
+different parameter movements can leave similar predicted observations. Linear official-mask
+comparisons are available, but same-object nonlinear figures and a stable variant posterior are not.
+    This establishes that Appendix K is not mechanically impossible to reconstruct. It does not
+establish the printed posterior or figures. A ridge-aware posterior-functional analysis tied to the
+appendix outcomes, or the same-variant author objects, is needed for that stronger statement.
+
+Appendix L omits relations needed to define its economy
+Appendix L adds borrowing households. The public sources do not uniquely close the private-
+loan scale, aggregation between patient and borrowing households in the observations, the debt-
+stabilization rule, or the BAA/private-loan measurement and covariance map. These omissions
+change both the transition law and what the data are said to measure. They are missing economic
+and statistical relations, not missing plotting instructions.
+    A finite local approximation is useful for locating the consequences of a candidate closure. It
+cannot be identified with the published Appendix L posterior or counterfactual until those relations
+are supplied. The later Appendix I–L evidence section states the strongest current reconstruction;
+the detailed computational supplement preserves the public source objects and figures. Across all
+four appendices, what is established is the need for four separate definitions. Exact same-object
+replication of their variant posteriors and output routes is not established.
+CHAPTER 18. MATHEMATICAL AND THEORETICAL ISSUES                                                      329
+
+18.7      How The Mathematical Problems Re-enter QE
+
+How do the separate timing, valuation, units, wage, and closure issues alter the opening
+QE purchase?
+
+                                       bank spread            investment           inflation and
+              QE holder swap
+                                          and q                and costs           consumption
+
+
+Visual. The findings matter because they change the mechanism that maps a holder swap to the three
+headline signs.
+
+    The findings are not independent footnotes. They attach to one causal chain:
+
+   1. A holder swap changes bank-held assets only under the bank-held entrant convention.
+
+   2. Bank capacity changes required capital and bond returns only under a specified continuation
+      value, diversion weight, and bond payoff.
+
+   3. The changed capital return reaches Qt and investment through the dated capital and
+      adjustment-cost equations.
+
+   4. Investment reaches productive services, marginal cost, wages, and inflation only after the
+      installation clock and wage receivers are fixed.
+
+   5. At the lower bound, the actual traded rate enters saving and observations, while the notional
+      rate selects the regime and can trigger QE.
+
+   6. The observed data can discriminate among these mechanisms only after the post-C.96 closure
+      and unit conversions are supplied.
+
+    This explains the scientific verdict without asking the reader to choose between “everything is
+wrong” and “the code ran.” Some findings are demonstrated errors relative to a stated target: a
+zero-baseline logarithm, an infeasible rate used in a private contract, or a newly installed machine
+used too early. Some are source ambiguities: C.75, C.77, and C.79 admit different consequential
+readings. Some are missing specifications: the post-C.96 closure and the Appendix I–L variant
+definitions. The pydsge chapter that follows addresses a fourth layer, implementation and runtime
+failures. A clean pydsge comparison can establish parity for a declared candidate; it cannot choose
+among these paper-level economies.
+    This closes the paper-side diagnosis. We now know which missing or conflicting relations a
+computation would have to hold fixed before its output could be interpreted. The adjacent pydsge
+chapter therefore begins with the declared candidate surface, not with a generic runtime history.
+    The reader should now be able to return to any result and ask the right question: which
+mathematical object generated it, which link in the QE chain does it use, and which unresolved
+branch would change its interpretation?
+Chapter 19
+
+pydsge Bugs, Runtime Issues, And
+Their Mathematical Causes
+
+The preceding derivations specify the equations and economic quantities that the software should
+evaluate. This chapter distinguishes compatibility failures, runtime symptoms, posterior geometry, and
+genuine model-design choices. The paper-and-appendix problems themselves are collected immediately
+before this chapter in Chapter 18.
+
+
+19.1     From Software Symptoms To Their Mathematical Causes
+Chapter 18 has separated source errors, consequential ambiguities, and missing model definitions
+in the paper and appendices. Here we ask what happens when one candidate interpretation is
+expressed and evaluated in pydsge. A pydsge run of BGS joins four layers:
+
+                source equations + YAML model definition
+                   + Python/pydsge runtime + posterior and counterfactual objects.
+
+A command-line failure can originate in any of these layers. Before changing code, one must identify
+the equation, transformation, or numerical calculation that failed.
+
+                   source equations             YAML definition
+                                                                              Python/pydsge
+                   economic target                executable
+                                                                                 runtime
+                                                  candidate
+
+
+                                                computed output
+                                                   likelihood,
+                                                posterior, or path
+     Visual. A symptom at the last box can originate in any earlier translation. Debugging must walk
+     backward to the first quantity or calculation that differs; changing the final numerical routine first can
+     conceal the real failure.
+
+     These distinctions suggest five diagnostic questions. Can the historical environment read the
+files? Do the files encode the intended equations and measurement map? Do two implementations
+evaluate the same likelihood? Does the posterior surface contain a peak that the data can locate,
+or a ridge of observationally similar explanations? Does the computed counterfactual satisfy the
+lower-bound inequalities? These questions separate an obsolete software interface, an incorrectly
+
+                                                       330
+CHAPTER 19. PYDSGE ISSUES AND MATHEMATICAL CAUSES                                                 331
+
+specified model, weak identification, and a path that violates its own lower-bound conditions. Calling
+all four “bugs” would obscure their different causes and remedies.
+     For example, a failure involving λCBL is not just a numerical annoyance. It is tied to the
+bank incentive constraint, the liquidity shadow value, the zero-steady-state liquidity stock, and the
+distinction between the paper’s statement that liquidity has no effect when the coefficient is zero
+and the code’s actual term (λCBL + νCBL )Lqt . A failure in the posterior kernel is not automatically
+a failure in the likelihood. It may come from prior normalization, the parameter transformation, or
+the recalculation of derived parameters.
+
+
+19.2     Local Reconstruction Boundary
+The pydsge work in this project is a local reconstruction and compatibility exercise, not an upstream
+source-code patch. The installed historical libraries used by the author-output replay live outside
+the repository. The retained evidence in this repository consists of working copies of model files,
+data, and mode files, together with small compatibility shims, diagnostic outputs, and reader-facing
+reports.
+    This distinction matters scientifically. If the source YAML, source data, or installed pydsge
+library had been edited, then later agreement could be an agreement with our edited files rather
+than the BGS source files. The project therefore kept the repair surface local. The boundary has
+four parts.
+
+  1. The author model files and public output files were copied into the project for inspection and
+     replay. This made the source files inspectable without editing the original YAML, original
+     data, or original public output objects.
+
+  2. The historical pydsge runtime was treated as an old software environment that needed
+     compatibility help. Small in-process shims can make older Python objects load, but that is
+     not the same thing as repairing pydsge upstream or changing the model’s mathematics.
+
+  3. Candidate model files were handled as working copies. A working copy can represent the
+     restricted same-surface candidate, an earlier mechanics candidate, or an author-output replay
+     path. None of those copies is, by itself, a unique corrected BGS model.
+
+  4. The Dynare bridge files are translations created for this reconstruction. They are useful
+     because they test the same mathematical surface in a different software language. They should
+     not be read as files supplied by the original paper.
+
+    Thus the phrase “pydsge repair” in this monograph means a repair of the local reconstruction
+path: make the historical BGS files load, make the candidate surface explicit, account for likelihood
+and prior components, and compare the same surface against Dynare. It does not mean a general
+release of a patched pydsge library.
+
+
+19.3     How The pydsge Files Represent The Model
+The pydsge YAML file is a compact model language. Its blocks have distinct mathematical roles:
+one stores equilibrium equations, one calculates steady-state constants, one maps unconstrained
+numerical coordinates into admissible structural parameters, one defines priors, one maps model
+variables into observed series, and one stores results from earlier runs. Successful parsing shows
+CHAPTER 19. PYDSGE ISSUES AND MATHEMATICAL CAUSES                                                    332
+
+only that the file satisfies the software’s syntax; it does not show that these blocks jointly represent
+the intended economy.
+
+   1. The model-equation block stores equilibrium restrictions. In BGS these come from Appendix
+      C plus additional helper definitions after the printed appendix. If this block is incomplete, a
+      residual or likelihood test is testing the wrong model.
+
+   2. The calibration and steady-state formulas define constants such as RK , RB , QB , N/Y , Ω, νK ,
+      νB , νN , and µ. If these formulas are inconsistent with the derivation, the linear coefficients no
+      longer correspond to the intended steady state.
+
+   3. The parameter transforms and bounds map sampler coordinates into structural parameters.
+      If this map puts the mode near an artificial boundary, the Hessian or covariance can look
+      singular even when the economic equation is not obviously wrong.
+
+   4. The prior definitions add the prior-density contribution to the posterior kernel. Two programs
+      can agree on the likelihood and still differ in the posterior objective if the prior normalization
+      or support is handled differently.
+
+   5. The observable definitions map model states and helper variables into data series. A pydsge–
+      Dynare disagreement can therefore come from a data column, date window, or transformation,
+      not from the structural equations.
+
+   6. The stored result dictionary contains public author posterior and counterfactual objects.
+      Replaying those stored objects is useful evidence, but it is not the same as independently
+      estimating the model.
+
+   Before changing a command, identify which calculation it is testing. A parser error is different
+from a mode/covariance error. A likelihood difference is different from a posterior difference. A
+counterfactual replay from stored author draws is different from an independent posterior simulation.
+
+
+19.4      Compatibility Issues Are Not Model Equations
+
+Where can a compatibility failure stop access without changing the economic equations?
+
+                              file compatibility                     parsed model
+
+
+
+
+                               numerical solve                  economic interpretation
+
+
+
+Visual. An import failure is not evidence of a wrong equilibrium equation.
+
+    Some early pydsge failures were historical-runtime issues. The public BGS path depends on an
+older pydsge ecosystem, including historical expectations about Python packages, symbolic objects,
+and helper libraries. The author-output replay used the historical Python 3.8 pydsge environment
+and in-process compatibility shims to load the public author metadata and stored result dictionary.
+That class of repair is a runtime bridge, not a mathematical correction.
+    The remedy follows the cause. If an old serialized object uses a retired Python interface, a
+compatibility shim should recover the old meaning without changing an equilibrium row. If the
+CHAPTER 19. PYDSGE ISSUES AND MATHEMATICAL CAUSES                                                333
+
+deposit return has the wrong sign or date, no import shim can repair the economics. The first
+failure asks whether we can reach the instrument; the second asks whether the instrument measures
+the intended object.
+    The clean way to state the result is:
+       historical author files   can be loaded and replayed under a compatible local runtime.
+It is not:
+               the BGS equations have been independently rederived and re-estimated.
+The first statement supports the stored author-output replay. The second would require an
+independent calculation beginning from the model, data, and posterior, whose draws reproduce the
+paper’s reported counterfactuals.
+
+
+19.5         Mathematical Issues That Appeared As pydsge Bugs
+The deeper failures were not merely software compatibility problems. They were places where the
+executable object touched a live mathematical ambiguity. The most important cases are:
+    In each case the software symptom points back to a mathematical question. The order below
+follows those questions rather than the chronology of debugging.
+   1. The active liquidity coefficient is hard to estimate because it is not an isolated measurement
+      coefficient. It enters the incentive-relaxation term together with the liquidity shadow value:
+                                             (λCBL + νCBL )Lqt .
+      Thus setting λCBL = 0 does not automatically remove every liquidity channel from the model.
+   2. Near-boundary posterior geometry can appear as a failed Hessian or a non-positive covariance
+      matrix. The mathematical object is the transformed parameter support around persistence,
+      leverage, or liquidity dimensions. Such a failure may indicate weak identification or a support
+      problem rather than a rejected economic mechanism.
+   3. A pydsge–Dynare posterior-objective gap is not automatically a likelihood gap. The posterior
+      objective contains both likelihood and prior terms. In the restricted same-surface comparison,
+      the likelihoods were close, while most of the remaining objective difference came from prior
+      accounting.
+   4. Derived-parameter recomputation is a model-surface issue, not a cosmetic coding issue. pydsge
+      can recompute quantities such as steady-state ratios when parameters move. If Dynare treats
+      the corresponding constants as fixed, the two programs are no longer evaluating the same
+      candidate model away from the initial point.
+   5. Stored counterfactual replay is evidence about the author’s public output path. It shows
+      whether the reported headline paths can be reproduced from stored draws and policy masks.
+      It does not prove that an independent posterior estimation has reproduced those stored draws.
+    Each item points back to a derivation chapter. Liquidity points to the bank balance-sheet and
+incentive-constraint equations. Posterior geometry points to parameter support and steady-state
+admissibility. The objective gap points to the posterior decomposition. Counterfactual replay
+points to the distinction between model equations, estimated states, shocks, and simulated policy
+experiments.
+

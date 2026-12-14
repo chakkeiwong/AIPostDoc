@@ -1,0 +1,573 @@
+--- v73/concept_first_frontmatter.tex
++++ v78/concept_first_frontmatter.tex
+@@ -220,7 +220,8 @@
+ 
+ Only now is notation helpful.  Let $Y_0$ and $Y_1$ denote income today and
+ next year.  Let $a$ denote saving, $R$ the gross payoff per unit saved, and
+-$C_0$ and $C_1$ consumption at the two dates.  The feasible set is
++$C_0$ and $C_1$ consumption at the two dates. Income and the gross return are
++positive in this example: $Y_0>0$, $Y_1>0$, and $R>0$. The two budgets are
+ 
+ \begin{equation}
+ C_0+a=Y_0,\qquad C_1=Y_1+Ra.
+@@ -240,7 +241,11 @@
+ more than the tenth course.  Economists represent this diminishing marginal
+ value with a concave utility function.  We use $u(C)=\log C$ because its slope,
+ $u'(C)=1/C$, makes the idea transparent: the same extra unit has a larger
+-effect when $C$ is small.
++effect when $C$ is small. Log utility requires strictly positive consumption.
++Together with the no-borrowing rule and the first budget, this restricts saving
++to $0\leq a<Y_0$: the household cannot save more than its current income or
++consume zero today. Because $Y_1>0$ and $R>0$, the second budget then also gives
++positive consumption next year.
+ 
+ The household also needs a way to compare dates.  Write $\beta$ for the weight
+ placed on next year's utility relative to today's.  A larger $\beta$ means that
+@@ -326,8 +331,21 @@
+ &=\beta RY_0-Y_1.
+ \end{align*}
+ 
+-Provided the solution lies inside the feasible saving interval, optimal saving
+-is
++A zero derivative is only a candidate for an optimum until we check how the
++objective bends. Substituting the budgets into utility gives a function of
++saving alone, $F(a)=\log(Y_0-a)+\beta\log(Y_1+Ra)$. Its derivatives are
++\[
++\begin{aligned}
++F'(a)&=-\frac{1}{Y_0-a}+\frac{\beta R}{Y_1+Ra},\\
++F''(a)&=-\frac{1}{(Y_0-a)^2}-\frac{\beta R^2}{(Y_1+Ra)^2}<0.
++\end{aligned}
++\]
++The first derivative is the benefit minus the cost of the marginal saving
++experiment. The negative second derivative means that this net benefit falls
++as saving rises: current consumption becomes scarcer while future consumption
++becomes more abundant. Thus an interior zero of $F'$ is the unique maximum,
++not a minimum or an arbitrary stationary point. Provided it lies in
++$0<a<Y_0$, optimal saving is
+ 
+ \begin{equation}
+ a^\star=\frac{\beta RY_0-Y_1}{R(1+\beta)}.
+@@ -350,12 +368,17 @@
+ boundary $a=0$, and the interior equality in \eqref{eq:panel-euler} is replaced
+ by
+ \[
+-u'(Y_0)\geq\beta R u'(Y_1),\qquad
++u'(C_0)\geq\beta R u'(C_1),\qquad
+  a\,[u'(C_0)-\beta R u'(C_1)]=0,\qquad a\geq0.
+ \]
+-A strict inequality means that the household would prefer to borrow. At equality
+-it is just indifferent at the boundary; the borrowing restriction has zero
+-marginal value.
++At $a=0$, the budgets give $C_0=Y_0$ and $C_1=Y_1$, so the first inequality
++becomes $u'(Y_0)\geq\beta R u'(Y_1)$. It says that the feasible move---saving a
++little more---does not improve utility. The product condition makes the two cases fit together: positive
++saving requires a zero marginal gap, whereas a positive gap requires zero
++saving. A strict inequality means that the household would prefer to borrow.
++At equality it is just indifferent at the margin at the boundary; the borrowing
++restriction has zero marginal value. Strict concavity still makes the chosen
++plan unique.
+ 
+ This boundary case is not a technical footnote.  It is the household analogue
+ of a bank hitting its financing limit or a policy rate hitting its lower bound.
+@@ -377,8 +400,6 @@
+ from the rest of the model.
+ 
+ \subsection*{What a multiplier is measuring}
+-% BGS-VISUAL-P003 (D003)
+-\BGSVisualPlacement{P003}
+ 
+ The direct marginal experiment is enough when the household has one choice and
+ two simple budgets.  In a larger model, a multiplier tracks the value of
+@@ -390,7 +411,17 @@
+ unit of utility; it depends on the best use the household can make of it.  Call
+ that marginal value $\lambda_0$.  Define $\lambda_1$ similarly for an extra
+ unit of next year's resources.  These are \emph{shadow values}: they price a
+-small relaxation of each budget in utility units.
++small relaxation of each budget in utility units. If $V(Y_0,Y_1)$ denotes the
++highest attainable utility after the household chooses its best feasible
++plan, then $\lambda_0=\partial V/\partial Y_0$, with $Y_1$, $R$, and $\beta$
++held fixed. The diagram shows the corresponding expansion of feasible
++consumption; the slope of the optimized utility value, rather than the distance
++between the budget lines, is what the multiplier measures.
++
++% BGS-VISUAL-P003 (D003)
++\par\noindent\begin{minipage}{\textwidth}
++\BGSVisualPlacement{P003}
++\end{minipage}\par
+ 
+ Return to the numerical interior solution, where the no-borrowing restriction
+ is slack. Its Lagrangian combines utility with the two budget constraints
+@@ -436,9 +467,11 @@
+ next step therefore keeps the same marginal-value logic but lets tomorrow's
+ payoff vary across good and bad states.
+ 
++\par\addvspace{\baselineskip}\noindent\begin{minipage}{\textwidth}
+ \section*{Uncertain tomorrows and the value of a payoff}
+ % BGS-VISUAL-P004 (D004)
+ \BGSVisualPlacement{P004}
++\end{minipage}\par
+ 
+ \subsection*{Two assets with the same average payoff}
+ 
+@@ -518,9 +551,12 @@
+ \label{eq:panel-return-pricing}
+ \end{equation}
+ 
+-This condition does not say that every asset has the same expected return.
+-Assets can pay in different states, and financial constraints can prevent
+-otherwise attractive trades.  The BGS investigation asks whether its return
++This condition does not say that every asset has the same expected return:
++assets can pay in different states. The equality uses the locally unrestricted
++holding assumed above. If a constraint prevents the household from making the
++marginal trade, its optimality condition must include that constraint's
++multiplier or the corresponding one-sided inequality. The equality cannot
++simply be carried over to a constrained holder. The BGS investigation asks whether its return
+ gaps come from coherent state pricing and scarce bank capacity, or from an
+ ambiguous sign, timing, or asset definition.
+ 
+@@ -599,7 +635,10 @@
+ project.  Concavity says that installing additional units becomes increasingly
+ costly at the margin.  Notice the clock: current production normally uses
+ capital inherited from the previous date; $I_t$ changes capacity available
+-after the investment is installed.
++after the investment is installed. In this convention $K_t$ is the stock at
++the end of date $t$, hence the stock inherited at the start of $t+1$. The
++capital-at-$t+1$ point in the timeline refers to those available services, not
++to an extra installation lag.
+ 
+ Suppose one installed unit is worth $q_t$ units of current goods.  The firm
+ compares the value created by installation with the goods it uses:
+@@ -618,8 +657,11 @@
+ \label{eq:panel-investment-foc}
+ \end{equation}
+ 
+-At the corner $I_t=0$, the corresponding condition is $q_t\Phi'(0)\leq1$:
+-the first unit would cost at least as much as it creates in value.
++If the right derivative $\Phi'(0^+)$ is finite, the corner $I_t=0$ requires
++$q_t\Phi'(0^+)\leq1$: the first increment would cost at least as much as it
++creates in value. The square-root example below instead has an infinite
++marginal product as investment approaches zero, so a positive $q_t$ rules out
++that corner.
+ Because $\Phi'$ falls as investment rises, a higher value of installed capital
+ $q_t$ supports more investment.  This $q_t$ is Tobin's $q$: a shadow value of
+ installed capacity relative to the cost of creating it.  It is not a physical
+@@ -662,36 +704,54 @@
+ investment rises to $I=1.44$.  This increase follows from the installation
+ technology and the value of the future capital it creates.
+ 
+-The calculation also shows why adjustment costs matter.  With a linear
+-technology, investment can jump abruptly or become unbounded when $q$ crosses
+-one when $\Phi(I)=I$. The square-root technology used here produces a finite
+-interior response; concavity alone would not guarantee a finite optimum.  The SW chapter uses a
++The calculation also shows why adjustment costs matter. With the linear
++technology $\Phi(I)=I$, the objective is $(q-1)I$. If $q<1$, its maximum is at
++$I=0$; if $q=1$, every nonnegative investment level gives the same value; if
++$q>1$, value grows without bound as $I$ rises. For the square-root technology,
++the objective $2q\sqrt I-I$ instead tends to minus infinity for large $I$,
++and its derivative changes sign at $I=q^2$. That gives the finite interior
++maximum used above. Concavity alone would not guarantee a finite optimum.  The SW chapter uses a
+ richer adjustment-cost function tied to changes in investment, but it answers
+ the same question: how much new capital is worth installing when the shadow
+ value of capacity moves?
+ 
++\subsection*{From productive services to the cost of one more unit}
++
++Installed capacity is useful because its services can substitute for labor
++in production. The cost question is therefore about an input mix: how can a
++firm deliver a required amount of output as cheaply as possible? Write $K$ for
++capital services, $L$ for labor, $Y$ for output and $A$ for productivity. We use
++a constant-returns production function, with capital elasticity
++$\alpha\in(0,1)$:
++
++\begin{equation}
++Y=AK^{\alpha}L^{1-\alpha},\qquad 0<\alpha<1,
++\label{eq:panel-production}
++\end{equation}
++
++The labor elasticity is $1-\alpha$. For a required positive output $Y$, the
++firm chooses the least costly positive inputs at nominal rental price $r_k>0$
++and nominal wage $w>0$, with $A>0$. Both prices are in currency per unit of the
++corresponding input. Total cost is $r_kK+wL$.
++
++For a concrete picture, set $A=1$, $\alpha=1/2$ and required output $Y=2$.
++Production then requires $KL=4$, or $K=4/L$. Set $r_k=4$ and $w=1$ in
++illustrative currency units. A total-cost budget of 8 traces $4K+L=8$, or
++$K=2-L/4$. The diagram shows where that line just reaches the production
++requirement, at $L=4$ and $K=1$. A lower parallel cost line would not reach it.
++
++% BGS-VISUAL-P006 (D006)
+ \par\noindent\begin{minipage}{\textwidth}
+-\subsection*{From productive services to the cost of one more unit}
+-% BGS-VISUAL-P006 (D006)
+ \BGSVisualPlacement{P006}
+ \end{minipage}\par
+ 
+-Let the firm combine capital services $K$ and labor $L$ according to
+-
+-\begin{equation}
+-Y=AK^{\alpha}L^{1-\alpha},\qquad 0<\alpha<1,
+-\label{eq:panel-production}
+-\end{equation}
+-
+-where $A$ is productivity and $\alpha$ is the output elasticity of capital
+-services, with $1-\alpha$ the corresponding labor elasticity.  For a required output $Y$, the firm chooses the
+-least costly mix of inputs at nominal rental price $r_k$ and nominal wage $w$.
+-All inputs and productivity are positive. Thus $MC=\xi$ below is nominal
+-unit cost; the price-setting problem will denote it by $MC^n$ to make the
+-conversion to real cost explicit.  Before writing
+-the Lagrangian, the physical question is simple: if one extra unit of output is
+-required, how much does minimum total cost rise?  Call that marginal cost
+-$\xi$.
++At that point, replacing a little labor requires just enough extra capital to
++leave total cost unchanged to first order. The first-order conditions below
++make this tangency precise for arbitrary positive input prices. They also
++answer a second question: if one extra unit of output is required, how much
++does minimum total cost rise? Call that marginal cost $\xi$. Thus $MC=\xi$
++below is nominal unit cost; the price-setting problem will denote it by $MC^n$
++to make the conversion to real cost explicit.
+ 
+ The cost problem is
+ 
+@@ -768,7 +828,9 @@
+ adjustment immediately, so there need not be a slow inflation process at all.
+ 
+ Now suppose only a fraction $1-\vartheta_p$ can reset in a quarter.  The
+-remaining fraction $\vartheta_p$ must keep yesterday's price.  A firm that is
++remaining fraction $\vartheta_p$ must keep yesterday's price. Assume
++$0<\vartheta_p<1$, with independent reset opportunities across firms and dates.
++A firm that is
+ lucky enough to reset therefore chooses one price $P_t^*$ while anticipating
+ that it may be stuck with that price for several quarters.
+ 
+@@ -790,7 +852,12 @@
+ \]
+ Together with $\beta^j$, this converts future currency profits to their
+ household value in date-$t$ currency. The firm is too small to affect this
+-weight or the common marginal cost. Its reset-price choice is
++weight or the common marginal cost. We consider positive reset prices and
++assume the expected discounted profit sum is finite. To differentiate it term
++by term, assume also that, in a neighborhood of the chosen price, the absolute
++profit derivatives have a common bound whose expected discounted sum is finite.
++These conditions exclude an infinite tail overwhelming the current price
++choice. Its reset-price choice is
+ 
+ \begin{equation}
+ \max_{P_t^*}
+@@ -877,8 +944,11 @@
+ \qquad
+ p_t^*=(1-a)\sum_{j\geq0}a^j E_t[p_{t+j}+mc_{t+j}].
+ \]
+-Assume the discounted continuation vanishes so this series converges. To see
+-the recursion, separate today's term and change the tail index from $j$ to
++Assume this weighted sum is absolutely convergent; bounded expected log prices
++and cost deviations are one sufficient case because $0<a<1$. Also exclude a
++nonvanishing discounted terminal reset-price term when iterating the recursion.
++Convergence of a sum and disappearance of its terminal term are distinct
++requirements. To see the recursion, separate today's term and change the tail index from $j$ to
+ $h=j-1$:
+ \begin{align*}
+ p_t^*&=(1-a)(p_t+mc_t)
+@@ -897,8 +967,14 @@
+ \end{equation}
+ The current-cost term moves the desired reset price now; the continuation
+ contains both household discounting and the probability of being unable to
+-reset. These local steps unpack the Calvo price-setting argument
+-\cite{calvo1983}; the later SW chapter adds indexation and variable markups.
++reset. Calvo's staggered-reset mechanism \cite{calvo1983} underlies this
++calculation. For the discrete-time price-index expansion and Phillips-curve
++algebra, see Whelan \cite[eqs.~(5)--(8), (15)--(28)]{whelan2016calvo}.
++His $\alpha$ is our $\vartheta_p$, his log reset price $x_t$ is our $p_t^*$,
++and his nominal marginal-cost deviation is our $p_t+mc_t$. Here the level
++profit problem retains household marginal-utility weights explicitly; their
++first-order changes drop out at the zero-markup-error reference just used.
++The later SW chapter adds indexation and variable markups.
+ 
+ The price index supplies the other relation needed to eliminate the reset
+ price. Recall that
+@@ -966,6 +1042,7 @@
+ falls, what prevents the policy rate from falling enough to leave the real
+ return unchanged?
+ 
++\par\addvspace{\baselineskip}\noindent\begin{minipage}{\textwidth}
+ \section*{A bank whose own funds are scarce}
+ % BGS-VISUAL-P008 (D008)
+ \BGSVisualPlacement{P008}
+@@ -975,12 +1052,15 @@
+ The firm story still does not explain why a central-bank purchase changes the
+ required return on capital.  Return to the 100 units of long assets in the
+ opening and place 80 on a private bank's balance sheet.  Suppose the bank uses
+-20 units of its own net worth and 60 units of deposits:
++20 units of its own net worth and 60 units of deposits. Write $A_b$ for the
++current value of bank assets, $D$ for deposits, and $N_b$ for bank net worth,
++all in the same units of current goods:
+ 
+ \begin{equation}
+ A_b=D+N_b.
+ \label{eq:panel-bank-balance-sheet}
+ \end{equation}
++\end{minipage}\par\addvspace{0.6\baselineskip}
+ 
+ This is an accounting identity.  It says that assets have to be funded.  It
+ does not yet limit the bank.  If depositors are willing to supply any amount at
+@@ -1089,7 +1169,10 @@
+ 
+ \subsection*{Solving the ownership response in numbers}
+ 
+-Choose $S=120$, $N_b=20$, $\phi=4$, and $\kappa=10$. Bank capacity is 80.
++For this equilibrium calculation increase the total supply from the opening
++example's 100 to $S=120$, so that households must hold some assets even after
++the purchase. Keep $N_b=20$ and $\phi=4$, and choose $\kappa=10$. Bank capacity
++is still 80.
+ Before any purchase,
+ \[
+ s=(120-0-80)/10=4,\qquad H=40,\qquad A_b=80.
+@@ -1136,7 +1219,11 @@
+ rules, and clearing conditions describe one possible economy rather than
+ several incompatible partial stories.
+ 
+-In the small economy, the resource account has the schematic form
++In the small economy, $Y_t$ is current output, $C_t$ consumption and $I_t$
++investment. Write $G^{\mathrm{use}}_t$ for government purchases of goods; this
++uses current output and differs from the central bank's asset holding $G$ in
++the ownership calculation. With every term measured in current goods, the
++resource account has the schematic form
+ 
+ \begin{equation}
+ Y_t=C_t+I_t+G^{\mathrm{use}}_t+\text{adjustment and utilization costs}.
+@@ -1240,9 +1327,11 @@
+ after the economic objects, their units, and their timing have been fixed.  The
+ next subsection explains what that compression preserves and what it discards.
+ 
++\par\addvspace{\baselineskip}\noindent\begin{minipage}{\textwidth}
+ \subsection*{Why economists compare movements around a normal configuration}
+ % BGS-VISUAL-P012 (D012)
+ \BGSVisualPlacement{P012}
++\end{minipage}\par
+ 
+ The full equations are nonlinear.  Asset values multiply quantities; returns
+ contain price ratios; constraints switch between slack and binding regions.
+@@ -1261,16 +1350,29 @@
+ \end{equation}
+ 
+ If $K_t$ rises from 100 to 101, then $k_t=\log(1.01)\approx0.00995$, close to
+-a one-percent change.  Log deviations make positive products exactly additive.  If
+-$Z_t=X_tY_t$, all reference values are positive, and $\bar Z=\bar X\bar Y$, then
++a one-percent change. Use the same convention for other positive variables:
++$x_t=\log(X_t/\bar X)$, $y_t=\log(Y_t/\bar Y)$ and
++$z_t=\log(Z_t/\bar Z)$. For a product $Z_t=X_tY_t$ whose reference values
++satisfy $\bar Z=\bar X\bar Y$, divide the level relation by that reference:
++\[
++\frac{Z_t}{\bar Z}=\frac{X_t}{\bar X}\frac{Y_t}{\bar Y}.
++\]
++Taking logs makes the product exactly additive:
+ 
+ \begin{equation}
+ z_t=x_t+y_t.
+ \label{eq:panel-product-linearization}
+ \end{equation}
+ 
+-For a sum, reference shares matter. If $Z_t=X_t+Y_t$ and
+-$\bar Z=\bar X+\bar Y$, a first-order expansion gives
++For a sum, reference shares matter. If instead $Z_t=X_t+Y_t$ and
++$\bar Z=\bar X+\bar Y$, write the positive levels as
++$X_t=\bar X e^{x_t}$, $Y_t=\bar Y e^{y_t}$ and $Z_t=\bar Z e^{z_t}$. Then
++\[
++\bar Z e^{z_t}=\bar X e^{x_t}+\bar Y e^{y_t}.
++\]
++Near the reference point, $e^v\approx1+v$ for a small log movement $v$. Thus
++$\bar Z+\bar Z z_t\approx\bar X+\bar X x_t+\bar Y+\bar Y y_t$.
++Cancel the reference identity and divide by $\bar Z$ to obtain
+ 
+ \begin{equation}
+ z_t\approx\frac{\bar X}{\bar Z}x_t
+@@ -1286,16 +1388,22 @@
+ zero in the relevant specification.
+ 
+ Only after the actors, dates, and accounting roles are understood is it safe
+-to compress the economy schematically as
++to collect the equations into one system. In this next display, $x_t$ and
++$y_t$ are reused as vectors: $x_t$ collects inherited states and $y_t$ current
++choices and prices. The vector $\epsilon_t$ collects shocks, $\theta$ lists
++fixed parameters, and $F$ collects the residuals of the economic equations.
++A residual is the left side minus the right side, so satisfying an equation
++means making its residual zero. With expectations taken using date-$t$
++information, the schematic system is
+ 
+ \begin{equation}
+ E_tF(x_{t+1},y_{t+1},x_t,y_t,x_{t-1},\epsilon_t;\theta)=0,
+ \label{eq:intro-dsge-restriction}
+ \end{equation}
+ 
+-Here the symbols are reused as vectors: $x$ denotes inherited states,
+-$y$ current choices and prices,
+-$\epsilon$ shocks, and $\theta$ parameters.  The compact function $F$ suppresses
++Each component of this vector equality corresponds to one restriction; it
++is not an instruction to average incompatible equations into one number.
++The compact function $F$ suppresses
+ the substantive household, firm, bank, policy, and measurement equations;
+ those equations, rather than the system notation itself, contain the economic
+ mechanisms.  It also suppresses the steady-state shares used when several
+@@ -1305,11 +1413,16 @@
+ 
+ \subsection*{A weighted approximation in numbers}
+ 
+-Return to the bank balance sheet to see the hidden shares.  Suppose the bank
+-normally holds 80 units of capital claims and 20 units of bonds, so total assets
+-are 100.  A one-percent rise in capital holdings with bonds unchanged raises
+-total assets by only $0.8$ percent. Hats now denote log deviations,
+-approximated by proportional changes to first order:
++Return to the bank balance sheet to see the hidden shares. In this separate
++composition example, let $K_b$ and $B_b$ be the values of the bank's capital
++claims and bonds, measured in the same goods units, and let $A=K_b+B_b$.
++Here $K_b$ is an asset value, not the economy's physical capital stock.
++Suppose the reference values are $\bar K_b=80$ and $\bar B_b=20$, so
++$\bar A=100$. Hold asset prices fixed while changing quantities; if prices
++also moved, their changes would enter these asset values too.
++A one-percent rise in capital holdings with bonds unchanged therefore raises
++total assets by $0.8$ percent. Write $\widehat X=\log(X/\bar X)$ for each
++of these positive values. The log-sum approximation just derived gives
+ 
+ \[
+ \widehat A\approx0.8\widehat K_b+0.2\widehat B_b
+@@ -1317,7 +1430,8 @@
+ \]
+ 
+ If capital and bond holdings both rise one percent, total assets rise one
+-percent.  The steady-state shares translate component movements into a total;
++percent. In the displayed calculation, $0.01$ approximates $\log(1.01)$;
++the weighted result approximates $\log(100.8/100)$. The steady-state shares translate component movements into a total;
+ they are accounting weights, not parameters measuring the bank's portfolio
+ preferences.
+ 
+@@ -1341,26 +1455,65 @@
+ 
+ The path problem begins at the household margin already derived.  A nominal
+ deposit promises currency next period, whereas the household values the goods
+-that currency will buy.  If the nominal short rate is $i_t$ and expected
+-inflation is $E_t\pi_{t+1}$, the expected real return is approximately
+-$i_t-E_t\pi_{t+1}$.
++that currency will buy. Let $i_t$ be the net nominal short rate in per-period
++decimals, and let $\Pi_{t+1}=P_{t+1}/P_t$ be gross inflation. One unit of
++purchasing power saved today returns $(1+i_t)/\Pi_{t+1}$ units of goods
++tomorrow. Its net real return is that ratio minus one. For small rates and
++inflation, the expected net real return is approximately
++$i_t-E_t\pi_{t+1}$, where $\pi_{t+1}=\log\Pi_{t+1}$.
+ 
+ % BGS-VISUAL-P013 (D013)
++\par\noindent\begin{minipage}{\textwidth}
+ \BGSVisualPlacement{P013}
+-
+-For this local illustration use CRRA utility, with inverse intertemporal
+-elasticity $\sigma>0$; log utility is the case $\sigma=1$. The nominal-bond
+-Euler condition, without habits or risk-premium shocks, is
++\end{minipage}\par
++
++For this local illustration use constant relative risk aversion (CRRA)
++utility, whose marginal utility is $u'(C)=C^{-\sigma}$ for $C>0$ and
++$\sigma>0$. Its intertemporal elasticity is $1/\sigma$; log utility is the
++case $\sigma=1$. Recall the asset-pricing condition
++$1=E_t[M_{t,t+1}R_{t+1}]$. Substituting the marginal-utility ratio into $M$
++and the nominal deposit's real payoff into $R$ gives the nominal-bond Euler
++condition, without habits or risk-premium shocks:
+ \[
+ 1=\beta E_t\left[\left(\frac{C_t}{C_{t+1}}\right)^\sigma
+ \frac{1+i_t}{\Pi_{t+1}}\right],\qquad \Pi_{t+1}=P_{t+1}/P_t.
+ \]
+-To first order, writing $\ell_t=\log C_t$ and $\rho=-\log\beta$ gives
+-$\ell_t=E_t\ell_{t+1}-(i_t-E_t\pi_{t+1}-\rho)/\sigma$.
+-Let $C_t^n$ be a flexible-price reference allocation, define the consumption
+-gap $c_t=\log C_t-\log C_t^n$, and set
+-$r_t^*=\rho+\sigma E_t(\log C_{t+1}^n-\log C_t^n)$. Subtracting the reference
+-growth term yields
++The expectation makes the next step an approximation: taking the log of an
++expected payoff is not generally the same as averaging its log. Write
++$\ell_t=\log C_t$, $\rho=-\log\beta$, and $j_t=\log(1+i_t)$. The exact Euler
++condition becomes
++\[
++1=E_t\exp\!\left[-\rho+\sigma(\ell_t-\ell_{t+1})
++                         +j_t-\pi_{t+1}\right].
++\]
++At the deterministic zero-inflation, constant-consumption reference,
++$j=\rho$ and the exponent is zero. Expanding the exponential to first order
++there, and then using $j_t\approx i_t$ for small net rates, gives
++\[
++\begin{aligned}
++0&\approx-\rho+\sigma(\ell_t-E_t\ell_{t+1})
++                    +i_t-E_t\pi_{t+1},\\
++\ell_t&\approx E_t\ell_{t+1}
++              -\frac{i_t-E_t\pi_{t+1}-\rho}{\sigma}.
++\end{aligned}
++\]
++Terms involving risk and curvature beyond first order are omitted at this
++stage. The approximation is the consumption counterpart of the log-sum
++expansion just derived, rather than a change to the exact pricing condition.
++
++Next distinguish consumption growth from movement relative to a flexible-price
++allocation. Let $C_t^n>0$ be that reference allocation,
++$\ell_t^n=\log C_t^n$, and $c_t=\ell_t-\ell_t^n$ the consumption gap.
++Substitute $\ell_t=c_t+\ell_t^n$ at both dates into the last equation and
++move the reference growth to the right:
++\[
++c_t\approx E_tc_{t+1}+E_t\ell_{t+1}^n-\ell_t^n
++ -\frac{i_t-E_t\pi_{t+1}-\rho}{\sigma}.
++\]
++Define the natural real rate as
++$r_t^*=\rho+\sigma E_t(\ell_{t+1}^n-\ell_t^n)$. Collecting the two reference
++terms yields the first-order consumption-gap relation, written from here on
++as an equality within the approximating model:
+ \begin{equation}
+ c_t=E_tc_{t+1}-\frac{1}{\sigma}
+ (i_t-E_t\pi_{t+1}-r_t^*).
+@@ -1423,7 +1576,14 @@
+ own inequalities.
+ 
+ Now guess that only date 0 binds.  A slack date 1 would use
+-$i_1=1.5\pi_1$.  Solving the date-1 equations gives
++$i_1=1.5\pi_1$. Because $x_2=\pi_2=0$, the first two equations give
++$x_1=-i_1-0.01$ and $\pi_1=0.1x_1$. Substitute the second into the policy
++rule and then the rule into the first:
++\[
++x_1=-1.5(0.1x_1)-0.01,\qquad
++1.15x_1=-0.01.
++\]
++The resulting date-1 choices are
+ 
+ \begin{equation*}
+ x_1=-0.00870,\qquad\pi_1=-0.000870,\qquad i_1=-0.00130.
+@@ -1458,9 +1618,12 @@
+ \label{eq:panel-complete-sign-chain}
+ \end{equation}
+ 
+-Read it from left to right.  Central-bank purchases reduce the long assets that
+-constrained private banks must carry.  Scarcer private capacity is relieved,
+-so the required spread falls.  A lower required return raises the value of
++Read it from left to right. Central-bank purchases reduce the long assets that
++private investors together must carry. Recall the purchase of 20: bank holdings
++stay at their capacity of 80, while household holdings fall from 40 to 20.
++The spread falls because fewer assets need a household buyer beyond that scarce
++bank capacity; bank holdings need not fall and the constraint can remain binding.
++A lower required return raises the value of
+ installed capital and investment.  Added capacity can lower marginal cost and,
+ with staggered price adjustment, inflation.  If the nominal short rate is
+ fixed at its lower bound, lower expected inflation raises the real deposit
+@@ -1542,9 +1705,11 @@
+ The useful comparison follows each difference into prices, quantities or the
+ information supplied by the data.
+ 
++\par\addvspace{\baselineskip}\noindent\begin{minipage}{\textwidth}
+ \subsection*{What A Computation Can Tell Us}
+ % BGS-VISUAL-P015 (D016)
+ \BGSVisualPlacement{P015}
++\end{minipage}\par
+ 
+ The historical calculations answer five different questions about a specified
+ model. Their results are examined in Parts V and VI.
+@@ -1571,7 +1736,7 @@
+ comparing their numerical values without conversion would test the wrong
+ prediction.
+ 
+-\par\noindent\begin{minipage}{\textwidth}
++\par\addvspace{\baselineskip}\noindent\begin{minipage}{\textwidth}
+ \subsection*{From Model Quantities To Recorded Observations}
+ % BGS-VISUAL-P016 (D017)
+ \BGSVisualPlacement{P016}

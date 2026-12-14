@@ -1,0 +1,95 @@
+\part{The Maliar--Maliar--Winant method}
+
+\section{Why the paper needs to be reconstructed before it is judged}
+
+Perturbation has made the comparison standard sharper. A fast local teacher
+can supply coherent derivatives, but it cannot decide which nonlinear
+equilibrium object a neural method should fit or how conditional expectations
+should enter its loss. We now return to the constrained household because the
+Maliar paper answers exactly those questions. Its contribution becomes visible
+only after the economic problem and each proposed objective have been
+reconstructed.
+
+The classical literature leaves several legitimate entry points into a dynamic
+model: maximize simulated lifetime utility, enforce Euler and complementarity
+conditions, or approximate a Bellman fixed point. Maliar, Maliar, and Winant
+make the important observation that all three can be written as stochastic
+objectives and optimized with neural networks \citep{maliar2021deep}. Their
+paper is therefore broader than a particular network architecture. It is an
+attempt to turn several traditions into one learning language.
+
+The next four sections reconstruct that language on the paper's constrained
+consumption-saving example. Some economic objects appeared in Part I, but they
+return here with a different purpose: Part I used them to define the field's
+problem; here they are needed to compare the paper's three objectives, derive
+the AiO identity, and inspect the experiments. The repeated household is a
+controlled running example, not a second independent model.
+
+\input{maliar_method_literature_survey_self_contained_core_2026_07_30}
+
+\section{The paper's contribution after the reconstruction}
+
+We can now compare the paper with the traditions that preceded it without
+reducing the comparison to architecture or scale.
+
+The detailed derivation supports a narrower and stronger novelty statement
+than “deep learning solves dynamic models.” Neural approximation and simulated
+expectation fitting were already present in the parameterized-expectations
+lineage. Simulation-based global methods already concentrated on the ergodic
+set. Residual projection and Bellman learning were established numerical ideas.
+
+The paper contributes three things in combination. First, it presents lifetime,
+Euler/Kuhn--Tucker, and Bellman routes in one stochastic-gradient framework.
+Second, the AiO identity makes the square of a conditional residual trainable
+with two conditionally independent shock draws without the diagonal variance
+term. Third, its examples show that a single framework can be applied both to a
+small constrained household and to a Krusell--Smith economy whose state includes
+many individual assets.
+
+That contribution is real but bounded. AiO repairs one special nested-
+expectation problem; it does not choose a state distribution, guarantee a
+constraint regime, select network capacity, establish optimizer convergence,
+or validate the policy away from training states. The paper's numerical
+examples demonstrate feasibility, not a controlled ranking against every
+classical and neural alternative.
+
+\enlargethispage{2\baselineskip}
+\begin{takeaway}
+The correct historical reading is neither “neural networks began here” nor
+“the method is only ordinary projection.” Maliar et al. combine several older
+solution routes with a new, exact two-draw construction for squared conditional
+means. The rest of the solver remains a set of empirical design choices.
+\end{takeaway}
+
+\section{Two source-level mathematical qualifications}
+
+The survey must distinguish a useful method from statements that are wrong
+relative to the displayed mathematics.
+
+For complementarity, the exact Fischer--Burmeister function
+\begin{equation}
+ \phi(a,b)=\sqrt{a^2+b^2}-a-b                              \label{eq:survey-fb}
+\end{equation}
+has zero set $a\geq0$, $b\geq0$, $ab=0$ under this sign convention. But it is
+not classically differentiable at $(0,0)$: along $(t,0)$ it becomes
+$|t|-t$, whose left and right derivatives differ. It is semismooth and is
+differentiable away from the origin. A smoothed version replaces the exact
+zero-product condition by a perturbed one and therefore needs a continuation
+or approximation argument.
+
+For the Bellman route, differentiating the paper's transition
+$w'=R(w-c)+e^y$ with respect to $c$ gives
+\begin{equation}
+ u'(c)-\beta R\E[V_w(w',y')\mid w,y]=0.                    \label{eq:survey-bellman-r}
+\end{equation}
+The factor $R$ is absent from the paper's equations (31)--(32), although the
+calibration uses $R=1.04$ and no derivative redefinition absorbing $R$ is
+stated. The displayed source formula is therefore wrong relative to its
+transition. The companion notebook captured in this campaign implements the
+Euler route, so whether the omission entered separate Bellman code is not
+checked.
+
+These findings do not invalidate AiO. They show why a survey must inspect the
+equations rather than repeat a paper's prose. They also matter for later
+architectural proposals: enforcing an equation exactly is beneficial only when
+the equation itself is correctly derived.

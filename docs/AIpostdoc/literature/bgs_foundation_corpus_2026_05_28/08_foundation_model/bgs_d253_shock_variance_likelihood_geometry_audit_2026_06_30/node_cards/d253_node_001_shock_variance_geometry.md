@@ -1,0 +1,5 @@
+# D253 Node 001: Shock-Variance Likelihood Geometry
+
+Verdict: `D253_VARIANCE_GEOMETRY_MIXED_POSTERIOR_EQUIVALENT_GATE_REQUIRED`.
+
+Evidence: `docs/AIpostdoc/literature/bgs_foundation_corpus_2026_05_28/08_foundation_model/bgs_d253_shock_variance_likelihood_geometry_audit_2026_06_30/run/d253_shock_variance_geometry_result.json`.

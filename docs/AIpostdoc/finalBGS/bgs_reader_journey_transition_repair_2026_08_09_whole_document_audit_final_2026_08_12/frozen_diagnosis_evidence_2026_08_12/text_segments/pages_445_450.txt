@@ -1,0 +1,302 @@
+Chapter 28
+
+Technical Numerical Record: MCMC,
+Replication, And Regime Tests
+
+Which of these four objects answers the question at hand, and which answer a different
+question?
+
+                   input object                                 diagnostic            bounded
+                                         calculation
+                                                                                     conclusion
+
+Visual. Mechanics, posterior, replay, exactness, and replication results must remain attached to their
+targets.
+
+The source comparison has fixed the candidate and the two implementation routes are now defined.
+Their numerical agreement, posterior objects, synthetic paths, author output, and exact-regime
+diagnostics answer consecutive questions about the same declared candidate. A favorable result
+supports its own target; it cannot silently upgrade the next one.
+
+
+28.1       The Scientific Questions Must Remain Separate
+
+How do the six statements differ by target and evidence?
+
+                      target           computed object          evidence             conclusion
+
+
+
+Visual. None of the statements can substitute for another.
+
+Which of these four objects answers the question at hand, and which answer a different
+question?
+
+                   input object                                 diagnostic            bounded
+                                         calculation
+                                                                                     conclusion
+
+
+Visual. Each question has a distinct input and conclusion.
+
+     The numerical evidence is layered because each result leaves a different question open. In plain
+terms, the report distinguishes what the code can execute, what two implementations can agree on,
+what the posterior can identify within that object, what stored author outputs can replay, and what
+still requires an exact regime or independent regeneration calculation.
+
+                                                         430
+Technical Verification Record                                                                    431
+
+  1. The mechanics check asks whether a candidate can parse, evaluate, and produce finite outputs
+     under bounded runtime checks. Selected restricted candidates pass this check.
+  2. The same-surface comparison asks whether pydsge and Dynare evaluate nearly the same
+     likelihood on the same candidate surface at the same parameter point. The restricted raw-
+     mode comparison passes this check with a small likelihood residual.
+  3. The posterior-diagnostics check asks whether the posterior distribution has been explored well
+     enough to interpret the candidate. For the limited-B16 surface only, the current evidence
+     now passes a bounded interpretation standard: two independent D132 seeds were continued
+     append-only in D136, the combined chains pass the predeclared strong diagnostic floor, and the
+     parameter-family summaries are interpretable. This is still not final-BGS posterior validation.
+  4. The author-output replay check asks whether the public author output files reproduce the
+     headline LSAP counterfactual numbers. They do, with the limits described below.
+  5. The exact-OBC validation test asks whether the official cumulative policy masks satisfy an
+     accepted exact lower-bound regime path. The current evidence does not establish this result,
+     so the restricted report uses the author-output/OccBin-family route as accepted-method
+     approximation evidence. Exact structural validation remains unavailable; that distinction
+     prevents the replayed effect sizes from being read as independently regenerated equilibrium
+     effects.
+  6. The independent paper-replication check asks whether we can regenerate the paper’s posterior
+     and counterfactuals from an independent implementation using model, data, posterior objects,
+     shocks, and policy masks. This result is not established.
+    Confusing these checks is the easiest way to make an unsupported claim. A same-surface
+likelihood bridge is not a paper replication. A short MCMC run is not convergence. A stored
+author-output replay is not independent estimation. And an author-output replay is not exact
+structural OBC validation unless the lower-bound regime inequalities also pass.
+    The first unresolved question in that order is implementation identity. Hold one candidate, data
+set, parameter point, observation map, and regime path fixed; then change only the implementation
+language. If the likelihoods do not agree, posterior interpretation and replay comparisons would
+begin from an unresolved computational object.
+
+
+28.2     Same-Surface pydsge–Dynare Result
+ The restricted likelihoods are locally close while prior accounting explains most kernel difference.
+    The candidate is specified closely enough to make that change without changing the economics.
+This first test therefore holds the equations, parameters, data, observables, and conditioning point
+fixed and asks whether pydsge and Dynare evaluate the same likelihood object.
+    The cleanest cross-software result asks whether the leading restricted raw-mode surface can be
+represented consistently in pydsge and Dynare. The answer is yes, with limits. The matched surface
+used a working-copy YAML model, a working-copy data file, a 45-dimensional prior surface, eleven
+matched observables, and a Dynare .mod replay of the same candidate.
+    The objective accounting was as follows.
+  1. The pydsge decomposition is
+        KP = −992.0206707582074,       ℓP = −952.7910998947327,      πP = −39.22957086347467.
+Technical Verification Record                                                                          432
+
+   2. The Dynare decomposition is
+                KD = −993.8438,        ℓD = −952.8445861069526,          πD = −40.9992138930474.
+
+   3. The residual accounting is
+                                        KP − KD = 1.8231292417925715,
+                                            ℓP − ℓD = 0.05348621221992289,
+                                         πP − πD = 1.7696430295727268.
+
+    The interpretation is precise. The likelihood residual is small relative to the scale of the likelihood.
+Most of the remaining posterior-objective difference is explained by prior accounting. Therefore the
+restricted candidate is not merely a pydsge-only numerical accident at that raw/mode point. But
+this evidence is local to the declared surface and point. It does not establish active liquidity, the
+full parameterized BGS system, posterior economic moments, shock extraction, or the published
+counterfactual.
+
+
+28.3      MCMC And Mechanics Evidence
+
+Why do finite chains and plausible acceptance not establish posterior convergence?
+
+
+                               local mode                           posterior ridge
+
+
+
+
+                                                                          unexplored
+                                                          short chain        mass
+
+
+
+Visual. Mechanics evidence shows execution and movement, not exploration of the target distribution.
+
+    Agreement at declared likelihood points removes one implementation concern but does not show
+what the data identify. The next evidence asks whether the declared surface can be traversed by a
+sampler and whether the resulting path is long and stable enough for economic interpretation.
+    The project has several bounded MCMC or sampler-mechanics checks. They should be read as
+engineering diagnostics unless the relevant posterior protocol says otherwise.
+    One early Dynare bridge entered a Metropolis-Hastings loop after a synthetic start/mode scaffold
+was created. It wrote a chain array of size 120 × 52, with all 6240 entries finite, and a finite log-kernel
+array of length 120. The acceptance ratio was about 33.3333 percent. This is useful: it proves the
+bridge can execute a short MH loop and write outputs. It is not enough for convergence, because it
+used a synthetic mechanics scaffold, one short chain, and a convenience proposal covariance.
+    A later restricted Dynare mechanics pass produced a runnable candidate with a finite positive-
+definite mode and a bounded 40-draw MH confirmation. The finite chain confirmed that the
+restricted candidate could be used for documentation and further debugging. It did not turn the
+candidate into a fully estimated BGS model.
+    The current restricted code endpoint is stronger than the early short mechanics runs. It now has
+enough posterior evidence to support a limited-B16 interpretation, but it still explicitly withholds
+the stronger claims: no active liquidity repair, no full paper-model truth, no final-candidate posterior
+validation, no shock extraction, and no counterfactual readiness.
+Technical Verification Record                                                                     433
+
+28.4       Limited-B16 Posterior Interpretation
+
+Which economic parameter families are interpretable on the limited surface and which
+full-BGS mechanisms remain outside it?
+
+                            household and rigidity                       policy
+
+
+
+
+                            finance and liquidity                 QE/OBC and shocks
+
+
+
+Visual. The posterior is interpretable for a named restricted economy only.
+
+    Finite mechanics are only a prerequisite. We now ask the substantive posterior question on the
+restricted surface: which household, nominal, policy, financial, and shock combinations are stable
+enough to interpret, and which remain entangled?
+    The posterior result that can be read economically is the limited-B16 result, not the full BGS
+paper. The surface being interpreted is the same restricted surface used in the pydsge–Dynare
+likelihood bridge. Its estimated vector has 45 parameters. The evidence comes from two independent
+D132 B16 chains that were later continued in D136. Each original chain had 12288 active steps, and
+each continuation added 4096 steps, so the combined chains have 16384 active steps per seed. The
+two seeds are not two new D136 campaigns: they are independent D132 campaigns with append-only
+D136 continuation. That provenance is why the result is accepted as a limited-surface posterior
+interpretation, not as a fresh independent posterior campaign.
+    The sampler diagnostics are coherent for this restricted purpose. The two combined seeds
+have acceptance fractions 0.1845 and 0.1860. Their best log-probability values differ by about
+0.1196, and the weakest combined seed still satisfies the predeclared strong-tau diagnostic with
+steps/(50τ ) ≈ 1.124. The watched parameters are also stable across the two seeds. The largest
+watched median discrepancy is for ρr , the monetary-policy smoothing parameter, and is only about
+0.0697 pooled posterior standard deviations. The next largest watched discrepancies are for θ, ρCBL ,
+and the capital-purchase root; all are below 0.055 pooled posterior standard deviations. These are
+small cross-replicate differences relative to the posterior dispersion.
+    The posterior moments can be summarized by economic family.
+   1. The household block is in a familiar medium-scale DSGE range. Habit is high, with posterior
+      median about 0.826. The intertemporal curvature parameter is above one, with median about
+      1.120. Labor curvature is less tightly estimated, with median about 0.930 and a wider posterior
+      spread. This supports the restricted bridge as a plausible macro block; it does not validate
+      BGS-specific liquidity.
+   2. The nominal and real-rigidity block is stable. The capital share is near 0.238, price stickiness
+      is around 0.655, and the price-indexation or price-adjustment objects have moderate posterior
+      dispersion. These parameters provide the sticky-price and sticky-wage propagation environment
+      in which the financial shocks operate.
+   3. The policy block is interpretable. The inflation response is above one, with median about
+      1.620. The output-growth response is positive, with median about 0.236. The spread response
+      is also positive, with median about 0.114. The level-output response is much weaker: its
+      posterior median is about 0.025, and the lower tail crosses zero. A committee reader should
+      therefore not build a strong economic story around ϕy .
+Technical Verification Record                                                                          434
+
+   4. The financial-intermediary and liquidity block is the boundary of the interpretation. Leverage
+      is finite, with median about 3.62, but its posterior spread is wide. The banker-survival and
+      financial persistence objects are stable, with θ around 0.703, ρlk around 0.879, and ρCBL
+      around 0.778. These are interpretable within the restricted bridge. They do not solve the
+      active λCBL problem, because active liquidity is outside the validated limited-B16 surface.
+
+   5. The QE and lower-bound law-of-motion roots are finite and stable enough to describe the
+      restricted surface. The bond-purchase roots are close to 0.965 and 0.855; the capital-purchase
+      roots are close to 0.940 and 0.872. The lower-bound parameter κτ has median about 0.293,
+      while ϕss is much more diffuse. These summaries help describe the candidate, but they do
+      not create an exact structural OBC validation claim. The accepted-approximation limit is a
+      qualification on the report’s scope, not a posterior-summary result.
+
+   6. The shock scales are positive and finite. The CBL shock scale is around 0.503, the loan-quality
+      shock scale is around 0.504, the bond-QE shock scale is around 0.141, and the capital-QE
+      shock scale is around 0.180. The uncertainty shock is much more diffuse, with median about
+      1.257. These shock-scale summaries support the mechanics of the restricted bridge; they are
+      not a synthetic known-truth validation result.
+   The interpretation is therefore bounded but real. Limited B16 looks like a plausible Smets-
+Wouters/Gertler-Karadi-style restricted macro-financial bridge: high habit, an inflation response
+above one, positive spread response, finite leverage and banker-survival objects, persistent CBL-
+shock dynamics, and positive QE shock scales. The posterior evidence is not the reason the report
+remains unfinished. The reason is scope. The posterior evidence applies to the limited-B16 declared
+model, while the stronger full-BGS comparison would still require a source-backed final accepted-
+approximation lower-bound validation, structural effect-size validation, independent regeneration,
+and synthetic or known-truth validation for that surface.
+
+
+28.5      Synthetic-Data And Known-Truth Evidence
+
+How did the synthetic program evolve from different likelihood objects through cor-
+rected covariance, shock naming, amplitude, and held-out tests?
+
+                                               generator and truth
+
+
+
+
+               covariance repair                   shock name
+                                                                                  held-out inference
+                                                    and scale
+
+
+Visual. Successive repairs changed the experimental object; results cannot be pooled as one recovery
+test.
+   The posterior has revealed a possible identification problem. Synthetic data can now distinguish
+two explanations: disagreement between implementations, or weak recovery even when both
+implementations evaluate the same generated object.
+   A clean synthetic-data test would simulate data from a known parameter vector, estimate the
+same model on that data, and check whether the posterior recovers the known object within a
+declared tolerance. Such a test would be useful here, especially for separating sampler geometry
+from model misspecification.
+Technical Verification Record                                                                      435
+
+    The latest synthetic-data work substantially improves the evidence, but it does not yet close the
+unresolved scientific issue. The first lesson was that a large synthetic likelihood discrepancy was not
+caused by the synthetic data window or by using the wrong pydsge setup. The discrepancy came
+from comparing two different likelihood objects. In the zero-shock synthetic path, the synthetic
+observations are nearly constant. If pydsge is allowed to rebuild the measurement covariance
+from that constant synthetic sample, the covariance collapses toward zero. Dynare, by contrast,
+was evaluating the same synthetic path with the fixed measurement-error covariance used in the
+pydsge–Dynare bridge. Those are not the same likelihood.
+    Once pydsge was forced to use the same fixed measurement-error covariance as Dynare, the
+zero-shock synthetic likelihood residual fell from about
+
+                                                291.9455
+
+log units to about
+                                             4.96 × 10−5 .
+This is the right kind of repair: it did not tune the model to improve a number; it made the two
+programs evaluate the same statistical object.
+   The next test generated nonzero synthetic paths. A larger shock scale crashed inside the pydsge
+compiled transition routine and was recorded as rejected. At a smaller scale, two independent
+nonzero paths were finite. On those two paths, with the same fixed measurement covariance used in
+both programs, the pydsge–Dynare likelihood residuals were about
+
+                                  3.06 × 10−5    and   5.82 × 10−6 .
+
+These numbers are small enough that the current conclusion is clear: for the tested synthetic paths,
+pydsge and Dynare are evaluating the same likelihood object to numerical tolerance.
+    That conclusion is important, but it is not the same as saying that the final BGS candidate has
+passed a known-truth recovery test. A recovery test would ask whether the estimation procedure,
+prior, proposal geometry, posterior sampler, and diagnostics recover the known parameter vector
+or known economic objects from generated data. The local perturbation diagnostic used in the
+nonzero synthetic check did not show that the known vector beats every nearby perturbation. A
+later deterministic preflight reproduced the same true-vector likelihoods exactly, so the problem
+is not a pydsge–Dynare likelihood regression. But a bounded coordinate search on the two finite
+synthetic paths found local posterior improvements of about 36.97 and 36.00 log units relative to
+the generating vector. Most of that improvement came from the synthetic likelihood rather than
+from the prior. In practical terms, the small finite synthetic samples have local sample optima
+away from the data-generating vector. That is not surprising, and it is not a contradiction of the
+likelihood-parity result. It does mean that a publication-grade known-truth recovery claim needs a
+real recovery protocol: longer synthetic samples, multiple generated datasets, declared posterior
+diagnostics, and a clear tolerance for what counts as recovering the known object.
+    We also ran the first longer-sample version of this check. Three longer synthetic samples were
+generated from the same B16 parameter vector without transition flags: two samples with 372
+observations and one sample with 744 observations. The true-vector pydsge likelihood evaluations
+were finite on all three. If the D177 recovery failure had been mainly a short-sample accident, the
+bounded local search should have moved less far away from the data-generating vector in these
+longer samples. It did not. The average local posterior improvement away from the true vector was
+about
+                                                79.08
+

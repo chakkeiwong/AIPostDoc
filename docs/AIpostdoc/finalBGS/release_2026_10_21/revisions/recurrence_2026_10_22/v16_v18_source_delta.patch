@@ -1,0 +1,881 @@
+--- v16/source/parts_ii_iii_causal_reader_route.tex
++++ v18/source/parts_ii_iii_causal_reader_route.tex
+@@ -64,7 +64,11 @@
+ For reference, let $C_t$ be consumption, $D_t$ a safe
+ deposit purchased at date $t$, and $R_{t+1}$ its gross real payoff at
+ $t+1$.  If $u(C_t)$ is current utility and $\beta$ is the weight on next
+-period, the two marginal effects of raising $D_t$ by one small unit are
++period, take $0<\beta<1$ and $u_C(C)>0$. This separable illustration isolates
++the saving margin; the richer source preferences change marginal utility but
++preserve the comparison of dated payoffs. Here the deposit is safe in real
++goods, so $R_{t+1}$ is known at $t$. The two marginal effects of raising
++$D_t$ by one small unit are
+ \[
+ \begin{array}{ll}
+ \text{today:} & -u_C(C_t),\\
+@@ -133,14 +137,20 @@
+ The bank will hold two kinds of long claim.  A private claim owns a unit of
+ installed capital.  If its current price is $Q_t$, next period it pays the
+ rental income $Z_{t+1}$ plus the resale value of the undepreciated capital.
+-With depreciation rate $\delta$ and capital-quality shock $\xi_{t+1}$, its
+-gross return is
++With depreciation rate $0\leq\delta<1$, positive capital price $Q_t$, and
++positive capital-quality factor $\xi_{t+1}$, its gross return is
+ \begin{equation}
+ R^k_{t+1}
+ =\frac{Z_{t+1}+(1-\delta)Q_{t+1}}{Q_t}\xi_{t+1}.
+ \label{eq:reader-p23-capital-return}
+ \end{equation}
+-A long government bond with current real price $q_t$ pays one nominal unit at
++This is GK2013 equation 5: quality multiplies both the rental income and the
++surviving resale value. A quality loss therefore reduces the payoff of a
++previously acquired claim even if the rental price per effective unit is
++unchanged.
++
++Let $P_t>0$ be the currency price of one unit of final goods.
++A long government bond with current real price $q_t>0$ pays one nominal unit at
+ $t+1$ and can then be resold for $q_{t+1}$.  The coupon must be converted into
+ goods at the date it is received: one nominal unit at $t+1$ buys
+ $1/P_{t+1}$ units of date-$t+1$ goods.  Its real return is therefore
+@@ -148,6 +158,10 @@
+ R^b_{t+1}=\frac{1/P_{t+1}+q_{t+1}}{q_t}.
+ \label{eq:reader-p23-bond-return}
+ \end{equation}
++GK2013's printed equation 6 uses $1/P_t$ in this numerator. The expression
++here uses $1/P_{t+1}$ because the stated coupon arrives at $t+1$; it is the
++dated-payoff correction, not a verbatim reproduction of that source equation.
++Chapter 6 returns to the printed expression when following the source order.
+ 
+ Both equations say ``payoff divided by purchase price.''  They also fix the
+ clock.  The prices $Q_t$ and $q_t$ buy date-$t$ positions.  The returns
+@@ -192,7 +206,7 @@
+ hundred.  Answering those questions requires an incentive constraint.
+ 
+ Depositor discipline supplies the missing restriction.  After obtaining funds,
+-the banker could divert a fraction $\theta$ of private claims and a smaller
++the banker could divert a fraction $0<\theta<1$ of private claims and a smaller
+ fraction $\Delta\theta$ of government bonds, where $0\leq\Delta<1$.
+ Depositors lend only if the value $V_t$ of continuing the bank is at least the
+ value of walking away with the divertible assets:
+@@ -202,7 +216,7 @@
+ \label{eq:reader-p23-incentive}
+ \end{equation}
+ This promise-keeping condition represents limited pledgeability. A finite
+-asset position can be supported under the positive-capacity-denominator
++diversion-weighted asset position can be supported under the positive-capacity-denominator
+ condition derived below; the inequality alone does not prove boundedness.
+ The banker must prefer
+ the franchise to diverting the assets.
+@@ -234,7 +248,7 @@
+ The dates are essential.  The bank buys both positions and raises deposits at
+ date $t$; asset payoffs arrive and deposits are repaid at $t+1$:
+ \begin{center}
+-\begin{tikzpicture}[>=Latex,node distance=9mm]
++\begin{tikzpicture}[>=Latex,node distance=24mm]
+ \node[draw=readerblue,fill=readerblue!8,rounded corners,align=center,minimum width=3.0cm] (t) {date $t$\\buy assets\\raise deposits};
+ \node[draw=readergold,fill=readergold!15,rounded corners,align=center,minimum width=3.0cm,right=of t] (tp) {date $t+1$\\asset payoffs\\deposit repayment};
+ \draw[->] (t)--node[above,font=\scriptsize]{$R^k, R^b, R$}(tp);
+@@ -265,7 +279,7 @@
+ A dollar of future bank net worth can be worth more than a dollar paid
+ immediately to the household.  The source assumes that a banker exits after
+ the next return with probability $1-\sigma$ and continues with probability
+-$\sigma$.  Banker value is therefore recursive:
++$\sigma$, where $0\leq\sigma<1$. Banker value is therefore recursive:
+ \begin{equation}
+ V_t=E_t\left[\Lambda_{t,t+1}
+ \left\{(1-\sigma)n_{t+1}+\sigma V_{t+1}\right\}\right].
+@@ -500,7 +514,34 @@
+ case.  When the constraint is slack, adjusted assets are strictly below this
+ capacity.
+ 
+-Return to the small balance sheet.  If $n_t=10$, $\phi_t=4$, and
++The word ``adjusted'' matters. If $\Delta=0$, this inequality limits private
++capital claims but places no direct cap on the unweighted bond position.
++It does not then establish finite total holdings by itself.
++
++We can now finish the recursion that introduced $\Omega$. In the binding,
++interior case, substitute adjusted assets $\phi_t n_t$ into bank value and
++differentiate the optimized value with respect to net worth:
++\begin{align}
++V_{n,t}
++&=\eta_t+\nu^k_t\phi_t
++=\eta_t+\frac{\nu^k_t\eta_t}{\theta-\nu^k_t}
++=\frac{\eta_t\theta}{\theta-\nu^k_t}
++=(1+\lambda_t)\eta_t,\label{eq:reader-p23-optimized-net-worth-value}\\
++\Omega_{t+1}
++&=(1-\sigma)+\sigma(1+\lambda_{t+1})\eta_{t+1}.
++\label{eq:reader-p23-omega-closed}
++\end{align}
++The last equality in the first line uses
++$\nu^k_t=\lambda_t\theta/(1+\lambda_t)$ from the portfolio FOC.
++The $\eta_t$ contribution values replacing deposits with own funds;
++$\nu^k_t\phi_t$ values the additional adjusted assets those funds can
++support. This is GK2013 equation 16 and its following derivative, expressed
++in our coefficient notation. The second line applies that same binding-branch
++calculation at $t+1$, completing the link from scarce capacity back to bank
++valuation.
++
++In a separate numerical illustration, return to the small balance sheet.
++If $n_t=10$, $\phi_t=4$, and
+ $\Delta=1/2$, the bank can carry an adjusted asset value of 40:
+ \[
+ Q_ts_t+\tfrac12 q_tb_t=40.
+@@ -512,12 +553,15 @@
+ \eqref{eq:reader-p23-adjusted-capacity}.
+ 
+ Yesterday's bad return can now change today's market.  A low realized
+-$R^k_t$ reduces current $n_t$ through
+-\eqref{eq:reader-p23-next-net-worth}.  Lower net worth shrinks adjusted
+-capacity.  If long-asset supply has not disappeared, the constraint tightens,
+-$\lambda_t$ rises, and the required excess return rises.  For an unchanged
+-expected payoff, a higher required return means a lower current asset price.
+-That is the financial accelerator in one loop:
++$R^k_t$ reduces current $n_t$ through the dated version of
++\eqref{eq:reader-p23-next-net-worth}, holding inherited positions and the
++other realized returns fixed. At unchanged $\phi_t$, lower net worth shrinks
++adjusted capacity. If asset supply and household absorption do not adjust to
++remove the shortfall, and other equilibrium changes do not offset it, the
++constraint's shadow value rises and so does the required excess return.
++With the expected payoff and valuation of risk held fixed, that higher
++required return means a lower current asset price. Under these conditions,
++the financial accelerator has the following loop:
+ \[
+ R^k_t\downarrow
+ \Rightarrow n_t\downarrow
+@@ -568,7 +612,10 @@
+ holder; the price moves only because the private holder was constrained.
+ 
+ Consider one aggregate bank balance sheet with adjusted capacity
+-$\phi_tN_t=110$.  Private banks initially carry private claims worth 80 and
++$\phi_tN_t=110$. Hold prices, net worth and $\phi_t$ fixed for the immediate
++accounting comparison, and let the selling banks use the purchase proceeds
++to retire deposits. Assets and deposits then fall by the same amount, leaving
++net worth unchanged. Private banks initially carry private claims worth 80 and
+ long bonds worth 60, with $\Delta=1/2$.  Their adjusted load at pre-purchase
+ prices is
+ \[
+@@ -596,8 +643,8 @@
+  {\begin{tabular}{c}\textbf{QE}\\central bank buys\\20 private claims\end{tabular}};
+ \node[draw,rounded corners,fill=readerblue!9,minimum width=3.2cm,minimum height=1.35cm,right=1.2cm of buy] (post)
+  {\begin{tabular}{c}\textbf{After purchase}\\private claims: 60\\half-weighted bonds: 30\\load = 90\end{tabular}};
+-\draw[->] (pre) -- node[above,font=\scriptsize]{central bank buys} (buy);
+-\draw[->] (buy) -- node[above,font=\scriptsize]{adjusted load falls} (post);
++\draw[->] (pre) -- (buy);
++\draw[->] (buy) -- (post);
+ \end{tikzpicture}
+ \end{center}
+ 
+@@ -647,7 +694,7 @@
+ &=\frac{E_t\{\Lambda_{t,t+1}(R^b_{t+1}-R_{t+1})\}}{\kappa}.
+ \label{eq:reader-p23-household-holdings}
+ \end{align}
+-The parameter $\kappa$ is transaction-cost curvature.  As
++The parameter $\kappa>0$ is transaction-cost curvature. As
+ $\kappa\rightarrow0$, even a tiny spread induces a large household portfolio
+ response, so equilibrium spreads are pushed toward zero.  As
+ $\kappa\rightarrow\infty$, household positions remain near their normal
+@@ -682,9 +729,13 @@
+ 
+ Consider a consol paying one unit of currency per period, with nominal
+ price $p_t=P_tq_t>0$. Its realized nominal return obeys
+-$R^{bn}_{t+1}=(1+p_{t+1})/p_t$. Write
++$R^{bn}_{t+1}=(1+p_{t+1})/p_t$. Following GK2013 section 2.5, let
++$R^{bn*}_{t+j}>0$ denote the comparison nominal return without the market
++friction, with the other ingredients of the comparison held fixed. Write
+ $R^{bn}_{t+j}=\Psi_{t+j}R^{bn*}_{t+j}$, defining $\Psi$ as a multiplicative
+-realized-return ratio. The one-period identity first separates the next coupon
++realized-return ratio. It is a different quantity from the discounted
++expected excess value $\nu^b_t$ in the bank FOC. The one-period identity
++first separates the next coupon
+ from the price at which the bond can be sold:
+ \[
+ p_t=\frac{1}{R^{bn}_{t+1}}+\frac{p_{t+1}}{R^{bn}_{t+1}}.
+@@ -702,15 +753,18 @@
+ p_t=\sum_{i=1}^{H}\frac{1}{\prod_{j=1}^{i}R^{bn}_{t+j}}
+ +\frac{p_{t+H}}{\prod_{j=1}^{H}R^{bn}_{t+j}}.
+ \]
+-With integrable terms and a vanishing conditional expected terminal term,
+-taking $E_t$ and letting $H\to\infty$ yields
++Assume positive returns, integrable finite-horizon terms, and a terminal
++price whose conditional expected discounted value tends to zero. The
++discounted coupons are nonnegative, so their increasing partial sums permit
++the expectation and infinite-sum limit to be interchanged. Taking $E_t$
++and letting $H\to\infty$ therefore yields
+ \begin{equation}
+ P_tq_t
+ =\sum_{i=1}^{\infty}
+ E_t\left[\frac{1}{\prod_{j=1}^{i}\Psi_{t+j}R^{bn*}_{t+j}}\right].
+ \label{eq:reader-p23-consol-price}
+ \end{equation}
+-GK2013 equation 27 places the expectation in the denominator of each
++GK2013 equations 26--27 place the expectation in the denominator of each
+ product. That literal source expression is generally different from the
+ expectation of the reciprocal above. They agree under certainty, and to first
+ order around a deterministic path; the displayed formula here is the local
+@@ -723,12 +777,31 @@
+ P_tq_t=\sum_{s=1}^{\infty}(1+i^b_t)^{-s}.
+ \label{eq:reader-p23-yield-definition}
+ \end{equation}
+-If QE relaxes bank capacity while the frictionless path is held fixed, the
+-required wedge $\Psi$ falls toward one.  The denominators in
+-\eqref{eq:reader-p23-consol-price} fall, the bond price rises, and the constant
+-yield solving \eqref{eq:reader-p23-yield-definition} falls.  The balance-sheet
+-wedge changes the price; the yield expresses that same cash-flow price as a
+-constant return.
++The sum is geometric. Writing its first term as $(1+i^b_t)^{-1}$ and its
++common ratio as the same number gives
++\[
++p_t=\frac{(1+i^b_t)^{-1}}{1-(1+i^b_t)^{-1}}
++=\frac{1}{i^b_t},
++\qquad i^b_t=\frac{1}{p_t},
++\qquad \frac{d i^b_t}{dp_t}=-\frac{1}{p_t^2}<0.
++\]
++For example, a price rise from 20 to 25 currency units lowers the net yield
++from 5 percent to 4 percent per coupon period. This yield summarizes today's
++price of the whole coupon stream. The realized one-period holding return
++still depends on tomorrow's resale price and need not equal that yield.
++
++To isolate the financing channel, compare two deterministic return paths
++with the same frictionless path. If capacity relief lowers the positive
++ratios $\Psi_{t+j}$ at each future date, every coupon denominator in
++\eqref{eq:reader-p23-consol-price} weakly falls. The price rises, strictly
++when at least one ratio falls, and its yield falls. Under uncertainty, a
++decline in the bank's discounted expected excess value alone does not order
++all these realized-return ratios; it cannot by itself establish this
++pathwise price comparison. GK's first-order yield discussion also allows
++the frictionless nominal return path to rise as activity and inflation
++respond, offsetting part of the financing effect. A lower yield is therefore
++a conditional implication of the price mechanism, not an automatic
++consequence of any purchase.
+ 
+ \section{What the bank chapter has and has not explained}
+ 
+@@ -761,9 +834,30 @@
+ restriction in the model's scaled deviations, allowing output and the other
+ uses to respond together.
+ 
+-Every period's output must be used. In this model it is
+-absorbed by consumption, investment, utilization costs, and government
+-spending.  In log deviations from balanced growth, the resource constraint is
++Every period's output must be used. In this model it is absorbed by
++consumption, investment, utilization costs, and exogenous spending. Let $Z_t$
++now denote the intensity with which inherited capital $K^p_{t-1}$ is used,
++with normal intensity one, and let $a(Z_t)$ be the goods cost per inherited
++unit. This $Z_t$ is utilization, not the rental price called $Z_t$ in the
++preceding simple example. The level resource account is
++\[
++Y_t=C_t+I_t+G_t+a(Z_t)K^p_{t-1}.
++\]
++As in SW2007 equation 1, $G_t$ collects exogenous absorption, including
++government spending; its empirical counterpart also includes net exports.
++Write $y_t,c_t,i_t$ for log deviations of output, consumption and investment
++from their balanced-growth paths, and $z_t=\log Z_t$ for utilization's
++deviation from one. Bars below denote values on those paths at the relevant
++date; $\bar K$ is inherited capital available at the current production date.
++Because $a(1)=0$, differentiating the resource account around normal
++utilization gives
++\[
++dY_t=dC_t+dI_t+dG_t+a'(1)\bar K\,dZ_t.
++\]
++The term $a(1)dK^p_{t-1}$ vanishes: an extra normally utilized machine adds
++no utilization cost at first order. Dividing by $\bar Y$ and using
++$dY_t/\bar Y\simeq y_t$, and similarly for the other positive quantities,
++produces the log-linear resource constraint
+ \begin{equation}
+ y_t=c_yc_t+i_yi_t+z_yz_t+\varepsilon^g_t.
+ \label{eq:reader-p23-resource}
+@@ -772,8 +866,9 @@
+ With utilization normalized to one and $a(1)=0$, the utilization coefficient
+ is $z_y=a'(1)\bar K/\bar Y$: it is a marginal-cost coefficient, not the zero
+ steady utilization expenditure share. The government term is scaled as
+-$\varepsilon_t^g=(\bar G/\bar Y)\widehat G_t$, which explains its coefficient 1.
+-If the primitive government process has innovation variance $\sigma_G^2$,
++$\varepsilon_t^g=(\bar G/\bar Y)\widehat G_t$, where
++$\widehat G_t=\log(G_t/\bar G)$, which explains its coefficient 1.
++If a primitive spending process for $\widehat G_t$ has innovation variance $\sigma_G^2$,
+ this rescaling also multiplies that variance by $(\bar G/\bar Y)^2$.  This
+ is an accounting identity, not a behavioral rule.  If investment rises while
+ output does not rise by the same amount immediately, some other use of goods
+@@ -808,7 +903,9 @@
+ \BGSVisualPlacement{P026}
+ 
+ Moving one unit of consumption from today to tomorrow costs today's marginal
+-utility and earns tomorrow's deposit payoff.  An interior deposit choice
++utility and earns tomorrow's deposit payoff. Let $U_{C,t}>0$ denote marginal
++utility of consumption and $R^d_{t+1}>0$ the gross real return on the deposit.
++An interior deposit choice
+ therefore satisfies the deposit Euler equation
+ \begin{equation}
+ U_{C,t}=\beta E_t\left[U_{C,t+1}R^d_{t+1}\right].
+@@ -820,30 +917,38 @@
+ of the interest rate alone: income, labor, wealth, and expected future
+ consumption remain part of the full choice.
+ 
+-The nominal payoff contracted at $t$ is known, but its real value is not:
++The nominal gross payoff $R^n_t$ contracted at $t$ is known, but its real
++value is not. Gross inflation is $\Pi_{t+1}=P_{t+1}/P_t$, so
+ $R^d_{t+1}=R^n_t/\Pi_{t+1}$ before any deposit wedge. Thus the exact level
+ Euler equation keeps the realized real payoff inside $E_t$. At first order
+ about a deterministic steady state, conditional mean log returns can be
+ written using expected log inflation.
+ 
+-Let $r^n_t$ be the actual nominal policy rate and $E_t\pi_{t+1}$ expected
+-inflation.  In the following zero-centered log deviations, their difference is the
++Let $r^n_t=\log(R^n_t/R^n_*)$ be the deviation of the actual nominal gross
++policy return and $\pi_{t+1}=\log(\Pi_{t+1}/\Pi_*)$ the corresponding
++inflation deviation. Their difference is the
+ first-order conditional mean real-return deviation before a deposit wedge:
+ \begin{equation}
+ r^r_t=r^n_t-E_t\pi_{t+1}.
+ \label{eq:reader-p23-fisher}
+ \end{equation}
+ Let $v_{u,t}$ be a return-unit wedge between the policy instrument and the
+-deposit return relevant to household saving:
++deposit return relevant to household saving. SW's premium-bearing bond
++payoff is $R^d_{t+1}=e^{v_{u,t}}R^n_t/\Pi_{t+1}$, with $v_{u,t}$ known
++at $t$ and zero in steady state. Its first-order conditional mean log
++deviation is therefore
+ \begin{equation}
+ r^d_t=r^n_t-E_t\pi_{t+1}+v_{u,t}.
+ \label{eq:reader-p23-deposit-return}
+ \end{equation}
+ 
+ We now move from the separable illustration to the SW external-habit
+-preference specification. With external habit, today's consumption is compared not only with expected
++preference specification (model appendix, equations 14--16; main consumption
++equation 2). With external habit, today's consumption is compared not only with expected
+ future consumption but also with a standard inherited from yesterday.  The
+-source preference block makes that statement precise.  Define habit-adjusted
++source preference block makes that statement precise. Let $h\geq0$ be
++habit intensity, $\sigma_c>0$ consumption curvature, $\sigma_l\geq0$ the
++labor-curvature parameter, and $L_t>0$ hours worked. Define habit-adjusted
+ consumption and the labor factor by
+ \begin{equation}
+ X_t\equiv C_t-hC_{t-1},
+@@ -870,8 +975,9 @@
+ internal-habit model would add the effect of today's consumption on tomorrow's
+ habit utility and would be a different preference problem.
+ 
+-Now write $H=h/\gamma$ for the balanced-growth habit coefficient, where
+-$\gamma$ is gross balanced growth. Around the
++Now write $H=h/\gamma<1$ for the balanced-growth habit coefficient, where
++$\gamma>0$ is gross balanced growth. Lowercase $c_t$ and $l_t$ denote
++log deviations of consumption and hours from that path. Around the
+ balanced-growth path, the percentage movement in the habit-adjusted amount is
+ \begin{equation}
+ \widehat X_t
+@@ -889,7 +995,11 @@
+ \end{equation}
+ The labor factor first contributes
+ $(\sigma_c-1)L_*^{1+\sigma_l}l_t$.  The household labor first-order
+-condition defines the household MRS wage $W^h_*$ by
++condition uses the marginal rate of substitution between hours and goods:
++\[
++W^h_t=-\frac{U_{L,t}}{U_{C,t}}=X_tL_t^{\sigma_l}.
++\]
++At the balanced-growth reference this defines the household MRS wage $W^h_*$ by
+ $W^h_*L_*/C_*=(1-H)L_*^{1+\sigma_l}$, which produces the
+ coefficient written above. With a steady wage markup $\phi_w$, the market
+ wage is $W_*=\phi_w W^h_*$; substituting it directly would overstate this
+@@ -959,9 +1069,12 @@
+ \[
+ c_t=E_tc_{t+1}-\tfrac12 r^d_t.
+ \]
+-Holding expected future consumption fixed, a one-percentage-point rise in the
+-real deposit return lowers current consumption by approximately one half of one
+-percent in log units.  Habit makes the immediate response smaller by tying
++Holding expected future consumption and labor fixed, a rise of $0.01$ in
++the mean log gross deposit return lowers current consumption by $0.005$
++log units, approximately one half of one percent. Near a gross return of
++one, that return movement is approximately one percentage point of the net
++rate; the exact conversion depends on the baseline gross return. Habit makes
++the immediate response smaller by tying
+ today's choice to yesterday's consumption.  The numbers are an illustration of
+ the derivative, not a BGS calibration or a full-equilibrium prediction.
+ 
+@@ -989,8 +1102,11 @@
+ \end{minipage}\par
+ 
+ A capital claim is valuable because one installed unit yields rental income
+-and can be resold after depreciation.  In levels, let $Q_t$ be the date-$t$
+-value of one installed unit and $M_{t,t+1}$ the real pricing kernel.  The unit
++and can be resold after depreciation. In levels, let $Q_t$ be the date-$t$
++value of one installed unit. The household's real pricing kernel is
++$M_{t,t+1}=\beta\Lambda_{t+1}/\Lambda_t$, with $\Lambda_t=U_{C,t}$ the
++marginal utility just derived. It values an extra future good in today's
++goods. The unit
+ is worth its discounted net rental payoff plus the resale value of the
+ undepreciated machine:
+ \begin{equation}
+@@ -999,6 +1115,8 @@
+ \label{eq:reader-p23-q-level}
+ \end{equation}
+ Here $\mathcal Z_{t+1}$ is the rental payoff after utilization cost.
++This is SW's model-appendix capital FOC, equation 18, divided by current
++marginal utility.
+ This relation uses the frictionless household pricing kernel; a constrained
+ bank values the same payoff with its own shadow-value wedge.  This is
+ an asset-pricing condition, not yet an investment rule. Recall the bank
+@@ -1016,43 +1134,78 @@
+ net worth inside the augmented kernel. The frictionless SW equation sets the
+ household's discounted return equal to one. The bank equation instead prices
+ the excess over deposit funding together with scarce intermediation capacity.
+-They are alternative pricing conditions for the same physical capital
++For this payoff comparison we hold the GK capital-quality factor at
++$\xi_{t+1}=1$; SW's displayed capital payoff has no such quality shock.
++They are alternative pricing conditions for that common physical capital
+ payoff, not two equations to impose simultaneously on a constrained bank.
+ The combined BGS model must connect its bank valuation to this installed
+ capital price. Capital producers then decide whether that price justifies
+ building another machine.
+ 
+-Let $q^k_t$ denote the log movement in the value of installed capital.  Around
+-the steady state, the resale and rental components receive weights equal to
+-their shares in the total payoff.  The linear pricing relation is
++\paragraph{How the linear equation is obtained.}
++There are two steps to unpack: how the payoff moves, and how the household
++discounts that movement. Write $\mathcal R^k_{t+1}$ for the real rental
++price per unit of capital services and $Z_{t+1}$ for utilization. Net income
++per inherited machine is
++\[
++\mathcal Z_{t+1}=\mathcal R^k_{t+1}Z_{t+1}-a(Z_{t+1}).
++\]
++Normalize steady utilization to one, with $a(1)=0$, and write $R_{k,*}$
++for the steady real rental price. The interior utilization condition is
++$\mathcal R^k_{t+1}=a'(Z_{t+1})$, derived again below when current
++services enter production. It removes the first-order utilization term:
++\[
++d\mathcal Z_{t+1}
++=d\mathcal R^k_{t+1}
++ +[R_{k,*}-a'(1)]dZ_{t+1}
++=d\mathcal R^k_{t+1}.
++\]
++Thus the log net-payoff movement equals
++$r^k_{t+1}\equiv\log(\mathcal R^k_{t+1}/R_{k,*})$ to first order.
++It is a rental-price movement, not the total holding return $R^K_{t+1}$
++used in the bank comparison.
++
++Next set $Q_*=1$ and write $q^k_t=\log(Q_t/Q_*)$.
++On the balanced-growth path, the kernel is $M_*=\beta\gamma^{-\sigma_c}$.
++The steady pricing identity and the two payoff shares are
++\[
++1=M_*[R_{k,*}+1-\delta],
++\qquad q_1=\frac{1-\delta}{R_{k,*}+1-\delta}=M_*(1-\delta),
++\qquad 1-q_1=M_*R_{k,*}.
++\]
++Subtract the steady identity from \eqref{eq:reader-p23-q-level} and retain
++first-order terms. The product of a kernel deviation and a payoff deviation
++is second order and drops out, leaving
++\[
++q^k_t=E_t\widehat M_{t,t+1}
++ +q_1E_tq^k_{t+1}+(1-q_1)E_tr^k_{t+1}.
++\]
++Here $\widehat M_{t,t+1}=\log(M_{t,t+1}/M_*)=m_{t+1}-m_t$;
++$m_t$ is the marginal-utility deviation, whereas $\widehat M$ compares
++marginal utility across two dates. The earlier deposit Euler equation now
++supplies precisely the missing term:
++\[
++E_t\widehat M_{t,t+1}=E_tm_{t+1}-m_t
++=-r^d_t=-\left(r^n_t-E_t\pi_{t+1}+v_{u,t}\right).
++\]
++The premium enters through the deposit payoff
++$e^{v_{u,t}}R^n_t/\Pi_{t+1}$; the definition of the household kernel has
++not changed. Substitution gives the linear pricing relation
+ \begin{equation}
+ q^k_t=q_1E_tq^k_{t+1}+(1-q_1)E_tr^k_{t+1}
+- -\left(r^n_t-E_t\pi_{t+1}+v_{u,t}\right),
++ -\left(r^n_t-E_t\pi_{t+1}+v_{u,t}\right).
+ \label{eq:reader-p23-q-pricing}
+ \end{equation}
+-Normalize the steady installed-capital price to $Q_*=1$ and steady
+-utilization to 1 with $a(1)=0$. The envelope condition makes the first-order
+-net-payoff movement equal to the rental-price movement. Here $r^k_{t+1}$ is
+-that log rental-payoff component, $R_{k,*}$ is its real steady level, and
+-$q_1=(1-\delta)/(R_{k,*}+1-\delta)$.  The weights sum to one: $q_1$ belongs to
+-undepreciated resale value and $1-q_1$ to rental income.  The final bracket is
+-the required real return in the inherited macro block.  Scarce intermediation
+-adds a wedge to that return through equilibrium asset pricing; it does not turn
+-$q^k_t$ into a separate shock.  Holding expected payoffs fixed, a one-unit fall
+-in the total required return raises $q^k_t$ by one unit.
+-
+-\paragraph{How the linear equation is obtained.}
+-Start from the source's level pricing equation.  Let $Q_*$ and $R_{k,*}$
+-denote the steady-state price and capital payoff, and write
+-$q^k_t\equiv\log(Q_t/Q_*)$.  Subtract the steady-state pricing identity from
+-\eqref{eq:reader-p23-q-level}, divide by $Q_*$, and retain first-order terms.
+-The undepreciated resale payoff receives the steady-state share
+-$(1-\delta)/(R_{k,*}+1-\delta)$; the rental payoff receives the complementary
+-share.  The pricing kernel contributes the required real return.  These terms
+-produce \eqref{eq:reader-p23-q-pricing}.  The equation is a log-linear
+-approximation to the level asset price, not an independent definition of
+-Tobin's $q$.  Changing the payoff timing or the pricing-kernel convention
+-changes the linear equation as well.
++This is the ex-ante interpretation of SW2007 equation 4; the conditional
++expectation on inflation is explicit here. The weights sum to one: $q_1$
++belongs to undepreciated resale value and $1-q_1$ to rental income. The
++final bracket is the required real return in the inherited macro block.
++Scarce intermediation changes the pricing condition through the bank's
++shadow-value wedge; it does not turn $q^k_t$ into a separate shock.
++Holding expected payoffs fixed, a one-unit fall in the total required return
++raises $q^k_t$ by one unit. This is a log-linear approximation to the level
++asset price, not an independent definition of Tobin's $q$. Changing the payoff
++timing or the pricing-kernel convention changes the equation as well.
+ 
+ That comparative static explains why existing installed capital becomes more
+ valuable.  It does not yet explain why investment responds gradually rather
+@@ -1066,12 +1219,15 @@
+ $x_t=i_t-i_{t-1}$ for the movement in investment growth.  The derivative of
+ the adjustment cost is, to first order,
+ \begin{equation}
+-S'(I_t/I_{t-1})=\gamma S''(\gamma)x_t.
++S'(I_t/I_{t-1})\simeq\gamma S''(\gamma)x_t.
+ \label{eq:reader-p23-adjustment-linear}
+ \end{equation}
+-The source-compressed derivative has two dates. Write
+-$g_t=I_t/I_{t-1}$ and $G_t=e^{v_{i,t}}[1-S(g_t)]I_t$ for installed
+-investment. Direct differentiation gives
++The source-compressed derivative has two dates. Let $v_{i,t}$ be the
++primitive log efficiency of converting investment goods into installed
++capital, zero in steady state. Write $g_t=I_t/I_{t-1}$ and
++$G_t=e^{v_{i,t}}[1-S(g_t)]I_t$ for installed investment. In this derivative
++calculation $G_t$ denotes installed investment, not the exogenous spending
++in the resource account. Direct differentiation gives
+ \begin{align*}
+ \frac{\partial G_t}{\partial I_t}
+  &=e^{v_{i,t}}[1-S(g_t)-g_tS'(g_t)],\\
+@@ -1087,8 +1243,9 @@
+  +\beta E_t\!\left[\mu_{t+1}\frac{\partial G_{t+1}}{\partial I_t}\right],
+ \qquad Q_t=\frac{\mu_t}{\lambda_t}.
+ \]
+-These multipliers belong to the SW installation problem; $\lambda_t$ here
+-is not the bank's incentive multiplier used in the preceding comparison.
++These multipliers belong to the SW installation problem: $\lambda_t$ is
++the same marginal utility called $\Lambda_t$ above, not the bank's
++incentive multiplier used in the preceding comparison.
+ Raising $I_t$ increases the
+ current ratio $I_t/I_{t-1}$, so it raises current marginal installation cost.
+ The same $I_t$ is tomorrow's denominator in $I_{t+1}/I_t$, so it lowers the
+@@ -1097,9 +1254,31 @@
+ ratios, then using $S(\gamma)=S'(\gamma)=0$, produces one current-growth term and one
+ expected-future-growth term.  Neither lag nor lead is added for statistical
+ fit; both come from differentiating the same physical installation technology
+-at adjacent dates. Let $v_{i,t}$ be the primitive log efficiency multiplying
+-installed investment as $e^{v_{i,t}}[1-S(I_t/I_{t-1})]I_t$. The
+-linearized first-order condition is
++at adjacent dates.
++
++The powers of growth also come from those derivatives. Because
++$g_t=\gamma e^{x_t}$ and $S'(\gamma)=0$, their first-order expansions are
++\[
++\frac{\partial G_t}{\partial I_t}
++\simeq1+v_{i,t}-\gamma^2S''(\gamma)x_t,
++\qquad
++\frac{\partial G_{t+1}}{\partial I_t}
++\simeq\gamma^3S''(\gamma)x_{t+1}.
++\]
++The extra power of $\gamma$ in the second derivative comes from
++$g_{t+1}^2S'(g_{t+1})$: its two factors contribute $\gamma^2$ and
++$\gamma S''(\gamma)x_{t+1}$. Divide the investment FOC by $\lambda_t$.
++Along balanced growth, $\lambda_{t+1}/\lambda_t=\gamma^{-\sigma_c}$
++and $Q_*=1$. Since the future derivative is zero at the steady state, changes
++in that multiplier ratio contribute only second-order products. To first
++order, after cancelling the constant one, the FOC becomes
++\[
++0=q^k_t+v_{i,t}-\gamma^2S''(\gamma)x_t
++ +\beta\gamma^{-\sigma_c}\gamma^3S''(\gamma)E_tx_{t+1}.
++\]
++Factor $\gamma^2S''(\gamma)$ out of the last two terms. This explains
++the growth-adjusted discount $\beta\gamma^{1-\sigma_c}$ in the
++linearized first-order condition:
+ \begin{equation}
+ q^k_t+v_{i,t}
+ =\gamma^2S''(\gamma)(i_t-i_{t-1})
+@@ -1173,18 +1352,29 @@
+ 
+ \section{Investment is not productive capital yet}
+ 
+-The distinction is easiest to see on a clock:
++Let $K^p_t$ be installed physical capital at the end of $t$, $K^s_t$ the
++capital services used during $t$, and $Z_t$ utilization of inherited
++capital. Their lowercase versions are log deviations from balanced growth;
++normal utilization is one. The distinction is easiest to see on a clock:
+ \[
+ \begin{array}{c@{\quad\longrightarrow\quad}c@{\quad\longrightarrow\quad}c}
+ \text{end of }t-1&\text{production during }t&\text{end of }t\\
+ k^p_{t-1}&k^s_t=k^p_{t-1}+z_t&i_t\text{ becomes part of }k^p_t.
+ \end{array}
+ \]
+-The physical capital stock evolves only after investment is installed:
++The level law is $K^p_t=(1-\delta)K^p_{t-1}+G_t$, where $G_t$ is the
++installed investment just derived. With $S(\gamma)=S'(\gamma)=0$, its
++first-order movement is the investment movement plus the primitive
++efficiency disturbance. On the balanced-growth path,
++$\bar K^p_t=\gamma\bar K^p_{t-1}$ and
++$\bar I_t/\bar K^p_t=1-(1-\delta)/\gamma\equiv\chi_i$.
++Positive steady investment requires $\gamma>1-\delta$.
++Divide the level change by $\bar K^p_t$ to obtain the source's
++growth-adjusted accumulation law (SW equation 8):
+ \begin{equation}
+ k^p_t=\frac{1-\delta}{\gamma}k^p_{t-1}
+ +\left(1-\frac{1-\delta}{\gamma}\right)i_t
+-+\text{investment-efficiency term}.
+++\chi_i v_{i,t}.
+ \label{eq:reader-p23-capital-law}
+ \end{equation}
+ This is a first-order law in log deviations. For a primitive efficiency
+@@ -1209,7 +1399,7 @@
+ \mathcal R^k_t&=a'(Z_t).
+ \label{eq:reader-p23-utilization-level-foc}
+ \end{align}
+-The inherited stock cancels from the interior FOC: the firm runs each existing
++The positive inherited stock cancels from the interior FOC: the capital owner runs each existing
+ machine harder until the rental benefit of another unit of intensity equals
+ its marginal utilization cost.  Normalizing steady utilization to one and
+ log-linearizing gives
+@@ -1219,9 +1409,10 @@
+ z_t=\frac{1-\psi}{\psi}r^k_t.
+ \label{eq:reader-p23-capital-services}
+ \end{equation}
+-$k^p_t$ is installed physical capital at the end of the period;
+-$k^s_t$ is the effective service flow used in current production.  The
+-utilization parameter is defined by
++Recall the distinction: $k^p_t$ is installed physical capital at the end of
++the period, while $k^s_t$ is the service flow used in current production.
++With positive marginal utilization cost $a'(1)>0$ and curvature
++$a''(1)>0$, the utilization parameter is defined by
+ $\psi=a''(1)/[a'(1)+a''(1)]\in(0,1)$. Indeed, the linearized FOC gives
+ $r_t^k=[a''(1)/a'(1)]z_t$, which yields the displayed coefficient.  When $\psi$ approaches one, utilization barely responds.
+ 
+@@ -1250,8 +1441,13 @@
+ % BGS-VISUAL-P028 (D033)
+ \BGSVisualPlacement{P028}
+ 
+-With technology $a_t$, labor $l_t$, and effective capital services $k^s_t$,
+-linearized production has the form
++The SW production block includes a fixed goods cost $\Phi$ after removing
++deterministic growth. Let $\bar Y$ be steady net output and
++$\bar Y^g=\bar Y+\Phi$ output before that fixed cost. The ratio
++$\varphi_p=\bar Y^g/\bar Y$ converts a percentage change in gross output
++into a percentage change in net output. With log technology deviation $a_t$,
++labor $l_t$, and effective capital services $k^s_t$, linearized production
++has the form
+ \begin{equation}
+ y_t=\varphi_p\left[\alpha k^s_t+(1-\alpha)l_t+a_t\right].
+ \label{eq:reader-p23-production}
+@@ -1263,8 +1459,7 @@
+ Y_t=A_t(K_t^s)^\alpha L_t^{1-\alpha}-\Phi,\qquad
+ Y_t^g=Y_t+\Phi.
+ \]
+-Gross output $Y_t^g$ pays the variable inputs. At the steady state define
+-$\varphi_p=\bar Y^g/\bar Y$, so its log deviation is
++Gross output $Y_t^g$ pays the variable inputs. Its log deviation is
+ $y_t^g=y_t/\varphi_p=a_t+\alpha k_t^s+(1-\alpha)l_t$ to first order.
+ The labor FOC, with $W_t$ the real wage in this block, is
+ \begin{equation}
+@@ -1302,10 +1497,15 @@
+ 
+ Not every firm can reset its price each period.  A resetting firm chooses a
+ price that covers expected marginal costs over the random time for which that
+-price may remain in force.  Let $\xi_p$ be the probability that today's price
+-survives one more period and let $b_p$ be the effective one-period discount
+-factor.  It helps to separate the chosen nominal reset price $p^*_t$ from its
+-gap relative to the aggregate price, $x_t\equiv p^*_t-p_t$.
++price may remain in force. Let $0<\xi_p<1$ be the probability that today's
++price survives one more period and let $b_p$ be the effective one-period
++discount factor. In the SW application,
++$b_p=\beta\gamma^{1-\sigma_c}$: marginal utility discounts by
++$\beta\gamma^{-\sigma_c}$ along balanced growth, while the profit flow
++grows by $\gamma$. It helps to separate the log nominal reset price $p^*_t$
++from the log aggregate price $p_t$, with relative gap
++$x_t\equiv p^*_t-p_t$. These are log prices in this pricing block, whereas
++$p_t$ in the consol calculation was a nominal price in levels.
+ 
+ In the simplest local Calvo case, take a symmetric zero-inflation steady
+ state, no indexation, a constant desired markup, and common marginal cost.
+@@ -1353,16 +1553,28 @@
+ such setters move the aggregate.
+ 
+ The BGS/Smets--Wouters block adds partial indexation and Kimball demand
+-curvature. If a non-reset price is indexed by $\iota_p$ times lagged inflation,
++curvature. If a non-reset price is indexed by $0\leq\iota_p\leq1$ times lagged inflation,
+ its date-$t+j$ log price is $p_t^*+\iota_p\sum_{s=1}^j\pi_{t+s-1}$.
+ The reset choice must subtract that accumulated indexation when comparing
+ future desired prices. Put $d_t=\pi_t-\iota_p\pi_{t-1}$ and let
+-$\chi_p=1/[1+(\phi_p-1)\varepsilon_p]$ be the source's Kimball
+-pass-through coefficient, where $\phi_p$ is the steady price markup and
+-$\varepsilon_p$ the source curvature parameter. This curvature parameter
+-differs from the constant demand elasticity used in Chapter~1. Differentiating
+-the variable desired markup yields this $\chi_p$, as derived in the source
+-study chapter. The indexed reset and aggregation equations are
++$\chi_p=1/[1+(\phi_p-1)\varepsilon_p]$ be the Kimball
++pass-through coefficient reported in SW2007 equation 10, where $\phi_p>1$
++is the steady price markup and $\varepsilon_p\geq0$ is the source curvature
++parameter. Under the source's zero-profit condition, this markup equals
++the gross/net output ratio $\varphi_p$ used above. The curvature parameter
++differs from the constant demand elasticity used in Chapter~1.
++
++The new economic effect is that raising a relative price also makes demand
++more elastic. A firm then accepts a smaller markup rather than passing the
++whole cost increase into its relative price. In SW's first-order
++specialization, the cost component of the desired relative price is
++$\chi_p mc_t$ instead of $mc_t$. We import that coefficient from the
++source's equation 10; its exact denominator depends on the source's
++curvature normalization, not just on assuming an arbitrary concave goods
++aggregator. At $\varepsilon_p=0$, $\chi_p=1$ restores constant-markup
++pass-through. With positive curvature, $0<\chi_p<1$ attenuates it.
++Applying that specialization to the indexed reset and aggregation equations
++gives
+ \[
+ x_t=(1-b_p\xi_p)\chi_p mc_t
+  +b_p\xi_pE_t(x_{t+1}+d_{t+1}),
+@@ -1403,10 +1615,13 @@
+ equation gives way to the flexible-price desired-markup condition rather than
+ becoming an infinitely powerful Phillips curve.
+ 
+-The chain is now dated: a financing change affects $q^k_t$, installation
+-changes $k^p_t$ at the end of the period, inherited services change marginal
+-cost in the following production period, and sticky prices distribute that
+-cost change over time.  The lower-bound consumption channel follows a different
++The physical chain is now dated: a financing change affects $q^k_t$,
++installation changes $k^p_t$ at the end of the period, and those machines
++can change services and marginal cost in the following production period.
++Price setters look ahead along that cost path. A lower cost expected at
++$t+1$ can already lower today's reset price through
++\eqref{eq:reader-p23-reset-price}, even though the machine cannot produce
++today. The lower-bound consumption channel follows a different
+ date-$t$ route through the actual real return, so the two falling outcomes
+ must not be collapsed into one supply statement.
+ 
+@@ -1425,10 +1640,9 @@
+ economically possible for a precise reason: financing productive capacity can
+ lower costs, and sticky-price firms pass those costs into inflation over time.
+ 
+-\gentleaside{The new machine does not lower today's price by arriving early.
+-It first becomes usable capacity, then lowers the cost of producing the next
+-unit, and only then reaches inflation through firms that are allowed to reset.
+-The model has enough moving parts without lending the machine a time machine.}
++\gentleaside{A price setter can anticipate tomorrow's cheaper production;
++the machine still has to wait until tomorrow to produce. Forward-looking
++prices do not lend the machine a time machine.}
+ 
+ \section{Put the three signs into one equilibrium story}
+ % BGS-VISUAL-P029 (D034)
+--- v16/source/sme_scene_macro.tex
++++ v18/source/sme_scene_macro.tex
+@@ -6,13 +6,16 @@
+ 
+ Suppose the economy produces 100 units of final goods in quarter $t$. The
+ units can be consumed, installed as capital, used by government, or spent on
+-the real resources required to adjust capital and prices. A stripped-down
++other real resource costs. A stripped-down
+ resource account is
+ \begin{equation}
+ Y_t=C_t+I_t+G_t+\mathcal A_t,
+ \label{eq:sme-macro-resource-account}
+ \end{equation}
+-where $\mathcal A_t$ collects adjustment costs. If $Y_t=100$, $G_t=15$,
++where $\mathcal A_t$ collects those other costs for this accounting example.
++In the SW model below, utilization uses goods and investment adjustment
++reduces the capital installed from a given investment flow; Calvo price
++stickiness does not itself add a separate goods cost. If $Y_t=100$, $G_t=15$,
+ $\mathcal A_t=5$, and $I_t=20$, consumption is 60. If investment rises to 21
+ while the other entries are held fixed for this accounting exercise,
+ consumption must be 59.
+@@ -46,7 +49,8 @@
+ 
+ The source model has a richer adjustment-cost function. For a transparent
+ local calculation, let the real cost of moving investment away from a normal
+-level $\bar I$ be
++level $\bar I$ have curvature $\kappa>0$. This is installation-cost curvature,
++distinct from the household portfolio-cost parameter in the bank chapter:
+ \begin{equation}
+ \mathcal C(I_t)
+ =I_t+\frac{\kappa}{2}(I_t-\bar I)^2,
+@@ -126,8 +130,8 @@
+ 
+ \section*{How more productive services can lower marginal cost}
+ 
+-Now let a competitive intermediate producer combine capital services $K_t$
+-and labor $L_t$:
++Now let a producer combine capital services $K_t>0$ and labor $L_t>0$ with
++productivity $A_t>0$ to meet a positive output requirement:
+ \begin{equation}
+ Y_t=A_tK_t^{\alpha}L_t^{1-\alpha},
+ \qquad 0<\alpha<1.
+@@ -135,7 +139,8 @@
+ \end{equation}
+ For a given required output, it chooses inputs to minimize the cost
+ $Z_tK_t+W_tL_t$, where $Z_t$ is the rental price of capital services and
+-$W_t$ is the real wage. Attach multiplier $MC_t$ to the production
++$W_t$ is the real wage. Assume positive factor prices and an interior input
++choice. Attach multiplier $MC_t$ to the production
+ requirement:
+ \begin{equation}
+ \mathcal L=Z_tK_t+W_tL_t
+@@ -199,12 +204,16 @@
+ \qquad \kappa_p>0,
+ \label{eq:sme-macro-phillips}
+ \end{equation}
+-where $\widehat{mc}_t$ is marginal cost relative to its normal level. This is
++where $\widehat{mc}_t=\log(MC_t/MC_*)$ is the log deviation of real marginal
++cost, and $\pi_t$ is inflation in log units relative to its steady rate.
++This is
+ not merely ``inflation depends on cost.'' Current inflation reflects both
+ today's cost pressure and the inflation expected while prices remain sticky.
+-If expected future inflation is held fixed for one numerical step, a one-point
+-fall in marginal cost lowers current inflation by $\kappa_p$ points. If
+-$\kappa_p=0.10$, a two-point fall lowers inflation by 0.20 points. The numbers
++If expected future inflation is held fixed for one numerical step, a
++one-percent fall in marginal cost ($\Delta\widehat{mc}_t\simeq-0.01$)
++lowers log inflation by $0.01\kappa_p$. If $\kappa_p=0.10$, a two-percent
++cost fall lowers log inflation by $0.002$, approximately 0.20 percentage
++points of net inflation near a zero steady inflation rate. The numbers
+ are illustrative, but the sign comes from the price-setting condition.
+ 
+ The limiting cases again matter. With fully flexible prices, the local slope
+@@ -215,9 +224,12 @@
+ 
+ \section*{Why consumption can fall when the nominal rate cannot}
+ 
+-For the household, the expected real net return on a nominally safe asset is,
+-to first order, the nominal net rate minus expected inflation. The realized
+-real payoff instead uses realized inflation:
++For the household, let $i^{\rm actual}_t$ be the nominal net rate fixed today
++and let $\Pi_{t+1}=P_{t+1}/P_t$ be next period's gross inflation. The realized
++real net return is $(1+i^{\rm actual}_t)/\Pi_{t+1}-1$.
++Around zero net rates and inflation, this is approximately
++$i^{\rm actual}_t-\pi_{t+1}$, where $\pi_{t+1}=\log\Pi_{t+1}$.
++Taking today's conditional expectation gives the expected real net return:
+ \begin{equation}
+ r^{\rm real}_t\simeq i^{\rm actual}_t-E_t\pi_{t+1}.
+ \label{eq:sme-real-return-example}
+@@ -242,7 +254,7 @@
+ 
+ The BGS sign pattern is a dated sequence, not three simultaneous arrows:
+ \begin{enumerate}
+-\item A bank purchase relaxes scarce carrying capacity and lowers a required
++\item A central-bank purchase relaxes scarce carrying capacity and lowers a required
+ capital return, conditional on the bank being the marginal constrained holder.
+ \item A lower required return raises $Q_t$ and current installation $I_t$,
+ conditional on the investment adjustment technology.
+@@ -250,6 +262,8 @@
+ start of $t$.
+ \item Cheaper or more abundant capital services can lower marginal cost, and
+ sticky-price firms translate the cost path into a lower inflation path.
++They can respond today to lower costs expected tomorrow, even before the
++new capital provides services.
+ \item At the policy-rate floor, lower expected inflation raises the real safe
+ return and can lower current consumption; the resource account can reinforce
+ the decline while investment absorbs goods.
+--- v16/source/visual_master_catalog.tex
++++ v18/source/visual_master_catalog.tex
+@@ -346,8 +346,7 @@
+ % P024 / D029 / bond_yield_bridge
+ \expandafter\def\csname bgsvisual@P024\endcsname{%
+   \BGSVisualQuestion{how does a required-return wedge change a coupon bond's price and reported yield?}%
+-  \BGSVisualFlow{cash-flow payoff}{required return}{bond price}{reported yield}{The expected excess return determines the bond's price; its cash flows and price
+-then determine the reported yield.}%
++  \BGSVisualFlow{cash-flow payoff}{required return}{bond price}{reported yield}{Given the cash flows and a deterministic path of required returns, discounting determines the bond price. Its cash flows and price then determine the reported yield.}%
+ }
+ 
+ % P025 / D030 / three_sign_propagation

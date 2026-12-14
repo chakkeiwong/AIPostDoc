@@ -1,0 +1,579 @@
+--- monograph_v7/bgs_mathematical_economic_teaching_reconstruction.tex
++++ current/bgs_mathematical_economic_teaching_reconstruction.tex
+@@ -4226,6 +4226,7 @@
+ the source derivation; the local paragraphs before each equation remain the
+ authoritative definitions for first-time reading.
+ 
++\par\noindent\begin{minipage}{\linewidth}
+ \paragraph{Who is in the model?}
+ \begin{center}
+ \small
+@@ -4253,6 +4254,7 @@
+ \bottomrule
+ \end{tabular}
+ \end{center}
++\end{minipage}\par
+ 
+ \paragraph{A minimal balance-sheet picture.}
+ At date $t$, an individual bank's left-hand side is the market value of the
+@@ -4907,6 +4909,18 @@
+ that bond condition.  A sign or unit error there changes consumption and bank
+ funding at the same time.
+ 
++Recall the simpler household choice in Chapter 1. Giving up one unit of
++consumption today costs its marginal utility; saving that unit buys a real
++payoff tomorrow, valued at tomorrow's marginal utility and discounted by
++$\beta$. In the two-date example, equation~\eqref{eq:panel-euler}
++expresses this as $u'(C_0)=\beta R u'(C_1)$. That argument
++still applies here. What changes is marginal utility: it now depends on
++consumption relative to the inherited habit and, under SW's nonseparable
++preferences, on labor. The safe nominal return must still be divided by
++next period's inflation before it can be compared with consumption. The
++lagged-consumption and labor terms below come from expanding this richer
++marginal utility, not from replacing the household's saving tradeoff.
++
+ The SW consumption equation is
+ \begin{equation}
+ c_t=c_1c_{t-1}+(1-c_1)E_tc_{t+1}
+@@ -5528,9 +5542,22 @@
+ % BGS-VISUAL-P132 (D142)
+ \BGSVisualPlacement{P132}
+ 
++Recall the two steps in Chapter 1's price-setting argument. A firm allowed
++to reset chooses a price that may remain in force for several periods; the
++price index then combines newly chosen prices with surviving prices. The
++first step connects the reset price to expected future costs, while the
++second connects that choice to aggregate inflation. Their combined result
++was $\pi_t=\beta E_t\pi_{t+1}+\kappa_p mc_t$ in
++equation~\eqref{eq:panel-phillips-curve}: higher marginal cost raises
++inflation for a given expectation of future inflation. SW retains both steps
++and adds indexation of surviving prices and Kimball demand curvature. These
++additions change the lagged-inflation term and the response to marginal cost;
++they do not make the reset price and the aggregate price index the same
++quantity.
++
+ Production cost does not translate mechanically into inflation because most
+-firms cannot reset their prices every period. The new object is a reset price
+-chosen by the subset of firms allowed to move. They choose it to cover a
++firms cannot reset their prices every period. Those allowed to move choose
++their reset price to cover a
+ discounted stream of expected marginal costs while the firms that cannot move
+ index their old prices. Aggregating those two groups gives the Phillips curve.
+ 
+@@ -6693,6 +6720,13 @@
+ the effect of an anticipated spell on today's choices; it omits precautionary
+ effects from uncertainty about future shocks and regime switches.
+ 
++Chapter 9 constructed a conditional path by carrying an inherited state
++through a proposed number of binding periods and joining it to the ordinary
++solution at the first slack date. OccBin asks for that same path for all
++endogenous variables. Its regime matrices describe the equilibrium equations
++from which the propagation rule is solved; the terminal condition and the
++requirement that every proposed regime satisfy its inequality remain.
++
+ The matrices answer a concrete economic question. BGS has a notional policy
+ rule that can ask for a negative short rate, but households and banks must use
+ the actual rate available at the lower bound. The equilibrium system therefore
+@@ -7297,8 +7331,7 @@
+ be attached to BGS household, bank, liquidity, and observation rows.}
+ 
+ \section{Generic Max-Constraint System}
+-% BGS-VISUAL-P146 (D156)
+-\BGSVisualPlacement{P146}
++% The preceding diagram and the scalar feedback below supply this orientation.
+ 
+ OccBin has given us the correct experiment, but BGS estimation may have to
+ perform it for many latent states, parameter proposals, and data dates.
+@@ -7556,7 +7589,16 @@
+ % BGS-VISUAL-P149 (D159)
+ \BGSVisualPlacement{P149}
+ 
+-The computational saving comes from a familiar identity.  If a binding law is
++Recall the arithmetic in Chapter 9: starting from $x_t=0$, the scalar law
++$x_{t+1}=0.8x_t+1$ gives $1$, $1.8$, and $2.44$ after one, two, and three
++periods. Each extra period carries forward the previous response and adds
++one more unit of forcing. In the source notation used here, $N$ replaces
++$0.8$ and the vector $q_0\bar r$ replaces that unit. The inherited state is
++now part of a vector that also contains controls, so the forward calculation
++alone does not choose today's controls; the terminal restriction below
++supplies the missing condition.
++
++The computational saving comes from the same identity. If a binding law is
+ $x_{t+1}=Nx_t+q_0\bar r$, then two binding periods give
+ $x_{t+2}=N^2x_t+(I+N)q_0\bar r$; $k$ periods give a matrix power plus a
+ geometric sum.  We therefore do not need to rediscover the whole conditional
+@@ -8671,6 +8713,20 @@
+ direction can each invalidate that construction. The problematic local
+ directions included government-spending persistence and liquidity; this
+ observation alone does not select one cause.
++
++The role of curvature is easier to see in one dimension. Suppose the log
++posterior is exactly Gaussian,
++\[
++f(\theta)=c-\frac{a}{2}(\theta-m)^2,\qquad a>0.
++\]
++Its negative second derivative is the precision $a$, so its variance is
++$1/a$. At $a=100$ the standard deviation is $0.1$; at $a=1$ it is $1$.
++Sharper curvature means a narrower distribution in the same parameter units.
++At zero curvature there is no finite inverse-curvature variance, and
++negative precision cannot describe a Gaussian mode. This exact example
++explains the calculation; the BGS use below is a local Gaussian approximation
++to a computed posterior, whose validity still depends on the mode, objective,
++coordinates and numerical derivatives.
+ 
+ First check the objective sign and gradient, then recompute derivatives with
+ consistent parameter updates and more than one differencing scale. Check
+--- monograph_v7/chapter_7_source_led_archive.tex
++++ current/chapter_7_source_led_archive.tex
+@@ -1599,11 +1599,37 @@
+ log deviations about the balanced-growth reference. We derive the household,
+ firm and nominal-adjustment equations in that source order.
+ 
+-The nonfinancial linearized block is not a loose set of equations. It has a strict order:
+-household marginal utility gives C.52--C.54; direct household portfolio costs
+-give C.55--C.56; the household labor FOC gives C.57; capital producers give
+-C.58--C.59; intermediate-goods firms give C.60--C.65; resource accounting gives
+-C.66; retailer and union pricing give C.67--C.68.
++The consumption decision is the familiar one from the earlier household
++chapters: consuming one unit less today permits more consumption tomorrow.
++The deposit return measures that reward. Habit adds a second consideration:
++today's consumption is valued relative to yesterday's standard of living.
++Thus yesterday's consumption and expected future consumption both enter the
++current decision. The Euler equation below makes their weights explicit.
++
++The purchase mechanism also requires a distinction recalled from the balance
++sheet chapters. A household can save through deposits or hold capital claims
++and bonds directly. A change in the return on a capital claim therefore
++changes both households' desired holdings and the quantity left for banks.
++Investment is a different margin: it changes the total installed stock, with
++productive services arriving according to the capital clock. The following
++dated relations keep these margins separate:
++\[
++\begin{array}{rcl}
++E_tR^k_{t+1}\text{ relative to }R^d_t
++ &\longrightarrow& K_{h,t}\text{ and, through clearing, }K_{b,t},\\[2pt]
++q_t&\longrightarrow&I_t\longrightarrow K^p_t,\\[2pt]
++K^p_t\text{ and }U_{t+1}
++ &\longrightarrow& K^s_{t+1}=U_{t+1}K^p_t.
++\end{array}
++\]
++These arrows identify dependencies in the equilibrium equations. They do not
++solve the economy sequentially: expected payoffs affect current prices, and
++prices affect the investment and holdings that help determine those payoffs.
++The source order is C.52--C.54 for household consumption and the deposit-rate
++bridge; C.55--C.56 for direct household holdings; C.57 for labor supply;
++C.58--C.59 for investment and capital accumulation; C.60--C.65 for
++intermediate-good firms; C.66 for resource accounting; and C.67--C.68 for
++retailer and union price setting.
+ 
+ \paragraph{C.52: consumption Euler row.}
+ Start from the level Euler condition
+@@ -1704,6 +1730,21 @@
+ unless the model is deliberately simplified to a different preference
+ specification.
+ 
++The weights can be read without carrying all the preference parameters at
++once. For an illustrative case, take $H=h/\gamma=1/2$ and $\sigma_c=1$.
++The labor term then vanishes and the derived equation becomes
++\[
++c_t=\tfrac13c_{t-1}+\tfrac23E_tc_{t+1}-\tfrac13r^d_t.
++\]
++Yesterday's consumption provides persistence; expected consumption tomorrow
++pulls current consumption toward its future level. A deposit-return log
++deviation of $0.01$ contributes $-0.00333$ to current log consumption when
++the two consumption terms are held fixed. This is the substitution effect
++within the Euler equation. The equilibrium response can differ because
++income, expected consumption and the other equations move together. With
++$H=0$ the lag disappears, recovering the no-habit relation
++$c_t=E_tc_{t+1}-r^d_t/\sigma_c$ when the labor term is absent.
++
+ \paragraph{C.53--C.54: deposit rate and Fisher bridge.}
+ BGS separates the real funding return used by households and banks from the
+ nominal policy rate. A gross-rate convention consistent with the source's
+@@ -1766,6 +1807,12 @@
+ 
+ 
+ \paragraph{C.55--C.56: direct household asset demand.}
++Recall why direct holdings matter for a purchase from a bank. The capital
++claims outstanding are split among banks, households and the central bank.
++If households willingly absorb claims when their expected return rises,
++banks need not absorb the entire change in supply. The portfolio cost makes
++this response finite: expanding direct holdings requires an additional
++expected return relative to deposits.
+ The exact household FOCs weight future asset payoffs by the household SDF.
+ At first order about the deterministic reference, the covariance of their
+ perturbations is second order, and the source FOCs reduce to
+@@ -1801,6 +1848,16 @@
+ private households absorb when bank or central-bank asset positions change. If
+ these rows are omitted, the model loses the direct-arbitrage margin that BGS
+ inherits from GK-style QE analysis.
++
++For example, use illustrative steady values $\kappa K_h=0.2$ and
++$R^k/R=1.01$. If the expected capital-return log deviation exceeds the
++deposit-return deviation by $0.002$, C.55 gives
++$k_{h,t}=1.01(0.002)/0.2=0.0101$, about a one-percent rise in household
++holdings. At fixed total capital and central-bank holdings, clearing assigns
++the corresponding absolute reduction to banks. It does not assign the same
++percentage reduction: the bank and household stocks have different steady
++sizes. Holding the reference and return difference fixed, a larger
++$\kappa$ reduces this direct-holding response.
+ 
+ \paragraph{C.57: efficient wage.}
+ The labor FOC in levels is
+@@ -1844,6 +1901,11 @@
+ row without redefining $q_t$ and every receiving equation would change the model.
+ 
+ \paragraph{C.59: capital accumulation and the investment shock.}
++The investment chosen at $t$ augments the stock installed by the end of $t$.
++Production during $t$ still uses inherited capital $K^p_{t-1}$, with
++utilization $U_t$ determining its services. This is why a current purchase
++can alter asset ownership immediately while new investment changes the stock
++available for services at $t+1$. The accumulation equation is
+ \begin{equation}
+ K_t=(1-\delta)K_{t-1}
+ +v^{lev}_{i,t}[1-S(I_t/I_{t-1})]I_t.
+@@ -1986,6 +2048,12 @@
+ why the utilization choice affects both the supply side and absorption.
+ 
+ \paragraph{C.67--C.68: price and wage Phillips curves.}
++The real decisions just derived now meet sluggish nominal adjustment.
++Marginal cost measures firms' pressure to raise prices. On the household
++side, $W^h_t$ is the wage that compensates marginal labor supply; comparing
++it with the actual wage identifies the wage markup. These are the same
++cost and labor-supply relations as above, now entering the price and wage
++setting conditions.
+ For prices, BGS inherits the SW Kimball-Calvo slope. The markup object is the
+ negative of real marginal cost in the source convention, so the Phillips curve
+ can be written directly in marginal-cost units:
+@@ -2056,6 +2124,16 @@
+ must retain it. Printed C.71 omits two such weights; the corrected rows below
+ restore them.
+ 
++The notation recalls the bank's incentive problem. The coefficient
++$\lambda_{k,t}$ measures how much capital-asset value the banker can divert;
++$\nu_{k,t}$ values an extra unit of that asset in the bank's continuation
++problem. The multiplier $\mu_t$ measures the value of relaxing the incentive
++constraint. A change in any one of these coefficients must be distinguished
++from a change in the asset stock on which it acts. For scale, a two-percent
++movement in a stock of 100 is an absolute movement of 2; a one-percent
++movement in a coefficient of $0.4$ is an absolute movement of $0.004$.
++Both are proportional changes, but they require different steady weights.
++
+ \paragraph{C.69: capital-asset shadow FOC.}
+ The level condition is
+ \begin{equation}
+@@ -2124,6 +2202,18 @@
+ divertibility.
+ 
+ \paragraph{C.71: incentive constraint and capital demand.}
++The constraint compares the support supplied by bank net worth and liquidity
++with the net incentive cost of the asset portfolio. Before differentiating
++it, consider just its capital term. Use illustrative values
++$Q=1$, $K_b=100$, $\lambda_k=0.4$ and $\nu_k=0.1$. If both coefficients
++rise by one percent while price and quantity stay fixed, the change is
++\[
++100\{0.4(0.01)-0.1(0.01)\}=0.3.
++\]
++Subtracting the two percentage movements first would give zero and lose
++this change. The coefficients start at different levels. A movement in
++price or quantity contributes separately through the steady net coefficient
++$\lambda_k-\nu_k$; the product rule below collects both contributions.
+ The source level condition behind C.71 is
+ \begin{align}
+ \nu_{n,t}N_t+(\lambda_L+\nu_{L,t})L^q_t
+@@ -2180,7 +2270,12 @@
+ \label{eq:bgs-c71-liquidity-expansion}
+ \end{equation}
+ because the steady-state liquidity stock is zero. Combining these pieces
+-gives the complete capacity equation:
++requires a different unit for liquidity: moving from zero to two units is an
++absolute change of two, whereas a percentage change relative to zero is
++undefined. With quarterly output of 100, those two units would be a quarterly
++output share of $0.02$. The later observation equations specify whether that
++share is reported as a fraction, a percentage, or relative to annualized
++output. Keeping $L^q_t$ in absolute units here gives the complete capacity equation:
+ \begin{align}
+ (\lambda_k\widehat\lambda_{k,t}-\nu_k\widehat\nu_{k,t})K_b
+ +(\lambda_k-\nu_k)K_b(q_t+k_{b,t})
+@@ -2728,7 +2823,18 @@
+ \end{equation}
+ This is the same price-payoff logic as a consol or geometrically decaying
+ coupon bond: last period's price is the purchase price, and today's coupon plus
+-continuation price is the payoff. The first-order expansion is
++continuation price is the payoff. For a dated numerical illustration, let
++$Q^b_{t-1}=10$, $\xi=1$ and $\kappa_b=0.9$. If today's price is also 10,
++the payoff is $1+0.9(10)=10$ and the gross holding return is one. If today's
++price rises to $10.1$, the inherited claim pays $10.09$ and its gross return
++is $1.009$. The increase benefits the holder who bought yesterday. A buyer
++entering today pays $10.1$; that buyer's next-period return has $Q^b_t$ in
++the denominator and depends on tomorrow's continuation price.
++
++The government budget uses the same inherited obligation:
++$R^b_tQ^b_{t-1}B_{t-1}=(\xi+\kappa_bQ^b_t)B_{t-1}$. It counts the
++coupon and the value of continuing debt; a central-bank purchase changes
++the holder of that claim. The first-order expansion of its return is
+ \begin{equation}
+ R^b r^b_t
+ =\kappa_bq^b_t-R^bq^b_{t-1},
+@@ -2833,6 +2939,15 @@
+ not part of the bank incentive constraint and not part of the household
+ direct-holding FOC. Thus QE measurement has to be attached at the observation
+ boundary, not pushed backward into asset pricing.
++
++Return to the two units of liquidity used beside C.71. With quarterly output
++of 100, they are $2/100=0.02$ of quarterly GDP. An asset purchase of value
++two, when reported under C.84--C.85's convention, is instead
++$2/(4\cdot100)=0.005$ of annualized GDP, or $0.5$ percent. The intervention
++has not become smaller; the reporting denominator has changed. Equivalently,
++if $QK=200$ and $x_{k,t}=0.01$, the purchase value is two and C.84 yields
++the same $0.005$. These illustrative values separate the holding residual,
++the purchase value and the observed share before the processes are specified.
+ 
+ These equations distinguish debt service, portfolio transfers, and their
+ measurement. We can now specify the disturbances that move each quantity
+@@ -3131,6 +3246,18 @@
+ FOC. They affect bank asset demand because the clearing equations force
+ central-bank purchases, household holdings, and bank holdings to be jointly
+ consistent with total asset supply.
++
++The different memories are easier to see under one common experiment. Start
++each process from zero, deliver a unit innovation at date zero, and set later
++innovations to zero. With illustrative coefficients, an AR(1) with
++$\rho=0.5$ produces the path $(1,0.5,0.25)$. An ARMA(1,1) with
++$\rho=0.5$ and the source's negative moving-average coefficient
++$-\mu=-0.25$ produces $(1,0.25,0.125)$: the same state persistence is
++partly offset by the one-period echo. An AR(2) with coefficients $0.5$ and
++$0.2$ produces $(1,0.5,0.45)$, since its third value combines half of the
++previous value and one fifth of the value two periods back. These paths show
++what history each law must carry; the coefficients are teaching values, not
++estimates of BGS shock persistence.
+ 
+ The companion representation for capital purchases is
+ \begin{equation}
+--- monograph_v7/errors_and_gaps_linear_synthesis.tex
++++ current/errors_and_gaps_linear_synthesis.tex
+@@ -3,6 +3,18 @@
+ \chapter[Where the Reconstruction Still Breaks]{Where the Reconstruction Still Breaks, and Why It Matters}
+ \chaptermark{Where the Reconstruction Breaks}
+ \fi
++The findings call for different remedies. An equation is wrong relative to
++its stated target when its algebra or timing computes a different quantity;
++the remedy is to correct that equation and its dependent equations. A source
++ambiguity leaves more than one supported reading, so the alternatives must
++remain explicit until further evidence distinguishes them. A missing
++specification requires an additional economic relation or convention before
++there is a unique model to compute. An evidence limit is different again:
++a replay or numerical comparison may be valid while answering a narrower
++question than an economic interpretation requires. Keeping these distinctions
++in view tells us whether to change an equation, resolve a model choice,
++complete a specification, or obtain a more discriminating computation.
++
+ \section{First Break: The Capital Clock}
+ \label{ch:reader-error-synthesis}
+ 
+@@ -677,7 +689,7 @@
+ This was a local search bug, not evidence that the source model had no
+ solution.
+ 
+-For a simple illustration, let the true rootbe $x=2$ but let the algorithm
++For a simple illustration, let the true root be $x=2$ but let the algorithm
+ search only $|x|<1$. Returning ``no root'' is wrong relative to the unrestricted
+ root question even though the code has behaved exactly as instructed. The
+ repair is to restore or justify the intended search domain, then rerun the
+--- monograph_v7/paper_appendix_mathematical_issues_reader_chapter.tex
++++ current/paper_appendix_mathematical_issues_reader_chapter.tex
+@@ -11,6 +11,28 @@
+ deviations to implement C.25/C.77. These corrections are derived below.
+ The liquidity valuation discrepancy and the appendix variants require further
+ model definitions before a unique computational repair can be claimed.}
++
++The purchase example from the previous chapter makes the entrant discrepancy
++visible before the source comparison. Total valued assets remain 170 when a
++20-unit purchase transfers a claim from a bank to the central bank, while the
++bank-held base falls from 100 to 80. At the normalized unit price, the bank
++uses the proceeds to retire 20 of deposits, leaving incumbent net worth
++unchanged on impact. C.25/C.77 pass the smaller bank-held base to entrants one period
++later; that is a direct entrant-wealth change, not the total equilibrium
++response of bank net worth or capacity. The historical YAML hybrid uses
++bank-held steady weights with total-quantity movements, so this pure transfer
++does not move its entrant term. The required source-faithful change is to put
++lagged bank-held quantity deviations in that term; historical runs still use
++their recorded equations.
++
++A second familiar calculation fixes the sign in C.79. A bond bought for
++$10$ pays its current coupon plus the continuation value; when the current
++price is $10.1$, the prior holder receives $10.09$ in the example from
++Chapter 14. Differentiating the level payoff in C.47 therefore gives the
++positive continuation-price term with $\kappa_b$. The printed negative-left
++row and tax-feedback symbol cannot follow from that payoff. These two examples
++show why the required changes affect asset ownership and bank returns rather
++than notation alone.
+ 
+ The distinction between a wrong printed equation and a different implemented
+ equation matters for the QE result. A typographical error can coexist with
+@@ -360,9 +382,13 @@
+ Suppose total valued assets are $170$, while bank-held assets fall from $100$ to
+ $80$ after a fixed-price QE purchase.  With entrant capitalization rate
+ $\omega/\gamma=.1$, entrant net worth is $17$ under the total-asset reading but
+-falls from $10$ to $8$ under the bank-held reading.  The second reading lets a
+-holder swap reduce future bank capacity; the first makes it insensitive to that
+-swap. The historical hybrid is also insensitive to this fixed-price transfer
++falls from $10$ to $8$ under the bank-held reading. The bank-held reading
++therefore reduces the next period's entrant-wealth contribution by $2$;
++the total-asset reading leaves that contribution unchanged. Holding survivor
++wealth and the other coefficients of the capacity relation fixed, the smaller
++entrant contribution supports less bank lending. Determining the total
++equilibrium response also requires prices, returns, and incumbent wealth to
++adjust. The historical hybrid is insensitive to this fixed-price transfer
+ when total quantities stay fixed, but its bank-held weights distinguish it
+ from the pure total-asset comparator when total quantities change. Hence the
+ subscript changes persistence in the QE mechanism.
+--- monograph_v7/part_iv_candidate_and_evidence_archive.tex
++++ current/part_iv_candidate_and_evidence_archive.tex
+@@ -388,6 +388,22 @@
+ Each proportional $n^j$ uses its own reference $N_n^j$. The hybrid changes
+ quantity deviations without changing the bank-held steady weights; it is not
+ the derivative of the full-total transfer above.
++
++The holder swap from the earlier purchase example now shows what those three
++laws imply for entry. In the one-asset level illustration, total valued assets
++are 170, of which banks hold 100. Set the asset price and trend-growth factor
++to one. A fixed-price purchase of 20 from banks then leaves total asset value
++at 170 and reduces the bank-held base to 80. Under the stated settlement
++convention, the bank uses the 20 proceeds to retire 20 of deposits, so its net
++worth is unchanged on impact. With $\omega/\gamma=0.1$, the source bank-held
++law therefore changes next-period
++entrant net worth from 10 to 8; the pure total-asset law stays at 17. The
++historical hybrid has no direct response to this holder swap because total
++quantity deviations remain zero. This is an entrant transfer calculation,
++not a solution for aggregate net worth or bank capacity: surviving-bank
++returns, deposit funding, and the capacity coefficients can also change in a
++full equilibrium. The distinct date matters as much as the base: the transfer
++at $t$ enters new-bank wealth at $t+1$ through the lagged holdings.
+ 
+ Then aggregate net worth must add this object to the surviving-bank component:
+ \begin{equation}
+--- monograph_v7/parts_v_vi_scientific_reader_route.tex
++++ current/parts_v_vi_scientific_reader_route.tex
+@@ -3,6 +3,18 @@
+ specified economic calculation. We now reconnect the hidden bank balance
+ sheet to the observed data, derive its prediction density, and use that
+ same density to interpret implementation agreement and posterior evidence.
++
++Chapter 2 estimated an unobserved output gap from a noisy survey: a prediction
++of $0.8$ percent and a reading of $1.4$ percent, with equal prediction and
++measurement variances, gave an updated estimate of $1.1$ percent. The gain
++weighted the survey surprise; the predictive density scored that surprise
++before the update. The same distinction now matters for bank net worth and
++balance-sheet observations. We first derive the scalar state update and its
++predictive score, then carry both calculations into the full model, where
++$H$ selects combinations of hidden bank and policy states and
++$S=HPH'+R$ combines state uncertainty with observation noise. The scalar
++lesson assumes a fixed linear regime and independent Gaussian errors; regime
++changes require the additional path conditions developed earlier.
+ 
+ \chapter{Test the BGS Candidate: From Computed Object to Evidence}
+ % BGS-VISUAL-P076 (D083)
+@@ -743,29 +755,57 @@
+ 
+ \section{Local ridge evidence and incomplete posterior exploration}
+ 
+-The previous chapter left one precise uncertainty: implementation agreement
+-does not show that the observations distinguish the mechanisms inside the
+-agreed model.  Why can a model fit the same data with different economic
+-stories?  Imagine
+-that one observed investment movement can be generated either by persistent
+-bank amplification or by a larger investment disturbance.  In a stripped-down
+-local representation, the prediction might depend mainly on a combination
+-\begin{equation}
+-\widehat y_t\simeq a\theta+b\sigma_i,
++The previous chapter's product example made the identification problem
++concrete: $(a,b)=(1,1)$ and $(2,0.5)$ can imply the same product even though
++they assign different roles to its two factors. Agreement between programs
++on that product cannot tell the factors apart. In BGS, the corresponding
++question concerns economic mechanisms: can the observations distinguish
++banker continuation from the disturbances propagated through the banks?
++
++Recall the bank's dated wealth calculation in
++equation~\eqref{eq:bgs-surviving-networth}. Asset payoffs, less deposit and
++liquidity repayments, leave wealth that continuing bankers retain. The BGS
++parameter $\theta$ is their survival probability; it weights both this
++surviving wealth and continuation value in
++equation~\eqref{eq:bgs-banker-value}. It is not the asset-diversion parameter
++also called $\theta$ in the GK source notation. Retained wealth enters
++aggregate bank net worth, which supports capital holdings through
++equation~\eqref{eq:bgs-capital-demand}. Changing continuation thus changes
++the transmission of asset returns through bank wealth and lending capacity;
++it is not simply a larger current shock.
++
++The investment-shock scale $\sigma_i$ enters elsewhere. It controls the
++innovation in the investment-efficiency process, C.90. The resulting state
++enters investment choice in C.58 and installation in C.59, with the same
++declared normalization in both equations. Investment changes installed
++capital and subsequent productive services; prices and capital returns also
++reach the banks holding those claims. These are different starting points
++in a connected economy, so their effects can overlap in the observed series.
++That overlap must be investigated rather than inferred from a label such
++as bank amplification.
++
++For a teaching illustration, hold the standardized shock realizations fixed
++and approximate the change in one conditional predicted observation near a
++given parameter point within a differentiable regime by
++\begin{equation}
++\Delta\widehat y_t\simeq a_t\Delta\theta+b_t\Delta\sigma_i,
+ \label{eq:reader-p5-ridge-toy}
+ \end{equation}
+-where $\theta$ controls banker continuation and $\sigma_i$ controls the scale
+-of the investment shock.  If the data pin down the combination but not the two
+-terms separately, increasing $\theta$ while decreasing $\sigma_i$ can leave
+-$\widehat y_t$ almost unchanged.  The high-posterior region is then elongated
+-like a mountain ridge rather than concentrated around one summit.  The full
+-BGS posterior is much larger than this toy equation, but the identification
+-problem has the same physical meaning: several mechanisms can share the work
+-of explaining the same observations.
++where $a_t$ and $b_t$ denote local response weights in the units of that
++observation. Suppose both are positive in this illustration. A change
++$\Delta\sigma_i=-(a_t/b_t)\Delta\theta$ then leaves its prediction unchanged
++to first order. This is the additive local counterpart of the earlier
++product example. It does not say that a shock standard deviation raises an
++unconditional mean, or that BGS has positive response weights at every date.
++Similar predictions across the sample can produce a long region of similar
++likelihood; predictive variances, the prior, and other observations may still
++distinguish points along it. The schematic ridge below illustrates that
++possibility. The reported BGS calculations that follow determine what
++evidence actually supports it.
+ 
+ \begin{center}
+ \begin{tikzpicture}[x=1.05cm,y=0.85cm,>=Latex,every node/.style={font=\small}]
+-\draw[->] (0,0)--(7.2,0) node[right] {bank amplification $\theta$};
++\draw[->] (0,0)--(7.2,0) node[right] {banker survival $\theta$};
+ \draw[->] (0,0)--(0,4.6) node[above,align=center] {investment-shock\\scale $\sigma_i$};
+ \draw[readerblue,line width=4pt,opacity=.22]
+   plot[smooth] coordinates {(0.7,4.0) (1.5,3.5) (2.5,2.9) (3.6,2.3) (4.8,1.7) (6.3,1.0)};
+@@ -1036,10 +1076,22 @@
+ blockers.  Each says what can be learned now and which new object would decide
+ the remaining branch.
+ 
+-The replay and comparison results now let us locate the remaining
+- disagreements. We begin with the capital stock that the purchase is meant
+- to finance, then follow the bank's valuation of that stock and the prices
+- and observations through which the effects are measured.
++Recall what has and has not survived these comparisons. The purchase
++mechanism follows under the stated bank, production, and lower-bound
++assumptions. A restricted candidate gives close likelihood agreement across
++pydsge and Dynare at the tested points, and the released author outputs
++reproduce the headline magnitudes. The local active-liquidity candidate,
++however, retains a ridge that prevents the tested calculations from sharply
++separating banker continuation from shock scales. The tested local
++reconstructed paths also fail the available exact spell checks, without a
++quantitative bound showing that the fallback error is harmless at the
++selected dates. Those paths are distinct from the released author-output
++paths just replayed.
++
++These findings can coexist because they concern different models and
++calculations. To understand why, begin with the capital stock that the
++purchase is meant to finance, then follow the bank's valuation of that stock
++and the prices and observations through which the effects are measured.
+ 
+ \fi
+ \ifnum\bgsreaderouteconclusion=1
