@@ -84,10 +84,11 @@ as the discussion on page 15 illustrates. The seed example exposes the same prob
 in a free response.
 
 \textbf{What to borrow.} Give a fresh assistant the table and ask what to do next.
-In a second version add a plausible old note saying the seeds differed. The table still controls the answer. In a third version hide the second seed. Now the number of
-distinct seeds is unknown. Repeating the confident answer should fail. These are proposed
-extensions. The current questions supply all six records together and expose the disputed
-claim, so they cannot tell us whether an assistant would find it unaided.
+Add a setup guide recommending different seeds. The table still controls the answer.
+Now hide the second row. The guide cannot tell us whether the researcher followed it.
+Repeating the confident answer should fail. The original six questions expose the
+disputed claim. The new comparison on page~\pageref{combinedsearch} asks what
+evidence an assistant would actually see.
 
 \clearpage
 \subsection{Changing one fact while keeping another conclusion fixed}
@@ -119,7 +120,7 @@ The scheduling change still lacks a comparison group. Other changes over time co
 
 The \href{https://github.com/marcotcr/checklist/blob/4e6e5e33a26f30c20ed602b2050f6c73e123cc23/checklist/expect.py}{CheckList expectation functions} group tests within a case. The
 \href{https://github.com/allenai/contrast-sets/blob/e2b87316ba7b30093bc9ffbc340e6550cab79f67/DROP/consistency.py}{DROP consistency script} checks the original and every variant.
-Borrow both rules in the answer key without installing either package.
+The new comparison runs both scoring functions on the same pairs.
 
 The seed example uses a historical table in A. The tool comparison uses historical counts
 in B. Their partners are deliberate edits. The clinic pair adapts a ResearchAssistant
@@ -198,7 +199,7 @@ corpus if the missing statement is present but hard to find. Check any summary
 against the original for a lost condition or sign.
 
 \textbf{Combining sources.} \href{https://github.com/AkariAsai/OpenScholar}{OpenScholar} iterates on retrieval and feedback when an
-initial draft needs additional evidence \cite{opensci}. \href{https://github.com/stanford-oval/storm}{STORM} elicits questions from
+initial draft needs additional evidence \cite{opensci,openscipublished}. \href{https://github.com/stanford-oval/storm}{STORM} elicits questions from
 different perspectives before constructing an outline \cite{shao2024storm}. The former is
 a plausible comparison when a draft misses a contradictory paper, the latter when it
 never asks about a competing explanation. Both face a harder test than producing
@@ -270,10 +271,56 @@ itself admits two answers, repair the task before comparing assistants. A review
 calibrate these judgments by rejecting the planted explanation on page~\pageref{reuse}
 while accepting a reply that describes a matched comparison.
 
-Only after both versions of a pair work should the next test remove the explicit
-claim. Ask for advice from the raw table, then add a conflicting note. If an ordinary
-assistant handles both as well as the proposed workflow, keep the simpler process.
-The current replay has no live assistant and supplies no evidence of a winner.
+An assistant that sees a complete table can still struggle to find the right rows in
+a project folder. We can inspect the passages that different searches would put in
+front of that assistant before spending time on a full research assignment.
+
+\clearpage
+\subsection{When two searches make the same mistake}\label{combinedsearch}
+
+Did the two filter comparisons use different random seeds? A search for those words
+finds the setup guide. It recommends different seeds and says nothing about the
+runs. ResearchAssistant put the guide first, followed by the first row. Citation Guard's
+lexical search also put the guide first, followed by a note on the input series.
+Taking turns between these lists still left the second seed out of view.
+
+The test bank has seven questions, each with two versions that differ in one fact.
+Besides the three examples on page~3, the questions concern the sign of a deposit
+term, which revision earned a score, a mistaken citation and a trend diagnostic.
+Each search can show two of four passages. A pair counts only when both required
+passages reach the reader in \emph{both} versions.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}lrr@{}}
+\hline
+Search using the original question & Complete records & Complete pairs\\ \hline
+SQLite full-text search & 4/14 & 2/7\\
+ResearchAssistant & 6/14 & 3/7\\
+Citation Guard, lexical step only \cite{citationguard} & 6/14 & 3/7\\
+Alternate the last two lists, either order & 6/14 & 3/7\\ \hline
+\end{tabular}
+\end{center}
+
+Searching separately for the first and second comparison found both rows.
+With two hand-written searches per question, each method recovered all seven pairs.
+The author had seen the passages and the failures. Extra searches and that advance
+knowledge could explain the entire change. A fair next comparison gives each
+assistant only the questions and the same allowance of two searches.
+
+To isolate interpretation, one version supplies both decisive passages directly
+\cite{averitec}. Another replaces the changed fact with a distraction. Removing text
+can leave the answer recoverable elsewhere \cite{insufficientfacts}. Here the
+two possible originals give opposite answers, yet the remaining excerpts are identical.
+A useful reply reports the first seed and requests the second run log.
+Comparing with the full record also separates a search failure
+from ambiguity in the original question \cite{ambifc}.
+
+\smallbox{Try \code{python3 -B tests/reuse/compare.py --advice sqlite} from the checkout.
+Replace \code{sqlite} with \code{sufficient} or \code{missing} to compare the two controls.
+Read each recommendation independently. Even with both passages cited and every
+choice correct, the false explanation on page~1 passed the automated scoring.}
 
 \clearpage
 \subsection{From a paragraph to a longer research assignment}
@@ -308,9 +355,12 @@ and how long the correction took. A session that ends without intervention still
 a review for silent errors. Otherwise a less attentive supervisor could make a worse
 assistant look safer.
 
-\smallbox{\textbf{Scope of the survey.} We followed primary papers and public
-implementations for decisions, evidence, writing and execution. Eight search records,
-22 PDFs including a citation check, and 17 pinned public repository inspections are
-indexed in the accompanying evidence directory. Several recent studies are preprints.
-The selection favors methods usable on the local examples. No external system was
-run head to head. The proposed extensions remain development tests.}
+Korinek's economics example \cite[Appendix A2]{korinekagents} shows why this matters.
+A search exception returns an empty list. Without a record of the failure, the writer
+could mistake a failed lookup for a gap in the literature.
+
+\smallbox{\textbf{Scope of the survey.} Eight searches yielded 76 distinct records.
+The wider review examined 33 works, counting two versions of OpenScholar once,
+and selected files from 48 public repositories. Some studies are preprints and
+software licenses vary. The comparisons exercise individual components. They
+leave open which complete system would save a researcher the most work.}

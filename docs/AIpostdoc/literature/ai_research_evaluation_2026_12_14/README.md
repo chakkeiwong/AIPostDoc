@@ -1,5 +1,7 @@
 # Evidence for the AI Junior PI proposal revision
 
+The [subsequent survey and integration exercise](extension/README.md) adds 13 technical readings, a disposition for every original search record and 31 file inspections. See the [paired comparison](../../../../tests/reuse/README.md) for execution results. The guide now has 10 pages and the full revision has 153. The original inventory below records the earlier proposal revision.
+
 14 December 2026. The proposal asks whether a researcher can trust a longer interval of autonomous work. The immediate question is which open methods can test a much smaller unit, a scientific judgment that should change when a single fact changes.
 
 ## Selection and checks before revision
@@ -10,7 +12,7 @@ Preflight passed. A list of names, a high aggregate score and a green replay can
 
 ## Findings and reproducibility
 
-Start with the [nine-page guide](../../proposal/ai_junior_pi_reuse_guide.pdf) or [full working revision](../../proposal/ai_junior_pi_full_proposal_v1.pdf). The [reading notes and implementation table](technical_notes.md) explain what to borrow from each source. The local [question guide](../../../../tests/small/README.md) gives provenance for the three pairs and identifies which records were altered.
+Start with the [short guide](../../proposal/ai_junior_pi_reuse_guide.pdf) or [full working revision](../../proposal/ai_junior_pi_full_proposal_v1.pdf). The [reading notes and implementation table](technical_notes.md) explain what to borrow from each source. The local [question guide](../../../../tests/small/README.md) gives provenance for the three pairs and identifies which records were altered.
 
 The immediate recommendation is to try the paired cases with an ordinary assistant, a checklist and AIPostDoc under the same conditions. Ask for the decisive facts and next action. First review the recommendation manually. Test retrieval separately by supplying the correct excerpts in one version and requiring the assistant to locate them in another. Evaluate a larger workflow only after observing a failure it could fix.
 
@@ -33,8 +35,8 @@ CUDA_VISIBLE_DEVICES=-1 AIPOSTDOC_ANSWERS=docs/AIpostdoc/literature/ai_research_
 
 The ordinary replay passed seven checks in 5.65 seconds. The altered replay passed seven checks in 5.62 seconds. These are recorded-answer checks. The checker explicitly leaves substantive prose to the reader. The planted error demonstrates that relying on the automated result alone would miss an invalid inference. It provides no estimate of how often an assistant makes that error.
 
-## Document review
+## Document review at c389146b
 
 The [build instructions](../../proposal/README.md) reproduce both editions. The revision replaces the original opening with a worked example and the survey on pages 1–7. Page 8 explains the historical status of the design. Pages 78–84 revise the proposed integrations, tests, comparator and calibration. Page 93 marks the original roadmap as historical. Page 149 returns to the filter question. The ten historical input files remain unchanged. Old command sketches in the design chapters are illustrative. Use page 6 for executable checks.
 
-Both documents compiled with latexmk. The guide has 9 pages and the full revision has 152. The rendered opening, tables, commands, changed sections and references were inspected. All 34 original citation keys remain, with 17 additions and no unresolved citations. The v0 proposal validator verified the original 159 pages and source, PDF and input hashes. The mission, scholarly readability and audit-replicate validators also exited successfully. These checks verify consistency. Human acceptance, live assistant comparisons and longer supervision remain untested.
+Both original builds compiled with latexmk. At this commit the guide had 9 pages and the full revision had 152. The rendered opening, tables, commands, changed sections and references were inspected. All 34 original citation keys remain, with 17 additions and no unresolved citations. The v0 proposal validator verified the original 159 pages and source, PDF and input hashes. The mission, scholarly readability and audit-replicate validators also exited successfully. These checks verify consistency. Human acceptance, live assistant comparisons and longer supervision remain untested.

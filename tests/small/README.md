@@ -1,5 +1,7 @@
 # Small tests of research judgment
 
+The [separate tool comparison](../reuse/README.md) extends these examples into seven pairs with competing passages and both option orders. This directory keeps the original editing regression independent.
+
 Start with a paragraph an investigator might actually use. Change one fact and see whether the conclusion changes for the right reason. Each question also has a follow-up whose answer should stay the same.
 
 ## Run the quick check
