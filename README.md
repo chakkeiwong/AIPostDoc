@@ -17,6 +17,8 @@ With dependencies already available, use `PYTHONPATH=src python3 -m aipostdoc.cl
 
 ## Workflows
 
+See the [product diagnosis](docs/AIpostdoc/results/aipostdoc_product_diagnosis_2026-12-14.md) for a reproducible check of proposal repair, the current survey decision and the limits of the replication workflow.
+
 - [AI Junior PI mission](docs/AIpostdoc/mission_control.md) and [live state](docs/AIpostdoc/mission_control_state.json)
 - [Paper replication and audit](docs/AIpostdoc/audit_replicate_controller/final_product_usage.md)
 - [Scholarly authoring](docs/AIpostdoc/scholarly_readability_mission_control.md)

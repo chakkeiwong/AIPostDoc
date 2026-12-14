@@ -1,6 +1,6 @@
 # Repository separation result
 
-Completed locally on 14 December 2026 under the [13 December program](repository_separation_master_program_2026-12-13.md). Both local branches started at their fetched remote heads. DynareMCP remains based on `329cf431` and AIPostDoc on its own initial commit `0d64a66`. Changes are staged for review. The project instructions require explicit commit and push authority. The older research history remains in DynareMCP.
+Completed locally on 14 December 2026 under the [13 December program](repository_separation_master_program_2026-12-13.md). Both local branches started at their fetched remote heads. DynareMCP remains based on `329cf431` and AIPostDoc on its own initial commit `0d64a66`. The owner authorized both pushes. The split reached main at `d542dd43` in DynareMCP and `06de828` in AIPostDoc. GitHub accepted the 94.79 MB BGS evidence archive with a large-file warning. The older research history remains in DynareMCP.
 
 ## Inventory reconciliation
 
