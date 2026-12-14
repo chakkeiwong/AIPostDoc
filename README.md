@@ -15,9 +15,21 @@ python3 -m aipostdoc.scholarly_harness.cli --help
 
 With dependencies already available, use `PYTHONPATH=src python3 -m aipostdoc.cli` in place of `aipostdoc`. The research corpus lives in the checkout. Use the root of a matching checkout for document-backed commands from an installed wheel.
 
+## Try a small research task
+
+Start with the [nine-page guide to research judgment tests](docs/AIpostdoc/proposal/ai_junior_pi_reuse_guide.pdf). Page 6 explains the offline checks and what still needs a reader. The [revised working proposal](docs/AIpostdoc/proposal/ai_junior_pi_full_proposal_v1.pdf) and [survey notes](docs/AIpostdoc/literature/ai_research_evaluation_2026_12_14/technical_notes.md) give the evidence behind the reuse recommendations.
+
+Run the [six short questions and one editing regression](tests/small/README.md) offline from this checkout.
+
+```bash
+CUDA_VISIBLE_DEVICES=-1 python3 -B -m pytest -q tests/small
+```
+
+The default run replays example answers. To check a fresh response, give an assistant only [questions.json](tests/small/questions.json) and follow the guide. The tests check decisions and numbers. Read the submitted paragraphs separately to judge their reasoning.
+
 ## Workflows
 
-See the [product diagnosis](docs/AIpostdoc/results/aipostdoc_product_diagnosis_2026-12-14.md) for a reproducible check of proposal repair, the current survey decision and the limits of the replication workflow.
+The [product diagnosis](docs/AIpostdoc/results/aipostdoc_product_diagnosis_2026-12-14.md) records the earlier proposal repair failure, the survey decision and the limits of the replication workflow. The current proposal summary shows each applied edit and leaves resolution of the objection unverified.
 
 - [AI Junior PI mission](docs/AIpostdoc/mission_control.md) and [live state](docs/AIpostdoc/mission_control_state.json)
 - [Paper replication and audit](docs/AIpostdoc/audit_replicate_controller/final_product_usage.md)

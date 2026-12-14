@@ -187,7 +187,13 @@ def test_dev_pp_e2e_01_canonical_physical_runtime_resumes_without_duplicate_work
     assert packet["instruction"] == (
         "Repair this proposal and tell me when it is ready for internal review."
     )
-    assert "repaired" in packet["current_answer"].lower()
+    assert "unverified" in packet["current_answer"].lower()
+    assert packet["applied_edits"] == [
+        {
+            "old_text": "This proposal is ready for review without evidence.",
+            "new_text": changed_bytes.decode().splitlines()[-1],
+        }
+    ]
     assert "not live-worker evidence" in packet["uncertainty"].lower()
     assert packet["blocked_actions"] == ["prepare_review_packet"]
     assert packet["safe_next_action"] == "approve_or_deny_review_release"
@@ -304,6 +310,9 @@ def test_missing_repair_capability_blocks_before_physical_effect(tmp_path: Path)
     assert status["effect_outcomes"][0]["status"] == "blocked"
     assert status["initial_target_sha256"] == status["current_target_sha256"]
     assert runtime.validate()["physical_effect"] is False
+    packet = runtime.packet()
+    assert packet["applied_edits"] == []
+    assert packet["current_answer"] == "No proposal edit was applied."
 
 
 def test_workerless_start_can_resume_with_one_explicit_adapter(tmp_path: Path) -> None:
@@ -458,6 +467,16 @@ def test_state_and_mirror_ledger_tampering_fail_validation(tmp_path: Path) -> No
     state_path.write_text(json.dumps(state), encoding="utf-8")
     with pytest.raises(ContractValidationError, match="canonical_state_hash_mismatch"):
         CanonicalRuntime.open(kwargs["run_root"])
+
+
+def test_packet_cannot_hide_the_recorded_edit(tmp_path: Path) -> None:
+    kwargs = _start_kwargs(tmp_path, DevelopmentProposalWorker())
+    CanonicalRuntime.start(**kwargs)
+    runtime = CanonicalRuntime.open(kwargs["run_root"])
+    packet = runtime.packet()
+    del packet["applied_edits"]
+    runtime.packet_path.write_text(json.dumps(packet), encoding="utf-8")
+    assert "packet_state_derived" in runtime.validate()["errors"]
 
 
 def test_external_source_mutation_is_a_validation_veto(tmp_path: Path) -> None:

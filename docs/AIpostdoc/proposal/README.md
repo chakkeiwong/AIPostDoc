@@ -1,5 +1,18 @@
 # AI Junior PI Proposal Canonical Anchor
 
+## December 2026 working revision
+
+Read the [short guide](ai_junior_pi_reuse_guide.pdf) for the first three pairs of questions and the four judgments to make on each response. The [revised proposal v1](ai_junior_pi_full_proposal_v1.pdf) integrates the same survey on pages 1–7 and revisits the benchmark and software choices. See the [source review](../literature/ai_research_evaluation_2026_12_14/README.md) for implementation links, evidence and limitations. The original v0 remains the pinned historical reference.
+
+Both [v1](ai_junior_pi_full_proposal_v1.tex) and the [guide](ai_junior_pi_reuse_guide.tex) include the [same survey](ai_junior_pi_reuse_survey_2026_12_14.tex). From this directory build them with
+
+```bash
+latexmk -pdf -interaction=nonstopmode -halt-on-error ai_junior_pi_reuse_guide.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error ai_junior_pi_full_proposal_v1.tex
+```
+
+## Historical anchor
+
 Status:
 
 ```text

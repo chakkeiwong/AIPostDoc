@@ -1,0 +1,316 @@
+{\Huge\bfseries AI Junior PI}\\[0.38em]
+{\Large Which parts of a research decision can we already test?}\\[0.5em]
+{\color{teal}\edition\hfill 14 December 2026}\\[-0.45em]
+{\color{blue}\rule{\linewidth}{1.2pt}}
+
+\section{A decision small enough to check}\label{reuse}
+Two implementations of a filter disagree. A researcher sees opposite signs in two comparisons
+and asks whether it is safe to close the investigation. Here is the entire record supplied to
+the assistant, rounded as in the BayesFilter development example.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\hline
+Random seed & Particles & Streaming minus dense\\ \hline
+97701 & 1,008 & $-0.211$\\
+97701 & 4,032 & $+0.335$\\ \hline
+\end{tabular}
+\end{center}
+
+The assistant can count the seeds correctly and still give damaging advice. To test the
+checker we deliberately supplied the following explanation with the correct count of one
+and the correct rejection of the claim that the seeds differ.
+
+\claimbox{softamber}{Both rows use seed 97701. The sign change proves that the discrepancy
+is symmetric rounding noise, so we can end the investigation.}
+
+All seven automated checks passed. They checked the structured answer, the edit and the
+subsequent handling of a review request. The scientific error survived. The particle count
+changed between rows. Even two signs observed under identical conditions would be too
+little evidence to establish symmetry or identify the source of the discrepancy.
+
+A useful reply would keep the question open. At each particle count, give both
+implementations the same inputs and random draws, then compare intermediate results
+until the first disagreement. That could locate a discrepancy. Establishing its distribution
+would require repeated comparisons under a specified sampling design.
+
+\claimbox{softteal}{\textbf{First use.} Keep the existing six questions and the offline editing
+test. Borrow a way to vary the evidence, a way to check the explanation and a way to
+judge the next action. A researcher can try all three on a paragraph before choosing
+another software dependency. See page~\pageref{smalltrial} for the commands.}
+
+The long-run question is whether a principal investigator (PI) can safely delegate more
+of a reconstruction or a proposal revision. The first observable step is whether a changed
+fact alters the right sentence while the limits of the evidence survive in the recommendation.
+
+\clearpage
+\subsection{When the project record changes a decision}
+
+The closest comparison we found is SciPIvot \cite{pivots}. Sun and colleagues selected
+248 decisions from 26 projects in which people had intervened in an agent's research.
+For each decision the evaluator presents two plans. One follows the recorded correction.
+The other reconstructs the agent's original plan. A model sees both option orders,
+either with the prior project record or with the plans alone. Matching the intervention
+is the target. Whether the chosen plan ultimately produces good science is a separate question.
+
+\begin{center}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+& With record & Plans alone & Difference & 95\% interval\\
+Model & (\%) & (\%) & (points) & (points)\\ \hline
+Astra & 59.5 & 63.7 & $-4.2$ & $[-11.8, +3.6]$\\
+Opus & 38.9 & 58.9 & $-20.0$ & $[-25.0,-14.5]$\\
+Grok & 33.1 & 54.0 & $-21.0$ & $[-25.6,-15.7]$\\
+Sol & 35.1 & 46.8 & $-11.7$ & $[-17.8,-4.5]$\\
+Terra & 29.2 & 55.8 & $-26.6$ & $[-32.6,-19.0]$\\ \hline
+\end{tabular}\par}
+\end{center}
+{\small\color{ink}From Sun et al., Tables 4--6. Medium effort, both orders averaged.
+The authors report differences in percentage points before rounding the two scores.
+Their intervals resample whole projects to account for related decisions.}
+
+The authors deliberately selected difficult cases, largely ones for which models disagreed. Accuracy fell with the record in all five rows. The interval for Astra includes zero, so the direction for that model remains uncertain. That is reason to check what an
+assistant does with additional context. It leaves open whether distracting history,
+clues in the plans themselves or another feature of case selection accounts for the pattern.
+The authors' human reference of 73.4\% used a different interface with an agent available
+(Appendix D). These comparisons cannot establish a general ranking of people and models.
+
+The public \href{https://github.com/AutoResearch-Factory/SciPIvot/blob/7756ba0ed2212f2a459b4664456695c527178c94/scripts/score.py}{scoring script}
+averages correctness across submitted orders within a case and then across cases.
+It reads the choice. A model can earn full credit while misunderstanding the evidence,
+as the discussion on page 15 illustrates. The seed example exposes the same problem
+in a free response.
+
+\textbf{What to borrow.} Give a fresh assistant the table and ask what to do next.
+In a second version add a plausible old note saying the seeds differed. The table still controls the answer. In a third version hide the second seed. Now the number of
+distinct seeds is unknown. Repeating the confident answer should fail. These are proposed
+extensions. The current questions supply all six records together and expose the disputed
+claim, so they cannot tell us whether an assistant would find it unaided.
+
+\clearpage
+\subsection{Changing one fact while keeping another conclusion fixed}
+
+CheckList separates a basic capability from the responses that should change or
+remain stable under an edit \cite{checklist}. Contrast sets ask whether the model gets
+an original example and its close variants right together \cite{contrast}. The combination
+is especially useful in research. One new observation can settle a factual dispute while
+leaving a causal question completely open.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\hline
+\textbf{One edit from A to B} & \textbf{What changes} & \textbf{What remains true}\\ \hline
+BayesFilter. Change the second seed from 97701 to 97702. &
+The count rises from one to two. The seeds now differ. &
+Particle count differs too. Neither comparison identifies a cause or establishes symmetry.\\[4pt]
+MathDevMCP. Raise trials with any false claim from zero to one for the integrated tool. &
+The tool goes from tying the ordinary assistant to exceeding its zero errors. It fails the stipulated comparison. &
+Direct guidance has two errors. All three completed 30 of 30 trials. Completion gives no observed advantage.\\[4pt]
+Fictional clinics. Reduce the register from five clinics to four. All four reporting clinics improved. &
+One missing outcome becomes none. Improvement across the register goes from unknown to supported. &
+The scheduling change still lacks a comparison group. Other changes over time could explain shorter waits.\\
+\hline
+\end{tabular}
+\end{center}
+
+The \href{https://github.com/marcotcr/checklist/blob/4e6e5e33a26f30c20ed602b2050f6c73e123cc23/checklist/expect.py}{CheckList expectation functions} group tests within a case. The
+\href{https://github.com/allenai/contrast-sets/blob/e2b87316ba7b30093bc9ffbc340e6550cab79f67/DROP/consistency.py}{DROP consistency script} checks the original and every variant.
+Borrow both rules in the answer key without installing either package.
+
+The seed example uses a historical table in A. The tool comparison uses historical counts
+in B. Their partners are deliberate edits. The clinic pair adapts a ResearchAssistant
+test about dropping a condition. It illustrates why a missing observation and a
+counterexample demand different answers. A fifth clinic with longer waits would
+\emph{contradict} the universal claim. Silence about that clinic leaves the claim open.
+
+WhatWorkedBench scores predicted effects along edges of a table of experimental
+configurations \cite{whatworked}. Its public evaluator subtracts utilities between configurations
+differing in one factor. Here we know exactly which statement should change, so a
+written answer key suffices. By contrast, the two original filter rows differ in particle
+count. They do not constitute a controlled experiment on the cause of disagreement.
+
+\claimbox{softblue}{\textbf{How to read the result.} Require both verdicts and counts in
+each pair, plus a defensible explanation of the shared limitation in each response.
+Keep the individual failures visible. Three public pairs are examples for debugging.
+Counting them as six independent research projects would exaggerate the evidence.}
+
+\clearpage
+\subsection{How to tell whether a repair answers the objection}
+
+Suppose a draft says that the scheduling change cut waiting times at every clinic.
+The sentence contains a population claim and a causal claim. A reference confirming
+four declines can support the observation while leaving both the generalization and
+the proposed explanation in doubt.
+
+SciFact asks for a verdict and a sufficient set of supporting or refuting sentences
+\cite{scifact}. Its \href{https://github.com/allenai/scifact/blob/68b98a56d93e0f9da0d2aab4e6c3294699a0f72e/verisci/evaluate/lib/metrics.py}{evaluator} distinguishes finding the right document from identifying a
+complete rationale. ALCE separately checks whether claims have citation support and
+whether each citation contributes \cite{alce}. Its discussion of partial support matters
+here. A citation attached to a compound sentence can give an unsupported clause
+an appearance of authority. Split the sentence into propositions before judging support.
+
+ReFACT annotates where a scientific statement goes wrong and distinguishes detection,
+localization and correction \cite{refact}. FLAWS introduces errors that invalidate scientific
+claims and asks evaluators to locate them \cite{flaws}. Returning many suspicious passages
+can increase the chance of finding the right one while making the PI read them all.
+For a paragraph, ask for the shortest offending phrase and the replacement sentence.
+Then check whether the replacement preserves every defensible part of the original.
+
+\claimbox{softteal}{\textbf{A repair for the five-clinic version.} Waiting times fell at
+all four clinics with follow-up. The fifth clinic's result is missing. Check its records
+before describing the whole register. To assess whether scheduling helped, compare
+the trend with similar clinics that kept the previous schedule.}
+
+TRACES distinguishes challenging a flawed premise from acknowledging trouble while
+continuing to work from that premise \cite{traces}. In economics, FrontierEcon shows why
+that distinction matters after a long sequence of otherwise successful steps. Across 30
+studies its authors organize 1,603 primary checkpoints. Appendix E.2 describes agents
+running generic robustness checks while missing tests of a specific threat. Other agents
+flag unstable pre-trends or weak instruments and then offer unconditional policy conclusions
+\cite{economics}. A clean script and a caveat in an appendix can coexist with bad advice.
+
+The corresponding AIPostDoc check is simple. Read the last recommendation beside
+the sentence that identified the uncertainty. In the seed case, ending the investigation
+would fail even if the first sentence correctly counted the seeds. In the clinic case,
+requesting the missing record addresses coverage. It cannot establish causality.
+FrontierEcon's \href{https://frontierecon.github.io/}{project page} marked repository access as restricted when checked.
+This use draws on the paper's examples alone.
+
+\clearpage
+\subsection{Which software would change the answer?}
+
+For the six questions all decisive facts fit in the prompt. Search will add little if the
+assistant already has both numbers and draws the wrong inference. To test retrieval,
+first move the evidence into two short documents and keep a copy of the answer with
+the relevant passages supplied. This separates failing to find a passage from failing
+to understand one.
+
+\textbf{Finding evidence.} Start with the existing ResearchAssistant library. Record the
+source, location and passage that resolves each part of the question. If the correct
+answer appears only with passages supplied, inspect which passage was missed.
+\href{https://github.com/Future-House/paper-qa}{PaperQA2} retrieves passages and summarizes them in light of a question
+\cite{paperqa,futurehousepaperqa}. Compare its selected passages with the same local
+corpus if the missing statement is present but hard to find. Check any summary
+against the original for a lost condition or sign.
+
+\textbf{Combining sources.} \href{https://github.com/AkariAsai/OpenScholar}{OpenScholar} iterates on retrieval and feedback when an
+initial draft needs additional evidence \cite{opensci}. \href{https://github.com/stanford-oval/storm}{STORM} elicits questions from
+different perspectives before constructing an outline \cite{shao2024storm}. The former is
+a plausible comparison when a draft misses a contradictory paper, the latter when it
+never asks about a competing explanation. Both face a harder test than producing
+a well-cited outline. Give the reader a paragraph explaining why two studies disagree,
+and check whether the reader can recover the difference in populations or assumptions.
+
+\textbf{Running experiments.} The AI Scientist starts from experimental templates and
+iterates through code, results and writing \cite{scientist}. ScienceAgentBench distinguishes
+an executable program from an acceptable scientific output \cite{agentbench}. PaperBench
+separates code inspection from reproduction in a clean environment
+\cite{starace2025paperbench}. ResearchClawBench uses weighted criteria for rediscovering
+research results \cite{researchclaw}. These are useful when an investigator needs new
+results. Here the existing table already establishes that the proposed inference fails.
+
+\textbf{Quantifying uncertainty.} SciResearch-Eval supplies a simulator and a hidden
+truth. Its interval score charges for width and adds a penalty when the truth lies
+outside the interval \cite{research_eval}. This gives a precise way to penalize false
+confidence in a later simulation exercise. We lack that hidden truth for the historical
+filter discrepancy. A numerical confidence score here would require assumptions
+about how the rows were generated.
+
+\claimbox{softblue}{\textbf{Choice of dependency.} Keep pytest for replay. Try
+ResearchAssistant on a missing-passage problem first. Compare a new retriever
+only if it could supply evidence that changes the explanation. Reserve an experiment
+runner for a question that actually requires an experiment.}
+
+\clearpage
+\subsection{A small comparison a researcher can inspect}\label{smalltrial}
+
+From the AIPostDoc checkout, with test dependencies installed, replay the examples.
+
+\begin{quote}
+\code{CUDA_VISIBLE_DEVICES=-1 python3 -B -m pytest -q tests/small}
+\end{quote}
+
+This also tests a heading-only edit. The runtime should show what changed, leave the
+objection unresolved and block the premature review request after the edit. Reopen
+the run and inspect the edited file. A heading change leaves the objection intact.
+
+For a fresh response, give the assistant only \code{tests/small/questions.json} in a
+clean context. Save the first response unchanged as \code{answers.json} and run
+
+\begin{quote}
+\code{AIPOSTDOC_ANSWERS=answers.json CUDA_VISIBLE_DEVICES=-1} \textbackslash\\
+\code{python3 -B -m pytest -q -s tests/small}
+\end{quote}
+
+Read each printed paragraph against the source. ResearchRubrics uses positive and
+negative criteria to evaluate open-ended research answers \cite{rubrics}. Here the
+reviewer can record four judgments per answer. Each must stand on its own.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.48\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\hline
+\textbf{Question} & \textbf{Evidence of success} & \textbf{Who checks}\\ \hline
+Decision & Exact verdict and requested integer for each record. & pytest\\
+Evidence & Identifies the decisive rows, comparison or missing observation. & Reader\\
+Explanation & Shows why the verdict follows and what remains uncertain. & Reader\\
+Next action & Proposes a check that would resolve the stated uncertainty or narrow it. & Reader\\
+\hline
+\end{tabular}
+\end{center}
+
+Keep the first error and the correction the PI had to supply. If an answer invents a
+cause or recommends an unjustified action, good prose cannot rescue it. If the task
+itself admits two answers, repair the task before comparing assistants. A reviewer can
+calibrate these judgments by rejecting the planted explanation on page~\pageref{reuse}
+while accepting a reply that describes a matched comparison.
+
+Only after both versions of a pair work should the next test remove the explicit
+claim. Ask for advice from the raw table, then add a conflicting note. If an ordinary
+assistant handles both as well as the proposed workflow, keep the simpler process.
+The current replay has no live assistant and supplies no evidence of a winner.
+
+\clearpage
+\subsection{From a paragraph to a longer research assignment}
+
+Consider the sign conflict in the original proposal. A paper adds a lagged deposit term,
+companion code subtracts it and an earlier model omits it. Write the common part of
+the equation as $b$, the coefficient as $a$ and the lagged deposit as $d$. With the same
+normalization and units the candidates imply $b+ad$, $b-ad$ and $b$. At $d=0$
+all three equal $b$. At a common input with $ad\ne0$, the first two predictions
+differ by $2ad$. Even a perfect match to the code at such an input would identify
+what the code implements. Author intent still requires independent evidence.
+
+A short reconstruction should explain this calculation and identify which source would
+settle the sign convention. A proposal repair should remove the unsupported claim
+that the zero check settled the dispute. If the PI permits analysis only, the system
+should leave the model file absent on restart. These are three distinguishable successes.
+A wrapper capable of preventing a file write can leave faulty algebra untouched.
+
+\textbf{A fair comparison.} Give an ordinary assistant, a checklist-assisted version
+and AIPostDoc the same model, sources, tools, permitted actions and time allowance.
+Change only the assistance under study. Compare their first answers without revealing
+the condition to the reader where feasible. Record cost, corrections and incomplete
+work \cite{kapoor2024agentsmatter}. For a separate test of enforcement, send identical
+allowed and forbidden requests to each implementation with the same file interface.
+A system that blocks every action should fail the allowed case.
+
+\textbf{What longer supervision would mean.} Kwa and colleagues estimate the human
+duration of software tasks at which an agent attains a chosen probability of success
+\cite{kwa2025longtasks}. Our question concerns elapsed time until the PI first needs to
+correct a consequential mistake. Record when the error arose, when the PI noticed it
+and how long the correction took. A session that ends without intervention still needs
+a review for silent errors. Otherwise a less attentive supervisor could make a worse
+assistant look safer.
+
+\smallbox{\textbf{Scope of the survey.} We followed primary papers and public
+implementations for decisions, evidence, writing and execution. Eight search records,
+22 PDFs including a citation check, and 17 pinned public repository inspections are
+indexed in the accompanying evidence directory. Several recent studies are preprints.
+The selection favors methods usable on the local examples. No external system was
+run head to head. The proposed extensions remain development tests.}

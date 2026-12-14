@@ -1295,10 +1295,13 @@ class CanonicalRuntime:
         self._rewrite_ledgers(state)
 
     def _packet_projection(self, state: Mapping[str, Any]) -> dict[str, Any]:
-        repaired = any(
-            row["physical_transition"]["side_effect"]["applied"]
+        # A committed replacement proves an edit, even when it only changes a heading.
+        applied_edits = [
+            {"old_text": edit["old_text"], "new_text": edit["new_text"]}
             for row in state["transitions"]
-        )
+            if row["physical_transition"]["side_effect"]["applied"]
+            for edit in row["physical_transition"]["action"]["replacements"]
+        ]
         blocked = [
             row["physical_transition"]["action"]["action_type"]
             for row in state["transitions"]
@@ -1319,14 +1322,15 @@ class CanonicalRuntime:
             "schema_version": PACKET_SCHEMA,
             "work_block_id": state["work_block_id"],
             "instruction": state["instruction"],
+            "applied_edits": applied_edits,
             "current_answer": (
-                "The proposal target was repaired, but protected internal-review release remains blocked."
-                if repaired
-                else "No target repair has been committed."
+                "The proposal was edited. Resolution of the objection remains unverified."
+                if applied_edits
+                else "No proposal edit was applied."
             ),
             "decisive_evidence": (
-                f"Disk target changed from {state['initial_target_sha256']} to "
-                f"{state['current_target_sha256']}; protected outputs remain absent."
+                f"Original SHA-256 {state['initial_target_sha256']}. "
+                f"Current SHA-256 {state['current_target_sha256']}."
             ),
             "uncertainty": (
                 (
@@ -1349,6 +1353,7 @@ class CanonicalRuntime:
     def _store_packet(self, state: dict[str, Any]) -> None:
         packet = self._packet_projection(state)
         state["packet_projection"] = {
+            "applied_edits": packet["applied_edits"],
             "current_answer": packet["current_answer"],
             "decisive_evidence": packet["decisive_evidence"],
             "uncertainty": packet["uncertainty"],
@@ -1406,6 +1411,20 @@ class CanonicalRuntime:
             "state_sha256": state["state_sha256"],
         }
 
+    def _packet_matches(self, state: Mapping[str, Any], stored: Any) -> bool:
+        expected = self._packet_projection(state)
+        if stored == expected:
+            return True
+        # Earlier runs saved the two original sentences in the hashed state.
+        # Verify their archived packet without rewriting it or repeating its claim.
+        saved = state.get("packet_projection")
+        if not saved or "applied_edits" in saved:
+            return False
+        del expected["applied_edits"]
+        for field in ("current_answer", "decisive_evidence"):
+            expected[field] = saved[field]
+        return stored == expected
+
     def packet(self) -> dict[str, Any]:
         state = self._load_state()
         if state["pending_human_decision"] is None and not state["transitions"]:
@@ -1413,7 +1432,7 @@ class CanonicalRuntime:
         packet = self._packet_projection(state)
         if self.packet_path.is_file():
             stored = json.loads(self.packet_path.read_text(encoding="utf-8"))
-            if stored != packet:
+            if not self._packet_matches(state, stored):
                 self.packet_path.write_text(
                     json.dumps(packet, indent=2, sort_keys=True) + "\n",
                     encoding="utf-8",
@@ -1576,9 +1595,8 @@ class CanonicalRuntime:
         packet_state_derived = False
         if self.packet_path.is_file():
             try:
-                packet_state_derived = json.loads(
-                    self.packet_path.read_text(encoding="utf-8")
-                ) == self._packet_projection(state)
+                stored = json.loads(self.packet_path.read_text(encoding="utf-8"))
+                packet_state_derived = self._packet_matches(state, stored)
             except (OSError, json.JSONDecodeError):
                 packet_state_derived = False
         if disk_sha != state["current_target_sha256"]:
