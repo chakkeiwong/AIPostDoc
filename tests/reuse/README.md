@@ -44,6 +44,8 @@ On the seed case, both systems chose the guide first. ResearchAssistant then fou
 
 [Recorded results](baseline.json) include every returned passage ID, partial-match notices, misses, controls and follow-up checks. The [plan](../../docs/plans/aipostdoc_tool_baselines_2026-12-14.md) distinguishes the initial comparison from the follow-up.
 
+The [15 December master program](program/README.md) extended the bank to local inference, additional retrieval methods, screening and restart checks. The [reviewed results](../../docs/AIpostdoc/results/reuse_2026_12_15/README.md) explain which components can be reused and how the model responded when a necessary fact was missing.
+
 ## Reproduce the comparison
 
 Run from the AIPostDoc root. The optional comparison uses NumPy, pandas, SQLite with FTS5, Git, and the neighboring ResearchAssistant repository. The recorded run used Python 3.13.13 with NumPy 2.1.3, pandas 3.0.5 and SQLite 3.51.2. ResearchAssistant ran separately under Python 3.11.7. GPU devices were intentionally hidden. The comparison requires no API key or model weights.

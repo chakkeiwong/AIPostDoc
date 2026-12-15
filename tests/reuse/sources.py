@@ -2,13 +2,14 @@
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 from urllib.request import urlopen
 
 
 HERE = Path(__file__).resolve().parent
 SURVEY = HERE.parents[1] / "docs/AIpostdoc/literature/ai_research_evaluation_2026_12_14"
-CACHE = HERE / ".cache"
+CACHE = Path(os.environ.get("AIPOSTDOC_REUSE_CACHE", HERE / ".cache"))
 FILES = {
     "pivots": "pivots.py",
     "scifact": "scifact/metrics.py",

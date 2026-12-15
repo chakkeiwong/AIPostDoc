@@ -1,0 +1,174 @@
+"""Prepare, exercise, and score the AIPostDoc public development bank."""
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import platform
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+
+import master
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phase", choices=("setup", "smoke", "full", "score"))
+    parser.add_argument("work", type=Path)
+    parser.add_argument("--until", required=True, help="Timezone-aware absolute deadline")
+    parser.add_argument("--python311", type=Path, help="CPython 3.11 for setup")
+    parser.add_argument("--python313", type=Path, help="CPython 3.13 for setup")
+    args = parser.parse_args()
+    until = datetime.fromisoformat(args.until.replace("Z", "+00:00"))
+    if until.tzinfo is None or not 1 < until.timestamp() - time.time() <= 22 * 3600:
+        parser.error("Set a timezone-aware deadline no more than 22 hours away")
+    if args.phase == "setup" and (args.python311 is None or args.python313 is None):
+        parser.error("Provide --python311 and --python313 for setup")
+
+    work = args.work.resolve()
+    here = master.HERE
+    launch = work / f"{args.phase}-{datetime.now(timezone.utc):%Y%m%dT%H%M%S%fZ}"
+    launch.mkdir(parents=True)
+    print(launch, flush=True)
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES="-1", PYTHONDONTWRITEBYTECODE="1",
+               PYTHONPATH=str(master.ROOT / "src"),
+               AIPOSTDOC_REUSE_CACHE=str(work / "pinned_bank"),
+               HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1",
+               OTEL_SDK_DISABLED="true", CREWAI_DISABLE_TELEMETRY="true",
+               XDG_CACHE_HOME=str(work / "cache"), HF_HOME=str(work / "cache/huggingface"),
+               TIKTOKEN_CACHE_DIR=str(work / "cache/tiktoken"),
+               OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    java = shutil.which("java")
+    if java:
+        env.setdefault("JAVA_HOME", str(Path(java).resolve().parents[1]))
+    manifest = {"phase": args.phase, "start_utc": datetime.now(timezone.utc).isoformat(),
+                "deadline": until.isoformat(), "platform": platform.platform(), "gpu_hidden": True,
+                "data": "tests/reuse/questions.json and key.json",
+                "model_seed": 0, "screening_seeds": list(range(20261215, 20261220)),
+                "checkout": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=master.ROOT,
+                                                    text=True).strip(), "commands": []}
+    manifest_path = launch / "manifest.json"
+
+    def save():
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+
+    def run(label, command, stdout=None, cwd=master.ROOT):
+        command = list(map(str, command))
+        log_path = launch / (label + ".log")
+        record = {"label": label, "command": command, "cwd": str(cwd),
+                  "log": log_path.name, "status": "running"}
+        manifest["commands"].append(record)
+        save()
+        start = time.monotonic()
+        try:
+            with log_path.open("x") as log:
+                print(shlex.join(command), file=log, flush=True)
+                if stdout is None:
+                    process = subprocess.run(command, env=env, cwd=cwd, stdout=log, stderr=log,
+                                             timeout=master.remaining(until.timestamp()))
+                else:
+                    with stdout.open("x") as stream:
+                        process = subprocess.run(command, env=env, cwd=cwd, stdout=stream, stderr=log,
+                                                 timeout=master.remaining(until.timestamp()))
+            record.update(status="passed" if process.returncode == 0 else "failed",
+                          exit_code=process.returncode)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            record.update(status="failed", error=str(error))
+        record["seconds"] = round(time.monotonic() - start, 3)
+        save()
+        print(label, record["status"], flush=True)
+        return record["status"] == "passed"
+
+    def interpreter(name):
+        return work / "envs" / ("gptr_clean" if name == "gptr" else name) / "bin/python"
+
+    end = ("--until", args.until)
+    if args.phase == "setup":
+        start = [sys.executable, here / "master.py"]
+        tail = ["--work", work, *end]
+        if run("bootstrap", [*start, "bootstrap", *tail]):
+            locks = ["--locks", here / "locks", "--python"]
+            bank_ok = run("install-bank", [*start, "install", "bank", *tail, *locks, args.python313.absolute()])
+            groups_ok = run("install-311", [*start, "install", *(n for n in master.GROUPS if n != "bank"),
+                                             *tail, *locks, args.python311.absolute()])
+            if bank_ok and groups_ok:
+                run("capture-environments", [sys.executable, here / "capture_envs.py",
+                                               work, launch / "locks"])
+        run("sources", [*start, "sources", *tail])
+        run("bank-sources", [sys.executable, here.parent / "sources.py"])
+        run("models", [*start, "models", *tail])
+        run("support", [*start, "support", *tail])
+        if not (work / "inputs").is_dir():
+            run("prepare", [sys.executable, here / "prepare.py", work])
+    elif args.phase in ("smoke", "full"):
+        env["RA_PYTHON"] = str(args.python311.absolute() if args.python311 else interpreter("graph"))
+        env["AIPOSTDOC_REUSE_PYTHON"] = str(interpreter("bank"))
+        (launch / "home").mkdir()
+        env.update(HOME=str(launch / "home"), LITELLM_LOCAL_MODEL_COST_MAP="True")
+        env.pop("AIPOSTDOC_ANSWERS", None)
+        run("fixtures", [interpreter("bank"), "-m", "pytest", "-q", "tests/reuse", "tests/test_mission_control.py"])
+        for label, answers in (("edit-control", master.ROOT / "tests/small/example_answers.json"),
+                               ("edit-error", master.SURVEY / "deliberately_wrong_explanation.json")):
+            env["AIPOSTDOC_ANSWERS"] = str(answers)
+            run(label, [interpreter("bank"), "-m", "pytest", "-s", "-q", "tests/small"])
+        env.pop("AIPOSTDOC_ANSWERS")
+        run("rules", [interpreter("bank"), here / "rule_checks.py", work, launch / "rules.json"])
+        baseline_path = launch / "replay.json"
+        baseline_ok = run("original-bank", [interpreter("bank"), here.parent / "compare.py"], stdout=baseline_path)
+        if baseline_ok:
+            baseline_ok = run("baseline-match", ["cmp", here.parent / "baseline.json", baseline_path])
+        for name in ("bank", "qa", "dense"):
+            run(name + "-retrieval", [interpreter(name), here / "retrieval.py", name, work, launch / (name + ".json")])
+        run("terrier", [interpreter("search"), here / "terrier.py", work, launch / "search.json"])
+        run("screening", [interpreter("screen"), here / "screening.py", launch / "screen.json"], cwd=launch)
+        run("deep", [interpreter("scripts"), here / "deep_compaction.py", work, launch / "deep/compaction.json"])
+        run("source-helpers", [interpreter("scripts"), here / "source_checks.py", work, launch / "source-checks.json"])
+        for name in ("storm", "client", "gptr", "openreview", "ragas", "inspect", "dspy"):
+            folder = launch / name
+            folder.mkdir()
+            run(name, [interpreter(name), here / "components.py", name, folder / "result.json"], cwd=folder)
+        for name, env_name in (("graph", "graph"), ("framework", "graph"), ("autogen", "graph"),
+                               ("crew", "crew"), ("evo", "evo")):
+            folder = launch / "restart"
+            folder.mkdir(exist_ok=True)
+            command = [interpreter(env_name), here / "restart.py", name, folder]
+            if run(name + "-write", [*command, "write"], cwd=folder):
+                run(name + "-read", [*command, "read"], cwd=folder)
+        if args.phase == "full" and baseline_ok:
+            # Use the same output layout expected by the existing scoring commands.
+            for name in ("matched-01", "matched-02"):
+                (work / name).mkdir(exist_ok=False)
+            for name in ("bank", "dense", "search", "qa"):
+                source = launch / (name + ".json")
+                if source.exists():
+                    (work / "matched-01" / source.name).write_bytes(source.read_bytes())
+            with (work / "replay.json").open("xb") as destination:
+                destination.write(baseline_path.read_bytes())
+            model_320_ok = False
+            for limit in (160, 320):
+                passed = run(f"model-{limit}", [interpreter("local"), here / "model.py", work,
+                             work / f"matched-01/{limit}.jsonl", "--tokens", limit, *end])
+                if limit == 320:
+                    model_320_ok = passed
+            run("open", [interpreter("local"), here / "open_rerun.py", work, work / "matched-01/open-320.jsonl", *end])
+            if model_320_ok:
+                run("routes", [interpreter("local"), here / "pipeline_replay.py", work,
+                    work / "matched-01/320.jsonl", work / "matched-02/route-balanced-320.jsonl", *end])
+    else:
+        env["RA_PYTHON"] = str(args.python311.absolute() if args.python311 else interpreter("graph"))
+        run("analyze", [interpreter("bank"), here / "analyze.py", work, launch])
+        run("evaluate", [sys.executable, here / "evaluate_outputs.py", work, launch])
+        run("controls", [sys.executable, here / "route_controls.py",
+                         work / "matched-02/route-balanced-320.jsonl", launch / "route_controls.json"])
+
+    manifest["stop_utc"] = datetime.now(timezone.utc).isoformat()
+    manifest["status"] = "passed" if all(r["status"] == "passed" for r in manifest["commands"]) else "partial"
+    save()
+    return int(manifest["status"] != "passed")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
