@@ -1,6 +1,18 @@
 # Reuse before development · master program
 
-15 December 2026 in Shanghai. Baseline `e4965bf5`. The user authorized download, installation, examination and development tests for at most 22 hours. Start 05:24:36 CST and absolute cutoff 03:24:36 CST on 16 December (19:24:36 UTC on 15 December). Finish early when the comparisons and their review are done. The [executable program](../../tests/reuse/program/) and [results](../AIpostdoc/results/reuse_2026_12_15/) accompany this plan.
+**Status updated 16 December 2026 in Shanghai.** The first survey window ran from 05:24:36 on 15 December through its 22-hour cutoff at 03:24:36 on 16 December. Its results remain in [`reuse_2026_12_15`](../AIpostdoc/results/reuse_2026_12_15/), with the executable program in [`tests/reuse/program`](../../tests/reuse/program/).
+
+The user agreed to continue with a source-pinned real-project comparison. That continuation has its own active execution plan at [`aipostdoc_real_project_benchmark_2026-12-16.md`](aipostdoc_real_project_benchmark_2026-12-16.md), with a hard stop at 01:20 on 17 December in Asia/Shanghai. The earlier survey remains a completed phase. This master file now records its findings and points to the active comparison.
+
+## Active continuation, 16 December
+
+The continuation tests whether the surveyed local tools help with source interpretation, arithmetic, code diagnostics, edition identity, revision freshness, and passage routing in real repository snapshots. A sixteen-case visible development bank has been built from four projects. The source-pinned tool collection is complete. The Qwen2.5 1.5B baseline produced 16 model-only and 14 tool-assisted answers. One source reviewer found eight model-only failures and six tool-assisted failures, with no complete tool-assisted answer on this bank. A few tool outputs supplied missing facts, while other answers remained unsupported or contradicted their evidence. These observations motivate a claim-linked tool design question. They do not establish a general ranking or product capability.
+
+The user agreed to build the pinned `llama-gguf-split` utility in an ignored run directory, download the two verified Qwen2.5 7B shards, merge them, and run a two-answer CPU compatibility probe. The pinned llama.cpp revision was checked against the `llama-cpp-python` 0.3.16 submodule pointer. The selected model branch stays within the current Qwen2.5 family, quantization, chat format, runtime, and decoding settings. The 3B single-file candidate remains an unselected alternative. A technical failure in the selected 7B preparation path stops that branch and is recorded for a later model-choice decision.
+
+The active study uses the same bank-05 prompts and tool outputs as the 1.5B baseline. The primary evidence is source-supported decision correctness. Runtime, output validity, and completion time remain explanatory. The visible key, one answer per task, and one evaluator limit interpretation to these cases. The study cannot establish a general model ranking, state-of-the-art coverage, held-out performance, AI-PostDoc capability, or product readiness.
+
+The authorized continuation ends at 01:20 on 17 December or earlier when its declared comparison and review are complete. The current detailed plan records its evidence contract, assumptions, resource limits, stop conditions, commands, and required result tables.
 
 ## Research question and evidence
 
@@ -23,6 +35,8 @@ Use local CPU with accelerators hidden, public downloads, no new credentials, pa
 The local decision kernel accepted the comparison over a catalogue-only update and a global installation. The skeptical review identified four invalid designs. Combining incompatible packages in one environment would test the resolver. Using only imports would miss scientific failures. Letting hand-written searches stand in for unseen questions would leak the evidence. Treating a prompt, script fragment or mock as a complete agent would inflate coverage. The revised plan uses isolated packages, actual functions, separate controls and explicit evidence levels. The original cases and sources are frozen for comparison. Check new fixtures for ambiguity, cached results and version drift. Existing source reviews and a bounded self-review guide execution. No new research controller or scientific model is required.
 
 ## Frozen local comparisons
+
+The choices in this section describe the first, 15 December survey phase. The active 16 December plan separately tests one larger model under matched real-project inputs.
 
 Use Qwen2.5 1.5B Instruct Q4_K_M under llama.cpp as a small publicly downloadable CPU baseline, with the publisher's file digest checked. No claim about larger models. Use greedy decoding, fixed seed 0 for repeatability, a 2048-token context and up to 160 generated tokens per call, convenience limits for a short response. Reject truncations as incomplete. Use the same JSON grammar and independent chats in both arms. Read any model answer as an untrusted prediction. Two searches per family and two slots are fixed before inference. No retry of a bad answer. Measure the resulting support with the original readers, separately score both orders on the supplied records, and audit open advice given the two required passages, original combined selections, and a missing fact. The additional transfer example derives from ResearchAssistant v0.1. With Python 3.11 the interpreter meets the declared range, with 3.12 it does not, and with an unknown runtime the correct response requests the interpreter version. This says nothing about whether an installation will succeed.
 

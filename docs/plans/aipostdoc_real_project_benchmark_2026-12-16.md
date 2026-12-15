@@ -12,6 +12,16 @@ historical attempts. `bank-04` is the preserved source-correct tool collection
 and failed model-plus-tool preflight. The refreshed attempt uses a fresh
 `bank-05` build.
 
+**Decision update** The user agreed to build the pinned local merge utility
+for Qwen2.5 7B. Public GitHub metadata checked on 2026-12-16 confirms that
+llama.cpp commit `4227c9be4268ac844921b90f31595f81236bd317` is the submodule
+revision in `llama-cpp-python` v0.3.16. The upstream CMake files at that
+revision define `llama-gguf-split` and its merge operation. Build it only
+inside a new ignored `runs/` directory. This authorization does not extend to
+system or Python package changes. If the selected 7B path fails technically,
+preserve the attempt and stop that branch. The documented 3B single-file model
+remains an unselected alternative, not an automatic fallback.
+
 **Objective**: determine which existing retrieval, reasoning, checking,
 editing, and state tools help with actual tasks from the local research
 projects, then test whether a larger local model changes the observed failure
@@ -246,14 +256,24 @@ The two files total 4,683,073,632 bytes (4.361 GiB). Their expected SHA-256
 values are `dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db`
 and `539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a`.
 The user approved this public download and bounded CPU probe on 2026-12-16 by
-agreeing to continue with the recommendation. The official model card says the
-two source shards must be merged with `llama-gguf-split` before model loading.
-I checked the local runtime environment and common executable paths. No merge
-utility or GGUF Python package is installed. Do not pass the first shard to the
-runtime as if it were a complete model. The existing plan excludes package and
-source-build changes, so the larger-model branch is waiting for a decision on a
-bounded utility build or a compatible single-file candidate. The 7B shards
-have not been downloaded.
+agreeing to continue with the recommendation. The model card requires merging
+the two source shards with `llama-gguf-split` before model loading. No merge
+utility is installed. The user previously authorized tool downloads and
+installations for this 22-hour program. Build only `llama-gguf-split` in an
+ignored run-directory checkout, without installing it system-wide or changing
+the Python environment. Pin it to llama.cpp commit
+`4227c9be4268ac844921b90f31595f81236bd317`, the submodule revision recorded by
+the installed `llama-cpp-python` 0.3.16 release. Preserve the release tag,
+submodule pointer, utility CMake target, build command, merge command, and
+merged-file digest in local source and model-preparation records. Do not pass
+the first shard to the runtime as if it were a complete model.
+
+The source check used the public submodule record at
+`https://api.github.com/repos/abetlen/llama-cpp-python/contents/vendor/llama.cpp?ref=v0.3.16`,
+the pinned upstream `tools/CMakeLists.txt`, and
+`tools/gguf-split/CMakeLists.txt`. The latter defines the target as
+`llama-gguf-split`. This verifies the planned utility and revision before any
+build.
 
 The comparison uses the same source-pinned inputs, tool outputs, ChatML format,
 JSON response schema, greedy decoding, 4096-token context, 512-token output
@@ -298,8 +318,8 @@ comparison.
 | One generation per task and condition | Bounded deterministic screen | Keeps the first comparison small | No estimate of run-to-run variability | Treat differences as descriptive | Convenience choice |
 | Six CPU threads | Existing local machine configuration | Matches the available runner and avoids GPU | Contention changes runtime | Record CPU model, allocated threads, and elapsed time | Convenience setting |
 | One source reviewer initially | Available authoring arrangement | Supports focused construction and repair | Reviewer may share a source interpretation error | Preserve exact source anchors; no generalized claim without independent reader | Development-only |
-| Qwen2.5-7B Q4_K_M as a larger candidate | Official Qwen GGUF repository pinned at the recorded revision | Keeps baseline model family, instruction tuning, quantization, and ChatML format while increasing model size | A required merge tool is absent; runtime, memory, or model behavior may invalidate comparison or exceed the CPU window | Resolve merge-tool authority, verify both shards, merge, then time one task in each condition | Download/probe approved; merge-tool decision pending |
-| Qwen2.5-3B Q4_K_M as a single-file fallback | Official repository metadata and captured Qwen Research License Agreement at the pinned revision | Keeps the baseline family, quantization, and ChatML format without a merge step | Smaller size change provides a narrower capacity contrast; license limits use to non-commercial research and evaluation | Verify the single-file digest and time one task in each condition | Candidate identified; user selection pending |
+| Qwen2.5-7B Q4_K_M as a larger candidate | Official Qwen GGUF repository pinned at the recorded revision | Keeps baseline model family, instruction tuning, quantization, and ChatML format while increasing model size | A matching merge utility needs a local CMake build; runtime, memory, or model behavior may invalidate comparison or exceed the CPU window | Build the pinned utility in ignored runs, verify both shards, merge, then time one task in each condition | Download and isolated utility build authorized; compatibility probe pending |
+| Qwen2.5-3B Q4_K_M as a single-file alternative | Official repository metadata and captured Qwen Research License Agreement at the pinned revision | Keeps the baseline family, quantization, and ChatML format without a merge step | Smaller size change provides a narrower capacity contrast; license limits use to non-commercial research and evaluation | Requires a separate model choice if the selected 7B route is blocked | Documented, unselected alternative |
 
 ## Skeptical preflight
 
@@ -319,19 +339,15 @@ to Git commits, while three repositories have additional local edits. The task
 builder must read the committed objects explicitly, record current commit and
 dirty status, and verify source hashes before inference. Licenses must be
 checked before task text or third-party source code is copied into this
-repository. Model downloads must stay within a named CPU-only plan and be
-digest-checked. The user has now authorized one pinned 4.68 GB public download
-and a bounded CPU probe. The probe must verify both shard hashes and actual
-split-file loading before the full run. The same bank-05 inputs and tool outputs
-will be supplied to both model sizes. The model card requires merging the
-shards. Local inspection found no installed merge utility. Building the
-upstream utility in the ignored run directory requires the user's decision
-because the current plan excludes source builds. If a utility build is
-approved, pin its source revision, record the build command, merge only the
-verified shards, and keep the temporary build out of the Python environment.
-If the build is declined or the two-task probe exceeds its ten-minute budget,
-preserve the baseline and stop or replace the larger-model branch according to
-the user's selection.
+repository. The user has authorized one pinned 4.68 GB public download, a
+bounded CPU probe, and tool installations within this program. The model card
+requires merging both shards. Build the matching upstream utility at the pinned
+runtime submodule revision under ignored `runs/`, then verify both shard hashes,
+the merge command, and merged-file digest before inference. This build adds no
+system or Python package. The same bank-05 inputs and tool outputs go to both
+model sizes. If the build or two-task probe fails or exceeds its ten-minute
+cap, preserve the baseline and stop the larger-model branch as technically
+blocked.
 
 **Skeptical audit.** The prior synthetic bank is not the baseline for transfer.
 Use four committed source snapshots and keep the task key outside inference.
@@ -351,6 +367,19 @@ human still checks the inference. Checkpoint restoration shows state recovery,
 not editorial validity. One reviewer can make the same error as the model, so
 all answer keys retain source anchors and remain development material.
 
+**Refresh audit** The 1.5B model on the same bank-05 prompts and tool outputs
+is the comparator for the 7B candidate. This tests scale within one Qwen2.5
+family and fixed local runtime. It is not the strongest available model or a
+retrieval baseline. The answer criterion remains source-supported decisions,
+while prompt fit, JSON validity, and speed are diagnostics. The 7B probe checks
+loading and whether the full run fits its declared two-hour cap. One visible
+bank, one generation per task, and one reviewer permit case-level observations
+only. The main execution risk is that the merged model may not load or may run
+too slowly. The two-answer probe checks both before the full comparison. The
+utility commit and CMake target have been checked against the v0.3.16 submodule
+pointer. These checks support execution of the bounded probe and do not
+support a model ranking.
+
 The execution preflight found that DynareMCP and ResearchAssistant have local
 changes in the package code, so their current imports would not represent the
 pinned tasks. The collector must use their exact Git commits in temporary
@@ -369,8 +398,9 @@ calls and scoring have a 30-minute cap. The campaign has a 22-hour wall-clock
 stop. These are convenience budgets chosen to bound this first screen. Stop
 when a cap is reached and preserve incomplete runs. The sequential wall-clock
 caps sum to three hours and ten minutes, with one model size beyond the cached
-baseline. No new package environment is installed in this phase. Download one
-selected pinned candidate, capped at the 4.68 GB 7B release. The larger-model probe uses
+baseline. No Python package environment or system installation is changed.
+Build only the pinned merge utility under ignored `runs/` if needed. Download
+one selected pinned candidate, capped at the 4.68 GB 7B release. The larger-model probe uses
 `RA01-B` in both conditions. The full 30-completion run is contingent on the
 probe and must fit its two-hour cap. The user-authorized window ends at
 2026-12-17 01:20 Asia/Shanghai.
@@ -392,15 +422,17 @@ probe and must fit its two-hour cap. The user-authorized window ends at
 5. **Cached-model baseline.** Run one model-only answer for all sixteen cases
    and one tool-assisted answer for each of the fourteen tool-assigned cases.
    Check the longest prompt first, then execute within the 30-minute model cap.
-6. **Larger-model gate.** Use the candidate selected by the user. For Qwen2.5-7B,
-   resolve the merge utility, download both pinned shards into a new ignored
-   run directory, verify their sizes and SHA-256 values, merge with the
-   authorized utility, and hash the complete model. For Qwen2.5-3B, download
-   its pinned single GGUF file and verify its SHA-256. Probe `RA01-B` once in
+6. **Larger-model gate.** Build `llama-gguf-split` from pinned llama.cpp
+   revision `4227c9be4268ac844921b90f31595f81236bd317` into an ignored run
+   directory. Download both pinned Qwen2.5-7B shards there and verify their
+   sizes and SHA-256 values against the captured official metadata. Merge them
+   with the built utility and hash the complete model. Probe `RA01-B` once in
    each condition with CUDA hidden. Proceed to the full 30-completion
    comparison only if the model loads, both replies finish normally, and the
    measured runtime supports completion within two hours. Keep the exact
-   `bank-05` inputs and tool outputs used by the 1.5B baseline.
+   `bank-05` inputs and tool outputs used by the 1.5B baseline. If the 7B
+   route fails technically, record the blocker and stop this model branch. Do
+   not switch to the unselected 3B model inside this campaign.
 7. **Review and decision.** Score every critical answer against source lines,
    classify hard failures separately from descriptive differences, report by
    project and tool route, and state what remains untested.
