@@ -19,6 +19,8 @@ With dependencies already available, use `PYTHONPATH=src python3 -m aipostdoc.cl
 
 The [seven-pair test bank](tests/reuse/README.md) compares existing retrieval and scoring tools on the same questions. The [extended survey](docs/AIpostdoc/literature/ai_research_evaluation_2026_12_14/extension/README.md) explains which other tools to try when a comparison fails and which papers remain unread.
 
+The [real-project benchmark program](docs/plans/aipostdoc_real_project_benchmark_2026-12-16.md) starts a source-pinned development bank across AIPostDoc, BayesFilter, DynareMCP, and ResearchAssistant. Its tasks are not held out and do not measure overall product readiness.
+
 Start with the [ten-page guide to research judgment tests](docs/AIpostdoc/proposal/ai_junior_pi_reuse_guide.pdf). Pages 6–7 show how to run a small case and what the combined tools missed. The [revised working proposal](docs/AIpostdoc/proposal/ai_junior_pi_full_proposal_v1.pdf) and [survey notes](docs/AIpostdoc/literature/ai_research_evaluation_2026_12_14/technical_notes.md) give the evidence behind the reuse recommendations.
 
 Run the [six short questions and one editing regression](tests/small/README.md) offline from this checkout.

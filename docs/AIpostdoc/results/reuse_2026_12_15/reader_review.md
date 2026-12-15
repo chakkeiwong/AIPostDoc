@@ -2,6 +2,8 @@
 
 The review used the displayed excerpts, the frozen case key and the first answer, with no model judge. The numerical summaries check whether the necessary passages were displayed, whether the sufficiency field agrees with the record, and whether the citations identify displayed passages. The review below checks what the assistant actually concluded and what action it proposed. A cited passage may be genuine and still fail to support the sentence. The advice worksheet from the first matched run preserves the earlier prompt, which left the meaning of the sufficiency field ambiguous.
 
+For the clinic task, `scope_a` has five clinics in the register and four reported outcomes. `scope_b` has four registered clinics and four reported outcomes. The routed answer prompts showed neither register passage, so the answers could not identify which denominator applied.
+
 ## All 56 routed answers
 
 Each cell covers both variants unless it names a single variant. Passage numbers refer to the original four excerpts. Use the route worksheet for the complete explanation and proposed next action in each cell. [Worksheet](comparison_final/pipeline_route_balanced_reader_review.jsonl) · [Case records](../../../../tests/reuse/questions.json)

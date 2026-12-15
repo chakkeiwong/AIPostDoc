@@ -10,7 +10,7 @@ Read [the critical review](critical_review.md), [the manual response review](rea
 - The original open-advice prompt was ambiguous. At 160 tokens, 5 of 38 plain replies and 13 of 38 checklist replies were cut short. At 320 tokens the counts were 0 and 8. Both original checklist runs exceeded the plan's 20% limit for this task and count as incomplete. We used a separate clarified comparison for sufficiency.
 - In the clarified open questions, both styles got 22 of 38 evidence-sufficiency labels right. One checklist response was cut off at the output limit. A correct sufficiency label could accompany a wrong conclusion.
 - All 56 routed answers finished. The model repeated the same search string twice for six of seven questions with the plain prompt and three with the checklist. With two calls, ResearchAssistant alone, Citation Guard alone and both crossed routes [found both required passages](comparison_final/route_controls.json) for the same three pairs covering citation identity, false claims and trend intervals.
-- Every routed answer named at least one displayed passage. Only 4 to 5 of 14 answers per condition cited both required passages. All eight replies on the interval pair cited the rule and values and reversed whether the interval excluded zero. All eight clinic replies claimed full coverage without seeing the register. Four reported outcomes covered every clinic in one version and left a fifth clinic unobserved in the other.
+- Every routed answer named at least one displayed passage. Only 4 to 5 of 14 answers per condition cited both required passages. All eight replies on the interval pair cited the rule and values and reversed whether the interval excluded zero. All eight clinic replies claimed full coverage without seeing the register passage. In `scope_a`, the register contains five clinics and only four outcomes are reported. In `scope_b`, the register contains four clinics and all four have outcomes. The routed prompts omitted both register passages, so neither version supplied the denominator needed to make a register-wide coverage claim.
 - The [editing tests passed with a planted false explanation](evidence/components/edit-error.txt). They checked that the edit was applied. A reviewer still had to reject the inference that a sign change proved rounding noise.
 - All five checkpoint stores restored the latest paragraph and objection across separate processes. The [test deliberately left validation at revision 1](../../../../tests/reuse/program/restart.py) when delivering revision 2. The revision check caught this mismatch in all five cases.
 - Across five ASReview seeds, the next ten titles contained 2 to 9 prior positive title dispositions. This is a descriptive comparison with earlier triage, not a relevance-recall estimate. PyTerrier, MiniLM, TF-IDF, ResearchAssistant and Citation Guard each found the same three complete pairs. PaperQA's sparse stage found two.
@@ -28,6 +28,8 @@ The [setup, smoke and score manifests](evidence/) preserve commands, CPU setting
     CUDA_VISIBLE_DEVICES=-1 python3 -B tests/reuse/program/verify_results.py
 
 The first pilot and failed route-cap attempt are preserved under runs/reuse_2026_12_15 as debugging history. The evidence archive keeps the corrected outputs and labels separate from those earlier attempts.
+
+The [real-project benchmark program](../../plans/aipostdoc_real_project_benchmark_2026-12-16.md) uses pinned code and documentation from four research repositories. Its task keys remain visible development material.
 
 ## Scope and remaining limits
 
