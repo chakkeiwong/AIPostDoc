@@ -273,6 +273,19 @@ selected because its model card recommends its embedded Jinja template and
 discusses non-greedy decoding in thinking mode, adding protocol changes to this
 comparison. Do not use paid endpoints, credentials, uploads, or GPU execution.
 
+A single-file fallback is `Qwen/Qwen2.5-3B-Instruct-GGUF` at pinned revision
+`7dabda4d13d513e3e842b20f0d435c732f172cbe`. Its Q4_K_M file is 2,104,932,768
+bytes, carries remote SHA-256
+`626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d`, and uses
+the same Qwen2.5/ChatML family as the baseline. The captured Qwen Research
+License Agreement permits non-commercial research and evaluation and allows
+redistribution subject to its notice and license-copy terms. Its single-file
+format avoids a merge-tool build and reduces the download to about 2.1 GB. It
+is a smaller scale step than the selected 7B model. The model has not been
+selected or downloaded. If the user chooses this fallback, verify its exact
+file digest and run the same `RA01-B` compatibility probe before the full
+comparison.
+
 ## Defaults and assumption audit
 
 | Choice | Provenance | Justification | Failure mode | Early diagnostic | Status |
@@ -286,6 +299,7 @@ comparison. Do not use paid endpoints, credentials, uploads, or GPU execution.
 | Six CPU threads | Existing local machine configuration | Matches the available runner and avoids GPU | Contention changes runtime | Record CPU model, allocated threads, and elapsed time | Convenience setting |
 | One source reviewer initially | Available authoring arrangement | Supports focused construction and repair | Reviewer may share a source interpretation error | Preserve exact source anchors; no generalized claim without independent reader | Development-only |
 | Qwen2.5-7B Q4_K_M as a larger candidate | Official Qwen GGUF repository pinned at the recorded revision | Keeps baseline model family, instruction tuning, quantization, and ChatML format while increasing model size | A required merge tool is absent; runtime, memory, or model behavior may invalidate comparison or exceed the CPU window | Resolve merge-tool authority, verify both shards, merge, then time one task in each condition | Download/probe approved; merge-tool decision pending |
+| Qwen2.5-3B Q4_K_M as a single-file fallback | Official repository metadata and captured Qwen Research License Agreement at the pinned revision | Keeps the baseline family, quantization, and ChatML format without a merge step | Smaller size change provides a narrower capacity contrast; license limits use to non-commercial research and evaluation | Verify the single-file digest and time one task in each condition | Candidate identified; user selection pending |
 
 ## Skeptical preflight
 
@@ -355,8 +369,8 @@ calls and scoring have a 30-minute cap. The campaign has a 22-hour wall-clock
 stop. These are convenience budgets chosen to bound this first screen. Stop
 when a cap is reached and preserve incomplete runs. The sequential wall-clock
 caps sum to three hours and ten minutes, with one model size beyond the cached
-baseline. No new package environment is installed in this phase. Model
-weights are limited to the pinned 4.68 GB release. The larger-model probe uses
+baseline. No new package environment is installed in this phase. Download one
+selected pinned candidate, capped at the 4.68 GB 7B release. The larger-model probe uses
 `RA01-B` in both conditions. The full 30-completion run is contingent on the
 probe and must fit its two-hour cap. The user-authorized window ends at
 2026-12-17 01:20 Asia/Shanghai.
@@ -378,14 +392,15 @@ probe and must fit its two-hour cap. The user-authorized window ends at
 5. **Cached-model baseline.** Run one model-only answer for all sixteen cases
    and one tool-assisted answer for each of the fourteen tool-assigned cases.
    Check the longest prompt first, then execute within the 30-minute model cap.
-6. **Larger-model gate.** Download both pinned Qwen2.5-7B shards into a new
-   ignored run directory only after resolving the merge utility. Verify both
-   shard sizes and SHA-256 values against the captured official metadata, then
-   merge them using the authorized utility and hash the merged file. Probe
-   `RA01-B` once in each condition with CUDA hidden. Proceed to the full
-   30-completion comparison only if the model loads, both replies finish
-   normally, and the measured runtime supports completion within two hours.
-   Keep the exact `bank-05` inputs and tool outputs used by the 1.5B baseline.
+6. **Larger-model gate.** Use the candidate selected by the user. For Qwen2.5-7B,
+   resolve the merge utility, download both pinned shards into a new ignored
+   run directory, verify their sizes and SHA-256 values, merge with the
+   authorized utility, and hash the complete model. For Qwen2.5-3B, download
+   its pinned single GGUF file and verify its SHA-256. Probe `RA01-B` once in
+   each condition with CUDA hidden. Proceed to the full 30-completion
+   comparison only if the model loads, both replies finish normally, and the
+   measured runtime supports completion within two hours. Keep the exact
+   `bank-05` inputs and tool outputs used by the 1.5B baseline.
 7. **Review and decision.** Score every critical answer against source lines,
    classify hard failures separately from descriptive differences, report by
    project and tool route, and state what remains untested.
