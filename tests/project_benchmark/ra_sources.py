@@ -1,4 +1,4 @@
-"""Collect real FastMCP results from five Git-pinned PDFs. No hosted calls."""
+"""Collect real FastMCP results from Git-pinned PDFs. No hosted calls."""
 
 import asyncio
 from collections import Counter
@@ -60,9 +60,9 @@ def citation(source):
     return source["citation_identifier"].split(";")[0].removeprefix("doi:").casefold()
 
 
-def check_keys(library, sources, tasks):
+def check_keys(library, sources, tasks, directory=BANK):
     """Run only during collection or offline review. No evaluator text in prompts."""
-    keys = read_jsonl(BANK / "answer_key.jsonl")
+    keys = read_jsonl(directory / "answer_key.jsonl")
     check([k["id"] for k in keys] == [t["id"] for t in tasks], "Key assignment")
     anchors = {}
     for task, key in zip(tasks, keys):
@@ -148,10 +148,16 @@ def render(task, calls, ids):
 
 def validate_inputs(work, *, review=False):
     manifest, sources, tasks = bank()
+    records = checked_calls(work, BANK, manifest, sources, tasks, review=review)
+    ids = [t["id"] for t in tasks]
+    return {t["id"]: render(t, r["calls"], ids) for t, r in zip(tasks, records, strict=True)}
+
+
+def checked_calls(work, directory, manifest, sources, tasks, *, review=False):
     library = work / "library"
     pins = read_json(work / "inputs.json")
-    files = {"source_manifest.json": digest(BANK / "source_manifest.json"),
-             "tasks.jsonl": digest(BANK / "tasks.jsonl"), "calls.jsonl": digest(work / "calls.jsonl")}
+    files = {"source_manifest.json": digest(directory / "source_manifest.json"),
+             "tasks.jsonl": digest(directory / "tasks.jsonl"), "calls.jsonl": digest(work / "calls.jsonl")}
     for name, actual in files.items():
         check(pins[name] == actual, "Changed " + name)
     check(pins["commit"] == PIN, "Wrong ResearchAssistant revision")
@@ -160,11 +166,9 @@ def validate_inputs(work, *, review=False):
     for source in sources.values():
         check(digest(library / source["path"]) == source["sha256"], "Changed PDF")
     if review:
-        check(pins["answer_key.jsonl"] == digest(BANK / "answer_key.jsonl")
-              and pins["anchors"] == check_keys(library, sources, tasks), "Changed key")
-    ids = [t["id"] for t in tasks]
+        check(pins["answer_key.jsonl"] == digest(directory / "answer_key.jsonl")
+              and pins["anchors"] == check_keys(library, sources, tasks, directory), "Changed key")
     records = read_jsonl(work / "calls.jsonl")
-    prompts = {}
     for task, row in zip(tasks, records, strict=True):
         name = task["id"]
         check(row["id"] == name, "Missing, duplicate or reordered task")
@@ -178,12 +182,16 @@ def validate_inputs(work, *, review=False):
             key = "claim" if stage == CLAIM else "query"
             check(result[key] == req["arguments"][key], f"Wrong {stage} payload for {name}")
             paper = validate_result(result, source, stage, library)
-        prompts[name] = render(task, row["calls"], ids)
-    return prompts
+    return records
 
 
 async def collect(work):
     manifest, sources, tasks = bank()
+    await collect_calls(work, BANK, manifest, sources, tasks)
+    validate_inputs(work, review=True)
+
+
+async def collect_calls(work, directory, manifest, sources, tasks):
     repo = (ROOT / manifest["repository"]).resolve()
     library = work / "library"
     paths = ["src/research_assistant", *manifest["library_files"],
@@ -193,7 +201,7 @@ async def collect(work):
         check(digest(library / path) == expected, "Configuration mismatch " + path)
     for source in sources.values():
         check(digest(library / source["path"]) == source["sha256"], "Wrong PDF snapshot")
-    anchors = check_keys(library, sources, tasks)
+    anchors = check_keys(library, sources, tasks, directory)
     sys.path.insert(0, str(library / "src"))
     from research_assistant.adapters.mcp_server import build_server
     from research_assistant.query.research_catalog import load_catalog
@@ -201,7 +209,8 @@ async def collect(work):
     def verify_imports():
         for name, module in list(sys.modules.items()):
             if name == "research_assistant" or name.startswith("research_assistant."):
-                locations = [module.__file__] if module.__file__ else list(module.__path__)
+                filename = getattr(module, "__file__", None)
+                locations = [filename] if filename else list(getattr(module, "__path__", []))
                 check(locations and all(Path(p).resolve().is_relative_to(library / "src")
                                         for p in locations),
                       "Unpinned import " + name)
@@ -230,7 +239,7 @@ async def collect(work):
             output.write(compact({"id": task["id"], "calls": calls}) + "\n")
             output.flush()
     verify_imports()
-    pins = {name: digest(BANK / name) for name in ("tasks.jsonl", "source_manifest.json", "answer_key.jsonl")}
+    pins = {name: digest(directory / name) for name in ("tasks.jsonl", "source_manifest.json", "answer_key.jsonl")}
     pins.update({"commit": PIN, "tree_sha256": git_tree_hash(repo, PIN, paths[0]),
                  "repository": str(repo), "worktree_dirty": bool(git(repo, "status", "--porcelain")),
                  "catalog_version": catalog["version"], "calls.jsonl": digest(work / "calls.jsonl"),
@@ -238,4 +247,3 @@ async def collect(work):
                  "pdftotext": subprocess.run(["pdftotext", "-v"], capture_output=True,
                                             text=True, check=True).stderr.splitlines()[0]})
     (work / "inputs.json").write_text(json.dumps(pins, indent=2) + "\n")
-    validate_inputs(work, review=True)

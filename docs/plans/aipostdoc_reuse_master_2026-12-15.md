@@ -1,6 +1,12 @@
 # Reuse before development · master program
 
-**Status updated 16 December 2026 in Shanghai.** The first survey window ran from 05:24:36 on 15 December through its 22-hour cutoff at 03:24:36 on 16 December. Its results remain in [`reuse_2026_12_15`](../AIpostdoc/results/reuse_2026_12_15/), with the executable program in [`tests/reuse/program`](../../tests/reuse/program/).
+**17 December 2026, Shanghai.** The [four-claim follow-up](aipostdoc_source_use_2026-12-16.md)
+is the current test. It compares the existing search and three-call inputs
+with short passages taken directly from two other papers. The user resumed
+after the 04:46 window expired. No new inference had started. Use the
+remaining comparison budget only, ending by 07:16 local time.
+
+**Earlier campaigns.** The first survey window ran from 05:24:36 on 15 December through its 22-hour cutoff at 03:24:36 on 16 December. Its results remain in [`reuse_2026_12_15`](../AIpostdoc/results/reuse_2026_12_15/), with the executable program in [`tests/reuse/program`](../../tests/reuse/program/).
 
 The user agreed to continue with a source-pinned real-project comparison. That comparison, its label-sanitized follow-up, and the three-step ResearchAssistant source-chain test are complete with limits. The campaign cutoff was set to 01:20 on 17 December in Asia/Shanghai. The earlier tool survey remains a completed phase. This master file records the current evidence and the next justified test.
 
@@ -11,8 +17,7 @@ complete. See the [consolidated result](../AIpostdoc/results/aipostdoc_sequentia
 and [execution plan](aipostdoc_sequential_researchassistant_chain_2026-12-16.md).
 The model-facing chain did not produce a complete answer on this bank. Keep
 the existing ResearchAssistant retrieval tools for directed source review.
-No custom integration or default change is warranted. The next model test
-needs new visible development questions and a source-citation score.
+No custom integration or default change is warranted. The four-claim follow-up uses new visible questions and a source-citation score.
 
 The continuation tested whether surveyed local tools help with source interpretation, arithmetic, code diagnostics, edition identity, revision freshness, and passage routing in repository snapshots. The sixteen-case bank covered four projects. Pinned tool collection completed. The Qwen2.5 1.5B baseline produced 16 model-only and 14 tool-assisted answers. One source reviewer found eight model-only failures and six tool-assisted failures, with no complete tool-assisted answer on this bank. A few tool outputs supplied missing facts, while other answers remained unsupported or contradicted their evidence. These observations motivate a claim-linked tool design question. They do not establish a general ranking or product capability.
 

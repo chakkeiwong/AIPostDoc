@@ -1,0 +1,91 @@
+{
+  "schema_version": "ai_postdoc_decision_kernel.v1",
+  "task_class": "research software evidence-use diagnostic",
+  "serious_task": true,
+  "real_goal": "Complete the reuse-first AIPostDoc program by testing whether existing research tools retrieve decisive evidence and whether the local model uses it correctly.",
+  "quality_standard": "Pinned sources and tool code, a visible source-checked development bank, identical answer prompts, exact model input logs, citation review by one unblinded agent, bounded interpretation, and a reproducible pushed record.",
+  "anti_success_modes": [
+    "Treating a complete tool call or correct JSON as evidence that the claim is correct",
+    "Calling extra text retrieval success when it omits the decisive passage",
+    "Calling a failed answer a model-use failure when its input lacks the required evidence",
+    "Treating a four-task development bank as held-out or general performance",
+    "Adding factors that do not distinguish retrieval from source use"
+  ],
+  "objective_output_contract": {
+    "output_kind": "comparison",
+    "concrete_output": "A fresh source-grounded comparison of search, the existing search-reader-claim-check chain, and a manually source-verified passage control, with reviewed answers and a refreshed executable master program.",
+    "intended_user_or_reader": "The AIPostDoc researcher deciding which surveyed tools to reuse and what smallest next test is justified.",
+    "prior_state_to_improve_or_supersede": "The 15-question visible comparison where adding reader and claim-check results supplied more quotations while answers still failed to cite them.",
+    "required_delta": "For each source claim, determine whether decisive evidence was absent after search, added by the chain, and used correctly when explicitly supplied. Preserve the distinction between retrieval failure and answer/source-use failure.",
+    "fake_progress_modes": [
+      "A new script that is not run",
+      "Counting returned passages without checking whether they contain the decisive evidence",
+      "Scoring answers without reopening citations in the pinned PDF",
+      "Treating prompt JSON validity as scientific correctness",
+      "Claiming a general tool ranking from one visible completion per task"
+    ],
+    "validation_review_target": "All call and prompt hashes reproduce, each answer is scored against only its actual input and pinned PDF, any direct-passage control contains the verified decisive passage, the consolidated result states evidence limits, and existing focused tests pass.",
+    "allowed_intermediate_outputs": ["experiment_plan", "decision_record", "source_bank", "run_manifest", "reviewed_result", "master_program"]
+  },
+  "candidate_actions": [
+    {
+      "id": "inventory_only",
+      "action": "Fix source metadata and refresh the master from existing runs without a new completion.",
+      "expected_output_kind": "comparison",
+      "first_order_issues": [
+        {"id":"no-new-evidence","issue":"The retrieval versus evidence-use ambiguity remains unresolved.","solutions":[
+          {"id":"reuse-old","solution":"Re-score earlier answers with a new rubric.","second_order_issues":[{"id":"source","issue":"Prior prompts and source questions are already visible.","solutions":["Record this as a descriptive reanalysis","Do not call it an independent follow-up"]},{"id":"evidence","issue":"No positive control proves the model can use a decisive passage.","solutions":["Leave the distinction open","Do not promote a tool"]}]},
+          {"id":"write-plan","solution":"Improve the source-use plan and task bank.","second_order_issues":[{"id":"execution","issue":"Documents do not answer the target question.","solutions":["Keep the master marked pending","Preserve a runnable next command"]},{"id":"scope","issue":"More design detail may obscure the smallest test.","solutions":["Remove non-discriminating factors","Keep only evidence availability levels"]}]}
+        ]},
+        {"id":"source-correction","issue":"The Pearl byline and displayed equation still require inspection.","solutions":[
+          {"id":"manifest-only","solution":"Correct source fields from the pinned catalog only.","second_order_issues":[{"id":"title-page","issue":"Catalog metadata could omit report authorship details.","solutions":["Inspect the pinned PDF title page","Record the version-specific citation"]},{"id":"equation","issue":"Text extraction may misplace the summation.","solutions":["Inspect the rendered page","Mark transcription status in the key"]}]},
+          {"id":"defer","solution":"Leave the source key unchanged until another run.","second_order_issues":[{"id":"citation","issue":"Incorrect authorship can contaminate prompts and scoring.","solutions":["Block collection until source review","Do not silently retain the incorrect row"]},{"id":"timing","issue":"Deferred review consumes the six-hour window.","solutions":["Check primary pages before inference","Reduce later run scope if needed"]}]}
+        ]}
+      ]
+    },
+    {
+      "id": "reuse_chain_with_prompt_factor",
+      "action": "Repair the four-task bank and run the proposed evidence-by-instruction 2x2 comparison.",
+      "expected_output_kind": "comparison",
+      "first_order_issues": [
+        {"id":"instruction-confound","issue":"A prompt-order factor adds completions without being necessary to identify evidence availability.","solutions":[
+          {"id":"retain-two-prompts","solution":"Keep standard and source-first instructions across search and chain.","second_order_issues":[{"id":"baseline","issue":"The standard prompt already requests citations.","solutions":["Interpret ordering as an exploratory factor","Keep answer rubric identical"]},{"id":"power","issue":"Four cases cannot support a population prompt ranking.","solutions":["Report each task cell","Avoid significance claims"]}]},
+          {"id":"single-prompt","solution":"Use one fixed instruction and add a direct source-passage positive control.","second_order_issues":[{"id":"prompt","issue":"The one prompt can still fail to require evidence use.","solutions":["Require quote and page before disposition","Apply the same prompt in every cell"]},{"id":"control","issue":"Manual passages are not tool retrieval output.","solutions":["Label the arm as a supplied-passage control","Use it only to interpret model use"]}]}
+        ]},
+        {"id":"missing-evidence","issue":"Search and chain may both omit a decisive passage.","solutions":[
+          {"id":"no-control","solution":"Score only whether chain improves over search.","second_order_issues":[{"id":"ambiguity","issue":"Equal failure cannot distinguish missing input from model misuse.","solutions":["Audit actual inputs after generation","Leave cases unresolved if neither has evidence"]},{"id":"selection","issue":"Post-hoc case selection may favor one arm.","solutions":["Predeclare all tasks","Score all valid cells"]}]},
+          {"id":"oracle-control","solution":"Add an explicitly labeled, source-verified passage arm.","second_order_issues":[{"id":"control","issue":"The control bypasses retrieval and is not a candidate system.","solutions":["Exclude it from any tool ranking","Use it only to test answer/source use"]},{"id":"fairness","issue":"Control evidence volume may differ from tool outputs.","solutions":["Record exact input text and evidence presence","Compare the control as a diagnostic, not a matched retrieval budget"]}]}
+        ]}
+      ]
+    },
+    {
+      "id": "minimal_three_level",
+      "action": "Verify sources and harness, then run a fixed-prompt three-level screen: search, existing chain, and a pinned-PDF passage control.",
+      "expected_output_kind": "comparison",
+      "first_order_issues": [
+        {"id":"source-integrity","issue":"Incorrect citation metadata or text-extraction errors could invalidate the bank.","solutions":[
+          {"id":"visual-source-review","solution":"Check title pages and every keyed quotation against the pinned PDF.","second_order_issues":[{"id":"math","issue":"Displayed equations may extract out of order.","solutions":["Inspect the rendered equation page","Record visual transcription explicitly"]},{"id":"attribution","issue":"Catalog authors and report byline may differ.","solutions":["Cite the inspected version","Keep DOI and authorship fields distinct"]}]},
+          {"id":"trust-catalog","solution":"Accept the pinned catalog as sufficient.","second_order_issues":[{"id":"metadata","issue":"Catalog omissions can be copied into the answer key.","solutions":["Inspect local PDF title page","Validate citation text before calls"]},{"id":"retrieval","issue":"Tool results may echo the bad bank metadata.","solutions":["Check official source page","Block wrong-paper rows"]}]}
+        ]},
+        {"id":"runtime-integrity","issue":"A flawed runner can associate an answer with the wrong task or input.","solutions":[
+          {"id":"focused-repair","solution":"Reuse proven helpers and validate request, response, prompt and weight identities before inference.","second_order_issues":[{"id":"predecessor","issue":"A full run could start from stale or incomplete preflight data.","solutions":["Require each predecessor phase and digest","Save attempts in fresh run directories"]},{"id":"deadline","issue":"Timeouts can leave partial records.","solutions":["Enforce outer and per-stage wall limits","Verify only intact task cells"]}]},
+          {"id":"run-draft","solution":"Execute the current unreviewed runner as written.","second_order_issues":[{"id":"digest","issue":"Some current hash checks are tautological.","solutions":["Repair them before execution","Verify recorded request identity on replay"]},{"id":"leakage","issue":"Model output may receive internal task or key fields.","solutions":["Inspect rendered prompts","Keep keys outside generation code"]}]}
+        ]}
+      ]
+    }
+  ],
+  "branch_scores": [
+    {"action_id":"inventory_only","contract_satisfaction":2,"goal_alignment":2,"substance_gain":1,"false_success_risk":4,"reversibility":5,"information_gain":1,"supervisor_babysitting_risk":3,"rationale":"Low cost, but it cannot resolve whether supplied evidence is used."},
+    {"action_id":"reuse_chain_with_prompt_factor","contract_satisfaction":4,"goal_alignment":4,"substance_gain":4,"false_success_risk":3,"reversibility":5,"information_gain":4,"supervisor_babysitting_risk":3,"rationale":"Produces answers but spends budget on a prompt factor and leaves retrieval failures ambiguous when neither tool arm contains evidence."},
+    {"action_id":"minimal_three_level","contract_satisfaction":5,"goal_alignment":5,"substance_gain":5,"false_success_risk":1,"reversibility":5,"information_gain":5,"supervisor_babysitting_risk":2,"rationale":"A verified passage control distinguishes absent evidence from failure to apply supplied evidence, while search and chain directly answer the reuse question."}
+  ],
+  "pruned_branches": [
+    {"action_id":"inventory_only","reason":"It does not produce the new source-grounded evidence required by the output contract."},
+    {"action_id":"reuse_chain_with_prompt_factor","reason":"The prompt factor does not add identification needed for the retrieval-versus-use question. Retain its common evidence-first requirement in one fixed prompt and add a passage control instead."}
+  ],
+  "selected_action_id":"minimal_three_level",
+  "selected_action_rationale":"Correct the source key, audit and repair the runner, then compare the same four visible claims under search-only, search plus the existing reader and claim checker, and a manually source-verified passage supplied directly. Use one fixed prompt, source-review every actual input, and preserve cell-level scores.",
+  "selected_action_contract_evaluation":"This branch yields a reviewed comparison of tool evidence availability and model use of an explicit passage, refreshes the runnable master, and separates per-case tool reuse decisions from any generalization claim.",
+  "stop_condition":"The original 04:46 cutoff expired before the user resumed. Finish this bounded continuation by 2026-12-17 07:16 Asia/Shanghai within the unused two-hour CPU budget. Stop an affected comparison on source mismatch, leaked key, request/response identity mismatch, invalid completion, or exhausted time. Preserve all earlier attempts and complete independent review and master-update work.",
+  "selected_lower_contract_satisfaction_justification":"No lower-scored branch is selected. The added passage control increases time modestly while resolving a central ambiguity that the two tool conditions cannot settle when both omit evidence."
+}
