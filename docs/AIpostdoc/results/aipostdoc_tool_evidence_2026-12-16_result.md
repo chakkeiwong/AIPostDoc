@@ -22,13 +22,17 @@ three native Dynare fields omitted from the earlier projection.
 | Task inputs | Fourteen source-pinned tool cases from the visible bank-05 development set |
 | Input SHA-256 | `a21839544e43902d880e690409282f2d93ad11a88fbf77a3f175da9a3b152b93` |
 | Raw tool-output SHA-256 | `8d7b9b61a7c766bec57b44838520f7b1a4aba1c2f8b28b5deab6bb5f7272c4f6` |
-| Envelope SHA-256 | `564d255d225536528e3d2879e1a4db59c14065cdb25186270c7487994373b` |
+| Envelope SHA-256 | `564d255d225536528e3d2879e1a4db59c14065cdb25146186270c7487994373b` |
 | Model SHA-256 | `1875fb29e8c91c86615c00e92d8b4114e56bc24359adb5a8db8b36452fae4a49` |
 | Primary criterion | Source-supported decisions scored against the same key and pinned excerpts |
 | Vetoes | Any prompt label leak, evidence or digest mismatch, invalid response, truncation, unsupported certainty, or new wrong decision attributable to the envelope |
 | Explanatory evidence | Task-level score changes, source citations, field pointers, prompt and answer tokens, and elapsed time |
 | Limit | One completion per condition and case, one reviewer, visible development key, no statistical uncertainty analysis |
 | Non-claims | No general ranking, causal isolation of formatting, held-out performance, tool correctness, product readiness, or AI-PostDoc capability acceptance |
+
+The 17 December audit corrected a transcription omission in the envelope
+digest above. Both saved copies and the original launcher agree on all 64
+digits. The input files and the eleven-pair result are unchanged.
 
 The initial raw-output run scored 3 pass, 10 partial, and 1 fail. The first
 envelope run scored 1 pass, 12 partial, and 1 fail. Review later found task

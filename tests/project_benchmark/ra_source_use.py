@@ -53,17 +53,24 @@ def excerpt(library, source, span):
     """Take a single, uniquely delimited passage from the pinned physical page."""
     number = span["page"]
     check(number in source["answer_pages"], "Unexpected control page")
-    page = " ".join(pages(library / source["path"], True)[number - 1].split())
+    passage = page_span(library / source["path"], span)
+    # Poppler reports a capital X for the displayed sum on printed page 115.
+    if source["source_id"] == "pearl2009" and number == 20:
+        check(passage.count("= X s P (Y") == 1, "Recheck Pearl Eq. (25) transcription")
+        passage = passage.replace("= X s P (Y", "= ∑_s P (Y")
+    return dict(locator=dict(page=number, path=source["path"]), text=passage)
+
+
+def page_span(pdf, span, raw=True):
+    """Resolve unique boundaries on a single physical page with folded whitespace."""
+    book = pages(pdf, raw)
+    check(0 < span["page"] <= len(book), "Invalid physical page")
+    page = " ".join(book[span["page"] - 1].split())
     start, end = span["start"], span["end"]
     check(start and end and page.count(start) == page.count(end) == 1,
           "Missing or ambiguous passage boundary")
     pos = page.index(start)
-    text = page[pos:page.index(end, pos) + len(end)]
-    # Poppler reports a capital X for the displayed sum on printed page 115.
-    if source["source_id"] == "pearl2009" and number == 20:
-        check(text.count("= X s P (Y") == 1, "Recheck Pearl Eq. (25) transcription")
-        text = text.replace("= X s P (Y", "= ∑_s P (Y")
-    return dict(locator=dict(page=number, path=source["path"]), text=text)
+    return page[pos:page.index(end, pos) + len(end)]
 
 
 def make_prompts(task, source, calls, controls, ids):

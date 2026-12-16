@@ -7,8 +7,19 @@ import pytest
 
 from ra_chain import check_answer, check_sizes, order, text_hash
 from ra_read_options import compare_hit, coverage
-from ra_sources import (CLAIM, READ, SEARCH, bank, render, request,
+from ra_sources import (CLAIM, READ, SEARCH, bank, citation, render, request,
                         validate_result)
+
+
+def test_doi_suffix_and_arxiv_version_survive_paper_selection():
+    doi = "10.1002/1099-1255(200009/10)15:5<447::AID-JAE570>3.0.CO;2-1"
+    assert citation({"citation_identifier": "doi:" + doi}) == doi.casefold()
+    assert citation({"citation_identifier": "arXiv:1702.02896v6; doi:10.3982/ECTA15732"}) == "arxiv:1702.02896v6"
+    task = {"passage_query": "a question", "claim": "a claim"}
+    assert request(task, READ)["arguments"]["limit"] == 1
+    task["passage_limit"] = 2
+    assert request(task, READ)["arguments"]["limit"] == 2
+    assert request(task, CLAIM)["arguments"]["limit"] == 1
 
 
 def test_prompts_share_only_the_first_call_and_keep_solver_blind():

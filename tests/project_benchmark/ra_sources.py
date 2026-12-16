@@ -57,7 +57,11 @@ def normalize(value):
 
 
 def citation(source):
-    return source["citation_identifier"].split(";")[0].removeprefix("doi:").casefold()
+    # Some arXiv records append a journal DOI. A DOI can itself contain ';'.
+    identifier = source["citation_identifier"].casefold()
+    if identifier.startswith("arxiv:"):
+        identifier = identifier.partition("; doi:")[0]
+    return identifier.removeprefix("doi:")
 
 
 def check_keys(library, sources, tasks, directory=BANK):
@@ -88,7 +92,7 @@ def request(task, stage, paper=None):
     if stage == SEARCH:
         args = {"query": task["search_query"], "limit": 1}
     elif stage == READ:
-        args = {"paper": paper, "query": task["passage_query"], "limit": 1}
+        args = {"paper": paper, "query": task["passage_query"], "limit": task.get("passage_limit", 1)}
     else:
         args = {"paper": paper, "claim": task["claim"], "limit": 1}
     return {"name": stage, "arguments": args}

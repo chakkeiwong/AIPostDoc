@@ -1,5 +1,23 @@
 # Reuse before development · master program
 
+## Closing the local comparisons, 17–18 December
+
+**Active.** The [27-hour plan](aipostdoc_reuse_closure_2026-12-17.md)
+runs from 06:25 on 17 December to 09:25 on 18 December, Shanghai time.
+The question is whether a researcher can reuse the existing passage
+reader and local model to verify a claim, cite it and withhold a decision
+when the decisive fact is absent.
+
+1. Run the two opposite statements on the p. 6 passage and metadata alone.
+2. Diagnose citation extraction and interpretation separately. Check the
+   result against additional visible papers and wrong-evidence controls.
+3. Repeat both arms of the interrupted fourteen-task comparison in a new
+   directory. Keep the earlier eleven pairs as historical evidence.
+4. Reconcile the case reviews with the underlying sources. Make the small
+   tests and their limits reproducible from the master entry point.
+
+## Four-claim baseline
+
 **17 December 2026, Shanghai. The four-claim study is complete.** Keep
 ResearchAssistant for researcher-directed lookup. The local model still
 needs a source check before its conclusions can be used in a report.
@@ -21,7 +39,7 @@ one unblinded reviewer. It supports no method ranking or default change.
 The separate [R1 literature survey](../AIpostdoc/mission_control.md)
 still needs whole-report human review. The no-build boundary remains.
 
-## Handoff for the next small test
+## First test in the new window
 
 Use the [RANG02 case](../../tests/project_benchmark/banks/ra_source_use_2026-12-16/tasks.jsonl)
 as a regression test. Keep the same local model and reuse the saved p. 6
@@ -32,7 +50,7 @@ explanation fields using existing llama.cpp support. Allow absent evidence.
 Look for two opposite, supported answers with the passage and two justified
 abstentions without it. A correct quotation paired with the wrong conclusion
 would direct work toward interpretation. A wrong quotation would direct it
-toward extraction. This proposed test is outside the completed run.
+toward extraction. The protocol above preserves the earlier run.
 
 ## Reproduce the checks
 
