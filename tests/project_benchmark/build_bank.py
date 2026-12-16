@@ -94,6 +94,60 @@ def load_contract():
     return sources, tasks, keys, source_by_id
 
 
+def render_inputs(tasks, source_by_id, resolved):
+    """Render the solver inputs from the numbered source blocks, without keys."""
+    task_lines = []
+    for task in tasks:
+        blocks = []
+        for ref in task["evidence"]:
+            source = source_by_id[ref["source"]]
+            ranges = source["ranges"][ref["range"]]
+            for start, end, block in numbered_excerpt(resolved[ref["source"]], ranges):
+                blocks.append(
+                    f"[{ref['source']}:{start}-{end} | {source['path']}]\n{block}"
+                )
+        prompt = (
+            "Answer from the evidence below. Do not infer missing results. "
+            "Cite source IDs and line numbers for each material claim. "
+            "Return a JSON object with decision, evidence_refs, uncertainties, and next_check.\n\n"
+            f"Question\n{task['question']}\n\nEvidence\n" + "\n\n".join(blocks)
+        )
+        task_lines.append({
+            "id": task["id"], "pair": task["pair"], "project": task["project"],
+            "capabilities": task["capabilities"], "tool": task["tool"],
+            "prompt": prompt, "prompt_sha256": sha256(prompt.encode()).hexdigest(),
+            "source_ids": sorted({ref["source"] for ref in task["evidence"]}),
+        })
+    return task_lines
+
+
+def verified_parent(work):
+    """Check the exact parent before varying either tool evidence or instructions."""
+    manifest = read_json(work / "manifest.json")
+    data = (work / "inputs.jsonl").read_bytes()
+    if sha256(data).hexdigest() != manifest.get("inputs_sha256"):
+        raise ValueError("Bank input bytes differ from the source-pinned manifest")
+    rows = [json.loads(line) for line in data.decode("utf-8").splitlines() if line]
+    tasks = read_jsonl(HERE / "tasks.jsonl")
+    if len(rows) != 16 or len({row["id"] for row in rows}) != 16:
+        raise ValueError("Expected sixteen unique task IDs")
+    if {row["id"] for row in rows} != {task["id"] for task in tasks}:
+        raise ValueError("Bank task IDs differ from the source task contract")
+    sources = read_json(HERE / "sources.json")["sources"]
+    by_id = {s["id"]: s for s in sources}
+    recorded = manifest["source_rows"]
+    if len(recorded) != len(by_id) or {r["id"] for r in recorded} != by_id.keys():
+        raise ValueError("Bank source IDs differ from the source contract")
+    for row in recorded:
+        if any(row[key] != by_id[row["id"]][key]
+               for key in ("repository", "commit", "path", "sha256")):
+            raise ValueError(f"Bank source mismatch for {row['id']}")
+    resolved = {s["id"]: git_source(s)[1] for s in sources}
+    if rows != render_inputs(tasks, by_id, resolved):
+        raise ValueError("Bank tasks, prompts or source lines differ from the pinned inputs")
+    return manifest, rows
+
+
 def build(work):
     work = work.resolve()
     try:
@@ -127,29 +181,7 @@ def build(work):
             "materialized_excerpt": str(output.relative_to(work)),
         })
 
-    task_lines = []
-    for task in tasks:
-        blocks = []
-        for ref in task["evidence"]:
-            source = source_by_id[ref["source"]]
-            ranges = source["ranges"][ref["range"]]
-            for start, end, block in numbered_excerpt(resolved[ref["source"]], ranges):
-                blocks.append(
-                    f"[{ref['source']}:{start}-{end} | {source['path']}]\n{block}"
-                )
-        prompt = (
-            "Answer from the evidence below. Do not infer missing results. "
-            "Cite source IDs and line numbers for each material claim. "
-            "Return a JSON object with decision, evidence_refs, uncertainties, and next_check.\n\n"
-            f"Question\n{task['question']}\n\nEvidence\n" + "\n\n".join(blocks)
-        )
-        task_lines.append({
-            "id": task["id"], "pair": task["pair"], "project": task["project"],
-            "capabilities": task["capabilities"], "tool": task["tool"],
-            "prompt": prompt, "prompt_sha256": sha256(prompt.encode()).hexdigest(),
-            "source_ids": sorted({ref["source"] for ref in task["evidence"]}),
-        })
-
+    task_lines = render_inputs(tasks, source_by_id, resolved)
     with (work / "inputs.jsonl").open("x", encoding="utf-8") as stream:
         for row in task_lines:
             stream.write(json.dumps(row, ensure_ascii=False) + "\n")

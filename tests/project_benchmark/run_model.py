@@ -53,6 +53,42 @@ def require_under_runs(path, label):
     return resolved
 
 
+def index_tools(records, expected_ids):
+    tools = {row["id"]: row for row in records}
+    if len(tools) != len(records) or tools.keys() != expected_ids:
+        raise ValueError("Expected exactly one result per tool-assigned task")
+    return tools
+
+
+def render_prompt(task, tool, case_ids):
+    """Keep case identifiers in the saved records and out of the model input."""
+    prompt = task["prompt"]
+    visible = None
+    if tool is not None:
+        if tool["id"] != task["id"] or tool["tool"] != task["tool"]:
+            raise ValueError(f"Tool route mismatch for {task['id']}")
+        visible = tool["output"]
+        data = json.loads(visible)
+        if not isinstance(data, dict):
+            raise ValueError(f"Tool result must be an object for {task['id']}")
+        envelope = data.get("schema_version") == "aipostdoc_tool_evidence_envelope.v1"
+        if envelope and data.pop("task_id", None) != task["id"]:
+            raise ValueError(f"Envelope task mismatch for {task['id']}")
+        result = data["tool_result"] if envelope else data
+        # ResearchAssistant returns a fixture directory ending in the case ID,
+        # once per lookup, including both lookups on the edition task.
+        is_lookup = tool["tool"].startswith("researchassistant_")
+        if is_lookup:
+            for lookup in (result, result.get("base_identifier", {}), result.get("explicit_v2", {})):
+                lookup.pop("library_root", None)
+        if envelope or is_lookup:
+            visible = json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2)
+        prompt += "\n\nPreassigned tool output\n" + visible
+    if any(case_id in prompt for case_id in case_ids):
+        raise ValueError(f"Case ID in rendered prompt for {task['id']}")
+    return prompt, visible
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
@@ -122,16 +158,17 @@ def main():
     if any(sha256(row["prompt"].encode("utf-8")).hexdigest() != row.get("prompt_sha256")
            for row in input_rows):
         parser.error("A bank prompt does not match its recorded hash")
+    known_ids = {row["id"] for row in input_rows}
     tool_task_ids = {row["id"] for row in input_rows if row.get("tool") is not None}
     tools = {}
     if args.condition == "model_plus_tool":
         if args.tool_outputs is None:
             parser.error("--tool-outputs is required for model_plus_tool")
         args.tool_outputs = require_under_runs(args.tool_outputs, "--tool-outputs")
-        tool_rows = rows(args.tool_outputs)
-        tools = {row["id"]: row for row in tool_rows}
-        if set(tools) != tool_task_ids:
-            parser.error("Tool output IDs must match exactly the fourteen tool-assigned tasks")
+        try:
+            tools = index_tools(rows(args.tool_outputs), tool_task_ids)
+        except ValueError as exc:
+            parser.error(str(exc))
         source_by_id = {row["id"]: row for row in bank_manifest["source_rows"]}
         for task in input_rows:
             if task.get("tool") is None:
@@ -153,6 +190,12 @@ def main():
                 parser.error(f"Tool output hash mismatch at {task['id']}")
     elif args.tool_outputs is not None:
         parser.error("Do not pass tool outputs to the model_only condition")
+    if bank_manifest.get("input_variant") == "tool_pointer_citation_instruction_v1":
+        if not tools or any(
+            t.get("output_projection", {}).get("profile") != "claim_linked_evidence_envelope_v1"
+            for t in tools.values()
+        ):
+            parser.error("The citation instruction requires the structured evidence envelopes")
     manifest_path = args.output.with_suffix(args.output.suffix + ".manifest.json")
     if not args.preflight_only and (args.output.exists() or manifest_path.exists()):
         parser.error(f"Preserving existing output: {args.output}")
@@ -178,7 +221,6 @@ def main():
     if args.task_id:
         if len(set(args.task_id)) != len(args.task_id):
             parser.error("Do not repeat a --task-id")
-        known_ids = {row["id"] for row in input_rows}
         unknown_ids = set(args.task_id) - known_ids
         if unknown_ids:
             parser.error(f"Unknown task IDs: {sorted(unknown_ids)}")
@@ -188,19 +230,14 @@ def main():
             parser.error(f"Task IDs are not assigned to {args.condition}: {sorted(missing_ids)}")
         selected_rows = [selected_by_id[task_id] for task_id in args.task_id]
 
-    def make_prompt(row):
-        prompt = row["prompt"]
-        tool = None
-        if args.condition == "model_plus_tool":
-            tool = tools[row["id"]]
-            # Keep route metadata outside the model input so the tool result is
-            # the only planned prompt difference between matched conditions.
-            prompt += "\n\nPreassigned tool output\n" + tool["output"]
-        return prompt, tool
-
+    prompts = {}
     prompt_sizes = []
     for row in selected_rows:
-        prompt, _ = make_prompt(row)
+        try:
+            prompt, visible = render_prompt(row, tools.get(row["id"]), known_ids)
+        except (KeyError, TypeError, ValueError) as exc:
+            parser.error(str(exc))
+        prompts[row["id"]] = (prompt, visible)
         prompt_tokens = len(model.tokenize(prompt.encode("utf-8"), add_bos=False))
         if prompt_tokens + args.tokens + 128 >= args.context:
             parser.error(f"Prompt plus 128-token context margin exceeds context for {row['id']}")
@@ -222,7 +259,10 @@ def main():
         "schema_version": "aipostdoc_project_benchmark_model_run.v1",
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "campaign_deadline": deadline.isoformat(),
-        "aipostdoc_commit": bank_manifest["aipostdoc_commit"],
+        "aipostdoc_commit": subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
+        ).strip(),
+        "bank_aipostdoc_commit": bank_manifest["aipostdoc_commit"],
         "inputs_sha256": input_digest,
         "model_runner_sha256": digest(Path(__file__).resolve()),
         "model_name": args.model_name,
@@ -277,7 +317,8 @@ def main():
             for index, row in enumerate(selected_rows, 1):
                 if time.time() >= deadline.timestamp():
                     raise TimeoutError("Campaign deadline reached")
-                prompt, tool = make_prompt(row)
+                prompt, visible = prompts[row["id"]]
+                tool = tools.get(row["id"])
                 prompt_tokens = len(model.tokenize(prompt.encode("utf-8"), add_bos=False))
                 prompt_sha = sha256(prompt.encode()).hexdigest()
                 model.reset()
@@ -294,7 +335,8 @@ def main():
                     "base_prompt_sha256": row["prompt_sha256"],
                     "tool_name": tool["tool"] if tool else None,
                     "tool_request_sha256": tool["request_sha256"] if tool else None,
-                    "tool_output_sha256": sha256(tool["output"].encode()).hexdigest() if tool else None,
+                    "tool_output_sha256": tool["output_sha256"] if tool else None,
+                    "rendered_tool_output_sha256": sha256(visible.encode()).hexdigest() if tool else None,
                     "prompt_tokens_estimate": prompt_tokens,
                     "answer": choice["message"]["content"],
                     "finish_reason": choice["finish_reason"],

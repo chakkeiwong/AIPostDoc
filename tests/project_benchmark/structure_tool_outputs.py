@@ -5,8 +5,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
 
-ROOT = Path(__file__).resolve().parents[2]
+from build_bank import ROOT, read_jsonl, verified_parent
+
 SOURCE_REF = re.compile(r"\[([^:\]]+):(\d+)-(\d+)\s+\|\s+([^\]]+)\]")
 ROLE_BY_KEY = {
     "status": "status",
@@ -37,14 +39,6 @@ ROLE_BY_KEY = {
     "evidence_sources": "source_provenance",
 }
 RESTORED_DYNARE_FIELDS = ("support_level", "evidence_sources", "suggested_next_tools")
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def read_jsonl(path):
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
 def digest_bytes(value):
@@ -209,26 +203,17 @@ def normalized_row(row, task, source_rows):
 def build(source_work, output_path):
     source_work = require_under_runs(source_work, "--source-work")
     output_path = require_under_runs(output_path, "--output")
-    if output_path.exists():
+    manifest_path = output_path.with_suffix(output_path.suffix + ".manifest.json")
+    if output_path.exists() or manifest_path.exists():
         raise FileExistsError(f"Preserving existing output file: {output_path}")
-    inputs_path = source_work / "inputs.jsonl"
-    manifest_path = source_work / "manifest.json"
     tool_path = source_work / "tool-outputs.jsonl"
-    inputs_bytes = inputs_path.read_bytes()
-    bank_manifest = read_json(manifest_path)
-    if digest_bytes(inputs_bytes) != bank_manifest.get("inputs_sha256"):
-        raise ValueError("Bank input bytes differ from the source-pinned manifest")
-    inputs = read_jsonl(inputs_path)
+    bank_manifest, inputs = verified_parent(source_work)
     tool_rows = read_jsonl(tool_path)
-    task_by_id = {row["id"]: row for row in inputs}
     expected_ids = {row["id"] for row in inputs if row.get("tool") is not None}
     rows_by_id = {row["id"]: row for row in tool_rows}
-    if len(rows_by_id) != len(tool_rows) or set(rows_by_id) != expected_ids:
+    if len(tool_rows) != 14 or len(rows_by_id) != 14 or set(rows_by_id) != expected_ids:
         raise ValueError("Tool records must match all fourteen tool-assigned tasks")
     source_by_id = {row["id"]: row for row in bank_manifest["source_rows"]}
-    if len(source_by_id) != len(bank_manifest["source_rows"]):
-        raise ValueError("Duplicate source ID in the bank manifest")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     normalized_rows = []
     for task in inputs:
@@ -239,6 +224,7 @@ def build(source_work, output_path):
             raise ValueError(f"Tool route mismatch for {task['id']}")
         normalized_rows.append(normalized_row(row, task, source_by_id))
 
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("x", encoding="utf-8") as stream:
         for row in normalized_rows:
             stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
@@ -248,7 +234,7 @@ def build(source_work, output_path):
         "schema_version": "aipostdoc_structured_tool_outputs.v1",
         "status": "complete",
         "source_work": str(source_work),
-        "inputs_sha256": digest_bytes(inputs_bytes),
+        "inputs_sha256": bank_manifest["inputs_sha256"],
         "source_tool_outputs_sha256": digest_bytes(tool_path.read_bytes()),
         "normalized_tool_outputs": str(output_path),
         "normalized_tool_outputs_sha256": digest_bytes(normalized_bytes),
@@ -259,7 +245,6 @@ def build(source_work, output_path):
         "visible_development_bank": bank_manifest.get("visible_development_bank"),
         "answer_key_materialized_in_run": False,
     }
-    manifest_path = output_path.with_suffix(output_path.suffix + ".manifest.json")
     with manifest_path.open("x", encoding="utf-8") as stream:
         json.dump(manifest, stream, indent=2, ensure_ascii=False)
         stream.write("\n")
@@ -275,7 +260,7 @@ def main():
     args = parser.parse_args()
     try:
         build(args.source_work, args.output)
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
 
 
