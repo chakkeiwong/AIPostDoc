@@ -2,13 +2,47 @@
 import hashlib
 import io
 from pathlib import Path
+import sys
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
+import campaign
 import master
+
+
+class SourceUseTests(unittest.TestCase):
+    def test_offline_default_and_stage_dependencies(self):
+        work = master.ROOT / "runs/example"
+        inputs = work / "inputs-01"
+        folder = master.ROOT / "tests/project_benchmark"
+        script = folder / "ra_source_use.py"
+        deadline = "2026-12-17T07:16:00+08:00"
+        cases = [
+            ([], [folder / "review_source_use.py", inputs, work / "full-01"]),
+            (["--stage", "collect", "--until", deadline], [script, "collect", inputs, "--until", deadline]),
+            (["--stage", "preflight"], [script, "preflight", inputs, work / "preflight-01"]),
+            (["--stage", "pilot"], [script, "pilot", inputs, work / "pilot-01", "--previous", work / "preflight-01"]),
+            (["--stage", "full"], [script, "full", inputs, work / "full-01", "--previous", work / "pilot-01"]),
+        ]
+        for flags, expected in cases:
+            with self.subTest(flags=flags), patch.object(sys, "argv", ["campaign", "source-use", str(work), *flags]), \
+                    patch.object(campaign.subprocess, "call", return_value=1) as call:
+                self.assertEqual(campaign.main(), 1)
+                self.assertEqual(call.call_args.args[0], [sys.executable, *expected])
+                env = call.call_args.kwargs["env"]
+                self.assertEqual(env["CUDA_VISIBLE_DEVICES"], "-1")
+                self.assertEqual(env["OMP_NUM_THREADS"], "6")
+
+    def test_deadline_cannot_be_omitted_or_reset(self):
+        for flags in (["full", "work"], ["source-use", "work", "--stage", "collect"],
+                      ["source-use", "work", "--stage", "full", "--until", "later"]):
+            with self.subTest(flags=flags), patch.object(sys, "argv", ["campaign", *flags]), \
+                    patch.object(sys, "stderr", io.StringIO()), self.assertRaises(SystemExit) as error:
+                campaign.main()
+            self.assertEqual(error.exception.code, 2)
 
 
 class DownloadTests(unittest.TestCase):

@@ -11,13 +11,39 @@ defines the question, tool conditions, evidence contract, compute limits, and
 non-claims. No result from this bank estimates held-out performance or overall
 AI Junior PI capability.
 
+## Separate finding evidence from using it
+
+The [four-claim bank](banks/ra_source_use_2026-12-16/) asks whether a paper
+contradicts a claim or supports it under a specific condition. For example,
+does the state-space forecaster have to impute a missing observation?
+Read [the claims](banks/ra_source_use_2026-12-16/tasks.jsonl) before
+[the key](banks/ra_source_use_2026-12-16/answer_key.jsonl).
+The [review](../../docs/AIpostdoc/results/aipostdoc_source_use_2026-12-17_result.md)
+compares the same question after search, after two more ResearchAssistant
+calls, and with the relevant PDF passages supplied directly.
+
+The first command exercises offline controls on a fresh checkout with
+pytest. The second checks a **local saved run** with Poppler. The PDFs,
+index, raw prompts and model replies stay under ignored `runs/`.
+
+```bash
+CUDA_VISIBLE_DEVICES=-1 python3 -B -m pytest -q tests/project_benchmark/test_ra_source_use.py
+python3 -B tests/reuse/program/campaign.py source-use runs/aipostdoc_source_use_2026-12-17
+```
+
+See the [campaign instructions](../reuse/program/README.md#check-whether-the-answer-uses-a-paper)
+for a fresh repeat and the [experiment plan](../../docs/plans/aipostdoc_source_use_2026-12-16.md)
+for the source review and scoring rules. The original runner's `verify`
+command can also inspect a saved pilot or a partial final stage. Only the
+full run enters the comparison.
+
 ## Review a claim against a paper
 
 The [second bank](banks/ra_sequential_2026-12-16/) has 15 visible questions
 on five PDFs. It compares the first ResearchAssistant search result with
 that same result plus a passage lookup and claim check on the returned
 paper ID. The researcher supplied each query. The [master program](../../docs/plans/aipostdoc_reuse_master_2026-12-15.md)
-links both studies. See the [source review and commands](../../docs/plans/aipostdoc_sequential_researchassistant_chain_2026-12-16.md)
+links the studies. See the [source review and commands](../../docs/plans/aipostdoc_sequential_researchassistant_chain_2026-12-16.md)
 and [paired results](../../docs/AIpostdoc/results/aipostdoc_sequential_ra_chain_2026-12-16_result.md).
 
 To check the saved comparison locally, use the following commands from the

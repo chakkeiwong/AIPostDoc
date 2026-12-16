@@ -17,6 +17,11 @@ With dependencies already available, use `PYTHONPATH=src python3 -m aipostdoc.cl
 
 ## Try a small research task
 
+The [reuse program](docs/plans/aipostdoc_reuse_master_2026-12-15.md) brings
+together the survey and small tests. Start with [four paper claims](tests/project_benchmark/README.md#separate-finding-evidence-from-using-it)
+to see what happens when an answer has only a search result, the output of
+three research tools, or the relevant passage from the paper.
+
 The [seven-pair test bank](tests/reuse/README.md) compares existing retrieval and scoring tools on the same questions. The [extended survey](docs/AIpostdoc/literature/ai_research_evaluation_2026_12_14/extension/README.md) explains which other tools to try when a comparison fails and which papers remain unread.
 
 The [real-project benchmark program](docs/plans/aipostdoc_real_project_benchmark_2026-12-16.md) starts a source-pinned development bank across AIPostDoc, BayesFilter, DynareMCP, and ResearchAssistant. Its tasks are not held out and do not measure overall product readiness.

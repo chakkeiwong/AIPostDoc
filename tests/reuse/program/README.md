@@ -28,6 +28,63 @@ To verify the archived outcome without reinstalling tools or rerunning model inf
 
 This verifies registry and license digests, 17 package locks, frozen model prompts, source fixtures, answer scores, route selections, review worksheets and restart observations. Its labels are part of the public development bank. They are not independent evaluation data.
 
+## Check whether the answer uses a paper
+
+The [four-claim comparison](../../../docs/plans/aipostdoc_source_use_2026-12-16.md)
+holds the model and answer instruction fixed across search, the same search
+plus a passage lookup and claim check, and short passages selected from each
+PDF. Start with the [bank and offline tests](../../project_benchmark/README.md)
+on a new checkout. If the saved run is available, verify all four triples
+with Python 3.11 or later and Poppler's `pdftotext`.
+
+```bash
+campaign=tests/reuse/program/campaign.py
+python3 -B "$campaign" source-use runs/aipostdoc_source_use_2026-12-17
+```
+
+This command reads the local archive without installing packages or loading
+a model. It checks the PDFs, calls, prompts, completed stages and answers,
+then reports reference matches in source text, page numbers and phrases
+in the answer citations, token counts and timings.
+Read the [case review](../../../docs/AIpostdoc/results/aipostdoc_source_use_2026-12-17_result.md)
+for the judgments. The verifier rejects a pilot or unfinished run as a
+substitute for the full comparison.
+
+### Repeat the comparison with cached dependencies
+
+Use a fresh directory under `runs/`. Collection needs the sibling
+ResearchAssistant Git snapshot above and its MCP environment. Preflight
+and inference need the local llama-cpp-python 0.3.16 interpreter, both
+verified Qwen2.5-7B-Instruct Q4_K_M shards and the merged model in
+`runs/aipostdoc_real_project_benchmark_2026-12-16/7b-prep-01/model/`.
+The original survey setup stages a smaller model. See the
+[7B preparation record](../../../docs/AIpostdoc/results/aipostdoc_real_project_benchmark_2026-12-16_result.md)
+for the separate comparison. No source-use stage downloads weights.
+
+Run only the stages needed for an authorized repeat. Set `deadline` to
+the agreed absolute ISO time with timezone, at most two hours ahead.
+Collection records it once. The remaining stages inherit it.
+
+```bash
+campaign=tests/reuse/program/campaign.py
+work=runs/source-use-replay-01
+ra="$HOME/.venvs/research-assistant-mcp/bin/python"
+model=runs/reuse_2026_12_15/replay-clean-02/envs/local/bin/python
+"$ra" "$campaign" source-use "$work" --stage collect --until "${deadline:?Set the agreed deadline}"
+"$model" "$campaign" source-use "$work" --stage preflight
+# Inspect inputs-01/prompts.json against the PDFs before generating answers.
+"$model" "$campaign" source-use "$work" --stage pilot
+"$model" "$campaign" source-use "$work" --stage full
+python3 -B "$campaign" source-use "$work"
+```
+
+Each command starts one stage. The pilot checks feasibility only. The full
+run checks its projection against the remaining time before inference.
+The campaign uses the original `-01` layout and refuses to overwrite it.
+For a repair in a separately numbered directory, use
+[`ra_source_use.py`](../../project_benchmark/ra_source_use.py) with explicit
+paths and preserve the original budget.
+
 ## Evidence boundaries
 
 The local Qwen model and its quantization are convenience baselines. Query text and prompt selection were viewed during development. The seven public case families support finding concrete failures, not estimating a ranking, new-project success or human-supervision reduction. ASReview reproduces agreement with previous title triage. Five seeds are descriptive. The DeepScientist compaction input tests two fields, not an agent's complete research session. The Open Deep Research probe checks a message helper, not its full writing workflow. GROBID resolves a local path without running a server. The Ragas check aggregates supplied labels, and the Inspect AI probe aggregates known scores. Neither validates an LLM judge.

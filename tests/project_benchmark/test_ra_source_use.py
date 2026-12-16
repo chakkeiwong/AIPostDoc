@@ -5,6 +5,7 @@ import json
 
 import pytest
 
+import review_source_use
 from ra_source_use import (ARMS, KEYS, bank, check_sizes, excerpt, make_prompts,
                            order, text_hash, valid_rows)
 from ra_sources import CLAIM, checked_calls, request, validate_result
@@ -126,3 +127,20 @@ def test_pilot_uses_longest_chain_and_verifier_excludes_incomplete_triples():
     for short in (rows[:-1], list(reversed(rows)), rows + rows):
         with pytest.raises(ValueError):
             valid_rows(short, sizes, info)
+
+
+@pytest.mark.parametrize(("phase", "status"), [
+    ("pilot", "complete"), ("full", "partial"), ("full", "running")])
+def test_master_review_requires_a_complete_full_run(tmp_path, monkeypatch, phase, status):
+    monkeypatch.setattr(review_source_use, "build_inputs", lambda *args, **kwargs: {})
+    (tmp_path / "manifest.json").write_text(json.dumps(dict(phase=phase, status=status)))
+    with pytest.raises(ValueError, match="Missing completed prerequisite"):
+        review_source_use.review(tmp_path, tmp_path)
+
+
+def test_reference_diagnostic_uses_only_citations_and_does_not_join_fragments():
+    key = dict(key_quotes=["missing targets", "drop the term"])
+    answer = dict(decision="missing targets, page 8", evidence_refs=["Page 11", "drop", "the term"])
+    assert review_source_use.reference_details(answer, key) == (["11"], 0)
+    answer["evidence_refs"] = ["missing targets, page 6", "missing targets", "drop\nthe term"]
+    assert review_source_use.reference_details(answer, key) == (["6"], 2)

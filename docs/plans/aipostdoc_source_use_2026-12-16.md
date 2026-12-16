@@ -130,3 +130,25 @@ python3 "$run" verify "$work/inputs-01" "$work/full-01"
 Save exact calls, source controls, prompts, manifests, timings and answers
 locally. Record the source review, outcome for each cell, limits and next
 action in [the result](../AIpostdoc/results/aipostdoc_source_use_2026-12-17_result.md).
+
+## Input review before any generation, 05:27 Shanghai
+
+All 12 local calls and nine key phrases reopened. Review of the saved
+prompts fixes the following evidence judgments before the pilot. The first
+number in each token triple is search, then chain, then supplied passages.
+All are below 3,456. The installed grammar puts evidence_refs first.
+
+| Claim | Search | Additional evidence in chain | Supplied PDF text | Tokens |
+| --- | --- | --- | --- | --- |
+| RANG01 | Metadata only | Decisive for joint Φ, p. 3, and the mapping, p. 4. The explicit contrast to separate classical fitting is missing. | Both procedures and Eq. (5), pp. 3–4 | 567 / 2565 / 685 |
+| RANG02 | Metadata only | Decisive. Reader p. 6 gives likelihood-only use and dropping terms. Checker p. 2 discusses other models. | Full relevant remarks on p. 6 | 571 / 2119 / 375 |
+| PEARL01 | Abstract on p. 1 | Decisive. Both clauses of Definition 3 on p. 19 are repeated. | Complete criterion on p. 19 | 823 / 2404 / 356 |
+| PEARL02 | Abstract on p. 1 | Insufficient. Page 20 mentions Eq. (25) and a sufficient set, but omits the expression. The claim echo is ineligible. | Condition and equation including the checked sum on p. 20 | 844 / 2391 / 385 |
+
+The distinction between a decisive direction and a complete explanation
+matters on RANG01. The required classical contrast remains part of the
+complete-answer criterion. Missing that contrast can limit credit even
+with a justified rejection. The 12 prompts contain no task labels or key
+fields. The supplied controls include all nine anchors. The 23 focused
+tests passed and the earlier source-chain verifier reproduced 15 pairs.
+The pilot uses RANG01, the longest chain. Its answers will not be scored.

@@ -1,75 +1,87 @@
 # Reuse before development · master program
 
-**17 December 2026, Shanghai.** The [four-claim follow-up](aipostdoc_source_use_2026-12-16.md)
-is the current test. It compares the existing search and three-call inputs
-with short passages taken directly from two other papers. The user resumed
-after the 04:46 window expired. No new inference had started. Use the
-remaining comparison budget only, ending by 07:16 local time.
+**17 December 2026, Shanghai. The four-claim study is complete.** Keep
+ResearchAssistant for researcher-directed lookup. The local model still
+needs a source check before its conclusions can be used in a report.
+The [plan](aipostdoc_source_use_2026-12-16.md) and [review of all twelve answers](../AIpostdoc/results/aipostdoc_source_use_2026-12-17_result.md)
+separate two problems.
 
-**Earlier campaigns.** The first survey window ran from 05:24:36 on 15 December through its 22-hour cutoff at 03:24:36 on 16 December. Its results remain in [`reuse_2026_12_15`](../AIpostdoc/results/reuse_2026_12_15/), with the executable program in [`tests/reuse/program`](../../tests/reuse/program/).
+* **Retrieval.** Search alone settled none of the four claims. Adding
+  passage reading and claim checking settled the direction in three.
+  For the fourth, the tools found a reference to Pearl's Eq. (25) but
+  omitted the formula itself.
+* **Use of evidence.** No answer met the full criterion, even with short
+  passages selected directly from the PDFs. Given a passage saying that
+  missing likelihood terms can be dropped, the model endorsed mandatory
+  imputation. It reproduced Pearl's formula when supplied but omitted its
+  page and the check on the adjustment set.
 
-The user agreed to continue with a source-pinned real-project comparison. That comparison, its label-sanitized follow-up, and the three-step ResearchAssistant source-chain test are complete with limits. The campaign cutoff was set to 01:20 on 17 December in Asia/Shanghai. The earlier tool survey remains a completed phase. This master file records the current evidence and the next justified test.
+This is a diagnostic on four visible claims, two papers, one model and
+one unblinded reviewer. It supports no method ranking or default change.
+The separate [R1 literature survey](../AIpostdoc/mission_control.md)
+still needs whole-report human review. The no-build boundary remains.
 
-## Real-project continuation results, 16 December
+## Handoff for the next small test
 
-**Status**. The scheduled development comparison and source review are
-complete. See the [consolidated result](../AIpostdoc/results/aipostdoc_sequential_ra_chain_2026-12-16_result.md)
-and [execution plan](aipostdoc_sequential_researchassistant_chain_2026-12-16.md).
-The model-facing chain did not produce a complete answer on this bank. Keep
-the existing ResearchAssistant retrieval tools for directed source review.
-No custom integration or default change is warranted. The four-claim follow-up uses new visible questions and a source-citation score.
+Use the [RANG02 case](../../tests/project_benchmark/banks/ra_source_use_2026-12-16/tasks.jsonl)
+as a regression test. Keep the same local model and reuse the saved p. 6
+reader passage. Ask separately whether imputation is required and whether
+missing likelihood terms can be omitted. Repeat with metadata alone.
+Compare the current response format with explicit page, quotation and
+explanation fields using existing llama.cpp support. Allow absent evidence.
+Look for two opposite, supported answers with the passage and two justified
+abstentions without it. A correct quotation paired with the wrong conclusion
+would direct work toward interpretation. A wrong quotation would direct it
+toward extraction. This proposed test is outside the completed run.
 
-The continuation tested whether surveyed local tools help with source interpretation, arithmetic, code diagnostics, edition identity, revision freshness, and passage routing in repository snapshots. The sixteen-case bank covered four projects. Pinned tool collection completed. The Qwen2.5 1.5B baseline produced 16 model-only and 14 tool-assisted answers. One source reviewer found eight model-only failures and six tool-assisted failures, with no complete tool-assisted answer on this bank. A few tool outputs supplied missing facts, while other answers remained unsupported or contradicted their evidence. These observations motivate a claim-linked tool design question. They do not establish a general ranking or product capability.
+## Reproduce the checks
 
-The pinned `llama-gguf-split` utility was built in an ignored run directory at the llama.cpp revision recorded by `llama-cpp-python` 0.3.16. Both downloaded Qwen2.5-7B shards passed size and digest checks. The merged model passed the compatibility probe and completed all 30 matched CPU answers. The 3B single-file candidate remains unselected.
+Run from the AIPostDoc root. The first two commands use the tracked test
+bank and survey archive. The last needs the original ignored run directory
+and Poppler. All three work offline without inference.
 
-The completed study used the same bank-05 prompts and tool outputs as the 1.5B baseline. Source-supported decision correctness was the primary criterion. Runtime, output validity, and completion time were explanatory. The visible key, one answer per task, and one reviewer limit interpretation to these cases. The result and task-level review are in [`aipostdoc_real_project_benchmark_2026-12-16_result.md`](../AIpostdoc/results/aipostdoc_real_project_benchmark_2026-12-16_result.md). The study cannot establish a general model ranking, state-of-the-art coverage, held-out performance, AI-PostDoc capability, or product readiness.
+```bash
+export CUDA_VISIBLE_DEVICES=-1
+python3 -B -m pytest -q tests/project_benchmark tests/reuse/program/test_master.py
+python3 -B tests/reuse/program/verify_results.py
+python3 -B tests/reuse/program/campaign.py source-use runs/aipostdoc_source_use_2026-12-17
+```
 
-The model-size comparison and task-key review are recorded with limits. The
-7B conditions showed more full task-key passes than the 1.5B conditions in this
-one visible bank, but many answers remained partial and raw tool text still
-failed to ensure correct source-bound decisions. Those are descriptive case
-results. A follow-up compared raw JSON with the existing claim-linked envelope
-after repairing case-label exposure. The envelope corrected one task's next
-operation, with eleven intact pairs scored and three envelope answers missing
-at the declared deadline. The task-level review is in
-[`aipostdoc_tool_evidence_2026-12-16_result.md`](../AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md).
+The [campaign guide](../../tests/reuse/program/README.md) distinguishes
+the original setup, smoke, full and scoring commands from the short
+source-use test. The latter can reuse the cached ResearchAssistant and
+llama.cpp environments. Its default command checks the saved run.
+It never starts generation unless a generation stage is requested.
 
-The test leaves the envelope as a candidate for further development. It does
-not support a general method ranking or custom integration. The next
-discriminating test needs an independently authored development bank and tasks
-that require sequential use of complementary tools. The current bank has been
-used for design and scoring and must not be reused for a confirmatory claim.
+## What the earlier tests established
 
-## Sequential ResearchAssistant source chain, 16 December
+| Test | Result | Implication for reuse |
+| --- | --- | --- |
+| [Survey and seven pairs](../AIpostdoc/results/reuse_2026_12_15/README.md), 15 December | 49 recorded dispositions, 48 source records checked and 17 isolated package environments rebuilt. FrontierEcon remained access-limited. The individual and crossed ResearchAssistant and Citation Guard routes recovered both facts in the same three of seven pairs. | Keep the tools as separate comparators. Even with the two passages, eight interval answers reversed the rule. Use the checked calculation when the operands are known. |
+| [Four research repositories](../AIpostdoc/results/aipostdoc_real_project_benchmark_2026-12-16_result.md), 16 December | On the same 16 questions, Qwen2.5 1.5B and 7B produced one and six complete answers respectively without tools. Across 14 assigned tool tasks, the counts were zero and three. Both 7B shards were verified and merged locally. | Keep 7B as a local comparison model. The task mix differs between the 16 and 14, and one visible run cannot rank models. |
+| [Raw JSON and structured evidence](../AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md), 16 December | **Incomplete.** Eleven intact pairs after label removal. Structured evidence corrected the next operation on DM02-B. AP01-B, AP02-A and AP02-B lacked structured answers at the cutoff. Both versions missed the stale validation on AP01-A. | Keep all three omissions explicit. Never infer a paired result from a raw-only answer. |
+| [Search, passage reading and claim checking](../AIpostdoc/results/aipostdoc_sequential_ra_chain_2026-12-16_result.md), 16 December | All 15 pairs on five pinned papers verified. Search exposed 9 of 30 reference quotes. The later calls added 11. Neither condition produced a complete answer. | The wording label was undetermined on all 15 claims. The four-claim study above added a direct passage control to distinguish missing evidence from failure to use it. |
 
-The next test uses fresh, visible development questions on five pinned papers.
-For each question, ResearchAssistant will search its local paper library, read
-the returned paper's passages, then check a stated claim against that same
-paper. The comparison holds Qwen2.5-7B-Instruct fixed and gives it either the
-initial search result or the complete three-step result. The chain is
-predeclared by the researcher, so this tests sequential evidence use and the
-contribution of the existing reader and claim checker. It does not test model
-selection of tools or autonomous search-query formulation.
+The [tool-by-tool decisions](../AIpostdoc/results/reuse_2026_12_15/tool_decisions.md)
+describe which functions actually ran. The [critical review](../AIpostdoc/results/reuse_2026_12_15/critical_review.md)
+explains why citation presence, a recovered checkpoint or a successful edit
+cannot settle whether the research conclusion is correct. The inventory
+covers the dated survey. Some entries were tested only as components and
+some papers still need technical reading. No exhaustive coverage claim follows.
 
-The initial task bank has fifteen questions across positive, conditional,
-ambiguous, and scope-sensitive source claims. It is visible development
-material. The source files and ResearchAssistant code are pinned to commit
-`d9f53a12ee4394b629f64d9886789d97742cbb49`; the sibling checkout is dirty, so
-the run must execute the pinned Git snapshot and keep its library cache in a
-new ignored AIPostDoc run directory. The two-task, four-answer CPU probe comes
-first. The 30-answer comparison proceeds only if the source calls, model input
-rendering, context size, and time projection pass. Its absolute cap is two
-hours, before the campaign cutoff.
+The first 22-hour window began at 05:24:36 on 15 December and ended at
+03:24:36 on 16 December. The real-project work had a 01:20 cutoff on
+17 December. The 04:46 follow-up window expired before collection. After
+the user resumed at 05:16, the outstanding four-claim study used the
+remaining comparison allowance with a 07:16 cutoff. All times are Shanghai
+local time. The full comparison finished at 05:47.
 
-The question is whether the later tools supply decision-relevant passages or
-qualifications that improve source-supported answers on these cases. Exact
-paper identity, source quotation, claim scope, uncertainty, and next check are
-reviewed separately. A valid JSON response, an extra citation field, or a
-successful tool call is not a quality gain. Runtime and token counts remain
-descriptive. The result cannot establish a general tool ranking, autonomous
-orchestration, held-out performance, R1 survey acceptance, or product
-readiness.
+## Original survey protocol and amendments, 15 December
+
+The remaining sections preserve the original assumptions, tests and
+repairs. Their budgets, numerical settings and commands applied to that
+survey. Use the dated plan and the campaign guide above for the four-claim
+comparison.
 
 ## Research question and evidence
 
@@ -93,7 +105,7 @@ The local decision kernel accepted the comparison over a catalogue-only update a
 
 ## Frozen local comparisons
 
-The choices in this section describe the first, 15 December survey phase. The active 16 December plan separately tests one larger model under matched real-project inputs.
+The choices in this section describe the first, 15 December survey phase. The 16 December comparison tested one larger model under matched real-project inputs.
 
 Use Qwen2.5 1.5B Instruct Q4_K_M under llama.cpp as a small publicly downloadable CPU baseline, with the publisher's file digest checked. No claim about larger models. Use greedy decoding, fixed seed 0 for repeatability, a 2048-token context and up to 160 generated tokens per call, convenience limits for a short response. Reject truncations as incomplete. Use the same JSON grammar and independent chats in both arms. Read any model answer as an untrusted prediction. Two searches per family and two slots are fixed before inference. No retry of a bad answer. Measure the resulting support with the original readers, separately score both orders on the supplied records, and audit open advice given the two required passages, original combined selections, and a missing fact. The additional transfer example derives from ResearchAssistant v0.1. With Python 3.11 the interpreter meets the declared range, with 3.12 it does not, and with an unknown runtime the correct response requests the interpreter version. This says nothing about whether an installation will succeed.
 
@@ -125,7 +137,7 @@ Before the rerun, the skeptical audit checked the retrieval budget, the query-to
 
 The model, quantization, greedy decoding, 320-token cap, seed, context size, six CPU threads, retriever versions, and routing rule are inherited or convenience choices. The model and quantization are a small local baseline, not a reviewed capability default. The early diagnostic is whether every output finishes and whether each answer cites the selected evidence. A mismatch is recorded as a candidate failure. It does not establish that a larger model or another retriever would fail.
 
-The executable review also found that the package/source command did not include the pinned local-model assets, and the first evaluator accepted only one open-advice condition. The master CLI will gain digest-checked downloads for the exact GGUF and MiniLM ONNX/tokenizer files used by the run. The evaluator will preserve the new route and prompt dimensions. The download step will refuse to overwrite a present file with a different digest. The short regression suite will cover the two-query selection rule, the two-slot ceiling, and duplicate-hit handling.
+The executable review also found that the package/source command did not include the pinned local-model assets, and the first evaluator accepted only one open-advice condition. The master CLI now checks download digests for the exact GGUF and MiniLM ONNX/tokenizer files used by the run. The evaluator preserves the new route and prompt dimensions. The download step refuses to overwrite a present file with a different digest. The short regression suite covers the two-query selection rule, the two-slot ceiling, and duplicate-hit handling.
 
 Run from the root with CUDA_VISIBLE_DEVICES=-1 and the local interpreter in runs/reuse_2026_12_15/envs/local/bin/python. Invoke tests/reuse/program/model.py WORK OUTPUT --until 2026-12-15T19:24:36+00:00 --tokens LIMIT. Save fresh files in WORK/matched-01. Restore the same objection and delivered version in each storage test. Check that a changed version fails the match even if its words look right. Preserve raw data and a portable summary with scripts and environment locks. No paid, hosted or unblinded runs.
 
@@ -137,11 +149,11 @@ The primary criterion remains complete evidence across both versions. Record cit
 
 ## Open-answer scoring clarification
 
-Review of the first matched output found that the model sometimes used the binary `answerable` field to report the answer to the research question. Its frozen instruction did not state that this field described evidence sufficiency independently of the conclusion. Preserve those calls as a prompt-design failure. Rerun only the 38 open-advice records in both prompt styles at the already-used 320-token limit. The repaired instruction defines `answerable=yes` as enough evidence to decide either a positive or negative answer, and `no` as a missing decisive fact. The evaluator will grade this field against the displayed passages and inspect conclusion, support, uncertainty, and next action separately. For the transfer control, both a known in-range and a known out-of-range version are answerable, while a version given only as a path is not. This clarifies a measurement label. It does not repair factual errors or turn these development cases into held-out evidence.
+Review of the first matched output found that the model sometimes used the binary `answerable` field to report the answer to the research question. Its frozen instruction did not state that this field described evidence sufficiency independently of the conclusion. Preserve those calls as a prompt-design failure. Rerun only the 38 open-advice records in both prompt styles at the already-used 320-token limit. The repaired instruction defines `answerable=yes` as enough evidence to decide either a positive or negative answer, and `no` as a missing decisive fact. The evaluator graded this field against the displayed passages. The review checked the conclusion, support, uncertainty and next action separately. For the transfer control, both a known in-range and a known out-of-range version are answerable, while a version given only as a path is not. This clarifies a measurement label. It does not repair factual errors or turn these development cases into held-out evidence.
 
 ## Replay and targeted checks after reading the responses
 
-The time limit remains unchanged. A replay will rebuild the 17 locks under a fresh working directory using Python 3.13 for the bank and Python 3.11 for the other environments, compare each freeze, validate the six inputs against the earlier run, and repeat the small deterministic tests. Use the same raw predictions for scoring. A fresh GPU or hosted comparison is outside scope. Save the manifest and component outputs under a dated launch inside the replay directory. Stop the affected check on a different input, dependency, source digest, leaked answer, or deadline. The replay is a check of engineering reproducibility. It supplies no independent model trials.
+The [replay](../AIpostdoc/results/reuse_2026_12_15/README.md#reproducibility-review) rebuilt all 17 environments under new paths using Python 3.13 for the bank and Python 3.11 for the other environments. It checked the package locks and all six inputs, repeated the small deterministic tests and rescored the same saved predictions. It also reproduced 14 query formulations. This verified engineering reproducibility. It supplied no independent answer trials.
 
 The routed failures motivate a small additional diagnostic using existing functions. Can a reader settle the two interval decisions with pandas and the three version decisions with packaging when given the exact operands? These are hand-identified values from the displayed passages, so success can support using explicit checks for these operations only. Wrong bounds, producing a version decision from a path, or a disagreement with the fixture invalidates the diagnostic. Also run the PhysClosureBench input audit on the public question export and a deliberately marked control, and run AmbiFC on constructed three-label votes. Check that swapped labels with equal certainty have equal entropy but different distributions. Neither is a human evaluation. The purpose of these checks is to detect failure modes of a scalar score.
 

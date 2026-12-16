@@ -14,14 +14,44 @@ import time
 import master
 
 
+def source_use(work, stage, until):
+    """Run one local stage with the caller's interpreter and the original deadline."""
+    folder = master.ROOT / "tests/project_benchmark"
+    inputs = work / "inputs-01"
+    if stage == "verify":
+        command = [folder / "review_source_use.py", inputs, work / "full-01"]
+    else:
+        command = [folder / "ra_source_use.py", stage, inputs]
+        if stage == "collect":
+            command.extend(["--until", until])
+        else:
+            command.append(work / f"{stage}-01")
+            if stage in ("pilot", "full"):
+                previous = "preflight" if stage == "pilot" else "pilot"
+                command.extend(["--previous", work / f"{previous}-01"])
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES="-1", PYTHONDONTWRITEBYTECODE="1",
+               OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="6")
+    return subprocess.call([sys.executable, *command], cwd=master.ROOT, env=env)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("setup", "smoke", "full", "score"))
+    parser.add_argument("phase", choices=("setup", "smoke", "full", "score", "source-use"))
     parser.add_argument("work", type=Path)
-    parser.add_argument("--until", required=True, help="Timezone-aware absolute deadline")
+    parser.add_argument("--stage", choices=("collect", "preflight", "pilot", "full", "verify"),
+                        help="Source-use only. Defaults to offline verification of a full run.")
+    parser.add_argument("--until", help="Absolute deadline with timezone. For source-use, set only at collection.")
     parser.add_argument("--python311", type=Path, help="CPython 3.11 for setup")
     parser.add_argument("--python313", type=Path, help="CPython 3.13 for setup")
     args = parser.parse_args()
+    if args.phase == "source-use":
+        if (args.stage == "collect") != (args.until is not None):
+            parser.error("Source-use requires --until at collection only")
+        if args.python311 or args.python313:
+            parser.error("Run source-use with the interpreter for the selected stage")
+        return source_use(args.work.resolve(), args.stage or "verify", args.until)
+    if args.stage or args.until is None:
+        parser.error("The survey phases require --until and do not accept --stage")
     until = datetime.fromisoformat(args.until.replace("Z", "+00:00"))
     if until.tzinfo is None or not 1 < until.timestamp() - time.time() <= 22 * 3600:
         parser.error("Set a timezone-aware deadline no more than 22 hours away")
