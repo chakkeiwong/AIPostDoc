@@ -1,7 +1,9 @@
 # AIPostDoc real-project reuse program
 
-**Status**: active development study. This program continues the 15 December
-tool survey and comparison. It does not change the active R1 literature-survey
+**Status**: comparison complete with limits. The 1.5B baseline, pinned 7B
+comparison, tool-output repair, and same-key task review are recorded in the
+[result](../AIpostdoc/results/aipostdoc_real_project_benchmark_2026-12-16_result.md).
+This development study does not change the active R1 literature-survey
 milestone, reopen model construction, or certify general AI-PostDoc capability.
 
 **Resumption window**: 2026-12-16 03:24 through 2026-12-17 01:20 Asia/Shanghai
@@ -18,9 +20,9 @@ llama.cpp commit `4227c9be4268ac844921b90f31595f81236bd317` is the submodule
 revision in `llama-cpp-python` v0.3.16. The upstream CMake files at that
 revision define `llama-gguf-split` and its merge operation. Build it only
 inside a new ignored `runs/` directory. This authorization does not extend to
-system or Python package changes. If the selected 7B path fails technically,
-preserve the attempt and stop that branch. The documented 3B single-file model
-remains an unselected alternative, not an automatic fallback.
+system or Python package changes. The build, shard digest checks, merge, and
+matched model comparison completed. The documented 3B single-file model
+remains unselected.
 
 **Objective**: determine which existing retrieval, reasoning, checking,
 editing, and state tools help with actual tasks from the local research
@@ -73,6 +75,32 @@ Adding tool output corrected a few answers, but failed to prevent several
 unsupported claims and produced no complete solution across the critical
 tool-assisted cases. Do not promote raw tool inclusion to an effective
 combination method based on this screen.
+
+## Larger-model execution and result
+
+The approved `llama-gguf-split` target was built in an ignored run directory
+from the exact llama.cpp submodule commit recorded by `llama-cpp-python`
+v0.3.16. Both 7B shards matched their expected sizes and SHA-256 values. The
+merged model loaded in both conditions, and the `RA01-B` probe finished
+normally in 85.203 seconds model-only and 130.751 seconds with tool output.
+The slower observed completion time projected to 65.4 minutes for 30 answers,
+inside the two-hour cap.
+
+The full 7B pass completed all 16 model-only and 14 model-plus-tool tasks. Every
+answer ended with `stop` and parsed against the output schema. Prompt and tool
+hashes match the 1.5B baseline. Its model-only pass took 766.738 seconds. Its
+tool-assisted pass took 1007.431 seconds. The score table, task-by-task
+outcomes, manifests, and result boundaries are in the linked result record.
+The same-key review gives 7B 6 pass, 6 partial, and 4 fail answers model-only,
+and 3 pass, 10 partial, and 1 fail with tool output. These are descriptive
+case counts. They do not establish a general ranking.
+
+Both model sizes still fail or give only partial answers on several important
+tasks. Raw tool output remains an incomplete integration method. The next
+candidate is a small test of claim-linked, structured evidence that preserves
+source, scope, uncertainty, and the required next check. Check whether the
+surveyed tools already provide the needed structures before authoring any new
+component.
 
 The optional Dynare JSON failure was a fixture-name defect. The collector
 passed `DM01-B.mod` to Dynare, which rejected the hyphen as an invalid MATLAB
@@ -255,11 +283,11 @@ SHA-256 values are recorded in
 The two files total 4,683,073,632 bytes (4.361 GiB). Their expected SHA-256
 values are `dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db`
 and `539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a`.
-The user approved this public download and bounded CPU probe on 2026-12-16 by
-agreeing to continue with the recommendation. The model card requires merging
-the two source shards with `llama-gguf-split` before model loading. No merge
-utility is installed. The user previously authorized tool downloads and
-installations for this 22-hour program. Build only `llama-gguf-split` in an
+The user approved the public download and bounded CPU comparison on
+2026-12-16. The model card requires merging the two source shards with
+`llama-gguf-split` before model loading. At preflight, no merge utility was
+installed. The user previously authorized tool downloads and installations
+for this 22-hour program. Build only the `llama-gguf-split` target in an
 ignored run-directory checkout, without installing it system-wide or changing
 the Python environment. Pin it to llama.cpp commit
 `4227c9be4268ac844921b90f31595f81236bd317`, the submodule revision recorded by
@@ -318,7 +346,7 @@ comparison.
 | One generation per task and condition | Bounded deterministic screen | Keeps the first comparison small | No estimate of run-to-run variability | Treat differences as descriptive | Convenience choice |
 | Six CPU threads | Existing local machine configuration | Matches the available runner and avoids GPU | Contention changes runtime | Record CPU model, allocated threads, and elapsed time | Convenience setting |
 | One source reviewer initially | Available authoring arrangement | Supports focused construction and repair | Reviewer may share a source interpretation error | Preserve exact source anchors; no generalized claim without independent reader | Development-only |
-| Qwen2.5-7B Q4_K_M as a larger candidate | Official Qwen GGUF repository pinned at the recorded revision | Keeps baseline model family, instruction tuning, quantization, and ChatML format while increasing model size | A matching merge utility needs a local CMake build; runtime, memory, or model behavior may invalidate comparison or exceed the CPU window | Build the pinned utility in ignored runs, verify both shards, merge, then time one task in each condition | Download and isolated utility build authorized; compatibility probe pending |
+| Qwen2.5-7B Q4_K_M as a larger candidate | Official Qwen GGUF repository pinned at the recorded revision | Keeps baseline model family, instruction tuning, quantization, and ChatML format while increasing model size | A matching merge utility needs a local CMake build; runtime, memory, or model behavior may invalidate comparison or exceed the CPU window | Build the pinned utility in ignored runs, verify both shards, merge, then time one task in each condition | Utility built, model verified and merged, compatibility probe and matched comparison completed |
 | Qwen2.5-3B Q4_K_M as a single-file alternative | Official repository metadata and captured Qwen Research License Agreement at the pinned revision | Keeps the baseline family, quantization, and ChatML format without a merge step | Smaller size change provides a narrower capacity contrast; license limits use to non-commercial research and evaluation | Requires a separate model choice if the selected 7B route is blocked | Documented, unselected alternative |
 
 ## Skeptical preflight
@@ -377,8 +405,14 @@ bank, one generation per task, and one reviewer permit case-level observations
 only. The main execution risk is that the merged model may not load or may run
 too slowly. The two-answer probe checks both before the full comparison. The
 utility commit and CMake target have been checked against the v0.3.16 submodule
-pointer. These checks support execution of the bounded probe and do not
-support a model ranking.
+pointer. On 2026-12-16, the probe finished normally on `RA01-B` in 85.203
+seconds model-only and 130.751 seconds with the tool output. A deliberately
+conservative projection applying the slower completion time to all 30 answers
+is 65.4 minutes, within the two-hour cap. This projection is a runtime
+feasibility check, not a prediction guarantee. The full run keeps one shared
+two-hour deadline and records incomplete outputs if it expires. These checks
+support execution of the bounded comparison and do not support a model
+ranking.
 
 The execution preflight found that DynareMCP and ResearchAssistant have local
 changes in the package code, so their current imports would not represent the
@@ -439,16 +473,16 @@ probe and must fit its two-hour cap. The user-authorized window ends at
 
 ## Result requirements and next decision
 
-The result record will include a task-level decision table with primary
-criterion, veto status, uncertainty, next justified action, and what is not
-being concluded. A stochastic ranking is not planned. If completions are
-deterministic and there is only one task sample per family, model outcomes are
-descriptive examples only. Do not call a larger model better from aggregate
-counts alone.
+The result record includes a task-level decision table with primary criterion,
+veto status, uncertainty, next justified action, and what is not being
+concluded. A stochastic ranking was not planned. Each task received one
+completion and was reviewed once, so model outcomes remain descriptive. Do not
+call a larger model better from aggregate counts alone.
 
-The next scientific decision is whether the project-grounded tasks expose a
-failure the existing retrieval, math checks, provenance checks, and state
-stores can repair, and whether a larger local model changes the failure in
-those same cases. A successful small screen supports adding that component to
-a later blinded project-specific comparison. It does not establish AI-PostDoc
-capability or product acceptance.
+The next scientific decision is whether claim-linked structured evidence
+prevents the specific unsupported conclusions and lost source conditions seen
+here. First inspect the surveyed tools' existing structured outputs, then
+design a small matched development test against raw tool-text addition. The
+current visible bank is a development fixture and cannot serve as a confirmatory
+set after using it to choose the integration method. This study does not
+establish AI-PostDoc capability or product acceptance.

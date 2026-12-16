@@ -1,6 +1,6 @@
 # AIPostDoc real-project benchmark result
 
-The development-bank baseline and repaired tool collection are complete. The user has agreed to build the pinned GGUF merge utility inside an ignored run directory, then download and probe Qwen2.5 7B. The merge utility has not yet been built, and the model weights have not yet been downloaded.
+The development-bank baseline, repaired tool collection, pinned Qwen2.5-7B model preparation, compatibility probe, and matched 30-answer comparison are complete. The result supports a case-specific comparison under the visible development bank. It does not establish a general model or tool ranking.
 
 ## Question and evidence
 
@@ -54,14 +54,107 @@ The first `bank-05` collection used `DM01-B.mod`, which Dynare rejected because 
 
 The original baseline manifests contain empty command arrays and record `x86_64` as the CPU model. A separate execution-provenance sidecar records effective settings and reconstructed command shapes. The exact original argv was not captured, so that detail cannot be recovered with certainty. The runner now records commands, CPU model, CPU-only status, source hash, merged-model hash, and source-shard hashes for future runs.
 
+## Qwen2.5-7B preparation and matched run
+
+The merge utility was built from llama.cpp commit
+`4227c9be4268ac844921b90f31595f81236bd317`, the submodule revision recorded by
+`llama-cpp-python` v0.3.16. CMake built only the CPU `llama-gguf-split` target
+inside the ignored run directory. No system or Python environment was changed.
+The utility binary SHA-256 is
+`55918fed0976107dbf24c3ff9ae70aa63124f37a5779e99adf47e3afb92fd023`.
+
+Both downloaded shards matched the expected byte counts and published SHA-256
+values. The merged 4,683,073,536-byte model has SHA-256
+`1875fb29e8c91c86615c00e92d8b4114e56bc24359adb5a8db8b36452fae4a49`. Its two
+compatibility-probe answers ended normally in 85.203 seconds model-only and
+130.751 seconds with tool output. The slower observed time multiplied by all
+30 completions gives a conservative 65.4-minute feasibility estimate. This
+projection only cleared the two-hour execution cap. It did not predict model
+quality.
+
+The full CPU-only run used six threads, Python 3.11.7, llama-cpp-python 0.3.16,
+greedy decoding, a 4096-token context, and a 512-token output limit. All 16
+model-only and 14 model-plus-tool answers ended with `stop`. Every answer parsed
+as the required JSON schema. The model-only output SHA-256 is
+`58d527768e90ccced3b287ea7255ed90fec4075586a93e8c1431d52a498c2d78`. The
+model-plus-tool output SHA-256 is
+`bbf95f58bcc88ce03b8989d4bb2c581c9b1de16122e52916985007f6ecba084b`. Their
+manifests and raw outputs are in
+`runs/aipostdoc_real_project_benchmark_2026-12-16/7b-full-01/`. The model
+preparation record is in
+`runs/aipostdoc_real_project_benchmark_2026-12-16/7b-prep-01/`.
+
+The 7B runs used the exact bank-05 prompts and pinned tool outputs used by the
+1.5B comparison. The base prompt hashes match task by task. The 14 tool request
+and output hashes also match. The older 1.5B manifests lack the later
+`cuda_visible_devices` field, so their CPU-only status was checked against the
+saved `bank-05/execution_provenance.json` record. The new 7B manifests record
+`CUDA_VISIBLE_DEVICES=-1` directly.
+
+The 1.5B model-only pass took 268.168 seconds and its tool-assisted pass took
+375.784 seconds. The corresponding 7B passes took 766.738 and 1007.431 seconds.
+These single-run timings are descriptive. The larger model took about 2.9 times
+as long in the model-only pass and 2.7 times as long in the tool-assisted pass.
+
+## Same-key source review
+
+The existing pass, partial, and fail rubric was applied to the answer key. A
+pass requires the requested decision, its decision-relevant facts, adequate
+evidence references, and a justified next check. A partial answer gets the
+central direction right but omits a material fact or leaves its support unclear.
+A fail gives a wrong or unsupported decision, reverses a relation, or misses
+the requested result. One reviewer scored the outputs. There was no independent
+second review. The task bank and key were visible development material.
+
+| Task | 1.5B model only | 7B model only | 1.5B plus tool | 7B plus tool |
+| --- | --- | --- | --- | --- |
+| BF01-A | Partial | Fail | Not run | Not run |
+| BF01-B | Fail | Partial | Not run | Not run |
+| BF02-A | Fail | Pass | Partial | Partial |
+| BF02-B | Fail | Fail | Fail | Partial |
+| DM01-A | Partial | Fail | Fail | Partial |
+| DM01-B | Fail | Partial | Partial | Partial |
+| DM02-A | Partial | Pass | Partial | Pass |
+| DM02-B | Fail | Pass | Fail | Partial |
+| RA01-A | Fail | Partial | Fail | Partial |
+| RA01-B | Partial | Pass | Partial | Partial |
+| RA02-A | Fail | Pass | Fail | Pass |
+| RA02-B | Partial | Pass | Partial | Pass |
+| AP01-A | Partial | Fail | Partial | Fail |
+| AP01-B | Partial | Partial | Partial | Partial |
+| AP02-A | Pass | Partial | Partial | Partial |
+| AP02-B | Fail | Partial | Fail | Partial |
+
+| Condition | Pass | Partial | Fail |
+| --- | ---: | ---: | ---: |
+| 1.5B model only | 1 | 7 | 8 |
+| 7B model only | 6 | 6 | 4 |
+| 1.5B plus tool | 0 | 8 | 6 |
+| 7B plus tool | 3 | 10 | 1 |
+
+The 7B answers included more complete decisions in this bank, while several
+remained partial. The tool-assisted 7B answers still failed to state the
+revision mismatch correctly in `AP01-A`, left required facts or next steps
+unclear in ten tasks, and fully met the key on three tasks. The 7B model-only
+answer to `BF02-B` returned the wrong value. Its tool-assisted answer returned
+`K = 19` but did not establish that changing epsilon creates a new candidate.
+These task-level counts are descriptive. They do not establish that 7B is
+generally better or that concatenating tool output is a reliable integration
+method.
+
+Each task supplied curated source excerpts and at most one preassigned tool
+output. The experiment did not test open literature retrieval, autonomous tool
+selection, chains of multiple tools, or a complete research program. Appending
+raw tool text sometimes added useful facts, but it did not consistently bind a
+model decision to the facts and limitations that justified it.
+
 ## Decision
 
 | Decision | Primary criterion status | Veto diagnostic status | Main uncertainty | Next justified action | What this does not establish |
 | --- | --- | --- | --- | --- | --- |
-| Keep Qwen2.5 1.5B as a development baseline | Reproducible across all 30 assigned completions | Eight model-only answers and six tool-assisted answers fail the decision check | One visible bank and one reviewer | Build the pinned utility, verify and merge the 7B shards, then run the matched probe | General model capability, tool superiority, or held-out performance |
-| Keep deterministic tools as evidence producers | The fresh collection returns all fourteen assigned results | The model still makes unsupported or reversed decisions after tool output is added | Whether structured, claim-linked tool results change decisions | Complete the matched 7B comparison, then decide whether a claim-linked result format merits a separate integration test | Scientific correctness of the tools or benefit from concatenating their output |
+| Keep Qwen2.5 1.5B as a historical development baseline | All 30 assigned completions finished | Eight model-only answers and six tool-assisted answers fail the decision check | One visible bank and one reviewer | Retain it as the matched small-model comparator | General model capability, tool superiority, or held-out performance |
+| Treat Qwen2.5 7B as a viable local candidate for further development tests | All 30 matched answers finished and passed the output-schema check | Four model-only and one tool-assisted answers fail the decision check, with sixteen partials across those conditions | One bank, one generation per task, and one reviewer | If another local-model comparison is useful, repeat on a new development bank with the same source-key rubric | General superiority, stochastic ranking, product capability, or model readiness |
+| Keep deterministic tools as narrow evidence producers | The fresh collection returns all fourteen assigned results | Raw tool text does not consistently prevent unsupported or incomplete decisions | Whether claim-linked, structured tool evidence changes decisions | Check whether surveyed tools already expose suitable structured results, then design a small matched integration test | Scientific correctness of every tool or benefit from concatenating their output |
 | Accept the Dynare fixture-name repair | Fresh `bank-06` collection passes with JSON evidence available | No Dynare solve or simulation was run | None for the fixture-name defect; broader parser behavior is untested | Preserve the repaired collector and use it for later tasks | Model solution, steady state, or successful simulation |
 
-The larger-model candidate is Qwen2.5-7B-Instruct Q4_K_M at pinned revision `bb5d59e06d9551d752d08b292a50eb208b07ab1f`. The user agreed to build `llama-gguf-split` from the llama.cpp submodule revision recorded by `llama-cpp-python` 0.3.16. The target and pinned revision were checked against upstream metadata and CMake source. The build and model download remain pending. The user-approved build is scoped to an ignored run directory and does not change the system or Python environment. A single-file Qwen2.5-3B-Instruct Q4_K_M candidate is documented at revision `7dabda4d13d513e3e842b20f0d435c732f172cbe`. It is not selected and will require a separate choice if the 7B branch is blocked. After model preparation, verify the shard and merged-file digests, load the complete model, and run `RA01-B` once in each condition. A full 30-completion comparison proceeds only if the probe finishes normally and measured timing fits the two-hour cap. The selected model will receive the exact `bank-05` inputs and tool outputs to preserve the matched comparison.
-
-The comparison remains a development screen. No result from this bank will certify state-of-the-art coverage, general AI-PostDoc capability, product readiness, or a ranking across models and tools.
+The comparison remains a development screen. No result from this bank certifies state-of-the-art coverage, general AI-PostDoc capability, product readiness, or a general ranking across models and tools. The next warranted test is a small structured-evidence integration that gives each tool-derived fact its source, scope, uncertainty, and required follow-up. It should compare against raw tool-text addition on the same development cases and preserve an independent task bank for any later confirmatory claim. The current comparison does not justify building a broad new tool suite.
