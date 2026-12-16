@@ -246,6 +246,7 @@ def verify(work):
         print(method, *(dict(anchors=sum(len(r[o][method]["matches"]) for r in report.values()),
                               complete=sum(len(r[o][method]["matches"]) == r["total"]
                                            for r in report.values())) for o in ORDERS))
+    return data, report
 
 
 def run(work, cache, ra):

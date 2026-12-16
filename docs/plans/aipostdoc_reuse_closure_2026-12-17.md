@@ -365,3 +365,43 @@ IDs verify distinct text, continuing to the next unique one if necessary.
 Keep the original location of the selected text. Combine using the same
 distinct-text rule. This removes duplicate headers without changing
 term frequencies. Do not optimize the queries on the known anchors.
+
+### Following the page links
+
+The 24-question comparison found a split equation, a missing antecedent
+and a complete phrase that did not settle the claim. The [earlier
+neighbor check](../AIpostdoc/results/aipostdoc_sequential_ra_chain_2026-12-16_result.md)
+sometimes exceeded the model input budget. Test an alternative for
+**a researcher looking at the PDF**. Does opening the physical pages of
+the same two hits locate the omitted references? Do not send whole pages
+to the model or select pages from the key.
+
+Reuse all 24 questions and both catalogue orders of ResearchAssistant.
+Compare the original literal matches with (a) all index passages on those
+pages and (b) the full page in Poppler raw order using the existing checked
+transcriptions. Keep any original literal matches. Count distinct pages,
+extra text, and complete phrase sets. Record whether the omissions remain
+on pages outside those links. Reopen the rendered pages for a damaged
+equation or glyph. A visually checked transcription counts as a located
+reference only. The visual check remains necessary. Report the complete
+list of changes. For a case to justify following the links, recover a
+missing distinction on a returned page in both orders or identify a
+decisive qualification absent in a hit. A wrong page or drift invalidates
+the result. The exercise cannot show that a person notices the evidence,
+that extracted mathematics is reliable, or that a model can use it.
+
+**Audit.** The target pages are chosen only from saved rankings and the
+verified catalogue. Searching the entire source for the ideal page would
+invalidate this test. An increase in literal coverage is expected with
+more text. This is a comparison of reading effort and location, with no
+claim of equal inputs or of model accuracy. Record page counts as well as
+character counts. Use the same pinned PDFs and Poppler as before and no
+additional inference. Allow five minutes from the remaining diagnostic
+allocation for this local check, a convenience bound given that complete
+replay takes seconds. Preserve the original rankings. Record any failure
+in a fresh output directory.
+
+```bash
+python3 -B tests/project_benchmark/page_context.py run "$work/pages-01"
+python3 -B tests/project_benchmark/page_context.py verify "$work/pages-01"
+```

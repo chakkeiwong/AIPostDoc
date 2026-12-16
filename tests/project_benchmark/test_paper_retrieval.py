@@ -46,3 +46,29 @@ def test_reference_ranker_must_recover_observed_native_hit():
             analyze(papers, key, {"q": [1]}, changed)
     with pytest.raises(ValueError):
         analyze(papers, key, {"q": [1]}, {})
+
+
+def test_page_following_never_reaches_for_the_key_page():
+    from page_context import follow
+
+    entries = [entry("claim", 2), entry("note", 2), entry("assumption", 2), entry("proof", 3)]
+    raw = ["cover", "claim and note plus assumption and symbol X", "proof"]
+    key = dict(source_pages=[2, 3], key_quotes=["claim", "assumption", "symbol ∑", "proof"],
+               checked_pdf_text={"2": "symbol X"})
+    row = follow(key, entries, [1, 2], raw)
+    assert row["pages"] == [2]
+    assert row["hits"]["matches"] == [0]
+    assert row["index"]["matches"] == [0, 1]
+    assert row["raw"]["cumulative"] == [0, 1, 2]
+    assert follow(key, entries, [4, 1], raw)["raw"]["cumulative"] == [0, 1, 2, 3]
+    for bad in ([0, 1], [1], [1, 1], [1, 5]):
+        with pytest.raises(ValueError):
+            follow(key, entries, bad, raw)
+
+
+def test_reference_cannot_span_physical_pages():
+    from page_context import follow
+
+    key = dict(source_pages=[1, 2], key_quotes=["claim and proof"])
+    row = follow(key, [entry("claim"), entry("and proof", 2)], [1, 2], ["claim", "and proof"])
+    assert row["raw"]["cumulative"] == []

@@ -6,6 +6,11 @@ intact pairs were source-reviewed. The last three tasks are incomplete and do
 not enter the comparison. The output is a partial development result, not a
 ranking or a promotion decision.
 
+**17 December follow-up.** The [fresh fourteen-pair repeat](aipostdoc_reuse_closure_2026-12-17_result.md#what-the-full-tool-comparison-changes)
+completed both arms. The original grades below are historical. Rereading
+RA02-A against lines 517–518 changed both grades to partial. The replies
+cited the converse of the requested implication.
+
 ## Question and evidence contract
 
 The question is whether a source-linked evidence envelope changes model
