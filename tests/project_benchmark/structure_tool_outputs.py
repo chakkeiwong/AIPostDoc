@@ -34,6 +34,7 @@ ROLE_BY_KEY = {
     "state_check": "tool_evidence",
     "selected_ids": "tool_evidence",
     "papers": "tool_evidence",
+    "paper_id": "tool_evidence",
     "summary": "tool_evidence",
     "result": "tool_evidence",
     "evidence_sources": "source_provenance",

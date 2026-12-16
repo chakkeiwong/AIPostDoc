@@ -12,7 +12,21 @@ The pinned `llama-gguf-split` utility was built in an ignored run directory at t
 
 The completed study used the same bank-05 prompts and tool outputs as the 1.5B baseline. Source-supported decision correctness was the primary criterion. Runtime, output validity, and completion time were explanatory. The visible key, one answer per task, and one reviewer limit interpretation to these cases. The result and task-level review are in [`aipostdoc_real_project_benchmark_2026-12-16_result.md`](../AIpostdoc/results/aipostdoc_real_project_benchmark_2026-12-16_result.md). The study cannot establish a general model ranking, state-of-the-art coverage, held-out performance, AI-PostDoc capability, or product readiness.
 
-The authorized continuation completed its declared comparison and review before the 01:20 on 17 December cutoff. The 7B conditions showed more full task-key passes than the 1.5B conditions in this one bank, but many answers remained partial and raw tool text still failed to ensure correct source-bound decisions. Treat these as descriptive case results. The next test should check whether claim-linked evidence preserves source, scope, uncertainty, and required follow-up more reliably than raw tool-output concatenation. Inspect the surveyed tools' existing structured outputs before considering any new component.
+The model-size comparison and task-key review are recorded with limits. The
+7B conditions showed more full task-key passes than the 1.5B conditions in this
+one visible bank, but many answers remained partial and raw tool text still
+failed to ensure correct source-bound decisions. Those are descriptive case
+results. A follow-up compared raw JSON with the existing claim-linked envelope
+after repairing case-label exposure. The envelope corrected one task's next
+operation, with eleven intact pairs scored and three envelope answers missing
+at the declared deadline. The task-level review is in
+[`aipostdoc_tool_evidence_2026-12-16_result.md`](../AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md).
+
+The test leaves the envelope as a candidate for further development. It does
+not support a general method ranking or custom integration. The next
+discriminating test needs an independently authored development bank and tasks
+that require sequential use of complementary tools. The current bank has been
+used for design and scoring and must not be reused for a confirmatory claim.
 
 ## Research question and evidence
 

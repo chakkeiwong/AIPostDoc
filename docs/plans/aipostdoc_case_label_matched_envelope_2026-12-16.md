@@ -164,3 +164,33 @@ The four Dynare cases also receive the three declared native fields only in the
 structured arm. Score only intact pairs. Preserve any truncated or malformed
 answer and mark the comparison incomplete. The result record will be
 `docs/AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md`.
+
+## Completion record
+
+Both preflights passed and all fourteen raw prompts completed. The envelope
+condition completed the first eleven tasks before the shared 2,460-second
+deadline. The outer launcher recorded `status=partial`, `KeyboardInterrupt`,
+and 2,455.182 seconds elapsed. The inner envelope manifest remains at
+`status=running` because the deadline terminated its subprocess before it
+could write a terminal manifest. The offline verifier accepts this state only
+because the outer paired manifest records the interruption and the eleven
+answers form a valid task prefix. It checked the raw and envelope inputs,
+model and shard hashes, response schemas, finish reasons, all 95 indexed field
+paths, prompt hashes, and absence of case labels. The raw and envelope answer
+files and their digests remain unchanged.
+
+The paired comparison covers BF02-A/B, DM01-A/B, DM02-A/B, RA01-A/B, RA02-A/B,
+and AP01-A. AP01-B and AP02-A/B are unpaired and excluded. The source-based
+review found one pass, eight partial answers, and two failures in raw JSON,
+compared with two passes, eight partial answers, and one failure in the
+envelope. The envelope corrected the `DM02-B` next operation. Both conditions
+failed `AP01-A` by asserting that the delivered paragraph did not match the
+file, contrary to the recorded `matches_file=true` result. No new wrong answer
+appeared in the envelope condition. The three unfinished tasks remain
+incomplete under the declared stop rule. The result and limits are recorded in
+`docs/AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md`.
+
+After inference, the field map gained a `paper_id` entry because the `RA01-B`
+answer used a resolvable identifier path that the original field index did not
+list. A focused test covers this repair. The preserved run was not regenerated,
+so this code change does not affect its comparison.

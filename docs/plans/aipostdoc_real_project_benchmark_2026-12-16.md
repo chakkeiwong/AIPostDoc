@@ -1,9 +1,14 @@
 # AIPostDoc real-project reuse program
 
-**Status**: comparison complete with limits. The 1.5B baseline, pinned 7B
-comparison, tool-output repair, and same-key task review are recorded in the
-[result](../AIpostdoc/results/aipostdoc_real_project_benchmark_2026-12-16_result.md).
-This development study does not change the active R1 literature-survey
+**Status**: the model-size comparison is complete with limits. The follow-up
+label-sanitized evidence-envelope comparison is complete for eleven intact
+pairs, with three envelope answers unfinished at its declared deadline. The
+1.5B baseline, pinned 7B comparison, tool-output repair, and same-key task
+review are recorded in the
+[main result](../AIpostdoc/results/aipostdoc_real_project_benchmark_2026-12-16_result.md)
+and the
+[envelope result](../AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md).
+These development results do not change the active R1 literature-survey
 milestone, reopen model construction, or certify general AI-PostDoc capability.
 
 **Resumption window**: 2026-12-16 03:24 through 2026-12-17 01:20 Asia/Shanghai
@@ -479,10 +484,27 @@ concluded. A stochastic ranking was not planned. Each task received one
 completion and was reviewed once, so model outcomes remain descriptive. Do not
 call a larger model better from aggregate counts alone.
 
-The next scientific decision is whether claim-linked structured evidence
-prevents the specific unsupported conclusions and lost source conditions seen
-here. First inspect the surveyed tools' existing structured outputs, then
-design a small matched development test against raw tool-text addition. The
-current visible bank is a development fixture and cannot serve as a confirmatory
-set after using it to choose the integration method. This study does not
-establish AI-PostDoc capability or product acceptance.
+The planned claim-linked evidence test compared the existing envelope with raw
+tool JSON after repairing case-label leakage. It yielded eleven intact pairs,
+one corrected next action, and no statistically supported ranking. Its detailed
+review is in the envelope result below. This work does not establish
+AI-PostDoc capability or product acceptance.
+
+## Claim-linked evidence follow-up
+
+The repaired comparison used the same fourteen bank-05 tasks and tool results
+in both arms. The final prompt renderer removed case labels from both arms.
+The raw arm completed fourteen tasks. The envelope arm stopped after eleven at
+its 2,460-second cap. Only the eleven intact pairs were scored. The envelope
+corrected one next-action error on `DM02-B`, while both conditions retained the
+same incorrect file-match conclusion on `AP01-A`. The results remain
+descriptive, with no statistically supported method ranking. The complete
+task table and pointer audit are in
+`docs/AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md`.
+
+The next discriminating development test needs a new task bank built from
+source cases not used in this comparison. It should test actual sequential or
+complementary tool use, since the current envelope only reorganizes one
+preassigned tool result per task. Keep the current envelope as a candidate
+baseline, include raw tool output as its comparator, and preserve source-based
+review. No custom integration should be promoted from the current eleven pairs.
