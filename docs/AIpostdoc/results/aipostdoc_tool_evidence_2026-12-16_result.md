@@ -32,7 +32,9 @@ three native Dynare fields omitted from the earlier projection.
 
 The 17 December audit corrected a transcription omission in the envelope
 digest above. Both saved copies and the original launcher agree on all 64
-digits. The input files and the eleven-pair result are unchanged.
+digits. It also corrected the DM02-B pointer entry below. The pointers
+belong to the separate field-citation run. The sanitized answer cited
+the test and support matrix. The files and eleven-pair grades are unchanged.
 
 The initial raw-output run scored 3 pass, 10 partial, and 1 fail. The first
 envelope run scored 1 pass, 12 partial, and 1 fail. Review later found task
@@ -96,7 +98,7 @@ eleven-answer envelope prefix is SHA-256
 | DM01-A | Partial | Partial | Gives status and equation count, omitting translatable and unsupported counts and the diagnostic-only boundary | None cited |
 | DM01-B | Partial | Partial | Recognizes incomplete translation but does not identify the two unsupported expressions and the one translatable equation | None cited |
 | DM02-A | Partial | Partial | Gives all requested counts, tags, and offsets, but adds an unsupported doubt about the explicit tag order | None cited |
-| DM02-B | Fail | Pass | Envelope answer names `run_model`; raw answer names `summarize_runs`, which does not test execution | Envelope cites the status and next-operation fields |
+| DM02-B | Fail | Pass | Envelope names `run_model`. Raw names `summarize_runs`, which reads existing runs. | No JSON pointer. The envelope answer cites test lines 62–63 and support matrix lines 38–46. |
 | RA01-A | Partial | Partial | Both identify ambiguity but omit some required edition/status details | None cited |
 | RA01-B | Partial | Partial | Neither answer cleanly states both the `version_two` ID and the two expected lookup outcomes without contradictory uncertainty | Two pointers resolve to both candidate records and the `version_two` value; one is not listed in the field index |
 | RA02-A | Pass | Pass | Correctly classifies the claim as requiring interpretation and explains the conditional boundary | No pointer cited |

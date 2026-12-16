@@ -38,18 +38,18 @@ def read_with_ra(cases):
         ))
 
 
-def sqlite_rank(query, passages):
+def sqlite_rank(query, passages, limit=2):
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE VIRTUAL TABLE records USING fts5(passage)")
         db.executemany("INSERT INTO records VALUES (?)", [(text,) for text in passages])
         terms = " OR ".join(f'"{term}"' for term in re.findall(r"\w+", query))
         return [r[0] for r in db.execute(
-            "SELECT rowid FROM records WHERE records MATCH ? ORDER BY rank, rowid LIMIT 2",
-            (terms,),
+            "SELECT rowid FROM records WHERE records MATCH ? ORDER BY rank, rowid LIMIT ?",
+            (terms, limit),
         )]
 
 
-def guard_rank(query, passages):
+def guard_rank(query, passages, *, distinct_text=False):
     from guard import _bm25_best
 
     # Upstream selects one candidate. Recompute on the remainder for the second slot.
@@ -60,7 +60,10 @@ def guard_rank(query, passages):
         if hit is None:
             break
         result.append(hit)
-        pool.remove(hit)
+        if distinct_text:
+            pool = [i for i in pool if passages[i-1] != passages[hit-1]]
+        else:
+            pool.remove(hit)
     return result
 
 

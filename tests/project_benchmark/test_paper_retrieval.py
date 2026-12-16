@@ -1,0 +1,48 @@
+"""Score and order controls independent of external papers and optional environments."""
+
+from copy import deepcopy
+
+import pytest
+
+from paper_retrieval import (METHODS, ORDERS, analyze, anchor_sets, by_score, first_two,
+                             interleave)
+
+
+def entry(text, page=1):
+    return dict(text=text, locator={"page": page})
+
+
+def test_repeated_header_does_not_consume_second_slot():
+    texts = ["heading", "heading", "clause", "another"]
+    assert first_two([1, 2, 3], texts) == [1, 3]
+    assert interleave([1, 3], [2, 4], texts) == [1, 3]
+    assert interleave([2, 4], [1, 3], texts) == [2, 4]
+    assert by_score([4, 3, 2, 1], texts, [1, 1, 1, 1]) == [4, 3]
+    with pytest.raises(ValueError):
+        by_score([4, 3, 2, 1], texts, [1, float("nan"), 1, 1])
+    with pytest.raises(ValueError):
+        first_two([0], texts)
+
+
+def test_ceiling_excludes_wrong_page_and_counts_distinct_anchors():
+    key = dict(key_quotes=["one", "two", "three", "four"], source_pages=[1],
+               checked_pdf_text={"1": "2"})
+    entries = [entry("One"), entry("2"), entry("three"), entry("four", 2)]
+    assert anchor_sets(key, entries) == ({1: {0}, 2: {1}, 3: {2}}, 3, 2)
+    assert anchor_sets(key, [entry("None available", 2)])[1:] == (0, 0)
+    assert anchor_sets(key, [entry("one two"), entry("two three four")])[1:] == (4, 4)
+
+
+def test_reference_ranker_must_recover_observed_native_hit():
+    papers = {"paper": dict(entries=[entry("rule"), entry("other")], queries={"q": "question"})}
+    key = {"q": dict(key_quotes=["rule"], source_pages=[1])}
+    ranks = {m: {o: {"q": [1, 2]} for o in ORDERS} for m in METHODS}
+    result = analyze(papers, key, {"q": [1]}, ranks)
+    assert result["q"]["reverse"]["ra+guard"]["matches"] == [0]
+    for bad in ([2, 1], [1, 1], [1, 2, 3]):
+        changed = deepcopy(ranks)
+        changed["ra"]["forward"]["q"] = bad
+        with pytest.raises(ValueError):
+            analyze(papers, key, {"q": [1]}, changed)
+    with pytest.raises(ValueError):
+        analyze(papers, key, {"q": [1]}, {})

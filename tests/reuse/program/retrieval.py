@@ -17,7 +17,7 @@ def lexical(texts):
             "bm25": BM25Okapi(tokens[1:]).get_scores(tokens[0])}
 
 
-def dense(work):
+def dense_encoder(work, *, token_limit=None):
     import onnxruntime as ort
     from tokenizers import Tokenizer
     import numpy as np
@@ -26,8 +26,11 @@ def dense(work):
     session = ort.InferenceSession(str(work / "models/model.onnx"), options,
                                    providers=["CPUExecutionProvider"])
     tokenizer = Tokenizer.from_file(str(work / "models/tokenizer.json"))
+    if token_limit is not None:
+        tokenizer.enable_truncation(max_length=token_limit)
     tokenizer.enable_padding()
-    def rank(texts):
+
+    def encode(texts):
         encoded = tokenizer.encode_batch(texts)
         feed = {k: np.asarray([getattr(e, field) for e in encoded], dtype=np.int64)
                 for k, field in (("input_ids", "ids"), ("attention_mask", "attention_mask"),
@@ -36,6 +39,15 @@ def dense(work):
         mask = feed["attention_mask"][..., None]
         pooled = (hidden * mask).sum(axis=1) / mask.sum(axis=1)
         pooled /= np.linalg.norm(pooled, axis=1, keepdims=True)
+        return pooled, [bool(e.overflowing) for e in encoded]
+    return encode
+
+
+def dense(work):
+    encode = dense_encoder(work)
+
+    def rank(texts):
+        pooled, _ = encode(texts)
         return {"minilm": pooled[1:] @ pooled[0]}
     return rank
 

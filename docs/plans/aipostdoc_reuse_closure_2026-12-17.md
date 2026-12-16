@@ -289,3 +289,79 @@ For Kalman require Gaussian scope. The exact symbolic contents of other
 equations, numerical estimates and implementation quality are outside the
 test. A tool result with damaged glyphs can support an explicit, intact
 prose statement but cannot verify the damaged symbols.
+
+### Retrieval check on the same papers
+
+The uplift reader's second passage begins “This won’t identify the CATE”.
+In the actual index the first mean, the second mean, the equation number
+and the assumption occupy **four** passages at page offsets 38, 219, 245
+and 250. The minus sign is absent even in the combined Poppler text.
+Can another surveyed ranker supply missing evidence under the same two
+slots? Distinguish a ranking miss from a missing or split reference.
+This addresses a limitation of the earlier four-passage synthetic cases.
+
+Use all 15 previous questions on five PDFs, the four on two further PDFs
+and the five new passage questions. Count each distinct question once.
+Use the seven-pair versions of RANG02 and PEARL01 because they have
+recorded top-two lists and identical query strings. Reopen every file,
+page and offset. Require the same first native hit as in the recorded
+MCP result. Compare the top two distinct texts on a single paper with
+the unchanged question, in original and reversed catalogue order.
+Use the actual pinned ResearchAssistant ranker, SQLite FTS5, Citation
+Guard BM25, scikit-learn TF-IDF, rank-bm25 and PaperQA's local sparse
+store. Combine the ResearchAssistant list with each alternative by the
+earlier alternating rule in both orders. Count a combination as two
+rankings rather than one. Keep the two displayed slots fixed. MiniLM
+is a separate serial diagnostic only if it fits. Its cached tokenizer
+truncates at 128 tokens. Count affected passages and exclude any claim
+of input equality for truncated text. Use the previous CPU mean pooling
+and explicit non-truncating batches within the model input limit where
+possible. No training, new packages, paid calls or new downloads.
+
+**Evidence and defaults.** Compare the dates' existing reference quotes,
+including recorded visual transcription variants, as literal normalized
+text within one returned passage on an approved page. Report separately
+the maximum number of anchors available anywhere in the index, the best
+attainable in two passages, and the realized counts. A coverage ceiling
+miss triggers page inspection. An attainable miss triggers inspection of
+ranking and of combinations that recover it. The query and passage units
+come from the existing banks. Use the exact surveyed functions and their
+recorded defaults as baselines. Keep equal scores in input order. No
+tuning or new thresholds. Reversal detects sensitivity to order. Check
+the seven pairs' actual text including the missing Eq. (4) context.
+A complementary route must recover a missing complete reference set
+without losing another in both orders to justify testing it further on
+these cases. Even that would nominate an aid only. A literal phrase can
+occur in the wrong context or be replaced by an equivalent expression.
+Coverage cannot certify answerability, correctness or method superiority.
+Do not use the claim, key, counterpart, metadata or page number for ranking.
+Incorrect pins, drift, unmatched IDs, nonfinite scores, wrong case counts
+or a changed first hit veto the affected measurement. Preserve any failed
+attempt and allow one infrastructure repair.
+
+Use up to 30 minutes of the remaining seven diagnostic hours in total,
+a convenience guard for twelve small local documents. No overlap with
+generative inference. Reuse the six-thread CPU ceiling and cached
+environments. This check uses no generated answers. Preserve rankings,
+file hashes, attempts, timing, configuration and commands in
+`$work/retrieval-01`. The seven-paper evidence and the 112 prepared
+prompts stay fixed regardless of the ranking result.
+
+```bash
+python3 -B tests/project_benchmark/paper_retrieval.py run "$work/retrieval-01" --cache "$cache" --ra "$ra"
+python3 -B tests/project_benchmark/paper_retrieval.py verify "$work/retrieval-01"
+```
+
+Preflight counted 4,358 indexed passages. Of these, 843 exceed the
+tokenizer file's 128-token setting and one table in Fader exceeds 512.
+For MiniLM only, apply a 512 token cap as an input-conservation choice
+within the model's positional capacity. Count truncations in the output.
+Do not claim the original training distribution supports this choice.
+Encode batches of up to 16 for memory, with two ONNX CPU threads as in
+the small bank. Reuse the same embeddings and reverse the input order
+for tie resolution. Rank all entries including repeated text, returning
+at most the first two distinct texts. Where a helper returns only two
+IDs verify distinct text, continuing to the next unique one if necessary.
+Keep the original location of the selected text. Combine using the same
+distinct-text rule. This removes duplicate headers without changing
+term frequencies. Do not optimize the queries on the known anchors.
