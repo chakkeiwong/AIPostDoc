@@ -2,11 +2,19 @@
 
 **Status updated 16 December 2026 in Shanghai.** The first survey window ran from 05:24:36 on 15 December through its 22-hour cutoff at 03:24:36 on 16 December. Its results remain in [`reuse_2026_12_15`](../AIpostdoc/results/reuse_2026_12_15/), with the executable program in [`tests/reuse/program`](../../tests/reuse/program/).
 
-The user agreed to continue with a source-pinned real-project comparison. That continuation has its own active execution plan at [`aipostdoc_real_project_benchmark_2026-12-16.md`](aipostdoc_real_project_benchmark_2026-12-16.md), with a hard stop at 01:20 on 17 December in Asia/Shanghai. The earlier survey remains a completed phase. This master file now records its findings and points to the active comparison.
+The user agreed to continue with a source-pinned real-project comparison. That comparison, its label-sanitized follow-up, and the three-step ResearchAssistant source-chain test are complete with limits. The campaign cutoff was set to 01:20 on 17 December in Asia/Shanghai. The earlier tool survey remains a completed phase. This master file records the current evidence and the next justified test.
 
-## Active continuation, 16 December
+## Real-project continuation results, 16 December
 
-The continuation tests whether the surveyed local tools help with source interpretation, arithmetic, code diagnostics, edition identity, revision freshness, and passage routing in real repository snapshots. A sixteen-case visible development bank has been built from four projects. The source-pinned tool collection is complete. The Qwen2.5 1.5B baseline produced 16 model-only and 14 tool-assisted answers. One source reviewer found eight model-only failures and six tool-assisted failures, with no complete tool-assisted answer on this bank. A few tool outputs supplied missing facts, while other answers remained unsupported or contradicted their evidence. These observations motivate a claim-linked tool design question. They do not establish a general ranking or product capability.
+**Status**. The scheduled development comparison and source review are
+complete. See the [consolidated result](../AIpostdoc/results/aipostdoc_sequential_ra_chain_2026-12-16_result.md)
+and [execution plan](aipostdoc_sequential_researchassistant_chain_2026-12-16.md).
+The model-facing chain did not produce a complete answer on this bank. Keep
+the existing ResearchAssistant retrieval tools for directed source review.
+No custom integration or default change is warranted. The next model test
+needs new visible development questions and a source-citation score.
+
+The continuation tested whether surveyed local tools help with source interpretation, arithmetic, code diagnostics, edition identity, revision freshness, and passage routing in repository snapshots. The sixteen-case bank covered four projects. Pinned tool collection completed. The Qwen2.5 1.5B baseline produced 16 model-only and 14 tool-assisted answers. One source reviewer found eight model-only failures and six tool-assisted failures, with no complete tool-assisted answer on this bank. A few tool outputs supplied missing facts, while other answers remained unsupported or contradicted their evidence. These observations motivate a claim-linked tool design question. They do not establish a general ranking or product capability.
 
 The pinned `llama-gguf-split` utility was built in an ignored run directory at the llama.cpp revision recorded by `llama-cpp-python` 0.3.16. Both downloaded Qwen2.5-7B shards passed size and digest checks. The merged model passed the compatibility probe and completed all 30 matched CPU answers. The 3B single-file candidate remains unselected.
 
@@ -27,6 +35,36 @@ not support a general method ranking or custom integration. The next
 discriminating test needs an independently authored development bank and tasks
 that require sequential use of complementary tools. The current bank has been
 used for design and scoring and must not be reused for a confirmatory claim.
+
+## Sequential ResearchAssistant source chain, 16 December
+
+The next test uses fresh, visible development questions on five pinned papers.
+For each question, ResearchAssistant will search its local paper library, read
+the returned paper's passages, then check a stated claim against that same
+paper. The comparison holds Qwen2.5-7B-Instruct fixed and gives it either the
+initial search result or the complete three-step result. The chain is
+predeclared by the researcher, so this tests sequential evidence use and the
+contribution of the existing reader and claim checker. It does not test model
+selection of tools or autonomous search-query formulation.
+
+The initial task bank has fifteen questions across positive, conditional,
+ambiguous, and scope-sensitive source claims. It is visible development
+material. The source files and ResearchAssistant code are pinned to commit
+`d9f53a12ee4394b629f64d9886789d97742cbb49`; the sibling checkout is dirty, so
+the run must execute the pinned Git snapshot and keep its library cache in a
+new ignored AIPostDoc run directory. The two-task, four-answer CPU probe comes
+first. The 30-answer comparison proceeds only if the source calls, model input
+rendering, context size, and time projection pass. Its absolute cap is two
+hours, before the campaign cutoff.
+
+The question is whether the later tools supply decision-relevant passages or
+qualifications that improve source-supported answers on these cases. Exact
+paper identity, source quotation, claim scope, uncertainty, and next check are
+reviewed separately. A valid JSON response, an extra citation field, or a
+successful tool call is not a quality gain. Runtime and token counts remain
+descriptive. The result cannot establish a general tool ranking, autonomous
+orchestration, held-out performance, R1 survey acceptance, or product
+readiness.
 
 ## Research question and evidence
 

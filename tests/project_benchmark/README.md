@@ -1,15 +1,50 @@
-# AIPostDoc real-project development bank
+# AIPostDoc real-project development banks
 
-This bank has sixteen visible development cases from four committed research
+The original bank has sixteen visible development cases from four committed research
 repositories. The answer key is tracked separately and is never read by the
 model runner. Task inputs contain each question and the source excerpts needed
 to answer it. Generated excerpts, tool fixtures, requests, results, and model
 inputs belong under the ignored `runs/` directory.
 
-The [master program](../../docs/plans/aipostdoc_real_project_benchmark_2026-12-16.md)
+The [project comparison](../../docs/plans/aipostdoc_real_project_benchmark_2026-12-16.md)
 defines the question, tool conditions, evidence contract, compute limits, and
 non-claims. No result from this bank estimates held-out performance or overall
 AI Junior PI capability.
+
+## Review a claim against a paper
+
+The [second bank](banks/ra_sequential_2026-12-16/) has 15 visible questions
+on five PDFs. It compares the first ResearchAssistant search result with
+that same result plus a passage lookup and claim check on the returned
+paper ID. The researcher supplied each query. The [master program](../../docs/plans/aipostdoc_reuse_master_2026-12-15.md)
+links both studies. See the [source review and commands](../../docs/plans/aipostdoc_sequential_researchassistant_chain_2026-12-16.md)
+and [paired results](../../docs/AIpostdoc/results/aipostdoc_sequential_ra_chain_2026-12-16_result.md).
+
+To check the saved comparison locally, use the following commands from the
+AIPostDoc root with Poppler and Python 3.11 or later. Verification reads
+the saved library, checks the requests, PDF page offsets, key quotations,
+prompt digests and answers, and reports how many pairs are intact. It uses
+no inference. The ignored run files are required.
+
+```bash
+work=runs/aipostdoc_sequential_ra_chain_2026-12-16
+CUDA_VISIBLE_DEVICES=-1 python3 tests/project_benchmark/ra_chain.py verify \
+  "$work/inputs-02" "$work/full-01"
+CUDA_VISIBLE_DEVICES=-1 python3 -m pytest -q tests/project_benchmark
+```
+
+For a fresh collection, `ra_chain.py collect` expects the pinned Git
+objects in the sibling ResearchAssistant checkout and its existing MCP
+environment. It extracts the code, configuration and PDFs into a new run
+directory and indexes only those copies. The separate `ra_read_options.py`
+diagnostic checks three hits and neighboring text with the original queries.
+Its `coverage.json` reports zero-based quote indices, the first tool to
+return each quote, and token counts. Read the passages to judge what they
+support. Exact matches can miss a decisive equivalent passage.
+
+The recorded generation commands were bounded by the dated campaign.
+Use the saved full run for review. The pilot is a separate feasibility check.
+
 
 ## Build the source-pinned bank
 
