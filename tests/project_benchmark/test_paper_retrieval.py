@@ -72,3 +72,18 @@ def test_reference_cannot_span_physical_pages():
     key = dict(source_pages=[1, 2], key_quotes=["claim and proof"])
     row = follow(key, [entry("claim"), entry("and proof", 2)], [1, 2], ["claim", "and proof"])
     assert row["raw"]["cumulative"] == []
+
+
+def test_expansion_compares_distinct_pages_without_looking_at_the_key():
+    from expand_pages import expand, page_matches
+
+    choices = expand([1, 3], [1, 1, 3, 7, 5, 5, 6, 2], 7)
+    assert choices["near1"] == [1, 3, 2, 4]
+    assert choices["rank1"] == [1, 3, 7, 5]
+    assert choices["mix1"] == [1, 3, 2, 7]
+    assert choices["near2"] == [1, 3, 2, 4, 5]
+    assert expand([2], [2, 2], 2)["rank1"] == [2]
+    key = dict(source_pages=[2], key_quotes=["one", "two"])
+    assert page_matches(key, [entry("one", 2)], ["one two", "two"]) == {2: {0, 1}}
+    with pytest.raises(ValueError):
+        expand([0], [1, 2], 2)

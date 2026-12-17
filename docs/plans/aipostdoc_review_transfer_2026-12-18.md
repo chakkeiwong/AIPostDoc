@@ -103,3 +103,20 @@ generation and offline replay, `review` for the original controls and
 `claim-pairs` for the old evidence. Run the two mission validators, focused
 tests and the maintained CPU suite, then check the Git diff. The exact
 launch commands and stage inputs will accompany each result.
+
+## Page expansion, before the new search
+
+Use the existing pinned ResearchAssistant ranking and the original query.
+Start from its two passage hits. Retain those pages and compare adding
+their immediate neighbors or the next distinct pages in rank order.
+Compare these at equal page counts for radii one and two where ranks
+permit. Also alternate the two lists at the same budget to test whether
+nearby context and remote hits complement each other. Report actual visits
+if ranks run out. A separate diagnostic follows up to eight additional
+ranked pages (twice the common four neighbors at radius one). Freeze all
+selections before joining the source reference sets. Keep any remaining
+source lookup with the key separate. Compare literal phrase coverage
+using the same indexed entries and raw pages as before. Count raw reading
+volume once per page per question. Verify the six problem cases visually
+even when all phrases match. Reuse Poppler and the saved ResearchAssistant
+snapshot. No third-party text leaves the local library.
