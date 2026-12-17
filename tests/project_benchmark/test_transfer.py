@@ -49,6 +49,18 @@ def test_topic_keys_derived_separately_from_displayed_records():
                     assert (subject if left in clause else alternative) in a[k].lower()
 
 
+def test_legacy_transfer_states_both_branches_and_distinguishes_coverage():
+    for task, answer, topic in transfer.cases("legacy").values():
+        text = " ".join(task["passages"])
+        if topic == "trends":
+            assert "Otherwise it permits moving to the other checks." in text
+            if "[-1, 3]" in text:
+                assert "allows moving" in answer["conclusion"]
+        if topic == "scope" and "lists four" not in text:
+            assert answer["decision"] == "unestablished"
+            assert ("outcome" in answer["next_check"]) == ("lists five" in text)
+
+
 def test_compare_extra_defects_on_identical_replies():
     data = transfer.cases("fresh")
     replies = [dict(a, id=uid) for uid, (_, a, _) in data.items()]

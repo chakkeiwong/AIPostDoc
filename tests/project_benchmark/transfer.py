@@ -26,9 +26,17 @@ def cases(bank):
     output = {}
     for folder in BANKS[bank]:
         path = HERE / "banks" / folder if folder else None
-        tasks, key = exercises.load_cases(path)
-        exercises.controls(tasks, key)
         rules = read_json(path / "rules.json" if path else exercises.RULES)
+        if path:
+            tasks, key = exercises.load_cases(path)
+        else:
+            # Preserve the old survey inputs. State the converse explicitly for this study.
+            questions = read_json(exercises.INPUTS / "questions.json")
+            for question in questions:
+                if question["id"] in ("trends_a", "trends_b"):
+                    question["passages"][1] += " Otherwise it permits moving to the other checks."
+            tasks, key = exercises.build(rules, questions, read_json(exercises.INPUTS / "key.json"))
+        exercises.controls(tasks, key)
         topics = {claim: r["id"] for r in rules for claim in r["claims"]}
         check(len(topics) == 2 * len(rules), "Ambiguous topic")
         for uid, task in tasks.items():

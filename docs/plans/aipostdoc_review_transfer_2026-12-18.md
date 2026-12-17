@@ -120,3 +120,26 @@ using the same indexed entries and raw pages as before. Count raw reading
 volume once per page per question. Verify the six problem cases visually
 even when all phrases match. Reuse Poppler and the saved ResearchAssistant
 snapshot. No third-party text leaves the local library.
+
+## Audit after the first two topics and page replay
+
+All 24 first decisions abstained. The raw replies parsed, the choice tables
+round-tripped and the prompts contained the displayed records. Continue the
+prespecified order repair, reserve topic and earlier cases. Do not treat a
+choice of plan as uniquely necessary when two actions might be useful.
+Report exact agreement with the proposed next step separately from factual
+errors. In the earlier trend exercise a sufficient condition alone did not
+license the converse. Before its first inference, state both branches in
+the transfer copy only. Keep the two earlier survey releases intact. For
+the clinic exercises distinguish a record missing from the display from
+incomplete coverage in a record that is present.
+
+The remaining reverse-order policy miss has multiple top passages matching
+the same terms. Test the union of both radius-two selections for **all**
+questions with no per-question selection. Also test the union of the
+original linked pages and radius-one selections. These combine two searches,
+so charge both and count distinct pages read per question. Compare with
+each single order, retain the failures of those searches and report the
+incremental pages and characters. This is a post hoc repair on known
+papers. A complete reference set cannot establish correct interpretation.
+Use `expand-pages` in a new directory and replay the old format separately.

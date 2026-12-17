@@ -87,3 +87,15 @@ def test_expansion_compares_distinct_pages_without_looking_at_the_key():
     assert page_matches(key, [entry("one", 2)], ["one two", "two"]) == {2: {0, 1}}
     with pytest.raises(ValueError):
         expand([0], [1, 2], 2)
+
+
+def test_both_catalogues_pay_for_unique_pages_and_never_mix_papers():
+    from expand_pages import combine, expand
+
+    trials = {order: {"q": ("x", expand([p], [], 8))}
+              for order, p in (("forward", 1), ("reverse", 4))}
+    assert combine(trials)["q"] == ("x", {"linked": [1, 4], "near1": [1, 2, 3, 4, 5],
+                                          "near2": [1, 2, 3, 4, 5, 6]})
+    trials["reverse"]["q"] = ("y", expand([1], [], 8))
+    with pytest.raises(ValueError):
+        combine(trials)

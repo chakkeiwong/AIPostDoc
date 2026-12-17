@@ -79,7 +79,20 @@ def summarize(rows):
     return result
 
 
-def analyze():
+def combine(trials):
+    """Combine the two catalogues before scoring, paying for each physical page once."""
+    forward, reverse = (trials[order] for order in ORDERS)
+    check(forward.keys() == reverse.keys(), "Unmatched catalogue orders")
+    combined = {}
+    for question, (sid, left) in forward.items():
+        other, right = reverse[question]
+        check(other == sid, "Unmatched papers")
+        combined[question] = (sid, {k: sorted(set(left[k]) | set(right[k]))
+                                    for k in ("linked", "near1", "near2")})
+    return combined
+
+
+def analyze(both=False):
     check(digest(RANKER) == "f0a1a34688a706ebcd98db71727365fbaed295d5f46f1cdf879627be3cf7d10b",
           "Different ResearchAssistant ranker")
     sys.path.insert(0, str(CODE))
@@ -104,6 +117,8 @@ def analyze():
                 picks, choices = select(entries, query, order, count, _passages)
                 check(picks == scores[question][order]["ra"]["picks"], "Original two hits changed")
                 trials[order][question] = (sid, choices)
+    if both:
+        trials["both"] = combine(trials)
     output = {}
     for order, queries in trials.items():
         rows = {}
@@ -115,14 +130,15 @@ def analyze():
                 matched = set().union(*(anchors.get(i, set()) for i in selected))
                 methods[label] = dict(pages=selected, matches=sorted(matched),
                                       chars=sum(len(raw[i-1]) for i in selected))
-            earlier = previous[order][question]
-            check(methods["linked"] == dict(pages=earlier["pages"], matches=earlier["raw"]["cumulative"],
-                                             chars=earlier["raw"]["chars"]), "Baseline mismatch")
+            if order in ORDERS:
+                earlier = previous[order][question]
+                check(methods["linked"] == dict(pages=earlier["pages"], matches=earlier["raw"]["cumulative"],
+                                                 chars=earlier["raw"]["chars"]), "Baseline mismatch")
             rows[question] = dict(paper=sid, total=len(key["key_quotes"]), methods=methods,
                                   audit_only={str(p): sorted(h) for p, h in sorted(anchors.items())})
         summary = summarize(rows)
         check(len(rows) == 24 and sum(r["total"] for r in rows.values()) == 47
-              and summary["linked"]["complete"] == 18, "Wrong question set")
+              and (order == "both" or summary["linked"]["complete"] == 18), "Wrong question set")
         output[order] = dict(rows=rows, summary=summary)
     return output
 
@@ -143,10 +159,11 @@ def main():
                  poppler=subprocess.check_output(["pdftotext", "-v"], stderr=subprocess.STDOUT,
                                                   text=True).splitlines()[0],
                  source=PIN, seed=None, output=str(scores), plan=PLAN, result=RESULT,
-                 script=digest(Path(__file__)), baseline=digest(PREVIOUS), ranker=digest(RANKER))
+                 script=digest(Path(__file__)), baseline=digest(PREVIOUS), ranker=digest(RANKER),
+                 combine_orders=True)
         save(path, m)
         try:
-            result = analyze()
+            result = analyze(both=True)
             save(scores, result)
             m.update(status="complete", scores_sha256=digest(scores))
         except BaseException as exc:
@@ -159,7 +176,7 @@ def main():
         m = read_json(path)
         check(m["status"] == "complete" and m["scores_sha256"] == digest(scores)
               and m["baseline"] == digest(PREVIOUS), "Wrong page archive")
-        result = analyze()
+        result = analyze(both=m.get("combine_orders", False))
         check(result == read_json(scores), "Page decisions differ")
     print(json.dumps({o: data["summary"] for o, data in result.items()}, indent=2))
 
