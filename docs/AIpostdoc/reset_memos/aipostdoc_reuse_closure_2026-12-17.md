@@ -1,5 +1,9 @@
 # AIPostDoc reuse closure handoff
 
+**Follow-up.** The [automated review handoff](aipostdoc_review_protocols_2026-12-17.md)
+supersedes the proposed recurring reviewer study below. The original archive
+and its corrected comparison remain the reference for replay.
+
 **State at 17 December 2026, Shanghai.** The 27-hour reuse-first comparison
 is complete for the declared local scope. Work remains in the AIPostDoc lane.
 The R1 literature-survey human acceptance gate and the no-build boundary are
@@ -44,7 +48,7 @@ The consistency screen is a warning and human-review trigger. It can catch a
 same-direction pair conflict. It cannot test entailment, citation correctness
 or whether an abstention was justified.
 
-## Next action
+## Original reviewer proposal, superseded
 
 For the next proposed test, freeze new papers and a reviewer rubric before
 generating answers. Compare review with and without a conflict warning

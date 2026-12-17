@@ -25,6 +25,16 @@ class ClaimPairTests(unittest.TestCase):
                 self.assertEqual(invocation.kwargs["env"]["CUDA_VISIBLE_DEVICES"], "-1")
             return [invocation.args[0] for invocation in call.call_args_list]
 
+    def test_review_uses_the_offline_runner_with_devices_hidden(self):
+        with patch.object(sys, "argv", ["campaign", "review", "--reports"]), \
+                patch.object(campaign.subprocess, "call", return_value=0) as call:
+            self.assertEqual(campaign.main(), 0)
+            args, kwargs = call.call_args
+            self.assertEqual(args[0][:3], [sys.executable, "-B",
+                                           master.ROOT / "tests/project_benchmark/review_protocols.py"])
+            self.assertEqual(args[0][3:], ["--reports"])
+            self.assertEqual(kwargs["env"]["CUDA_VISIBLE_DEVICES"], "-1")
+
     def test_portable_check_needs_no_workspace_or_cached_environment(self):
         runner = master.ROOT / "tests/project_benchmark/review_claim_pairs.py"
         example, isolate, screen = self.calls()

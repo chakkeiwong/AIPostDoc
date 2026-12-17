@@ -1,0 +1,110 @@
+{
+  "schema_version": "ai_postdoc_decision_kernel.v1",
+  "task_class": "development benchmark",
+  "serious_task": true,
+  "real_goal": "Replace repeated audience requests to grade research decisions with reusable, executable tests across subjects, including qualifications that change with the evidence.",
+  "quality_standard": "Frozen inputs, independent expectations, sensitive controls, explicit unresolved meaning, outcome-specific scope checks and reproducible offline execution.",
+  "anti_success_modes": [
+    "Grade leakage",
+    "Treating a citation as proof",
+    "Self-grading a model",
+    "Overstating a partial check"
+  ],
+  "objective_output_contract": {
+    "output_kind": "comparison",
+    "concrete_output": "An offline review command with rejection tests, a replay of the original answers and a procedure for applying the same checks to other topics.",
+    "intended_user_or_reader": "AIPostDoc researchers testing a draft or research answer.",
+    "prior_state_to_improve_or_supersede": "One agent reviewed each reply. A consistency alarm misses plausible but wrong pairs.",
+    "required_delta": "Make the reviewer detect specific reasoning, support and outcome-specific scope errors automatically and report the decisions that still lack a test.",
+    "fake_progress_modes": [
+      "A list of questions with no runnable test",
+      "Using old grades to predict old grades"
+    ],
+    "validation_review_target": "Exercise matched successes and planted faults on distinct topics, then compare independent warnings with the corrected review only after scoring.",
+    "allowed_intermediate_outputs": [
+      "plan",
+      "test",
+      "run",
+      "review",
+      "result"
+    ]
+  },
+  "candidate_actions": [
+    {
+      "id": "conflict",
+      "action": "Reuse the consistency warning alone",
+      "expected_output_kind": "comparison",
+      "first_order_issues": [
+        {"id":"conflict0","issue":"Both answers can be reversed","solutions":[{"id":"conflict00","solution":"Retain as diagnostic","second_order_issues":[{"id":"scope","issue":"A valid citation masks a wrong decision","solutions":["Mutate direction","Swap both directions"]},{"id":"proxy","issue":"Surface success inflated","solutions":["Report unchecked obligations","Keep readability unassessed"]}]},{"id":"conflict01","solution":"Check against frozen facts","second_order_issues":[{"id":"bias","issue":"Circular evaluation","solutions":["Keep keys out of prediction inputs","Join review grades last"]},{"id":"drift","issue":"Meaning changes during replay","solutions":["Verify raw archives","Reject mismatched identifiers"]}]}]},
+        {"id":"conflict1","issue":"No test for open questions","solutions":[{"id":"conflict10","solution":"Report abstentions","second_order_issues":[{"id":"absent","issue":"Unknown evidence treated as negative","solutions":["Remove one input","Require named missing fact"]},{"id":"false","issue":"New rule challenges a valid abstention","solutions":["Test missing facts","Count false alarms separately"]}]},{"id":"conflict11","solution":"Inspect each negative","second_order_issues":[{"id":"cost","issue":"Review required for every reply","solutions":["Compute truth from facts","Reuse decisions across variants"]},{"id":"coverage","issue":"Topic overfit","solutions":["Use unrelated subjects","Load new examples as data"]}]}]}
+      ]
+    },
+    {
+      "id": "judge",
+      "action": "Use a model to read and grade every reply",
+      "expected_output_kind": "comparison",
+      "first_order_issues": [
+        {"id":"judge0","issue":"Shared errors","solutions":[{"id":"judge00","solution":"Use another reader","second_order_issues":[{"id":"bias","issue":"Circular evaluation","solutions":["Keep keys out of prediction inputs","Join review grades last"]},{"id":"cost","issue":"Review required for every reply","solutions":["Compute truth from facts","Reuse decisions across variants"]}]},{"id":"judge01","solution":"Test with counterexamples","second_order_issues":[{"id":"scope","issue":"A valid citation masks a wrong decision","solutions":["Mutate direction","Swap both directions"]},{"id":"false","issue":"New rule challenges a valid abstention","solutions":["Test missing facts","Count false alarms separately"]}]}]},
+        {"id":"judge1","issue":"Unstable grades","solutions":[{"id":"judge10","solution":"Replay saved answers","second_order_issues":[{"id":"drift","issue":"Meaning changes during replay","solutions":["Verify raw archives","Reject mismatched identifiers"]},{"id":"proxy","issue":"Surface success inflated","solutions":["Report unchecked obligations","Keep readability unassessed"]}]},{"id":"judge11","solution":"Repeat on new topics","second_order_issues":[{"id":"coverage","issue":"Topic overfit","solutions":["Use unrelated subjects","Load new examples as data"]},{"id":"cost","issue":"Review required for every reply","solutions":["Compute truth from facts","Reuse decisions across variants"]}]}]}
+      ]
+    },
+    {
+      "id": "protocol",
+      "action": "Check source decisions, structured obligations and evidence changes",
+      "expected_output_kind": "comparison",
+      "first_order_issues": [
+        {"id":"protocol0","issue":"Cases require preparation","solutions":[{"id":"protocol00","solution":"Compute from supplied observations","second_order_issues":[{"id":"coverage","issue":"Topic overfit","solutions":["Use unrelated subjects","Load new examples as data"]},{"id":"bias","issue":"Circular evaluation","solutions":["Keep keys out of prediction inputs","Join review grades last"]}]},{"id":"protocol01","solution":"Reuse existing verified keys","second_order_issues":[{"id":"drift","issue":"Meaning changes during replay","solutions":["Verify raw archives","Reject mismatched identifiers"]},{"id":"scope","issue":"A valid citation masks a wrong decision","solutions":["Mutate direction","Swap both directions"]}]}]},
+        {"id":"protocol1","issue":"Unstructured interpretation remains open","solutions":[{"id":"protocol10","solution":"Name untested obligations","second_order_issues":[{"id":"proxy","issue":"Surface success inflated","solutions":["Report unchecked obligations","Keep readability unassessed"]},{"id":"absent","issue":"Unknown evidence treated as negative","solutions":["Remove one input","Require named missing fact"]}]},{"id":"protocol11","solution":"Test constrained decisions separately","second_order_issues":[{"id":"coverage","issue":"Topic overfit","solutions":["Use unrelated subjects","Load new examples as data"]},{"id":"false","issue":"New rule challenges a valid abstention","solutions":["Test missing facts","Count false alarms separately"]}]}]}
+      ]
+    }
+  ],
+  "branch_scores": [
+    {
+      "action_id": "conflict",
+      "contract_satisfaction": 2,
+      "goal_alignment": 2,
+      "substance_gain": 1,
+      "false_success_risk": 5,
+      "reversibility": 5,
+      "information_gain": 2,
+      "supervisor_babysitting_risk": 5,
+      "rationale": "Leaves review on the researcher and misses consistent errors."
+    },
+    {
+      "action_id": "judge",
+      "contract_satisfaction": 3,
+      "goal_alignment": 3,
+      "substance_gain": 3,
+      "false_success_risk": 4,
+      "reversibility": 4,
+      "information_gain": 3,
+      "supervisor_babysitting_risk": 3,
+      "rationale": "Offers broad coverage with no independent way to settle conflicts."
+    },
+    {
+      "action_id": "protocol",
+      "contract_satisfaction": 5,
+      "goal_alignment": 5,
+      "substance_gain": 5,
+      "false_success_risk": 2,
+      "reversibility": 5,
+      "information_gain": 5,
+      "supervisor_babysitting_risk": 1,
+      "rationale": "Reusable fault tests can evaluate new responses with no recurring human grade."
+    }
+  ],
+  "pruned_branches": [
+    {
+      "action_id": "conflict",
+      "reason": "Leaves review on the researcher and misses consistent errors."
+    },
+    {
+      "action_id": "judge",
+      "reason": "Offers broad coverage with no independent way to settle conflicts."
+    }
+  ],
+  "selected_action_id": "protocol",
+  "selected_action_rationale": "Reusable fault tests can evaluate new responses with no recurring human grade.",
+  "selected_action_contract_evaluation": "Vary each decisive fact and evidence position independently, measure known misses on real responses and make new subjects runnable with the same evaluator.",
+  "stop_condition": "Complete offline checks, replay, decision and handoff. Stop affected comparisons on leakage, archive drift, invalid controls or exhausted local budget."
+}

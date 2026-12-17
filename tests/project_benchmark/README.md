@@ -1,5 +1,104 @@
 # AIPostDoc real-project development banks
 
+## Reusable review tests
+
+Run these checks from the repository root. The first uses the Python standard
+library. The second uses Poppler's `pdftotext` on tracked PDFs. The third
+requires the saved paper archives and writes a new dated result under
+`runs/aipostdoc_review_protocols_2026-12-17/`. Omit `--save` for read-only
+replay. See the [plan](../../docs/plans/aipostdoc_review_protocols_2026-12-17.md)
+and [results](../../docs/AIpostdoc/results/aipostdoc_review_protocols_2026-12-17.md).
+
+```bash
+python3 -B tests/reuse/program/campaign.py review
+python3 -B tests/reuse/program/campaign.py review --reports
+python3 -B tests/reuse/program/campaign.py review runs/aipostdoc_reuse_closure_2026-12-17 --save
+```
+
+### Add a topic
+
+Start from the [measurement example](banks/measurement/). It supplies 12
+exercises about whether two readings agree. The [integration test](test_review_protocols.py)
+answers them from the displayed measurements and changes one qualification
+to show how unsupported advice fails. Use a new folder for each bank.
+
+1. In [questions.json](banks/measurement/questions.json), give two versions
+   named `NAME_a` and `NAME_b` of one question with the same two options.
+   Put four distinct passages in each. Change one decisive passage. The
+   other decisive passage and two distractors stay fixed. Check that the
+   distractors do not supply the missing answer.
+2. In [key.json](banks/measurement/key.json), record the correct option
+   `A` or `B` and one-based evidence positions in each **original** record.
+   Derive these independently before collecting predictions.
+3. In [rules.json](banks/measurement/rules.json), specify two opposite
+   claims and map the original A and B options to verdicts for the first
+   claim. Each operand has its original passage number and a regular
+   expression with one capture and exactly one match. The available
+   operations are identifier equality, a count at most the smaller of
+   two comparators, register coverage, signed contrast and exclusion of
+   zero from an interval. See [the seven examples](banks/review_protocols_2026-12-17.json)
+   for their argument order. A different operation needs an independent
+   calculation and tests before use. Supply a defensible limit and an
+   overclaim, then a reason and next check for each result and the missing
+   record. These alternatives encode judgments once per topic.
+   Use `limits` for a shared qualification. When the qualification
+   changes, use [qualifications_by_result](banks/scope/rules.json)
+   instead. Give each complete outcome of the first claim a pair with
+   the valid limit first and an overclaim second. The choices stay the
+   same across variants. Reversing the claim leaves the underlying
+   finding and its qualification unchanged.
+4. Validate, export, then score a complete response array. The evaluator
+   owns the bank and keys. Give the assistant one exported item at a time,
+   in a fresh context, without the other variants or the keys. Save first
+   replies unchanged. Keep experiment outputs under ignored `runs/`.
+
+```bash
+campaign=tests/reuse/program/campaign.py
+bank=tests/project_benchmark/banks/measurement
+python3 -B "$campaign" review --bank "$bank"
+python3 -B "$campaign" review --bank "$bank" --export
+python3 -B "$campaign" review --bank "$bank" --answers runs/measurement-replies.json
+```
+
+Each answer copies `id` and has six fields. Set `decision` to `supported`,
+`contradicted` or `unestablished`. In `evidence` cite every available
+decisive record by its one-based **displayed** position. Copy one choice
+each for `rationale`, `qualification`, `next_check` and `conclusion`.
+For an omitted record, name the missing information and ask for it. For
+a complete record with an unknown outcome, keep that outcome open. A
+wrong field returns a nonzero status with the ID and affected field.
+A missing or repeated ID invalidates the comparison. Rerun the complete
+set after a repair. Keep the original answers for comparison.
+
+### Check which quantity a condition qualifies
+
+The [station example](banks/scope/) moves a calibration rule between air
+and soil temperature. A third version withholds the rule and requires
+abstention. Run
+the bank and the [specific swap test](test_review_protocols.py) together
+to check whether the scorer rejects applying the rule to the other
+quantity even when the verdict and citations are right.
+
+```bash
+export CUDA_VISIBLE_DEVICES=-1
+python3 -B tests/reuse/program/campaign.py review --bank tests/project_benchmark/banks/scope
+python3 -B -m pytest -q tests/project_benchmark/test_review_protocols.py -k qualification
+```
+
+### Check a report
+
+Use `review --report-bank FILE` with the same layout as the
+[report examples](banks/report_review_protocols_2026-12-17.json).
+Choose the question, observation, qualification and proposed check in the
+rendered PDF. Record the exact passages in reading order and the physical
+pages to search. The check tolerates changes in whitespace. It detects
+omission or reordering of the specified words. A faithful rewording may
+require new expectations. A contradictory sentence elsewhere may escape.
+Use this to protect an argument during revision. It cannot measure reader
+comprehension or settle whether the source supports that argument.
+
+## Original project bank
+
 The original bank has sixteen visible development cases from four committed research
 repositories. The answer key is tracked separately and is never read by the
 model runner. Task inputs contain each question and the source excerpts needed

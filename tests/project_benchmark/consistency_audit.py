@@ -27,6 +27,10 @@ from run_model import require_under_runs
 BINARY = {"supported", "contradicted"}
 
 
+def binary_conflict(left, right):
+    return left in BINARY and left == right
+
+
 def _pair_name(row_id):
     case, context = row_id.split("/", 1)
     # The bank uses the unsuffixed ID for the first claim and a trailing B for
@@ -77,7 +81,7 @@ def audit(rows, pair_scores=None):
         left, right = pair["A"], pair["B"]
         decisions = (left["decision"], right["decision"])
         binary = all(value in BINARY for value in decisions)
-        conflict = binary and decisions[0] == decisions[1]
+        conflict = binary_conflict(*decisions)
         records.append({
             "family": key[0], "context": key[1], "arm": key[2],
             "decisions": list(decisions), "binary": binary,

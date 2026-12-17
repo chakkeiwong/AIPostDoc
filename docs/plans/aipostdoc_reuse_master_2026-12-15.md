@@ -1,5 +1,78 @@
 # Reuse before development · master program
 
+## Current decision, 17 December 2026
+
+The local tool comparison and replay are complete. **Automated review is
+still in development.** Of the 83 replies that passed the citation and
+decision checks, the earlier review found 49 partial answers and one
+failure. That review came from one agent using overlapping source judgments.
+Use the checks to flag specific errors. Leave unchecked inferences open.
+
+**Next, score the first replies of a model on a new subject.** The test
+asks which quantity a condition applies to. In the
+[McFadden and Train example](../AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md#five-paper-transfer-under-the-frozen-prompt),
+all four replies using retrieved passages cited the right passage and gave
+the right verdict. Three omitted the mixing condition on simulation draws.
+One applied it to observations. This makes the example a useful regression
+case. Use a fresh development topic to test transfer.
+
+| Open problem | Next check | Evidence needed to close that case |
+| --- | --- | --- |
+| Missing evidence | Following the links recovered complete reference sets for 18 of 24 questions. [Each remaining set](../AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md#what-was-on-the-linked-pages) needs at least one other page. Search for the missing clause or formula and check it on the rendered page. | Count a set as recovered only when every required item is present. Score a justified request for missing evidence separately. |
+| Wrong scope | Use the [station example](../../tests/project_benchmark/banks/scope/) as a control. On a fresh topic, move the condition between two quantities, omit it, reverse the question and reorder the evidence. | The verdict, citation, reason, qualification, next action and conclusion must all follow the evidence. When the clause is absent, request it and leave the affected claim open. |
+| Transfer to new subjects | Prepare independent keys from source facts before collecting replies. Give the model one item at a time. Keep its first replies and record the rules and choices each topic required. | Report all fields and failures by topic across every variant. Test corrections on fresh examples. Count errors planted in the scorer tests separately from model errors. |
+| Whole-report reasoning | Give an agent in a fresh session only the [M17 survey](../AIpostdoc/literature/industry_dsge_literature_corpus_2026_07_15/10_synthesis/industry_dsge_full_content_hierarchical_m17_2026_07_23.pdf). Test recovery of the question, competing explanations, decisive evidence, limits and next decision. | Compare answers to expectations fixed before reading. On test copies, check that a changed condition alters the conclusion and faithful paraphrases preserve it. The five PDF checks only test passage order and presence. |
+
+The [scorer](../../tests/project_benchmark/review_exercises.py) now allows
+the correct qualification to change with the evidence. It caught all eight
+swaps between air and soil temperature when the verdict and citation were
+correct. The four missing-rule cases required abstention. The alternatives
+stayed identical. These are checks of the answer key and scoring program.
+
+For the next development test, freeze the new cases and expected answers
+before generation. Compare the six fields with citation and verdict alone
+on the same first replies. Verify that valid replies and justified abstentions still
+pass. A failed field calls for a targeted repair and replay of all variants.
+Ambiguous keys, leaked answers or broken controls invalidate the affected
+test. Keep confirmatory material separate. The [R1 milestone](../AIpostdoc/mission_control.md#literature-survey-acceptance-gate)
+remains open. Its final readability judgment is separate from routine
+automated review.
+
+## Reusable review tests, 17 December
+
+Use the [review command](../../tests/project_benchmark/README.md#reusable-review-tests)
+for routine checks. For each new subject, freeze two records that differ
+in a decisive fact, the valid limits on inference and the next check.
+Derive the verdict from those records. Test whether it changes with the
+fact and whether the conclusion survives an opposite question or reordered
+evidence. When a fact is missing, the answer must identify what to retrieve.
+A failed check calls for a specific correction and a repeat on every variant.
+An untested inference stays open.
+
+```bash
+export CUDA_VISIBLE_DEVICES=-1
+python3 -B tests/reuse/program/campaign.py review
+python3 -B tests/reuse/program/campaign.py review --bank tests/project_benchmark/banks/measurement
+python3 -B tests/reuse/program/campaign.py review --bank tests/project_benchmark/banks/scope
+python3 -B -m pytest -q tests/project_benchmark/test_review_protocols.py -k qualification
+python3 -B tests/reuse/program/campaign.py review --reports
+python3 -B tests/reuse/program/campaign.py review runs/aipostdoc_reuse_closure_2026-12-17
+```
+
+The last command needs the saved local archives. Append `--save` to write
+a fresh result. The original bank detected all 504 deliberately changed
+fields across 84 exercises. The measurement and scope banks add 12
+exercises each. No model has answered these 108 exercises yet.
+
+The [plan](aipostdoc_review_protocols_2026-12-17.md) and
+[results](../AIpostdoc/results/aipostdoc_review_protocols_2026-12-17.md)
+cover the three banks and two rendered reports. The replay flagged 18 of 19 failures
+and 11 of 60 partial answers in the original 112 replies. It missed
+a false assertion that the source supplied no definition. Extend the
+source tests before relying on automated judgments of prose. The
+[handoff](../AIpostdoc/reset_memos/aipostdoc_review_protocols_2026-12-17.md)
+supersedes the earlier suggestion to ask a reviewer about each answer.
+
 ## Closing the local comparisons, 17–18 December
 
 **Closed for this local comparison.** The [27-hour plan](aipostdoc_reuse_closure_2026-12-17.md)
@@ -25,7 +98,7 @@ a complete set without losing another in both catalogue orders. The
 repeated tool comparison finished all 14 pairs. Only one structured
 reply and no raw replies met the full criterion.
 
-A researcher still needs to check each inference. The model reached
+The original comparison left inference checking open. The model reached
 15 wrong decisions in 80 cases where it located the decisive passage.
 See the [corrected result](../AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md)
 and [handoff](../AIpostdoc/reset_memos/aipostdoc_reuse_closure_2026-12-17.md).
@@ -34,6 +107,7 @@ The small offline check runs without weights, scorer files or PDFs.
 ```bash
 python3 -B tests/reuse/program/campaign.py claim-pairs
 ```
+
 
 ## Four-claim baseline
 
@@ -149,10 +223,9 @@ export CUDA_VISIBLE_DEVICES=-1
 python3 -B tests/reuse/program/campaign.py claim-pairs runs/aipostdoc_reuse_closure_2026-12-17
 ```
 
-The completion closes the reuse comparison. It does not accept the R1
-literature survey, alter mission-control state, or establish product
-readiness. The next development action is a separately frozen held-out source
-bank and a repair test defined before its answers are generated.
+This closes the reuse comparison. The [current decision](#current-decision-17-december-2026)
+supersedes the earlier proposal to move directly to a held-out bank.
+The seven papers remain development examples.
 
 ## Original survey protocol and amendments, 15 December
 

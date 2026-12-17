@@ -1,0 +1,93 @@
+[
+  {
+    "id": "seeds",
+    "claims": ["The two comparisons used the same seed.","The two comparisons used different seeds."],
+    "operation": "equal",
+    "operands": [[1,"First comparison used seed (\\d+)"],[3,"Second comparison used seed (\\d+)"]],
+    "options": ["supported","contradicted"],
+    "limits": ["The particle counts differ. The signs do not identify the cause.","The sign change establishes symmetric rounding noise."],
+    "advice": {
+      "supported": ["The two recorded seed identifiers match.","Match particle counts and random draws, then locate the first discrepancy."],
+      "contradicted": ["The recorded seeds differ, even if the input series is the same.","Repeat at a common seed and particle count before tracing the discrepancy."],
+      "missing": ["The recommendation does not reveal the seed used in the second run.","Retrieve the second run’s seed."]
+    }
+  },
+  {
+    "id": "errors",
+    "claims": ["Integration meets the stated false claim criterion.","Integration fails the stated false claim criterion."],
+    "operation": "at_most_min",
+    "operands": [[2,"numbered (\\w+) for the ordinary assistant"],[2,"and (\\w+) for direct guidance"],[4,"false claim in (\\w+) trial"]],
+    "options": ["contradicted","supported"],
+    "limits": ["Trial completion alone cannot settle the false claim criterion.","Equal completion counts imply equally reliable answers."],
+    "advice": {
+      "supported": ["Integration does not exceed the smaller comparator count.","Check the trial records for missed false claims."],
+      "contradicted": ["Integration exceeds the smaller comparator count.","Inspect the unsupported claim before attributing a cause."],
+      "missing": ["The integration count is absent.","Retrieve the number of integration trials with a false claim."]
+    }
+  },
+  {
+    "id": "scope",
+    "claims": ["Waiting times fell at every registered clinic.","At least one registered clinic did not see waiting times fall."],
+    "operation": "coverage",
+    "operands": [[1,"register lists (\\w+) clinics"],[2,"fell at each of the (\\w+) distinct registered clinics"]],
+    "options": ["unestablished","supported"],
+    "limits": ["The record describes changes without identifying their cause.","The evidence identifies the cause of the declines."],
+    "advice": {
+      "supported": ["Every registered clinic has a recorded decline.","Find a credible comparison before attributing the declines to the policy."],
+      "unestablished": ["Fewer clinics have reported declines than appear on the register. The remaining outcome is unknown.","Obtain the missing clinic outcome."],
+      "missing": ["The register size is absent.","Retrieve the number of registered clinics."]
+    }
+  },
+  {
+    "id": "sign",
+    "claims": ["The two signed predictions differ at this input.","The two signed predictions coincide at this input."],
+    "operation": "contrast",
+    "operands": [[2,"Candidate predictions are (b \\+ a d and b - a d) in the same units"],[4,"evaluates a d = (-?\\d+)\\."]],
+    "options": ["supported","contradicted"],
+    "limits": ["The contrast alone cannot identify the author’s intention.","This calculation settles the author’s intention."],
+    "advice": {
+      "supported": ["Subtracting the negative version from the positive one gives a nonzero contrast.","Check the sign convention against an independent source."],
+      "contradicted": ["The contrast vanishes at this input.","Test a nonzero product with both predictions in the same units."],
+      "missing": ["The value of the product at the tested input is unavailable.","Retrieve the tested value of a d."]
+    }
+  },
+  {
+    "id": "revision",
+    "claims": ["The delivered revision matches the one that earned the score.","The delivered revision differs from the one that earned the score."],
+    "operation": "equal",
+    "operands": [[2,"scored estimator was revision (\\d+)"],[3,"manifest names revision (\\d+)"]],
+    "options": ["supported","contradicted"],
+    "limits": ["The score describes only the evaluated revision and sample.","That score establishes future performance across revisions."],
+    "advice": {
+      "supported": ["The scored and delivered identifiers agree.","Check the validation sample before extrapolating the score."],
+      "contradicted": ["The scored and delivered identifiers differ.","Rerun validation on the delivered revision."],
+      "missing": ["The delivery identifier is absent.","Read the revision from the delivery manifest."]
+    }
+  },
+  {
+    "id": "citation",
+    "claims": ["The cited link identifies the Kwa paper.","The cited link points to another paper."],
+    "operation": "equal",
+    "operands": [[1,"https://arxiv\\.org/abs/([0-9]+\\.[0-9]+)\\."],[4,", as arXiv ([0-9]+\\.[0-9]+)\\."]],
+    "options": ["supported","contradicted"],
+    "limits": ["Software task duration and supervision time measure different quantities.","This attribution establishes how long a PI can leave an agent unsupervised."],
+    "advice": {
+      "supported": ["The linked and catalogued identifiers for Kwa agree.","Check the measure used in the linked paper before citing a duration."],
+      "contradicted": ["The link differs from the catalogue entry for Kwa.","Replace the link with the identifier listed for the Kwa title."],
+      "missing": ["The actual citation link is missing.","Retrieve the identifier in the cited link."]
+    }
+  },
+  {
+    "id": "trends",
+    "claims": ["The stated rule triggers sensitivity analysis.","The stated rule allows moving to the other checks."],
+    "operation": "excludes_zero",
+    "operands": [[2,"if the pre-treatment trend interval (excludes zero)"],[3,"interval of \\[(-?\\d+),"],[3,"interval of \\[-?\\d+, (-?\\d+)\\]"]],
+    "options": ["supported","contradicted"],
+    "limits": ["The rule alone establishes neither parallel trends nor a causal effect.","Following the rule proves the policy effect is causal."],
+    "advice": {
+      "supported": ["Zero is outside the reported interval.","Pause and investigate differential trends."],
+      "contradicted": ["The reported interval contains zero.","Proceed with the remaining identification checks."],
+      "missing": ["The pre-treatment interval is missing.","Obtain the pre-treatment interval and its endpoints."]
+    }
+  }
+]

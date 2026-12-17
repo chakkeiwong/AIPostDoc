@@ -206,11 +206,14 @@ milestone completion.
 
 The active M5 iteration now serves the R1 literature-survey acceptance gate.
 PI feedback established that the prior whole survey was not acceptable even
-though bounded M6/M7 repairs improved flow and motivation. The ordered repair
-has now produced M15, a 119-page full-content candidate with Parts I--VI
-recomposed in one artifact. The next frontier is the PI's continuous
-whole-report verdict, not another short route or automated pass. M7 remains an unchanged developmental
-baseline.
+though bounded M6/M7 repairs improved flow and motivation. M15 brought
+Parts I–VI together in a single report. The [current M17 candidate](results/ai_junior_pi_r1_m17_generic_hierarchical_authoring_result_2026_07_23.md)
+has 118 pages. M7 remains the protected baseline.
+
+The [reuse program](../plans/aipostdoc_reuse_master_2026-12-15.md#current-decision-17-december-2026)
+proposes testing whether an agent can recover the argument and its limits
+from the report alone. Existing automated checks protect selected passages. The
+independent reading and the PI's verdict on the full report remain open.
 
 H7R3 and H7R4 remain incomplete or invalid evidence, and the H7R5 deterministic
 repair does not create an automatic live-run frontier. Resume model-backed H7

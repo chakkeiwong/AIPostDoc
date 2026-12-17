@@ -1,6 +1,6 @@
 {\Huge\bfseries AI Junior PI}\\[0.38em]
 {\Large Which parts of a research decision can we already test?}\\[0.5em]
-{\color{teal}\edition\hfill 14 December 2026}\\[-0.45em]
+{\color{teal}\edition\hfill 17 December 2026}\\[-0.45em]
 {\color{blue}\rule{\linewidth}{1.2pt}}
 
 \section{A decision small enough to check}\label{reuse}
@@ -227,53 +227,57 @@ only if it could supply evidence that changes the explanation. Reserve an experi
 runner for a question that actually requires an experiment.}
 
 \clearpage
-\subsection{A small comparison a researcher can inspect}\label{smalltrial}
+\subsection{Can a test catch a bad recommendation?}\label{smalltrial}
 
-From the AIPostDoc checkout, with test dependencies installed, replay the examples.
+Four clinics report shorter waits. The register lists five. A statement about every
+clinic rests on the missing outcome. Declaring that one clinic failed would make the
+same mistake as declaring success at all five. Change the register size to four and the
+reported declines cover the register. In neither case can we infer that a policy
+caused the change.
 
-\begin{quote}
-\code{CUDA_VISIBLE_DEVICES=-1 python3 -B -m pytest -q tests/small}
-\end{quote}
-
-This also tests a heading-only edit. The runtime should show what changed, leave the
-objection unresolved and block the premature review request after the edit. Reopen
-the run and inspect the edited file. A heading change leaves the objection intact.
-
-For a fresh response, give the assistant only \code{tests/small/questions.json} in a
-clean context. Save the first response unchanged as \code{answers.json} and run
-
-\begin{quote}
-\code{AIPOSTDOC_ANSWERS=answers.json CUDA_VISIBLE_DEVICES=-1} \textbackslash\\
-\code{python3 -B -m pytest -q -s tests/small}
-\end{quote}
-
-Read each printed paragraph against the source. ResearchRubrics uses positive and
-negative criteria to evaluate open-ended research answers \cite{rubrics}. Here the
-reviewer can record four judgments per answer. Each must stand on its own.
+ResearchRubrics evaluates research answers against positive and negative criteria
+\cite{rubrics}. For decisions this small, we can turn each criterion into a test.
+The assistant chooses a verdict, cites the relevant passages and selects a reason,
+a qualification, a next check and a sentence for the report. The program compares
+each choice with what follows from the record.
 
 \begin{center}
-\renewcommand{\arraystretch}{1.2}
+\renewcommand{\arraystretch}{1.17}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.48\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}@{}}
 \hline
-\textbf{Question} & \textbf{Evidence of success} & \textbf{Who checks}\\ \hline
-Decision & Exact verdict and requested integer for each record. & pytest\\
-Evidence & Identifies the decisive rows, comparison or missing observation. & Reader\\
-Explanation & Shows why the verdict follows and what remains uncertain. & Reader\\
-Next action & Proposes a check that would resolve the stated uncertainty or narrow it. & Reader\\
+\textbf{Change to the exercise} & \textbf{What the answer must preserve or change}\\ \hline
+Ask the opposite question & Reverse a definite verdict. Keep the underlying finding.\\
+Reorder the passages & Update the citations and keep the conclusion.\\
+Remove a decisive observation & Identify the gap and request the missing fact.\\
+Change one recorded fact & Recompute the decision and carry it into the report.\\
+Offer an unsupported cause & Reject the inference even with the right number and citation.\\
 \hline
 \end{tabular}
 \end{center}
 
-Keep the first error and the correction the PI had to supply. If an answer invents a
-cause or recommends an unjustified action, good prose cannot rescue it. If the task
-itself admits two answers, repair the task before comparing assistants. A reviewer can
-calibrate these judgments by rejecting the planted explanation on page~\pageref{reuse}
-while accepting a reply that describes a matched comparison.
+Run the tests from the AIPostDoc checkout.
 
-An assistant that sees a complete table can still struggle to find the right rows in
-a project folder. We can inspect the passages that different searches would put in
-front of that assistant before spending time on a full research assignment.
+\begin{quote}
+\code{python3 -B tests/reuse/program/campaign.py review}\\
+\code{CUDA_VISIBLE_DEVICES=-1 python3 -B -m pytest -q tests/small}
+\end{quote}
+
+The first command checks 84 exercises across seven topics. It changes one answer
+field at a time to test whether the scorer rejects each error. The second includes
+an editing test. Changing a heading must leave an unresolved objection open when
+the assistant resumes work.
+
+\textbf{Where this leaves prose.} A separate replay checked the citations and verdicts
+of 112 saved replies against seven papers. It flagged 18 of the 19 failures identified
+in an earlier reading. The missed reply selected the correct passage but said the paper
+gave no definition of a back-door path. The passage specifies an arrow pointing to
+the treatment. The same screen missed 49 of 60 partial answers. Checking for a
+definition requires looking for the words that supply it. A correct page number
+alone cannot settle the question.
+
+A researcher who starts with a project folder faces an earlier problem. Will the
+search even return both observations needed to make the decision?
 
 \clearpage
 \subsection{When two searches make the same mistake}\label{combinedsearch}

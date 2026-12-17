@@ -1,5 +1,13 @@
 # Reuse comparison program
 
+Run `python3 -B tests/reuse/program/campaign.py review` for offline review
+exercises. The [instructions](../../project_benchmark/README.md#reusable-review-tests)
+explain how to score another subject, check a rendered report or replay the
+original model replies. The [results](../../../docs/AIpostdoc/results/aipostdoc_review_protocols_2026-12-17.md)
+distinguish scorer controls from model behavior.
+
+## Original campaign
+
 This program stages the dated public source registry, installs compatible packages in separate CPU environments, runs small deterministic component checks, compares retrieval and local model responses on the development bank, and scores saved answers without an LLM judge. The [first registry](../../../docs/AIpostdoc/literature/ai_research_evaluation_2026_12_14/implementation_registry.jsonl) and [extension](../../../docs/AIpostdoc/literature/ai_research_evaluation_2026_12_14/extension/implementation_registry.jsonl) give the source revisions and digests. The [locks](locks/) record package versions. Package environments use Python 3.11.7, except the development-bank environment, which uses Python 3.13.13 to match the recorded bank comparison.
 
 Use a new ignored work directory for each full campaign. The model weights, ONNX tokenizer, Terrier JARs, package caches and run logs stay under that directory. Setup downloads and installs public dependencies. Smoke checks fixtures, the baseline, arithmetic, screening, component functions and restart serialization. Full also generates the two prompt conditions, runs the 160 and 320 token comparisons, tests clarified open advice and routes retrieved passages through the answer step. Score reproduces the metrics and review worksheets from saved predictions.
