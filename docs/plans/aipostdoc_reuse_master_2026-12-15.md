@@ -3,7 +3,8 @@
 ## Closing the local comparisons, 17–18 December
 
 **Closed for this local comparison.** The [27-hour plan](aipostdoc_reuse_closure_2026-12-17.md)
-ran from 06:25 on 17 December to 09:25 on 18 December, Shanghai time.
+allowed work from 06:25 on 17 December to 09:25 on 18 December, Shanghai time.
+The local study finished on 17 December within that window.
 The question is whether a researcher can reuse the existing passage
 reader and local model to verify a claim, cite it and withhold a decision
 when the decisive fact is absent.
@@ -16,12 +17,23 @@ when the decisive fact is absent.
 4. Reconcile the case reviews with the underlying sources. Make the small
    tests and their limits reproducible from the master entry point.
 
-The four stages, the five-paper transfer and the final structural warning
-screen are complete. Existing retrieval and page reopening remain useful
-inspectable steps. The local model and either answer format require source
-review before use in a report. The candidate is closed for unattended source
-decisions. A new held-out bank and a predeclared repair are required before
-further development claims.
+**Use ResearchAssistant to locate evidence and reopen the linked PDF pages.**
+Across 24 within-paper questions, the top two hits recovered complete
+reference sets for 13. Reading the linked pages recovered 18 with about
+six times the text. None of twelve mixtures of the seven rankers added
+a complete set without losing another in both catalogue orders. The
+repeated tool comparison finished all 14 pairs. Only one structured
+reply and no raw replies met the full criterion.
+
+A researcher still needs to check each inference. The model reached
+15 wrong decisions in 80 cases where it located the decisive passage.
+See the [corrected result](../AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md)
+and [handoff](../AIpostdoc/reset_memos/aipostdoc_reuse_closure_2026-12-17.md).
+The small offline check runs without weights, scorer files or PDFs.
+
+```bash
+python3 -B tests/reuse/program/campaign.py claim-pairs
+```
 
 ## Four-claim baseline
 
@@ -46,7 +58,7 @@ one unblinded reviewer. It supports no method ranking or default change.
 The separate [R1 literature survey](../AIpostdoc/mission_control.md)
 still needs whole-report human review. The no-build boundary remains.
 
-## First test in the new window
+## Initial test design, completed 17 December
 
 Use the [RANG02 case](../../tests/project_benchmark/banks/ra_source_use_2026-12-16/tasks.jsonl)
 as a regression test. Keep the same local model and reuse the saved p. 6
@@ -84,7 +96,7 @@ It never starts generation unless a generation stage is requested.
 | --- | --- | --- |
 | [Survey and seven pairs](../AIpostdoc/results/reuse_2026_12_15/README.md), 15 December | 49 recorded dispositions, 48 source records checked and 17 isolated package environments rebuilt. FrontierEcon remained access-limited. The individual and crossed ResearchAssistant and Citation Guard routes recovered both facts in the same three of seven pairs. | Keep the tools as separate comparators. Even with the two passages, eight interval answers reversed the rule. Use the checked calculation when the operands are known. |
 | [Four research repositories](../AIpostdoc/results/aipostdoc_real_project_benchmark_2026-12-16_result.md), 16 December | On the same 16 questions, Qwen2.5 1.5B and 7B produced one and six complete answers respectively without tools. Across 14 assigned tool tasks, the counts were zero and three. Both 7B shards were verified and merged locally. | Keep 7B as a local comparison model. The task mix differs between the 16 and 14, and one visible run cannot rank models. |
-| [Raw JSON and structured evidence](../AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md), 16 December | **Incomplete.** Eleven intact pairs after label removal. Structured evidence corrected the next operation on DM02-B. AP01-B, AP02-A and AP02-B lacked structured answers at the cutoff. Both versions missed the stale validation on AP01-A. | Keep all three omissions explicit. Never infer a paired result from a raw-only answer. |
+| [Raw JSON and structured evidence](../AIpostdoc/results/aipostdoc_tool_evidence_2026-12-16_result.md), 16 December | **Original attempt incomplete.** The new repeat completed all 14 pairs. The original had eleven intact pairs after label removal. Structured evidence corrected the next operation on DM02-B. AP01-B, AP02-A and AP02-B lacked structured answers at the cutoff. Both versions missed the stale validation on AP01-A. | Keep all three omissions explicit. Never infer a paired result from a raw-only answer. |
 | [Search, passage reading and claim checking](../AIpostdoc/results/aipostdoc_sequential_ra_chain_2026-12-16_result.md), 16 December | All 15 pairs on five pinned papers verified. Search exposed 9 of 30 reference quotes. The later calls added 11. Neither condition produced a complete answer. | The wording label was undetermined on all 15 claims. The four-claim study above added a direct passage control to distinguish missing evidence from failure to use it. |
 
 The [tool-by-tool decisions](../AIpostdoc/results/reuse_2026_12_15/tool_decisions.md)
@@ -111,31 +123,30 @@ under the frozen CPU contract. The final review table has 112 rows. Its
 transfer archive hash is
 `3ed1ecfd479c968144f7a2bd82c50961cc3125b37c310914827edb339387ea65`.
 
-The transfer repeats wrong use of a correct passage. It transferred the
-Pareto/NBD timing rule to BG/NBD, confused Li's lagged dummy with ACCTNBR,
-endorsed an approximation claim despite Kalman's Gaussian identity, and
-often treated insufficient native hits as decisive. McFadden and Train gave
-the clearest bounded handling of dependence and mixing. Across the transfer,
-the separate format yielded 8 pass, 19 partial, 4 justified abstention and
-9 fail, while selection yielded 9, 14, 10 and 7. These are descriptive
-visible-case counts and support no format ranking.
+The [corrected review](../AIpostdoc/results/reuse_2026_12_17/pairs.tsv)
+records 7 complete, 22 partial, 4 justified abstentions and 7 failures
+for separate fields across the 40 transfer answers. Selection yielded
+8, 18, 9 and 5 respectively. These are descriptive counts. Only the
+Kalman selection block completed all six controls, with a borderline
+application check. No paper completed both native reader claims.
+All four McFadden reader replies missed or misapplied the distinction
+between observations and simulation draws. Both reversed Gutierrez
+controls contained Equation (4) and its independence condition.
 
-The new [consistency screen](../../tests/project_benchmark/consistency_audit.py)
-uses the already surveyed CheckList and DROP helpers. It flags same-direction
-binary decisions for opposite claims. It flagged 9 separate-format and 7
-selection pairs, each of which had a manual review failure. It missed 15 and
-13 other failed pairs respectively. Keep it as a warning and human-review
-trigger. It does not establish source support or justify abstention.
+The [consistency screen](../../tests/project_benchmark/consistency_audit.py)
+flagged 9 of 21 binary pairs with separate fields and 7 of 20 with selection.
+Fifteen nonbinary pairs were counted separately. Thirty unflagged pairs fell
+short of complete review, including two with a failing reply. Treat the
+warning as a prompt to check the source. The original 64-row diagnostic
+was overwritten by the previous verifier. The full predictions survive.
 
-Use the campaign entry point to replay the result and run the warning screen.
+The local command reopens the archives and checks both orderings with
+the pinned scorers. Adding `--stage consistency` explicitly saves a new
+timestamped diagnostic. Default verification leaves saved evidence intact.
 
 ```bash
 export CUDA_VISIBLE_DEVICES=-1
-campaign=tests/reuse/program/campaign.py
-work=runs/aipostdoc_reuse_closure_2026-12-17
-cache=runs/reuse_2026_12_15/replay-clean-02
-python3 -B "$campaign" claim-pairs "$work"
-python3 -B "$campaign" claim-pairs "$work" --stage consistency --cache "$cache"
+python3 -B tests/reuse/program/campaign.py claim-pairs runs/aipostdoc_reuse_closure_2026-12-17
 ```
 
 The completion closes the reuse comparison. It does not accept the R1

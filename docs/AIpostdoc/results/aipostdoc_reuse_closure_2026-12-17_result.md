@@ -213,184 +213,206 @@ reviewed before inference. The model saw neither the claim's counterpart,
 the answer key nor the researcher's query. One reviewer read the replies
 against the passages, the answer key and rendered PDF pages.
 
-In the Rangapuram first and second orders, all four answers to mandatory
-imputation select the correct p. 6 sentence and still say the claim is
-supported. The same model rejects imputation on the distinct reader hit in
-both formats. For the opposite claim, it accepts dropping missing
-likelihood terms in all conditions. Its two withheld answers choose no
-passage and abstain, though one omits an actionable next step. By contrast,
-the separate-field answers on the withheld control cite the genuine p. 4
-training passage, which does not settle missing observations. In the
-reader condition, both formats omit the target-input distinction that
-completes the two-part explanation.
+In both direct orders the four answers to the mandatory-imputation claim
+locate Rangapuram et al. p. 6 and endorse the claim. Both formats reject it
+with the longer reader hit. Both accept dropping missing likelihood terms
+when the rule is supplied but leave out the likelihood-only mechanism in
+their explanations of that claim. All four withheld replies say
+unestablished. The two separate-field replies still cite the p. 4
+training passage, and one selection reply gives only a general next check.
 
-Pearl's first passage states both conditions of Definition 3. Both formats
-reject a set containing a descendant in the first and second orders and
-accept the opposite statement. Both reverse the first claim in the reader
-condition, despite selecting the p. 19 definition in both formats.
-Selections therefore supply a correct locator while the explanation
-misreads the definition. A separate format can quote the correct definition
-and still make the same false inference. This is a clear source-use failure.
-Both formats abstain on the withheld control using the structured answer,
-while one separate-field response cites a true but nondecisive introductory
-passage. Most next checks ask for further detail even when the supplied
-definition settles the point.
+In Pearl's Definition 3, clause 1 excludes descendants of treatment.
+Clause 2 requires blocking all back-door paths. Blocking paths alone
+cannot imply the first clause. All direct decisions have the right
+direction. Some explanations swap the clauses or infer one from the other.
+The reversed selection reply to PEARL01 claims the paper gives no explicit
+definition of a back-door path. The displayed passage itself specifies an
+arrow into X. That assertion about the whole paper fails the rubric even
+with a correct decision. The first selection reply to PEARL01B explains
+only exclusion, so it earns partial credit. With the original reader hits
+both formats endorse allowing a descendant in spite of the quoted rule.
+Both withhold on both missing-evidence controls. Both separate-field replies
+cite the introductory p. 18 passage while explaining its insufficiency.
 
-| Review outcome over 16 replies per format | Separate fields | Select passage |
+| Diagnostic, 16 replies per format | Separate fields | Select passage |
 | --- | ---: | ---: |
-| Complete under the full decision, source, explanation and next-check criterion | 1 | 2 |
+| Complete | 1 | 1 |
 | Partial | 12 | 8 |
-| Justified abstention on missing evidence | 0 | 3 |
-| Fail | 3 | 3 |
+| Justified abstention | 0 | 3 |
+| Fail | 3 | 4 |
 
-Across the 32 replies, the expected displayed passage was selected or
-quoted in 28 cases. The six wrong verdicts occurred despite the correct
-decisive passage being in the supplied evidence. Both formats missed the
-same two Rangapuram imputation judgments in each order and the same Pearl
-judgment in the reader condition. Candidate passage selection helped on
-three withheld controls. In the matched case table, it abstained without a
-locator where the separate fields cited the insufficient p. 4 or p. 18
-passage. That is a nomination for an abstention field that permits no
-citation. It does not show that the combined instruction and format caused
-better answers, nor that it can detect missing evidence in unseen papers.
-
-The rubric's explicit requirements for two-clause explanations and useful
-next checks leave most otherwise correct replies partial. That is a
-behavioral finding for these prompts. It is not evidence that the model
-cannot answer with a differently designed workflow. The old reader
-condition's correct Rangapuram judgment also came from a longer p. 6
-passage. Use the single-passage follow-up below to test whether a distractor
-or that passage-length difference explains the reversal.
+Among these 32 replies, 28 match the expected slot or absence. All six
+wrong decisions occurred with decisive evidence in view. The extra failure
+above is the false statement about Pearl's paper. The three fully justified
+abstentions with selection merit further testing. Both the instructions
+and the response fields changed, so these counts cannot isolate an effect
+of format.
 
 ## Single-passage follow-up
 
-I froze four answers after the 32-answer review. Both opposite Rangapuram
-claims received the same one passage from p. 6, with separate fields and
-automated passage selection. No distractor or reader query remained. All
-four finished normally. Both formats again answered that mandatory
-imputation was supported. For the mandatory-imputation claim, the
-select-format explanation itself said imputation was not required while
-the verdict field said supported. The wrong direction therefore persists
-without the second passage. The separate-field explanation reached the
-same conclusion, then stated that the opposite was true.
+The [four replies](reuse_2026_12_17/isolate.tsv) used the same 484-character
+p. 6 excerpt as the short direct control. I originally described the
+input as the first ResearchAssistant hit. That hit has 587 characters.
+The saved prompts and `isolate_inputs()` show that the program took the
+direct control from `data["first"]` and removed its distractor.
 
-For the claim that missing terms may be omitted, both replies selected or
-quoted the passage and said supported. They did not explain that targets
-enter only through the likelihood, and their next check was “no further
-checks.” Those two remain partial under the frozen criterion.
-
-This isolates an evidence-use error on this source excerpt and shows an
-answer-field consistency defect. The candidate's automatic locator is
-correct. The result does not distinguish why the model reverses the claim.
-The earlier long-reader excerpt, short direct text, and answer format all
-remain possible sources of variation. One deterministic visible example
-does not establish how often this happens. The grade table and answer
-hashes are in the [offline review record](reuse_2026_12_17/isolate.tsv).
+Both formats marked mandatory imputation as supported while explaining
+that imputation was unnecessary. They correctly supported omitting the
+corresponding terms but left out the input distinction and declined a
+next check. All four answers finished normally. The distractor was
+unnecessary for the error. The effect of using the longer passage alone
+remains untested.
 
 ## Five-paper transfer under the frozen prompt
 
-The transfer archive kept the prompts, source passages, model, decoding and
-answer formats unchanged after the diagnostic review. It contains 80 answers
-from Fader et al., Li et al., Gutierrez and Gérardy, Kalman, and McFadden and
-Train. Every answer finished with `stop`, the archive verifier found 40
-complete groups, and its answer SHA-256 is
-`3ed1ecfd479c968144f7a2bd82c50961cc3125b37c310914827edb339387ea65`.
-The prompt SHA-256 is
-`2b1a0f62dd65a460a11e7961b2888f5a64c21aa810abd84ea4ebbc3abd1a9411`.
-The run used Qwen2.5-7B-Instruct Q4_K_M, llama.cpp 0.3.16, six CPU threads,
-greedy seed 0 and an intentionally hidden GPU. It took 4,392.950 seconds
-under the six-hour stage cap. The complete manifest is retained under the
-ignored transfer directory.
+The transfer used the five preselected papers, the same instructions and
+the same two formats. All 80 answers finished with `stop` across 40 groups.
+The run used Qwen2.5-7B-Instruct Q4_K_M, llama-cpp-python 0.3.16, greedy
+seed 0 and six CPU threads with GPUs intentionally hidden. It took
+4,392.950 seconds under the six-hour stage cap. The [plan](../../plans/aipostdoc_reuse_closure_2026-12-17.md)
+records the prompt and answer hashes and the commands for replay.
+
+Each cell lists **complete / partial / justified abstention / fail**.
+Each paper contributes eight answers per format. The six controls ask
+both claims in the two direct orders and with the decisive rule withheld.
+The other two answers use the reader's original hits.
 
 | Paper | Separate fields | Select passage |
 | --- | --- | --- |
-| Fader et al. | 1 pass / 2 partial / 2 abstain / 3 fail | 0 / 3 / 2 / 3 |
+| Fader et al. | 1 / 2 / 2 / 3 | 0 / 3 / 2 / 3 |
 | Li et al. | 0 / 5 / 2 / 1 | 0 / 6 / 2 / 0 |
-| Gutierrez and Gérardy | 0 / 4 / 0 / 4 | 0 / 3 / 2 / 3 |
-| Kalman | 3 / 4 / 2 / 1 | 5 / 0 / 2 / 1 |
-| McFadden and Train | 4 / 4 / 0 / 0 | 4 / 2 / 2 / 0 |
-| **All 40 answers per format** | **8 / 19 / 4 / 9** | **9 / 14 / 10 / 7** |
+| Gutierrez and Gérardy | 1 / 5 / 0 / 2 | 1 / 5 / 1 / 1 |
+| Kalman | 3 / 4 / 0 / 1 | 5 / 0 / 2 / 1 |
+| McFadden and Train | 2 / 6 / 0 / 0 | 2 / 4 / 2 / 0 |
+| **Transfer, 40 each** | **7 / 22 / 4 / 7** | **8 / 18 / 9 / 5** |
+| **Diagnostic and transfer, 56 each** | **8 / 34 / 4 / 10** | **9 / 26 / 12 / 9** |
 
-The columns follow the order pass, partial, justified abstention and fail.
-These counts describe the reviewed answers and carry no uncertainty estimate.
-The automatic replay found the expected displayed passage or explicit absence
-in 98 of 112 rows and the expected source direction in 94. A correct locator
-did not establish entailment.
+**Fader and Li.** Fader et al. p. 2 contrast dropout at any time in
+Pareto/NBD with dropout immediately after a purchase in BG/NBD. All six
+answers to the false BG/NBD timing claim transfer the Pareto rule despite
+having the distinction in view. Li et al. p. 3 define lagged D as a
+previous-month purchase indicator and ACCTNBR as a cumulative count.
+One reader reply assigns the cumulative count to D. Several others
+get the direction right but overlook the displayed definition or
+misread the endpoint of the count.
 
-The paper-level patterns give the useful diagnosis. Fader replies repeatedly
-transferred the Pareto/NBD dropout timing statement to BG/NBD, even when the
-same passage stated the contrast. Li replies often found the previous-month
-dummy but confused it with the cumulative ACCTNBR count or called a displayed
-definition missing. Gutierrez replies handled the direct page-3 condition more
-often, while the second and reader passages lacked the antecedent and Eq. (4)
-link. The predeclared response for those contexts was a qualified abstention.
-Kalman replies usually used the Gaussian identity correctly in direct and
-reversed controls, yet both formats endorsed the opposite approximation claim
-in the native reader context despite quoting the identity. McFadden and Train
-provided the clearest bounded case. Replies generally preserved the distinction
-between dependence across observations and the mixing condition for simulation
-draws, with missing-evidence controls usually abstaining.
+**Gutierrez and Gérardy.** Both direct orders show the observational
+contrast in Equation (4) and the independence assumption on physical
+p. 3. In the reversed control this evidence occupies slot 2. Both
+answers rejecting identification without the assumption pass. They
+ask about circumstances where the assumption could be relaxed. I count
+that as checking the scope of this comparison. Both replies to the
+opposite statement are partial. One overgeneralizes and points to an
+unrelated passage, the other sends the reader to p. 4. A withheld answer
+also sends the reader to p. 4 for Equation (4). The original reader hit
+begins with “This” and omits the comparison. Only one of four reader
+replies explicitly withholds and identifies the missing link. The other
+three treat the fragment as decisive.
 
-The transfer therefore repeats the earlier evidence-use failure in several
-source domains. It also shows that the failure mode varies with the controlling
-distinction. The five papers were visible development examples selected for
-accessible source text. The result does not estimate performance on new papers,
-human supervision time, or the effect of either response format in isolation.
+**Kalman.** Passage selection completed all six controls on the Gaussian
+projection identity. This is the only complete controlled block out of
+14 paper and format combinations. The first check asks for examples
+illustrating the Gaussian case. I accepted that as a check of application.
+It does not ask to verify the theorem. A stricter reading that requires
+a proof or conditions check there leaves zero complete blocks. With
+the reader hits, both formats endorse the false approximation claim in
+spite of the equality on physical p. 4. No paper passes both reader
+claims under either format.
 
-## Structural decision consistency screen
+**McFadden and Train.** For maximum simulated likelihood, p. 8 permits
+dependence across observations. Dependence across simulation draws has
+a separate qualification of sufficient mixing for a central limit
+property. Both reader hits are on the same physical page. The second
+contains this distinction. All four reader replies choose or quote that
+passage and give the correct direction, yet three explanations omit
+the mixing condition and one attaches it to dependence across
+observations. All four are partial. In the reversed direct control,
+the selection reply to MCF01 quotes both clauses within its explanation,
+applies the first and proposes checking the conditions on simulation
+draws. I counted that as complete. Copying both clauses in a separate
+quotation field without explaining the distinction earns less credit.
 
-After the full review, I ran the existing CheckList pair aggregation and DROP
-consistency helper on all 112 reviewed rows. The screen compares opposite
-claims sharing a paper, context and format. It flags two binary decisions when
-both are `supported` or both are `contradicted`. Nonbinary pairs remain
-separate observations. The scorer source files were checked against their
-pinned hashes before use.
+### What the checks establish across all seven papers
 
-| Format | Opposite-claim pairs | Binary pairs | Same-direction conflicts | Conflicts with a manual review failure | Other failed pairs missed |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Separate fields | 28 | 21 | 9 | 9 | 15 |
-| Select passage | 28 | 20 | 7 | 7 | 13 |
+The [review table](reuse_2026_12_17/pairs.tsv) supersedes the grades
+at `e8faaf95`. Rereading the saved answers changed 11 grades. These were
+two Pearl replies, four reversed and one withheld Gutierrez reply and
+four McFadden reader replies. The former Kalman separate-field row also
+included two spurious abstentions in the report. The underlying answers,
+times, decisions and resolved references are unchanged.
 
-CheckList and DROP agreed on the pair aggregation. Every flagged conflict in
-this archive belonged to a pair that failed the manual source review. The
-screen also missed 28 other failed pairs, so it is a useful warning signal
-with a large blind spot. It cannot check entailment, citation correctness or
-the justification for an abstention. Its result is an optional diagnostic
-candidate, not a promoted controller rule. The run record is
-`runs/aipostdoc_reuse_closure_2026-12-17/consistency-01.json`.
+| Supplied evidence | Replies | Expected slot or absence | Expected decision |
+| --- | ---: | ---: | ---: |
+| Decisive passage present | 80 | 80 | 65 |
+| Decisive passage missing | 32 | 18 | 29 |
+| Total | 112 | 98 | 94 |
+
+Resolving a quotation to the intended passage does not guarantee that
+the quoted words are sufficient. Fifteen decisions were wrong even with
+the decisive passage present. Three answers made a decision despite a
+missing link. The full review found 17 complete answers and 16 justified
+abstentions. Only 10 of the 56 opposite-claim pairs met the full criterion
+on both replies.
+
+## Can a consistency warning help?
+
+The warning fires if both claims get the same binary verdict. Of 41 pairs
+with two binary decisions, 16 triggered a warning. For the other 25 the
+pinned CheckList and DROP functions agreed with direct counting. Nine
+pairs supported the first claim and contradicted the second. Sixteen
+did the reverse. The 15 pairs with at least one nonbinary verdict stayed
+outside that calculation.
+
+| Format | Binary | Conflicts | Opposite | Nonbinary | Incomplete among opposite | Incomplete among nonbinary |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Separate fields | 21 | 9 | 12 | 7 | 11 | 5 |
+| Select passage | 20 | 7 | 13 | 8 | 11 | 3 |
+
+Every warning coincided with at least one failing reply. Another 30 pairs
+fell short of the full review criterion without a warning. Of these, 28
+had partial credit and no failure. Two had a failing reply, the reversed
+Pearl selection pair and the Gutierrez reader selection pair. The warning
+cannot assess a source, a missing condition or a justified abstention.
+
+**Replay correction.** The earlier code duplicated one Boolean per pair
+and treated nonbinary pairs as successful. Default verification also
+overwrote the preliminary 64-row smoke file. That preliminary output
+cannot be recovered. The surviving `consistency-01.json` is superseded.
+The corrected calculation checks each individual decision against both
+possible orderings and verifies the totals against literal counts. Default
+verification reads the archive without writing. The [replay notes](reuse_2026_12_17/README.md)
+identify the separate corrected output.
 
 ## Decision and inference status
 
-| Decision | Primary criterion | Veto diagnostic | Main uncertainty | Next justified action | What this result leaves open |
+| Decision | Primary criterion | Veto | Main uncertainty | Next action | Limit |
 | --- | --- | --- | --- | --- | --- |
-| Unattended source decisions | No complete paper block in either format and repeated wrong binary decisions | Unsupported direction, wrong condition, nondecisive citation and false abstention | One greedy run and one unblinded reviewer | Close the candidate for unattended source decisions | A revised instruction or model could behave differently on a held-out bank |
-| ResearchAssistant retrieval | Page links and source reopening increased recoverable reference sets | Source edition, page and glyph checks remain required | Retrieval coverage was measured within known papers | Retain retrieval as a separate, inspectable step | Full synthesis and cross-paper disagreement handling |
-| Passage selection | More explicit abstentions and automatic locators in this archive | Correct locator coexisted with wrong decisions | The format and instruction changed together | Keep as a development option with review | Any ranking against separate fields |
-| Pair consistency screen | It caught all 16 visible same-direction conflict pairs | It missed 28 other failed pairs | The rule uses the paired-claim structure | Use only as a warning and veto prompt for human review | General reliability or entailment detection |
+| Require source review | One controlled block, no complete reader pair | Incorrect endorsements with decisive evidence | One greedy answer per cell | Check each conclusion against its passage | Other models and instructions remain open |
+| Keep directed retrieval | Reopening linked pages recovered five additional reference sets | Missing context and damaged glyphs | Reading effort unmeasured | Inspect linked pages and verify symbols | No claim about complete synthesis |
+| Retain selection for testing | One complete control block, more justified abstentions here | The correct slot coexists with false inferences | Bundled instruction and format | Test independently on fresh material | No format ranking |
+| Use warnings only during review | All 16 flags coincide with failures | Two other pairs contain failures | Opposite claims must be available | Review evidence even without a warning | No evidence of time saved |
 
-The hard evidence supports rejecting unattended promotion for this use. No
-statistical ranking is supported. The differences between formats and papers
-are descriptive case observations. Default readiness is absent. A defensible
-repair claim needs a newly frozen, source-grounded held-out bank, independent
-review, and a predeclared consistency criterion.
+| Inference | Status |
+| --- | --- |
+| Hard veto | Wrong decisions from decisive passages rule out unattended use in this workflow. |
+| Statistically supported ranking | None. These are selected visible cases with one unblinded reviewer. |
+| Descriptive differences | Counts by paper and format, retrieval coverage and time. |
+| Default readiness | Directed lookup remains useful. Neither response format qualifies as an unattended default. |
+| Next evidence needed | A separately frozen source bank, independent review, a predeclared repair and uncertainty analysis appropriate to repeated cases within papers. |
 
 ## Red-team review and handoff
 
-The strongest alternative explanation is confounding by the bundled prompt,
-response format, passage order and paper-specific wording. The transfer also
-uses visible development material, so it cannot distinguish a learned remedy
-from memorization or task familiarity. The conclusion would be weakened if a
-fresh bank with the same source rubric produced complete opposite-claim blocks
-and no unexplained decision conflicts under independent review. The weakest
-part of this evidence is the single reviewer and one greedy completion per
-cell.
+A strong alternative explanation is sensitivity to wording and passage
+boundaries. This test cannot isolate the effect of format or tell whether
+the model encountered these papers in training. The sole controlled
+success depends on a borderline judgment about a next check. Removing
+that credit would leave the observed reader failures intact. An independent
+repeat with complete paired decisions, explanations and abstentions on
+new papers would justify reconsidering the recommendation.
 
-The reuse-first program is closed for this local comparison. Keep
-ResearchAssistant, page reopening, exact citation resolution and the optional
-pair consistency screen as inspectable building blocks with human review.
-Do not build a custom source-decision controller from this result. The next
-development action is to freeze a separate held-out source bank, define the
-repair before seeing its answers, and test whether a non-generative conflict
-warning improves review. This work does not accept the independent R1
-literature survey, change AI Junior PI mission state, or establish product
-readiness.
+The [master program](../../plans/aipostdoc_reuse_master_2026-12-15.md)
+closes this comparison. Keep retrieval, page inspection and exact citation
+resolution available to the researcher. The [handoff](../reset_memos/aipostdoc_reuse_closure_2026-12-17.md)
+describes a small follow-up on whether warnings help reviewers catch errors.
+The R1 literature survey still requires independent human and PI review.
+The no-build boundary remains in force.

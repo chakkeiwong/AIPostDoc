@@ -27,7 +27,13 @@ class ClaimPairTests(unittest.TestCase):
 
     def test_portable_check_needs_no_workspace_or_cached_environment(self):
         runner = master.ROOT / "tests/project_benchmark/review_claim_pairs.py"
-        self.assertEqual(self.calls(), [[sys.executable, runner, "--example"], [sys.executable, runner]])
+        example, isolate, screen = self.calls()
+        self.assertEqual(example, [sys.executable, runner, "--example"])
+        self.assertEqual(isolate, [sys.executable, runner, "--isolate"])
+        self.assertEqual(screen[0], sys.executable)
+        self.assertEqual(screen[1].name, "consistency_audit.py")
+        self.assertEqual(screen[2].name, "pairs.tsv")
+        self.assertEqual(len(screen), 3)
 
     def test_offline_replay_never_generates_and_stops_at_the_first_failure(self):
         calls = self.calls(self.work, "--cache", self.cache)
@@ -36,6 +42,8 @@ class ClaimPairTests(unittest.TestCase):
                        master.ROOT / "tests/project_benchmark/repeat_tool_evidence.py",
                        self.work / "envelope-01"], [call[:3] for call in calls])
         self.assertEqual(calls[-1][0], self.cache / "envs/bank/bin/python")
+        self.assertEqual(calls[-1][2:], [master.ROOT / "docs/AIpostdoc/results/reuse_2026_12_17/pairs.tsv",
+                                         "--upstream"])
         self.assertEqual(calls[-2][-1], "--isolate")
         self.assertEqual(calls[-3][-1], "--upstream")
         self.assertEqual(len(self.calls(self.work, result=1)), 1)
@@ -53,7 +61,9 @@ class ClaimPairTests(unittest.TestCase):
         consistency, = self.calls(self.work, "--stage", "consistency", "--cache", self.cache)
         self.assertEqual(consistency[0], self.cache / "envs/bank/bin/python")
         self.assertEqual(consistency[1], master.ROOT / "tests/project_benchmark/consistency_audit.py")
-        self.assertEqual(consistency[-1], self.work / "consistency-01.json")
+        self.assertEqual(consistency[-1], "--upstream")
+        self.assertEqual(consistency[-2].parent, self.work)
+        self.assertRegex(consistency[-2].name, r"^consistency-\d+T\d+Z\.json$")
         isolate, verify_isolate = self.calls(self.work, "--stage", "isolate")
         self.assertEqual(isolate[2:], ["generate", self.work / "isolate-01"])
         self.assertEqual(verify_isolate[2:], ["verify", self.work / "isolate-01"])

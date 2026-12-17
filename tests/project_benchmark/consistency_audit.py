@@ -8,57 +8,63 @@ whether a quoted passage supports a claim.
 """
 
 import argparse
-import csv
+from collections import defaultdict
 from datetime import datetime, timezone
 import hashlib
 import json
-from collections import defaultdict
+import os
 from pathlib import Path
 import platform
-import os
 import subprocess
 import sys
 import time
 
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tests/reuse"))
-import compare  # noqa: E402
-
-# The reuse comparison loads the pinned CheckList and DROP helpers from its
-# configured cache.  This path is ignored and is used only when the optional
-# scorer archive is present.
-if compare.CACHE.exists():
-    sys.path.insert(0, str(compare.CACHE))
-
+from claim_sources import BANK, bank
+from collect_tool_outputs import ROOT, read_jsonl
+from review_claim_pairs import audit as validate_reviews, read_reviews
+from run_model import require_under_runs
 
 BINARY = {"supported", "contradicted"}
-FIELDS = ("id", "arm", "slot", "decision", "grade", "reason", "seconds", "answer_sha256")
-
-
-def read_reviews(path):
-    with path.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\t")
-        if tuple(reader.fieldnames or ()) != FIELDS:
-            raise ValueError("unexpected review columns")
-        return list(reader)
 
 
 def _pair_name(row_id):
     case, context = row_id.split("/", 1)
     # The bank uses the unsuffixed ID for the first claim and a trailing B for
-    # its opposite claim, for example RANG01 and RANG01B.
+    # its opposite claim, for example RANG02 and RANG02B.
     return (case[:-1], context, "B") if case.endswith("B") else (case, context, "A")
 
 
-def audit(rows):
+def check_orderings(records, pair_scores):
+    """Cross-check both possible orders using the decisions of the individual claims."""
+    binary = [r for r in records if r["binary"]]
+    if not binary:
+        return None  # The upstream helpers have no defined score for an empty set.
+    counts = {}
+    for first, second in (("supported", "contradicted"), ("contradicted", "supported")):
+        matches = {}
+        for r in binary:
+            name = f"{r['family']}/{r['context']}/{r['arm']}"
+            matches[name + "_a"] = r["decisions"][0] == first
+            matches[name + "_b"] = r["decisions"][1] == second
+        scores = pair_scores(matches)
+        expected = sum(r["decisions"] == [first, second] for r in binary)
+        if scores["pairs"] != expected or scores["cases"] != sum(matches.values()):
+            raise ValueError("Scorer disagrees with individual decisions or opposite-pair counts")
+        counts[first + "_first"] = expected
+    if sum(counts.values()) != sum(not r["conflict"] for r in binary):
+        raise ValueError("Binary totals disagree")
+    return dict(binary_pairs=len(binary), **counts)
+
+
+def audit(rows, pair_scores=None):
     grouped = defaultdict(dict)
     for row in rows:
         family, context, suffix = _pair_name(row["id"])
         key = (family, context, row["arm"])
-        if key in grouped:
-            if suffix in grouped[key]:
-                raise ValueError(f"duplicate pair row: {key}")
+        if suffix in grouped[key]:
+            raise ValueError(f"duplicate pair row: {key}")
+        if row["decision"] not in BINARY | {"unestablished", "conditional", "other"}:
+            raise ValueError(f"unexpected decision: {key}")
         grouped[key][suffix] = row
 
     if not grouped:
@@ -80,12 +86,6 @@ def audit(rows):
             "review_pass": all(g in ("pass", "abstain") for g in (left["grade"], right["grade"])),
         })
 
-    passed = {f"{r['family']}/{r['context']}/{r['arm']}_{suffix}": not r["conflict"]
-              for r in records for suffix in ("a", "b")}
-    # The existing CheckList and DROP implementations must agree on this
-    # paired Boolean aggregation.  The imported scorers never see the answer
-    # text and cannot award a source-faithfulness grade.
-    pair_score = compare.pair_scores(passed)
     conflicts = [r for r in records if r["conflict"]]
     by_arm = {}
     for arm in sorted({r["arm"] for r in records}):
@@ -93,18 +93,24 @@ def audit(rows):
         by_arm[arm] = {
             "pairs": len(subset),
             "binary_pairs": sum(r["binary"] for r in subset),
+            "opposite_pairs": sum(r["binary"] and not r["conflict"] for r in subset),
+            "nonbinary_pairs": sum(not r["binary"] for r in subset),
             "conflicts": sum(r["conflict"] for r in subset),
             "review_pass_pairs": sum(r["review_pass"] for r in subset),
             "conflicts_with_review_failure": sum(r["conflict"] and not r["review_pass"] for r in subset),
             "conflicts_with_review_pass": sum(r["conflict"] and r["review_pass"] for r in subset),
-            "nonconflict_review_failures": sum(not r["conflict"] and not r["review_pass"] for r in subset),
+            "opposite_incomplete": sum(r["binary"] and not r["conflict"] and not r["review_pass"]
+                                       for r in subset),
+            "nonbinary_incomplete": sum(not r["binary"] and not r["review_pass"] for r in subset),
+            "unflagged_with_fail_grade": sum(not r["conflict"] and "fail" in r["grades"] for r in subset),
             "conflict_cases": [f"{r['family']}/{r['context']}" for r in subset if r["conflict"]],
         }
     return {
         "rule": "flag same supported/contradicted decision for an opposite-claim pair",
         "scope": {"rows": len(rows), "pairs": len(records)},
         "by_arm": by_arm,
-        "checklist_drop_pair_score": pair_score,
+        "checklist_drop_orderings": check_orderings(records, pair_scores) if pair_scores else None,
+        "nonbinary": [r for r in records if not r["binary"]],
         "conflicts": conflicts,
         "nonclaims": [
             "The screen does not assess source entailment or citation correctness.",
@@ -114,32 +120,64 @@ def audit(rows):
     }
 
 
+def save_result(path, result):
+    with path.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reviews", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?", help="Create a new local run file")
+    parser.add_argument("--upstream", action="store_true", help="Check both orderings with pinned scorers")
     args = parser.parse_args()
+    if args.output and not args.upstream:
+        parser.error("Saving a run requires --upstream")
     start = time.monotonic()
-    compare.check_sources()
-    result = audit(read_reviews(args.reviews))
-    def digest(path):
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    result["run_manifest"] = {
-        "command": sys.argv,
-        "git": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "python": sys.version,
-        "platform": platform.platform(),
-        "gpu": "intentionally hidden" if os.environ.get("CUDA_VISIBLE_DEVICES") == "-1" else "not declared",
-        "threads": os.environ.get("OMP_NUM_THREADS", "not declared"),
-        "input": str(args.reviews),
-        "input_sha256": digest(args.reviews),
-        "scorer_cache": str(compare.CACHE),
-        "scorer_sha256": {name: digest(compare.CACHE / name) for name in ("expect.py", "consistency.py")},
-        "started_utc": datetime.now(timezone.utc).isoformat(),
-        "elapsed_seconds": round(time.monotonic() - start, 3),
-    }
-    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"output": str(args.output), "scope": result["scope"], "by_arm": result["by_arm"]}, indent=2))
+    started = datetime.now(timezone.utc).isoformat()
+    reviews = read_reviews(args.reviews)
+    keys = read_jsonl(BANK / "answer_key.jsonl")
+    if [t["id"] for t in bank()[2]] != [k["id"] for k in keys]:
+        raise ValueError("Claim bank and key differ")
+    validate_reviews(reviews, keys)
+    pair_scores = None
+    if args.upstream:
+        sys.path.insert(0, str(ROOT / "tests/reuse"))
+        import compare
+
+        compare.check_sources(only={"expect.py", "consistency.py"})
+        sys.path.insert(0, str(compare.CACHE))
+        pair_scores = compare.pair_scores
+    result = audit(reviews, pair_scores)
+    if args.output:
+        require_under_runs(args.output, "output")
+
+        def digest(path):
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+
+        result["run_manifest"] = {
+            "command": sys.argv,
+            "git": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+            "script_sha256": digest(Path(__file__)),
+            "python": sys.version,
+            "platform": platform.platform(),
+            "gpu": "intentionally hidden" if os.environ.get("CUDA_VISIBLE_DEVICES") == "-1" else "not declared",
+            "threads": os.environ.get("OMP_NUM_THREADS", "not declared"),
+            "input": str(args.reviews),
+            "input_sha256": digest(args.reviews),
+            "output": str(args.output),
+            "plan": "docs/plans/aipostdoc_reuse_closure_2026-12-17.md",
+            "result": "docs/AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md",
+            "seed": "N/A, deterministic aggregation of saved answers",
+            "scorer_cache": str(compare.CACHE),
+            "scorer_sha256": {name: digest(compare.CACHE / name) for name in ("expect.py", "consistency.py")},
+            "started_utc": started,
+            "elapsed_seconds": round(time.monotonic() - start, 3),
+        }
+        save_result(args.output, result)
+    print(json.dumps({"output": str(args.output) if args.output else None,
+                      "scope": result["scope"], "by_arm": result["by_arm"],
+                      "checklist_drop_orderings": result["checklist_drop_orderings"]}, indent=2))
 
 
 if __name__ == "__main__":

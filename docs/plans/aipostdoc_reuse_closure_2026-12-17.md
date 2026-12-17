@@ -411,8 +411,8 @@ python3 -B tests/project_benchmark/page_context.py verify "$work/pages-01"
 **Amendment after the first 16 answers.** The two Rangapuram claims
 have the same source rule. In each two-passage order, the model selected
 the decisive p. 6 passage and endorsed mandatory imputation. For the
-opposite claim, the reader condition supplied a longer, independently
-retrieved p. 6 excerpt. Both formats correctly rejected imputation
+same claim, the reader supplied a longer, independently retrieved
+p. 6 excerpt. Both formats correctly rejected imputation
 there. This pattern triggers the planned single-passage check. The
 citation and verdict are adequate in the reader condition, but the
 difference in excerpt length and the presence of a second passage remain
@@ -421,9 +421,12 @@ unresolved explanations.
 Freeze four answers before looking at them. Use the original two opposite
 claims, one p. 6 excerpt, the same Qwen weights and settings, a fresh chat
 per reply, and the existing separate-field and select instructions. The
-passage is the first ResearchAssistant hit, already inspected in the saved
-prompt. There is no ranking call, answer-key text, metadata control,
-counterpart claim or query in the model prompt. Its citation locator is
+original plan specified the first ResearchAssistant hit. **Correction after
+replay.** The actual input in all four saved prompts is the shorter direct
+control from `data["first"]`, slot 1. It differs from the native hit. The
+follow-up removes the distractor from that control only. There is no
+ranking call, answer-key text, metadata control, counterpart claim or
+query in the model prompt. Its citation locator is
 physical p. 6. Review both answers against the exact claim and full rendered
 page. A wrong interpretation of the same single excerpt strengthens the
 evidence-use explanation. Correct answers leave excerpt length or context
@@ -540,8 +543,41 @@ CPU threads, hidden GPU, seed 0, context 4096, 512 output tokens and
 changed one saved citation label from `quotation` to slot `2` after verifying
 the actual answer against the displayed passage. It did not change the grade.
 
-The final consistency run covered 56 opposite-claim pairs. It flagged 7
-selection pairs and 9 separate-field pairs, all with manual review failures,
-while missing 13 and 15 other failed pairs. CheckList and DROP agreed. This
-is a warning diagnostic only. The result and handoff record the decision,
-inference status, red-team review and next held-out action.
+### Review correction after e8faaf95
+
+The first account of the 56 pairs conflated the reversed control with
+the native reader on Gutierrez and Gérardy. The summary also overstated
+McFadden and Train explanations and counted two extra Kalman responses.
+The initial consistency code repeated a single pair label twice, counted
+nonbinary answers as consistent and replaced a prior file on verification.
+Later calls overwrote the 64-row engineering smoke output. Its original
+contents are unavailable. Preserve the surviving `consistency-01.json` as
+superseded evidence and use a fresh output for the correction.
+
+**Preflight for the correction.** Reuse the frozen rubric above and the
+same archived prompts, answers, sources and keys. No model calls, tuning,
+new inputs or grade changes from mechanical scores. Check each assessment
+against the displayed text. Record borderline follow-ups. A wrong verdict
+fails even with a real quotation. A correct narrow decision with genuine
+support and an incomplete explanation or check is partial. Count the six
+controls and two native replies separately per paper and format.
+
+Test whether each binary pair contains one support and one contradiction
+by counting the two possible opposite orderings with CheckList and DROP.
+Pass each helper the two individual decisions for each ordering and check
+its result against literal counts. Keep all nonbinary pairs out of both
+denominators. Compare warnings with incomplete reviews, including partial
+grades. An incomplete bank, archive mismatch or disagreement invalidates
+the affected calculation. A conflict is explanatory only. The test cannot
+justify an unattended decision. Verify with small constructed cases before
+one local CPU replay using the existing cache. Default replay must leave
+all evidence untouched. Preserve the corrected TSV and report in Git.
+
+### Corrected outcome
+
+Reinspection changed 11 grades in the [review table](../AIpostdoc/results/reuse_2026_12_17/pairs.tsv).
+The 112 answers give 41 binary pairs, of which 16 conflict, plus 15 pairs
+with a nonbinary decision. One selection block on Kalman completed all six
+controls subject to the borderline application check described in the
+[result](../AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md).
+No reader pair met the full criterion. The underlying answers are unchanged.

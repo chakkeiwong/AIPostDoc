@@ -93,24 +93,26 @@ offline-by-default entry point.
     python3 -B tests/reuse/program/campaign.py claim-pairs
     python3 -B tests/reuse/program/campaign.py claim-pairs runs/aipostdoc_reuse_closure_2026-12-17
 
-The first command checks the constructed citation example and validates the
-portable review mechanics. The second reopens the local source archive and
-saved model replies before replaying the same rubric. It does not generate
-model answers. Its full replay invokes `review_claim_pairs.py --upstream`
-internally when the pinned scorer cache is available. Select a new stage with
+The first command checks a constructed example, the tracked grades for
+the four single-passage answers, the 112 paired answers and the warning
+counts using Python's standard library. The second reopens the source and
+answer archives and invokes the pinned scorers. It requires the local run
+directory and cache. Both commands leave the evidence untouched and run
+without inference. Select a new stage with
 `--stage collect`, `prepare`, `generate`, `prepare-isolate`, `isolate`,
 `envelope`, `retrieval`, `pages`, `verify`, or `consistency`. Preparation
 and generation of the 32 or 80 answer studies require `--study diagnostic`
 or `--study transfer`. The fixed isolate pair uses the single passage from
-Rangapuram et al. p. 6. Generation uses the existing local interpreter and
-model. There is no implicit generation or dependency installation. The dated
+the short direct control on Rangapuram et al. p. 6. Generation uses the
+existing local interpreter and model. There is no implicit generation or dependency installation. The dated
 plan and result identify the source revision, report, evidence ceilings and
 remaining human-review limits.
 
-After the complete review, run the structural warning screen with the cached
-bank interpreter. It checks same-direction binary decisions for each opposite
-claim pair and cross-checks the aggregate with the pinned CheckList and DROP
-helpers.
+To save a fresh diagnostic, explicitly select the consistency stage.
+The bank interpreter verifies the two scorer files before checking the
+two possible opposite orders of binary decisions. Pairs with any nonbinary
+decision are reported separately. Each invocation creates a new timestamped
+JSON file under the ignored work directory.
 
 ```bash
 campaign=tests/reuse/program/campaign.py

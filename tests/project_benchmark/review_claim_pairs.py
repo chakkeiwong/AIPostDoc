@@ -130,6 +130,20 @@ def read_reviews(path):
         return list(reader)
 
 
+def grade_counts(rows):
+    counts = Counter(row["grade"] for row in rows)
+    return tuple(counts[g] for g in GRADES)
+
+
+def paper_counts(reviews, keys, arms, contexts):
+    """Give the report's per-paper counts independently of row order."""
+    return {key["expected_source_id"]: {
+        arm: grade_counts(reviews[task["id"] + "/" + context, arm]
+                          for task in keys[i:i+2] for context in contexts)
+        for arm in arms}
+        for i, key in enumerate(keys) if i % 2 == 0}
+
+
 def audit(reviews, keys, arms=("separate", "select"), contexts=CONTEXTS, upstream=False):
     wanted = {(key["id"] + "/" + context, arm)
               for key in keys for context in contexts for arm in arms}
@@ -151,13 +165,16 @@ def audit(reviews, keys, arms=("separate", "select"), contexts=CONTEXTS, upstrea
     check(len(successes) == len(reviews), "Bad pairing")
     if upstream:
         upstream_check(observed, required, decisions, successes)
+    for paper, by_arm in paper_counts(rows, keys, arms, contexts).items():
+        print(paper, "pass/partial/abstain/fail", " ".join(
+            f"{arm} " + "/".join(map(str, counts)) for arm, counts in by_arm.items()))
     for arm in arms:
         for context in contexts:
             group = [k for k in successes if k.startswith(f"{arm}/{context}/")]
-            counts = Counter(rows[key["id"] + "/" + context, arm]["grade"] for key in keys)
+            counts = grade_counts(rows[key["id"] + "/" + context, arm] for key in keys)
             print(arm, context, "slot", sum(observed[k] == required[k] for k in group),
                   "direction", sum(decisions[k] for k in group), "pass/partial/abstain/fail",
-                  "/".join(str(counts[g]) for g in GRADES))
+                  "/".join(map(str, counts)))
         for name, subset in (("controls", [c for c in contexts if c != "reader"]), ("reader", ["reader"])):
             if subset and all(c in contexts for c in subset):
                 complete = [k["expected_source_id"] for k in keys[::2] if all(

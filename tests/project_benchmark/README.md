@@ -194,12 +194,18 @@ with the existing cache. Its default is offline archive replay.
     cache=runs/reuse_2026_12_15/replay-clean-02
     python3 -B "$campaign" claim-pairs
     python3 -B "$campaign" claim-pairs "$work"
+    python3 -B "$campaign" claim-pairs "$work" --stage consistency --cache "$cache"
+
+Only the last command writes a new timestamped diagnostic. The original
+generation stages below require a fresh output directory and the dated
+study conditions. The completed archive is for replay.
+
+    work=runs/fresh_claim_pairs
     python3 -B "$campaign" claim-pairs "$work" --stage collect
     python3 -B "$campaign" claim-pairs "$work" --stage prepare --study diagnostic
     "$cache/envs/local/bin/python" "$campaign" claim-pairs "$work" --stage generate --study diagnostic
     python3 -B "$campaign" claim-pairs "$work" --stage prepare-isolate
     python3 -B "$campaign" claim-pairs "$work" --stage isolate
-    python3 -B "$campaign" claim-pairs "$work" --stage consistency --cache "$cache"
 
 The portable example needs no papers or weights. To regenerate the raw
 and structured answer comparison, the envelope stage uses the cached Inspect
@@ -214,9 +220,11 @@ not grade entailment. The example separates a citation match from a correct
 decision.
 
 The `consistency` stage applies the pinned CheckList and DROP pair aggregation
-to the reviewed opposite-claim decisions. It flags same-direction binary
-decisions as a warning and records the full scope and scorer hashes under the
-ignored work directory. A warning does not establish source support or make
+to the two possible opposite orders of binary decisions in the review table.
+It flags equal binary decisions and counts nonbinary pairs separately.
+The portable command checks both review tables and counts the same warnings
+without the scorer cache. Default archive verification prints the scorer
+cross-check without writing. A warning does not establish source support or make
 an abstention correct.
 
 Verified local PDFs and raw answers live under ignored runs. The example

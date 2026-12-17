@@ -5,21 +5,30 @@ is complete for the declared local scope. Work remains in the AIPostDoc lane.
 The R1 literature-survey human acceptance gate and the no-build boundary are
 unchanged.
 
-## What is complete
+The [master](../../plans/aipostdoc_reuse_master_2026-12-15.md) and
+[corrected result](../results/aipostdoc_reuse_closure_2026-12-17_result.md)
+cover the complete repeat of 14 tool comparisons, 24 retrieval questions,
+the format test, single-passage follow-up and 112 reviewed replies.
 
-- The format, envelope, retrieval, page-context and single-passage stages are
-  preserved under `runs/aipostdoc_reuse_closure_2026-12-17/`.
-- The frozen 80-answer transfer archive verified with SHA-256
-  `3ed1ecfd479c968144f7a2bd82c50961cc3125b37c310914827edb339387ea65`.
-- `docs/AIpostdoc/results/reuse_2026_12_17/pairs.tsv` contains 112 reviewed
-  rows, covering the 32-answer diagnostic and five-paper transfer.
-- The citation replay was reconciled after the line-break hyphen correction.
-  `FADER01B/second` separate now resolves to displayed slot 2. Its answer,
-  hash, grade and failure reason are unchanged.
-- `tests/project_benchmark/consistency_audit.py` runs a structural screen
-  over opposite-claim decisions and cross-checks the pinned CheckList and
-  DROP implementations. It flagged 9 separate-format and 7 selection pairs.
-  It missed 15 and 13 other failed pairs respectively.
+## Correction to e8faaf95
+
+- The [review table](../results/reuse_2026_12_17/pairs.tsv) corrects
+  11 grades without changing any answers. The reversed Gutierrez control
+  includes Equation (4) in slot 2. The reader fragment omits the antecedent.
+  The four McFadden reader explanations miss or misapply the mixing condition.
+  The single-passage test used the short direct control.
+- Of 80 replies with decisive evidence, all located the intended passage
+  and 15 reached the wrong decision. Kalman passage selection completed
+  the six controls, subject to a borderline application check. Neither
+  format completed a reader pair for any paper.
+- The [screen](../../../tests/project_benchmark/consistency_audit.py)
+  flagged 9 of 21 binary pairs with separate fields and 7 of 20 with
+  selection. It set aside 15 nonbinary pairs. Thirty unflagged pairs
+  fell short, including two with a failing reply.
+- The earlier verifier overwrote the preliminary 64-row diagnostic.
+  Keep the surviving `consistency-01.json` as historical data only.
+  The [replay record](../results/reuse_2026_12_17/README.md) identifies
+  the new calculation. All original model predictions are intact.
 
 ## Working verdict
 
@@ -37,11 +46,13 @@ or whether an abstention was justified.
 
 ## Next action
 
-Freeze a separate source-grounded held-out bank before generating any repair
-answers. Define the proposed repair, primary criterion, vetoes and reviewer
-procedure in a new plan. Use the current screen only as an optional warning
-condition. Preserve the development and held-out boundary. A successful
-screen on the existing visible bank cannot certify the repair.
+For the next proposed test, freeze new papers and a reviewer rubric before
+generating answers. Compare review with and without a conflict warning
+on the same answers. Count missed wrong decisions and incorrect challenges
+to justified abstentions. Record review time separately. Keep these seven
+papers for development. Any confirmatory run requires a separate decision.
+The independent whole-report reader verdict and PI decision on R1 remain
+outstanding.
 
 ## Replay
 
@@ -49,9 +60,8 @@ screen on the existing visible bank cannot certify the repair.
 export CUDA_VISIBLE_DEVICES=-1
 campaign=tests/reuse/program/campaign.py
 work=runs/aipostdoc_reuse_closure_2026-12-17
-cache=runs/reuse_2026_12_15/replay-clean-02
+python3 -B "$campaign" claim-pairs
 python3 -B "$campaign" claim-pairs "$work"
-python3 -B "$campaign" claim-pairs "$work" --stage consistency --cache "$cache"
 ```
 
 The raw model answers, PDFs and cached environments remain ignored. The

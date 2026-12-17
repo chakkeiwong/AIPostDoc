@@ -22,13 +22,14 @@ def claim_pairs(work, stage, study, cache):
     """No directory means portable checks. A directory defaults to read-only local replay."""
     folder = master.ROOT / "tests/project_benchmark"
     review = folder / "review_claim_pairs.py"
+    screen = [folder / "consistency_audit.py", master.ROOT / "docs/AIpostdoc/results/reuse_2026_12_17/pairs.tsv"]
     env = dict(os.environ, CUDA_VISIBLE_DEVICES="-1", PYTHONDONTWRITEBYTECODE="1",
                OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="6", MKL_NUM_THREADS="1",
                AIPOSTDOC_REUSE_CACHE=str(cache / "pinned_bank"))
     python = sys.executable
     bank, inspect, model = [cache / "envs" / name / "bin/python" for name in ("bank", "inspect", "local")]
     if work is None:
-        commands = [[python, review, "--example"], [python, review]]
+        commands = [[python, review, "--example"], [python, review, "--isolate"], [python, *screen]]
     elif stage == "collect":
         commands = [[python, folder / "claim_sources.py", "collect", work / "sources-01"]]
     elif stage in ("prepare", "generate", "prepare-isolate", "isolate"):
@@ -46,9 +47,8 @@ def claim_pairs(work, stage, study, cache):
     elif stage == "pages":
         commands = [[python, folder / "page_context.py", "run", work / "pages-01"]]
     elif stage == "consistency":
-        commands = [[bank, folder / "consistency_audit.py",
-                     master.ROOT / "docs/AIpostdoc/results/reuse_2026_12_17/pairs.tsv",
-                     work / "consistency-01.json"]]
+        output = work / f"consistency-{datetime.now(timezone.utc):%Y%m%dT%H%M%S%fZ}.json"
+        commands = [[bank, *screen, output, "--upstream"]]
     else:
         commands = [[python, folder / "claim_sources.py", "verify", work / "sources-01"]]
         commands.extend([python, folder / "claim_pairs.py", "verify", work / (name + "-01")]
@@ -58,9 +58,7 @@ def claim_pairs(work, stage, study, cache):
                          [python, folder / "page_context.py", "verify", work / "pages-01"],
                          [bank, review, "--work", work, "--upstream"],
                          [bank, review, "--work", work, "--upstream", "--isolate"],
-                         [bank, folder / "consistency_audit.py",
-                          master.ROOT / "docs/AIpostdoc/results/reuse_2026_12_17/pairs.tsv",
-                          work / "consistency-01.json"]])
+                         [bank, *screen, "--upstream"]])
     for command in commands:
         result = subprocess.call(command, cwd=master.ROOT, env=env)
         if result:
