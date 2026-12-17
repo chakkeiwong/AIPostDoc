@@ -1,0 +1,40 @@
+[
+  {
+    "id": "rail",
+    "operation": "equal",
+    "options": ["supported", "contradicted"],
+    "claims": ["The rail survey requires a holiday adjustment for arrivals.", "The rail survey does not require a holiday adjustment for arrivals."],
+    "operands": [
+      [1, "arrivals in column ([PQ])"],
+      [2, "mandatory for column ([PQ])"]
+    ],
+    "qualifications_by_result": {
+      "supported": ["The requirement applies only to arrivals. Whether it was met is unknown.", "The arrivals column has already been adjusted."],
+      "contradicted": ["The requirement applies only to departures. Whether it was met is unknown.", "The departures column has already been adjusted."]
+    },
+    "advice": {
+      "supported": ["Arrivals are in Q, the column named by the rule.", "Check the holiday adjustment log for arrivals."],
+      "contradicted": ["Departures are in P, the column named by the rule.", "Check the holiday adjustment log for departures."],
+      "missing": ["The column labels do not give the holiday adjustment policy.", "Retrieve the holiday adjustment policy."]
+    }
+  },
+  {
+    "id": "water",
+    "operation": "equal",
+    "options": ["contradicted", "supported"],
+    "claims": ["Storm exclusions are required at the inlet.", "Storm exclusions are not required at the inlet."],
+    "operands": [
+      [3, "inlet is site (East|West)"],
+      [1, "mandatory at site (East|West)"]
+    ],
+    "qualifications_by_result": {
+      "supported": ["Only inlet records require the exclusion. The number affected is unknown.", "All inlet observations followed a storm."],
+      "contradicted": ["Only outlet records require the exclusion. The number affected is unknown.", "All outlet observations followed a storm."]
+    },
+    "advice": {
+      "supported": ["The exclusion names East, which is the inlet.", "Compare inlet observation times with storm dates."],
+      "contradicted": ["The exclusion names West, which is the outlet.", "Compare outlet observation times with storm dates."],
+      "missing": ["Site locations do not state which records require storm exclusions.", "Retrieve the storm exclusion rule."]
+    }
+  }
+]
