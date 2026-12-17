@@ -13,6 +13,60 @@ import time
 
 import master
 
+SOURCE_STAGES = ("collect", "preflight", "pilot", "full", "verify")
+PAIR_STAGES = ("collect", "prepare", "generate", "prepare-isolate", "isolate",
+               "envelope", "retrieval", "pages", "verify", "consistency")
+
+
+def claim_pairs(work, stage, study, cache):
+    """No directory means portable checks. A directory defaults to read-only local replay."""
+    folder = master.ROOT / "tests/project_benchmark"
+    review = folder / "review_claim_pairs.py"
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES="-1", PYTHONDONTWRITEBYTECODE="1",
+               OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="6", MKL_NUM_THREADS="1",
+               AIPOSTDOC_REUSE_CACHE=str(cache / "pinned_bank"))
+    python = sys.executable
+    bank, inspect, model = [cache / "envs" / name / "bin/python" for name in ("bank", "inspect", "local")]
+    if work is None:
+        commands = [[python, review, "--example"], [python, review]]
+    elif stage == "collect":
+        commands = [[python, folder / "claim_sources.py", "collect", work / "sources-01"]]
+    elif stage in ("prepare", "generate", "prepare-isolate", "isolate"):
+        current = "isolate" if stage in ("prepare-isolate", "isolate") else study
+        path = work / (current + "-01")
+        commands = ([[python, folder / "claim_pairs.py", "prepare", current, path]]
+                    if stage in ("prepare", "prepare-isolate")
+                    else [[model, folder / "claim_pairs.py", "generate", path],
+                          [python, folder / "claim_pairs.py", "verify", path]])
+    elif stage == "envelope":
+        commands = [[inspect, folder / "repeat_tool_evidence.py", work / "envelope-01", "--generate", model]]
+    elif stage == "retrieval":
+        commands = [[python, folder / "paper_retrieval.py", "run", work / "retrieval-01",
+                     "--cache", cache, "--ra", python]]
+    elif stage == "pages":
+        commands = [[python, folder / "page_context.py", "run", work / "pages-01"]]
+    elif stage == "consistency":
+        commands = [[bank, folder / "consistency_audit.py",
+                     master.ROOT / "docs/AIpostdoc/results/reuse_2026_12_17/pairs.tsv",
+                     work / "consistency-01.json"]]
+    else:
+        commands = [[python, folder / "claim_sources.py", "verify", work / "sources-01"]]
+        commands.extend([python, folder / "claim_pairs.py", "verify", work / (name + "-01")]
+                        for name in ("format", "diagnostic", "isolate", "transfer"))
+        commands.extend([[inspect, folder / "repeat_tool_evidence.py", work / "envelope-01"],
+                         [python, folder / "paper_retrieval.py", "verify", work / "retrieval-01"],
+                         [python, folder / "page_context.py", "verify", work / "pages-01"],
+                         [bank, review, "--work", work, "--upstream"],
+                         [bank, review, "--work", work, "--upstream", "--isolate"],
+                         [bank, folder / "consistency_audit.py",
+                          master.ROOT / "docs/AIpostdoc/results/reuse_2026_12_17/pairs.tsv",
+                          work / "consistency-01.json"]])
+    for command in commands:
+        result = subprocess.call(command, cwd=master.ROOT, env=env)
+        if result:
+            return result
+    return 0
+
 
 def source_use(work, stage, until):
     """Run one local stage with the caller's interpreter and the original deadline."""
@@ -36,15 +90,32 @@ def source_use(work, stage, until):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("setup", "smoke", "full", "score", "source-use"))
-    parser.add_argument("work", type=Path)
-    parser.add_argument("--stage", choices=("collect", "preflight", "pilot", "full", "verify"),
-                        help="Source-use only. Defaults to offline verification of a full run.")
+    parser.add_argument("phase", choices=("setup", "smoke", "full", "score", "source-use", "claim-pairs"))
+    parser.add_argument("work", type=Path, nargs="?", help="Omit only for the portable claim-pairs checks")
+    parser.add_argument("--stage", choices=sorted(set(SOURCE_STAGES + PAIR_STAGES)),
+                        help="Source-use or claim-pairs only. Defaults to offline verification.")
+    parser.add_argument("--study", choices=("format", "diagnostic", "transfer"),
+                        help="Select a claim-pairs study for prepare or generate")
+    parser.add_argument("--cache", type=Path, help="Cached survey directory for local claim-pairs replay")
     parser.add_argument("--until", help="Absolute deadline with timezone. For source-use, set only at collection.")
     parser.add_argument("--python311", type=Path, help="CPython 3.11 for setup")
     parser.add_argument("--python313", type=Path, help="CPython 3.13 for setup")
     args = parser.parse_args()
+    if args.phase == "claim-pairs":
+        stage = args.stage or "verify"
+        if args.until or args.python311 or args.python313 or stage not in PAIR_STAGES:
+            parser.error("Use claim-pairs stages with the fixed campaign deadline and cached interpreters")
+        if (stage in ("prepare", "generate")) != bool(args.study):
+            parser.error("--study is required for prepare and generate only. Isolate is fixed.")
+        if args.work is None and (stage != "verify" or args.cache):
+            parser.error("Provide the local work directory for this claim-pairs command")
+        cache = args.cache or master.ROOT / "runs/reuse_2026_12_15/replay-clean-02"
+        return claim_pairs(args.work and args.work.resolve(), stage, args.study, cache.resolve())
+    if args.work is None or args.cache or args.study:
+        parser.error("Provide a work directory. Only claim-pairs uses --cache or --study")
     if args.phase == "source-use":
+        if args.stage and args.stage not in SOURCE_STAGES:
+            parser.error("Invalid source-use stage")
         if (args.stage == "collect") != (args.until is not None):
             parser.error("Source-use requires --until at collection only")
         if args.python311 or args.python313:

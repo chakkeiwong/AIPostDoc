@@ -405,3 +405,143 @@ in a fresh output directory.
 python3 -B tests/project_benchmark/page_context.py run "$work/pages-01"
 python3 -B tests/project_benchmark/page_context.py verify "$work/pages-01"
 ```
+
+### Isolate an inference error with one displayed passage
+
+**Amendment after the first 16 answers.** The two Rangapuram claims
+have the same source rule. In each two-passage order, the model selected
+the decisive p. 6 passage and endorsed mandatory imputation. For the
+opposite claim, the reader condition supplied a longer, independently
+retrieved p. 6 excerpt. Both formats correctly rejected imputation
+there. This pattern triggers the planned single-passage check. The
+citation and verdict are adequate in the reader condition, but the
+difference in excerpt length and the presence of a second passage remain
+unresolved explanations.
+
+Freeze four answers before looking at them. Use the original two opposite
+claims, one p. 6 excerpt, the same Qwen weights and settings, a fresh chat
+per reply, and the existing separate-field and select instructions. The
+passage is the first ResearchAssistant hit, already inspected in the saved
+prompt. There is no ranking call, answer-key text, metadata control,
+counterpart claim or query in the model prompt. Its citation locator is
+physical p. 6. Review both answers against the exact claim and full rendered
+page. A wrong interpretation of the same single excerpt strengthens the
+evidence-use explanation. Correct answers leave excerpt length or context
+as a possible explanation for the two-passage error. One answer per format
+and statement remains a descriptive probe. No causal or general performance
+claim follows.
+
+**Skeptical audit.** The controlled claims oppose each other over the same
+source rule. The baseline and candidate share the sole evidence text, but
+their instructions and fields remain bundled. The fixed claim is visible
+development material, so this follow-up adds mechanism detail rather than
+independent validation. Preflight checks both prompts, their displayed text,
+input-token ceiling and actual completion stop. No answer is retried or
+removed. Budget one hour, with four answers. This time is a convenience
+limit informed by the ~45–80 second observed calls. Create a fresh
+isolate-01 directory before generation and preserve the earlier responses.
+
+### Transfer preflight after the single-passage check
+
+The four single-passage replies verified normally and reproduced the
+direction reversal. The result does not trigger a change to the target,
+source, model, method or evidence bank. Continue to the five preselected
+papers. They are all visible development examples, and their two opposite
+claims and four passages per claim were frozen and inspected before the
+diagnostic began.
+
+Before inference, verify the 80 prompt hashes against those reconstructed
+from the source archive. Confirm the two claims for each paper use the same
+retrieval results and the same direct passage. Scan each rendered prompt for
+the other claim, query, task ID, key text and local path. Recheck the
+first/second reversal and withholding assignments, plus the seven native
+reader lists. These checks test assignment and leakage rather than
+entailment. The model receives no new instruction or revised answer format.
+
+The single-passage result makes an interpretation failure more likely for
+RANG02. It does not invalidate the five-paper transfer, whose role is to
+show whether the same copying and explanation failures occur in the
+unseen-to-model examples under the frozen prompt conditions. The reviewers
+have seen the tasks, passages and keys. No result estimates generalization
+to an unseen paper or user. The model weights, CPU, decoding, context,
+evidence cap, and output limit are inherited baselines. Each successful
+generation must still pass the saved stop, prompt-hash and token checks.
+Fail only the affected stage on an infrastructure, source, assignment or
+budget veto. Do not repair weak answers. Allow the declared six-hour cap
+for the complete 80 replies and record every attempt.
+
+### Repeated RANG02 inference failure and frozen transfer
+
+The wrong RANG02 verdict recurred in both passage orders and in the
+single-passage follow-up. Record this repeated behavior as a
+`skill_controller_failure` of the current source-use instruction/model
+combination. The supporting clause was visible and the automatic source
+choice was correct. The decision field also contradicted its own explanation
+in both single-passage answers. A further unconstrained repetition is not
+the remedy.
+
+Keep the already frozen transfer prompts unchanged so they answer whether
+the same failure appears in new source claims under this exact baseline.
+This stage is a diagnostic comparison, not production of research prose or
+promotion of a template. Do not tune the instructions on the seven visible
+pairs and then report them as transfer. After this transfer review, close
+the candidate for unattended source decisions. The justified next
+development action is to inspect whether a separate, non-generative
+consistency check can catch a decision that conflicts with quoted evidence,
+then freeze a new held-out set before any claim about an instruction repair.
+The resulting change would remain an unvalidated hypothesis until such a
+held-out test.
+
+### Decision consistency diagnostic amendment
+
+The transfer review leaves one small, existing-tool check within scope. Can
+the surveyed CheckList pair aggregation and DROP consistency helper flag a
+same-direction decision for two opposite claims that share the same supplied
+evidence? The question concerns an answer-field sanity screen after evidence
+has been retrieved. It does not replace source review.
+
+The input is the complete reviewed `pairs.tsv` archive for the diagnostic and
+transfer stages. For each paper, context and answer format, the two claims
+form one pair. A pair is internally consistent when two binary decisions are
+opposite. A pair is flagged when both binary decisions are `supported` or both
+are `contradicted`. Pairs with `unestablished` or `conditional` decisions are
+reported separately and are not called consistent merely because they avoid a
+binary conflict. The primary output is the number and identity of flagged
+pairs by format. CheckList and DROP must agree on the paired Boolean
+aggregation. Manual source grades remain the evidence for correctness.
+
+The diagnostic cannot establish entailment, justify an abstention, verify a
+quotation, or rank the two answer formats. It can miss a wrong decision when
+the opposite pair is also wrong in the opposite direction. It is a
+development screen on visible cases. The expected implementation failure is
+an absent scorer cache or malformed pair table, which must stop the diagnostic
+before interpretation. The pre-mortem is that opposite claims may be
+ambiguous in a native reader context, so the report will separate binary
+conflicts from nonbinary cases and retain the manual grades. Existing
+CheckList and DROP code is loaded from the pinned cache. No model call,
+prompt change, tuning, or held-out claim is allowed.
+
+The first invocation after implementation is an offline smoke check on the
+currently reviewed rows. It is an engineering check only. The declared
+research output is regenerated after all 80 transfer replies have been
+reviewed and the archive has passed the full replay.
+
+### Terminal execution record
+
+The frozen transfer completed 80 of 80 answers with normal `stop` finishes.
+The verifier reported 40 complete groups and answer SHA-256
+`3ed1ecfd479c968144f7a2bd82c50961cc3125b37c310914827edb339387ea65`.
+Its prompt SHA-256 is
+`2b1a0f62dd65a460a11e7961b2888f5a64c21aa810abd84ea4ebbc3abd1a9411`.
+The manifest records commit `083d9a9e7b049f038be902e18f37607f346aaf60`,
+Python 3.11.7, llama-cpp-python 0.3.16, Qwen2.5-7B-Instruct Q4_K_M, six
+CPU threads, hidden GPU, seed 0, context 4096, 512 output tokens and
+4,392.950 seconds. The complete review table has 112 rows. A parser repair
+changed one saved citation label from `quotation` to slot `2` after verifying
+the actual answer against the displayed passage. It did not change the grade.
+
+The final consistency run covered 56 opposite-claim pairs. It flagged 7
+selection pairs and 9 separate-field pairs, all with manual review failures,
+while missing 13 and 15 other failed pairs. CheckList and DROP agreed. This
+is a warning diagnostic only. The result and handoff record the decision,
+inference status, red-team review and next held-out action.

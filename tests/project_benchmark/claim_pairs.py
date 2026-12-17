@@ -23,7 +23,7 @@ PLAN = "docs/plans/aipostdoc_reuse_closure_2026-12-17.md"
 RESULT = "docs/AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md"
 ARCHIVE = ROOT / "runs/aipostdoc_source_use_2026-12-17/inputs-01"
 CUTOFF = datetime.fromisoformat("2026-12-18T09:25:00+08:00").timestamp()
-CAP = {"format": 3600, "diagnostic": 3 * 3600, "transfer": 6 * 3600}
+CAP = {"format": 3600, "diagnostic": 3 * 3600, "isolate": 3600, "transfer": 6 * 3600}
 SPLIT = """Audit the claim using only the supplied source passages. Queries, the claim itself and tool judgments are not source evidence. Each locator.page is a 1-based physical PDF page.
 Return one JSON object. In title and identifier give the exact paper title and citation identifier (DOI or PDF path). In page give the physical page number as text and in quotation copy the decisive words or equation verbatim. If no passage settles the claim, leave page and quotation empty. In decision state supported, contradicted, conditional or unestablished. In explanation explain why, including the controlling condition or distinction. If the passages do not settle the claim, say unestablished and name the missing evidence in uncertainties. Give a specific next source check in next_check."""
 SPLIT_FIELDS = dict(title=STRING, identifier=STRING, page=STRING, quotation=STRING,
@@ -88,6 +88,15 @@ def format_inputs(review):
     return groups
 
 
+def isolate_inputs(library):
+    """Give both opposing Rangapuram claims the same sole source passage."""
+    sid = "rangapuram2018"
+    source, claims, data = library[sid]
+    passage, = [p for p in data["first"]["passages"] if p["locator"]["page"] == 6]
+    evidence = {"single": {"passages": [dict(passage, slot="1")]}}
+    return paired_prompts(claims, source, evidence, ("separate", "select"))
+
+
 def prepare_inputs(stage, review, parent):
     if stage == "format":
         return format_inputs(review)
@@ -96,6 +105,8 @@ def prepare_inputs(stage, review, parent):
     library = sources(parent / "sources-01", review=review)
     ids = list(library)
     check(ids[:2] == ["rangapuram2018", "pearl2009"], "Wrong diagnostic papers")
+    if stage == "isolate":
+        return isolate_inputs(library)
     keep = {"diagnostic": ids[:2], "transfer": ids[2:]}[stage]
     prompts = {}
     for key in keep:

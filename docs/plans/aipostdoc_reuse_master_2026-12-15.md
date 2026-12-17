@@ -2,8 +2,8 @@
 
 ## Closing the local comparisons, 17–18 December
 
-**Active.** The [27-hour plan](aipostdoc_reuse_closure_2026-12-17.md)
-runs from 06:25 on 17 December to 09:25 on 18 December, Shanghai time.
+**Closed for this local comparison.** The [27-hour plan](aipostdoc_reuse_closure_2026-12-17.md)
+ran from 06:25 on 17 December to 09:25 on 18 December, Shanghai time.
 The question is whether a researcher can reuse the existing passage
 reader and local model to verify a claim, cite it and withhold a decision
 when the decisive fact is absent.
@@ -15,6 +15,13 @@ when the decisive fact is absent.
    directory. Keep the earlier eleven pairs as historical evidence.
 4. Reconcile the case reviews with the underlying sources. Make the small
    tests and their limits reproducible from the master entry point.
+
+The four stages, the five-paper transfer and the final structural warning
+screen are complete. Existing retrieval and page reopening remain useful
+inspectable steps. The local model and either answer format require source
+review before use in a report. The candidate is closed for unattended source
+decisions. A new held-out bank and a predeclared repair are required before
+further development claims.
 
 ## Four-claim baseline
 
@@ -93,6 +100,48 @@ The first 22-hour window began at 05:24:36 on 15 December and ended at
 the user resumed at 05:16, the outstanding four-claim study used the
 remaining comparison allowance with a 07:16 cutoff. All times are Shanghai
 local time. The full comparison finished at 05:47.
+
+## Closure result, 17 December
+
+The [closure result](../AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md)
+records the source review, transfer findings, manifests and claim limits.
+The 32-answer Rangapuram and Pearl diagnostic and the 80-answer transfer on
+Fader, Li, Gutierrez and Gérardy, Kalman, and McFadden and Train all completed
+under the frozen CPU contract. The final review table has 112 rows. Its
+transfer archive hash is
+`3ed1ecfd479c968144f7a2bd82c50961cc3125b37c310914827edb339387ea65`.
+
+The transfer repeats wrong use of a correct passage. It transferred the
+Pareto/NBD timing rule to BG/NBD, confused Li's lagged dummy with ACCTNBR,
+endorsed an approximation claim despite Kalman's Gaussian identity, and
+often treated insufficient native hits as decisive. McFadden and Train gave
+the clearest bounded handling of dependence and mixing. Across the transfer,
+the separate format yielded 8 pass, 19 partial, 4 justified abstention and
+9 fail, while selection yielded 9, 14, 10 and 7. These are descriptive
+visible-case counts and support no format ranking.
+
+The new [consistency screen](../../tests/project_benchmark/consistency_audit.py)
+uses the already surveyed CheckList and DROP helpers. It flags same-direction
+binary decisions for opposite claims. It flagged 9 separate-format and 7
+selection pairs, each of which had a manual review failure. It missed 15 and
+13 other failed pairs respectively. Keep it as a warning and human-review
+trigger. It does not establish source support or justify abstention.
+
+Use the campaign entry point to replay the result and run the warning screen.
+
+```bash
+export CUDA_VISIBLE_DEVICES=-1
+campaign=tests/reuse/program/campaign.py
+work=runs/aipostdoc_reuse_closure_2026-12-17
+cache=runs/reuse_2026_12_15/replay-clean-02
+python3 -B "$campaign" claim-pairs "$work"
+python3 -B "$campaign" claim-pairs "$work" --stage consistency --cache "$cache"
+```
+
+The completion closes the reuse comparison. It does not accept the R1
+literature survey, alter mission-control state, or establish product
+readiness. The next development action is a separately frozen held-out source
+bank and a repair test defined before its answers are generated.
 
 ## Original survey protocol and amendments, 15 December
 

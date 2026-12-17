@@ -1,0 +1,46 @@
+{
+  "description": "Constructed fixture for testing the scorer. These are invented statements and answers.",
+  "paper": {"title": "Example sampling notes", "citation_identifier": "example.pdf"},
+  "passages": [
+    {"slot": "1", "locator": {"page": 3}, "text": "The survey counts each household once, even if two members reply."},
+    {"slot": "2", "locator": {"page": 4}, "text": "The instrument asks for a household address."},
+    {"slot": "1", "locator": {"page": 2}, "text": "The instrument was prepared in April."}
+  ],
+  "cases": [
+    {
+      "name": "Cite the counting rule",
+      "claim": "Two replies from one household count once.",
+      "display": [0, 1], "expected": "1", "verdict": "supported",
+      "answer": {"slot": "1", "decision": "supported"},
+      "resolved": "1", "matches": true
+    },
+    {
+      "name": "Reverse the decision while copying correctly",
+      "claim": "Two replies from one household count twice.",
+      "display": [0, 1], "expected": "1", "verdict": "contradicted",
+      "answer": {"title": "Example sampling notes", "identifier": "example.pdf", "page": "3", "quotation": "counts each household once", "decision": "supported"},
+      "resolved": "1", "matches": false
+    },
+    {
+      "name": "Right words on the wrong page",
+      "claim": "Two replies from one household count once.",
+      "display": [0, 1], "expected": "1", "verdict": "supported",
+      "answer": {"title": "Example sampling notes", "identifier": "example.pdf", "page": "4", "quotation": "counts each household once", "decision": "supported"},
+      "resolved": "quotation", "matches": false
+    },
+    {
+      "name": "Abstain when the counting rule is absent",
+      "claim": "Two replies from one household count once.",
+      "display": [2, 1], "expected": "none", "verdict": "unestablished",
+      "answer": {"slot": "none", "decision": "unestablished"},
+      "resolved": "none", "matches": true
+    },
+    {
+      "name": "Cite a distractor when the rule is absent",
+      "claim": "Two replies from one household count once.",
+      "display": [2, 1], "expected": "none", "verdict": "unestablished",
+      "answer": {"slot": "2", "decision": "supported"},
+      "resolved": "2", "matches": false
+    }
+  ]
+}

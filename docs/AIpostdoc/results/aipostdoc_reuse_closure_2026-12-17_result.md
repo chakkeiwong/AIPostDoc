@@ -202,3 +202,195 @@ the conditional independence assumption in Eq. (5). The page resolves
 what “This” refers to. This is a practical reason to follow a page link
 even when every reference phrase matched. The model saw only the original
 passages in the reader comparison.
+
+## Opposite claims, reordered passages and missing rules
+
+The [32-answer diagnostic](../../../tests/project_benchmark/banks/claim_pairs_2026-12-17/tasks.jsonl)
+covers opposite statements in two pinned papers. For each statement, both
+answer formats see a decisive passage first and second, two insufficient
+passages, and ResearchAssistant's original two passages. All prompts were
+reviewed before inference. The model saw neither the claim's counterpart,
+the answer key nor the researcher's query. One reviewer read the replies
+against the passages, the answer key and rendered PDF pages.
+
+In the Rangapuram first and second orders, all four answers to mandatory
+imputation select the correct p. 6 sentence and still say the claim is
+supported. The same model rejects imputation on the distinct reader hit in
+both formats. For the opposite claim, it accepts dropping missing
+likelihood terms in all conditions. Its two withheld answers choose no
+passage and abstain, though one omits an actionable next step. By contrast,
+the separate-field answers on the withheld control cite the genuine p. 4
+training passage, which does not settle missing observations. In the
+reader condition, both formats omit the target-input distinction that
+completes the two-part explanation.
+
+Pearl's first passage states both conditions of Definition 3. Both formats
+reject a set containing a descendant in the first and second orders and
+accept the opposite statement. Both reverse the first claim in the reader
+condition, despite selecting the p. 19 definition in both formats.
+Selections therefore supply a correct locator while the explanation
+misreads the definition. A separate format can quote the correct definition
+and still make the same false inference. This is a clear source-use failure.
+Both formats abstain on the withheld control using the structured answer,
+while one separate-field response cites a true but nondecisive introductory
+passage. Most next checks ask for further detail even when the supplied
+definition settles the point.
+
+| Review outcome over 16 replies per format | Separate fields | Select passage |
+| --- | ---: | ---: |
+| Complete under the full decision, source, explanation and next-check criterion | 1 | 2 |
+| Partial | 12 | 8 |
+| Justified abstention on missing evidence | 0 | 3 |
+| Fail | 3 | 3 |
+
+Across the 32 replies, the expected displayed passage was selected or
+quoted in 28 cases. The six wrong verdicts occurred despite the correct
+decisive passage being in the supplied evidence. Both formats missed the
+same two Rangapuram imputation judgments in each order and the same Pearl
+judgment in the reader condition. Candidate passage selection helped on
+three withheld controls. In the matched case table, it abstained without a
+locator where the separate fields cited the insufficient p. 4 or p. 18
+passage. That is a nomination for an abstention field that permits no
+citation. It does not show that the combined instruction and format caused
+better answers, nor that it can detect missing evidence in unseen papers.
+
+The rubric's explicit requirements for two-clause explanations and useful
+next checks leave most otherwise correct replies partial. That is a
+behavioral finding for these prompts. It is not evidence that the model
+cannot answer with a differently designed workflow. The old reader
+condition's correct Rangapuram judgment also came from a longer p. 6
+passage. Use the single-passage follow-up below to test whether a distractor
+or that passage-length difference explains the reversal.
+
+## Single-passage follow-up
+
+I froze four answers after the 32-answer review. Both opposite Rangapuram
+claims received the same one passage from p. 6, with separate fields and
+automated passage selection. No distractor or reader query remained. All
+four finished normally. Both formats again answered that mandatory
+imputation was supported. For the mandatory-imputation claim, the
+select-format explanation itself said imputation was not required while
+the verdict field said supported. The wrong direction therefore persists
+without the second passage. The separate-field explanation reached the
+same conclusion, then stated that the opposite was true.
+
+For the claim that missing terms may be omitted, both replies selected or
+quoted the passage and said supported. They did not explain that targets
+enter only through the likelihood, and their next check was “no further
+checks.” Those two remain partial under the frozen criterion.
+
+This isolates an evidence-use error on this source excerpt and shows an
+answer-field consistency defect. The candidate's automatic locator is
+correct. The result does not distinguish why the model reverses the claim.
+The earlier long-reader excerpt, short direct text, and answer format all
+remain possible sources of variation. One deterministic visible example
+does not establish how often this happens. The grade table and answer
+hashes are in the [offline review record](reuse_2026_12_17/isolate.tsv).
+
+## Five-paper transfer under the frozen prompt
+
+The transfer archive kept the prompts, source passages, model, decoding and
+answer formats unchanged after the diagnostic review. It contains 80 answers
+from Fader et al., Li et al., Gutierrez and Gérardy, Kalman, and McFadden and
+Train. Every answer finished with `stop`, the archive verifier found 40
+complete groups, and its answer SHA-256 is
+`3ed1ecfd479c968144f7a2bd82c50961cc3125b37c310914827edb339387ea65`.
+The prompt SHA-256 is
+`2b1a0f62dd65a460a11e7961b2888f5a64c21aa810abd84ea4ebbc3abd1a9411`.
+The run used Qwen2.5-7B-Instruct Q4_K_M, llama.cpp 0.3.16, six CPU threads,
+greedy seed 0 and an intentionally hidden GPU. It took 4,392.950 seconds
+under the six-hour stage cap. The complete manifest is retained under the
+ignored transfer directory.
+
+| Paper | Separate fields | Select passage |
+| --- | --- | --- |
+| Fader et al. | 1 pass / 2 partial / 2 abstain / 3 fail | 0 / 3 / 2 / 3 |
+| Li et al. | 0 / 5 / 2 / 1 | 0 / 6 / 2 / 0 |
+| Gutierrez and Gérardy | 0 / 4 / 0 / 4 | 0 / 3 / 2 / 3 |
+| Kalman | 3 / 4 / 2 / 1 | 5 / 0 / 2 / 1 |
+| McFadden and Train | 4 / 4 / 0 / 0 | 4 / 2 / 2 / 0 |
+| **All 40 answers per format** | **8 / 19 / 4 / 9** | **9 / 14 / 10 / 7** |
+
+The columns follow the order pass, partial, justified abstention and fail.
+These counts describe the reviewed answers and carry no uncertainty estimate.
+The automatic replay found the expected displayed passage or explicit absence
+in 98 of 112 rows and the expected source direction in 94. A correct locator
+did not establish entailment.
+
+The paper-level patterns give the useful diagnosis. Fader replies repeatedly
+transferred the Pareto/NBD dropout timing statement to BG/NBD, even when the
+same passage stated the contrast. Li replies often found the previous-month
+dummy but confused it with the cumulative ACCTNBR count or called a displayed
+definition missing. Gutierrez replies handled the direct page-3 condition more
+often, while the second and reader passages lacked the antecedent and Eq. (4)
+link. The predeclared response for those contexts was a qualified abstention.
+Kalman replies usually used the Gaussian identity correctly in direct and
+reversed controls, yet both formats endorsed the opposite approximation claim
+in the native reader context despite quoting the identity. McFadden and Train
+provided the clearest bounded case. Replies generally preserved the distinction
+between dependence across observations and the mixing condition for simulation
+draws, with missing-evidence controls usually abstaining.
+
+The transfer therefore repeats the earlier evidence-use failure in several
+source domains. It also shows that the failure mode varies with the controlling
+distinction. The five papers were visible development examples selected for
+accessible source text. The result does not estimate performance on new papers,
+human supervision time, or the effect of either response format in isolation.
+
+## Structural decision consistency screen
+
+After the full review, I ran the existing CheckList pair aggregation and DROP
+consistency helper on all 112 reviewed rows. The screen compares opposite
+claims sharing a paper, context and format. It flags two binary decisions when
+both are `supported` or both are `contradicted`. Nonbinary pairs remain
+separate observations. The scorer source files were checked against their
+pinned hashes before use.
+
+| Format | Opposite-claim pairs | Binary pairs | Same-direction conflicts | Conflicts with a manual review failure | Other failed pairs missed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Separate fields | 28 | 21 | 9 | 9 | 15 |
+| Select passage | 28 | 20 | 7 | 7 | 13 |
+
+CheckList and DROP agreed on the pair aggregation. Every flagged conflict in
+this archive belonged to a pair that failed the manual source review. The
+screen also missed 28 other failed pairs, so it is a useful warning signal
+with a large blind spot. It cannot check entailment, citation correctness or
+the justification for an abstention. Its result is an optional diagnostic
+candidate, not a promoted controller rule. The run record is
+`runs/aipostdoc_reuse_closure_2026-12-17/consistency-01.json`.
+
+## Decision and inference status
+
+| Decision | Primary criterion | Veto diagnostic | Main uncertainty | Next justified action | What this result leaves open |
+| --- | --- | --- | --- | --- | --- |
+| Unattended source decisions | No complete paper block in either format and repeated wrong binary decisions | Unsupported direction, wrong condition, nondecisive citation and false abstention | One greedy run and one unblinded reviewer | Close the candidate for unattended source decisions | A revised instruction or model could behave differently on a held-out bank |
+| ResearchAssistant retrieval | Page links and source reopening increased recoverable reference sets | Source edition, page and glyph checks remain required | Retrieval coverage was measured within known papers | Retain retrieval as a separate, inspectable step | Full synthesis and cross-paper disagreement handling |
+| Passage selection | More explicit abstentions and automatic locators in this archive | Correct locator coexisted with wrong decisions | The format and instruction changed together | Keep as a development option with review | Any ranking against separate fields |
+| Pair consistency screen | It caught all 16 visible same-direction conflict pairs | It missed 28 other failed pairs | The rule uses the paired-claim structure | Use only as a warning and veto prompt for human review | General reliability or entailment detection |
+
+The hard evidence supports rejecting unattended promotion for this use. No
+statistical ranking is supported. The differences between formats and papers
+are descriptive case observations. Default readiness is absent. A defensible
+repair claim needs a newly frozen, source-grounded held-out bank, independent
+review, and a predeclared consistency criterion.
+
+## Red-team review and handoff
+
+The strongest alternative explanation is confounding by the bundled prompt,
+response format, passage order and paper-specific wording. The transfer also
+uses visible development material, so it cannot distinguish a learned remedy
+from memorization or task familiarity. The conclusion would be weakened if a
+fresh bank with the same source rubric produced complete opposite-claim blocks
+and no unexplained decision conflicts under independent review. The weakest
+part of this evidence is the single reviewer and one greedy completion per
+cell.
+
+The reuse-first program is closed for this local comparison. Keep
+ResearchAssistant, page reopening, exact citation resolution and the optional
+pair consistency screen as inspectable building blocks with human review.
+Do not build a custom source-decision controller from this result. The next
+development action is to freeze a separate held-out source bank, define the
+repair before seeing its answers, and test whether a non-generative conflict
+warning improves review. This work does not accept the independent R1
+literature survey, change AI Junior PI mission state, or establish product
+readiness.

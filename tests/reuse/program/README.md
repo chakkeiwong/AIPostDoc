@@ -87,6 +87,41 @@ paths and preserve the original budget.
 
 ## Evidence boundaries
 
+The later seven-paper paired checks use the same cache and have a dedicated
+offline-by-default entry point.
+
+    python3 -B tests/reuse/program/campaign.py claim-pairs
+    python3 -B tests/reuse/program/campaign.py claim-pairs runs/aipostdoc_reuse_closure_2026-12-17
+
+The first command checks the constructed citation example and validates the
+portable review mechanics. The second reopens the local source archive and
+saved model replies before replaying the same rubric. It does not generate
+model answers. Its full replay invokes `review_claim_pairs.py --upstream`
+internally when the pinned scorer cache is available. Select a new stage with
+`--stage collect`, `prepare`, `generate`, `prepare-isolate`, `isolate`,
+`envelope`, `retrieval`, `pages`, `verify`, or `consistency`. Preparation
+and generation of the 32 or 80 answer studies require `--study diagnostic`
+or `--study transfer`. The fixed isolate pair uses the single passage from
+Rangapuram et al. p. 6. Generation uses the existing local interpreter and
+model. There is no implicit generation or dependency installation. The dated
+plan and result identify the source revision, report, evidence ceilings and
+remaining human-review limits.
+
+After the complete review, run the structural warning screen with the cached
+bank interpreter. It checks same-direction binary decisions for each opposite
+claim pair and cross-checks the aggregate with the pinned CheckList and DROP
+helpers.
+
+```bash
+campaign=tests/reuse/program/campaign.py
+cache=runs/reuse_2026_12_15/replay-clean-02
+python3 -B "$campaign" claim-pairs runs/aipostdoc_reuse_closure_2026-12-17 \
+  --stage consistency --cache "$cache"
+```
+
+The consistency result is a review aid. It does not grade entailment or
+justify an abstention, and it must not be promoted as a source-decision rule.
+
 The local Qwen model and its quantization are convenience baselines. Query text and prompt selection were viewed during development. The seven public case families support finding concrete failures, not estimating a ranking, new-project success or human-supervision reduction. ASReview reproduces agreement with previous title triage. Five seeds are descriptive. The DeepScientist compaction input tests two fields, not an agent's complete research session. The Open Deep Research probe checks a message helper, not its full writing workflow. GROBID resolves a local path without running a server. The Ragas check aggregates supplied labels, and the Inspect AI probe aggregates known scores. Neither validates an LLM judge.
 
 ## Program review

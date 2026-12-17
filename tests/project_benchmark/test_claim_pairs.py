@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from claim_pairs import (FORMATS, SPLIT_FIELDS, check_row, check_sizes, paired_prompts,
-                         schedule, text_hash)
+from claim_pairs import (FORMATS, SPLIT_FIELDS, check_row, check_sizes, isolate_inputs,
+                         paired_prompts, schedule, text_hash)
 from claim_sources import bank, contexts
 
 
@@ -94,3 +94,20 @@ def test_all_pair_prompts_keep_claims_independent():
             for prompt in prompts[task["id"] + "/first"].values():
                 assert task["claim"] in prompt and other["claim"] not in prompt
                 assert task["passage_query"] not in prompt and "given words" in prompt
+
+
+def test_isolation_uses_one_identical_checked_page_for_both_claims():
+    source = dict(title="A paper", version="v1", citation_identifier="doi:10/example")
+    claims = {"RANG02": "Imputation is required.", "RANG02B": "Imputation is not required."}
+    passages = [{"locator": {"page": p}, "text": text, "slot": "hidden"}
+                for p, text in ((6, "The full decisive source passage."),
+                                (4, "The less decisive passage."))]
+    library = {"rangapuram2018": (source, claims,
+               {"first": {"passages": passages}, "reader": {"passages": []}})}
+    prompts = isolate_inputs(library)
+    assert list(prompts) == ["RANG02/single", "RANG02B/single"]
+    for arms in prompts.values():
+        evidence = json.loads(arms["select"].split("Retrieved research evidence" + chr(10))[1])
+        assert evidence == {"passages": [{"locator": {"page": 6},
+                                           "text": "The full decisive source passage.", "slot": "1"}]}
+        assert arms["separate"] != arms["select"]

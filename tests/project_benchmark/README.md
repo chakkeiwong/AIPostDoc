@@ -180,3 +180,45 @@ Repository license status is recorded in `sources.json`. Since most selected
 repositories have no explicit license in the pinned snapshot, the builder
 materializes excerpts only in ignored local runs and the tracked bank retains
 paths, line numbers, hashes, and short independently written task text.
+
+## Reproduce the reuse closure checks
+
+The [master program](../../docs/plans/aipostdoc_reuse_master_2026-12-15.md)
+tracks the current question. The
+[closure plan](../../docs/plans/aipostdoc_reuse_closure_2026-12-17.md)
+sets the source, inference and time limits. Use the campaign entry point
+with the existing cache. Its default is offline archive replay.
+
+    campaign=tests/reuse/program/campaign.py
+    work=runs/aipostdoc_reuse_closure_2026-12-17
+    cache=runs/reuse_2026_12_15/replay-clean-02
+    python3 -B "$campaign" claim-pairs
+    python3 -B "$campaign" claim-pairs "$work"
+    python3 -B "$campaign" claim-pairs "$work" --stage collect
+    python3 -B "$campaign" claim-pairs "$work" --stage prepare --study diagnostic
+    "$cache/envs/local/bin/python" "$campaign" claim-pairs "$work" --stage generate --study diagnostic
+    python3 -B "$campaign" claim-pairs "$work" --stage prepare-isolate
+    python3 -B "$campaign" claim-pairs "$work" --stage isolate
+    python3 -B "$campaign" claim-pairs "$work" --stage consistency --cache "$cache"
+
+The portable example needs no papers or weights. To regenerate the raw
+and structured answer comparison, the envelope stage uses the cached Inspect
+interpreter. Retrieval and page checks replay saved rankings and local source
+text without inference. Final verification checks the seven-paper source
+calls, generation records, envelope pointers, both catalogue orders, linked
+PDF pages and the reviewed answer table. It also cross-checks nonempty
+passage selections with SciFact and opposite decisions with CheckList and
+DROP. The empty evidence controls are explicit because SciFact's set-membership
+function accepts any prediction against an empty target. These functions do
+not grade entailment. The example separates a citation match from a correct
+decision.
+
+The `consistency` stage applies the pinned CheckList and DROP pair aggregation
+to the reviewed opposite-claim decisions. It flags same-direction binary
+decisions as a warning and records the full scope and scorer hashes under the
+ignored work directory. A warning does not establish source support or make
+an abstention correct.
+
+Verified local PDFs and raw answers live under ignored runs. The example
+needs only its tracked constructed fixture. See the [dated review](../../docs/AIpostdoc/results/aipostdoc_reuse_closure_2026-12-17_result.md)
+for the scoped findings, limits and hashes.
