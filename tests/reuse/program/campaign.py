@@ -96,13 +96,18 @@ def main():
         return subprocess.call([sys.executable, "-B", runner, *sys.argv[2:]],
                                env=dict(os.environ, CUDA_VISIBLE_DEVICES="-1",
                                         OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
+    if sys.argv[1:2] == ["report"]:
+        runner = master.ROOT / "tests/project_benchmark/report_transfer.py"
+        return subprocess.call([sys.executable, "-B", runner, *sys.argv[2:]],
+                               env=dict(os.environ, CUDA_VISIBLE_DEVICES="-1",
+                                        OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
     if sys.argv[1:2] == ["review"]:
         runner = master.ROOT / "tests/project_benchmark/review_protocols.py"
         return subprocess.call([sys.executable, "-B", runner, *sys.argv[2:]],
                                env=dict(os.environ, CUDA_VISIBLE_DEVICES="-1",
                                         OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("setup", "smoke", "full", "score", "source-use", "claim-pairs", "review", "transfer", "expand-pages"),
+    parser.add_argument("phase", choices=("setup", "smoke", "full", "score", "source-use", "claim-pairs", "review", "transfer", "report", "expand-pages"),
                         help="Run review --help for cross-topic exercises and offline scoring.")
     parser.add_argument("work", type=Path, nargs="?", help="Omit only for the portable claim-pairs checks")
     parser.add_argument("--stage", choices=sorted(set(SOURCE_STAGES + PAIR_STAGES)),

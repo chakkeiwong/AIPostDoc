@@ -97,6 +97,55 @@ require new expectations. A contradictory sentence elsewhere may escape.
 Use this to protect an argument during revision. It cannot measure reader
 comprehension or settle whether the source supports that argument.
 
+### Test report reasoning with retrieved evidence
+
+Use `report` with a frozen topic bank. Each topic supplies base, faithful
+paraphrase and scope-change questions, independently keyed answers, exact
+supporting page groups and a page withheld as a missing-evidence control. The
+bank pins its PDF, page count and ResearchAssistant source revision. New
+topics can be added as bank data without changing the report runner.
+
+```bash
+export CUDA_VISIBLE_DEVICES=-1
+campaign=tests/reuse/program/campaign.py
+bank=tests/project_benchmark/banks/report/topics.json
+prep=runs/aipostdoc_review_transfer_2026-12-18/report-prep-04
+python3 -B "$campaign" report prepare "$prep" --bank "$bank"
+python3 -B "$campaign" report run "$prep" retrieved --generate
+python3 -B "$campaign" report run "$prep" supplied --generate
+python3 -B "$campaign" report run "$prep" withheld --generate
+python3 -B "$campaign" report compare "$prep"
+python3 -B "$campaign" report copies "$prep" --generate
+python3 -B "$campaign" report copies "$prep" --repair --generate
+python3 -B "$campaign" report followup "$prep" --generate
+```
+
+The three first-answer arms use the ranker's two pages, the frozen decisive
+report pages and one prespecified nondiscriminating page. `compare` scores the
+decision and citation separately from the full six-field reply. If the
+retrieval only answers the verdict, leave the extra fields unscored. Score a
+request for evidence where no decisive page appears. The same lettered
+options appear across evidence views. The response must use record numbers
+for citations, with a shortest sufficient page group.
+
+The [source-copy cases](banks/report/copies.json) keep a claim fixed and
+vary the original text, a faithful paraphrase and an edited premise. Only
+the original is a report quotation. The optional repair asks for evidence
+first on the prespecified labor and Bloom triples. The follow-up supplies
+the keyed pages to nine preselected cases, including those that did not
+ask for them. The actual first answer appears as prior context. This
+tests revision after evidence is supplied. It cannot demonstrate autonomous
+search. Copy, follow-up and comparison commands replay without
+`--generate`. Use `report verify PREP ARM` for the three main arms.
+
+The commands above document the dated campaign. Preparation needs the
+saved ResearchAssistant snapshot, Poppler, the recorded local llama.cpp
+environment and cached weights. A new preparation and new attempt numbers
+protect existing runs. Generation observes the plan's shared call and time
+limits. Only the test bank and scorer controls run without those caches.
+The options can cue replies and all comparisons are developmental. The
+checks leave open both whole-report synthesis and the R1 reader verdict.
+
 ## Original project bank
 
 The original bank has sixteen visible development cases from four committed research

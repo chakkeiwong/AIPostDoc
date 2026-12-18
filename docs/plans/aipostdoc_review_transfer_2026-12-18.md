@@ -143,3 +143,287 @@ each single order, retain the failures of those searches and report the
 incremental pages and characters. This is a post hoc repair on known
 papers. A complete reference set cannot establish correct interpretation.
 Use `expand-pages` in a new directory and replay the old format separately.
+
+## Report-only decision protocol, frozen before inference
+
+### Research intent
+
+**Question.** On the fixed M17 report, can a retrieval-assisted local reader
+select a report-grounded decision and cite the page that supports it? Does
+checking reason, scope, limitation, next check and conclusion expose errors
+that the decision and citation alone miss? Do paraphrased questions preserve
+the answer, scope changes change it when warranted, and withheld passages
+elicit a request for the missing report evidence?
+
+**Comparators.** Use the current pinned ResearchAssistant page ranker to
+select two pages from the complete 118-page PDF. On the same questions and
+answer choices, compare those pages with the complete decisive page supplied
+directly and with a prespecified, nondecisive report page. The last condition
+checks whether the response treats absence from the displayed excerpt as a
+retrieval gap. Each prompt starts a fresh local chat.
+
+**Pass criterion.** This is a development diagnostic, not a promotion study.
+Preserve all 24 first replies per evidence condition. Score decision and page
+citation against the preverified decisive page set. When only one of several
+full-review sources is shown, use the smallest verified page group that
+supports the verdict. When the complete source set is shown, the citation key
+includes every page required by the full rationale. Score all six fields only
+when the shown text supports the full answer or when no decisive text is shown
+and the correct response is to request it. If the verdict is
+supported but a complete explanation needs another page, record a
+verdict-only case and do not force abstention or count the unscorable full
+fields as errors. Report paired case-level differences and classify each
+scored failure as retrieval omission, decision error despite sufficient
+decision evidence, citation error, or reason/scope/qualification/action/
+conclusion error. Validate both page sets against rendered pages and scorer
+controls before inference. A task-level full-review pass requires every
+scored field to agree. No overall pass licenses long-document comprehension
+or R1 acceptance.
+
+**Vetoes.** Stop and repair affected cases if the PDF identity changes, the
+question or answer choices leak keys, a supposedly decisive page does not
+support the key, withheld passages contain the answer, a prompt exceeds
+context, an output is malformed, or the ranker does not use all 118 pages.
+Keep earlier attempts. A failed candidate triggers a separate evidence-first
+repair and a fresh unused report topic if time remains.
+
+**Explanatory measures.** Page rank, visible characters/tokens, response
+time, abstention frequency, and raw score differences explain an outcome.
+They cannot rank methods or establish performance outside these cases.
+There is one deterministic first reply per question and the variants share
+text; do not infer statistical superiority or independent observations.
+
+**Nonclaims.** The answer options are visible and can cue responses. The
+test measures constrained extraction, attribution and scope under retrieval.
+It does not measure open prose, autonomous long-context synthesis, human
+readability, pleasure in reading, general writing ability, the full AI
+Junior PI mission or M17 acceptance. No confirmatory data, R1 decision or
+industry-model construction is in scope.
+
+### Defaults and skeptical preflight
+
+| Choice | Provenance and status | Why it is used | Failure and earliest check |
+| --- | --- | --- | --- |
+| M17 PDF, 118 pages | Existing active regression candidate; fixed development target | The master program's open report-reasoning question names this document | A stale or changed PDF invalidates the run; verify its SHA-256 and page count |
+| Two ranked pages | Existing ResearchAssistant setting; convenience hypothesis | Fits a small local reader prompt and tests the current search step | The answer may require a third page; inspect selected excerpts and compare the supplied-page control |
+| ResearchAssistant ranker | Pinned source snapshot from the existing retrieval study | Tests a surveyed local tool already in the repository | Keyword ties and extraction noise can misrank; hash source, expose selected pages, replay, and inspect false misses |
+| Qwen2.5-7B Q4_K_M, greedy seed 0, 4096 context, six CPU threads | Inherited from earlier local work, baseline only | Reuses verified weights and keeps the run local and bounded | Model-size, prompt-format and deterministic decoding choices limit transfer; verify weights, token counts, runtime and CPU hiding |
+| Constrained six-field answers | Existing review protocol; convenience measurement | Allows decision/citation and full-field scores on the same first reply | Choice wording can cue answers and limits prose; balance correct positions independently by field, preserve every option, report each field, and make no open-answer claim |
+| 24 questions: eight report findings with a faithful paraphrase and a changed-scope question each | Convenience development bank, keys checked on report pages before use | Exercises repetition, paraphrase and scope sensitivity without using confirmatory data | Topics are not independent or held out; report per-topic cases and do not estimate population accuracy |
+| Three evidence views per question: two retrieved pages, decisive page(s), fixed nondecisive page | Designed contrast; page identity audited before generation | Separates page search from using supplied evidence and from a deliberate evidence gap | A nondecisive page may still contain a substitute answer; audit every withheld page and correct the key before launch |
+| One first answer per cell; up to 400 total campaign calls and 18 model-hours | Inherited remaining campaign caps, convenience ceilings | Bounds the authorized local work while leaving time for verification | These are resource limits, not evidential thresholds; count every attempt and stop only at a stated validity issue, budget or user deadline |
+
+**Skeptical audit.** The ranker is deterministic lexical retrieval. It can
+select a relevant but insufficient page, and PDF text extraction can corrupt
+equations or symbols. The displayed answer options expose candidate
+reasoning, so a correct selection does not establish fluent or unaided
+reasoning. The same report and related variants are repeatedly used, and one
+greedy model supplies all answers, so these results are descriptive. The
+supplied passage arm is the discriminating check for model-side interpretation;
+the withheld arm checks handling of an evidence gap. Before launch, verify
+the source-page propositions on rendered pages, confirm that withheld pages
+do not contain substitutes, run scorer mutation controls, hash the full
+corpus and ranker, and preflight every prompt under the context limit. No
+weak baseline, proxy metric, old answer, or incomplete artifact is used as a
+pass criterion.
+
+**Artifact contract and stop rule.** Store frozen questions, source-page
+keys, rank selections, all prompts and raw replies separately under
+runs/aipostdoc_review_transfer_2026-12-18/. After inference, store replayable
+scores, manifests, the per-case decision table, the updated master program,
+result and reset handoff. Stop the campaign once the first and repair banks,
+three evidence views, focused and maintained checks, bounded interpretation,
+handoff and Git push are complete, or at the user deadline. Preserve any
+unresolved executable frontier with its next action.
+
+### Skeptical re-audit and corrections before inference
+
+The implementation review found four defects before any report prompt was
+sent. The score detail loop displayed the last decoded answer on every case;
+score_predictions now binds each visible answer to its own opaque case ID,
+and a two-case regression plus one-field mutations test every score field.
+All four correct explanatory options originally occupied the same letter
+within each variant. Independent deterministic rotations now put each
+field's correct answer in each of four positions exactly six times over the
+24 cases. The cross-section rationale named PDF pages 1 and 112, which
+advertised its own answer; the page numbers were removed from the option.
+Finally, the procurement-clock rationale referred to performance bounds and
+File C accounting states that page 62 does not establish. The decisive set
+now requires pages 62 and 63. Both pages were checked in the rendered PDF.
+
+The first ranker identity check also queried AIPostDoc's Git database for a
+ResearchAssistant commit. That check was from the wrong repository. It now
+binds the copied ranker file's SHA-256 to the saved retrieval run's pinned
+source revision. The ranker hash is
+f0a1a34688a706ebcd98db71727365fbaed295d5f46f1cdf879627be3cf7d10b;
+git show d9f53a12ee4394b629f64d9886789d97742cbb49:src/research_assistant/query/research_tasks.py
+in the ResearchAssistant checkout produced the same hash. The portable
+protocol tests use a small synthetic page fixture and do not require the
+ignored retrieval snapshot, cached weights or a model. Thirteen focused
+transfer/report tests now pass. The first source preflight correctly rejected
+an anchor assigned to page 63 whose wording occurs on page 64. The anchor is
+replaced by two sentences visibly present on page 63. This failed preparation
+made no model calls and is preserved as report-prep-01. The true report pages,
+retrieval-selected pages and withheld controls still require a separate source
+audit before inference. No report model calls have run yet.
+
+The ranked-page audit also showed that a single source threshold would erase
+valid verdicts. Page 112 alone answers whether a model has been selected; page
+1 is needed to explain the full cross-section connection. Page 62 alone
+refutes a single procurement clock, while pages 63 and 106 give complete
+schedule, accounting and timing qualifications through two report sections. The report's pages
+59, 105, 111, 104 and 107 contain additional direct verdict evidence that the
+two-page ranker can retrieve. The frozen bank now declares separate
+decision-support and full-review page sets where needed. A correct verdict
+with an incomplete explanation is scored on decision and citation, while its
+four added fields remain unscored and the context gap is reported. Full review
+is scored where the complete explanation is supported and on fully withheld
+cases where abstention is required. The per-topic support anchors, including
+the new summary-page alternatives, are checked against extracted pages; the
+relevant pages were also rendered and inspected. Fresh preparation must
+regenerate all prompts and keys from this revised bank before any inference.
+
+### Final source audit and evidence-follow-up allocation
+
+The final source audit found two key defects in `report-prep-03`, before its
+first model call. Page 54's old anchor came from the paragraph above section
+13 and did not support the sector-origin comparison. The key now anchors that
+comparison to section 13.1 on page 54 and requires page 55 for the
+relative-price explanation. The 93-percent hiring statistic and its limit are
+on page 61. Page 59's statement that aggregate customer incidence is not
+observed does not establish what the hiring statistic measures, so it no
+longer counts as decision evidence. The two pages were checked against the
+rendered PDF. The focused bank and score tests pass after these corrections.
+The audit also found that page 106's later identification section repeats
+enough of the event-clock distinctions to support the full clock explanation
+when shown with page 62. The full-support key now accepts either pages 62 and
+63 or pages 62 and 106. The retrieved base and scope cases show
+62 and 106. The paraphrase shows 70 and 107 and supports the verdict alone. `report-prep-03`
+remains historical and must not be scored against the revised keys. A new
+preparation must regenerate the prompts, rank selections, keys, source audit
+and token preflight.
+
+Reviewing the runner also found that it hardcoded eight topics and the M17 and
+ranker digests in Python. The report bank now supplies the document label,
+PDF/hash/page count, ranker source/import root/manifest/revision/hash. The
+runner loads the bank path recorded in a preparation and derives its prompt
+count from the topic variants. Its current test bank still covers M17 only.
+An offline one-topic bank fixture confirms that another topic can be added
+without changing the builder. The 19 focused report/transfer tests pass. The
+question paraphrases do not alter the source passage, so this run tests
+question paraphrase and scope sensitivity on the report as written. Synthetic
+edited source excerpts remain a separate development test and cannot be
+reported as covered here.
+
+The second code review found that a two-page support group could map to
+descending displayed positions after retrieval reordered the pages. The
+report answer key now sorts displayed positions as the prompt requires. A
+scorer label also attributed a wrong rationale on a valid abstention to a
+failure to request evidence. The class now follows the decision/citation
+failure only, while the incorrect rationale remains a secondary-field error.
+Both changes have targeted regression cases.
+
+The eight fixed withheld pages were then read in full. They do not contain a
+substitute answer to their assigned question. Page 52's statement that the
+candidate does not authorize model construction does not supply the requested
+next-step sequence. The test therefore retains the missing-evidence key for
+that item. The primary retrieval, supplied-page and withheld-page arms cite
+the physical M17 PDF pages listed in the prepared bank.
+
+### Pre-inference amendment after final plan audit
+
+No report inference has run. The final skeptical audit found a decision
+distribution cue and a predictable answer-label pattern in the first bank
+draft: every base claim was contradicted, and all field rotations followed
+the same case index with a fixed offset by field. These can make a correct
+answer easier to guess from the variant or another field. Before freezing,
+four topics will use their narrower supported claim as the base and faithful
+paraphrase, with the earlier broader contradicted claim as the scope change.
+The remaining four retain the reverse order. This balances supported and
+contradicted decisions within each variant type and across the 24 questions.
+Answer-label positions will be assigned with independent deterministic hash
+orders for each lettered field, balanced for the supplied answers. Keep
+these orders identical across evidence arms. Decision words and citation
+numbers retain their literal meaning in the prompt and decoding grammar.
+Tests will verify the balance, the absence of fixed field offsets and exact
+replay. The selected answer choices remain visible, so the result is still a
+constrained development check.
+
+The first actual corpus check also exposed a stale manifest path. The topic
+bank pointed inside the ResearchAssistant source checkout, although the
+completed retrieval manifest is at the retrieval run root. The bank now points
+to the saved run manifest. With `CUDA_VISIBLE_DEVICES=-1`, the corpus check
+confirms the pinned ranker revision, 118 pages and 24 ranked cases. The earlier
+direct `report_preflight.py` invocation failed before loading the model because
+that shell command omitted the worker's required CPU-only environment. It made
+no inference calls. Preparation through the campaign entry point supplies the
+worker environment and performs the exact prompt preflight.
+
+The master program also requires a source-copy control. The main 24-case bank
+changes the question and claim while keeping M17 text fixed. A separate,
+pre-keyed 12-case set will hold each question fixed while presenting an exact
+short excerpt, a faithful paraphrase, or a synthetic edited copy with one
+predeclared scope change. It covers three existing report topics and a fourth
+unused M17 topic about the Bloom comparator on page 98. The transformed copy
+will be labeled as synthetic and will never be described as an M17 finding.
+The original excerpt's page and wording will be checked against the rendered
+PDF. This isolates whether the reader follows a change in the displayed
+evidence; it does not test source discovery or establish report-level
+comprehension.
+
+### Final allocation and source check before the first report call
+
+The draft allocation of 12 follow-ups left no separate comparison for the
+evidence-first report repair. Use the following final split. The first
+192 calls comprise 48 rail/water, 36 archive and 108 earlier first replies.
+The additional 108 earlier repairs bring this to 300. The remaining 100
+are convenience ceilings chosen to preserve complete triples.
+
+* 72 first replies cover three arms of 24. Each case has identical
+  answer choices across arms. Score a shortest complete citation set for
+  the full finding where available. Otherwise require a shortest verified
+  verdict set or an explicit request when the claim cannot be settled.
+  Accept equally short alternatives. Separate missing evidence, verdict
+  alone and full support. Count decisions, exact citations, additional
+  errors and complete passes in each group.
+* 12 source-copy replies use the incident industries, household labor,
+  hiring and Bloom. Use the same question, claim, options, displayed
+  position and neutral test-copy heading in each triple. Use raw PDF
+  reading order for the table. Verify exact originals after whitespace
+  normalization. Label all copies as potentially edited for the reader.
+  Track the synthetic edits separately from actual report findings.
+  Require the same correct answer for the paraphrase and a correct
+  change of decision and fields for the reversal.
+* Six evidence-first repairs repeat the entire labor and Bloom source
+  triples after any failed report case. Labor tests the known confusion
+  about the subject of a restriction. Bloom is a new comparison from a
+  table, frozen before any report calls. Count paired recoveries and
+  regressions. The repair applies only to these excerpts.
+* Nine follow-ups use the exact roster in the bank, three of each
+  question type across all eight topics. Give the keyed pages and the
+  actual prior reply as text regardless of the first decision. Compare
+  with the supplied first reply. Count requests separately from fully
+  justified requests. A supplied page tests revision. It does not show
+  the model can retrieve the page unaided.
+* One call remains for a technical retry. Preserve partial results if
+  further attempts cannot fit. Retain the 400-call, 18-model-hour and
+  05:55:25 Shanghai inference limits. Never substitute a selected reply.
+
+Reviewed all newly ranked pages including 20, 82, 91 and 116 in
+`report-source-check-04`. Page 59 confirms household underemployment and
+unconstrained firm demand. Page 58 gives the assignment mechanism. Page
+61 also describes auction timing after participation. The clock limitation
+now concerns dates of actual delivery and payment. Page 112 states the
+joint question and the pending choice. Full cross-section support also
+requires page 1 for why a positive aggregate can mask losses. Pages 7
+and 114 lack the conditional sequence following selection. The prepared
+retrieval split should be 15 complete, five verdict-only and four missing.
+Check against rebuilt rankings. The report observations measure agreement
+with M17 alone. None establishes the underlying economics independently.
+
+**Correction to the first legacy count.** The original field named
+`abstentions` counted expected unknowns. Of 108 replies the model abstained
+81 times, 35 of them on the 40 unknowns. Two of those passed all fields.
+The first replies passed the two-field screen 26 times. Replay must retain
+the original files while reporting observed and required counts separately.
+The 108-case repair proceeds under the original plan.
