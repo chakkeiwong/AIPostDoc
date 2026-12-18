@@ -1,5 +1,12 @@
 # Reuse comparison program
 
+Run `python3 -B tests/reuse/program/campaign.py replay-review` from the
+repository root to verify the [18 December study](../../../docs/AIpostdoc/results/aipostdoc_review_transfer_2026-12-18.md).
+This uses tracked files, the Python standard library and Poppler.
+The [case guide](../../project_benchmark/README.md#replay-the-first-replies)
+explains how to inspect a specific reply and compare the original report
+keys with the additional source checks. No generation is needed.
+
 Run `python3 -B tests/reuse/program/campaign.py review` for offline review
 exercises. The [instructions](../../project_benchmark/README.md#reusable-review-tests)
 explain how to score another subject, check a rendered report or replay the

@@ -1,6 +1,50 @@
 # Reuse before development · master program
 
+## Current decision, 18 December 2026
+
+**The planned development comparison is complete. Automated research review
+remains open.** Use the existing search tools to find candidate evidence.
+For a comparison with explicit operands, recompute the decision and its
+citations from the displayed facts. Check the explanation and the limits
+on the inference separately. An unchecked answer stays open.
+
+The [study](aipostdoc_review_transfer_2026-12-18.md) tested the four questions
+from 17 December with 399 local model replies. The [results](../AIpostdoc/results/aipostdoc_review_transfer_2026-12-18.md)
+and [handoff](../AIpostdoc/reset_memos/aipostdoc_review_transfer_2026-12-18.md)
+supersede the earlier next steps. Replay from this checkout with Python
+and Poppler, without weights, network calls or a new grade.
+
+```bash
+python3 -B tests/reuse/program/campaign.py replay-review
+python3 -B tests/reuse/program/campaign.py replay-review --stage report-followup
+```
+
+| Question reviewed | What happened | Decision |
+| --- | --- | --- |
+| Can we recover the omitted evidence? | Following the two hits per search to their pages covered 18 of 24 complete reference sets. Adding up to two neighbors on each side and combining both catalogue orders covered 24, at 175 page visits against 49 for the combined links. | Close phrase recovery on this bank. Retain the single-order misses and check formulas visually. Interpretation and transfer remain open. |
+| Do the verdict and citation suffice? | Of 144 first replies, 33 matched both and only two matched all six fields. Eight of the 31 additional failures differed only on the proposed action. Both complete answers were warranted abstentions. | Retain the additional checks and report which field failed. A disagreement over an action alone does not establish a false factual claim. |
+| Does the method transfer? | No complete reply on the 36 new rail, water and archive cases. Asking for evidence first increased correct decisions on decidable records from 11 to 40 of 92 but lost most warranted abstentions. The [calculator](../../tests/project_benchmark/README.md#recompute-a-decision-from-the-display) agreed with the two-field key on all 144 displays. | Reject unattended use of either prompt. Reuse the calculation only for the five defined operations and tested wording. The additional choices still require a prepared topic key. |
+| Can the reader reason from M17 alone? | With the decisive pages supplied, three of 24 replies matched verdict and citation, none matched all fields. All nine follow-ups still abstained after receiving the missing evidence. No complete original, paraphrase and reversal triple passed. | Keep M17 as a regression case. This tests constrained questions from a single report. Whole-report synthesis, readability and final R1 acceptance remain open. |
+
+**Next small test.** On an unused development topic, move one restriction
+between two named subjects. Compare the existing first reply with a reply
+given just the calculated facts, displayed positions and a missing-input
+indicator. Keep the choice order and evidence fixed. Include a faithful
+paraphrase, reversed question, reordered records, an omitted rule and
+incomplete coverage. Require the correct subject, reason, scope, next action
+and conclusion as well as the verdict and citation. Separately test a restored
+rule with and without the previous reply. This distinguishes an extraction
+error, a failure to apply a known fact and persistence after correction.
+Freeze those cases and costs under a new plan before collecting answers.
+
+The rest of this document records the earlier comparisons. Keep the
+confirmatory material separate, M7 protected, H7 paused and the industry
+model unbuilt. The independent reader and PI decisions apply to final
+R1 acceptance. Routine development replies use the automated tests.
+
 ## Current decision, 17 December 2026
+
+Historical plan. The 18 December study above completed these checks.
 
 The local tool comparison and replay are complete. **Automated review is
 still in development.** Of the 83 replies that passed the citation and
@@ -62,7 +106,9 @@ python3 -B tests/reuse/program/campaign.py review runs/aipostdoc_reuse_closure_2
 The last command needs the saved local archives. Append `--save` to write
 a fresh result. The original bank detected all 504 deliberately changed
 fields across 84 exercises. The measurement and scope banks add 12
-exercises each. No model has answered these 108 exercises yet.
+exercises each. On 18 December the model answered all 108 in the
+`legacy` arm and repeated them in `legacy-repair`. The transfer copy
+spells out both branches of the trend rule.
 
 The [plan](aipostdoc_review_protocols_2026-12-17.md) and
 [results](../AIpostdoc/results/aipostdoc_review_protocols_2026-12-17.md)

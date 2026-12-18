@@ -1,5 +1,37 @@
 # AIPostDoc real-project development banks
 
+## Replay the first replies
+
+From the repository root, run the [18 December comparison](../../docs/AIpostdoc/results/aipostdoc_review_transfer_2026-12-18.md)
+with Python 3.11 or newer and Poppler. No model, local research library,
+saved run directory or network is needed.
+
+```bash
+campaign=tests/reuse/program/campaign.py
+python3 -B "$campaign" replay-review
+python3 -B "$campaign" replay-review --frozen
+python3 -B "$campaign" replay-review --stage fresh
+python3 -B "$campaign" replay-review --stage report-followup
+```
+
+The first command decodes all 399 saved selections, checks the original
+prompt and response hashes, checks the page summaries and compares the
+recomputed scores with the [tracked results](../../docs/AIpostdoc/results/reuse_2026_12_18/).
+`--frozen` uses the report keys from before the [additional page audit](banks/report/source_audit.json).
+The default applies the additional supporting paths to the same replies.
+Both distinguish actual abstentions from expected unknowns. Use
+`replay-review --help` to list the stages. The case view includes the
+question or claim, choices selected, expected fields and errors. It also
+shows the exercise records and calculations, or the physical PDF pages
+in displayed order. In follow-ups it includes the previous answer.
+
+**Reproducing scores differs from rerunning the model or the search.**
+The offline check uses saved ranks, numerical page matches and the tracked
+M17 PDF. If the prompt text fails verification, check the Poppler version
+first. Development used 22.02.0. A zero exit code means the recorded
+scores reproduced, including mistakes. The exercise scorer below returns
+a failure for a wrong prediction on a new bank.
+
 ## Reusable review tests
 
 Run these checks from the repository root. The first uses the Python standard
@@ -131,6 +163,9 @@ supporting page groups and a page withheld as a missing-evidence control. The
 bank pins its PDF, page count and ResearchAssistant source revision. New
 topics can be added as bank data without changing the report runner.
 
+The following commands record the original launch sequence. The dated
+run is finished. For read-only replay use the commands at the top.
+
 ```bash
 export CUDA_VISIBLE_DEVICES=-1
 campaign=tests/reuse/program/campaign.py
@@ -168,7 +203,7 @@ The commands above document the dated campaign. Preparation needs the
 saved ResearchAssistant snapshot, Poppler, the recorded local llama.cpp
 environment and cached weights. A new preparation and new attempt numbers
 protect existing runs. Generation observes the plan's shared call and time
-limits. Only the test bank and scorer controls run without those caches.
+limits. Portable replay and scorer controls run without those caches.
 The options can cue replies and all comparisons are developmental. The
 checks leave open both whole-report synthesis and the R1 reader verdict.
 

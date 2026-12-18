@@ -5,7 +5,9 @@ The user allocated up to 27 hours from 03:55:25 to **19 December 06:55:25**.
 Base revision `1f9dec02`. The [decision](aipostdoc_review_transfer_2026-12-18.json)
 retains the existing protocol over a conflict warning or self-grading. Its
 ordinal scores are planning judgments. The [result](../AIpostdoc/results/aipostdoc_review_transfer_2026-12-18.md)
-will record attempts and decisions.
+records attempts and decisions. The [handoff](../AIpostdoc/reset_memos/aipostdoc_review_transfer_2026-12-18.md)
+summarizes the remaining work. The sections below retain the sequence of
+preparations, amendments and checks at the time each decision was made.
 
 ## Audit and research intent before launch
 
@@ -497,3 +499,37 @@ action. Page 107 prohibits treating schedules as fulfillment but is less
 explicit than the schema description. Report sensitivity to excluding
 the retrieved clock paraphrase separately. These checks are specific to
 the displayed pages and have no authority to change the original prompts.
+
+### Post hoc check of contradictions within a reply
+
+The retrieved and supplied replies sometimes combine a binary verdict with
+a declaration that no decisive text exists. Test a structural warning on
+the saved outputs only. For the controlled opposite claims, a positive
+verdict requires the claim as the underlying conclusion, a negative the
+opposite claim, and an unknown neither. For the report, a binary verdict
+conflicts with an explicit gap in the reason, qualification or conclusion.
+A firm verdict without any cited evidence is also a warning under this
+task. Do not equate a request alone with a contradiction. Do not flag
+an abstention merely because a partial citation exists. A verdict-only
+display has no score for the four unassessed fields. Exclude it from this
+comparison. Copies have no gap choices and are separate.
+
+Use the existing consistency checks and the same exact six fields as the
+comparator. Count warnings on extra rejections and on correct controls,
+including justified abstentions. A warning on a complete reference
+invalidates this proposed diagnostic. Consistent errors can escape.
+These rules know the choices and opposed claims but no correct verdict,
+source positions, or response grades. They are exploratory and do not
+change any pass or trigger any model retries.
+
+### Final review of verdict-only alternatives
+
+The full page recheck confirmed an inconsistency in the auxiliary
+verdict diagnostic. Page 104 distinguishes shock origin from customer
+incidence and states the price mechanism. It does not describe the
+aggregate multiplier comparison requested by the base and paraphrase
+claims. Exclude 104 alone for those two variants in the supplement.
+Retain it on the narrower scope question and retain 54 with 104 as
+full evidence. Check the actual displayed sets and a single-page
+control. Compare both score summaries and all individual grades before
+and after this change. Leave frozen inputs, answers and scores intact.

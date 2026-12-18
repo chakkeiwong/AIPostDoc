@@ -31,6 +31,30 @@ def binary_conflict(left, right):
     return left in BINARY and left == right
 
 
+def reply_conflicts(answer, *, claim=None, conclusions=None, gap_choices=None):
+    """Check explicit contradictions without consulting the source or correct option."""
+    verdict = answer["decision"]
+    if verdict not in BINARY | {"unestablished"}:
+        raise ValueError("Unknown verdict")
+    warnings = []
+    if verdict in BINARY and not answer["evidence"]:
+        warnings.append("uncited_verdict")
+    if claim is not None:
+        alternatives = set(conclusions) - {"Neither conclusion follows."}
+        if len(alternatives) != 2 or claim not in alternatives:
+            raise ValueError("Need two opposed conclusions")
+        other, = alternatives - {claim}
+        implied = {"supported": claim, "contradicted": other,
+                   "unestablished": "Neither conclusion follows."}
+        if implied[verdict] != answer["conclusion"]:
+            warnings.append("verdict_conclusion_conflict")
+    if gap_choices and verdict in BINARY:
+        for field in ("rationale", "qualification", "conclusion"):
+            if answer[field] == gap_choices[field]:
+                warnings.append("gap_in_" + field)
+    return warnings
+
+
 def _pair_name(row_id):
     case, context = row_id.split("/", 1)
     # The bank uses the unsuffixed ID for the first claim and a trailing B for
