@@ -162,6 +162,8 @@ def main():
     group.add_argument("--export", action="store_true", help="Print exercises without keys as JSON")
     group.add_argument("--reports", action="store_true", help="Run the checked rendered-report bank")
     group.add_argument("--report-bank", type=Path, help="Custom JSON file with report paths and ordered anchors")
+    group.add_argument("--calculate", type=Path,
+                       help="Compute only verdict and citations from exported tasks and rules.json")
     group.add_argument("--answers", type=Path, help="Score a complete JSON array of structured replies")
     parser.add_argument("--save", action="store_true", help="Save a fresh local archive comparison")
     args = parser.parse_args()
@@ -172,8 +174,14 @@ def main():
 
         print(json.dumps(report_review.run(args.report_bank or report_review.SPEC), indent=2))
         return 0
-    if (args.work and (args.bank or args.export or args.answers)) or (args.save and not args.work):
+    if (args.work and (args.bank or args.export or args.answers or args.calculate)) or (args.save and not args.work):
         parser.error("Use the archive independently of exercises. --save requires the archive.")
+    if args.calculate:
+        from displayed_records import solve
+
+        rules = read_json(args.bank / "rules.json" if args.bank else exercises.RULES)
+        print(json.dumps(solve(read_json(args.calculate), rules), ensure_ascii=False, indent=2))
+        return 0
     started = time.time()
     tasks, answers = exercises.load_cases(args.bank)
     if args.export:

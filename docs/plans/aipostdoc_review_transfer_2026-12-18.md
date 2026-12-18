@@ -427,3 +427,73 @@ with M17 alone. None establishes the underlying economics independently.
 The first replies passed the two-field screen 26 times. Replay must retain
 the original files while reporting observed and required counts separately.
 The 108-case repair proceeds under the original plan.
+
+## Displayed-record check and portable replay
+
+The instruction repair still fails on the new subjects. Apply the planned
+calculation to every displayed exercise, including the omitted facts.
+Use the declared operation, claim pair and capture expressions as the
+topic specification. Discard original slot numbers, case IDs, answer and
+advice keys, and choices. Locate each operand afresh across the displayed
+passages, preserve its actual citation and distinguish an absent operand
+from incomplete coverage. Reject duplicate matches. Compare both fields
+with the frozen key only after calculation. Stress the check with changed
+values, order, omitted inputs and duplicate facts. Reusing the expressions
+and arithmetic shares assumptions with the generator, so also check the
+displayed cases with a separately implemented calculation in the tests.
+A discrepancy invalidates the affected check. Do not infer a disposition
+on unrestricted prose, explanations or suggested actions from this result.
+
+For distribution, retain compact label selections and page positions. Decode
+and score them again from tracked bank data. Check against the local raw
+records and original scores, including the historical count correction.
+Test missing, reordered and altered selections. The portable replay verifies
+scoring. It cannot regenerate search or inference. Stop when the declared
+cases agree or record the specific discrepancy. These are deterministic
+engineering checks in the existing CPU environment, with no new model calls.
+
+### Source correction during retrieval, before scoring
+
+The secondary audit on 18 December at 09:55 Shanghai found an omitted
+full-evidence path for sector origin. Section 13.1 on physical page 54
+states that the 2025 study compares aggregate multipliers by recipient
+sector and distinguishes granular downstream incidence. The Mechanism
+paragraph of §32.1 on physical page 104 states explicitly that, under
+constant returns, the sector-origin channel disappears without a price
+response. Inspected both page images and the extracted prompt text. Thus
+[54, 104] supports the full answer just as [54, 55] does. Page 104 on
+its own does not say what the aggregate multiplier comparison measures.
+The two-page retrieval for the base question shows 104 then 54, so
+require both records in ascending order. Page 54 remains sufficient on
+its own for a verdict when full support is absent.
+
+This was identified after launch but before reading the affected reply.
+Keep the frozen benchmark and its original scores for exact replication.
+Apply the source correction separately to every arm with the same pages
+and replies, verify only the intended keys change, and report both.
+No generation, ranking, candidate selection or prompt change follows.
+The original 15 / 5 / 4 split is historical. The corrected split is
+16 fully supported, four verdict-only and four absent, subject to the
+rest of the source audit. One corrected case cannot establish transfer.
+
+### Source sensitivity before the supplied-page answers
+
+The rendered-page recheck found two more cases in which a single page
+contains all necessary distinctions. Table 7 and §§17.2–17.3 on p. 63
+give the posted notice, solicitation, binding action, performance bounds,
+cumulative accounts and reporting lags. Section 13.3 and the discussion
+of (85) on p. 55 give the multiplier comparison, constant-returns
+qualification and distinction from customer effects. Both can support
+the respective full replies on their own. Apply this shortest-path test
+to all supplied and follow-up cases, retaining each frozen result as
+recorded. The two-page sets remain sufficient. Distinguish an extra page
+from a wholly unsupported citation. In a separate verdict-only diagnostic
+also recognize direct restatements on pp. 7 and 111 for incidence, pp. 63
+and 106 for event timing and p. 55 for spending origin. Record this as a
+sensitivity analysis after launch and keep the full rationale requirement
+for the primary comparison. In particular, p. 106 references administrative
+actions and publication lags but p. 62 defines posted notice versus legal
+action. Page 107 prohibits treating schedules as fulfillment but is less
+explicit than the schema description. Report sensitivity to excluding
+the retrieved clock paraphrase separately. These checks are specific to
+the displayed pages and have no authority to change the original prompts.

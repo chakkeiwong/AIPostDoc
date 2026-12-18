@@ -70,6 +70,32 @@ wrong field returns a nonzero status with the ID and affected field.
 A missing or repeated ID invalidates the comparison. Rerun the complete
 set after a repair. Keep the original answers for comparison.
 
+### Recompute a decision from the display
+
+For the five operations above, the calculator can check an exported
+claim and the positions of its evidence directly. For example, run
+
+```bash
+campaign=tests/reuse/program/campaign.py
+bank=tests/project_benchmark/banks/measurement
+work=$(mktemp -d)
+python3 -B "$campaign" review --bank "$bank" --export > "$work/questions.json"
+python3 -B "$campaign" review --bank "$bank" --calculate "$work/questions.json"
+```
+
+Only the second command performs the calculation. It reads the claims,
+operations and patterns in `rules.json`. It ignores original slot numbers,
+answer choices and advice, and needs no key or model. Each result gives
+the matched values, missing operand numbers and displayed positions.
+Unmatched input means the fact may be missing **or** the wording may
+fall outside the template. Inspect this distinction when preparing a new
+topic. Repeated matches are ambiguous and stop the calculation. With four
+observations for five registered clinics all operands are present, but a
+claim about every clinic remains open. Removing the register size also
+leaves it open, for a different reason. The calculator cannot approve the
+explanation, qualification, proposed action or conclusion. Test these
+separately with `--answers`.
+
 ### Check which quantity a condition qualifies
 
 The [station example](banks/scope/) moves a calibration rule between air
