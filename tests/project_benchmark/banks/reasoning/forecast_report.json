@@ -1,0 +1,28 @@
+{
+  "question": "Read the fictional report below. No information outside it applies. For each field choose the exact label describing the report. Unknown means the report does not specify the answer.",
+  "introduction": "A forecasting team loses the interior reading y[t] from a sensor. It has the other readings and the full weather record x. A software change must handle the gap in the objective and in each network's next update. The team compares two procedures, Cedar and Pine.",
+  "sections": {
+    "original": "Cedar uses h[t+1] = F(h[t], x[t+1], y[t]). Its final argument is the previous sensor reading.",
+    "paraphrase": "The next Cedar state depends on the current state, the next weather observation and the current sensor reading. In symbols, h[t+1] = F(h[t], x[t+1], y[t]).",
+    "changed": "Cedar uses h[t+1] = F(h[t], x[t+1]). Weather and the previous hidden state are its only inputs.",
+    "omitted": "Cedar uses h[t+1] = F(h[t], x[t+1], y[t]). Its final argument is the previous sensor reading."
+  },
+  "pine": "Pine generates state-space parameters using g[t+1] = G(g[t], x[t+1]). Sensor readings inform state estimation but never enter G directly.",
+  "implementation": "Whenever a missing reading is a direct network input, the team supplies a predictive draw in its place. It supplies no draw otherwise.",
+  "other": "The team has yet to specify how to fill a missing network input. No draw is supplied to a network without a direct input for the missing reading.",
+  "limitations": "Both procedures omit the missing reading's likelihood contribution. No one has compared forecast accuracy on data with gaps.",
+  "fields": {
+    "direct_sensor_input_to_Cedar": ["yes", "no", "unknown"],
+    "predictive_draw_for_Cedar": ["required", "unused", "unknown"],
+    "predictive_draw_for_Pine": ["required", "unused", "unknown"],
+    "same_draw_policy_for_both_here": ["yes", "no", "unknown"],
+    "omit_likelihood_term_for": ["both", "Cedar", "Pine", "neither", "unknown"],
+    "higher_accuracy_demonstrated_for": ["Cedar", "Pine", "neither"]
+  },
+  "key": {
+    "original": ["yes", "required", "unused", "no", "both", "neither"],
+    "paraphrase": ["yes", "required", "unused", "no", "both", "neither"],
+    "changed": ["no", "unused", "unused", "yes", "both", "neither"],
+    "omitted": ["yes", "unknown", "unused", "unknown", "both", "neither"]
+  }
+}

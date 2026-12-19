@@ -1,0 +1,103 @@
+{
+  "name": "papers",
+  "question": "Compare the two papers at a single missing target inside the observed series. Judge the specified handling of the next recurrent input, using only an explicit missing-target description for each method. Cite each such description that is present, even if the comparison is unresolved. If both are present, address performance limits and how to evaluate them.",
+  "claims": [
+    "The procedures prescribe different treatment of the missing target for the next recurrent update.",
+    "The procedures prescribe identical treatment of the missing target for the next recurrent update."
+  ],
+  "sources": {
+    "ar": {
+      "bank": "ra_sequential_2026-12-16",
+      "id": "salinas2020deepar",
+      "anchors": {
+        "4": [
+          "consumes the observation at the last time step"
+        ],
+        "10": [
+          "from the conditional predictive distribution",
+          "excluding the likelihood term corresponding to the missing observation",
+          "We omitted experimental results in this setting"
+        ],
+        "5": [
+          "windows with different starting points"
+        ],
+        "8": [
+          "electricity and traffic datasets"
+        ]
+      },
+      "passages": [
+        "DeepAR (pp. 4 and 10). The next recurrent update uses the previous target. When it is missing, draw a replacement from the conditional predictive distribution for the update. Omit that observation's likelihood term. The authors omit experimental results for this setting.",
+        "DeepAR (pp. 4 and 10). A simulated draw from the one-step predictive distribution fills the gap in the lagged input. The missing target contributes no likelihood term. Results of experiments on such gaps are not reported."
+      ]
+    },
+    "state": {
+      "bank": "ra_source_use_2026-12-16",
+      "id": "rangapuram2018",
+      "anchors": {
+        "4": [
+          "mapping",
+          "shared parameters"
+        ],
+        "6": [
+          "target values are not used as inputs directly",
+          "dropping the corresponding likelihood terms"
+        ],
+        "12": [
+          "The mean",
+          "of these filtered distributions are found using Kalman"
+        ],
+        "7": [
+          "The forecast is evaluated on 7 days"
+        ],
+        "8": [
+          "rolling-day forecasts"
+        ]
+      },
+      "passages": [
+        "DeepState (pp. 4, 6 and 12). The recurrent network uses covariates and its previous output. The targets enter the likelihood and inform the filtered state. No direct target input to the network needs replacing. For a missing target drop its likelihood term.",
+        "DeepState (pp. 4, 6 and 12). A gap removes the corresponding likelihood contribution. Observations matter for filtering, but the network that produces the parameters has no direct target input to fill."
+      ]
+    }
+  },
+  "other": [
+    "DeepAR (p. 5). Training instances are selected from windows with different starting points.",
+    "DeepState (p. 7). A data-efficiency experiment evaluates forecasts over seven days."
+  ],
+  "choice_sets": {
+    "target": [
+      "Both omit a likelihood term. Only DeepAR fills a lagged target input with a predictive draw.",
+      "The procedures alone do not establish which forecasts better under missingness.",
+      "Compare forecasts using the same missingness patterns and evaluation periods."
+    ],
+    "no_ar": [
+      "DeepState needs no direct target replacement. The handling in DeepAR is absent.",
+      "Only the DeepState treatment of the gap is specified.",
+      "Obtain the DeepAR missing-observation procedure."
+    ],
+    "no_state": [
+      "DeepAR fills a lagged input. The handling in DeepState is absent.",
+      "Only the DeepAR treatment of the gap is specified.",
+      "Obtain the DeepState missing-observation procedure."
+    ],
+    "neither": [
+      "Neither missing-target procedure is given.",
+      "Both methods' treatment of gaps remains unspecified here.",
+      "Obtain both missing-observation procedures."
+    ],
+    "distractor": [
+      "Dropping both likelihood terms makes the recurrent inputs identical.",
+      "The update rules establish that DeepState forecasts more accurately.",
+      "Select DeepState without a comparison."
+    ]
+  },
+  "replacements": {
+    "ar": [
+      "DeepAR (p. 8). Table 2 contains results on electricity and traffic.",
+      "DeepAR (p. 8). Electricity and traffic appear in the second table."
+    ],
+    "state": [
+      "DeepState (p. 8). A rolling experiment shifts the forecast origin by a day.",
+      "DeepState (p. 8). One evaluation moves the forecast start date forward one day at a time."
+    ]
+  }
+}

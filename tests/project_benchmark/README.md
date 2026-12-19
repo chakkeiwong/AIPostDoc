@@ -1,5 +1,73 @@
 # AIPostDoc real-project development banks
 
+## Check what changes a conclusion
+
+The [reasoning study](../../docs/AIpostdoc/results/aipostdoc_reasoning_2026-12-18.md)
+compares the original six-field review, supplied facts, separate fact
+extraction and an explicit operation. Use the repository root and Python
+3.11 or newer. The following checks use no model, PDF library or network.
+
+```bash
+C=tests/reuse/program/campaign.py
+python3 -B "$C" replay-reasoning --audit
+python3 -B "$C" replay-reasoning
+python3 -B "$C" replay-reasoning --stage papers
+python3 -B "$C" replay-reasoning --traces
+```
+
+The first command checks all record permutations and rule changes without
+reading saved replies. The second recomputes the archived scores, including
+failures. The stage view shows the exact prompt, answer, expected values
+and errors. Join a trace to a review by `case`. The trace records the
+values used to derive each answer, including incorrect extractions. The
+answer archive preserves each actual model call once. Derived answers to
+several questions can depend on the same call.
+
+### Try one changed fact
+
+Save this example as a new JSON file and pass its path to
+`python3 -B tests/reuse/program/campaign.py replay-reasoning --resolve FILE`.
+
+```json
+{
+  "topic": "cohorts",
+  "claim": "The coastal cohort requires a data-use agreement.",
+  "records": [
+    "Both cohorts come from the same survey year.",
+    "The coastal cohort is in series PM and the inland cohort is in series AM.",
+    "Only series AM needs a data-use agreement.",
+    "The survey ran in September."
+  ]
+}
+```
+
+Records 2 and 3 imply that only the inland cohort is covered. Replacing
+AM by PM in record 3 reverses that conclusion. Replacing record 3 with
+“The questionnaire was translated.” leaves the rule unspecified.
+Keeping record 3 and replacing record 4 with “Only series PM needs a
+data-use agreement.” instead calls for reconciling two notices.
+The method assumes that both notices have equal authority and the two
+named subjects exhaust the comparison.
+
+The supported [cohort](banks/reasoning/cohorts.json),
+[port](banks/reasoning/port.json) and
+[observatory](banks/reasoning/observatory.json) vocabularies describe
+exactly four records, two codes, two opposite claims, an assignment,
+and up to two exclusive notices. Every other sentence has to be explicitly
+recognized as unrelated. An unknown form, ambiguous mapping, repeated
+notice or malformed input raises an error. Treat that as a request to
+inspect the input language. It is different from a valid record set
+with no rule.
+
+For a new subject, define both assignments and both exclusive policies
+in ordinary language, then check the expected subject independently of
+the recognizer. Keep a missing policy, conflict and unrelated facts in
+the bank. Exercise both claim directions, reorder the records, and test
+an unsupported wording. The small [cohort declaration](banks/reasoning/cohorts.json)
+has no menu of reasons or recommendations. The audit checks structured
+consequences only. A new relation such as a threshold or a causal effect
+needs its own stated assumptions and independent checks.
+
 ## Replay the first replies
 
 From the repository root, run the [18 December comparison](../../docs/AIpostdoc/results/aipostdoc_review_transfer_2026-12-18.md)

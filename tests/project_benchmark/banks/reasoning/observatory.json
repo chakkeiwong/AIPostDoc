@@ -1,0 +1,33 @@
+{
+  "name": "observatory",
+  "assignment_label": "camera_",
+  "codes": ["9", "4"],
+  "subjects": ["comet tracking", "stellar photometry"],
+  "mapping": [
+    "Comet tracking uses camera {0} and stellar photometry uses camera {1}.",
+    "Camera {1} records stellar photometry, while camera {0} tracks the comet."
+  ],
+  "exclusive": [
+    "The night plan requires a dark frame for camera {} alone.",
+    "Only camera {} needs a dark frame according to the night plan."
+  ],
+  "other": [
+    "The technician printed the schedule before sunset.",
+    "The telescope log is stored electronically.",
+    "The dome opens at dusk."
+  ],
+  "patterns": [
+    "(?:Comet tracking uses camera |camera (?=[49] tracks the comet))([49])",
+    "(?:dark frame for camera |Only camera )([49])"
+  ],
+  "claims": ["Comet tracking requires a dark frame.", "Comet tracking does not require a dark frame."],
+  "extraction": "Return camera_4 or camera_9 for the camera used to track the comet in a record assigning the cameras. Return rule_4 or rule_9 for a record stating a dark frame requirement for that camera. Use none for an unrelated record.",
+  "labels": ["camera tracking the comet", "camera requiring a dark frame"],
+  "choice_sets": {
+    "target": ["The plan names the camera tracking the comet.", "The rule covers comet tracking only. Compliance is unknown.", "Check the dark frame log for comet tracking."],
+    "other": ["The plan names the camera used for stellar photometry.", "The rule covers stellar photometry only. Compliance is unknown.", "Check the dark frame log for stellar photometry."],
+    "absent": ["No dark frame requirement is shown with the camera assignments.", "The dark frame policy remains unknown for both programs.", "Obtain the night plan's dark frame requirement."],
+    "conflict": ["Two plans name different cameras as the only one requiring a dark frame.", "Neither plan has established priority.", "Resolve which night plan governs."]
+  },
+  "question": "Cite the camera assignment and every dark frame rule shown. All records concern the same night. Night plans have equal standing unless priority is stated. If they conflict, leave the issue open and resolve the conflict first. If the requirement is settled, check compliance for the program it covers."
+}

@@ -1,6 +1,57 @@
 # Reuse before development · master program
 
-## Current decision, 18 December 2026
+## Active program, evening of 18 December 2026
+
+**Can an assistant independently defend and revise a scientific conclusion?**
+The [twelve-hour plan](aipostdoc_reasoning_2026-12-18.md) starts with the 18 December
+first replies below. The deadline is 19 December 08:23:35 in Shanghai. The
+reuse survey remains the starting point for each intervention.
+
+| Priority | What to do now | What closes this development question |
+| --- | --- | --- |
+| I. Diagnose reasoning | Give a fresh reader the records alone, then separately supply checked facts. Measure fact extraction directly. Use CheckList and contrast-set tests for subject, wording, direction and order. | Identify where the answer breaks, including missing, conflicting and incomplete evidence. Preserve every first reply. |
+| II. Try existing remedies | Apply the known operation to extracted facts. Compare with direct calculation and restore missing evidence with and without an earlier answer. | Verify each conclusion and its limits under all changes, then test a new subject. Preserve counterexamples and disclose any supplied rules. |
+| III. Test synthesis | Reconcile two real papers, check the support each contributes and challenge a short report with one changed premise. | A reader explains the apparent disagreement, its consequences and what remains unknown. Cite each necessary passage. |
+| IV. Automate evaluation | Generate variants from facts and independently reconstruct the expected answers. Test both rejection and acceptance. | Show what can be graded without a new human decision per answer and what still requires an authored interpretation. |
+
+**Critical review.** A perfect citation can accompany a false inference. A correct
+guess after seeing a structured hint does not isolate extraction. A blanket
+request for more evidence can hide failure to reason. The amended plan tests
+these separately, distinguishes incompatible evidence from missing evidence,
+and assesses whether an error propagates into synthesis. It keeps the automatic
+checks separate from the final R1 reader and PI decisions. Unrestricted
+literature synthesis, novelty and end-to-end research autonomy remain open.
+
+## Bounded closeout, 19 December 2026
+
+The 600-call development queue completed and replayed. The full result is in
+[the reasoning report](../AIpostdoc/results/aipostdoc_reasoning_2026-12-18.md)
+and the machine-readable archive is in
+`docs/AIpostdoc/results/reasoning_2026_12_18/`.
+
+| Area | Current status | Consequence |
+| --- | --- | --- |
+| Runtime and provenance | Closed for this bank. All manifests, hashes, raw replies, scores and relation checks replay | The comparison is reproducible from the checkout |
+| Existing explicit operation | Closed for the declared port, observatory and cohort languages. Every authored permutation, rule revision and invalid input passed | Use the operation only after facts pass an independent grounding check |
+| Fact extraction | Open. Role, paper and report extraction each contains valid-looking errors | A computed result is unsafe when the `certified` grounding check fails |
+| Full reasoning and revision | Open. No full port answer passed, and no paper comparison passed all fields | Do not use the model as an unattended scientific reviewer |
+| Automated evaluation construction | Closed with limits for the declared vocabulary and operations | New topics still require an independently authored interpretation |
+| R1 and no-build boundary | Open and preserved | Do not accept M17, choose a research question, or build a DSGE/Dynare model |
+
+The replay code now records `valid`, `certified` and `safe` separately. This
+repairs the feasible failure in which a syntactically valid but wrong extracted
+label was passed to a correct operation. The repair is a bounded language check,
+not a claim that the parser understands arbitrary research prose.
+
+The next executable frontier is one independently keyed unseen topic with the
+same grounding gate, with the topic vocabulary and answer key fixed independently
+before any model reply. The December 18 check found that syntactically valid but
+wrong extracted labels could still reach the calculation. The replay now records
+`valid`, `certified` and `safe` separately, with a regression for that failure.
+A later targeted repair should be run only if it changes a named failure. A ranking, default change, open-topic claim or R1 acceptance requires
+new evidence and remains outside this closeout.
+
+## Earlier decision, morning of 18 December 2026
 
 **The planned development comparison is complete. Automated research review
 remains open.** Use the existing search tools to find candidate evidence.

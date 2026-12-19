@@ -44,3 +44,9 @@ These are proposed comparisons except for the components explicitly marked as ex
 ## How to extend coverage
 
 Start with the remaining entries in the [screening table](screening.md), especially Denario, corrective retrieval, program-guided fact checking and citation tracking. Follow citations in both directions from SciPIvot, FrontierEcon and the new papers. Search ACL Anthology, arXiv, RePEc, economics replication archives and public software indexes beyond the capped OpenAlex results. Record each query, date, duplicate, exclusion and access failure. Reconcile conference, journal and arXiv versions. For each plausible alternative inspect the specific input, scorer, dependencies, license, failure behavior and human evaluation, then try a matched local example before claiming operational reuse. A future review can report coverage of a declared set as of a date. A global state-of-the-art ranking would require independent tasks, matched conditions and uncertainty estimates.
+
+The [18 December follow-up on program-guided checking](../../../results/aipostdoc_reasoning_2026-12-18.md#what-to-reuse-from-programfc)
+examines Pan et al.'s paper and the original ProgramFC implementation.
+Its treatment of missing evidence matters when using subquestions in
+a scientific comparison. The screening decisions and totals above
+describe the original 14 December survey.

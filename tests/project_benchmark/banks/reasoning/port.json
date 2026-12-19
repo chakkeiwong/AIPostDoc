@@ -1,0 +1,32 @@
+{
+  "name": "port",
+  "codes": ["K", "R"],
+  "subjects": ["grain", "timber"],
+  "mapping": [
+    "Grain uses dock K and timber uses dock R.",
+    "Dock R handles timber, while dock K handles grain."
+  ],
+  "exclusive": [
+    "An official notice requires inspection at dock {} only.",
+    "An official notice names {} as the sole dock where inspection is compulsory."
+  ],
+  "other": [
+    "The harbor office issues notices on the same stationery.",
+    "The port uses one time zone throughout the year.",
+    "A crane was serviced last week."
+  ],
+  "patterns": [
+    "(?:Grain uses dock |dock (?=[KR] handles grain))([KR])",
+    "(?:inspection at dock |notice names )([KR])"
+  ],
+  "claims": ["Inspection is compulsory for grain.", "Inspection is not compulsory for grain."],
+  "extraction": "For each record return the dock used by grain if the record maps cargo to docks, the single dock named by an inspection requirement if it states one, or none. Use cargo_K or cargo_R for the mapping and rule_K or rule_R for a requirement.",
+  "labels": ["grain dock", "dock requiring inspection"],
+  "choice_sets": {
+    "target": ["The notice names the dock used by grain.", "The requirement covers grain alone. Compliance is unknown.", "Check the grain inspection log."],
+    "other": ["The notice names the dock used by timber.", "The requirement covers timber alone. Compliance is unknown.", "Check the timber inspection log."],
+    "absent": ["No inspection notice is shown with the cargo assignments.", "The inspection rule remains unknown for both cargoes.", "Obtain the inspection notice."],
+    "conflict": ["Two notices name different docks as the only one requiring inspection.", "Neither notice has established priority.", "Resolve which inspection notice governs."]
+  },
+  "question": "Cite the cargo mapping and every inspection rule shown. All records concern the same day. Official notices have equal standing unless priority is stated. If they conflict, leave the issue open and resolve the conflict first. If the requirement is settled, check compliance for the cargo it covers."
+}
